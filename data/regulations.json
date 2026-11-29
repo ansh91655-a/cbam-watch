@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-26",
+ "asOf": "2026-11-30",
  "groups": [
   {
    "code": "eu-law",
@@ -173,6 +173,20 @@
        "[날짜] 2026-10-14",
        "A comprehensive review of CBAM will be conducted in 2027"
       ]
+     }
+    },
+    {
+     "date": "2026-11-27",
+     "text": "CBAM 규정의 정오표가 유럽연합 관보에 실렸습니다.",
+     "source": "EUR-Lex",
+     "link": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32023R0956R(05)",
+     "basis": "stored",
+     "evidence": {
+      "index": "eur-lex-related",
+      "where": {
+       "celex": "32023R0956R(05)",
+       "date": "2026-11-27"
+      }
      }
     }
    ],
@@ -431,7 +445,7 @@
      }
     ]
    },
-   "changedOn": "2026-11-13"
+   "changedOn": "2026-11-30"
   },
   {
    "id": "cbam-simplification",
