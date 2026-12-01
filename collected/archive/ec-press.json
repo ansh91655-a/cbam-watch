@@ -1,15 +1,15 @@
 {
  "source": "ec-press",
- "fetchedAt": "2026-12-01T06:10:58+09:00",
+ "fetchedAt": "2026-12-02T07:11:44+09:00",
  "since": "2025-01-01",
  "report": {
   "pages": 8,
   "listed": 400,
-  "opened": 4,
-  "kept": 0,
+  "opened": 3,
+  "kept": 2,
   "failures": [],
   "oldest": "2025-02-18",
-  "total": 54,
+  "total": 56,
   "seen": [
    "AC/25/1280",
    "AC/25/612",
@@ -58,6 +58,7 @@
    "IP/26/2532",
    "IP/26/2607",
    "IP/26/2616",
+   "IP/26/2634",
    "JP/26/2465",
    "JP/26/2538",
    "MEX/25/1333",
@@ -111,6 +112,7 @@
    "MEX/26/2595",
    "MEX/26/2609",
    "MEX/26/2625",
+   "MEX/26/2638",
    "MEX/26/462",
    "QANDA/25/1268",
    "QANDA/25/1688",
@@ -177,6 +179,7 @@
    "SPEECH/26/2585",
    "SPEECH/26/2593",
    "SPEECH/26/2633",
+   "SPEECH/26/2653",
    "SPEECH/26/986",
    "STATEMENT/25/1267",
    "STATEMENT/25/1704",
@@ -212,6 +215,24 @@
   ]
  },
  "entries": [
+  {
+   "date": "2026-12-01",
+   "reference": "MEX/26/2638",
+   "kind": "MEX",
+   "title": "Daily News 01 / 12 / 2026",
+   "mentions": 6,
+   "url": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2638",
+   "textPath": "collected/archive/pages/ec-press/mex_26_2638.txt"
+  },
+  {
+   "date": "2026-12-01",
+   "reference": "IP/26/2634",
+   "kind": "IP",
+   "title": "Commission welcomes political agreement on the strengthening of the Carbon Border Adjustment Mechanism ",
+   "mentions": 14,
+   "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2634",
+   "textPath": "collected/archive/pages/ec-press/ip_26_2634.txt"
+  },
   {
    "date": "2026-11-20",
    "reference": "STATEMENT/26/2512",
