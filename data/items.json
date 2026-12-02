@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-11-30T08:21:54+09:00",
+ "builtAt": "2026-12-03T08:22:22+09:00",
  "note": "seed-로 시작하는 항목은 2026-11-10에 원문을 두 번 읽고 자동 검증까지 통과시킨 초기 등록분이다.",
  "items": [
   {
@@ -6030,6 +6030,89 @@
    "excerpt": "2026/0211(COD)\nFull procedure\nEU Emissions Trading System: heat and fuel benchmark values for 2026–2030\nStatus\nAwaiting Parliament's position in 1st reading\nDocument type | Reference | Date | Summary\nCoreper letter confirming interinstitutional agreement | GEDA/A/(2026)006868 | 18/11/2026 |",
    "listed": "2026-11-30",
    "checkedAt": "2026-11-30T08:21:14+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261203-carbon-pulse-c52a73",
+   "title": "중국, EU CBAM 적용 범위 확대의 영향에 대한 의견 수렴 보도",
+   "summary": "Carbon Pulse는 중국이 EU CBAM 적용 범위 확대가 미칠 영향에 대해 의견을 구하고 있다고 보도했습니다.",
+   "kind": "해외",
+   "topic": "abroad",
+   "importance": "낮음",
+   "topics": [
+    "중국",
+    "적용 범위"
+   ],
+   "sourceCode": "carbon-pulse",
+   "sourceName": "Carbon Pulse CBAM & Tariffs",
+   "link": "https://carbon-pulse.com/576930/?site=cpp",
+   "published": "",
+   "impact": "",
+   "listed": "2026-12-03",
+   "checkedAt": "2026-12-03T08:21:38+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261203-carbon-pulse-f036ea",
+   "title": "투자자, EU 탄소시장 가격이 규제 당국과의 공방 속 '무인지대'에 있다고 언급 보도",
+   "summary": "Carbon Pulse는 한 투자자가 EU 탄소시장이 규제 당국과의 공방에 묶여 있고 가격이 '무인지대(no man's land)'에 있다고 말했다고 보도했습니다.",
+   "kind": "소식",
+   "topic": "price",
+   "importance": "낮음",
+   "topics": [
+    "EU 배출권거래제",
+    "탄소가격"
+   ],
+   "sourceCode": "carbon-pulse",
+   "sourceName": "Carbon Pulse CBAM & Tariffs",
+   "link": "https://carbon-pulse.com/576967/?site=cpp",
+   "published": "",
+   "impact": "",
+   "listed": "2026-12-03",
+   "checkedAt": "2026-12-03T08:21:38+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261203-ec-press-49a48d",
+   "published": "2026-12-01",
+   "title": "CBAM 강화 개정안 정치적 합의: 2028년부터 하류제품 417개로 확대",
+   "summary": "EU 집행위원회는 유럽의회와 EU 이사회가 CBAM 개정에 관한 정치적 합의에 이른 것을 환영했습니다. 합의의 핵심은 탄소누출 위험이 높은 철강·알루미늄 집약 하류제품을 2028년 1월 1일부터 CBAM 적용 범위에 더하는 것이며, 확대 대상은 하류제품 417개(통합품목분류표(CN) 코드)입니다. 개정안이 발효되려면 유럽의회와 EU 이사회가 정식으로 채택해야 하며, 유럽연합 관보에 게재되고 20일 후 발효됩니다.",
+   "impact": "합의안은 2028년 1월 1일부터 철강·알루미늄 집약 하류제품 417개를 CBAM 적용 범위에 더합니다.",
+   "kind": "입법",
+   "topic": "legis",
+   "importance": "높음",
+   "topics": [
+    "하류제품",
+    "적용 범위",
+    "탄소누출"
+   ],
+   "sourceCode": "ec-press",
+   "sourceName": "European Commission Press corner",
+   "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2634",
+   "excerpt": "The European Commission welcomes the political agreement reached last night between the European Parliament and the Council on the revision of the EU's carbon border adjustment mechanism (CBAM).\nThe key aspect of the agreement is the addition within the scope of CBAM of steel and aluminum intensive downstream products with high carbon leakage risk, starting from 1 January 2028. By addressing this risk, the EU seeks to ensure that carbon emissions are effectively reduced rather than simply shifted to other parts of the world, thereby safeguarding the environmental integrity of the mechanism and ensuring equal treatment of all downstream producers selling on the EU market.\nThe extension covers a targeted selection of 417 downstream products (Common Nomenclature (CN) codes), focusing on those with the highest climate impact and greatest risk of carbon leakage, while ensuring that CBAM remains environmentally effective, proportionate and manageable for importers.\nThe downstream extension impacts the value of imports and the number of importers covered by CBAM. The annual value of imported goods under the initial CBAM scope stood at €111 billion and is expected to increase to €265 billion.\nThe European Parliament and the Council must now formally adopt the package before it can enter into force. It will enter into force 20 days after its publication in the Official Journal of the EU.",
+   "listed": "2026-12-03",
+   "checkedAt": "2026-12-03T08:21:38+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261203-ep-oeil-2026-0212-beabda",
+   "published": "2026-11-26",
+   "title": "유럽의회 교통관광위원회(TRAN), EU 배출권거래제·시장안정화예비분 개정안에 의견 제출",
+   "summary": "유럽의회 절차 기록 2026/0212(COD)에 교통관광위원회(TRAN)의 위원회 의견(Committee opinion) PE796.151이 2026년 11월 26일 자로 올라왔습니다. 같은 기록에는 산업연구에너지위원회(ITRE)가 의견을 내지 않기로 결정했다고 적혀 있습니다. 이 절차는 EU 배출권거래제와 시장안정화예비분의 경쟁력과 비용 효과적인 탈탄소화에 관한 것이며, 절차의 상태는 위원회 결정 대기(Awaiting committee decision)입니다.",
+   "kind": "입법",
+   "topic": "legis",
+   "importance": "보통",
+   "topics": [
+    "EU 배출권거래제",
+    "시장안정화예비분"
+   ],
+   "sourceCode": "ep-oeil-2026-0212",
+   "sourceName": "EP Legislative Observatory 2026/0212(COD)",
+   "link": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0212(COD)",
+   "impact": "",
+   "excerpt": "2026/0212(COD)\nFull procedure\nEU Emissions Trading System and market stability reserve: competitiveness and cost-effective decarbonisation\nStatus\nAwaiting committee decision\nCommittee for opinion\nRapporteur for opinion\nAppointed\nITRE\nIndustry, Research and Energy\nThe committee decided not to give an opinion.\nTRAN\nTransport and Tourism\nCommittee opinion\nTRAN\nPE796.151\n26/11/2026",
+   "listed": "2026-12-03",
+   "checkedAt": "2026-12-03T08:21:38+09:00",
    "authoring": "자동"
   }
  ]
