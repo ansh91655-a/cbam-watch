@@ -1,11 +1,13 @@
 {
  "source": "uk-legislation",
- "fetchedAt": "2026-12-04T07:10:46+09:00",
+ "fetchedAt": "2026-12-07T06:17:00+09:00",
  "since": "2025-01-01",
  "report": {
   "found": 5,
   "stored": 6,
-  "failures": []
+  "failures": [
+   "The Carbon Border Adjustment Mechanism (Administrative Provi 전문 (500 HTTP Error 500: Internal Server Error)"
+  ]
  },
  "entries": [
   {
@@ -62,8 +64,7 @@
     "Coming into force": "1st January 2027"
    },
    "url": "https://www.legislation.gov.uk/uksi/2026/802/made",
-   "textPath": "collected/archive/pages/uk-legislation/uksi-2026-802.txt",
-   "fullTextPath": "collected/archive/pages/uk-legislation/uksi-2026-802-full.txt"
+   "textPath": "collected/archive/pages/uk-legislation/uksi-2026-802.txt"
   },
   {
    "title": "Finance Act 2026",
