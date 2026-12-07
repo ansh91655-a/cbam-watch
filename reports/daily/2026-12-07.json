@@ -1,0 +1,18 @@
+{
+ "kind": "daily",
+ "date": "2026-12-07",
+ "writtenAt": "2026-12-07T10:06:11+09:00",
+ "status": "문제",
+ "problems": [
+  "출처 dehst: 9회 연속 읽지 못함(HTTP Error 403: Forbidden)",
+  "등록부 안내서 번역이 2026-11-13 뒤로 늘지 않음(남은 문단 577개)"
+ ],
+ "runProblems": 0,
+ "holds": [],
+ "counts": {
+  "published": 11,
+  "total": 302,
+  "retryHolds": 1
+ },
+ "handbookToReview": []
+}
