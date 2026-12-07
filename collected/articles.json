@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-07T06:14:48+09:00",
+ "checkedAt": "2026-12-08T06:26:15+09:00",
  "sources": [
   "hmrc-cbam",
   "moj",
@@ -22,6 +22,14 @@
    "result": "받음",
    "lines": 21,
    "at": "2026-11-24T06:12:31+09:00"
+  },
+  "b9c490775fb3": {
+   "source": "motir",
+   "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172508/view?mno=&pageIndex=1",
+   "tries": 1,
+   "result": "받음",
+   "lines": 24,
+   "at": "2026-12-08T06:26:15+09:00"
   }
  }
 }
