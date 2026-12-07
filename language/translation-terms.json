@@ -5688,6 +5688,18 @@
    "ko": "인증된 검증보고서",
    "from": "declarations-draft",
    "added": "2026-11-26"
+  },
+  {
+   "en": "informative tooltip",
+   "ko": "정보 도움말 풍선",
+   "from": "reg-portal",
+   "added": "2026-12-07"
+  },
+  {
+   "en": "modal window",
+   "ko": "모달 창",
+   "from": "reg-portal",
+   "added": "2026-12-07"
   }
  ]
 }
