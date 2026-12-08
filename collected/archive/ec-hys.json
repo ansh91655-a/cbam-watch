@@ -1,10 +1,24 @@
 {
  "source": "ec-hys",
- "fetchedAt": "2026-12-08T06:27:33+09:00",
+ "fetchedAt": "2026-12-09T06:18:03+09:00",
  "since": "2025-01-01",
  "report": {
-  "error": "읽지 못함(500 HTTP Error 500: Internal Server Error)",
-  "keptFromBefore": 15
+  "rows": 15,
+  "labels": {
+   "REG_IMPL": "이행규정",
+   "REG_DEL": "위임규정",
+   "PROP_REG": "규정 제안",
+   "INIT_PLANNED": "준비 단계",
+   "PLANNING_WORKFLOW": "근거 수집(Call for evidence) 단계",
+   "OPC_LAUNCHED": "공개 의견수렴(Public consultation) 단계",
+   "ISC_WORKFLOW": "법령 초안(Draft act) 의견수렴 단계",
+   "ADOPTION_WORKFLOW": "집행위원회 채택(Commission adoption) 단계",
+   "OPEN": "의견 받는 중",
+   "CLOSED": "의견수렴 마감",
+   "DISABLED": "의견수렴 없음",
+   "UPCOMING": "의견수렴 예정"
+  },
+  "remembered": 1
  },
  "entries": [
   {

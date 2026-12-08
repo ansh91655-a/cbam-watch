@@ -1,11 +1,11 @@
 {
  "source": "ec-press",
- "fetchedAt": "2026-12-08T06:27:48+09:00",
+ "fetchedAt": "2026-12-09T06:18:22+09:00",
  "since": "2025-01-01",
  "report": {
   "pages": 8,
   "listed": 400,
-  "opened": 1,
+  "opened": 8,
   "kept": 0,
   "failures": [],
   "oldest": "2025-02-18",
@@ -121,6 +121,7 @@
    "MEX/26/2681",
    "MEX/26/2701",
    "MEX/26/2711",
+   "MEX/26/2727",
    "MEX/26/462",
    "QANDA/25/1268",
    "QANDA/25/1688",
@@ -191,6 +192,11 @@
    "SPEECH/26/2682",
    "SPEECH/26/2683",
    "SPEECH/26/2694",
+   "SPEECH/26/2731",
+   "SPEECH/26/2736",
+   "SPEECH/26/2760",
+   "SPEECH/26/2766",
+   "SPEECH/26/2767",
    "SPEECH/26/986",
    "STATEMENT/25/1267",
    "STATEMENT/25/1704",
@@ -225,6 +231,8 @@
    "STATEMENT/26/2671",
    "STATEMENT/26/2674",
    "STATEMENT/26/2693",
+   "STATEMENT/26/2715",
+   "STATEMENT/26/2745",
    "STATEMENT/26/53"
   ]
  },

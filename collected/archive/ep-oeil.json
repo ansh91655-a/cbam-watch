@@ -1,6 +1,6 @@
 {
  "source": "ep-oeil",
- "fetchedAt": "2026-12-08T06:27:03+09:00",
+ "fetchedAt": "2026-12-09T06:18:00+09:00",
  "since": "2025-01-01",
  "report": {
   "procedures": {
@@ -27,7 +27,7 @@
    },
    "2026/0212(COD)": {
     "title": "EU Emissions Trading System and market stability reserve: competitiveness and cost-effective decarbonisation",
-    "events": 2,
+    "events": 3,
     "status": "Awaiting committee decision",
     "forecasts": [
      {
@@ -46,7 +46,7 @@
    },
    "2026/0211(COD)": {
     "title": "EU Emissions Trading System: heat and fuel benchmark values for 2026–2030",
-    "events": 8,
+    "events": 9,
     "status": "Awaiting Parliament's position in 1st reading",
     "forecasts": [
      {
@@ -446,6 +446,24 @@
    "procedureTitle": "EU Emissions Trading System: heat and fuel benchmark values for 2026–2030",
    "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0211(COD)",
    "textPath": "collected/archive/pages/ep-oeil/2026-0211-COD.txt"
+  },
+  {
+   "date": "2026-12-07",
+   "event": "Approval in committee of the text agreed at 1st reading interinstitutional negotiations",
+   "reference": "PE798.526 GEDA/A/(2026)006868",
+   "procedure": "2026/0211(COD)",
+   "procedureTitle": "EU Emissions Trading System: heat and fuel benchmark values for 2026–2030",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0211(COD)",
+   "textPath": "collected/archive/pages/ep-oeil/2026-0211-COD.txt"
+  },
+  {
+   "date": "2026-12-07",
+   "event": "Vote in committee, 1st reading",
+   "reference": "",
+   "procedure": "2026/0212(COD)",
+   "procedureTitle": "EU Emissions Trading System and market stability reserve: competitiveness and cost-effective decarbonisation",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0212(COD)",
+   "textPath": "collected/archive/pages/ep-oeil/2026-0212-COD.txt"
   }
  ]
 }
