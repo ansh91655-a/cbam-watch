@@ -5760,6 +5760,36 @@
    "ko": "생산 시간 기준",
    "from": "reg-portal",
    "added": "2026-12-07"
+  },
+  {
+   "en": "Non-Registered Operator",
+   "ko": "등록되지 않은 사업자",
+   "from": "reg-portal",
+   "added": "2026-12-08"
+  },
+  {
+   "en": "Registered Operator",
+   "ko": "등록된 사업자",
+   "from": "reg-portal",
+   "added": "2026-12-08"
+  },
+  {
+   "en": "accreditation scope",
+   "ko": "인정 범위",
+   "from": "reg-portal",
+   "added": "2026-12-08"
+  },
+  {
+   "en": "correction loop",
+   "ko": "정정 절차",
+   "from": "reg-portal",
+   "added": "2026-12-08"
+  },
+  {
+   "en": "in-app notification",
+   "ko": "앱 내 통지",
+   "from": "reg-portal",
+   "added": "2026-12-08"
   }
  ]
 }
