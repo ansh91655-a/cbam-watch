@@ -1,0 +1,19 @@
+{
+ "kind": "daily",
+ "date": "2026-12-08",
+ "writtenAt": "2026-12-08T10:05:57+09:00",
+ "status": "문제",
+ "problems": [
+  "출처 carbonchain: 3회 연속 읽지 못함(HTTP Error 404: Not Found)",
+  "출처 dehst: 10회 연속 읽지 못함(HTTP Error 403: Forbidden)",
+  "검증·게시 실행 기록이 없음"
+ ],
+ "runProblems": 0,
+ "holds": [],
+ "counts": {
+  "published": 0,
+  "total": 302,
+  "retryHolds": 0
+ },
+ "handbookToReview": []
+}
