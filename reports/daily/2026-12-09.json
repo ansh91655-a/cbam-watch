@@ -1,0 +1,21 @@
+{
+ "kind": "daily",
+ "date": "2026-12-09",
+ "writtenAt": "2026-12-09T10:06:11+09:00",
+ "status": "문제",
+ "problems": [
+  "출처 carbonchain: 4회 연속 읽지 못함(HTTP Error 404: Not Found)",
+  "출처 dehst: 11회 연속 읽지 못함(HTTP Error 403: Forbidden)",
+  "출처 kosmes-esg: 3회 연속 읽지 못함(URLError: <urlopen error timed out>)"
+ ],
+ "runProblems": 0,
+ "holds": [],
+ "counts": {
+  "published": 10,
+  "total": 312,
+  "retryHolds": 2
+ },
+ "handbookToReview": [
+  "해설서: 규제 'EU 배출권거래제 개정안(무상할당 폐지 속도 조정)'이(가) 해설서를 맞춰 본 뒤에 달라짐(연혁이 6줄에서 8줄로 달라짐). 이 규제를 가리키는 절을 다시 볼 것: certificates.factor, ahead.phase-out"
+ ]
+}
