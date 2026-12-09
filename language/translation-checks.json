@@ -100,6 +100,16 @@
    "caught": 22,
    "discarded": 0,
    "held": 0
+  },
+  {
+   "day": "2026-12-09",
+   "batches": 2,
+   "checked": 125,
+   "dropped": 0,
+   "canaries": 6,
+   "caught": 6,
+   "discarded": 0,
+   "held": 0
   }
  ],
  "disputed": [],
@@ -242,6 +252,12 @@
   "9e6ac5f0a82c",
   "a551141ecbf5",
   "a59a760847e4",
-  "d85d244b9941"
+  "d85d244b9941",
+  "18ba4ed2fe63",
+  "428bed421841",
+  "4a8527ce35eb",
+  "55199e8855a7",
+  "f1f8bb6ba15a",
+  "fe26d2564f03"
  ]
 }
