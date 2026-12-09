@@ -1,6 +1,6 @@
 {
  "source": "uk-govuk",
- "fetchedAt": "2026-12-09T06:18:27+09:00",
+ "fetchedAt": "2026-12-10T06:34:23+09:00",
  "since": "2025-01-01",
  "report": {
   "documents": 19,
@@ -8,11 +8,22 @@
   "changes": 247,
   "failures": [],
   "recent": {
-   "reread": 2,
+   "reread": 3,
    "failures": []
   }
  },
  "entries": [
+  {
+   "date": "2026-12-09",
+   "title": "Imported Carbon Border Adjustment (CBAM) goods that may not contribute towards the registration threshold",
+   "note": "Information about 'authorised use' has been removed from the list of what special customs procedures could include within section 'Importing CBAM goods that enter the UK under a special customs procedure'.",
+   "url": "https://www.gov.uk/guidance/imported-carbon-border-adjustment-cbam-goods-that-may-not-contribute-towards-the-registration-threshold",
+   "type": "detailed_guide",
+   "firstPublished": "2026-07-16",
+   "via": "search",
+   "key": "/guidance/imported-carbon-border-adjustment-cbam-goods-that-may-not-contribute-towards-the-registration-threshold@2026-12-09",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
   {
    "date": "2026-11-23",
    "title": "Keeping records for Carbon Border Adjustment Mechanism (CBAM)",
