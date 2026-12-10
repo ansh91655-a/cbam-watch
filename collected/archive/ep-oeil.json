@@ -1,6 +1,6 @@
 {
  "source": "ep-oeil",
- "fetchedAt": "2026-12-10T06:33:54+09:00",
+ "fetchedAt": "2026-12-11T06:46:11+09:00",
  "since": "2025-01-01",
  "report": {
   "procedures": {
@@ -13,7 +13,7 @@
    },
    "2025/0419(COD)": {
     "title": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
-    "events": 8,
+    "events": 9,
     "status": "Awaiting Parliament's position in 1st reading",
     "forecasts": [],
     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)"
@@ -28,7 +28,7 @@
    "2026/0212(COD)": {
     "title": "EU Emissions Trading System and market stability reserve: competitiveness and cost-effective decarbonisation",
     "events": 3,
-    "status": "Awaiting committee decision",
+    "status": "Awaiting Parliament's position in 1st reading",
     "forecasts": [
      {
       "date": "2026-12-14",
@@ -50,8 +50,8 @@
     "status": "Awaiting Parliament's position in 1st reading",
     "forecasts": [
      {
-      "date": "2026-12-14",
-      "subject": "Indicative plenary sitting date, 1st reading"
+      "date": "2026-12-15",
+      "subject": "Vote in plenary scheduled"
      }
     ],
     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0211(COD)"
@@ -464,6 +464,15 @@
    "procedureTitle": "EU Emissions Trading System and market stability reserve: competitiveness and cost-effective decarbonisation",
    "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0212(COD)",
    "textPath": "collected/archive/pages/ep-oeil/2026-0212-COD.txt"
+  },
+  {
+   "date": "2026-12-10",
+   "event": "Approval in committee of the text agreed at 1st reading interinstitutional negotiations",
+   "reference": "GEDA/A/(2026)014933",
+   "procedure": "2025/0419(COD)",
+   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
   }
  ]
 }
