@@ -1,6 +1,6 @@
 {
  "source": "ep-oeil",
- "fetchedAt": "2026-12-11T06:46:11+09:00",
+ "fetchedAt": "2026-12-14T18:05:04+09:00",
  "since": "2025-01-01",
  "report": {
   "procedures": {
@@ -13,7 +13,7 @@
    },
    "2025/0419(COD)": {
     "title": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
-    "events": 9,
+    "events": 0,
     "status": "Awaiting Parliament's position in 1st reading",
     "forecasts": [],
     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)"
@@ -29,12 +29,7 @@
     "title": "EU Emissions Trading System and market stability reserve: competitiveness and cost-effective decarbonisation",
     "events": 3,
     "status": "Awaiting Parliament's position in 1st reading",
-    "forecasts": [
-     {
-      "date": "2026-12-14",
-      "subject": "Indicative plenary sitting date, 1st reading"
-     }
-    ],
+    "forecasts": [],
     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0212(COD)"
    },
    "2025/0574(CNS)": {
@@ -57,7 +52,13 @@
     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0211(COD)"
    }
   },
-  "failures": []
+  "failures": [
+   "2025/0039(COD): 읽지 못함(500 HTTP Error 500: )",
+   "2025/0418(COD): 읽지 못함(500 HTTP Error 500: )",
+   "2025/0574(CNS): 읽지 못함(500 HTTP Error 500: )",
+   "2026/0211(COD): 읽지 못함(500 HTTP Error 500: )"
+  ],
+  "keptFromBefore": 9
  },
  "entries": [
   {
@@ -223,35 +224,8 @@
    "textPath": "collected/archive/pages/ep-oeil/2025-0418-COD.txt"
   },
   {
-   "date": "2025-12-17",
-   "event": "Legislative proposal published",
-   "reference": "COM(2025)0989",
-   "procedure": "2025/0419(COD)",
-   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
-   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
-   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
-  },
-  {
    "date": "2026-02-12",
    "event": "Committee referral announced in Parliament, 1st reading",
-   "reference": "",
-   "procedure": "2025/0418(COD)",
-   "procedureTitle": "Establishing the Temporary Decarbonisation Fund",
-   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0418(COD)",
-   "textPath": "collected/archive/pages/ep-oeil/2025-0418-COD.txt"
-  },
-  {
-   "date": "2026-02-12",
-   "event": "Committee referral announced in Parliament, 1st reading",
-   "reference": "",
-   "procedure": "2025/0419(COD)",
-   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
-   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
-   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
-  },
-  {
-   "date": "2026-07-06",
-   "event": "Vote in committee, 1st reading",
    "reference": "",
    "procedure": "2025/0418(COD)",
    "procedureTitle": "Establishing the Temporary Decarbonisation Fund",
@@ -262,19 +236,10 @@
    "date": "2026-07-06",
    "event": "Vote in committee, 1st reading",
    "reference": "",
-   "procedure": "2025/0419(COD)",
-   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
-   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
-   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
-  },
-  {
-   "date": "2026-07-09",
-   "event": "Committee report tabled for plenary, 1st reading",
-   "reference": "A10-0201/2026",
-   "procedure": "2025/0419(COD)",
-   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
-   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
-   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
+   "procedure": "2025/0418(COD)",
+   "procedureTitle": "Establishing the Temporary Decarbonisation Fund",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0418(COD)",
+   "textPath": "collected/archive/pages/ep-oeil/2025-0418-COD.txt"
   },
   {
    "date": "2026-07-15",
@@ -323,15 +288,6 @@
   },
   {
    "date": "2026-09-14",
-   "event": "Debate in Parliament",
-   "reference": "",
-   "procedure": "2025/0419(COD)",
-   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
-   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
-   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
-  },
-  {
-   "date": "2026-09-14",
    "event": "Committee referral announced in Parliament, 1st reading",
    "reference": "",
    "procedure": "2026/0211(COD)",
@@ -365,33 +321,6 @@
    "procedureTitle": "Establishing the Temporary Decarbonisation Fund",
    "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0418(COD)",
    "textPath": "collected/archive/pages/ep-oeil/2025-0418-COD.txt"
-  },
-  {
-   "date": "2026-09-15",
-   "event": "Decision by Parliament, 1st reading",
-   "reference": "T10-0276/2026",
-   "procedure": "2025/0419(COD)",
-   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
-   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
-   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
-  },
-  {
-   "date": "2026-09-15",
-   "event": "Results of vote in Parliament",
-   "reference": "",
-   "procedure": "2025/0419(COD)",
-   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
-   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
-   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
-  },
-  {
-   "date": "2026-09-15",
-   "event": "Matter referred back to the committee responsible for interinstitutional negotiations",
-   "reference": "",
-   "procedure": "2025/0419(COD)",
-   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
-   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
-   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
   },
   {
    "date": "2026-09-17",
@@ -464,6 +393,78 @@
    "procedureTitle": "EU Emissions Trading System and market stability reserve: competitiveness and cost-effective decarbonisation",
    "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0212(COD)",
    "textPath": "collected/archive/pages/ep-oeil/2026-0212-COD.txt"
+  },
+  {
+   "date": "2025-12-17",
+   "event": "Legislative proposal published",
+   "reference": "COM(2025)0989",
+   "procedure": "2025/0419(COD)",
+   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
+  },
+  {
+   "date": "2026-02-12",
+   "event": "Committee referral announced in Parliament, 1st reading",
+   "reference": "",
+   "procedure": "2025/0419(COD)",
+   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
+  },
+  {
+   "date": "2026-07-06",
+   "event": "Vote in committee, 1st reading",
+   "reference": "",
+   "procedure": "2025/0419(COD)",
+   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
+  },
+  {
+   "date": "2026-07-09",
+   "event": "Committee report tabled for plenary, 1st reading",
+   "reference": "A10-0201/2026",
+   "procedure": "2025/0419(COD)",
+   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
+  },
+  {
+   "date": "2026-09-14",
+   "event": "Debate in Parliament",
+   "reference": "",
+   "procedure": "2025/0419(COD)",
+   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
+  },
+  {
+   "date": "2026-09-15",
+   "event": "Decision by Parliament, 1st reading",
+   "reference": "T10-0276/2026",
+   "procedure": "2025/0419(COD)",
+   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
+  },
+  {
+   "date": "2026-09-15",
+   "event": "Results of vote in Parliament",
+   "reference": "",
+   "procedure": "2025/0419(COD)",
+   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
+  },
+  {
+   "date": "2026-09-15",
+   "event": "Matter referred back to the committee responsible for interinstitutional negotiations",
+   "reference": "",
+   "procedure": "2025/0419(COD)",
+   "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+   "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
   },
   {
    "date": "2026-12-10",

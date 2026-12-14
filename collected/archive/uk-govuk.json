@@ -1,6 +1,6 @@
 {
  "source": "uk-govuk",
- "fetchedAt": "2026-12-11T06:46:35+09:00",
+ "fetchedAt": "2026-12-14T18:05:30+09:00",
  "since": "2025-01-01",
  "report": {
   "documents": 19,
@@ -8,11 +8,22 @@
   "changes": 247,
   "failures": [],
   "recent": {
-   "reread": 2,
+   "reread": 3,
    "failures": []
   }
  },
  "entries": [
+  {
+   "date": "2026-12-11",
+   "title": "HMRC email updates, videos and webinars for tax agents and advisers",
+   "note": "Live webinars for ‘Capital allowances and vehicles for the self-employed’, ‘Income from property for individual landlords’ and ‘Trading Losses for Individuals subject to Income tax rules’ have been added. Recorded webinars for ‘The Trust Registration Service and reporting discrepancies’, ‘Transfer of assets abroad’, ‘Off-payroll working rules from April 2021’, ‘Status determinations and disagreements’, ‘VAT on private school fees’, ‘Contracted out services and Statements of Work’ and ‘Trust or company service providers’ have been updated. Recorded webinars for ‘Enhancing HMRC’s ability to tackle tax advisers facilitating non-compliance’, ‘Basis period reform’ and ‘Making Tax Digital for Income Tax for agents’ have been removed.",
+   "url": "https://www.gov.uk/guidance/help-and-support-for-agents",
+   "type": "detailed_guide",
+   "firstPublished": "2017-11-30",
+   "via": "collection",
+   "key": "/guidance/help-and-support-for-agents@2026-12-11",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
   {
    "date": "2026-12-09",
    "title": "Imported Carbon Border Adjustment (CBAM) goods that may not contribute towards the registration threshold",
