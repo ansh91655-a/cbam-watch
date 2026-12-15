@@ -1,5 +1,5 @@
 {
- "acceptedAt": "2026-12-10T08:24:50+09:00",
+ "acceptedAt": "2026-12-15T19:47:46+09:00",
  "seen": {
   "의회 절차의 사건": {
    "2025/0039(COD) 2025-02-26 Legislative proposal published": "COM(2025)0087",
@@ -46,23 +46,24 @@
    "2026/0211(COD) 2026-10-22 Results of vote in Parliament": "",
    "2026/0211(COD) 2026-10-22 Matter referred back to the committee responsible for interinstitutional negotiations": "",
    "2026/0211(COD) 2026-12-07 Approval in committee of the text agreed at 1st reading interinstitutional negotiations": "PE798.526 GEDA/A/(2026)006868",
-   "2026/0212(COD) 2026-12-07 Vote in committee, 1st reading": ""
+   "2026/0212(COD) 2026-12-07 Vote in committee, 1st reading": "",
+   "2025/0419(COD) 2026-12-10 Approval in committee of the text agreed at 1st reading interinstitutional negotiations": "PE798.807 GEDA/A/(2026)014933"
   },
   "의회 절차의 단계": {
    "2025/0039(COD)": "Procedure completed",
    "2025/0419(COD)": "Awaiting Parliament's position in 1st reading",
    "2025/0418(COD)": "Awaiting Parliament's position in 1st reading",
-   "2026/0212(COD)": "Awaiting committee decision",
+   "2026/0212(COD)": "Awaiting Parliament's position in 1st reading",
    "2025/0574(CNS)": "Awaiting committee decision",
    "2026/0211(COD)": "Awaiting Parliament's position in 1st reading"
   },
   "의회 절차의 예정 일정": {
    "2025/0039(COD)": "",
-   "2025/0419(COD)": "",
+   "2025/0419(COD)": "2027-04-12 Indicative plenary sitting date, 1st reading",
    "2025/0418(COD)": "",
-   "2026/0212(COD)": "2026-12-14 Indicative plenary sitting date, 1st reading",
+   "2026/0212(COD)": "",
    "2025/0574(CNS)": "",
-   "2026/0211(COD)": "2026-12-14 Indicative plenary sitting date, 1st reading"
+   "2026/0211(COD)": ""
   },
   "집행위 의견수렴": {
    "16932 CBAM declarations": "ISC_WORKFLOW/OPEN/2026/11/19~2026/12/17",
@@ -261,6 +262,7 @@
    "STATEMENT/25/546": "2025-02-18 Statement by Commissioner Dombrovskis on implementation and simplification at the European Parliament's Committee on Leg"
   },
   "영국 법령": {
+   "2026 No. 1330": "The Carbon Border Adjustment Mechanism (Carbon Price Relief and Miscellaneous Amendments) Regulations 2026",
    "2026 No. 995": "The Carbon Border Adjustment Mechanism (Emissions and Verification) Regulations 2026",
    "2026 No. 994": "The Finance Act 2009, Sections 101 and 102 (Carbon Border Adjustment Mechanism) (Interest) (Appointed Day) Order 2026",
    "2026 No. 830": "The Carbon Border Adjustment Mechanism (Transitory Provision) Regulations 2026",
@@ -269,6 +271,14 @@
    "2026 c. 11": "Finance Act 2026"
   },
   "영국 정부 자료": {
+   "/guidance/keeping-records-for-carbon-border-adjustment-mechanism-cbam@2026-12-15": "Keeping records for Carbon Border Adjustment Mechanism (CBAM) | Information about claiming import-based Carbon Price Relief and how you calculat",
+   "/government/publications/uk-cbam-current-qualifying-carbon-pricing-schemes@2026-12-15": "UK CBAM: Current qualifying carbon pricing schemes | Page updated to include additional qualifying carbon pricing schemes.",
+   "/government/publications/currency-exchange-rates-when-claiming-carbon-price-relief-on-carbon-border-adjustment-mechanism-cbam-goods@2026-12-15": "Currency exchange rates when claiming Carbon Price Relief on Carbon Border Adjustment Mechanism (CBA | First published.",
+   "/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document@2026-12-15": "Carbon Border Adjustment Mechanism: force of law notices and reference document | Updates to “The Carbon Border Adjustment Mechanism (Administrative Provisions an",
+   "/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary@2026-12-15": "Carbon border adjustment mechanism (CBAM): Policy summary | Page updated to provide information for calculating Carbon Price Relief followin",
+   "/government/collections/claiming-carbon-price-relief-for-carbon-border-adjustment-mechanism-cbam@2026-12-15": "Claiming Carbon Price Relief for Carbon Border Adjustment Mechanism (CBAM) | Updates have been made to provide information about checking whether goods have ",
+   "/government/collections/carbon-border-adjustment-mechanism@2026-12-15": "Prepare for the Carbon Border Adjustment Mechanism (CBAM) | Information about exchange rates when claiming Carbon Border Adjustment Mechanis",
+   "/guidance/help-and-support-for-agents@2026-12-11": "HMRC email updates, videos and webinars for tax agents and advisers | Live webinars for ‘Capital allowances and vehicles for the self-employed’, ‘Inco",
    "/guidance/imported-carbon-border-adjustment-cbam-goods-that-may-not-contribute-towards-the-registration-threshold@2026-12-09": "Imported Carbon Border Adjustment (CBAM) goods that may not contribute towards the registration thre | Information about 'authorised use' has been removed from the list of what specia",
    "/guidance/keeping-records-for-carbon-border-adjustment-mechanism-cbam@2026-11-23": "Keeping records for Carbon Border Adjustment Mechanism (CBAM) | Information about goods originating in the European Union (EU), European Economi",
    "/guidance/imported-carbon-border-adjustment-cbam-goods-that-may-not-contribute-towards-the-registration-threshold@2026-11-23": "Imported Carbon Border Adjustment (CBAM) goods that may not contribute towards the registration thre | Information has been added to confirm that from 1 January 2027, goods originatin",
