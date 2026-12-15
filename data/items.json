@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-11T08:21:49+09:00",
+ "builtAt": "2026-12-15T19:38:46+09:00",
  "note": "seed-로 시작하는 항목은 2026-11-10에 원문을 두 번 읽고 자동 검증까지 통과시킨 초기 등록분이다.",
  "items": [
   {
@@ -6830,6 +6830,267 @@
    "excerpt": "2026/0211(COD)\nEU Emissions Trading System: heat and fuel benchmark values for 2026–2030\n07/12/2026 | Approval in committee of the text agreed at 1st reading interinstitutional negotiations | PE798.526 GEDA/A/(2026)006868 |\nDate | Subject\n15/12/2026 | Vote in plenary scheduled",
    "listed": "2026-12-11",
    "checkedAt": "2026-12-11T08:20:46+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261215-carbon-pulse-50e078",
+   "title": "EU 장관들과 유럽의회, CBAM 무상 배출권 폐지 일정과 수출 지원 결정 연기 보도",
+   "summary": "Carbon Pulse는 EU 장관들과 유럽의회가 CBAM 무상 배출권의 단계적 폐지 일정과 수출 지원에 관한 결정을 미뤘다고 보도했습니다.",
+   "kind": "입법",
+   "topic": "legis",
+   "importance": "낮음",
+   "topics": [
+    "무상 배출권",
+    "수출 지원"
+   ],
+   "sourceCode": "carbon-pulse",
+   "sourceName": "Carbon Pulse CBAM & Tariffs",
+   "link": "https://carbon-pulse.com/581153/?site=cpp",
+   "published": "",
+   "impact": "",
+   "listed": "2026-12-15",
+   "checkedAt": "2026-12-15T19:38:26+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261215-carbon-pulse-686d60",
+   "title": "세계은행, 몰도바에 탄소가격제 강화로 산업의 CBAM 노출 축소 촉구",
+   "summary": "Carbon Pulse는 세계은행이 몰도바에 탄소가격제를 강화해 산업의 CBAM 노출을 줄이라고 촉구했다고 보도했습니다.",
+   "kind": "해외",
+   "topic": "abroad",
+   "importance": "낮음",
+   "topics": [
+    "몰도바",
+    "탄소가격제"
+   ],
+   "sourceCode": "carbon-pulse",
+   "sourceName": "Carbon Pulse CBAM & Tariffs",
+   "link": "https://carbon-pulse.com/581351/?site=cpp",
+   "published": "",
+   "impact": "",
+   "listed": "2026-12-15",
+   "checkedAt": "2026-12-15T19:38:26+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261215-carbon-pulse-6da333",
+   "title": "북마케도니아가 CBAM 비용을 줄이려면 탄소가격제를 도입해야 한다는 보고서",
+   "summary": "Carbon Pulse는 북마케도니아가 CBAM 비용을 줄이려면 탄소가격제를 도입해야 한다는 보고서 내용을 보도했습니다.",
+   "kind": "해외",
+   "topic": "abroad",
+   "importance": "낮음",
+   "topics": [
+    "북마케도니아",
+    "탄소가격제"
+   ],
+   "sourceCode": "carbon-pulse",
+   "sourceName": "Carbon Pulse CBAM & Tariffs",
+   "link": "https://carbon-pulse.com/581285/?site=cpp",
+   "published": "",
+   "impact": "",
+   "listed": "2026-12-15",
+   "checkedAt": "2026-12-15T19:38:26+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261215-carbon-pulse-788b8d",
+   "title": "기업 단체, 검증기관 부족으로 EU CBAM 비용이 네 배로 늘고 있다고 경고",
+   "summary": "Carbon Pulse는 한 기업 단체가 검증기관 부족으로 EU CBAM 비용이 네 배로 늘고 있다고 경고했다고 보도했습니다.",
+   "kind": "소식",
+   "topic": "verify",
+   "importance": "낮음",
+   "topics": [
+    "검증기관",
+    "비용"
+   ],
+   "sourceCode": "carbon-pulse",
+   "sourceName": "Carbon Pulse CBAM & Tariffs",
+   "link": "https://carbon-pulse.com/580948/?site=cpp",
+   "published": "",
+   "impact": "",
+   "listed": "2026-12-15",
+   "checkedAt": "2026-12-15T19:38:26+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261215-carbon-pulse-e72a9d",
+   "title": "EU 회원국들, 합의 실패로 배출권거래제 개편 논의 휴회 보도",
+   "summary": "Carbon Pulse는 EU 회원국들이 합의를 이루지 못해 배출권거래제(ETS) 개편 논의를 휴회했다고 보도했습니다.",
+   "kind": "입법",
+   "topic": "legis",
+   "importance": "낮음",
+   "topics": [
+    "배출권거래제",
+    "EU 이사회"
+   ],
+   "sourceCode": "carbon-pulse",
+   "sourceName": "Carbon Pulse CBAM & Tariffs",
+   "link": "https://carbon-pulse.com/580280/?site=cpp",
+   "published": "",
+   "impact": "",
+   "listed": "2026-12-15",
+   "checkedAt": "2026-12-15T19:38:26+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261215-carbon-pulse-fa3ceb",
+   "title": "EU CBAM, WTO 여러 위원회에서 비판받았다는 보도",
+   "summary": "Carbon Pulse는 EU CBAM이 세계무역기구(WTO)의 여러 위원회에서 비판을 받았다고 보도했습니다.",
+   "kind": "해외",
+   "topic": "abroad",
+   "importance": "낮음",
+   "topics": [
+    "WTO"
+   ],
+   "sourceCode": "carbon-pulse",
+   "sourceName": "Carbon Pulse CBAM & Tariffs",
+   "link": "https://carbon-pulse.com/581254/?site=cpp",
+   "published": "",
+   "impact": "",
+   "listed": "2026-12-15",
+   "checkedAt": "2026-12-15T19:38:26+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261215-ea-news-df1c91",
+   "title": "유럽인정협력기구, CBAM 검증기관 인정 원칙·요건 문서 EA-6/06 M: 2026 공개",
+   "summary": "유럽인정협력기구(EA)는 규정(EU) 2023/956에 따른 CBAM 분야 검증기관 인정의 원칙과 요건을 담은 문서 EA-6/06 M: 2026을 공개했습니다.",
+   "kind": "소식",
+   "topic": "verify",
+   "importance": "보통",
+   "topics": [
+    "검증기관",
+    "인정"
+   ],
+   "sourceCode": "ea-news",
+   "sourceName": "European co-operation for Accreditation 뉴스",
+   "link": "https://european-accreditation.org/publication-of-ea-6-06-m-2026-principles-and-requirements-on-accreditation-of-verifiers-in-the-field-of-cbam-eu-2023-956/",
+   "published": "",
+   "impact": "",
+   "listed": "2026-12-15",
+   "checkedAt": "2026-12-15T19:38:26+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261215-ep-oeil-2025-0419-b82079",
+   "title": "CBAM 하류제품 확대·우회방지 개정안, 본회의 제1독회 예정일 2027년 4월 12일",
+   "summary": "유럽의회 절차 기록 2025/0419(COD)의 전망(Forecasts) 난에 2027년 4월 12일이 제1독회 본회의 예정일(Indicative plenary sitting date)로 올라왔습니다. 이 절차는 CBAM의 적용 범위를 하류제품으로 넓히고 우회방지 조치를 두는 개정안에 관한 것입니다. 소관 위원회는 2026년 12월 10일에 제1독회 기관 간 협상에서 합의된 문안(PE798.807)을 승인했습니다.",
+   "kind": "입법",
+   "topic": "legis",
+   "importance": "보통",
+   "topics": [
+    "하류제품",
+    "우회방지"
+   ],
+   "sourceCode": "ep-oeil-2025-0419",
+   "sourceName": "EP Legislative Observatory 2025/0419(COD)",
+   "link": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+   "published": "",
+   "impact": "",
+   "excerpt": "2025/0419(COD)\nCarbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures\n10/12/2026\nApproval in committee of the text agreed at 1st reading interinstitutional negotiations\nPE798.807 GEDA/A/(2026)014933\nForecasts\nForecasts\nDate\nSubject\n12/04/2027\nIndicative plenary sitting date, 1st reading",
+   "listed": "2026-12-15",
+   "checkedAt": "2026-12-15T19:38:26+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261215-hmrc-cbam-3a3845",
+   "published": "2026-12-15",
+   "title": "영국 국세청, CBAM 탄소가격 경감 청구용 환율 안내 공개",
+   "summary": "영국 국세청(HMRC)은 2026년 12월 15일에 CBAM 대상 제품의 탄소가격 경감(Carbon Price Relief) 청구에 쓰는 환율 안내를 공개하고, 2027년 1분기(1월 1일~3월 31일) 환율을 함께 실었습니다. 탄소가격 경감은 파운드화(GBP)로 청구해야 하며, 다른 통화로 계산한 금액은 해당 환율로 파운드화로 바꿔야 합니다. 수입일이 속한 분기의 직전 분기 환율을 적용해야 합니다.",
+   "kind": "해외",
+   "topic": "abroad",
+   "importance": "보통",
+   "topics": [
+    "영국 CBAM",
+    "탄소가격 경감"
+   ],
+   "sourceCode": "hmrc-cbam",
+   "sourceName": "UK HMRC CBAM 자료 모음",
+   "link": "https://www.gov.uk/government/publications/currency-exchange-rates-when-claiming-carbon-price-relief-on-carbon-border-adjustment-mechanism-cbam-goods",
+   "impact": "",
+   "listed": "2026-12-15",
+   "checkedAt": "2026-12-15T19:38:26+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261215-uk-govuk-17652f",
+   "published": "2026-12-15",
+   "title": "영국, CBAM 탄소가격 경감 개정 규정에 맞춰 정책 요약·청구 안내·법적 효력 고시 갱신",
+   "summary": "영국 정부는 2026년 12월 15일에 'The Carbon Border Adjustment Mechanism (Carbon Price Relief and Miscellaneous Amendments) Regulations 2026'의 의회 제출에 따라 CBAM 정책 요약(Policy summary)에 탄소가격 경감(Carbon Price Relief) 계산 정보를 더했습니다. 같은 날 탄소가격 경감 청구 안내에 제품이 수입 기반 부과(import-based charge)나 생산 기반 부과(production-based charge)를 받았는지 확인하는 방법을 더하고, 탄소가격 검증 양식(carbon pricing verification form)을 받는 것이 생산 기반 부과 확인의 일부임을 밝혔습니다. 법적 효력 고시(Force of Law Notice) 초안과 탄소가격 검증 양식도 이 규정의 변경을 반영해 고쳤습니다.",
+   "kind": "해외",
+   "topic": "abroad",
+   "importance": "보통",
+   "topics": [
+    "영국 CBAM",
+    "탄소가격 경감"
+   ],
+   "sourceCode": "uk-govuk",
+   "sourceName": "UK GOV.UK (CBAM 문서 전체)",
+   "link": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary",
+   "impact": "",
+   "listed": "2026-12-15",
+   "checkedAt": "2026-12-15T19:38:26+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261215-uk-govuk-631f22",
+   "published": "2026-12-15",
+   "title": "영국 CBAM 적격 탄소가격제 목록에 제도 추가",
+   "summary": "영국 정부는 2026년 12월 15일에 영국 CBAM의 현행 적격 탄소가격제 목록(UK CBAM: Current qualifying carbon pricing schemes)을 고쳐 적격 탄소가격제를 더 실었습니다.",
+   "kind": "해외",
+   "topic": "abroad",
+   "importance": "보통",
+   "topics": [
+    "영국 CBAM",
+    "적격 탄소가격제"
+   ],
+   "sourceCode": "uk-govuk",
+   "sourceName": "UK GOV.UK (CBAM 문서 전체)",
+   "link": "https://www.gov.uk/government/publications/uk-cbam-current-qualifying-carbon-pricing-schemes",
+   "impact": "",
+   "listed": "2026-12-15",
+   "checkedAt": "2026-12-15T19:38:26+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261215-uk-govuk-7e919d",
+   "published": "2026-12-15",
+   "title": "영국 CBAM 기록 보관 안내, 수입 기반 탄소가격 경감 청구 정보 추가",
+   "summary": "영국 정부는 2026년 12월 15일에 CBAM 기록 보관 안내(Keeping records for Carbon Border Adjustment Mechanism)를 고쳐, 수입 기반 탄소가격 경감(import-based Carbon Price Relief)의 청구와 총 인정 수입 기반 부과액(gross recognised import-based charge)의 계산 방법에 관한 정보를 더했습니다.",
+   "kind": "해외",
+   "topic": "abroad",
+   "importance": "보통",
+   "topics": [
+    "영국 CBAM",
+    "기록 보관"
+   ],
+   "sourceCode": "uk-govuk",
+   "sourceName": "UK GOV.UK (CBAM 문서 전체)",
+   "link": "https://www.gov.uk/guidance/keeping-records-for-carbon-border-adjustment-mechanism-cbam",
+   "impact": "",
+   "listed": "2026-12-15",
+   "checkedAt": "2026-12-15T19:38:26+09:00",
+   "authoring": "자동"
+  },
+  {
+   "id": "20261215-uk-legislation-754068",
+   "title": "영국 CBAM 탄소가격 경감 및 기타 개정 규정 2026 게재",
+   "summary": "영국 법령 사이트(legislation.gov.uk)에 The Carbon Border Adjustment Mechanism (Carbon Price Relief and Miscellaneous Amendments) Regulations 2026이 올라왔습니다.",
+   "kind": "해외",
+   "topic": "abroad",
+   "importance": "보통",
+   "topics": [
+    "영국 CBAM",
+    "탄소가격 경감"
+   ],
+   "sourceCode": "uk-legislation",
+   "sourceName": "legislation.gov.uk (CBAM 법령)",
+   "link": "https://www.legislation.gov.uk/uksi/2026/1330/contents/made",
+   "published": "",
+   "impact": "",
+   "brief": true,
+   "listed": "2026-12-15",
+   "checkedAt": "2026-12-15T19:38:26+09:00",
    "authoring": "자동"
   }
  ]
