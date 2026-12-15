@@ -1507,10 +1507,10 @@
     ]
    },
    "analysis": {
-    "asOf": "2026-12-02",
+    "asOf": "2026-12-15",
     "basedOn": {
      "stage": "잠정 합의, 공식 채택 대기",
-     "events": 14
+     "events": 15
     },
     "sections": [
      {
@@ -1617,9 +1617,10 @@
         ]
        },
        {
-        "text": "EU 집행위원회는 2026년 12월 1일, 유럽의회와 EU 이사회가 CBAM 개정에 대한 정치적 합의에 이르렀다고 발표했습니다. 발표에 따르면 2028년 1월 1일부터 하류제품 417개(CN 코드)가 대상에 더해지고, 우회 행위 대응과 전력의 내재배출량 산정 방법에 관한 내용도 합의에 들어 있습니다. 남은 절차는 유럽의회와 EU 이사회의 공식 채택이며, 개정 규정은 유럽연합 관보에 실린 뒤 20일이 지나면 발효합니다.",
+        "text": "EU 집행위원회는 2026년 12월 1일, 유럽의회와 EU 이사회가 CBAM 개정에 대한 정치적 합의에 이르렀다고 발표했습니다. 발표에 따르면 2028년 1월 1일부터 하류제품 417개(CN 코드)가 대상에 더해지고, 우회 행위 대응과 전력의 내재배출량 산정 방법에 관한 내용도 합의에 들어 있습니다. 유럽의회 환경위원회는 2026년 12월 10일에 기관 간 협상에서 합의된 문안(PE798.807)을 승인했습니다. 남은 절차는 유럽의회와 EU 이사회의 공식 채택이며, 개정 규정은 유럽연합 관보에 실린 뒤 20일이 지나면 발효합니다.",
         "refs": [
-         "agreement"
+         "agreement",
+         "endorse"
         ]
        },
        {
@@ -1805,6 +1806,17 @@
       "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2634",
       "basis": "stored",
       "path": "collected/archive/pages/ec-press/ip_26_2634.txt"
+     },
+     {
+      "key": "endorse",
+      "text": "유럽의회 입법 관측소: 2025/0419(COD)",
+      "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+      "basis": "stored",
+      "index": "ep-oeil",
+      "where": {
+       "procedure": "2025/0419(COD)",
+       "date": "2026-12-10"
+      }
      }
     ]
    },
@@ -7735,10 +7747,10 @@
     ]
    },
    "analysis": {
-    "asOf": "2026-11-25",
+    "asOf": "2026-12-15",
     "basedOn": {
      "stage": "2027년 1월 1일 시행 예정",
-     "events": 10
+     "events": 11
     },
     "sections": [
      {
@@ -7860,6 +7872,13 @@
         "text": "영국 국세청의 안내는 2027년 1월 1일부터 CBAM 요율을 분기마다 그 분기가 시작될 때까지 공표하겠다고 적고 있습니다. 안내에 따르면 적용되는 요율은 제품이 속한 부문과 수입한 분기로 정해집니다. 2026년 11월 18일에 확인한 안내 화면에는 실제 요율이 실려 있지 않고, 부문별 예시 요율과 계산 예는 다른 문서로 게시되어 있습니다.",
         "refs": [
          "govuk-rates"
+        ]
+       },
+       {
+        "label": "탄소가격 경감 개정 규정",
+        "text": "탄소가격 경감 및 기타 개정 규정(SI 2026/1330)이 2026년 12월 14일에 제정되었습니다. 시행일은 이 규정의 제1조에 따릅니다.",
+        "refs": [
+         "si-relief"
         ]
        },
        {
@@ -8016,6 +8035,13 @@
       "url": "https://www.gov.uk/guidance/rates-for-the-carbon-border-adjustment-mechanism-cbam",
       "basis": "web",
       "checkedOn": "2026-11-18"
+     },
+     {
+      "key": "si-relief",
+      "text": "The Carbon Border Adjustment Mechanism (Carbon Price Relief and Miscellaneous Amendments) Regulations 2026",
+      "url": "https://www.legislation.gov.uk/uksi/2026/1330/made",
+      "basis": "stored",
+      "path": "collected/archive/pages/uk-legislation/uksi-2026-1330.txt"
      }
     ]
    },
