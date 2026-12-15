@@ -2,13 +2,13 @@
  "sources": {
   "ec-cbam": {
    "code": "ec-cbam",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 102121,
-   "pageHash": "b81097f8eeb09652",
+   "bytes": 102126,
+   "pageHash": "a66c937c9ed5bbeb",
    "counts": {
     "links": 91,
     "lines": 158,
@@ -16,17 +16,17 @@
    },
    "entries": 100,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "ec-guidance": {
    "code": "ec-guidance",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 161361,
-   "pageHash": "407572581995f183",
+   "bytes": 161158,
+   "pageHash": "4ed1cf6c5b7ccc8b",
    "counts": {
     "links": 154,
     "lines": 309,
@@ -34,17 +34,17 @@
    },
    "entries": 156,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "ec-news": {
    "code": "ec-news",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 151713,
-   "pageHash": "4091980388080bdd",
+   "bytes": 151777,
+   "pageHash": "fff29f97d30980be",
    "counts": {
     "links": 129,
     "lines": 265,
@@ -52,17 +52,17 @@
    },
    "entries": 115,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "ec-price": {
    "code": "ec-price",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 104524,
-   "pageHash": "6f291e365fe01ef8",
+   "bytes": 104504,
+   "pageHash": "4ad5d214db47eb1e",
    "counts": {
     "links": 92,
     "lines": 155,
@@ -70,17 +70,17 @@
    },
    "entries": 5,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "ec-verification": {
    "code": "ec-verification",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 123356,
-   "pageHash": "7833bc9156a656f6",
+   "bytes": 123377,
+   "pageHash": "80df95865c42d942",
    "counts": {
     "links": 97,
     "lines": 206,
@@ -88,53 +88,53 @@
    },
    "entries": 131,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "ep-oeil-2025-0419": {
    "code": "ep-oeil-2025-0419",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
-   "new": 1,
+   "new": 3,
    "note": "",
-   "bytes": 115022,
-   "pageHash": "45da5739b9fd7582",
+   "bytes": 157307,
+   "pageHash": "34a17b640c7ddeff",
    "counts": {
-    "links": 115,
-    "lines": 280,
-    "rows": 51
+    "links": 127,
+    "lines": 414,
+    "rows": 85
    },
-   "entries": 49,
+   "entries": 61,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "ep-oeil-2026-0212": {
    "code": "ep-oeil-2026-0212",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 84267,
-   "pageHash": "8fbfdd23bd817637",
+   "bytes": 148720,
+   "pageHash": "4cb5f16f9d8ecdb0",
    "counts": {
-    "links": 96,
-    "lines": 177,
-    "rows": 25
+    "links": 128,
+    "lines": 402,
+    "rows": 78
    },
-   "entries": 24,
+   "entries": 55,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "keco-cbam": {
    "code": "keco-cbam",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
    "bytes": 187333,
-   "pageHash": "7487c5cf35928ab0",
+   "pageHash": "ddd7a3afe0562708",
    "counts": {
     "links": 643,
     "lines": 1029,
@@ -142,17 +142,17 @@
    },
    "entries": 489,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "motir": {
    "code": "motir",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 125472,
-   "pageHash": "f49ba3f3eff4d650",
+   "bytes": 125050,
+   "pageHash": "3dba359a7159702b",
    "counts": {
     "links": 241,
     "lines": 395,
@@ -160,17 +160,17 @@
    },
    "entries": 0,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "kba-europe": {
    "code": "kba-europe",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 110996,
-   "pageHash": "2f2caa0758fa11cb",
+   "bytes": 111119,
+   "pageHash": "0450d6394db73b43",
    "counts": {
     "links": 34,
     "lines": 107,
@@ -178,17 +178,17 @@
    },
    "entries": 0,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "gokea": {
    "code": "gokea",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 55961,
-   "pageHash": "dd01368e5dd98427",
+   "bytes": 55960,
+   "pageHash": "b65ab87ea2a6f19e",
    "counts": {
     "links": 68,
     "lines": 290,
@@ -196,17 +196,17 @@
    },
    "entries": 0,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "moj": {
    "code": "moj",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
    "bytes": 40188,
-   "pageHash": "b77b06722f430718",
+   "pageHash": "1b9c01fb7eb320e7",
    "counts": {
     "links": 10,
     "lines": 91,
@@ -214,29 +214,21 @@
    },
    "entries": 0,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "kosmes-esg": {
    "code": "kosmes-esg",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
-   "ok": true,
-   "status": 200,
+   "checkedAt": "2026-12-15T19:24:50+09:00",
+   "ok": false,
+   "status": 0,
    "new": 0,
-   "note": "",
-   "bytes": 47742,
-   "pageHash": "71ca69c0f39368a5",
-   "counts": {
-    "links": 35,
-    "lines": 99,
-    "rows": 11
-   },
-   "entries": 8,
-   "failCount": 0,
+   "note": "URLError: <urlopen error timed out>",
+   "failCount": 1,
    "lastOk": "2026-12-14T18:00:06+09:00"
   },
   "carbontrust": {
    "code": "carbontrust",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
@@ -250,21 +242,21 @@
    },
    "entries": 30,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "carbonchain": {
    "code": "carbonchain",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": false,
    "status": 404,
    "new": 0,
    "note": "HTTP Error 404: Not Found",
-   "failCount": 7,
+   "failCount": 8,
    "lastOk": "2026-12-03T07:13:28+09:00"
   },
   "epa-ie": {
    "code": "epa-ie",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
@@ -278,27 +270,27 @@
    },
    "entries": 164,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "dehst": {
    "code": "dehst",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": false,
    "status": 403,
    "new": 0,
    "note": "HTTP Error 403: Forbidden",
-   "failCount": 14,
+   "failCount": 15,
    "lastOk": "2026-11-24T06:10:44+09:00"
   },
   "nea": {
    "code": "nea",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 277576,
-   "pageHash": "0a5025a532dfac51",
+   "bytes": 277577,
+   "pageHash": "abecadc61a85731a",
    "counts": {
     "links": 33,
     "lines": 60,
@@ -306,17 +298,17 @@
    },
    "entries": 32,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "kpmg": {
    "code": "kpmg",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
    "bytes": 711751,
-   "pageHash": "27a47c52288ba56b",
+   "pageHash": "43c5bf6e2c0ab112",
    "counts": {
     "links": 106,
     "lines": 651,
@@ -324,53 +316,53 @@
    },
    "entries": 54,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "hmrc-cbam": {
    "code": "hmrc-cbam",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
-   "new": 0,
+   "new": 5,
    "note": "",
-   "bytes": 96412,
-   "pageHash": "d9e32a0ca179a368",
+   "bytes": 98101,
+   "pageHash": "0d859ad88bfb84b6",
    "counts": {
-    "links": 69,
-    "lines": 226,
+    "links": 70,
+    "lines": 233,
     "rows": 0
    },
-   "entries": 107,
+   "entries": 110,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "icap-news": {
    "code": "icap-news",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
-   "ok": true,
-   "status": 200,
-   "new": 0,
-   "note": "",
-   "bytes": 123034,
-   "pageHash": "ba6b10c853cacecf",
-   "counts": {
-    "links": 64,
-    "lines": 229,
-    "rows": 0
-   },
-   "entries": 13,
-   "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
-  },
-  "ea-news": {
-   "code": "ea-news",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 1,
    "note": "",
-   "bytes": 504124,
-   "pageHash": "51d5fa3eab29dd22",
+   "bytes": 123395,
+   "pageHash": "b5e99ee1ea6663d3",
+   "counts": {
+    "links": 65,
+    "lines": 231,
+    "rows": 0
+   },
+   "entries": 14,
+   "failCount": 0,
+   "lastOk": "2026-12-15T19:24:50+09:00"
+  },
+  "ea-news": {
+   "code": "ea-news",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
+   "ok": true,
+   "status": 200,
+   "new": 0,
+   "note": "",
+   "bytes": 504477,
+   "pageHash": "ba5daea4f855e14d",
    "counts": {
     "links": 57,
     "lines": 336,
@@ -378,35 +370,35 @@
    },
    "entries": 1,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "carbon-pulse": {
    "code": "carbon-pulse",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
-   "new": 3,
+   "new": 7,
    "note": "",
-   "bytes": 331368,
-   "pageHash": "58e5b9cb4b130ba9",
+   "bytes": 330589,
+   "pageHash": "59950fca3b811b9e",
    "counts": {
-    "links": 121,
+    "links": 127,
     "lines": 161,
     "rows": 0
    },
-   "entries": 111,
+   "entries": 117,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "ec-definitive": {
    "code": "ec-definitive",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 122252,
-   "pageHash": "49ff129f2f5cce8d",
+   "bytes": 122286,
+   "pageHash": "4e7e5afa9ea045e8",
    "counts": {
     "links": 97,
     "lines": 200,
@@ -414,17 +406,17 @@
    },
    "entries": 125,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "ec-registry": {
    "code": "ec-registry",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 154748,
-   "pageHash": "c0892c2453fbddad",
+   "bytes": 154767,
+   "pageHash": "951ef85ed2f4db99",
    "counts": {
     "links": 136,
     "lines": 339,
@@ -432,17 +424,17 @@
    },
    "entries": 225,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "ec-sectors": {
    "code": "ec-sectors",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 200067,
-   "pageHash": "83ebb31a7b58e623",
+   "bytes": 200074,
+   "pageHash": "febaf8dcf4376fb1",
    "counts": {
     "links": 191,
     "lines": 412,
@@ -450,11 +442,11 @@
    },
    "entries": 156,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "ec-haveyoursay": {
    "code": "ec-haveyoursay",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
@@ -468,17 +460,17 @@
    },
    "entries": 15,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "ec-newsletter": {
    "code": "ec-newsletter",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 79244,
-   "pageHash": "01f39853f44c8668",
+   "bytes": 79250,
+   "pageHash": "3d1d70f42a914398",
    "counts": {
     "links": 20,
     "lines": 109,
@@ -486,65 +478,89 @@
    },
    "entries": 10,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "ep-oeil-2025-0418": {
    "code": "ep-oeil-2025-0418",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
-   "ok": false,
-   "status": 500,
+   "checkedAt": "2026-12-15T19:24:50+09:00",
+   "ok": true,
+   "status": 200,
    "new": 0,
-   "note": "HTTP Error 500: ",
-   "failCount": 1,
-   "lastOk": "2026-12-11T06:40:45+09:00"
+   "note": "",
+   "bytes": 131158,
+   "pageHash": "8b01500a0983bd65",
+   "counts": {
+    "links": 112,
+    "lines": 332,
+    "rows": 60
+   },
+   "entries": 48,
+   "failCount": 0,
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "ep-oeil-2026-0211": {
    "code": "ep-oeil-2026-0211",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
-   "ok": false,
-   "status": 500,
+   "checkedAt": "2026-12-15T19:24:50+09:00",
+   "ok": true,
+   "status": 200,
    "new": 0,
-   "note": "HTTP Error 500: ",
-   "failCount": 1,
-   "lastOk": "2026-12-11T06:40:45+09:00"
+   "note": "",
+   "bytes": 141430,
+   "pageHash": "4e6a18b5a662890f",
+   "counts": {
+    "links": 112,
+    "lines": 380,
+    "rows": 62
+   },
+   "entries": 41,
+   "failCount": 0,
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "ep-oeil-2025-0574": {
    "code": "ep-oeil-2025-0574",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
-   "ok": false,
-   "status": 500,
+   "checkedAt": "2026-12-15T19:24:50+09:00",
+   "ok": true,
+   "status": 200,
    "new": 0,
-   "note": "HTTP Error 500: ",
-   "failCount": 1,
-   "lastOk": "2026-12-11T06:40:45+09:00"
+   "note": "",
+   "bytes": 102029,
+   "pageHash": "1ad398b6a61f2bd4",
+   "counts": {
+    "links": 99,
+    "lines": 244,
+    "rows": 38
+   },
+   "entries": 34,
+   "failCount": 0,
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "uk-legislation": {
    "code": "uk-legislation",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
-   "new": 0,
+   "new": 1,
    "note": "",
-   "bytes": 16787,
-   "pageHash": "4d67ae70af341d76",
+   "bytes": 17055,
+   "pageHash": "3554fa196825c9c9",
    "counts": {
-    "links": 32,
-    "lines": 62,
-    "rows": 6
+    "links": 33,
+    "lines": 65,
+    "rows": 7
    },
-   "entries": 31,
+   "entries": 32,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "motir-policy": {
    "code": "motir-policy",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 135433,
-   "pageHash": "b08f2e97ec52b62b",
+   "bytes": 135480,
+   "pageHash": "7e09cb2474a67bb2",
    "counts": {
     "links": 241,
     "lines": 412,
@@ -552,27 +568,27 @@
    },
    "entries": 0,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   },
   "mcee": {
    "code": "mcee",
-   "checkedAt": "2026-12-14T18:00:06+09:00",
+   "checkedAt": "2026-12-15T19:24:50+09:00",
    "ok": true,
    "status": 200,
    "new": 0,
    "note": "",
-   "bytes": 370064,
-   "pageHash": "fdd0b7995f28d158",
+   "bytes": 370708,
+   "pageHash": "bc5ca481adfa0b1e",
    "counts": {
     "links": 279,
-    "lines": 434,
+    "lines": 436,
     "rows": 11
    },
    "entries": 0,
    "failCount": 0,
-   "lastOk": "2026-12-14T18:00:06+09:00"
+   "lastOk": "2026-12-15T19:24:50+09:00"
   }
  },
- "checkedAt": "2026-12-14T18:00:06+09:00",
- "newItems": 5
+ "checkedAt": "2026-12-15T19:24:50+09:00",
+ "newItems": 17
 }

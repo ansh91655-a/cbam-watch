@@ -1,5 +1,5 @@
 {
- "ranAt": "2026-12-14T18:05:04+09:00",
+ "ranAt": "2026-12-15T19:30:37+09:00",
  "since": "2025-01-01",
  "result": {
   "procedures": {
@@ -12,9 +12,14 @@
    },
    "2025/0419(COD)": {
     "title": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
-    "events": 0,
+    "events": 9,
     "status": "Awaiting Parliament's position in 1st reading",
-    "forecasts": [],
+    "forecasts": [
+     {
+      "date": "2027-04-12",
+      "subject": "Indicative plenary sitting date, 1st reading"
+     }
+    ],
     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)"
    },
    "2025/0418(COD)": {
@@ -42,20 +47,10 @@
     "title": "EU Emissions Trading System: heat and fuel benchmark values for 2026–2030",
     "events": 9,
     "status": "Awaiting Parliament's position in 1st reading",
-    "forecasts": [
-     {
-      "date": "2026-12-15",
-      "subject": "Vote in plenary scheduled"
-     }
-    ],
+    "forecasts": [],
     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0211(COD)"
    }
   },
-  "failures": [
-   "2025/0039(COD): 읽지 못함(500 HTTP Error 500: )",
-   "2025/0418(COD): 읽지 못함(500 HTTP Error 500: )",
-   "2025/0574(CNS): 읽지 못함(500 HTTP Error 500: )",
-   "2026/0211(COD): 읽지 못함(500 HTTP Error 500: )"
-  ]
+  "failures": []
  }
 }

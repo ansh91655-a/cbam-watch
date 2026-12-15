@@ -1,6 +1,6 @@
 {
  "source": "uk-govuk",
- "fetchedAt": "2026-12-14T18:05:30+09:00",
+ "fetchedAt": "2026-12-15T19:31:14+09:00",
  "since": "2025-01-01",
  "report": {
   "documents": 19,
@@ -8,11 +8,88 @@
   "changes": 247,
   "failures": [],
   "recent": {
-   "reread": 3,
+   "reread": 8,
    "failures": []
   }
  },
  "entries": [
+  {
+   "date": "2026-12-15",
+   "title": "Keeping records for Carbon Border Adjustment Mechanism (CBAM)",
+   "note": "Information about claiming import-based Carbon Price Relief and how you calculate the gross recognised import-based charge has been added.",
+   "url": "https://www.gov.uk/guidance/keeping-records-for-carbon-border-adjustment-mechanism-cbam",
+   "type": "detailed_guide",
+   "firstPublished": "2026-07-16",
+   "via": "collection",
+   "key": "/guidance/keeping-records-for-carbon-border-adjustment-mechanism-cbam@2026-12-15",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "UK CBAM: Current qualifying carbon pricing schemes",
+   "note": "Page updated to include additional qualifying carbon pricing schemes.",
+   "url": "https://www.gov.uk/government/publications/uk-cbam-current-qualifying-carbon-pricing-schemes",
+   "type": "guidance",
+   "firstPublished": "2026-08-27",
+   "via": "collection",
+   "key": "/government/publications/uk-cbam-current-qualifying-carbon-pricing-schemes@2026-12-15",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Currency exchange rates when claiming Carbon Price Relief on Carbon Border Adjustment Mechanism (CBAM) goods",
+   "note": "First published.",
+   "url": "https://www.gov.uk/government/publications/currency-exchange-rates-when-claiming-carbon-price-relief-on-carbon-border-adjustment-mechanism-cbam-goods",
+   "type": "guidance",
+   "firstPublished": "2026-12-15",
+   "via": "collection",
+   "key": "/government/publications/currency-exchange-rates-when-claiming-carbon-price-relief-on-carbon-border-adjustment-mechanism-cbam-goods@2026-12-15",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Carbon Border Adjustment Mechanism: force of law notices and reference document",
+   "note": "Updates to “The Carbon Border Adjustment Mechanism (Administrative Provisions and Determination of Carbon Price Relief) Force of Law Notice (Draft)” and “Carbon Pricing Verification Form” to reflect the changes introduced in 'The Carbon Border Adjustment Mechanism (Carbon Price Relief and Miscellaneous Amendments) Regulations 2026’.",
+   "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document",
+   "type": "regulation",
+   "firstPublished": "2026-07-13",
+   "via": "collection",
+   "key": "/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document@2026-12-15",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Carbon border adjustment mechanism (CBAM): Policy summary",
+   "note": "Page updated to provide information for calculating Carbon Price Relief following the laying of the 'The Carbon Border Adjustment Mechanism (Carbon Price Relief and Miscellaneous Amendments) Regulations 2026’.",
+   "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary",
+   "type": "policy_paper",
+   "firstPublished": "2026-02-10",
+   "via": "collection",
+   "key": "/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary@2026-12-15",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Claiming Carbon Price Relief for Carbon Border Adjustment Mechanism (CBAM)",
+   "note": "Updates have been made to provide information about checking whether goods have been subject to an import-based charge or a production-based charge, and to confirm that getting a carbon pricing verification form is part of checking whether your goods have been subject to a production-based charge.",
+   "url": "https://www.gov.uk/government/collections/claiming-carbon-price-relief-for-carbon-border-adjustment-mechanism-cbam",
+   "type": "document_collection",
+   "firstPublished": "2026-07-16",
+   "via": "collection",
+   "key": "/government/collections/claiming-carbon-price-relief-for-carbon-border-adjustment-mechanism-cbam@2026-12-15",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Prepare for the Carbon Border Adjustment Mechanism (CBAM)",
+   "note": "Information about exchange rates when claiming Carbon Border Adjustment Mechanism (CBAM) relief has been added to the 'Rates, default values and reliefs' collection.",
+   "url": "https://www.gov.uk/government/collections/carbon-border-adjustment-mechanism",
+   "type": "document_collection",
+   "firstPublished": "2026-02-10",
+   "via": "collection",
+   "key": "/government/collections/carbon-border-adjustment-mechanism@2026-12-15",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
   {
    "date": "2026-12-11",
    "title": "HMRC email updates, videos and webinars for tax agents and advisers",

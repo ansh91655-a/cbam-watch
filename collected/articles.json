@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14T18:03:11+09:00",
+ "checkedAt": "2026-12-15T19:29:40+09:00",
  "sources": [
   "hmrc-cbam",
   "moj",
@@ -30,6 +30,14 @@
    "result": "받음",
    "lines": 24,
    "at": "2026-12-08T06:26:15+09:00"
+  },
+  "7a6227248456": {
+   "source": "hmrc-cbam",
+   "url": "https://www.gov.uk/government/publications/currency-exchange-rates-when-claiming-carbon-price-relief-on-carbon-border-adjustment-mechanism-cbam-goods",
+   "tries": 1,
+   "result": "받음",
+   "lines": 14,
+   "at": "2026-12-15T19:29:40+09:00"
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "code": "hmrc-cbam",
  "baseline": "2026-11-10",
- "checkedAt": "2026-12-14T18:00:06+09:00",
+ "checkedAt": "2026-12-15T19:24:50+09:00",
  "seen": {
   "u:https://www.gov.uk/help/cookies": "2026-11-10",
   "u:https://www.gov.uk/browse/benefits": "2026-11-10",
@@ -113,6 +113,11 @@
   "l:8c279a7c20a09f57": "2026-11-10",
   "u:https://www.gov.uk/government/publications/draft-legislation-exemption-for-eu-eea-and-swiss-origin-goods-from-cbam": "2026-11-24",
   "l:37006de51929e9df": "2026-11-24",
-  "l:e1cb275c64d13797": "2026-11-24"
+  "l:e1cb275c64d13797": "2026-11-24",
+  "u:https://www.gov.uk/government/publications/currency-exchange-rates-when-claiming-carbon-price-relief-on-carbon-border-adjustment-mechanism-cbam-goods": "2026-12-15",
+  "l:813cbb155e3724f0": "2026-12-15",
+  "l:05d5d25eb20d16b1": "2026-12-15",
+  "l:379c73cdfec814bf": "2026-12-15",
+  "l:add60465e2d7a960": "2026-12-15"
  }
 }
