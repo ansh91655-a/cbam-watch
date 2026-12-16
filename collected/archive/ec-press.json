@@ -1,11 +1,11 @@
 {
  "source": "ec-press",
- "fetchedAt": "2026-12-16T00:05:22+09:00",
+ "fetchedAt": "2026-12-16T18:20:21+09:00",
  "since": "2025-01-01",
  "report": {
   "pages": 8,
   "listed": 400,
-  "opened": 0,
+  "opened": 1,
   "kept": 0,
   "failures": [],
   "oldest": "2025-02-18",
@@ -129,6 +129,7 @@
    "MEX/26/2800",
    "MEX/26/2814",
    "MEX/26/2826",
+   "MEX/26/2836",
    "MEX/26/462",
    "QANDA/25/1268",
    "QANDA/25/1688",
