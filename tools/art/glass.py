@@ -1,7 +1,7 @@
-"""유리 면(글래스모피즘) 위에서 글자가 또렷한지 셈한다. 화면의 값(site/css/tokens.css, themes.css)을 읽어 대비를 낸다.
+"""바탕과 판 위에서 글자가 또렷한지 셈한다. 화면의 값(site/css/tokens.css, themes.css)을 읽어 대비를 낸다.
 
-본문 뒤에는 네 귀퉁이에서 번지는 빛(--field)이 깔리고, 판과 카드는 반투명한 면(--pane)이라 그 빛이 비친다.
-브라우저의 자동 검사는 이 빛을 보지 못하므로(바탕색만 본다), 빛이 가장 짙은 곳에서의 대비를 여기에서 직접 셈한다.
+2026-12-16까지는 본문 뒤에 빛의 바탕(--field)을 깔고 판을 반투명하게 두었다(글래스모피즘). 지금은 --field가 none이고
+판이 불투명하지만, 빛의 바탕을 다시 깔거나 판을 반투명하게 바꾸면 같은 셈이 그 대비를 그대로 잰다.
 
     python3 -m tools.art.glass        색 변형마다 가장 낮은 대비를 찍는다
 
@@ -60,6 +60,12 @@ def tokens(variant="navy"):
     if variant != "navy":
         body = THEMES.read_text(encoding="utf-8").split(f'html[data-theme="{variant}"] {{')[1].split("\n}")[0]
         found.update(_declared(body))
+    # 다른 값을 그대로 가리키는 값(var(--surface) 따위)은 가리키는 값으로 푼다
+    for _ in range(4):
+        for name, value in found.items():
+            ref = re.fullmatch(r"var\((--[\w-]+)\)", value)
+            if ref and ref.group(1) in found:
+                found[name] = found[ref.group(1)]
     return found
 
 

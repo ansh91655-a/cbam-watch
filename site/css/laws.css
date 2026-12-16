@@ -4,7 +4,7 @@
 body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner { max-width: min(max(1480px, var(--maxw)), 100%); }
 
 /* 찾기: 큰 검색 칸과 예시 */
-.law-search { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 18px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--pane-2); box-shadow: var(--shadow-1); color: var(--ink-3); }
+.law-search { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--pane-2); box-shadow: var(--shadow-1); color: var(--ink-3); }
 .law-search:focus-within { border-color: var(--brand-bright); }
 .law-search { min-width: 0; }
 .law-search > svg { flex: none; }
@@ -18,9 +18,9 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .find-list { display: grid; gap: 8px; padding: 0; list-style: none; counter-reset: hit; }
 .find-list li { counter-increment: hit; }
 .find-hit { position: relative; display: grid; gap: 2px; padding: 12px 14px 12px 44px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--pane-2); color: var(--ink); text-decoration: none; }
-.find-hit::before { content: counter(hit); position: absolute; left: 12px; top: 12px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-size: 0.78rem; font-weight: 700; }
+.find-hit::before { content: counter(hit); position: absolute; left: 12px; top: 12px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-size: 0.78rem; font-weight: 600; }
 .find-hit:hover { border-color: var(--brand-bright); box-shadow: var(--shadow-1); }
-.find-act { font-size: 0.78rem; font-weight: 600; color: var(--ink-3); }
+.find-act { font-size: 0.78rem; font-weight: 500; color: var(--ink-3); }
 .find-hit strong { font-size: var(--fs-m); line-height: 1.45; }
 .find-snip { font-size: var(--fs-s); line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
 .find-hit mark, .law-row mark { padding: 0 2px; border-radius: 3px; background: var(--accent-soft); color: inherit; }
@@ -44,11 +44,11 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .find-panel .find-examples .chip { padding: 3px 10px; font-size: 0.78rem; }
 .find-panel .find-hit { padding: 10px 10px 10px 38px; }
 .find-panel .find-hit::before { left: 9px; top: 10px; }
-.find-answer { font-size: var(--fs-s); font-weight: 600; color: var(--ink); }
-.find-more { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-s); font-weight: 600; }
+.find-answer { font-size: var(--fs-s); font-weight: 500; color: var(--ink); }
+.find-more { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-s); font-weight: 500; }
 .law-open { display: grid; gap: 8px; padding: 16px 18px; border-radius: var(--radius-l); background: var(--feat-bg); color: var(--on-feat); }
 .law-open p { font-size: var(--fs-s); color: var(--on-feat-2); }
-.law-open a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border: 1px solid var(--glass-line); border-radius: 12px; background: var(--glass); color: var(--on-feat); font-size: var(--fs-s); font-weight: 600; text-decoration: none; }
+.law-open a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border: 1px solid var(--glass-line); border-radius: 12px; background: var(--glass); color: var(--on-feat); font-size: var(--fs-s); font-weight: 500; text-decoration: none; }
 .law-open a:hover { border-color: var(--accent); color: var(--accent); }
 
 /* 법령의 목록 */
@@ -58,7 +58,7 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .law-card h3 a { color: var(--ink); text-decoration: none; }
 .law-card h3 a:hover { color: var(--brand-bright); }
 .law-official { font-size: var(--fs-s); color: var(--ink-3); }
-.law-remark { font-size: var(--fs-s); color: var(--ink-2); font-weight: 600; }
+.law-remark { font-size: var(--fs-s); color: var(--ink-2); font-weight: 500; }
 .law-card .law-remark { font-weight: 400; }
 .law-card .count { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .law-card-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 6px; font-size: var(--fs-s); }
@@ -75,10 +75,10 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .law-toc ul { display: grid; gap: 1px; padding: 0; list-style: none; font-size: var(--fs-s); }
 .law-toc a { display: block; padding: 5px 10px; border-radius: 8px; color: var(--ink-2); line-height: 1.45; text-decoration: none; }
 .law-toc a:hover { background: var(--pane-2); color: var(--ink); }
-.law-toc li[data-kind="division"] a { margin-top: 8px; font-weight: 700; color: var(--ink); }
+.law-toc li[data-kind="division"] a { margin-top: 8px; font-weight: 600; color: var(--ink); }
 .law-toc li[data-kind="front"] a, .law-toc li[data-kind="recitals"] a, .law-toc li[data-kind="closing"] a, .law-toc li[data-kind="notes"] a { color: var(--ink-3); }
 .law-toc li[data-kind="cover"] a { color: var(--ink-3); }
-.law-toc li[data-level="1"] a { margin-top: 6px; font-weight: 700; color: var(--ink); }
+.law-toc li[data-level="1"] a { margin-top: 6px; font-weight: 600; color: var(--ink); }
 .law-toc li[data-level="3"] a { padding-left: 22px; }
 .law-toc li[data-level="4"] a, .law-toc li[data-level="5"] a { padding-left: 34px; }
 .law-toc-en { display: block; font-size: 0.78rem; color: var(--ink-3); }
@@ -96,7 +96,7 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .law-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 4px 14px; margin-bottom: 8px; }
 .law-top .law-head { flex: 1 1 260px; margin-bottom: 0; }
 .law-head-tools { display: inline-flex; align-items: center; gap: 12px; padding-top: 3px; }
-.law-cite-part { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--pane-2); color: var(--ink-2); font-size: 0.78rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.law-cite-part { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--pane-2); color: var(--ink-2); font-size: 0.78rem; font-weight: 500; white-space: nowrap; cursor: pointer; }
 .law-cite-part:hover { border-color: var(--brand-bright); color: var(--brand-bright); }
 .law-cite-part[data-state="done"] { border-color: var(--ok); color: var(--ok); }
 .law-cite-part[data-state="failed"] { border-color: var(--bad); color: var(--bad); }
@@ -121,12 +121,12 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .law-fold-tools { display: flex; justify-content: flex-end; padding: 4px 0 8px; }
 /* 조각에 이어진 것(의무 일정, 소식, 용어). 접어 두고, 펼치면 갈래마다 한 줄씩 보인다 */
 .law-linked { margin-top: 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface-2); font-size: var(--fs-s); }
-.law-linked > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 9px 14px; cursor: pointer; font-weight: 650; color: var(--ink-2); }
+.law-linked > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 9px 14px; cursor: pointer; font-weight: 600; color: var(--ink-2); }
 .law-linked > summary .count { font-weight: 500; }
 .law-linked[open] > summary { border-bottom: 1px solid var(--line-2); }
 .law-linked-row { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 4px 12px; padding: 9px 14px; }
 .law-linked-row + .law-linked-row { border-top: 1px solid var(--line-2); }
-.law-linked-row > b { color: var(--ink-3); font-weight: 650; }
+.law-linked-row > b { color: var(--ink-3); font-weight: 600; }
 .law-linked-row ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .law-linked-row li { display: flex; flex-wrap: wrap; gap: 2px 10px; }
 .law-linked-row time { color: var(--ink-3); font-variant-numeric: tabular-nums; }
@@ -147,11 +147,11 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .law-body .law-row p { max-width: 86ch; }
 @media (max-width: 760px) { .law-body[data-mode="both"] .law-row { grid-template-columns: minmax(0, 1fr); } .law-part { padding-inline: 16px 32px; } .law-cite { right: -28px; } }
 /* 문단의 꼴: 작은 제목, 목록 항목, 그림과 표의 제목, 각주, 수식 */
-.law-row[data-shape="h"] p { font-weight: 700; }
+.law-row[data-shape="h"] p { font-weight: 600; }
 .law-row[data-shape="li"] p, .law-pair[data-shape="li"] p { padding-left: 1.5em; text-indent: -1.5em; }
 .law-row[data-shape="li"][data-depth="2"] p { margin-left: 1.5em; }
 .law-row[data-shape="li"][data-depth="3"] p, .law-row[data-shape="li"][data-depth="4"] p { margin-left: 3em; }
-.law-row[data-shape="caption"] p { font-size: var(--fs-s); font-weight: 600; color: var(--ink-2); }
+.law-row[data-shape="caption"] p { font-size: var(--fs-s); font-weight: 500; color: var(--ink-2); }
 .law-row[data-shape="note"] p, .law-row[data-shape="figure"] p { font-size: var(--fs-s); color: var(--ink-2); }
 .law-row[data-shape="formula"] .law-en { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem; }
 /* 표: 칸마다 원문과 국문을 위아래로 둔다. 넓은 표는 옆으로 민다 */
@@ -159,7 +159,7 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .law-table table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .law-table th, .law-table td { min-width: 6.5em; padding: 6px 9px; border: 1px solid var(--line); vertical-align: top; text-align: left; font-weight: 400; }
 .law-table th { background: var(--bg); }
-.law-table th p { font-weight: 600; }
+.law-table th p { font-weight: 500; }
 .law-pair + .law-pair { margin-top: 6px; }
 .law-pair p { line-height: 1.6; overflow-wrap: anywhere; }
 .law-pair .law-en { font-size: 0.85rem; }
@@ -169,7 +169,7 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .law-figure { padding: 8px 0 2px; border-top: 1px solid var(--line-2); }
 .law-figure summary { display: flex; align-items: baseline; gap: 10px; font-size: var(--fs-s); color: var(--ink-3); cursor: pointer; }
 .law-figure[open] summary { padding-bottom: 6px; }
-.law-fold summary { display: flex; align-items: baseline; gap: 10px; padding: 2px 0 8px; font-weight: 700; cursor: pointer; }
+.law-fold summary { display: flex; align-items: baseline; gap: 10px; padding: 2px 0 8px; font-weight: 600; cursor: pointer; }
 .law-fold:not([open]) summary { padding-bottom: 6px; }
 .law-source { font-size: var(--fs-s); color: var(--ink-3); }
 .find-jump:empty { display: none; }
