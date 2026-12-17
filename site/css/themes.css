@@ -30,11 +30,11 @@ html[data-theme="white"] {
 }
 html[data-theme="white"] .site-nav > a[aria-current="page"]::after { background: var(--brand-bright); }
 html[data-theme="white"] .hero, html[data-theme="white"] .view-head { border-bottom: 1px solid var(--line-2); }
-html[data-theme="white"] .fact { box-shadow: var(--shadow-1); }
-html[data-theme="white"] .fact:hover { background: #ffffff; }
-html[data-theme="white"] .fact .spark { --chart-line: var(--brand-bright); }
-html[data-theme="white"] .fact-value { color: var(--brand); }
-html[data-theme="white"] .fact-note .caveat { color: var(--warn); }
+html[data-theme="white"] .ahead, html[data-theme="white"] .price-chip { box-shadow: var(--shadow-1); }
+html[data-theme="white"] .price-chip:hover { background: #ffffff; }
+html[data-theme="white"] .pc-value b { color: var(--brand); }
+html[data-theme="white"] .ah-card .caveat, html[data-theme="white"] .ah-left { color: var(--warn); }
+html[data-theme="white"] .ah-dot[data-kind="기한"], html[data-theme="white"] .ah-card[data-kind="기한"] .ah-num { color: var(--on-accent); }
 html[data-theme="white"] .btn-ghost { border-color: var(--line); background: #ffffff; color: var(--ink); }
 html[data-theme="white"] .btn-ghost:hover { border-color: var(--brand-bright); background: #ffffff; color: var(--brand-bright); }
 html[data-theme="white"] .feature .btn-ghost { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.08); color: #ffffff; }

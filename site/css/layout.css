@@ -50,13 +50,11 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 /* 첫 화면 큰 머리의 움직임: 글과 수치 칸이 차례로 올라오고 지도의 선이 그려진다.
    본문의 칸들이 화면에 들어올 때 나타나는 것과 그 밖의 움직임은 motion.css에 모아 두었다. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > *, .hero-stats > * { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero-copy > *, .ahead { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .hero-copy > :nth-child(2) { animation-delay: 0.07s; }
   .hero-copy > :nth-child(3) { animation-delay: 0.14s; }
   .hero-copy > :nth-child(4) { animation-delay: 0.21s; }
-  .hero-stats > * { animation-delay: 0.25s; }
-  .hero-stats > :nth-child(2) { animation-delay: 0.32s; }
-  .hero-stats > :nth-child(3) { animation-delay: 0.39s; }
+  .ahead { animation-delay: 0.25s; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 /* 화면 너비 끝까지 가는 면. 본문 폭 안에 있어도 양옆으로 뻗는다. */
@@ -71,14 +69,13 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 .hero-fresh[data-state="stale"]::before, .hero-fresh[data-state="bad"]::before { background: var(--accent); box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.22); }
 .hero h1 { font-size: var(--fs-hero); font-weight: 800; letter-spacing: -0.035em; line-height: 1.16; }
 .hero h1 .hl { background: linear-gradient(90deg, var(--hl-from), var(--hl-to)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
 /* 지도는 오른쪽에 놓고 화면 끝으로 조금 내보낸다. 가장자리는 사방으로 흐리게 지운다(네모난 그림으로 보이지 않게). 그림 안의 것은 map.css */
 .hero-map { position: absolute; z-index: 1; top: 8px; right: -64px; width: min(66%, 708px); aspect-ratio: 1120 / 605; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 91%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 93%, transparent); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 91%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 93%, transparent); mask-composite: intersect; }
-/* 수치 칸 위의 한 줄: 새 소식 한 줄(home.css의 ticker) */
+/* 일정 그림 위의 한 줄: 새 소식 한 줄(home.css의 ticker). 일정 그림(.ahead)은 ahead.css */
 .hero-strip { position: relative; z-index: 2; display: flex; margin-top: -4px; }
-.hero-stats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 900px) {
   .hero-inner { padding-block: 36px 32px; }
   .hero-copy { order: 1; }
@@ -86,8 +83,7 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent); }
   .hero-strip { order: 3; margin-top: 0; }
-  .hero-stats { order: 4; }
-  .hero-stats { grid-template-columns: 1fr; }
+  .ahead { order: 4; }
 }
 
 /* 화면 머리 띠(첫 화면이 아닌 화면). 오른쪽에 점 지도를 옅게 깐다. */

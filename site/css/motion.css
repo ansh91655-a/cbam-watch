@@ -84,7 +84,7 @@
 .rule-card { transition: transform 0.18s, box-shadow 0.18s; }
 .rule-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
 .btn:active, .chip:active, .seg button:active, .an-nav button:active { transform: scale(0.97); }
-.fact:active, .tile:active, .sector:active, .step:active { transform: scale(0.985); }
+.price-chip:active, .ah-card:active, .tile:active, .sector:active, .step:active { transform: scale(0.985); }
 .chipicon { transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1); }
 .tile:hover .chipicon, .side-nav a:hover .chipicon, .step:hover .chipicon { transform: scale(1.08) rotate(-4deg); }
 .date-box { transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1); }

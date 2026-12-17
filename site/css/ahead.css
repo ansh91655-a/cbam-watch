@@ -1,0 +1,63 @@
+/* 첫 화면 큰 머리의 '앞으로 12개월 일정'(js/views/home/ahead.js)과 단추 줄의 지금 인증서 가격(js/views/home/pricechip.js).
+   어두운 면 위의 유리판이다(위쪽 가장자리의 빛과 뒤를 흐리게 하는 것은 glass.css). */
+
+/* 지금 인증서 가격: 단추와 같은 줄에, 단추보다 한 단 큰 칸 */
+.price-chip { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0 12px; padding: 7px 18px 8px; border: 1px solid var(--glass-line); border-radius: 14px; background: var(--glass); color: var(--on-deep); text-decoration: none; transition: background 0.15s, border-color 0.15s, transform 0.15s; }
+.price-chip:hover { border-color: var(--on-deep-2); background: rgba(255, 255, 255, 0.13); transform: translateY(-1px); }
+.pc-label { grid-column: 1 / -1; font-size: 0.74rem; color: var(--on-deep-2); }
+.pc-value b { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.pc-value small { margin-left: 4px; font-size: 0.82rem; font-weight: 600; color: var(--on-deep-2); }
+.pc-note { display: grid; font-size: 0.74rem; line-height: 1.35; color: var(--on-deep-2); }
+.pc-change { color: var(--on-deep); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pc-change[data-dir="up"]::before { content: "▲ "; font-size: 0.66rem; color: var(--accent); }
+.pc-change[data-dir="down"]::before { content: "▼ "; font-size: 0.66rem; color: var(--on-deep-2); }
+
+/* 앞으로 12개월 일정 */
+.ahead { position: relative; z-index: 2; display: grid; gap: 18px; padding: 20px 24px 22px; border: 1px solid var(--glass-line); border-radius: var(--radius-l); background: var(--glass); color: var(--on-deep); }
+.ah-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ah-head h2 { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-m); font-weight: 700; letter-spacing: -0.01em; }
+.ah-head a { font-size: var(--fs-s); color: var(--on-deep-link); }
+
+/* 열두 달의 띠: 달 이름, 그 아래 선 위에 오늘과 번호 점 */
+.ah-bar { display: grid; gap: 8px; padding-top: 14px; }
+.ah-bar:has([data-lift]) .ah-line { margin-top: 26px; }
+.ah-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.ah-months span { position: relative; padding-left: 6px; border-left: 1px solid var(--glass-line); font-size: 0.74rem; color: var(--on-deep-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ah-months span[data-year]::before { content: attr(data-year) "년"; position: absolute; left: 6px; bottom: 100%; white-space: nowrap; font-size: 0.68rem; font-weight: 700; color: var(--on-deep-2); }
+.ah-line { position: relative; height: 30px; margin-top: 2px; }
+.ah-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; background: var(--glass-line); }
+.ah-line { margin-bottom: 14px; }
+.ah-today { position: absolute; top: 100%; transform: translateX(-50%); margin-top: 1px; font-size: 0.66rem; font-weight: 700; line-height: 1.4; color: var(--on-deep); white-space: nowrap; }
+.ah-today::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 2px; height: 24px; margin-left: -1px; border-radius: 1px; background: var(--on-deep); }
+.ah-dot { position: absolute; top: 50%; display: grid; place-items: center; width: 24px; height: 24px; margin: -12px 0 0 -12px; border: 2px solid var(--deep-2); border-radius: 50%; background: var(--map-eu); color: var(--deep-1); font-size: 0.72rem; font-weight: 800; text-decoration: none; font-variant-numeric: tabular-nums; }
+.ah-dot[data-kind="기한"] { background: var(--accent); color: var(--on-accent); }
+.ah-dot[data-lift] { top: calc(50% - 24px); }
+
+/* 번호 칸: 날짜, 남은 날, 이름 */
+.ah-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ah-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 3px 8px; height: 100%; padding: 11px 12px 12px; border: 1px solid var(--glass-line); border-radius: 12px; background: rgba(255, 255, 255, 0.04); color: var(--on-deep); text-decoration: none; transition: background 0.15s, border-color 0.15s; }
+.ah-card:hover { border-color: var(--on-deep-2); background: rgba(255, 255, 255, 0.1); }
+.ah-num { grid-row: 1 / span 3; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--map-eu); color: var(--deep-1); font-size: 0.7rem; font-weight: 800; }
+.ah-card[data-kind="기한"] .ah-num { background: var(--accent); color: var(--on-accent); }
+.ah-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 0.78rem; color: var(--on-deep-2); font-variant-numeric: tabular-nums; }
+.ah-when time { font-weight: 700; color: var(--on-deep); }
+.ah-left { color: var(--accent); font-weight: 600; }
+.ah-card:not([data-kind="기한"]) .ah-left { color: var(--on-deep-2); }
+.ah-name { font-size: var(--fs-s); font-weight: 600; line-height: 1.45; }
+.ah-name .caveat { color: var(--accent); }
+.ah-more { font-size: 0.74rem; color: var(--on-deep-3); }
+.ah-empty { margin: 0; font-size: var(--fs-s); color: var(--on-deep-2); }
+
+@media (max-width: 1100px) { .ah-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .ahead { padding: 16px 16px 18px; }
+  .ah-months span { padding-left: 3px; font-size: 0.62rem; }
+  .ah-months span[data-year]::before { left: 3px; font-size: 0.6rem; }
+  .ah-dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-width: 2px; font-size: 0; }
+  .ah-dot[data-lift] { top: 50%; }
+  .ah-bar:has([data-lift]) .ah-line { margin-top: 2px; }
+  .ah-months span[data-year]::before { content: attr(data-year); }
+  .ah-cards { grid-template-columns: 1fr; }
+  .ah-cards li:nth-child(n+7) { display: none; }
+}
+@media print { .price-chip, .ahead { box-shadow: none; } }
