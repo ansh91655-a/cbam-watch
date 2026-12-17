@@ -53,7 +53,7 @@
   --head-bg: rgba(7, 14, 52, 0.84);
   --head-rest: #060c28;   /* 화면 맨 위에 있을 때의 머리글(비치지 않는다) */
   --head-line: rgba(255, 255, 255, 0.09);
-  --hero-bg: radial-gradient(820px 460px at 14% 92%, rgba(43, 89, 224, 0.5), transparent 64%), radial-gradient(760px 420px at 96% 0%, rgba(0, 51, 153, 0.7), transparent 62%), linear-gradient(180deg, #050b24, #0a1540);
+  --hero-bg: #070e2c;   /* 첫 화면 큰 머리: 빛 번짐 없는 남색 단색(2026-12-17) */
   --band-bg: radial-gradient(640px 260px at 88% 120%, rgba(43, 89, 224, 0.55), transparent 65%), linear-gradient(120deg, #050b24, #0a1540 60%, #0f1f5c);
   --foot-bg: #050b24;
   --feat-bg: linear-gradient(135deg, #0a1540, #11256f);

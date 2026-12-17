@@ -55,3 +55,5 @@
   .map-port { opacity: 1; animation: none; }
   .map-light, .map-home-pulse { display: none; }
 }
+/* 첫 화면 큰 머리에서는 지도 뒤의 빛 번짐을 걷는다(2026-12-17). 화면 머리 띠의 지도는 그대로 */
+.hero .map-glow-in, .hero .map-glow-kr-in { stop-opacity: 0; }

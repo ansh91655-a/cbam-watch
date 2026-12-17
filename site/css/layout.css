@@ -64,11 +64,11 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 .hero { position: relative; background: var(--hero-bg); color: var(--on-deep); overflow: clip; }
 .hero-inner { position: relative; display: grid; gap: 28px; padding-block: 56px 44px; }
 .hero-copy { position: relative; z-index: 2; display: grid; gap: 18px; max-width: 560px; }
-.hero-fresh { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 4px 12px 4px 10px; border: 1px solid var(--glass-line); border-radius: 999px; background: var(--glass); font-size: 0.8rem; color: var(--on-deep-2); font-variant-numeric: tabular-nums; }
-.hero-fresh::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22); }
-.hero-fresh[data-state="stale"]::before, .hero-fresh[data-state="bad"]::before { background: var(--accent); box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.22); }
-.hero h1 { font-size: var(--fs-hero); font-weight: 800; letter-spacing: -0.035em; line-height: 1.16; }
-.hero h1 .hl { background: linear-gradient(90deg, var(--hl-from), var(--hl-to)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-fresh { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 0; font-size: 0.8rem; color: var(--on-deep-3); font-variant-numeric: tabular-nums; }
+.hero-fresh::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+.hero-fresh[data-state="stale"]::before, .hero-fresh[data-state="bad"]::before { background: var(--accent); }
+.hero h1 { font-size: var(--fs-hero); font-weight: 700; letter-spacing: -0.03em; line-height: 1.16; }
+.hero h1 .hl { color: var(--hl-from); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
 /* 지도는 오른쪽에 놓고 화면 끝으로 조금 내보낸다. 가장자리는 사방으로 흐리게 지운다(네모난 그림으로 보이지 않게). 그림 안의 것은 map.css */
 .hero-map { position: absolute; z-index: 1; top: 8px; right: -64px; width: min(66%, 708px); aspect-ratio: 1120 / 605; pointer-events: none;

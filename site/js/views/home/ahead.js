@@ -8,6 +8,7 @@ import { eventId } from "../../ui/monthgrid.js";
 import { timeLine } from "../../ui/yearline.js";
 
 export const LEFT_OUT = ["시행", "행사"];
+const LABELS = 7;   // 이름표는 다가오는 기한부터 일곱 개까지. 나머지 일정은 점으로만 두고 누르면 일정 화면으로 간다
 
 const open = (event) => { location.hash = `#calendar-${String(event.date).slice(0, 4)}.${eventId(event)}`; };
 
@@ -22,6 +23,6 @@ export function ahead(events) {
       h("h2", {}, [icon("calendar", 16), h("span", { text: "앞으로 12개월 일정" })]),
       h("a", { href: `#calendar-${now.slice(0, 4)}`, text: "일정 전체" }),
     ]),
-    timeLine(shown, span, now, open, "입법"),
+    timeLine(shown, span, now, open, "입법", LABELS),
   ]);
 }

@@ -18,7 +18,8 @@ export function yearLine(events, year, todayIso, onPick) {
 }
 
 // span: calendar/span.js의 기간. plain은 범례에서 기본 점(파랑)이 뜻하는 일정의 종류.
-export function timeLine(events, span, todayIso, onPick, plain = "시행, 행사") {
+// most를 주면 이름표를 그만큼까지만 단다(먼저 줄 차례는 byWeight: 다가오는 기한부터). 나머지는 점으로만 남는다.
+export function timeLine(events, span, todayIso, onPick, plain = "시행, 행사", most = Infinity) {
   const place = (value) => span.at(value);
   const inSpan = span.holds(todayIso);
   const mine = events.filter((event) => span.holds(event.date));
@@ -93,6 +94,7 @@ export function timeLine(events, span, todayIso, onPick, plain = "시행, 행사
     const chosen = [];
     let fit = arrange(chosen, width);
     for (const event of byWeight(leads)) {
+      if (chosen.length >= most) break;
       const next = arrange([...chosen, event], width);
       if (!next) continue;
       chosen.push(event);
@@ -115,7 +117,9 @@ export function timeLine(events, span, todayIso, onPick, plain = "시행, 행사
     }));
     const left = leads.length - placed.length;
     hidden.hidden = left === 0;
-    hidden.textContent = left ? `이름표를 놓을 자리가 없는 날 ${left}곳은 점으로만 표시했습니다. ${span.oneYear ? "아래 달력" : "일정 화면"}에 모두 있습니다.` : "";
+    hidden.textContent = !left ? "" : placed.length >= most
+      ? `나머지 ${left}곳은 점으로만 표시했습니다. 점을 누르면 일정 화면에서 볼 수 있습니다.`
+      : `이름표를 놓을 자리가 없는 날 ${left}곳은 점으로만 표시했습니다. ${span.oneYear ? "아래 달력" : "일정 화면"}에 모두 있습니다.`;
     centerToday();
   }
 

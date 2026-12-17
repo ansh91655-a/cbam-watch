@@ -7,7 +7,7 @@ html[data-theme="white"] {
   --head-rest: rgba(255, 255, 255, 0.92);
   --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 32px -18px rgba(13, 27, 84, 0.24);
   --head-line: #e4e9f5;
-  --hero-bg: radial-gradient(820px 460px at 14% 100%, rgba(43, 89, 224, 0.13), transparent 64%), radial-gradient(760px 420px at 96% 0%, rgba(255, 204, 0, 0.17), transparent 62%), linear-gradient(180deg, #ffffff, #f0f4ff);
+  --hero-bg: linear-gradient(180deg, #ffffff, #f4f7ff);
   --band-bg: radial-gradient(640px 260px at 88% 130%, rgba(43, 89, 224, 0.14), transparent 65%), linear-gradient(120deg, #ffffff, #f0f4ff);
   --foot-bg: #ffffff;
   --on-deep: #0b1230;
@@ -30,12 +30,9 @@ html[data-theme="white"] {
 }
 html[data-theme="white"] .site-nav > a[aria-current="page"]::after { background: var(--brand-bright); }
 html[data-theme="white"] .hero, html[data-theme="white"] .view-head { border-bottom: 1px solid var(--line-2); }
-html[data-theme="white"] .ahead, html[data-theme="white"] .price-chip { box-shadow: var(--shadow-1); }
 html[data-theme="white"] .ahead .yl-dot, html[data-theme="white"] .ahead .yl-dot[data-kind="가격"] { border-color: #ffffff; }
 html[data-theme="white"] .ahead .yl-dot[data-kind="가격"] { background: #ffffff; }
 html[data-theme="white"] .ahead .yl-today span { color: #ffffff; }
-html[data-theme="white"] .ah-head h2 .icon { color: var(--brand); }
-html[data-theme="white"] .price-chip:hover { background: #ffffff; }
 html[data-theme="white"] .pc-value b { color: var(--brand); }
 html[data-theme="white"] .ah-card .caveat, html[data-theme="white"] .ah-left { color: var(--warn); }
 html[data-theme="white"] .ah-dot[data-kind="기한"], html[data-theme="white"] .ah-card[data-kind="기한"] .ah-num { color: var(--on-accent); }
@@ -107,3 +104,4 @@ html[data-theme="midnight"] .btn-primary { color: #0b1230; }
 @media (prefers-reduced-transparency: reduce) {
   html, html[data-theme] { --pane: var(--surface); --pane-2: var(--surface); --pane-line: var(--line-2); --frost-bg: var(--surface); --field: none; --head-bg: var(--head-rest); }
 }
+html[data-theme="white"] .ticker-tag { color: var(--brand); }
