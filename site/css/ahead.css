@@ -5,17 +5,17 @@
 .price-chip { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0 12px; margin-left: 10px; padding: 2px 0 2px 20px; border-left: 1px solid var(--glass-line); color: var(--on-deep); text-decoration: none; }
 .price-chip:hover b { text-decoration: underline; text-underline-offset: 4px; }
 .pc-label { grid-column: 1 / -1; font-size: 0.74rem; color: var(--on-deep-2); }
-.pc-value b { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.pc-value small { margin-left: 4px; font-size: 0.82rem; font-weight: 500; color: var(--on-deep-2); }
+.pc-value b { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.pc-value small { margin-left: 4px; font-size: 0.82rem; font-weight: 600; color: var(--on-deep-2); }
 .pc-note { display: grid; font-size: 0.74rem; line-height: 1.35; color: var(--on-deep-2); }
-.pc-change { color: var(--on-deep); font-weight: 500; font-variant-numeric: tabular-nums; }
+.pc-change { color: var(--on-deep); font-weight: 600; font-variant-numeric: tabular-nums; }
 .pc-change[data-dir="up"]::before { content: "▲ "; font-size: 0.66rem; color: var(--accent); }
 .pc-change[data-dir="down"]::before { content: "▼ "; font-size: 0.66rem; color: var(--on-deep-2); }
 
 /* 앞으로 12개월 일정: 판 없이 위쪽 가는 선 하나로 나누고 남색 바탕 위에 바로 그린다. 일정선(calendar.css)의 색을 어두운 면의 값으로 바꾼다 */
 .ahead { position: relative; z-index: 2; display: grid; gap: 4px; padding-top: 28px; border-top: 1px solid var(--glass-line); color: var(--on-deep); }
 .ah-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.ah-head h2 { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-m); font-weight: 600; letter-spacing: -0.01em; }
+.ah-head h2 { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-m); font-weight: 700; letter-spacing: -0.01em; }
 .ah-head h2 .icon { display: none; }
 .ah-head a { font-size: var(--fs-s); color: var(--on-deep-link); }
 .ahead .yearline-card { border: 0; background: none; box-shadow: none; }

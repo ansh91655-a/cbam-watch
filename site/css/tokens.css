@@ -101,10 +101,10 @@
   --gap-6: 40px;
   --gap-7: 64px;
   --maxw: 1160px;
-  --radius: 8px;
-  --radius-l: 16px;
+  --radius: 10px;
+  --radius-l: 18px;
   --radius-pill: 999px;
-  --card-pad: 24px;
+  --card-pad: 22px 24px;
   /* 그림자에는 유리의 위쪽 가장자리에 맺히는 빛(안쪽의 밝은 선)이 함께 든다 */
   --shadow-1: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(13, 27, 84, 0.04), 0 1px 2px rgba(13, 27, 84, 0.05), 0 16px 34px -20px rgba(13, 27, 84, 0.26);
   --shadow-2: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(13, 27, 84, 0.05), 0 2px 6px rgba(13, 27, 84, 0.07), 0 30px 62px -26px rgba(13, 27, 84, 0.38);
