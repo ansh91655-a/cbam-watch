@@ -1,6 +1,6 @@
 {
  "source": "ep-oeil",
- "fetchedAt": "2026-12-16T18:20:01+09:00",
+ "fetchedAt": "2026-12-17T10:33:16+09:00",
  "since": "2025-01-01",
  "report": {
   "procedures": {
@@ -46,8 +46,8 @@
    },
    "2026/0211(COD)": {
     "title": "EU Emissions Trading System: heat and fuel benchmark values for 2026–2030",
-    "events": 9,
-    "status": "Awaiting Parliament's position in 1st reading",
+    "events": 10,
+    "status": "Awaiting Council's 1st reading position",
     "forecasts": [],
     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0211(COD)"
    }
@@ -387,6 +387,15 @@
    "procedureTitle": "Carbon Border Adjustment Mechanism: extension of its scope to downstream goods and anti-circumvention measures",
    "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
    "textPath": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
+  },
+  {
+   "date": "2026-09-15",
+   "event": "Decision by Parliament, 1st reading",
+   "reference": "T10-0420/2026",
+   "procedure": "2026/0211(COD)",
+   "procedureTitle": "EU Emissions Trading System: heat and fuel benchmark values for 2026–2030",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0211(COD)",
+   "textPath": "collected/archive/pages/ep-oeil/2026-0211-COD.txt"
   },
   {
    "date": "2026-09-17",

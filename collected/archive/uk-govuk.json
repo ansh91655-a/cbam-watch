@@ -1,6 +1,6 @@
 {
  "source": "uk-govuk",
- "fetchedAt": "2026-12-16T18:20:25+09:00",
+ "fetchedAt": "2026-12-17T10:33:51+09:00",
  "since": "2025-01-01",
  "report": {
   "documents": 19,
@@ -8,11 +8,22 @@
   "changes": 247,
   "failures": [],
   "recent": {
-   "reread": 2,
+   "reread": 3,
    "failures": []
   }
  },
  "entries": [
+  {
+   "date": "2026-12-16",
+   "title": "Carbon Border Adjustment Mechanism (CBAM) — communications resources",
+   "note": "Page republished to include fully updated communications resources.",
+   "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-cbam-communications-resources",
+   "type": "promotional",
+   "firstPublished": "2026-04-09",
+   "via": "collection",
+   "key": "/government/publications/carbon-border-adjustment-mechanism-cbam-communications-resources@2026-12-16",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
   {
    "date": "2026-12-15",
    "title": "Keeping records for Carbon Border Adjustment Mechanism (CBAM)",
