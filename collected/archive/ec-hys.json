@@ -1,6 +1,6 @@
 {
  "source": "ec-hys",
- "fetchedAt": "2026-12-17T10:33:20+09:00",
+ "fetchedAt": "2026-12-18T08:46:20+09:00",
  "since": "2025-01-01",
  "report": {
   "rows": 15,
@@ -21,23 +21,6 @@
   "remembered": 1
  },
  "entries": [
-  {
-   "id": "16932",
-   "title": "CBAM declarations",
-   "reference": "Ares(2026)1634728",
-   "actType": "REG_IMPL",
-   "statuses": [
-    {
-     "stage": "ISC_WORKFLOW",
-     "feedback": "OPEN",
-     "start": "2026/11/19 16:34:00",
-     "end": "2026/12/17 23:59:59"
-    }
-   ],
-   "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/16932_en",
-   "earlier": [],
-   "textPath": "collected/archive/pages/ec-hys/initiatives.txt"
-  },
   {
    "id": "16933",
    "title": "Rules on the adjustment of CBAM certificates to reflect the EU ETS free allocation",
@@ -103,6 +86,23 @@
     }
    ],
    "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14115_en",
+   "earlier": [],
+   "textPath": "collected/archive/pages/ec-hys/initiatives.txt"
+  },
+  {
+   "id": "16932",
+   "title": "CBAM declarations",
+   "reference": "Ares(2026)1634728",
+   "actType": "REG_IMPL",
+   "statuses": [
+    {
+     "stage": "ISC_WORKFLOW",
+     "feedback": "CLOSED",
+     "start": "2026/11/19 16:34:00",
+     "end": "2026/12/17 23:59:59"
+    }
+   ],
+   "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/16932_en",
    "earlier": [],
    "textPath": "collected/archive/pages/ec-hys/initiatives.txt"
   },

@@ -1,6 +1,6 @@
 {
  "source": "uk-govuk",
- "fetchedAt": "2026-12-17T10:33:51+09:00",
+ "fetchedAt": "2026-12-18T08:46:46+09:00",
  "since": "2025-01-01",
  "report": {
   "documents": 19,
@@ -8,11 +8,44 @@
   "changes": 247,
   "failures": [],
   "recent": {
-   "reread": 3,
+   "reread": 5,
    "failures": []
   }
  },
  "entries": [
+  {
+   "date": "2026-12-17",
+   "title": "Rates for the Carbon Border Adjustment Mechanism (CBAM)",
+   "note": "Information about 'Quarter 1 2027 Exchange rates when claiming Carbon Border Adjustment Mechanism (CBAM) relief' have been added.",
+   "url": "https://www.gov.uk/guidance/rates-for-the-carbon-border-adjustment-mechanism-cbam",
+   "type": "detailed_guide",
+   "firstPublished": "2026-10-16",
+   "via": "collection",
+   "key": "/guidance/rates-for-the-carbon-border-adjustment-mechanism-cbam@2026-12-17",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Illustrative CBAM rates and worked example for Carbon Border Adjustment Mechanism (CBAM)",
+   "note": "Can we go with just the second sentence. “Page updated to remove the illustrative rates and update the worked example following the publication of the actual CBAM rates for Quarter 1 (1 January to 31 March 2027) of 2027.",
+   "url": "https://www.gov.uk/government/publications/illustrative-cbam-rates-and-worked-example-for-carbon-border-adjustment-mechanism-cbam",
+   "type": "guidance",
+   "firstPublished": "2026-10-16",
+   "via": "collection",
+   "key": "/government/publications/illustrative-cbam-rates-and-worked-example-for-carbon-border-adjustment-mechanism-cbam@2026-12-17",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Carbon border adjustment mechanism (CBAM): Policy summary",
+   "note": "Page updated to reflect the publication of actual CBAM rates for Quarter 1 (1 January to 31 March 2027) of 2027.",
+   "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary",
+   "type": "policy_paper",
+   "firstPublished": "2026-02-10",
+   "via": "collection",
+   "key": "/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary@2026-12-17",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
   {
    "date": "2026-12-16",
    "title": "Carbon Border Adjustment Mechanism (CBAM) — communications resources",
