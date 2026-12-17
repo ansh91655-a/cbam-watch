@@ -10,7 +10,7 @@
 .map-kr { stroke: var(--map-kr); stroke-width: 4.8; }
 .map-glow-in { stop-color: var(--map-glow); stop-opacity: 1; }
 .map-glow-out { stop-color: var(--map-glow); stop-opacity: 0; }
-.map-glow-kr-in { stop-color: var(--map-kr); stop-opacity: 0; }
+.map-glow-kr-in { stop-color: var(--map-kr); stop-opacity: 0.2; }
 .map-glow-kr-out { stop-color: var(--map-kr); stop-opacity: 0; }
 
 /* 뱃길: 화면이 열릴 때 부산에서 EU 쪽으로 한 번 그려진다. 가지는 줄기가 갈라지는 곳에 닿을 때 그려지기 시작한다(--at은 줄기에서 그곳까지의 비율) */
@@ -38,7 +38,8 @@
 @keyframes port-in { to { opacity: 1; } }
 .map-home { fill: var(--map-kr); }
 .map-home-ring { fill: none; stroke: var(--map-kr); stroke-width: 1.4; opacity: 0.55; }
-.map-home-pulse { display: none; }
+.map-home-pulse { fill: none; stroke: var(--map-kr); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; opacity: 0; animation: home-pulse 3.2s ease-out 1s infinite; }
+@keyframes home-pulse { 0% { transform: scale(0.5); opacity: 0.85; } 75%, 100% { transform: scale(2.2); opacity: 0; } }
 /* 좁은 화면에서는 그림이 절반쯤으로 줄어든다. 선과 빛이 너무 가늘어지지 않게 굵기를 올린다 */
 @media (max-width: 900px) {
   .map-lane { stroke-width: 3; }

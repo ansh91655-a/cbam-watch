@@ -3,7 +3,7 @@
 .hb-whole-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .hb-whole-toc > ol { display: grid; gap: 14px 28px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); margin: 0; padding: 0; list-style: none; }
 .hb-whole-toc > ol > li { display: grid; gap: 4px; align-content: start; }
-.hb-whole-toc > ol > li > a { display: flex; align-items: baseline; gap: 8px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.hb-whole-toc > ol > li > a { display: flex; align-items: baseline; gap: 8px; font-weight: 700; color: var(--ink); text-decoration: none; }
 .hb-whole-toc > ol > li > a:hover { text-decoration: underline; }
 .hb-whole-toc .hb-toc-no { min-width: 1.4em; color: var(--ink-3); font-variant-numeric: tabular-nums; text-align: right; }
 .hb-whole-toc ul { display: grid; gap: 2px; margin: 0; padding: 0 0 0 calc(1.4em + 8px); list-style: none; font-size: var(--fs-s); }

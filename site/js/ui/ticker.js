@@ -1,5 +1,5 @@
-// 새 소식 한 줄. 가장 최근의 소식 제목 하나를 보여 준다(첫 화면의 큰 머리).
-// 2026-12-16부터 제목을 돌려 가며 바꾸지 않는다(LINES = 1). 둘 이상으로 올리면 예전처럼 차례로 바뀐다.
+// 새 소식 한 줄. 가장 최근의 소식 제목 몇 개를 한 줄에 하나씩 차례로 보여 준다(첫 화면의 큰 머리).
+// 가리키거나 초점을 두면 멈추고, 탭이 가려져 있으면 넘기지 않는다. 움직임 줄이기를 켠 사람에게는 첫 줄만 보여 준다.
 // 보이는 줄만 초점을 받고 읽힌다. 같은 소식은 아래의 '최근 소식'에도 모두 있다.
 import { h } from "./dom.js";
 import { day } from "./format.js";
@@ -7,7 +7,7 @@ import { hasPage } from "./itemlink.js";
 import { moving } from "./motion.js";
 
 const EVERY_MS = 4200;
-const LINES = 1;
+const LINES = 5;
 
 function line(item, index) {
   const when = item.published || item.listed;
