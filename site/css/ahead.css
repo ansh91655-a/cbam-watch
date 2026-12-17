@@ -12,13 +12,26 @@
 .pc-change[data-dir="up"]::before { content: "▲ "; font-size: 0.66rem; color: var(--accent); }
 .pc-change[data-dir="down"]::before { content: "▼ "; font-size: 0.66rem; color: var(--on-deep-2); }
 
-/* 앞으로 12개월 일정: 흰 판 위의 일정선 */
-.ahead { position: relative; z-index: 2; display: grid; gap: 4px; padding-top: 18px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-2); }
+/* 앞으로 12개월 일정: 가격 칸, 새 소식 한 줄과 같은 어두운 면 위의 유리판. 일정선(calendar.css)의 색을 어두운 면의 값으로 바꾼다 */
+.ahead { position: relative; z-index: 2; display: grid; gap: 4px; padding-top: 18px; border: 1px solid var(--glass-line); border-radius: var(--radius-l); background: var(--glass); color: var(--on-deep); }
 .ah-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 32px; }
 .ah-head h2 { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-m); font-weight: 700; letter-spacing: -0.01em; }
-.ah-head h2 .icon { color: var(--brand); }
-.ah-head a { font-size: var(--fs-s); color: var(--link); }
+.ah-head h2 .icon { color: var(--accent); }
+.ah-head a { font-size: var(--fs-s); color: var(--on-deep-link); }
 .ahead .yearline-card { border: 0; background: none; box-shadow: none; }
 .ahead .yearline { margin-top: 14px; }
+.ahead .yl-label { background: none; }
+.ahead .yl-label .d, .ahead .yl-legend, .ahead .yearline-card > .count { color: var(--on-deep-2); }
+.ahead .yl-label .t { color: var(--on-deep); }
+.ahead .yl-label:hover .t { color: var(--on-deep-link); }
+.ahead .yl-stem { background: var(--glass-line); }
+.ahead .yl-line { background: var(--glass-line); }
+.ahead .yl-done { background: var(--map-eu); }
+.ahead .yl-dot { border-color: var(--deep-2); background: var(--map-eu); box-shadow: 0 0 0 1px var(--map-eu); }
+.ahead .yl-dot[data-kind="기한"] { background: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.ahead .yl-dot[data-kind="가격"] { background: var(--deep-2); }
+.ahead .yl-today { background: var(--on-deep); }
+.ahead .yl-today span { background: var(--on-deep); color: var(--deep-1); }
+.ahead .yl-months span { border-left-color: var(--glass-line); color: var(--on-deep-3); white-space: nowrap; }
+.ahead .yl-months span:nth-child(3n + 1) { border-left-color: var(--on-deep-3); }
 @media (max-width: 900px) { .ah-head { padding: 0 20px; } }
-.ahead .yl-months span { white-space: nowrap; }

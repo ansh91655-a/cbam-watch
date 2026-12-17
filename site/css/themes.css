@@ -31,6 +31,10 @@ html[data-theme="white"] {
 html[data-theme="white"] .site-nav > a[aria-current="page"]::after { background: var(--brand-bright); }
 html[data-theme="white"] .hero, html[data-theme="white"] .view-head { border-bottom: 1px solid var(--line-2); }
 html[data-theme="white"] .ahead, html[data-theme="white"] .price-chip { box-shadow: var(--shadow-1); }
+html[data-theme="white"] .ahead .yl-dot, html[data-theme="white"] .ahead .yl-dot[data-kind="가격"] { border-color: #ffffff; }
+html[data-theme="white"] .ahead .yl-dot[data-kind="가격"] { background: #ffffff; }
+html[data-theme="white"] .ahead .yl-today span { color: #ffffff; }
+html[data-theme="white"] .ah-head h2 .icon { color: var(--brand); }
 html[data-theme="white"] .price-chip:hover { background: #ffffff; }
 html[data-theme="white"] .pc-value b { color: var(--brand); }
 html[data-theme="white"] .ah-card .caveat, html[data-theme="white"] .ah-left { color: var(--warn); }
