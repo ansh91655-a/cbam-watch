@@ -14,19 +14,19 @@ body {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-h1, h2, h3 { margin: 0; font-weight: 750; letter-spacing: -0.022em; line-height: 1.3; text-wrap: balance; }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.022em; line-height: 1.3; text-wrap: balance; }
 /* 가운뎃점으로 이어진 낱말은 줄이 바뀌어도 갈라지지 않는다(ui/dom.js의 unsplit) */
 .nb { white-space: nowrap; }
-h1 { font-size: var(--fs-2xl); font-weight: 800; }
+h1 { font-size: var(--fs-2xl); font-weight: 600; }
 h2 { font-size: var(--fs-xl); }
-h3 { font-size: var(--fs-l); font-weight: 700; }
+h3 { font-size: var(--fs-l); font-weight: 600; }
 p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-strong { font-weight: 700; }
+strong { font-weight: 600; }
 time, .num { font-variant-numeric: tabular-nums; }
 :focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; border-radius: 4px; }
 .skip { position: absolute; left: -9999px; }

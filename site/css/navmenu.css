@@ -10,7 +10,7 @@
 @media (max-width: 1000px) { .all-menu { order: 2; } }
 @media (max-width: 560px) { .all-menu { margin-left: -26px; margin-right: -9px; } }
 @media (min-width: 1500px) {
-  .all-menu { display: inline-flex; align-items: center; gap: 8px; width: auto; height: 38px; margin-left: -16px; padding: 0 16px 0 12px; border: 1px solid var(--glass-line); border-radius: var(--radius-pill); background: var(--glass); font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+  .all-menu { display: inline-flex; align-items: center; gap: 8px; width: auto; height: 38px; margin-left: -16px; padding: 0 16px 0 12px; border: 1px solid var(--glass-line); border-radius: var(--radius); background: var(--glass); font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
   .all-menu:hover { border-color: var(--on-deep-3); }
   .all-menu span { display: inline; }
 }
@@ -35,7 +35,7 @@
   .nav-list[data-cols="2"] { grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 5), auto); grid-auto-columns: minmax(0, 1fr); column-gap: 6px; }
   .nav-drop a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 10px; min-width: 176px; padding: 7px 14px 7px 8px; border-radius: 12px; color: var(--ink); font-size: 0.92rem; font-weight: 500; line-height: 1.4; text-decoration: none; white-space: nowrap; }
   .nav-drop a:hover { background: var(--surface-2); }
-  .nav-drop a[aria-current="page"] { color: var(--brand); font-weight: 700; }
+  .nav-drop a[aria-current="page"] { color: var(--brand); font-weight: 600; }
   .nav-drop .chipicon { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 9px; }
   .nav-drop a > .nav-name:last-child { grid-row: 1 / span 2; }  /* 설명이 없는 줄은 이름을 아이콘의 가운데에 맞춘다 */
   .nav-about { grid-column: 2; font-size: 0.78rem; font-weight: 400; color: var(--ink-3); white-space: normal; max-width: 30ch; }
