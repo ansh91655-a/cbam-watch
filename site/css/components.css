@@ -58,8 +58,11 @@ a.m-topic:hover { text-decoration: underline; }
    thumb-shot: 원문 화면을 창처럼 얹는다(오른쪽과 아래로 넘친다). 법령 PDF의 첫 장은 종이처럼 살짝 기울여 얹는다.
    thumb-art: 주제 아이콘을 크게 깔고 종류와 출처 이름을 적는다. */
 .thumb { position: relative; display: block; flex: none; width: 208px; aspect-ratio: 16 / 10; overflow: hidden; isolation: isolate; border-radius: 14px; color: #fff; text-decoration: none;
-  background: var(--feat-bg);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+.thumb::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 1.2px 1.2px, rgb(255 255 255 / 0.22) 1.1px, transparent 1.7px) 0 0 / 11px 11px; -webkit-mask-image: linear-gradient(215deg, #000 0%, transparent 62%); mask-image: linear-gradient(215deg, #000 0%, transparent 62%); }
+  background:
+    radial-gradient(110% 95% at 100% 0%, color-mix(in srgb, var(--t, var(--brand-bright)) 62%, #2a3a80) 0%, transparent 62%),
+    linear-gradient(150deg, color-mix(in srgb, var(--t, var(--brand-bright)) 66%, #0b1437), color-mix(in srgb, var(--t, var(--brand-bright)) 30%, #050b24));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 1px 2px rgb(10 20 60 / 0.12); }
 .thumb-frame { position: absolute; left: 17px; top: 17px; width: 99%; overflow: hidden; border-radius: 9px 0 0 0; background: #fff; box-shadow: 0 16px 34px -10px rgb(2 6 23 / 0.62), 0 0 0 1px rgb(2 6 23 / 0.14); transform-origin: 0 0; }
 .thumb-frame img { display: block; width: 100%; height: auto; }
 .thumb-bar { display: flex; align-items: center; gap: 4px; height: 16px; padding: 0 9px; border-bottom: 1px solid #dde3ef; background: #edf0f7; }

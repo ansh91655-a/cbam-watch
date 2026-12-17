@@ -10,7 +10,7 @@
 .site-head { position: sticky; top: 0; z-index: 30; color: var(--on-deep); border-bottom: 1px solid var(--head-line); }
 /* 머리글의 유리 면은 뒤에 깐 한 겹에 둔다. 머리글 자체가 뒤를 흐리게 하면, 그 안에서 펼쳐지는 목록은 본문을 흐리게 하지 못한다(브라우저가 안쪽의 흐림을 바깥 것 안에 가둔다).
    화면 맨 위에 있을 때는 제 빛깔 그대로 두고(뒤가 본문의 밝은 바탕이라 비치면 빛깔이 바랜다), 내려가기 시작하면 유리가 된다 */
-.site-head::before { content: ""; position: absolute; inset: 0 0 -1px; z-index: -1; background: var(--head-bg); }
+.site-head::before { content: ""; position: absolute; inset: 0 0 -1px; z-index: -1; background: var(--head-bg); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
 html:not([data-scrolled]) .site-head::before { background: var(--head-rest, var(--head-bg)); }
 .head-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--on-deep); text-decoration: none; }
@@ -111,6 +111,7 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 @media (min-width: 960px) { .with-side { grid-template-columns: 236px minmax(0, 1fr); align-items: start; } .with-side > .side { position: sticky; top: 88px; } }
 /* 짙은 띠 안에 내용을 두는 자리(첫 화면의 품목별 가이던스) */
 .showcase { position: relative; background: var(--band-bg); color: var(--on-deep); overflow: clip; }
+.showcase::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--glass-line) 1px, transparent 1.5px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 55%); mask-image: linear-gradient(180deg, #000, transparent 55%); opacity: 0.5; pointer-events: none; }
 .showcase-inner { position: relative; display: grid; gap: var(--gap-4); max-width: var(--maxw); margin-inline: auto; padding: 60px 20px 68px; }
 .showcase .sec-head a { color: var(--on-deep-link); }
 .showcase .sec-lead { color: var(--on-deep-2); }
