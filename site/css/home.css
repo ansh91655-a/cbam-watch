@@ -1,20 +1,9 @@
 /* 첫 화면에서만 쓰는 것: 큰 머리의 수치 유리판, 칸 배치, 가장 중요한 소식, 주제 타일, 품목별 가이던스, 다가오는 일정, 주간 요약 */
 
-/* 첫 화면 큰 머리의 수치 유리판 */
-.fact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 2px 14px; padding: 18px 22px 20px; border: 1px solid var(--glass-line); border-radius: var(--radius-l); background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--on-deep); text-decoration: none; transition: background 0.15s, transform 0.15s; }
-.fact:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-2px); }
-.fact-label { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: var(--fs-s); color: var(--on-deep-2); }
-.fact-value { font-size: 2.1rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
-.fact-value small { margin-left: 5px; font-size: 1rem; font-weight: 600; color: var(--on-deep-2); letter-spacing: 0; }
-.fact-note { grid-column: 1 / -1; font-size: var(--fs-s); color: var(--on-deep-2); }
-.fact-note .caveat { color: var(--accent); }
-.fact .spark { align-self: center; --chart-line: var(--accent); }
-.fact .spark .dot { stroke: var(--spark-ring, #0a1540); }
-
 /* 새 소식 한 줄: 가장 최근 소식의 제목이 한 줄씩 아래에서 올라와 바뀐다(js/ui/ticker.js) */
-.ticker { display: flex; align-items: center; gap: 12px; flex: 1 1 320px; min-width: 0; max-width: 580px; height: 40px; padding: 0 16px 0 6px; border: 1px solid var(--glass-line); border-radius: var(--radius-pill); background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: var(--fs-s); }
-.ticker-tag { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 3px 11px 3px 10px; border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); font-size: 0.76rem; font-weight: 800; line-height: 1.5; }
-.ticker-tag i { position: relative; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ticker { display: flex; align-items: center; gap: 12px; flex: 1 1 320px; min-width: 0; max-width: 620px; height: 28px; font-size: var(--fs-s); }
+.ticker-tag { flex: none; color: var(--accent); font-size: var(--fs-s); font-weight: 600; }
+.ticker-tag i { display: none; }
 .ticker-view { position: relative; flex: 1; min-width: 0; height: 100%; overflow: hidden; }
 .ticker-line { position: absolute; inset: 0; display: flex; align-items: center; gap: 10px; color: var(--on-deep); text-decoration: none; opacity: 0; visibility: hidden; transform: translateY(100%); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s, visibility 0s 0.5s; }
 .ticker-line[data-on] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }

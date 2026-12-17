@@ -1,9 +1,10 @@
-// 연간 일정선. 한 해를 왼쪽 1월 1일에서 오른쪽 12월 31일까지 한 줄로 그리고, 일정을 날짜 자리에 점으로 찍는다.
+// 일정선. 한 기간(일정 화면은 달력상 한 해, 첫 화면은 이번 달부터 열두 달. calendar/span.js)을 한 줄로 그리고, 일정을 날짜 자리에 점으로 찍는다.
 // 이름표는 선 위에 겹치지 않게 단을 나눠 놓는다. 자리가 없는 일정은 점만 찍고 아래 달력에서 보게 한다.
 // 자리가 모자랄 때는 기한과 다가오는 일정에 이름표를 먼저 준다.
 import { caveatMark, splitCaveat } from "./caveat.js";
 import { fill, h, moreHint } from "./dom.js";
 import { koreanDate } from "./format.js";
+import { yearSpan } from "../calendar/span.js";
 
 const LABEL_WIDTH = 164;
 const LABEL_GAP = 14;
@@ -11,17 +12,20 @@ const LANE_HEIGHT = 62;
 const MAX_LANES = 5;   // 연말처럼 일정이 몰린 곳에서 다가오는 일정이 이름 없이 남지 않게 다섯 단까지 쌓는다(쓰는 만큼만 높아진다)
 const WEIGHT = { "기한": 3, "시행": 2, "행사": 1, "가격": 0 };   // 같은 날의 일정 가운데 이름표에 적을 것을 고르는 무게
 
-function place(year, value) {
-  const [y, m, d] = String(value).split("-").map(Number);
-  const start = Date.UTC(year, 0, 1);
-  return (Date.UTC(y, (m || 1) - 1, d || 1) - start) / (Date.UTC(year + 1, 0, 1) - start);
+// 달력상 한 해의 일정선(일정 화면)
+export function yearLine(events, year, todayIso, onPick) {
+  return timeLine(events, yearSpan(year), todayIso, onPick);
 }
 
-export function yearLine(events, year, todayIso, onPick) {
-  const mine = events.filter((event) => String(event.date).startsWith(`${year}-`));
+// span: calendar/span.js의 기간. plain은 범례에서 기본 점(파랑)이 뜻하는 일정의 종류.
+// most를 주면 이름표를 그만큼까지만 단다(먼저 줄 차례는 byWeight: 다가오는 기한부터). 나머지는 점으로만 남는다.
+export function timeLine(events, span, todayIso, onPick, plain = "시행, 행사", most = Infinity) {
+  const place = (value) => span.at(value);
+  const inSpan = span.holds(todayIso);
+  const mine = events.filter((event) => span.holds(event.date));
   const labels = h("div", { class: "yl-labels" });
   const track = h("div", { class: "yl-track" }, h("div", { class: "yl-line" }));
-  const months = h("div", { class: "yl-months", "aria-hidden": "true" }, Array.from({ length: 12 }, (_, index) => h("span", { text: `${index + 1}월` })));
+  const months = h("div", { class: "yl-months", "aria-hidden": "true" }, span.months.map((one, index) => h("span", { text: !span.oneYear && (index === 0 || one.month === 1) ? `${one.year}년 ${one.month}월` : `${one.month}월` })));
   const root = h("div", { class: "yearline" }, [labels, track, months]);
   const hidden = h("p", { class: "count", hidden: true });
   const wrap = moreHint(h("div", { class: "yearline-wrap" }));  // 좁은 화면에서 옆으로 밀 때, 가려진 쪽 끝을 흐리게 한다
@@ -29,23 +33,23 @@ export function yearLine(events, year, todayIso, onPick) {
 
   // 좁은 화면에서는 한 해가 다 보이지 않아 옆으로 민다. 처음에 오늘이 가운데에 오게 밀어 둔다(한 번만).
   function centerToday() {
-    if (centered || !todayIso.startsWith(`${year}-`)) return;
+    if (centered || !inSpan) return;
     const over = wrap.scrollWidth - wrap.clientWidth;
     if (over <= 0) return;
     centered = true;
-    wrap.scrollLeft = Math.max(0, Math.min(over, root.offsetLeft + place(year, todayIso) * root.clientWidth - wrap.clientWidth / 2));
+    wrap.scrollLeft = Math.max(0, Math.min(over, root.offsetLeft + place(todayIso) * root.clientWidth - wrap.clientWidth / 2));
   }
 
-  if (todayIso.startsWith(`${year}-`)) {
-    const at = place(year, todayIso) * 100;
+  if (inSpan) {
+    const at = place(todayIso) * 100;
     track.append(h("div", { class: "yl-done", style: `width:${at}%` }), h("div", { class: "yl-today", style: `left:${at}%`, title: `오늘 ${koreanDate(todayIso, false)}` }));
-  } else if (todayIso > `${year}-12-31`) {
+  } else if (todayIso > span.last) {
     track.append(h("div", { class: "yl-done", style: "width:100%" }));
   }
   for (const event of mine) {
     const monthOnly = String(event.date).length === 7;
     track.append(h("button", {
-      class: "yl-dot", type: "button", style: `left:${place(year, event.date) * 100}%`, "data-kind": event.kind || null, "data-month": monthOnly ? "true" : null,
+      class: "yl-dot", type: "button", style: `left:${place(event.date) * 100}%`, "data-kind": event.kind || null, "data-month": monthOnly ? "true" : null,
       "aria-label": `${koreanDate(event.date)} ${event.title}`, title: `${koreanDate(event.date, false)} ${event.title}`, onclick: () => onPick(event),
     }));
   }
@@ -56,7 +60,7 @@ export function yearLine(events, year, todayIso, onPick) {
     const lanes = [];
     const placed = [];
     for (const event of [...chosen].sort((a, b) => String(b.date).localeCompare(String(a.date)))) {
-      const center = place(year, event.date) * width;
+      const center = place(event.date) * width;
       const flipped = center + LABEL_WIDTH > width;
       const left = flipped ? center - LABEL_WIDTH : center;
       let lane = 0;
@@ -90,6 +94,7 @@ export function yearLine(events, year, todayIso, onPick) {
     const chosen = [];
     let fit = arrange(chosen, width);
     for (const event of byWeight(leads)) {
+      if (chosen.length >= most) break;
       const next = arrange([...chosen, event], width);
       if (!next) continue;
       chosen.push(event);
@@ -112,17 +117,19 @@ export function yearLine(events, year, todayIso, onPick) {
     }));
     const left = leads.length - placed.length;
     hidden.hidden = left === 0;
-    hidden.textContent = left ? `이름표를 놓을 자리가 없는 날 ${left}곳은 점으로만 표시했습니다. 아래 달력에 모두 있습니다.` : "";
+    hidden.textContent = !left ? "" : placed.length >= most
+      ? `나머지 ${left}곳은 점으로만 표시했습니다. 점을 누르면 일정 화면에서 볼 수 있습니다.`
+      : `이름표를 놓을 자리가 없는 날 ${left}곳은 점으로만 표시했습니다. ${span.oneYear ? "아래 달력" : "일정 화면"}에 모두 있습니다.`;
     centerToday();
   }
 
   new ResizeObserver(layout).observe(root);
   const legend = h("div", { class: "yl-legend", "aria-hidden": "true" }, [
-    h("span", {}, [h("i", { class: "yl-dot" }), "시행, 행사"]),
+    h("span", {}, [h("i", { class: "yl-dot" }), plain]),
     h("span", {}, [h("i", { class: "yl-dot", "data-kind": "기한" }), "기한"]),
     h("span", {}, [h("i", { class: "yl-dot", "data-kind": "가격" }), "가격 게시"]),
     h("span", {}, [h("i", { class: "yl-dot", "data-month": "true" }), "달만 정해진 일정"]),
-    todayIso.startsWith(`${year}-`) ? h("span", { text: `세로선은 오늘(${koreanDate(todayIso, false)})` }) : null,
+    inSpan ? h("span", { text: `세로선은 오늘(${koreanDate(todayIso, false)})` }) : null,
   ]);
   // 옆으로 미는 것은 일정선뿐이다. 범례와 안내 글은 밀리지 않게 그 밖에 둔다.
   wrap.append(root);
