@@ -1,4 +1,4 @@
-"""바탕과 판의 값이 글자를 가리지 않는지: 바탕과 판 위에서의 대비(tools/art/glass.py), 꾸밈 파일의 짜임(유리 면을 걷은 뒤)."""
+"""유리 면(글래스모피즘)의 값이 글자를 가리지 않는지: 빛의 바탕과 반투명한 면 위에서의 대비(tools/art/glass.py), 꾸밈 파일의 짜임."""
 import pathlib
 import re
 import unittest
@@ -62,7 +62,7 @@ class ReadableTest(unittest.TestCase):
 
 
 class SheetsTest(unittest.TestCase):
-    """꾸밈 파일의 짜임: 판과 뜨는 면이 불투명하고, 뒤를 흐리게 하는 면이 없다."""
+    """꾸밈 파일의 짜임: 유리 면의 값이 한곳에 있고, 뒤를 흐리게 하지 못하는 브라우저에서는 불투명한 면이 된다."""
 
     @classmethod
     def setUpClass(cls):
@@ -77,25 +77,34 @@ class SheetsTest(unittest.TestCase):
         self.assertEqual(sheets[-1], "themes.css")
         self.assertIn("map.css", sheets)
 
-    def test_the_surfaces_are_opaque_and_the_backdrop_is_plain(self):
-        # 2026-12-16에 유리 면과 빛의 바탕을 걷었다. 판, 흐린 면, 머리글은 모두 불투명하다
+    def test_every_variant_has_its_own_glass_values(self):
         for variant in glass.VARIANTS:
             values = glass.tokens(variant)
-            self.assertEqual(values["--field"], "none", variant)
-            for name in ("--pane", "--pane-2", "--frost-bg", "--head-bg", "--head-rest"):
-                self.assertEqual(glass.color(values[name])[3], 1.0, f"{variant}: {name}")
+            for name in ("--pane", "--pane-2", "--pane-line", "--frost-bg", "--frost", "--field", "--head-bg", "--head-rest", "--glass-shine"):
+                self.assertTrue(values.get(name), f"{variant}: {name}")
+            self.assertEqual(len(glass.lights(values["--field"])), 4, variant)
+        dark = glass.tokens("midnight")
+        self.assertNotEqual(dark["--pane"], glass.tokens("navy")["--pane"])     # 어두운 변형은 어두운 유리를 쓴다
 
-    def test_no_surface_blurs_what_is_behind_it(self):
-        for path in pathlib.Path("site/css").glob("*.css"):
-            text = path.read_text(encoding="utf-8")
-            # 뜨는 창의 뒤를 어둡게 하는 것(::backdrop)만 남는다
-            rest = re.sub(r"::backdrop \{[^}]*\}", "", text)
-            self.assertNotIn("backdrop-filter", rest, path.name)
-
-    def test_floating_surfaces_use_the_opaque_frost_background(self):
+    def test_without_blur_the_floating_surfaces_are_opaque(self):
+        plain, blurred = self.sheet.split("@supports", 1)
+        names = re.search(r"\n([^\n{]+)\{ background: var\(--surface\); \}", plain).group(1)
+        self.assertIn(names.strip(), blurred)                                    # 같은 것들이 흐리게 할 수 있을 때만 반투명해진다
+        self.assertIn("backdrop-filter: var(--frost)", blurred)
         for name in (".sheet", ".pdf-bar", ".nav-drop", ".gloss-tip", ".an-nav"):
-            self.assertIn(name, self.sheet)
-        self.assertIn("background: var(--frost-bg)", self.sheet)
+            self.assertIn(name, names)
+
+    def test_reduced_transparency_turns_the_glass_off(self):
+        block = self.themes.split("@media (prefers-reduced-transparency: reduce)")[1]
+        for piece in ("--pane: var(--surface)", "--frost-bg: var(--surface)", "--field: none"):
+            self.assertIn(piece, block)
+
+    def test_the_header_blurs_on_a_layer_of_its_own(self):
+        # 머리글 자체가 뒤를 흐리게 하면 그 안에서 펼쳐지는 목록이 본문을 흐리게 하지 못한다
+        layout = pathlib.Path("site/css/layout.css").read_text(encoding="utf-8")
+        own = re.search(r"\n\.site-head \{([^}]*)\}", layout).group(1)
+        self.assertNotIn("backdrop-filter", own)
+        self.assertIn("backdrop-filter", re.search(r"\n\.site-head::before \{([^}]*)\}", layout).group(1))
 
 
 if __name__ == "__main__":

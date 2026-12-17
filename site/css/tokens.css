@@ -2,23 +2,30 @@
    기본은 '네이비': EU 엠블럼의 파랑(#003399)과 노랑(#FFCC00)을 중심에 두고, 머리 쪽은 짙은 남색, 본문은 밝은 바탕. */
 :root {
   color-scheme: light;
-  --bg: #f5f6f9;
+  --bg: #f4f6fb;
   --surface: #ffffff;
-  --surface-2: #eff1f6;
-  /* 판과 카드는 불투명한 면에 가는 테두리를 둔다. --pane은 판과 카드, --pane-2는 그 안의 작은 칸과 단추·입력 칸,
-     --pane-line은 그 테두리. 뒤로 내용이 지나가는 면(붙어 있는 도구 줄, 펼침 목록, 작은 창)도 불투명한 --frost-bg를 쓴다.
-     (2026-12-16: 반투명 유리 면과 네 귀퉁이의 빛 바탕을 걷었다. 이름은 다른 파일이 그대로 쓰도록 남겨 둔다) */
-  --pane: var(--surface);
-  --pane-2: var(--surface);
-  --pane-line: rgba(11, 18, 48, 0.09);
-  --frost-bg: var(--surface);
-  --frost: none;
-  --field: none;
+  --surface-2: #eef2fa;
+  /* 유리 면(글래스모피즘). 본문 뒤에는 빛의 바탕(--field)을 깔고, 판과 카드는 반투명한 면에 밝은 테두리를 둔다.
+     --pane은 판과 카드, --pane-2는 그 안의 작은 칸과 단추·입력 칸(더 불투명하다), --pane-line은 유리의 밝은 테두리.
+     뒤로 내용이 지나가는 면(붙어 있는 도구 줄, 펼침 목록, 작은 창)은 --frost-bg에 --frost로 뒤를 흐리게 한다(glass.css).
+     불투명해야 하는 것(선을 가리는 점, 빛깔을 섞는 바탕)은 그대로 --surface를 쓴다. */
+  --pane: rgba(255, 255, 255, 0.6);
+  --pane-2: rgba(255, 255, 255, 0.82);
+  --pane-line: rgba(255, 255, 255, 0.92);
+  --frost-bg: rgba(246, 249, 255, 0.86);   /* 뒤로 짙은 남색 면이 지나가도 흐린 글자(--ink-3)가 4.5:1을 넘는 가장 옅은 값 */
+  --frost: saturate(180%) blur(18px);
+  /* 빛의 바탕: 네 귀퉁이에서 번지는 빛(왼쪽 위 파랑, 오른쪽 위 노랑, 오른쪽 아래 하늘빛, 왼쪽 아래 보라). 크기는 화면에 견주어 정한다.
+     빛이 짙을수록 그 위의 글자가 덜 또렷해지므로, 가장 흐린 글자(--ink-3)도 어디서나 4.5:1을 넘는 세기까지만 쓴다 */
+  --field:
+    radial-gradient(64vw 72vh at 3% 0%, rgba(43, 89, 224, 0.16), transparent 70%),
+    radial-gradient(50vw 60vh at 100% 4%, rgba(255, 204, 0, 0.17), transparent 68%),
+    radial-gradient(64vw 74vh at 96% 100%, rgba(40, 140, 255, 0.2), transparent 70%),
+    radial-gradient(52vw 62vh at 4% 100%, rgba(122, 72, 214, 0.11), transparent 68%);
   --ink: #0b1230;
   --ink-2: #3f486a;
-  --ink-3: #525c7e;   /* 바탕(--bg)과 판(--surface) 위에서 대비 4.5:1을 넘는 값(tests/test_glass.py가 셈한다) */
-  --line: #d9dde8;
-  --line-2: #e9ecf3;
+  --ink-3: #525c7e;   /* 빛의 바탕(--field)이 가장 짙은 곳에서도 대비 4.5:1을 넘는 값(tests/test_glass.py가 셈한다) */
+  --line: #d8deee;
+  --line-2: #e8ecf6;
   --brand: #003399;
   --brand-strong: #00267a;
   --brand-bright: #2b59e0;
@@ -40,16 +47,16 @@
   --on-deep: #ffffff;
   --on-deep-2: #c9d3f5;
   --on-deep-3: #9aa9da;
-  --glass: rgba(255, 255, 255, 0.06);   /* 어두운 면 위의 칸(첫 화면의 수치 칸, 새 소식 한 줄, 부문별 카드) */
-  --glass-line: rgba(255, 255, 255, 0.12);
-  --glass-shine: none;
-  --head-bg: #060c28;
+  --glass: rgba(255, 255, 255, 0.075);
+  --glass-line: rgba(255, 255, 255, 0.17);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 18px 40px -26px rgba(0, 0, 0, 0.7);   /* 어두운 면 위의 유리판: 위쪽 가장자리의 빛과 그림자 */
+  --head-bg: rgba(7, 14, 52, 0.84);
   --head-rest: #060c28;   /* 화면 맨 위에 있을 때의 머리글(비치지 않는다) */
   --head-line: rgba(255, 255, 255, 0.09);
-  --hero-bg: #070e2c;
-  --band-bg: #070e2c;
+  --hero-bg: #070e2c;   /* 첫 화면 큰 머리: 빛 번짐 없는 남색 단색(2026-12-17) */
+  --band-bg: radial-gradient(640px 260px at 88% 120%, rgba(43, 89, 224, 0.55), transparent 65%), linear-gradient(120deg, #050b24, #0a1540 60%, #0f1f5c);
   --foot-bg: #050b24;
-  --feat-bg: #0b1640;
+  --feat-bg: linear-gradient(135deg, #0a1540, #11256f);
   --on-feat: #ffffff;
   --on-feat-2: #c9d3f5;
   --on-feat-3: #9aa9da;
@@ -63,7 +70,7 @@
   --map-arc-from: #ffcc00;
   --map-lane-mid: #ffe394;
   --map-arc-to: #d6e2ff;
-  --map-glow: transparent;
+  --map-glow: rgba(72, 120, 255, 0.5);
   --map-light: #fff6cf;
   --map-port: #ffffff;
 
@@ -98,9 +105,9 @@
   --radius-l: 16px;
   --radius-pill: 999px;
   --card-pad: 24px;
-  /* 그림자는 작고 중립적으로. 판의 경계는 테두리가 맡는다 */
-  --shadow-1: 0 1px 2px rgba(11, 18, 48, 0.04);
-  --shadow-2: 0 2px 4px rgba(11, 18, 48, 0.05), 0 12px 24px -16px rgba(11, 18, 48, 0.18);
+  /* 그림자에는 유리의 위쪽 가장자리에 맺히는 빛(안쪽의 밝은 선)이 함께 든다 */
+  --shadow-1: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(13, 27, 84, 0.04), 0 1px 2px rgba(13, 27, 84, 0.05), 0 16px 34px -20px rgba(13, 27, 84, 0.26);
+  --shadow-2: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(13, 27, 84, 0.05), 0 2px 6px rgba(13, 27, 84, 0.07), 0 30px 62px -26px rgba(13, 27, 84, 0.38);
 
   --chart-line: #2a5bd7;
   --chart-line-2: #cf6327;  /* 선이 둘인 그림의 둘째 선. 첫째 선과의 짝을 색 검사로 확인했다(밝은 바탕) */
