@@ -1,0 +1,26 @@
+{
+ "kind": "daily",
+ "date": "2026-12-18",
+ "writtenAt": "2026-12-18T10:06:01+09:00",
+ "status": "문제",
+ "problems": [
+  "출처 carbonchain: 12회 연속 읽지 못함(HTTP Error 404: Not Found)",
+  "출처 dehst: 19회 연속 읽지 못함(HTTP Error 403: Forbidden)",
+  "출처 kosmes-esg: 5회 연속 읽지 못함(URLError: <urlopen error timed out>)",
+  "규제 기록의 변화 9건이 3일 넘게 반영되지 않음(의회 절차의 사건: 2026/0211(COD) 2026-09-15 Decision by Parliament, 1st reading)",
+  "등록부 안내서 번역이 2026-12-08 뒤로 늘지 않음(남은 문단 1개)",
+  "번역: 검사에 거듭 걸려 싣지 못한 문단 1개: ddb06107a822(국문으로 옮기지 않음)"
+ ],
+ "runProblems": 2,
+ "holds": [],
+ "counts": {
+  "published": 4,
+  "total": 343,
+  "retryHolds": 1
+ },
+ "handbookToReview": [
+  "해설서: 규제 'CBAM 하류제품 확대·우회방지 개정안'이(가) 해설서를 맞춰 본 뒤에 달라짐(연혁이 14줄에서 15줄로 달라짐). 이 규제를 가리키는 절을 다시 볼 것: scope.goods-cn, ahead.review",
+  "해설서: 규제 'EU 배출권거래제 개정안(무상할당 폐지 속도 조정)'이(가) 해설서를 맞춰 본 뒤에 달라짐(연혁이 6줄에서 8줄로 달라짐). 이 규제를 가리키는 절을 다시 볼 것: certificates.factor, ahead.phase-out",
+  "해설서: 규제 '영국 CBAM'이(가) 해설서를 맞춰 본 뒤에 달라짐(연혁이 10줄에서 11줄로 달라짐). 이 규제를 가리키는 절을 다시 볼 것: uk.overview, uk.pending"
+ ]
+}
