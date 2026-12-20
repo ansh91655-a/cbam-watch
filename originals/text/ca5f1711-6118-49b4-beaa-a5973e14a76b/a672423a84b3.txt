@@ -1,0 +1,1429 @@
+User manual for the operator’s emissions report template
+
+Version 18.12.2026 – V1.0 of the template
+
+Contents
+Introduction ............................................................................................................. 3
+Overview of the template .......................................................................................... 4
+1)
+
+Installation-level data (A, B and C) .................................................................. 7
+
+2)
+
+Construction of production processes (D and E) .............................................. 7
+
+3)
+
+Identiﬁcation of connected installations (F) ..................................................... 9
+
+4)
+
+Calculation of heat and electricity consumed per production process (G and H)
+10
+
+5)
+
+Calculation of emissions per production process and per good (I, J and K) ....... 11
+
+6)
+
+Guidance sheets (L and M) ........................................................................... 17
+
+7)
+
+Summary emissions report (Summary_1 to Summary_4) ................................ 17
+
+8)
+
+CP Interface ................................................................................................ 18
+
+Frequently Asked Questions ................................................................................... 19
+Annex A - Acronyms ................................................................................................ 23
+Annex B – Process groups ....................................................................................... 25
+
+Introduction
+This document accompanies the publication of the operator’s emissions report template
+under the Carbon Border Adjustment Mechanism (CBAM). It is intended to facilitate the
+use of the template, and destined in particular to operators of third country installations,
+but will also be of use for veriﬁers.
+In the case where authorised declarants want to report embedded emissions using
+actual values, they need to receive veriﬁed emissions data from the operators of third
+country installations they are supplying from.
+Operators are the persons who have direct access to information on the emissions of
+their installations. They are responsible for monitoring and reporting the embedded
+emissions of CBAM goods which they have produced and for communicating this
+information to the authorised CBAM declarant. This means that operators are required to
+design and implement a monitoring plan, prepare an operator’s emissions report using
+the template provided by the Commission in the CBAM website, and, where the
+embedded emissions of electricity are calculated based on actual emissions, also a
+declarant-speciﬁc addendum. if the authorised CBAM declarant opts to use actual
+values.
+The methodology rules to calculate and report embedded emissions are deﬁned in
+Implementing Regulation (EU) 2025/25471, referred to here as the ‘Methodology Act’.
+Guidance on CBAM implementation for installation operators outside the EU is provided
+on the Commission’s website2 and complements this user manual, including sectorspeciﬁc guidance with worked examples.
+Submitting an operator’s emissions report is mandatory in accordance with Article 10 of
+the Methodology Act.
+The operator’s emissions report template is intended to facilitate the communication of
+embedded emissions data from operators of installations to veriﬁers and to authorised
+CBAM declarants.
+When the Excel template provided by the Commission is used, this will also
+automatically generate the “summary emissions report” (SER) laid out in section 1.2 of
+Annex IV to the Methodology Act, as well as a Carbon Price (CP) Interface sheet. The latter
+is generated automatically to enable the deduction of carbon price paid in third
+countries.
+The full template, including also the SER sheets and the CP Interface sheet, will be called
+here “full emissions report” (FER).
+
+1
+2
+
+http://data.europa.eu/eli/reg_impl/2025/2547/oj
+CBAM legislation and guidance - Taxation and Customs Union
+
+Please note that it is the full responsibility of the user of this ﬁle (i.e. the operator of an
+installation or any other person using this ﬁle) to ensure that accurate data are reported.
+Once the emissions report is fully prepared using the Excel template provided by the
+Commission, there are two reporting routes:
+-
+
+-
+
+If the operator is registered in the CBAM registry: they must then upload the FER in
+the CBAM Registry, and send it via the CBAM Registry for veriﬁcation to the veriﬁer
+whose service were engaged for by the operator. The veriﬁer then completes the
+veriﬁcation via the registry and creates a downloadable PDF version of the
+veriﬁcation report.
+If the operator is not registered in the CBAM registry: after the veriﬁcation is
+complete, the operator will ask the veriﬁer to provide them with a downloadable
+authenticated version of the veriﬁcation report that he has created using the
+CBAM Registry. Then the operator will be able to share this document, along with
+the full emissions report to authorised CBAM declarants. The authorised CBAM
+declarant will then need to upload both the authenticated veriﬁcation report and
+the FER in the CBAM Registry when preparing the CBAM declaration. Therefore, if
+an operator is not registered in the CBAM Registry, they will have to disclose the
+complete emissions report data to the authorised CBAM declarant.
+
+Overview of the template
+An overview of the ﬁle in graphical form is shown in Figure 1. The template is compatible
+with MS Excel 2021 and later.
+
+Figure 1: Overview of sheets forming the Full Emissions Report template (omitting sheets
+that contain only guidance text)
+
+B
+
+A
+Installation
+information
+
+C
+Installation level
+emissions
+
+Installation level
+energy balance &
+MP summary
+
+E Production process construction
+
+D CN Code selector
+
+steps:
+List of process groups  select
+1.
+Bubbles or multifunctional
+processes
+Final list (incl. Functional unit)
+2.
+
+ Products and
+precursors
+
+F
+Connected
+Installations list
+
+G
+
+I
+
+Heat sources &
+averaging
+
+H
+
+Core production
+process inputs
+1.
+Attributed
+emissions
+2.
+Definition of
+goods
+3.
+Amounts of
+each good
+
+CP Interface
+Data enabling
+calculation of
+Carbon price paid in
+third countries
+
+Electricity sources
+& averaging
+
+J
+
+ALL Precursors
+list by inst. and
+years
+
+Summary
+Emissions
+Report
+
+K
+Weigthed avg.
+Precursor list
+
+The overall approach to ﬁlling the template is to go “from start to end” through all
+sheets, in the order displayed (A to K). Only in a few cases it will be necessary to go back
+to an earlier sheet.
+How to use the template
+Due to the size/complexity of the template, it is not possible to edit it in the web browser
+or on mobile devices. The desktop app must be used.
+With this speciﬁc template, Excel often gives an error message stating that a circular
+reference has been detected in one or more formulae. If this happens, iterative
+calculation must be activated under "Options / Formulas / enable iterative calculation"
+(Proposed parameters are “maximum change: 0,001” and “maximum iterations: 100”).
+All mandatory cells (dark yellow) need to be ﬁlled for the template to work. This is
+also necessary for it to be correctly uploaded in the CBAM Registry.
+Colour codes and fonts:
+Black bold text:
+Smaller italic text:
+
+red text
+n.a.
+
+This is text describing the input required.
+This text gives further explanations.
+Yellow fields indicate mandatory inputs for the calculation of
+embedded emissions and for other information required.
+Light yellow fields indicate that an input is optional.
+Green fields show automatically calculated results.
+Red text indicates error messages. Where inputs in yellow fields turn
+red, no input is expected in this field, and the data should be deleted.
+White fields with grey text indicate that an input in another field
+makes the input here irrelevant.
+Light grey areas are dedicated for navigation and hyperlinks.
+
+Additionally, there are colour indicators in some sheets (usually in column B, except in
+sheet I_Processes&Products, where they are found in column C) indicating the following:
+White indicates that data entry is not required here, based on entries
+in another field making inputs here irrelevant (see 'shaded fields'
+above).
+Red colour indicates data inputs are required but the relevant cells
+are empty or filled incorrectly.
+Green colour indicates data inputs are required and cells have been
+filled correctly.
+
+This template has been locked against data entry except for yellow ﬁelds. However, for
+transparency reasons, no password has been set. This allows for complete viewing of all
+formulae. When using this ﬁle for data entry, it is recommended to keep the protection in
+force. The sheets should only be unprotected for checking the validity of formulae. It is
+recommended to do this in a separate ﬁle.
+Detailed guidance is compiled in sheet M_FurtherGuidance. Throughout the template
+there are hyperlinks which help you jump to the appropriate section of that sheet. It is
+furthermore recommended to read at least the introduction in that sheet which explains
+the sequence of entries to comply with the CBAM Methodology.
+Please note that the template needs to be ﬁlled in English and that only the following
+characters can be used: 0 1 2 3 4 5 6 7 8 9 a b c d e f g h I j k l m n o p q r s t u v w x y z A
+BCDEFGHIJKLMNOPQRSTUVWXYZ.\-'"&
+
+Why names matter
+For the selection of several data types (e.g. connected installations, production
+processes, products, precursors) unique names are generated by the template which
+ensure that drop-down lists in later sheets refer to exactly this unique item. Therefore,
+operators should carefully plan their data entries. If e.g. names of production processes
+are changed in an earlier sheet, data entries in a later sheet may not refer anymore to a
+valid process name. In that case the operator has to examine any error messages
+provided by the template to identify those problems.
+
+Built-in limits
+Please note that the template contains certain built-in limits:
+-
+
+20 production processes (sheet E)
+100 goods produced in each production process (sheet I)
+500 goods per installation
+200 precursors produced in the installation (sheet J)
+300 other precursors (purchased precursors and stocks) (sheet J)
+200 aggregated precursors (sheet K)
+
+1) Installation-level data (A, B and C)
+Sheet A_InstData: Installation information: In this sheet, the operator enters the core
+identifying information: Reporting year, identiﬁer of operator, installation and veriﬁer, as
+well as some key indicators regarding heat, zero-rated fuels, CO2 capture and storage,
+electricity consumed and produced for import, etc.
+Sheet B_EmInst: Installation-level emissions: Here, the installation’s direct emissions
+are reported, like in the transitional period. This means that, in the case of calculationbased approaches (section a), for each source stream, activity data and calculation
+factors are entered; or in case of measurement-based approaches (section c), the
+emissions per emission source.
+For PFC emissions reporting a dedicated section is provided (see section b).
+Note: Transfer of CO2 out of the installation for the purpose of CCU/CCS can be reported
+here by entering a negative Flue gas ﬂow rate (column Z).
+This sheet is not directly linked with formulae to the calculation of speciﬁc embedded
+emissions. However, it is mandatory to ﬁll it to generate the summary of the monitoring
+plan. It is also meant to be used for plausibility checking of emissions by the operator and
+for consistency checks by the veriﬁer.
+If non-CBAM goods are produced within the installation, their emissions should be
+reported in this sheet.
+Sheet C_Emissions&Energy: Installation-level energy balance: This sheet
+summarises the inputs of the previous sheet (B_EmInst). Furthermore, it presents a
+complete balance of emissions and energy ﬂows at installation level, incl. from
+processes producing non-CBAM goods (sections 1, 2 and 3). Therefore, the operator has
+to enter manually information on non-CBAM processes carried out at the installation.
+Section 4 presents the summary of the monitoring plan as outlined in Annex IV to the
+Methodology Act.
+
+2) Construction of production processes (D and E)
+Sheet D_CN_selector: CN code selector: Here, the operator needs to specify for each
+CN/TARIC3 code whether this good is (a) “produced within the installation”, (b) “used as
+precursor in the installation”, or (c) “purchased for use as precursor”. Products that are
+immediately used in the installation (even if under a “bubble approach”) must be
+identiﬁed as “produced in the installation” as well as “used as precursor”.
+This sheet then tells the operator for each CN/TARIC code selected:
+
+3
+
+Throughout the template, only 8-digit CN codes are used, with exception of calcined clay,
+white/other incl. grey cement clinker, and white/other incl. grey hydraulic cements, for which the 10-digit
+TARIC codes are used.
+
+-
+
+what default production process grouping (see the explanation for sheet E and
+section 4.3.1 of Guidance No. 3 for further explanation) would be possible;
+whether indirect emissions, N2O or PFC emissions are relevant;
+which functional unit applies.
+
+Because the full list of CN codes is very long: by default, only 62 lines are visible, while
+full display of all CN codes shows 635 rows. For displaying more CN codes, the user must
+click on the small “+” sign on the left side of the sheet, or on the “–“ sign to hide rows.4
+The sheet is concluded by a short overview of summary data, e.g. how many CN codes
+were selected, and for how many CN codes indirect, N2O and PFC emissions are relevant
+at the installation.
+
+Sheet E_ProcessConstruction: Production process construction: According to Article
+4 of the Methodology Act, the basis to identify production processes is: one CN code for
+one production process. CN codes with the same functional unit can also be combined
+together into one production process. This grouping is even mandatory in certain cases
+(see section A.4 of Annex II to the Methodology Act). A list of recommended grouping is
+available in Annex B. Furthermore, a single production process applying the “bubble
+approach” may be used where precursors are produced and immediately used in the
+installation.
+The template is built to let the operator choose between using a simple default approach
+with the recommended grouping, or using the ﬂexibility given by these rules.
+Table 1: Suggestions for production processes, multifunctional processes and bubbles
+presents the recommended production processes (see Annex B) and the list of all CN
+codes included per process for each process.
+For each production process, the operator has to identify the production route(s) applied
+at the installation. This production route is to be selected the most appropriately as
+follows:
+-
+
+-
+
+-
+
+Using the production routes listed in the Methodology Act for the relevant aggregated
+goods category.
+If there is no production route listed for the relevant aggregated goods category, then
+the operator should enter “generic route”.
+If the technology used is not explicitly mentioned in the Methodology Act, operators
+may enter their production route using free text.
+
+It is followed by the question to the operator if this recommended (=default) grouping
+should be used as a whole. If the operator inputs “false” (does not accept the default
+
+4
+
+For hiding all detailed rows, the user can click on the “1” in the small box on the left upper corner
+of the sheet, and for showing all, a click on the “2” box can be used. This means that grouping levels 1 or 2
+are used for display, respectively.
+
+recommended grouping), the following two tables need to be ﬁlled, (and the deﬁnition of
+the production route is to be done in table 2, while table 1 can be left empty).
+Table 2: Creation of production processes, multifunctional processes and bubbles is
+automatically ﬁlled if the operator agrees with the recommended grouping. If the
+operator does not want to follow the recommended grouping, he has to list and deﬁne
+the names of the production processes of its installation. Production processes may
+either be one of the recommended (default) processes with pre-ﬁlled name, or a userdeﬁned production process. Where the operator wants to establish a “bubble approach”
+process, a user-deﬁned production process has to be used. As described for Table 1, the
+production route must be deﬁned. Because user-deﬁned processes are possible, this
+requires ﬁrst a selection of the relevant aggregated goods category (AGC), before the
+production route(s) can be entered.
+Table 3: Assigning CN Codes to production processes is automatically ﬁlled if the
+operator agrees with the recommended grouping. For each CN code, this table speciﬁes
+the process to which it should belong. For every CN code not already covered by a
+recommended grouping accepted by the operator, the operator has to specify which
+user-deﬁned production process it should belong to. Where the operator has used
+recommended (default) processes, they are automatically displayed for the respective
+CN code but can be overruled by manual input of another process name.
+Note that here all CN codes are displayed for which the operator has speciﬁed in sheet
+D_CN_selector that the CN code is produced in the installation, even if “under a bubble
+approach”. This is required for transparency, i.e. for understanding the way how the
+bubble approach is deﬁned.
+At the bottom of the sheet, the operator ﬁnds a summary of inputs and error messages,
+e.g. specifying if CN codes are not yet assigned to production processes.
+
+3) Identiﬁcation of connected installations (F)
+Sheet F_ConnectedInstallations: List of connected installations: In order to be able in
+later sheets to deﬁne from where precursors, heat or electricity have been received, the
+operator must list here all such installations with their registry ID, country, etc.
+Installations that deliver or receive waste gases to or from the operator’s own installation,
+as well as for captured CO2 also need to be identiﬁed here, where relevant.
+Note: In order to be able to identify the origin of precursors for which default values are
+used, the operator must deﬁne at least one “unknown” installation for each relevant
+country of origin. Operators should also deﬁne an unknown installation in an unknown
+country, for completely precursors with unidentiﬁed installation and unidentiﬁed country
+of origin.
+The operator’s own installation is also listed automatically for completeness.
+
+4) Calculation of heat and electricity consumed per production
+process (G and H)
+Sheet G_HeatEF: Heat sources and averaging: This sheet is a tool for deﬁning the
+emissions of measurable heat used in production processes, if they are not included in
+the directly attributable emissions from a speciﬁc production process5 . This means this
+sheet is relevant for heat that is either:
+o produced centrally at the installation (e.g. in a CHP plant serving several
+production processes),
+o produced from a speciﬁc production process inside the installation and
+retrieved for use elsewhere,
+o or received from other installations. For heat imported from other
+installations, only installations identiﬁed in sheet F_ConnectInst as
+connected installations that deliver heat can be selected.
+Note that in this sheet also amounts of heat exported from the installation (e.g. to district
+heating or to other industrial installations) must be identiﬁed for completing the heat
+balance in sheet C.
+For calculating the emission factor of a mixture of different heat sources, this sheet
+applies a similar logic as in sheets H and I:
+In Table 1: all heat sources are listed, with their emission factor6; In that table also the
+quantity of heat (in TJ) imported/ generated or exported from the installation into external
+installations needs to be entered.
+After that table, the operator has to specify if a simple weighted average should be
+calculated across all heat sources and production processes (default approach). If the
+operator disagrees, the operator has the possibility to calculate an emission factor
+separately for each production process in which the heat from the different heat sources
+is used.
+For Table 2: there are two ways to ﬁll it: (a) if the operator uses the default approach (one
+emission factor for all processes), the operator only has to ﬁll line 0, i.e. the quantity of
+heat used in each production process. (b) Otherwise, the operator must ﬁll several rows:
+For each heat source (row), the operator has to deﬁne for each production process
+(column), how much heat (in TJ) is consumed.
+Connection to sheet I_Processes&Products: The resulting heat inputs and emission
+factors for each production process as displayed under the second table are
+automatically used in sheet I_Processes&Products. The quantities of heat exported from
+
+5
+
+That is to say included in the parameter DirEm* in Equation 55 (section A.3 of Annex III to the
+Methodology Act).
+6
+When „default“ is selected for the emission factor, a standard value based on natural gas with 90%
+efficiency is applied (62,3 tCO2/TJ).
+
+each process are speciﬁed by the operator in the ﬁrst table here, and the data are
+automatically used in sheet I_Processes&Products.
+The data are also used in the heat balance in section 3 of sheet C.
+Sheet H_ElectrEF: electricity sources and averaging: This sheet works exactly like the
+previous one, but instead of heat, the electricity balance for the installation and the
+production processes is calculated, in order to retrieve values for indirect emissions.
+This sheet only needs to be ﬁlled if indirect emissions are relevant at the installation, or if
+electricity is exported from production processes and therefore reducing the attributed
+emissions of the process, and the embedded emissions of the produced goods. For this
+purpose, the related information has to be entered in this sheet, as it is automatically
+transferred into sheet I_Processes&Products.
+If this installation produces “electricity as a CBAM good”, a different approach is
+required: In this case, electricity is not entered as “exported from a production process”
+in sheet H, but rather as the good resulting from a production process. Therefore,
+“electricity” (CN code 2716 00 00) has to be selected in sheet D, and the produced
+electricity must be quantiﬁed in the list of goods of the related production process. Then
+the speciﬁc embedded emissions per MWh are displayed and transferred into the sheet
+Summary_4_goods. When the installation produces electricity as a good, line 1 in section
+2 is automatically ﬁlled, for the case where some of the electricity produced intended for
+imports into the EU is used as indirect emissions for other good produced within the
+installation. Otherwise, sheet H is not relevant for electricity as a good.
+For iron and steel goods, indirect emissions are only relevant for agglomerated iron ores
+(CN code 2601 12 00). Therefore, only electricity consumed in the production process of
+that CN code are to be reported in sheet H.
+The data are also used in the heat balance in section 3 of sheet C.
+
+5) Calculation of emissions per production process and per good (I,
+J and K)
+Sheet I_Processes&Products: This is one of the most important sheets. It serves two
+purposes:
+For each of the 20 production processes for which the template provides space for input,
+the attributed direct emissions are calculated using Equation 557:
+𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝑚𝑚𝐷𝐷𝐷𝐷𝐷𝐷 = 𝐷𝐷𝐷𝐷𝐷𝐷𝐷𝐷𝑚𝑚∗ + 𝐸𝐸𝑚𝑚𝐻𝐻,𝑖𝑖𝑖𝑖𝑖𝑖 − 𝐸𝐸𝑚𝑚𝐻𝐻,𝑒𝑒𝑒𝑒𝑒𝑒 + 𝑊𝑊𝐺𝐺𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐,𝑖𝑖𝑖𝑖𝑖𝑖 − 𝑊𝑊𝐺𝐺𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐,𝑒𝑒𝑒𝑒𝑒𝑒 − 𝐸𝐸𝑚𝑚𝑒𝑒𝑒𝑒,𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑝
+
+Where DirEm* and the two WG variables (if applicable) have to be entered by the
+operator. In contrast to the approach in the transitional phase’s communication
+template, here the EmH and Emel terms are taken automatically from sheets G_HeatEF
+
+7
+
+Section A.3, Annex III to the Methodology Act.
+
+and H_ElectrEF respectively. Where relevant, indirect emissions 𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝑚𝑚𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖 are also
+calculated automatically based on sheet H_ElectrEF.
+The second purpose is to provide information of all products that are outputs from each
+production process, i.e. to “deﬁne” the products. The operator has to select all the CN
+codes which, according to entries in sheet E_ProcessConstruction, are produced in this
+production process. This means that:
+
+-
+
+-
+
+-
+
+Goods which are only produced as intermediates (i.e. as precursors for other goods
+in a “bubble approach”) must be selected and deﬁned here too, with column O
+(“Product kept within bubble?”) being selected as TRUE. They are essential for correct
+calculation of SEFA for the ﬁnal products.
+The same CN code can be selected more than once. This is necessary e.g. for deﬁning
+different ranges of composition for fertilisers and cements.
+For each produced good, the following entries are required:
+o CN code;
+o Optional: A product name assigned by the operator. This can be e.g. the
+name/product code under which it is sold to clients for easier identiﬁcation
+by the authorised declarant who uses the summary emissions report when
+ﬁlling the CBAM declaration.
+o Only if applicable (i.e. if a choice is possible): The CBAM benchmark
+category8 (i.e. the operator deﬁnes here, whether e.g. a steel product has
+been produced via the EAF/scrap route or via the BF/BOF route).
+o Mandatory: The quantity of the good produced. Where the functional unit
+is different to the “tonne of good”, the operator may either enter the tonnes
+produced or the quantity of functional units produced (e.g. the kilograms
+of Nitrogen contained in the speciﬁc fertiliser). If the operator enters both
+numbers, there will be an error message.
+o In any case where the functional unit is not the tonnes of good, the operator
+has to specify the content of functional units per tonne of good.
+
+After these inputs, some calculated results are displayed (see below). Thereafter, again
+inputs are needed, but only if relevant for the speciﬁc good. These are the sector-speciﬁc
+parameters listed in section 2 of Annex IV to the Methodology Act, e.g. the reducing agent
+and the content of alloying elements in case of steel, the content of different nitrogen
+types in fertilisers, etc.
+Important note on results displayed in this sheet:
+After entering the data for calculating AttrEm (see above), there is a second grey block
+(indexed by letters (h) to (m)) which is meant to display all the calculation results for the
+production process (averaged SEEdir, SEEindir, and SEFA, as data per tonne of good, and if
+
+8
+
+Deﬁned as the CBAM Benchmark indicator in Implementing Regulation (EU) 2025/2620.
+
+applicable, as data per functional unit). These data are presented in two blocks,
+consistent with the CBAM Methodology:
+Firstly, SEE and SEFA are displayed only for the production process as such. If the
+process refers to simple goods (i.e. if no precursors are used), this is identical already to
+the ﬁnal SEE and SEFA values.
+Secondly, similar data are displayed for the complete complex good, i.e. including the
+embedded emissions or embedded free allocation of the precursors used, in accordance
+with e.g. equation 62:
+𝑛𝑛
+
+𝑆𝑆𝑆𝑆𝑆𝑆𝑔𝑔 = aeg + �(𝑚𝑚𝑖𝑖 ∙ 𝑆𝑆𝑆𝑆𝐸𝐸𝑖𝑖 )
+𝑖𝑖=1
+
+Important: These values including precursors can only be calculated after ﬁlling
+sheets J_Precursors and K_PrecursorAveraging! Therefore, please ﬁrst ﬁll the said
+sheets, and then return for checking the results in sheet I_Processes&Products.
+This is because products of the installation can be themselves precursors of other goods
+produced. Therefore, ﬁrst the products must be deﬁned before they can be introduced
+into the calculation as precursors.
+Note in number of products: Like in sheet D_CN_selector, the grouping feature is used
+for limiting the number of visible lines. Per default, only the ﬁrst ten rows are displayed
+for each production process, as this is sufficient for many installations. However, the
+total number of products per process for which data can be entered is 100 goods
+produced in each production process. As it is assumed that not every process in the
+installation will exhaust the total number, the aggregated product list for the whole
+installation is currently limited to 500 products overall.
+
+Sheet J_Precursors: This sheet is equally important as the previous one. Without ﬁlling
+it, embedded emissions of complex goods cannot be calculated appropriately.
+In this sheet, each precursor coming from different installations and/or different
+production years have to be entered separately. Only in the next sheet
+(K_PrecursorAveraging), precursors are aggregated (i.e. thereafter one precursor means
+one CN code, while in sheet J_Precursors multiple entries per CN code are possible).
+There are two tables to be ﬁlled, one for precursors produced in the installation, and one
+table for other precursors.
+These other precursors include:
+-
+
+all precursors received (purchased) from other installations, incl. precursors
+received from unknown installations (a dummy “unknown” installation has to be
+defined in sheet F for this).
+
+-
+
+stocks from the previous year, even if produced within the operator’s own
+installation.:
+- When stocks are covered by a verified emissions report for the previous year,
+“Stocks from previous year” can be used in column O. This is because data for
+stocks cannot be derived from the template’s calculation of actual data (i.e.
+from sheet I_Processes&Products). Instead, they must be entered based on
+data displayed in the previous year’s emissions report in sheet
+K_PrecursorAveraging (columns AI to AM). Since those values may be based on
+the weighted averages of individual precursors, they must be considered
+“actual data” and cannot be automatically determined by the template.
+- Where the operator does not have a verified emissions report of the previous
+reporting year, each precursor produced or received before the current
+reporting period must be entered separately either in table 1 or table 2, where
+relevant (i.e. not as “stocks” in column O). In that situation, it is possible to
+select either actual data or default values, depending on whether verified
+emissions reports are available for the purchased precursors.
+
+Please note that for goods produced in 2026, all stocks of precursors from previous
+years have to be treated as if they were produced in 2026:
+-
+
+-
+
+For purchased precursors, the default values of 2026 should be applied, as no veriﬁed
+actual values are available. If purchased precursors that are present as stocks at the
+beginning of 2026 are not identiﬁable, then a dummy “unknown” installation should
+be used.
+For precursors produced in your own installation before 2026, the operator can select
+“stocks” in column O and use the actual 2026 values as a proxy.
+
+Table 1 (precursors produced at installation): The operator has to enter:
+-
+
+-
+
+The unique product name assigned by the template for the good in sheet
+I_Processes&Products. This unique name ensures that the correct good is identiﬁed
+even where more than one product is listed for the same CN code.
+The quantity exported from the installation (i.e. sold or transferred otherwise out of
+the installation). Such input is not needed for the quantity produced in the current
+production year, as this can be taken automatically from sheet
+I_Processes&Products). If ﬁlled, it can be used to establish stocks for the next years.
+
+All other data are provided by the template automatically.
+Table 2: Other precursors: This includes also precursors received from other installations
+by other means than purchase. Stocks remaining from previous years9 need to be added
+9
+
+The recommendation is to apply the “FIFO” (ﬁrst-in-ﬁrst-out) principle, which would mean that
+only stocks remaining from the one year preceding the reporting year are to be entered.
+
+here if they are consumed during the reporting period. The following information needs to
+be entered by the operator in this table for each precursor:
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+The CN code;
+Optional: A product name which the operator may freely choose (ideally linked to the
+name under which the good was purchased).
+If relevant, the CBAM benchmark type;
+The installation of origin: This installation must be already deﬁned in sheet
+F_ConnectedInstallations. As mentioned for that sheet, if the installation of origin is
+unknown, at least a placeholder installation with the appropriate country has to be
+deﬁned, so that in sheet J_Precursors, the correct default values applicable for that
+country can be determined.
+The operator can enter “stock from previous years” instead of an installation name.
+Production year: The default is to enter the same year as the reporting period. Only
+where the operator provides sufficient evidence to the veriﬁer, another year may be
+chosen. In case of stocks from the previous year, the entry of the year must be
+omitted.
+Functional units per tonne of good: Mandatory entry where the functional unit is not
+tonne of good, otherwise to be skipped.
+Tonnes purchased (or received by other means). For stocks from previous years, the
+available amount on stock;
+Tonnes exported from the installation: If not the total of the purchased precursor is
+used in the installation (or if stocks are sold), the amount not used in the installation
+needs to be entered. Without this entry, the calculation of stocks remaining for the
+subsequent year would be misstated.
+Use of actual or default values (applies to both, SEE and SEFA): If the installation is an
+“unknown”, default values are mandatory. If the precursor refers to stocks from
+previous years, actual data are mandatory (they are to be taken from the previous
+year’s emissions report).
+If actual data are chosen:
+o SEEdir (Speciﬁc embedded direct emissions)
+o SEEindir (Speciﬁc embedded indirect emissions)
+o SEFA (Speciﬁc embedded free allocation)
+
+All three values must be expressed as t CO2e per tonne of good (never per
+functional unit).
+-
+
+Where the operator has chosen default values, they are automatically chosen (from a
+hidden sheet), taking into account the given country of the precursor’s origin, and the
+chosen production year.
+
+Important note: For precursors produced within the installation in the current reporting
+year, only actual data can be used. However, they do not have to be entered by the
+operator, but are taken from the result of the calculation in sheet I_Processes&Products.
+However, as has been stated as important notice for that sheet, results are complete only
+once all precursors have been correctly and completely entered in sheet J_Precursors.
+
+Therefore, it should not come as a surprise that also data displayed in sheet J_Precursors
+may still change during the input of further precursors. Operators need to be patient and
+not draw wrong conclusions from their data before all precursor data have been
+completed.
+Note on number of precursors: Like in sheet D_CN_selector, the grouping feature is
+used for limiting the number of visible lines. Per default, only the ﬁrst ten rows of each
+table are displayed, as this is sufficient for many installations. However, the total number
+of precursors for which data can be entered is 200 precursors produced in the
+installation, and another 300 purchased precursors. After aggregation in the following
+sheet, a total of 200 CN codes can be addressed as “aggregated precursors”.
+
+Sheet K_PrecursorAveraging: This sheet serves the purpose of Article 14 of the
+Methodology Act: Where an installation receives precursors of the same CN code from
+different installations and/or different production years, the default case is to create a
+weighted average of the speciﬁc embedded emissions (and of the speciﬁc embedded
+free allocation) of those precursors. However, if the operator provides evidence that
+speciﬁc precursors are used in speciﬁc production processes, a correlating deviation
+from this default averaging approach is allowed. For implementing this rule in the
+template, two tables are required. The ﬁrst listing every CN code only once, the second
+table listing each individual supplier and reporting period-speciﬁc precursor (therefore
+all 500 precursor entries - from table 1 and table 2 in sheet J - may be required).
+The operator has to perform the following steps:
+Step 1: Decide for each precursor, if default averaging or calculation per process is to be
+used. Notably, if only one precursor per CN code has been identiﬁed in the previous sheet
+(J_Precursors), this choice is not relevant – the default approach is selected
+automatically, as there is no need for a more complex calculation. The choice of
+approach is to be entered in the ﬁrst input column of Table 1.
+Step 2: If the default approach is chosen:
+-
+
+-
+
+First enter the consumption data (total quantity in tonnes of the
+“aggregated” precursor, i.e. considering all similar precursors) in Table 1
+for each process.
+Where more than one precursor under the same CN code has been deﬁned
+in sheet J_Precursors, the operator has to enter the total consumption (sum
+of all processes) for each individual precursor in Table 2 (ﬁrst input
+column).
+
+Step 3: For precursors, where the process-speciﬁc averaging is applied (and where
+evidence for such deviation from the default approach is demonstrated to the veriﬁer),
+the operator simply enters the consumption levels of each precursor and each of the
+production processes in Table 2.
+
+In both cases, the correct quantities of the resulting “aggregated precursors” will be
+automatically taken into account for each production process, and the correctly
+averaged SEE and SEFA values will be used in calculating the SEE and SEFA values of
+complex goods where those precursors are used.
+Note: This calculation can take several seconds, depending on the computer. Where the
+template is used on a Sharepoint or MS Teams folder, operators may consider switching
+off the automatic ﬁle saving in order to speed up the calculation, in particular when
+network connections are slow.
+Only after ﬁlling this sheet completely, operators will see the correct SEE and SEFA values
+for complex goods in sheet I_Processes&Products.
+
+6) Guidance sheets (L and M)
+Sheet L_Tools: This sheet is mostly unchanged and continued from the transitional
+sheet. It contains tools that the operator may ﬁnd useful for calculating the split of
+emissions between heat and electricity for CHP (cogeneration). However, the results
+must be manually transferred to the sheets G_HeatEF and H_Electr.EF.
+Where a production process is deﬁned for electricity as a good (i.e. where electricity is
+produced and exported to the EU), the CHP tool can be used as follows:
+-
+
+Enter the full emissions of the CHP plant as emissions going into the CHP.
+Enter the same emissions as “DirEm*” in the production process.
+From the CHP tool, determine the energy content and emission factor
+relating to heat. Enter those data in sheet G_HeatEF as being exported from
+the electricity generating process. This will then be automatically taken into
+account in the electricity-related production process, and the embedded
+emission of electricity are correctly calculated.
+
+Sheet M_FurtherGuidance: In this sheet, extensive guidance for ﬁlling the template is
+provided. Throughout the other input sheets, hyperlinks to the correct section of sheet M
+are provided, so that the relevant item can be quickly found.
+
+7) Summary emissions report (Summary_1 to Summary_4)
+The following sheets present the result of all inputs and calculations. Together they form
+the “Summary Emissions Report” which has to be attached to veriﬁcation reports and
+which authorised declarants will use for retrieving data for their CBAM declarations. The
+following sheets are provided:
+Sheet Summary_1_Instal: Contains identiﬁcation of the report, the installation and the
+operator. The deﬁnitions of production processes are given (listing the related CN codes),
+and information on the emission factors of electricity for indirect emissions.
+
+Sheet Summary_2_Precursors: This sheet lists all precursors used (before aggregating
+per CN code), the country of origin and production year, and the actual or default values
+used for SEEdir, SEEindir, and SEFA, respectively. Where known, the installation of origin is
+identiﬁed.
+Sheet Summary_3a_Precur_SEEdir: This sheet lists for each (aggregated) precursor, i.e.
+for each CN code used as precursor, and separately for each production process at the
+installation, the value of the speciﬁc embedded direct emissions (SEEdir) in t CO2e / t of
+precursor. Where the default averaging is used, the same value is shown for all
+production processes.
+Sheet Summary_3b_Precur_SEEindir: Same as sheet Summary_3a, but regarding
+speciﬁc embedded indirect emissions (SEEindir). Note that this list is only ﬁlled if the
+installation produces goods for which indirect emissions need to be reported (i.e. goods
+not included in Annex II to the CBAM Regulation).
+Sheet Summary_3c_Precur_SEFA: Same as sheet Summary_3a, but regarding speciﬁc
+embedded free allocation (SEFA).
+Sheet Summary_4_goods: While the previous summary sheets are mainly meant for
+background information and plausibility checks by the national competent authorities
+(NCAs) and the Commission, this last sheet has direct relevance for CBAM authorised
+declarants, and for operators using the goods of the reporting installation as precursor
+for their own complex goods: In this sheet, every product deﬁned in sheet
+I_Processes&Products is listed (one row per product). All parameters that the authorised
+declarant requires are listed here: SEEdir and SEEindir, SEFA, and all sector-speciﬁc
+additional parameters listed in section 2 of Annex IV to the Methodology act.
+Products are identiﬁed here using the “unique name” assigned by the template in sheet
+I_Processes&Products, i.e. it has the syntax “CN/TARIC-nn-mm: NAME”. This means that
+the 8-digit CN code (or 10-digit TARIC code) is followed by the number of the production
+process nn and the number of the product deﬁnition under that process number. “NAME”
+refers either to the truncated (to 30 characters) description of the CN code, or the name
+assigned manually by the operator. Where a CBAM benchmark category is relevant, it is
+included in the unique name (e.g. “(D)” for Carbon Steel based on DRI/EAF) after mm.
+Up to 500 products can be listed.
+
+8) CP Interface
+Sheet CP_Interface: This sheet collects in a centralised place data required as input to
+calculate the carbon price paid in a third country, if relevant.
+It calculates automatically these data using input data from the rest of the Excel.
+
+Frequently Asked Questions
+If the installation only produces electricity as a CBAM good, how should I use the
+template?
+In sheet A, the operator has to ﬁll general installation details, as well as section 5b (lines
+106 to 113) covering the conditions to use actual emissions for electricity as a CBAM
+good.
+A production process producing electricity will have to be deﬁned in sheets D and E, and
+the according direct emissions will have to be ﬁlled in sheet I, as well as the appropriate
+quantity of electricity produced in MWh or kWh. Concretely, this means:
+•
+•
+
+•
+
+In sheet D, operators should select the good “Electrical energy” (CN Code 2716
+00 00).
+In sheet E, operators should use the default suggested production process by
+selecting TRUE in cell O45, and deﬁne up to 2 production route(s) (either select
+“Generic Production route” or ﬁll the free text ﬁeld with the appropriate
+production route).
+In sheet I, only one production process should appear, producing electricity as a
+good. The operator should ﬁll:
+o waste gases corrections if relevant in items (a) and (c) (selecting
+TRUE/FALSE in cell N29, and if relevant ﬁlling cells M37 and N37)
+o the directly attributable emissions in item (b) in cell M34
+o the description of the production process should be ﬁlled
+o in the table starting in cell 90: the only possible CN code being “electrical
+energy” is to be selected in column F, and the quantity of electricity
+produced in MWh10 should be inserted in column P
+
+Once this is done, sheet H will be automatically ﬁlled with the quantity of electricity
+produced as per sheet I. However, as in this case indirect emissions are not relevant,
+sheet H is only to be ﬁlled to say that all quantity produced of electricity is exported (in
+cell T35; meaning that S35 = T35).
+The completion of criterion (c) (ie EF >= 550g CO2/kWh) will be checked automatically by
+the Excel, using the SEE value computed in sheet I in the production process deﬁned for
+electricity. The assessment of this criterion will be displayed both in sheet A and in sheet
+Summary_1.
+Certain sheets can be disregarded, notably sheets J and K, as electricity does not have
+any precursors under CBAM.
+
+10
+
+The unit used to report the quantity of electricity produced as well as for the speciﬁc embedded
+emissions value is MWh. However, the template will automatically display these values in kWh as well, as
+it is the official functional unit.
+
+Sheet G might be relevant in the case where co-generation is a production route used.
+Please see section 6) to understand how to use it in this case.
+How should I compute the SEE in the situation where I have several clinker
+contents for the same cement CN code?
+When computing embedded emissions for cement products under one CN code, the
+operator will have to do so by using the functional unit, which is the tonne of clinker for
+cement products and identifying the ranges of composition in terms of clinker that they
+produce (please see Sector-speciﬁc Guidance No. 5a on cement, section 3.1.2 for
+further explanation).
+In particular:
+•
+
+In sheet I, per range of clinker composition produced, the activity level (quantity
+produced) should be monitored for CBAM purposes: either in tonnes of goods or
+in tonnes of clinker content, but always accompanied by the average clinker
+content to be ﬁlled in “Content of functional units / t”.
+
+•
+
+This will compute a total activity level in functional units (tonnes of clinker).
+
+•
+
+Once the emissions of the production process are calculated in sheet I, the
+operator will obtain the Speciﬁc Embedded Emissions - SEE - (in t CO2 per tonne
+of clinker) for the production process, which will be the same for all cement
+products under that production process, and in particular for the same CN code.
+
+•
+
+Then, the template will convert back, for each range of clinker composition, the
+SEE in t CO2 per tonne of clinker to an SEE in t CO2 per tonne of product, using the
+average clinker content of this range of clinker composition. This is the value
+than can be found in columns Y and AA.
+
+A similar approach is to be followed for fertilisers, with the relevant functional unit,
+which is the kg of Nitrogen content in the goods.
+
+What is a bubble approach and how can I apply this concept in the template?
+Where precursors used in the production of complex goods are produced in the same
+installation as the complex goods, and where the respective precursors are not
+transferred out for sale or use in other production processes, the production of
+precursors and complex goods may be covered by a joint production process. This is
+commonly called as a ‘bubble approach’.
+Please see section 4.3 of GD 3 for installation operators on the CBAM Website for more
+explanations on the bubble approach.
+If you want to create a bubble approach in your reporting, you need to create a unique
+production process in sheet E, and attribute both CN codes of precursors produced and
+
+used entirely (intermediaries) in the production process, and CN codes of ﬁnal goods
+produced.
+In sheet I, you will have to select TRUE for “Product kept within bubble?” for the
+intermediary precursors and report the quantity produced of these intermediaries in
+“Production level”. This is needed to compute the SEFA appropriately.
+How to account for emissions that are excluded from system boundaries under
+CBAM?
+Emissions that are excluded from system boundaries under CBAM are still to be
+reported in sheet B as installation-level emissions, as well as in sheet C as “manual
+correction” in cell K20.
+For the production process identiﬁed, these emissions should be excluded.
+How to handle precursors originating in the EU and exempted countries?
+For each precursor originating in the EU and exempted countries, as for other
+precursors, the installation of origin needs to be created in sheet F. Then, in sheet J,
+when the EU/exempted country is selected for that precursor, the SEE and SEFA
+attributed will automatically be zero.
+How to handle stocks for precursors?
+For stocks from the previous year, table 2 for ‘other precursors’ need to be filled in sheet
+J. There are two situations to be considered:
+- When stocks are covered by a verified emissions report for the previous year,
+“Stocks from previous year” can be used in column O. This is because data for
+stocks cannot be derived from the template’s calculation of actual data (i.e.
+from sheet I_Processes&Products). Instead, they must be entered based on
+data displayed in the previous year’s emissions report in sheet
+K_PrecursorAveraging (columns AI to AM). Since those values may be based on
+the weighted averages of individual precursors, they must be considered
+“actual data” and cannot be automatically determined by the template.
+- Where the operator does not have a verified emissions report of the previous
+reporting year, each precursor produced or received before the current
+reporting period must be entered separately either in table 1 or table 2, where
+relevant (i.e. not as “stocks” in column O). In that situation, it is possible to
+select either actual data or default values, depending on whether verified
+emissions reports are available for the purchased precursors.
+For goods produced in 2026, all stocks of precursors from previous years have to be
+treated as if they were produced in 2026:
+-
+
+For purchased precursors, the default values of 2026 should be applied, as no veriﬁed
+actual values are available. If purchased precursors that are present as stocks at the
+beginning of 2026 are not identiﬁable, then a dummy “unknown” installation should
+be used.
+
+-
+
+For precursors produced in your own installation before 2026, the operator can select
+“stocks” in column O and use the actual 2026 values as a proxy.
+
+Who can I contact, should I have any remaining question(s)?
+Please check thoroughly throughout this manual and in sheet b_Guidelines&Conditions
+and sheet M_FurtherGuidance. If you cannot ﬁnd an answer there, please contact taxudunit-c5-cbam@ec.europa.eu with a clear description of your issue.
+
+Annex A - Acronyms
+AGC — Aggregated Goods Category
+AttrEm — Attributed Emissions
+AttrEmDir — Attributed Direct Emissions
+AttrEmindir — Attributed Indirect Emissions
+BF/BOF — Blast Furnace / Basic Oxygen Furnace
+CBAM — Carbon Border Adjustment Mechanism
+CCS — Carbon Capture and Storage
+CCU — Carbon Capture and Utilisation
+CHP — Combined Heat and Power
+CN — Combined Nomenclature
+CO2 — Carbon Dioxide
+CO2e — Carbon Dioxide Equivalent
+CP — Carbon Price
+DirEm* — Directly attributable emissions
+DRI/EAF — Direct Reduced Iron / Electric Arc Furnace
+DV — default values
+EAF — Electric Arc Furnace
+EF — Emission Factor
+Emel,prod — Emissions related to electricity produced
+EmH,exp — Emissions related to exported heat
+EmH,imp — Emissions from imported heat
+EU — European Union
+Excel / MS Excel — Microsoft Excel
+FER — Full Emissions Report
+FU — functional unit
+MWh — Megawatt-hour
+N2O — Nitrous Oxide
+NCA — National Customs Authority
+
+PFC — Perﬂuorocarbon
+SEE — Speciﬁc Embedded Emissions
+SEEdir — Speciﬁc Embedded Direct Emissions
+SEFA — Speciﬁc Embedded Free Allocation
+SEEindir — Speciﬁc Embedded Indirect Emissions
+SER — Summary Emissions Report
+TARIC — Integrated Tariff of the European Union
+TJ — Terajoule
+t CO2e — Tonnes of Carbon Dioxide Equivalent
+WG — Waste Gas / Waste Gases
+WGcorr,exp — Waste gas correction, exported
+WGcorr,imp — Waste gas correction, imported
+
+Annex B – Process groups
+The following table shows how the Aggregated goods categories (AGCs) have been split
+into “process groups” for the purpose of the template:
+
+AGCs
+
+Contains the following process groups:
+
+Calcined clays
+
+Calcined clays
+
+Cement clinker
+
+Clinker white
+Clinker grey
+
+Cement
+
+Cement white
+Cement grey
+
+Aluminous cement
+
+Aluminous cement
+
+Hydrogen
+
+Hydrogen
+
+Nitric acid
+
+Nitric acid
+
+Ammonia
+
+Ammonia
+
+Mixed fertilisers
+
+Fertilisers - nitrates
+Fertilisers - ammonium
+Fertilisers - ammonium nitrate
+Fertilisers - UAN
+Fertilisers - mixed
+
+Urea
+
+Urea
+
+Sintered Ore
+
+Sintered Ore
+
+Pig iron
+
+Pig iron
+
+Alloys (FeMn)
+
+FeMn
+
+Alloys (FeCr)
+
+FeCr
+
+Alloys (FeNi)
+
+FeNi
+
+Direct reduced iron
+
+DRI
+
+Iron or steel products
+
+Granules or powders of iron or steel
+Iron or non-alloy steel
+Tinplate
+Non-alloy free-cutting steel
+Stainless steel
+Stainless steel >=2,5% Ni
+Stainless steel <2,5% Ni
+Silicon-electrical steel
+Tool steel
+High-speed steel
+Alloy steel, not stainless
+Silico-manganese steel
+Low alloy steel
+Alloy or non-alloy steel
+Articles of iron or steel
+Cast iron
+Articles of stainless steel
+Articles of iron or steel, not stainless
+
+AGCs
+
+Contains the following process groups:
+Articles of iron or non-alloy steel
+Articles of alloy steel, not stainless
+Articles of steel
+
+Crude steel
+
+Iron or non alloy steel, primary forms
+Non-alloy free-cutting steel
+Iron or non-alloy steel
+Stainless steel
+Stainless steel >=2,5% Ni
+Tool steel
+Other alloys (not tool steel)
+High-speed steel
+Low alloy steel
+Alloy steel, not stainless
+
+Unwrought aluminium
+
+Unwrought aluminium
+
+Aluminium products
+
+Aluminium products
+
+Electricity
+
+Electricity
+
+The following table lists all CN codes included in the recommended process groups:
+Process groups
+
+CN codes included
+
+Calcined clays
+
+2507008080
+
+Clinker white
+
+2523100010
+
+Clinker grey
+
+2523100090
+
+Cement white
+
+25232100; 2523900010
+
+Cement grey
+
+25232900; 2523900090
+
+Aluminous cement
+
+25233000
+
+Hydrogen
+
+28041000
+
+Nitric acid
+
+28080000
+
+Ammonia
+
+28141000; 28142000
+
+Fertilisers - nitrates
+
+28342100; 31025000
+
+Urea
+
+31021012; 31021015; 31021019; 31021090
+
+Fertilisers - ammonium
+
+31022100; 31053000; 31054000
+
+Fertilisers - ammonium nitrate
+
+31022900; 31023010; 31023090; 31024010; 31024090;
+31026000
+
+Fertilisers - UAN
+
+31028000
+
+Fertilisers - mixed
+
+31029000; 31051000; 31052010; 31052090; 31055100;
+31055900; 31059020; 31059080
+
+Sintered Ore
+
+26011200
+
+Pig iron
+
+72011011; 72011019; 72011030; 72011090; 72012000;
+72015010; 72015090
+
+FeMn
+
+72021120; 72021180; 72021900
+
+FeCr
+
+72024110; 72024190; 72024910; 72024950; 72024990
+
+FeNi
+
+72026000
+
+Process groups
+
+CN codes included
+
+DRI
+
+72031000; 72039000
+
+Granules or powders of iron or
+steel
+
+72051000; 72052100; 72052900
+
+Iron or non alloy steel, primary
+forms
+
+72061000; 72069000
+
+Non-alloy free-cutting steel
+
+72071111; 72072011; 72132000; 72143000; 72151000
+
+Iron or non-alloy steel
+
+72071114; 72071116; 72071190; 72071210; 72071290;
+72071912; 72071919; 72071980; 72072015; 72072017;
+72072019; 72072032; 72072039; 72072052; 72072059;
+72072080; 72081000; 72082500; 72082600; 72082700;
+72083600; 72083700; 72083800; 72083900; 72084000;
+72085120; 72085191; 72085198; 72085210; 72085291;
+72085299; 72085310; 72085390; 72085400; 72089020;
+72089080; 72091500; 72091610; 72091690; 72091710;
+72091790; 72091810; 72091891; 72091899; 72092500;
+72092610; 72092690; 72092710; 72092790; 72092810;
+72092890; 72099020; 72099080; 72101100; 72101220;
+72101280; 72102000; 72103000; 72104100; 72104900;
+72105000; 72106100; 72106900; 72107080; 72109030;
+72109040; 72109080; 72111300; 72111400; 72111900;
+72112320; 72112330; 72112380; 72112900; 72119020;
+72119080; 72121010; 72121090; 72122000; 72123000;
+72124080; 72125020; 72125030; 72125040; 72125061;
+72125069; 72125090; 72126000; 72131000; 72139110;
+72139120; 72139141; 72139149; 72139170; 72139190;
+72139910; 72139990; 72141000; 72142000; 72149110;
+72149190; 72149910; 72149931; 72149939; 72149950;
+72149971; 72149979; 72149995; 72155011; 72155019;
+72155080; 72159000; 72161000; 72162100; 72162200;
+72163110; 72163190; 72163211; 72163219; 72163291;
+72163299; 72163310; 72163390; 72164010; 72164090;
+72165010; 72165091; 72165099; 72166110; 72166190;
+72166900; 72169110; 72169180; 72169900; 72171010;
+72171031; 72171039; 72171050; 72171090; 72172010;
+72172030; 72172050; 72172090; 72173041; 72173049;
+72173050; 72173090; 72179020; 72179050; 72179090
+
+Tinplate
+
+72107010; 72124020
+
+Stainless steel
+
+72181000; 72189180; 72189911; 72189919; 72189920;
+72189980; 72191100; 72191210; 72191290; 72191310;
+72191390; 72191410; 72191490; 72192110; 72192190;
+72192300; 72192400; 72193100; 72199020; 72199080;
+72201100; 72201200; 72209020; 72209080; 72223097;
+72224010; 72224050; 72224090; 72230011
+
+Stainless steel >=2,5% Ni
+
+72189110; 72192210; 72193210; 72193310; 72193410;
+72193510; 72202021; 72202041; 72202081; 72210010;
+72221111; 72221181; 72221910; 72222011; 72222021;
+72222031; 72222081; 72223051; 72230019
+
+Process groups
+
+CN codes included
+
+Stainless steel <2,5% Ni
+
+72192290; 72193290; 72193390; 72193490; 72193590;
+72202029; 72202049; 72202089; 72210090; 72221119;
+72221189; 72221990; 72222019; 72222029; 72222039;
+72222089; 72223091; 72230091; 72230099
+
+Tool steel
+
+72241010; 72249002; 72253010; 72254012; 72269120;
+72283020; 72284010; 72285020; 72286020
+
+Other alloys (not tool steel)
+
+72241090
+
+High-speed steel
+
+72249003; 72253030; 72254015; 72255020; 72262000;
+72271000; 72281020; 72281050; 72281090; 72299020
+
+Low alloy steel
+
+72249005; 72249031; 72279010; 72279050; 72283041;
+72283049; 72285040; 72299050
+
+Alloy steel, not stainless
+
+72249007; 72249014; 72249018; 72249038; 72249090;
+72253090; 72254040; 72254060; 72254090; 72255080;
+72259100; 72259200; 72259900; 72269191; 72269199;
+72269200; 72269910; 72269930; 72269970; 72279095;
+72283061; 72283069; 72283070; 72283089; 72284090;
+72285061; 72285069; 72285080; 72286080; 72287010;
+72287090; 72299090
+
+Silicon-electrical steel
+
+72251100; 72251910; 72251990; 72261100; 72261910;
+72261980
+
+Silico-manganese steel
+
+72272000; 72282010; 72282091; 72282099; 72292000
+
+Alloy or non-alloy steel
+
+72288000
+
+Articles of iron or steel
+
+73011000; 73012000; 73021010; 73021022; 73021028;
+73021040; 73021050; 73021090; 73023000; 73024000;
+73029000; 73042910; 73042930; 73042990; 73049000;
+73051100; 73051200; 73051900; 73052000; 73053100;
+73053900; 73059000; 73063080; 73069000; 73081000;
+73082000; 73083000; 73084000; 73089051; 73089059;
+73089098; 73090010; 73090030; 73090051; 73090059;
+73090090; 73101000; 73102111; 73102119; 73102191;
+73102199; 73102910; 73102990; 73110011; 73110013;
+73110019; 73110030; 73110091; 73110099; 73181100;
+73181210; 73181290; 73181300; 73181520; 73181595;
+73181900; 73182100; 73182200; 73182300; 73182400;
+73182900; 73261100; 73261910; 73261990; 73262000;
+73269030; 73269040; 73269050; 73269060; 73269092;
+73269094; 73269096; 73269098
+
+Cast iron
+
+73030010; 73030090; 73071110; 73071190; 73071910
+
+Articles of stainless steel
+
+73041100; 73042200; 73042300; 73042400; 73044100;
+73044983; 73044985; 73044989; 73061100; 73062100;
+73064020; 73064080; 73066110; 73066910; 73072100;
+73072210; 73072290; 73072310; 73072390; 73072910;
+73072980; 73181410; 73181535; 73181552; 73181562;
+73181575; 73181631; 73181639
+
+Articles of iron or steel, not
+stainless
+
+73041910; 73041930; 73041990; 73061900; 73062900;
+73066192; 73066199; 73066990; 73079100; 73079210;
+73079290; 73079311; 73079319; 73079391; 73079399;
+
+Process groups
+
+CN codes included
+73079910; 73079980; 73181491; 73181499; 73181542;
+73181548; 73181558; 73181568; 73181582; 73181588;
+73181640; 73181660; 73181692; 73181699
+
+Articles of iron or non-alloy
+steel
+
+73043120; 73043180; 73043950; 73043982; 73043983;
+73043988; 73063012; 73063018; 73063041; 73063049;
+73063072; 73063077
+
+Articles of alloy steel, not
+stainless
+
+73045110; 73045181; 73045189; 73045930; 73045982;
+73045983; 73045989; 73065021; 73065029; 73065080
+
+Articles of steel
+
+73071990
+
+Unwrought aluminium
+
+76011010; 76011090; 76012030; 76012040; 76012080
+
+Aluminium products
+
+76031000; 76032000; 76041010; 76041090; 76042100;
+76042910; 76042990; 76051100; 76051900; 76052100;
+76052900; 76061130; 76061150; 76061191; 76061193;
+76061199; 76061211; 76061219; 76061230; 76061250;
+76061292; 76061293; 76061299; 76069100; 76069200;
+76071111; 76071119; 76071190; 76071910; 76071990;
+76072010; 76072091; 76072099; 76081000; 76082020;
+76082081; 76082089; 76090000; 76101000; 76109010;
+76109090; 76110000; 76121000; 76129020; 76129030;
+76129080; 76130000; 76141000; 76149000; 76161000;
+76169100; 76169910; 76169990
+
+Electricity
+
+27160000
+
+

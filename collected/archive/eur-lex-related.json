@@ -1,14 +1,14 @@
 {
  "source": "eur-lex-related",
- "fetchedAt": "2026-12-18T08:46:03+09:00",
+ "fetchedAt": "2026-12-21T08:48:52+09:00",
  "since": "2025-01-01",
  "report": {
   "links": {
-   "32023R0956": 103,
+   "32023R0956": 104,
    "32025R2083": 17
   },
   "titles": {
-   "'carbon border adjustment'": 11,
+   "'carbon border adjustment'": 12,
    "CBAM": 13,
    "'Temporary Decarbonisation Fund'": 5
   },
@@ -22,7 +22,7 @@
    "62024CC0519": "2025-10-09",
    "62024CO0519": "없음"
   },
-  "works": 111
+  "works": 113
  },
  "entries": [
   {
@@ -33,6 +33,15 @@
     "resource_legal_corrects_resource_legal:32025R2083"
    ],
    "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32025R2083R(02)"
+  },
+  {
+   "celex": "22026A06647",
+   "date": "2026-11-30",
+   "title": "Agreement on Norway and Iceland joining the Joint Procurement Agreement to procure the Carbon Border Adjustment Mechanism Common Central Platform",
+   "relations": [
+    "title-match"
+   ],
+   "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:22026A06647"
   },
   {
    "celex": "32023R0956R(05)",
@@ -387,6 +396,15 @@
    "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32025R2619"
   },
   {
+   "celex": "C/2026/06574",
+   "date": "2025-12-15",
+   "title": "Verbatim report of proceedings of 15 December 2025",
+   "relations": [
+    "work_cites_work:32023R0956"
+   ],
+   "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:C/2026/06574"
+  },
+  {
    "celex": "32025R2550",
    "date": "2025-12-10",
    "title": "Commission Implementing Regulation (EU) 2025/2550 of 10 December 2025 amending and correcting Implementing Regulation (EU) 2024/3210 as regards the CBAM registry",
@@ -461,8 +479,8 @@
    "date": "2025-11-20",
    "title": "Commission Delegated Regulation (EU) 2025/2551 of 20 November 2025 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by specifying the conditions for granting accreditation to verifiers, for the control and oversight of accredited verifiers, for the withdrawal of accreditation and for mutual recognition and peer evaluation of accreditation bodies",
    "relations": [
-    "resource_legal_based_on_resource_legal:32023R0956",
-    "resource_legal_completes_resource_legal:32023R0956"
+    "resource_legal_completes_resource_legal:32023R0956",
+    "resource_legal_based_on_resource_legal:32023R0956"
    ],
    "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32025R2551"
   },
@@ -525,9 +543,9 @@
    "date": "2025-10-20",
    "title": "Regulation (EU) 2023/956 of the European Parliament and of the Council of 10 May 2023 establishing a carbon border adjustment mechanism (Text with EEA relevance)",
    "relations": [
-    "act_consolidated_consolidates_resource_legal:32023R0956",
-    "work_is_logical_successor_of_work:32023R0956",
     "act_consolidated_based_on_resource_legal:32023R0956",
+    "work_is_logical_successor_of_work:32023R0956",
+    "act_consolidated_consolidates_resource_legal:32023R0956",
     "act_consolidated_consolidates_resource_legal:32025R2083",
     "title-match"
    ],

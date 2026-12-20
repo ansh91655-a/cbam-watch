@@ -1,6 +1,6 @@
 {
  "source": "uk-govuk",
- "fetchedAt": "2026-12-18T08:46:46+09:00",
+ "fetchedAt": "2026-12-21T08:49:50+09:00",
  "since": "2025-01-01",
  "report": {
   "documents": 19,
@@ -8,11 +8,33 @@
   "changes": 247,
   "failures": [],
   "recent": {
-   "reread": 5,
+   "reread": 4,
    "failures": []
   }
  },
  "entries": [
+  {
+   "date": "2026-12-18",
+   "title": "Carbon Border Adjustment Mechanism: force of law notices and reference document",
+   "note": "Updates made to the ‘The Carbon Border Adjustment Mechanism (Administrative Provisions and Determination of Carbon Price Relief) Force of Law Notice (Draft)’ to provide further detail how to calculate carbon price relief relating to precursor goods, and 'The Carbon Border Adjustment Mechanism (Emissions and Verification) Force of Law Notice (Draft)' to correct missing formulae and section D.3 on monitoring of precursors.",
+   "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document",
+   "type": "regulation",
+   "firstPublished": "2026-07-13",
+   "via": "collection",
+   "key": "/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document@2026-12-18",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Carbon Border Adjustment Mechanism (CBAM): technical guidance for monitoring, verifying and reporting emissions",
+   "note": "The 'Carbon Border Adjustment Mechanism (CBAM) — technical guide' has been updated following stakeholder feedback. We will review and update the guidance as necessary.",
+   "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-cbam-technical-guidance-for-monitoring-verifying-and-reporting-emissions",
+   "type": "guidance",
+   "firstPublished": "2026-10-16",
+   "via": "collection",
+   "key": "/government/publications/carbon-border-adjustment-mechanism-cbam-technical-guidance-for-monitoring-verifying-and-reporting-emissions@2026-12-18",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
   {
    "date": "2026-12-17",
    "title": "Rates for the Carbon Border Adjustment Mechanism (CBAM)",
