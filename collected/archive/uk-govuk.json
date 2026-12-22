@@ -1,6 +1,6 @@
 {
  "source": "uk-govuk",
- "fetchedAt": "2026-12-22T11:33:53+09:00",
+ "fetchedAt": "2026-12-22T21:01:00+09:00",
  "since": "2025-01-01",
  "report": {
   "documents": 19,
@@ -13,6 +13,17 @@
   }
  },
  "entries": [
+  {
+   "date": "2026-12-22",
+   "title": "Currency exchange rates when claiming Carbon Price Relief on Carbon Border Adjustment Mechanism (CBAM) goods",
+   "note": "Information has been updated to confirm that you should use the 1 October 2026 to 31 December 2026 (quarter 4) exchange rates for any Carbon Price Relief being claimed on Carbon Border Adjustment Mechanism (CBAM) goods imported in quarter 1 2027 (1 January 2027 to 31 March 2027).",
+   "url": "https://www.gov.uk/government/publications/currency-exchange-rates-when-claiming-carbon-price-relief-on-carbon-border-adjustment-mechanism-cbam-goods",
+   "type": "guidance",
+   "firstPublished": "2026-12-15",
+   "via": "collection",
+   "key": "/government/publications/currency-exchange-rates-when-claiming-carbon-price-relief-on-carbon-border-adjustment-mechanism-cbam-goods@2026-12-22",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
   {
    "date": "2026-12-21",
    "title": "HMRC email updates, videos and webinars for tax agents and advisers",

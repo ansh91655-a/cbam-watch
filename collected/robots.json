@@ -22,7 +22,7 @@
   },
   "https://www.motir.go.kr": {
    "status": 200,
-   "fetchedAt": "2026-12-21T08:41:35+09:00",
+   "fetchedAt": "2026-12-22T20:54:36+09:00",
    "text": "User-agent: Claude-User\r\nAllow: /\r\nDisallow: /attach/viewer\r\n\r\nUser-agent: *\r\nAllow: /\r\nDisallow: /kor/search\r\nDisallow: /search\r\nDisallow: /attach/viewer\r\n\r\nSitemap: https://www.motir.go.kr/sitemap.xml"
   },
   "https://dream.kotra.or.kr": {
@@ -42,7 +42,7 @@
   },
   "https://www.moj.go.kr": {
    "status": 200,
-   "fetchedAt": "2026-12-21T08:41:47+09:00",
+   "fetchedAt": "2026-12-22T20:54:51+09:00",
    "text": "User-agent: Googlebot\r\nDisallow: /immigrationApi2/\r\nDisallow: /immigrationApi2/artclList\r\nDisallow: /immigrationApi2/artclList/\r\n\r\n# 온라인민원안내\r\nDisallow: /corrections/1106/\r\nDisallow: /corrections/1109/\r\nDisallow: /corrections/1110/\r\n# 접견안내\r\nDisallow: /corrections/1114/\r\nDisallow: /corrections/1115/\r\n# 화상접견안내\r\nDisallow: /corrections/1071/\r\n# 스마트접견안내\r\nDisallow: /corrections/1073/\r\n# 보관금품안내\r\nDisallow: /corrections/2460/\r\nDisallow: /corrections/1108/\r\nDisallow: /corrections/1112/\r\nDisallow: /corrections/2461/\r\nDisallow: /corrections/2462/\r\nDisallow: /corrections/3498/\r\n\r\n\r\n\r\n\r\nUser-agent: *\r\nDisallow: /moj/3521/\r\nDisallow: /search/\r\nDisallow: /corrections/2632/\r\nDisallow: /corrections/1044/\r\nDisallow: /corrections/1046/\r\n\r\nDisallow: /corrections/1092\r\nDisallow: /corrections/1093\r\nDisallow: /corrections/1094\r\nDisallow: /corrections/1092/\r\nDisallow: /corrections/1093/\r\nDisallow: /corrections/1094/\r\nDisallow: /corrections/1092/*\r\nDisallow: /corrections/1093/*\r\nDisallow: /corrections/1094/*\r\n\r\nDisallow: /bbs/corrections/198\r\nDisallow: /bbs/corrections/199\r\nDisallow: /bbs/corrections/200\r\nDisallow: /bbs/corrections/198/\r\nDisallow: /bbs/corrections/199/\r\nDisallow: /bbs/corrections/200/\r\nDisallow: /bbs/corrections/198/*\r\nDisallow: /bbs/corrections/199/*\r\nDisallow: /bbs/corrections/200/*\r\n\r\nDisallow: /immigrationApi2/artclList\r\nDisallow: /immigrationApi2/artclList/\r\n\r\nDisallow: /immigration/1468/*\r\n\r\n# 온라인민원안내\r\nDisallow: /corrections/1106/\r\nDisallow: /corrections/1109/\r\nDisallow: /corrections/1110/\r\n# 접견안내\r\nDisallow: /corrections/1114/\r\nDisallow: /corrections/1115/\r\n# 화상접견안내\r\nDisallow: /corrections/1071/\r\n# 스마트접견안내\r\nDisallow: /corrections/1073/\r\n# 보관금품안내\r\nDisallow: /corrections/2460/\r\nDisallow: /corrections/1108/\r\nDisallow: /corrections/1112/\r\nDisallow: /corrections/2461/\r\nDisallow: /corrections/2462/\r\nDisallow: /corrections/3498/"
   },
   "https://www.compass.or.kr": {
@@ -127,13 +127,53 @@
   },
   "https://www.mcee.go.kr": {
    "status": 200,
-   "fetchedAt": "2026-12-21T08:41:38+09:00",
+   "fetchedAt": "2026-12-22T20:54:40+09:00",
    "text": "User-agent: GoogleOther \r\nDisallow:/\r\n\r\nUser-agent: AionBot \r\nDisallow:/\r\n\r\nUser-agent: * \r\nDisallow:/sodamphew/\r\nDisallow:/sodamphew2/\r\nDisallow:/upload_private/\r\nDisallow:/upload/\r\nDisallow:/search/\r\nDisallow:/kor/webzine/\r\nDisallow:/daegu/wangpicheon/\r\nDisallow:/WEB-INF/jsp/mob/webzine/\r\nDisallow:/api/\r\nDisallow:/file/readDownloadFile.do\r\nDisallow:/file/readDownloadFile4.do\r\nDisallow:/*/readDownloadFile.do\r\nDisallow:/*/readDownloadFile1.do\r\nDisallow:/*/readDownloadFile2.do\r\nDisallow:/*/readDownloadFile3.do\r\nDisallow:/*/readDownloadFile4.do\r\nDisallow:/*/readDownloadFile5.do\r\nDisallow:/home/file/readDownloadFile\r\nDisallow:/m/file/readDownloadFile\r\nDisallow:/*newsRead.do\r\nDisallow:/*newsList.do\r\nDisallow:/*policy_data/\r\n#DaumWebMasterTool:d7c01b148661a8d96e8a6006131c5056bf9a23686f8968242790f354f0dfcfbf:SgQVtKE0+akmA+AR7suRxg=="
   },
   "https://eur-lex.europa.eu": {
    "status": 200,
    "fetchedAt": "2026-11-17T06:08:35+09:00",
    "text": "User-agent: *\nSitemap: https://eur-lex.europa.eu/sitemap.xml\nCrawl-delay: 10\nDisallow: /autocomplete\nDisallow: /change-displayed-metadata\nDisallow: /document-format.html\nDisallow: /download-notice\nDisallow: /eli-search\nDisallow: /error/authentication-required.html\nDisallow: /expert-search-form\nDisallow: /export-documents\nDisallow: /fallback\nDisallow: /false/select-store-cookies.html\nDisallow: /true/select-store-cookies.html\nDisallow: /legal-content/BG/TXT/DOC/\nDisallow: /legal-content/CS/TXT/DOC/\nDisallow: /legal-content/DA/TXT/DOC/\nDisallow: /legal-content/DE/TXT/DOC/\nDisallow: /legal-content/EL/TXT/DOC/\nDisallow: /legal-content/EN/TXT/DOC/\nDisallow: /legal-content/ES/TXT/DOC/\nDisallow: /legal-content/ET/TXT/DOC/\nDisallow: /legal-content/FI/TXT/DOC/\nDisallow: /legal-content/FR/TXT/DOC/\nDisallow: /legal-content/GA/TXT/DOC/\nDisallow: /legal-content/HR/TXT/DOC/\nDisallow: /legal-content/HU/TXT/DOC/\nDisallow: /legal-content/IT/TXT/DOC/\nDisallow: /legal-content/LT/TXT/DOC/\nDisallow: /legal-content/LV/TXT/DOC/\nDisallow: /legal-content/MT/TXT/DOC/\nDisallow: /legal-content/NL/TXT/DOC/\nDisallow: /legal-content/PL/TXT/DOC/\nDisallow: /legal-content/PT/TXT/DOC/\nDisallow: /legal-content/RO/TXT/DOC/\nDisallow: /legal-content/SK/TXT/DOC/\nDisallow: /legal-content/SL/TXT/DOC/\nDisallow: /legal-content/SV/TXT/DOC/\nDisallow: /legal-content/BG/TXT/SIG/\nDisallow: /legal-content/CS/TXT/SIG/\nDisallow: /legal-content/DA/TXT/SIG/\nDisallow: /legal-content/DE/TXT/SIG/\nDisallow: /legal-content/EL/TXT/SIG/\nDisallow: /legal-content/EN/TXT/SIG/\nDisallow: /legal-content/ES/TXT/SIG/\nDisallow: /legal-content/ET/TXT/SIG/\nDisallow: /legal-content/FI/TXT/SIG/\nDisallow: /legal-content/FR/TXT/SIG/\nDisallow: /legal-content/GA/TXT/SIG/\nDisallow: /legal-content/HR/TXT/SIG/\nDisallow: /legal-content/HU/TXT/SIG/\nDisallow: /legal-content/IT/TXT/SIG/\nDisallow: /legal-content/LT/TXT/SIG/\nDisallow: /legal-content/LV/TXT/SIG/\nDisallow: /legal-content/MT/TXT/SIG/\nDisallow: /legal-content/NL/TXT/SIG/\nDisallow: /legal-content/PL/TXT/SIG/\nDisallow: /legal-content/PT/TXT/SIG/\nDisallow: /legal-content/RO/TXT/SIG/\nDisallow: /legal-content/SK/TXT/SIG/\nDisallow: /legal-content/SL/TXT/SIG/\nDisallow: /legal-content/SV/TXT/SIG/\nDisallow: /modal-message\nDisallow: /my-eurlex\nDisallow: /prelex\nDisallow: /print-pdf\nDisallow: /protected\nDisallow: /save-document\nDisallow: /save-query\nDisallow: /search-effectiveness.html\nDisallow: /smartapi\nDisallow: /TodayOJ\n\nUser-agent: Sogou web spider\nDisallow: /\n"
+  },
+  "https://www.impacton.net": {
+   "status": 200,
+   "fetchedAt": "2026-12-22T20:59:20+09:00",
+   "text": "User-agent: *\r\nDisallow: /admin/\r\n\r\nUser-agent: bingbot\r\nCrawl-delay: 30\r\n\r\n\r\n\r\nSitemap: https://www.impacton.net/sitemap.xml"
+  },
+  "https://www.esgeconomy.com": {
+   "status": 200,
+   "fetchedAt": "2026-12-22T20:59:24+09:00",
+   "text": "User-agent: *\r\nDisallow: /admin/\r\nDisallow:/blog/  \r\nDisallow:/member/  \r\nDisallow:/pop_up/  \r\nDisallow:/banner/  \r\nDisallow:/com/  \r\nDisallow:/bannerManager/  \r\n\r\nSitemap:https://www.esgeconomy.com/sitemap.xml"
+  },
+  "https://www.snmnews.com": {
+   "status": 200,
+   "fetchedAt": "2026-12-22T20:59:26+09:00",
+   "text": "User-agent: *\r\nDisallow: /admin/\r\nDisallow: /ext_posco/"
+  },
+  "https://www.ferrotimes.com": {
+   "status": 200,
+   "fetchedAt": "2026-12-22T20:59:28+09:00",
+   "text": "User-agent: *\r\nDisallow: /admin/"
+  },
+  "https://www.e2news.com": {
+   "status": 200,
+   "fetchedAt": "2026-12-22T20:59:30+09:00",
+   "text": "User-agent: *\nDisallow: /admin/\n\n\nUser-agent: bingbot\nCrawl-delay: 30\n\nSitemap: http://www.e2news.com/sitemap.xml\n"
+  },
+  "https://www.energydaily.co.kr": {
+   "status": 200,
+   "fetchedAt": "2026-12-22T20:59:33+09:00",
+   "text": "User-agent: *\r\nDisallow: /admin/\r\n\r\nUser-agent: bingbot\r\nCrawl-delay: 30\r\n\r\n\r\n\r\nSitemap: https://www.energydaily.co.kr/sitemap.xml"
+  },
+  "https://www.hkbs.co.kr": {
+   "status": 200,
+   "fetchedAt": "2026-12-22T20:59:36+09:00",
+   "text": "User-agent: *\nDisallow: /admin/\n\nSitemap: http://www.hkbs.co.kr/sitemap.xml\n"
+  },
+  "https://tongsangnews.kr": {
+   "status": 200,
+   "fetchedAt": "2026-12-22T20:59:38+09:00",
+   "text": "﻿User-agent: *\nAllow: /"
   }
  },
  "blocked": {

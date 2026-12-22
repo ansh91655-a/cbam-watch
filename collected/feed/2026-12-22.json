@@ -107,8 +107,70 @@
     "same": 125
    },
    "textPath": "originals/text/a782dacf-ab68-44cc-986c-28fd1b4daa94/3b5ed8c15071.txt"
+  },
+  {
+   "id": "70204e16c590",
+   "source": "ep-oeil-2025-0419",
+   "kind": "row",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+   "text": "20/10/2026 | Interinstitutional negotiation to reach an agreement (trilogue) | |",
+   "seenAt": "2026-12-22T20:54:25+09:00",
+   "cells": [
+    "20/10/2026",
+    "Interinstitutional negotiation to reach an agreement (trilogue)",
+    "",
+    ""
+   ],
+   "textPath": "collected/pages/ep-oeil-2025-0419.txt"
+  },
+  {
+   "id": "9134e4f5699a",
+   "source": "ep-oeil-2025-0419",
+   "kind": "row",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+   "text": "30/11/2026 | Interinstitutional negotiation to reach an agreement (trilogue) | |",
+   "seenAt": "2026-12-22T20:54:25+09:00",
+   "cells": [
+    "30/11/2026",
+    "Interinstitutional negotiation to reach an agreement (trilogue)",
+    "",
+    ""
+   ],
+   "textPath": "collected/pages/ep-oeil-2025-0419.txt"
+  },
+  {
+   "id": "b5cbf505611d",
+   "source": "ep-oeil-2026-0211",
+   "kind": "row",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0211(COD)",
+   "text": "12/11/2026 | Interinstitutional negotiation to reach an agreement (trilogue) | |",
+   "seenAt": "2026-12-22T20:54:25+09:00",
+   "cells": [
+    "12/11/2026",
+    "Interinstitutional negotiation to reach an agreement (trilogue)",
+    "",
+    ""
+   ],
+   "textPath": "collected/pages/ep-oeil-2026-0211.txt"
+  },
+  {
+   "id": "635a9804f1e4",
+   "source": "uk-legislation",
+   "kind": "link",
+   "url": "https://www.legislation.gov.uk/uksi/2026/809/contents",
+   "text": "The Carbon Border Adjustment Mechanism (Calculation of CBAM Rate and Determination of Carbon Price Relief) Regulations 2026",
+   "seenAt": "2026-12-22T20:54:25+09:00"
+  },
+  {
+   "id": "a1a090acf480",
+   "source": "uk-govuk",
+   "kind": "link",
+   "url": "https://www.gov.uk/government/publications/currency-exchange-rates-when-claiming-carbon-price-relief-on-carbon-border-adjustment-mechanism-cbam-goods",
+   "text": "2026-12-22 | Currency exchange rates when claiming Carbon Price Relief on Carbon Border Adjustment Mechanism (CBAM) goods | Information has been updated to confirm that you should use the 1 October 2026 to 31 December 2026 (quarter 4) exchange rates for any Carbon Price Relief being claimed on Carbon Border Adjustment Mechanism (CBAM) goods imported in quarter 1 2027 (1 January 2027 to 31 March 20",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt",
+   "seenAt": "2026-12-22T21:01:37+09:00"
   }
  ],
- "generatedAt": "2026-12-22T11:34:30+09:00",
- "count": 12
+ "generatedAt": "2026-12-22T21:01:37+09:00",
+ "count": 17
 }

@@ -177,7 +177,7 @@
    "page": "ec-guidance",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-21T08:50:29+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -201,7 +201,7 @@
    "page": "ec-guidance",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-21T08:50:29+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -225,7 +225,7 @@
    "page": "ec-guidance",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-21T08:50:29+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -249,7 +249,7 @@
    "page": "ec-guidance",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-21T08:50:29+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -273,7 +273,7 @@
    "page": "ec-guidance",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-21T08:50:29+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -297,7 +297,7 @@
    "page": "ec-guidance",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-21T08:50:29+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -321,7 +321,7 @@
    "page": "ec-guidance",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-21T08:50:29+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -345,7 +345,7 @@
    "page": "ec-guidance",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-21T08:50:29+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -369,7 +369,7 @@
    "page": "ec-guidance",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-21T08:50:29+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -437,7 +437,7 @@
    "page": "ec-guidance",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-21T08:50:29+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -461,7 +461,7 @@
    "page": "ec-news",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-21T08:50:29+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -485,7 +485,7 @@
    "page": "ec-news",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-21T08:50:29+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -750,7 +750,7 @@
    "page": "ec-registry",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-18T08:48:01+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -798,7 +798,7 @@
    "page": "ec-registry",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-18T08:48:01+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -870,7 +870,7 @@
    "page": "ec-registry",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-18T08:48:01+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -893,7 +893,8 @@
      "diff": "originals/diffs/fdefe841-6058-47fe-962b-0e6e8d904f69/ffb786fe3be7-aab9ab75b168.json"
     }
    ],
-   "replaces": ""
+   "replaces": "",
+   "lastError": "0 IncompleteRead: IncompleteRead(1687552 bytes read)"
   },
   "d047c9eb-2acd-4d88-a561-6dda809d7b24": {
    "id": "d047c9eb-2acd-4d88-a561-6dda809d7b24",
@@ -904,7 +905,7 @@
    "page": "ec-registry",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-18T08:48:01+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -1024,7 +1025,7 @@
    "page": "ec-sectors",
    "firstSeen": "2026-11-10",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-18T08:48:01+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -1392,7 +1393,7 @@
    "page": "ec-guidance",
    "firstSeen": "2026-12-21",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-21T08:50:29+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -1416,7 +1417,7 @@
    "page": "ec-guidance",
    "firstSeen": "2026-12-21",
    "lastSeen": "2026-12-22",
-   "lastChecked": "2026-12-21T08:50:29+09:00",
+   "lastChecked": "2026-12-22T21:01:38+09:00",
    "linked": true,
    "versions": [
     {
@@ -1433,7 +1434,7 @@
   }
  },
  "baseline": "2026-11-10",
- "checkedAt": "2026-12-22T11:34:30+09:00",
+ "checkedAt": "2026-12-22T21:01:38+09:00",
  "full": false,
  "notes": [],
  "docCount": 56,
@@ -1449,16 +1450,18 @@
   "269d4894-0d2e-4c79-9ca3-cd1866803df6": {
    "firstSeen": "2026-12-21",
    "quiet": false,
-   "tries": 2,
+   "tries": 3,
    "page": "ec-news",
    "name": "",
    "label": "Download (423.64 KB - HTML)",
    "lastError": "403 HTTP Error 403: Forbidden",
-   "lastTried": "2026-12-22T11:34:30+09:00"
+   "lastTried": "2026-12-22T21:01:38+09:00"
   }
  },
  "pendingCount": 1,
  "checkedThisRun": 20,
- "unreachableCount": 0,
- "unreachableNames": []
+ "unreachableCount": 1,
+ "unreachableNames": [
+  "Download (423.64 KB - HTML)"
+ ]
 }
