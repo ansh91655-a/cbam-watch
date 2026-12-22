@@ -1,0 +1,149 @@
+{
+ "checkedAt": "2026-12-23T01:39:00+09:00",
+ "total": 546,
+ "open": 271,
+ "left": 0,
+ "unsure": {
+  "customs-taxation.learning.europa.eu": {
+   "count": 1,
+   "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  },
+  "data.europa.eu": {
+   "count": 70,
+   "why": "202"
+  },
+  "energy.ec.europa.eu": {
+   "count": 1,
+   "why": "403"
+  },
+  "eur-lex.europa.eu": {
+   "count": 105,
+   "why": "202"
+  },
+  "intragate.ec.europa.eu": {
+   "count": 1,
+   "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  },
+  "kdoctor.kosmes.or.kr": {
+   "count": 1,
+   "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  },
+  "openknowledge.kotra.or.kr": {
+   "count": 1,
+   "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  },
+  "taxation-customs.ec.europa.eu": {
+   "count": 11,
+   "why": "403"
+  },
+  "world.moleg.go.kr": {
+   "count": 1,
+   "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  },
+  "www.business-standard.com": {
+   "count": 1,
+   "why": "403"
+  },
+  "www.compass.or.kr": {
+   "count": 46,
+   "why": "robots.txt가 자동 읽기를 막음"
+  },
+  "www.consilium.europa.eu": {
+   "count": 3,
+   "why": "403"
+  },
+  "www.dehst.de": {
+   "count": 1,
+   "why": "403"
+  },
+  "www.efta.int": {
+   "count": 1,
+   "why": "403"
+  },
+  "www.europarl.europa.eu": {
+   "count": 2,
+   "why": "202"
+  },
+  "www.kiep.go.kr": {
+   "count": 1,
+   "why": "robots.txt가 자동 읽기를 막음"
+  },
+  "www.mcee.go.kr": {
+   "count": 2,
+   "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  },
+  "www.mofa.go.kr": {
+   "count": 2,
+   "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  },
+  "www.motir.go.kr": {
+   "count": 16,
+   "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  },
+  "www.regjeringen.no": {
+   "count": 1,
+   "why": "403"
+  },
+  "www.reneweuropegroup.eu": {
+   "count": 1,
+   "why": "403"
+  },
+  "www.spglobal.com": {
+   "count": 1,
+   "why": "403"
+  }
+ },
+ "gone": [
+  {
+   "url": "https://ec.europa.eu/eurostat/ramon/nomenclatures/index.cfm?TargetUrl=LST_NOM_DTL&StrNom=",
+   "why": "404",
+   "places": [
+    "규정 원문 guide-importers sec-5-2-1"
+   ],
+   "written": false,
+   "since": "2026-12-23",
+   "times": 1
+  },
+  {
+   "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustmentmechanism/cbam-registry-and-reporting_en",
+   "why": "404",
+   "places": [
+    "규정 원문 guide-2 sec-2"
+   ],
+   "written": false,
+   "since": "2026-12-23",
+   "times": 1
+  },
+  {
+   "url": "https://taxation-customs.ec.europa.eu/customs-4/customs-procedures-import-and-export-0/what-importation/inward-processing_en",
+   "why": "404",
+   "places": [
+    "규정 원문 guide-1 sec-2-4-7",
+    "규정 원문 guide-importers sec-4-3-6"
+   ],
+   "written": false,
+   "since": "2026-12-23",
+   "times": 1
+  },
+  {
+   "url": "https://www.ecb.europa.eu/stats/money/aggregates/anacredit/shared/pdf/List_of_national_iden",
+   "why": "404",
+   "places": [
+    "규정 원문 reg-portal sec-4-4-1"
+   ],
+   "written": false,
+   "since": "2026-12-23",
+   "times": 1
+  },
+  {
+   "url": "https://www.ecb.europa.eu/stats/money/aggregates/anacredit/shared/pdf/List_postal_code_formatting_",
+   "why": "404",
+   "places": [
+    "규정 원문 reg-portal sec-4-3"
+   ],
+   "written": false,
+   "since": "2026-12-23",
+   "times": 1
+  }
+ ]
+}
