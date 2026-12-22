@@ -42,6 +42,7 @@
 .sheet-stats p > span { font-size: var(--fs-s); font-weight: 600; color: var(--ink-3); }
 .sheet-stats b { font-size: 1.9rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .sheet-stats small { margin-left: 4px; font-size: 0.95rem; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+.sheet-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .sheet-how { font-size: var(--fs-s); line-height: 1.65; color: var(--ink-2); }
 .sheet-foot { max-width: 110ch; }
 .sheet-years { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; font-size: var(--fs-s); font-variant-numeric: tabular-nums; }

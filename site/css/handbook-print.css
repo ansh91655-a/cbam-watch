@@ -17,7 +17,7 @@
 
 /* 인쇄: 머리글과 바닥글, 옆의 목록, 단추를 빼고 글만 찍는다. 칸의 테두리와 그림자를 걷어 종이를 아낀다 */
 @media print {
-  .site-head, .site-foot, .skip, .preview-bar, .hb-side, .hb-pager, .hb-whole-actions, .view-head .tabs, .view-head .band-map, .view-head .fresh { display: none !important; }
+  .site-head, .site-foot, .skip, .preview-bar, .hb-side, .hb-pager, .hb-whole-actions, .view-head .tabs, .view-head .band-map, .view-head .band-foot { display: none !important; }
   .view-head { background: none !important; color: #000 !important; }
   .view-head h1 { color: #000 !important; }
   .view-head h1, .view-head .lead { opacity: 1 !important; animation: none !important; }   /* 들어오는 움직임이 끝나기 전에 인쇄해도 제목이 찍히게 */

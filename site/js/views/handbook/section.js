@@ -4,12 +4,13 @@ import { figureNode } from "../../figure/figure.js";
 import { formulaLine } from "../../figure/kinds/equation.js";
 import { lawHref } from "../../laws/refs.js";
 import { h, safeLink, table } from "../../ui/dom.js";
+import { keepWhole } from "../../ui/format.js";
 import { gloss } from "../../ui/gloss.js";
 import { icon } from "../../ui/icons.js";
 import { outMark } from "../../ui/outmark.js";
 import { stackable } from "../../ui/stack.js";
 
-const list = (section) => (section.list ? h(section.ordered ? "ol" : "ul", { class: "hb-list" }, section.list.map((text) => h("li", { text }))) : null);
+const list = (section) => (section.list ? h(section.ordered ? "ol" : "ul", { class: "hb-list" }, section.list.map((text) => h("li", { text: keepWhole(text) }))) : null);
 
 function formula(one) {
   if (!one) return null;
@@ -24,7 +25,7 @@ const LONG_CELL = 22;   // 칸의 글이 이보다 길면 긴 글로 본다
 // 칸이 셋 이상이고 긴 글이 든 표는 좁은 화면에서 줄마다 한 칸으로 쌓는다(칸이 좁아져 낱말이 글자마다 꺾이지 않게). 짧은 값의 표는 그대로 둔다.
 function sheet(one, name) {
   if (!one) return null;
-  const node = table(one.head, one.rows.map((cells) => h("tr", {}, cells.map((cell, at) => (at === 0 ? h("th", { scope: "row", text: cell }) : h("td", { text: cell }))))), `${name} 표`);
+  const node = table(one.head, one.rows.map((cells) => h("tr", {}, cells.map((cell, at) => (at === 0 ? h("th", { scope: "row", text: keepWhole(cell) }) : h("td", { text: keepWhole(cell) }))))), `${name} 표`);
   const crowded = one.head.length >= 3 && one.rows.some((cells) => cells.slice(1).some((cell) => String(cell).length > LONG_CELL));
   return crowded ? stackable(node) : node;
 }
@@ -63,7 +64,7 @@ export function sectionNode(chapterId, section, whole = false, scope = "") {
   const side = [terms(section), caveat(section.caveat), basis(section.basis), see(section.see)].filter(Boolean);
   const here = `#handbook-${chapterId}.${section.id}`;
   const name = whole ? `${chapterId}-${section.id}` : section.id;
-  const paragraphs = section.body.map((text) => h("p", { text }));
+  const paragraphs = section.body.map((text) => h("p", { text: keepWhole(text) }));
   // 그림은 문단을 모두 놓은 뒤에 놓는다. 그림에 자리(after)가 적혀 있으면 그만큼의 문단 뒤에 놓는다(목록을 가리키는 마지막 문단이 목록과 떨어지지 않게)
   const before = section.figure && Number.isInteger(section.figure.after) ? section.figure.after : paragraphs.length;
   const node = h("section", { class: "panel hb-sec", id: `hb-${name}`, "aria-labelledby": `hb-h-${name}`, tabindex: "-1" }, [

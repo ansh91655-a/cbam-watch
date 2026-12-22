@@ -119,6 +119,12 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 .view-head .lead { max-width: 88ch; color: var(--on-deep-2); text-wrap: pretty; }
 .view-head .fresh { font-size: 0.8rem; color: var(--on-deep-3); font-variant-numeric: tabular-nums; }
 .view-head .fresh[data-state="stale"], .view-head .fresh[data-state="bad"] { color: var(--accent); }
+.band-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.band-foot .fresh { margin: 0; }
+/* 공유 단추(ui/share.js): 머리 띠에서 갱신 시각이나 소식의 날짜 옆에 놓는다 */
+.share { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 13px 4px 11px; border: 1px solid color-mix(in srgb, var(--on-deep) 26%, transparent); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--on-deep) 7%, transparent); color: var(--on-deep-2); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+.share:hover { border-color: color-mix(in srgb, var(--on-deep) 50%, transparent); color: var(--on-deep); }
+.share[data-state="done"] { border-color: var(--accent); color: var(--accent); }
 
 .cols { display: grid; gap: var(--gap-6) 36px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr) 330px; align-items: start; } }

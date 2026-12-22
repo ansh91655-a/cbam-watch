@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>글마다의 공유 미리보기 그림</title>
+<!--
+  글마다 다른 미리보기 그림(site/assets/share/<번호>/<이름>.jpg)의 원본이다. 크기는 1200x630. 적을 말과 삽화는 sources/share.json의 pictures에 있다.
+  고친 뒤에는 sources/share.json의 version을 올리고 `node tools/art/share.mjs`로 다시 찍는다(카카오톡은 주소가 같은 그림을 다시 받지 않는다).
+  사이트의 색, 글꼴, 점 지도, 삽화를 그대로 가져다 쓴다. 대화방에서는 폭 230픽셀 안팎으로 줄어 보이고 위아래가 조금 잘리므로, 글자는 크게 쓰고 가장자리를 비운다.
+  주소: /tools/art/share.html?key=<이름>
+-->
+<link rel="stylesheet" href="/site/assets/fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="/site/css/tokens.css">
+<link rel="stylesheet" href="/site/css/layout.css">
+<link rel="stylesheet" href="/site/css/map.css">
+<link rel="stylesheet" href="/site/css/art.css">
+<style>
+  html, body { margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; font-family: var(--font); color: #ffffff; background: var(--hero-bg); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+  .frame { position: relative; width: 1200px; height: 630px; padding: 62px 70px 66px; box-sizing: border-box; display: grid; grid-template-rows: auto 1fr; }
+  .top { position: relative; z-index: 2; display: flex; align-items: center; gap: 20px; }
+  .top img { width: 76px; height: 76px; filter: drop-shadow(0 12px 26px rgba(3, 8, 30, .55)); }
+  .frame .brand { gap: 16px; }
+  .frame .brand-word { font-size: 40px; }
+  .frame .brand-name { padding-left: 18px; font-size: 31px; }
+  .frame .brand-name::before { width: 3px; }
+  .copy { position: relative; z-index: 2; align-self: center; display: grid; gap: 24px; justify-items: start; max-width: 660px; }
+  .kicker { padding: 8px 24px; border: 1.5px solid rgba(170, 195, 255, .42); border-radius: 999px; background: rgba(60, 98, 220, .32); font-size: 32px; font-weight: 700; letter-spacing: -0.02em; color: #e6edff; }
+  h1 { margin: 0; font-size: 84px; font-weight: 800; line-height: 1.16; letter-spacing: -0.045em; text-shadow: 0 2px 26px rgba(4, 9, 32, .75); }
+  h1.long { font-size: 72px; }
+  h1 span { display: block; white-space: nowrap; }
+  .map-back { position: absolute; top: 14px; right: -50px; width: 780px; aspect-ratio: 1120 / 605; opacity: .34;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%, #000 94%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 34%, #000 94%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent); mask-composite: intersect; }
+  .map-back .map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .map-back .map-lane, .map-back .map-lane-glow, .map-back .map-port, .map-back .map-light, .map-back .map-home-pulse, .map-back .map-over, .map-back .map-kr { display: none; }
+  .frame > .art { position: absolute; z-index: 1; right: 34px; top: 108px; width: 560px; height: 440px; filter: drop-shadow(0 26px 40px rgba(2, 6, 28, .42)); }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div id="map"></div>
+  <div class="art" data-on="dark" id="art"></div>
+  <div class="top"><img src="/site/assets/icon/mark.svg" alt=""><div class="brand"><span class="brand-word">CBAM</span><span class="brand-name">규제동향</span></div></div>
+  <div class="copy"><span class="kicker" id="kicker"></span><h1 id="title"></h1></div>
+</div>
+<script type="module">
+  import { heroMap } from "/site/js/ui/heromap.js";
+  const map = heroMap();
+  map.className = "map-back";
+  document.getElementById("map").replaceWith(map);
+  const key = new URLSearchParams(location.search).get("key");
+  const book = await (await fetch("/sources/share.json")).json();
+  const picture = book.pictures.find((one) => one.key === key);
+  document.getElementById("kicker").textContent = picture.kicker;
+  const title = document.getElementById("title");
+  title.replaceChildren(...picture.title.map((line) => Object.assign(document.createElement("span"), { textContent: line })));
+  title.classList.toggle("long", Math.max(...picture.title.map((line) => line.length)) > 8);
+  document.getElementById("art").innerHTML = await (await fetch(`/site/assets/art/${picture.art}.svg`)).text();
+  await document.fonts.ready;
+  document.body.dataset.ready = "true";
+</script>
+</body>
+</html>

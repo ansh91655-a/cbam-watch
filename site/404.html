@@ -46,13 +46,13 @@
   <p class="note">개인이 운영하는 비공식 사이트입니다. 유럽연합(EU)과 그 기관의 공식 사이트가 아닙니다.</p>
 </main>
 <script>
-  // 경로가 화면의 이름처럼 생겼으면(/cbam-watch/rules, /cbam-watch/terms.html) 사이트의 그 주소(#rules)로 보낸다.
+  // 경로가 화면의 이름처럼 생겼으면(/cbam-watch/rules, /cbam-watch/terms.html, 없어진 공유용 쪽 /cbam-watch/s/item-….html) 사이트의 그 주소(#rules)로 보낸다.
   // 그런 화면이 없으면 사이트가 찾으려던 화면을 어림해 안내한다. 그 밖의 경로는 이 화면에 그대로 둔다.
   (function () {
     var home = document.getElementById("home").href;
     var base = new URL(home).pathname;
     var rest = location.pathname.indexOf(base) === 0 ? location.pathname.slice(base.length) : "";
-    var name = rest.replace(/\/+$/, "").replace(/\.html?$/i, "");
+    var name = rest.replace(/^s\//, "").replace(/\/+$/, "").replace(/\.html?$/i, "");
     if (/^[A-Za-z][A-Za-z0-9.-]{1,60}$/.test(name) && name.toLowerCase() !== "404") location.replace(home + "#" + name);
   })();
 </script>

@@ -16,7 +16,7 @@
   .band-inner > :not(.band-map) { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .band-inner > h1 { animation-delay: 0.05s; }
   .band-inner > .lead, .band-inner > .item-meta { animation-delay: 0.11s; }
-  .band-inner > .fresh { animation-delay: 0.17s; }
+  .band-inner > .band-foot { animation-delay: 0.17s; }
   .hero-strip { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
 
   /* 가격 그림: 선이 왼쪽에서 그려지고, 면이 차오르고, 마지막 점과 값이 나타난다 */

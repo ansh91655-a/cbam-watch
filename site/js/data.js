@@ -51,6 +51,8 @@ export const spread = () => load("spread", { rows: [] });
 export const routes = () => load("routes", { sectors: [] }).then((body) => body.sectors || []);
 // 인증서 비용 추정의 자료(법령의 표에서 만든 품목별 CBAM 벤치마크와 기본값, 마크업 등). 품목이 많아 짧은 꼴로 실려 있다(js/calc/compute.js의 unpack이 편다).
 export const calc = () => load("calc", { goods: [] });
+// 영국 CBAM 비용 추정의 자료: 영국 정부가 공표한 품목별 기본값과 분기별 요율, 고시 환율(js/ukcalc/compute.js의 unpack이 편다).
+export const ukcalc = () => load("ukcalc", { goods: [], quarters: [] });
 // CBAM 해설서(tools/publish/handbook.py): 장과 절, 절마다의 근거 조문, 한데 모은 용어 풀이
 export const handbook = () => load("handbook", { chapters: [] }).then((body) => ({ chapters: [], terms: [], ...body }));
 // 규정 원문: 법령의 목록과 차례, 법령 하나의 본문과 번역, 전체 규정 검색에 쓰는 글(크므로 찾을 때만 읽는다)
@@ -73,6 +75,8 @@ export const gloss = () => load("gloss", { terms: [] }).then((body) => ({ terms:
 export const sheet = () => load("sheet", {}).then((body) => ({ basis: [], read: [], ...body }));
 // 소식, 의무 일정, 용어집과 규정 원문을 잇는 자료(tools/publish/crossrefs.py). 없으면 빈 것으로 본다(잇는 링크만 보이지 않는다)
 export const refs = () => load("refs", {}).then((body) => ({ items: {}, duties: {}, terms: {}, laws: {}, read: { terms: {}, rules: {} }, ...body }));
+// 글마다의 공유용 쪽이 있는 화면(tools/publish/share). 없으면 지금 주소를 그대로 보낸다
+export const share = () => load("share", { folder: "s", pages: {} });
 export const moved = () => load("moved", { moved: {} }).then((body) => body.moved || {});
 
 // 판 비교 결과는 문서마다 따로 있어서 필요할 때만 읽는다.

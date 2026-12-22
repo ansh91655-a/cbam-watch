@@ -1,0 +1,325 @@
+{
+ "asOf": "2026-12-23",
+ "sources": [
+  {
+   "key": "act",
+   "text": "2026년 재정법 제5편",
+   "url": "https://www.legislation.gov.uk/ukpga/2026/11/part/5"
+  },
+  {
+   "key": "schedule17",
+   "text": "2026년 재정법 부칙 17",
+   "url": "https://www.legislation.gov.uk/ukpga/2026/11/schedule/17"
+  },
+  {
+   "key": "emissions",
+   "text": "배출량·검증 규정(SI 2026/995)",
+   "url": "https://www.legislation.gov.uk/uksi/2026/995"
+  },
+  {
+   "key": "rate",
+   "text": "요율·탄소가격 경감 규정(SI 2026/809)",
+   "url": "https://www.legislation.gov.uk/uksi/2026/809"
+  },
+  {
+   "key": "relief",
+   "text": "탄소가격 경감 개정 규정(SI 2026/1330)",
+   "url": "https://www.legislation.gov.uk/uksi/2026/1330"
+  },
+  {
+   "key": "transition",
+   "text": "경과 규정(SI 2026/830)",
+   "url": "https://www.legislation.gov.uk/uksi/2026/830"
+  },
+  {
+   "key": "ratepage",
+   "text": "영국 정부 요율 안내",
+   "url": "https://www.gov.uk/guidance/rates-for-the-carbon-border-adjustment-mechanism-cbam"
+  },
+  {
+   "key": "notice",
+   "text": "기본값 고시와 신고·경감 고시",
+   "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document"
+  },
+  {
+   "key": "defaults",
+   "text": "영국 정부 기본값 안내",
+   "url": "https://www.gov.uk/government/publications/check-the-default-values-for-the-carbon-border-adjustment-mechanism-cbam"
+  },
+  {
+   "key": "intensity",
+   "text": "배출집약도 안내",
+   "url": "https://www.gov.uk/guidance/getting-the-emissions-intensity-when-importing-carbon-border-adjustment-mechanism-cbam-goods"
+  },
+  {
+   "key": "schemes",
+   "text": "적격 탄소가격제도 목록",
+   "url": "https://www.gov.uk/government/publications/uk-cbam-current-qualifying-carbon-pricing-schemes"
+  },
+  {
+   "key": "exchange",
+   "text": "탄소가격 경감 환율",
+   "url": "https://www.gov.uk/government/publications/currency-exchange-rates-when-claiming-carbon-price-relief-on-carbon-border-adjustment-mechanism-cbam-goods"
+  }
+ ],
+ "pages": {
+  "rates": "ratepage",
+  "goods": "defaults",
+  "exchange": "exchange"
+ },
+ "formula": {
+  "text": "CBAM 세액 = 수입 물량 × 기본값(또는 배출집약도) × 수입한 분기의 부문별 요율. 납부할 세액 = CBAM 세액 − 탄소가격 경감.",
+  "sources": [
+   "act",
+   "emissions",
+   "rate"
+  ],
+  "evidence": [
+   {
+    "path": "collected/archive/pages/uk-legislation/ukpga-2026-11-part-5.txt",
+    "contains": [
+     "CBAM is charged at an amount equal to the sectoral domestic price applicable in respect of the CBAM good multiplied by the number of tonnes of carbon dioxide equivalent emissions embodied in the CBAM good.",
+     "The amount of CBAM charged on emissions may be reduced under this section if another monetary amount is payable in relation to the emissions"
+    ]
+   },
+   {
+    "path": "collected/archive/pages/uk-legislation/uksi-2026-995.txt",
+    "contains": [
+     "the emissions are the weight of the good multiplied by the default value.",
+     "Multiply the emissions intensity by the weight of the imported CBAM good."
+    ]
+   },
+   {
+    "path": "collected/archive/pages/uk-legislation/uksi-2026-809-full.txt",
+    "contains": [
+     "“A” is the effective carbon price for that good;",
+     "“B” is the emissions embodied in that good, disregarding emissions not subject to a qualifying carbon pricing scheme."
+    ]
+   }
+  ]
+ },
+ "notes": [
+  {
+   "key": "payer",
+   "text": "영국 CBAM의 납세의무자는 영국의 수입자입니다. 사업 과정에서 수입한 대상 품목의 가액이 직전 12개월 합계 5만 파운드 이상이거나, 30일 안에 5만 파운드 이상을 수입할 것으로 예상되면 등록 대상입니다. 등록 대상자나 등록자가 아닌 수입자에게는 부과되지 않습니다.",
+   "sources": [
+    "act",
+    "schedule17"
+   ],
+   "links": [
+    {
+     "href": "#handbook-uk.registration",
+     "text": "해설서에서 등록 기준 보기"
+    }
+   ],
+   "evidence": [
+    {
+     "path": "collected/archive/pages/uk-legislation/ukpga-2026-11-part-5.txt",
+     "contains": [
+      "The person liable to CBAM on the emissions embodied in a CBAM good is the importer.",
+      "is, at the time the good is imported, neither registrable nor registered (see Part 2 of Schedule 17), or"
+     ]
+    },
+    {
+     "path": "collected/archive/pages/uk-legislation/ukpga-2026-11-schedule-17.txt",
+     "contains": [
+      "it is the first day of the month and, during the preceding 12 months, the person imported into the United Kingdom CBAM goods with an aggregate value of £50,000 or more in the course of a business, or",
+      "CBAM goods with an aggregate value of £50,000 or more before the end of a period of 30 days."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rates",
+   "text": "요율은 영국 재무부가 부문과 분기별로 계산해 공표하며, 제품을 수입한 분기의 요율이 적용됩니다. 직전 분기 영국 배출권 경매 낙찰가의 평균에서 부문별 무상할당 비율만큼 낮춘 값이므로 무상할당을 따로 조정하지 않습니다.",
+   "sources": [
+    "act",
+    "ratepage"
+   ],
+   "links": [
+    {
+     "href": "#handbook-uk.rate-relief",
+     "text": "해설서에서 계산 방법 보기"
+    }
+   ],
+   "evidence": [
+    {
+     "path": "collected/archive/pages/uk-legislation/ukpga-2026-11-part-5.txt",
+     "contains": [
+      "The Treasury must calculate and publish the sectoral domestic price for each CBAM sector for each quarter",
+      "by reference to auction clearing prices for UK ETS allowances at auctions during the quarter preceding quarter Q, or",
+      "Reduce that price by a percentage equal to the baseline free allocation percentage for the CBAM sector, as adjusted by a factor specified by regulations under subsection (6)"
+     ]
+    },
+    {
+     "page": "rates",
+     "contains": [
+      "quarter it was imported into the UK",
+      "The rates will change quarterly"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "defaults",
+   "text": "기본값은 원산지와 관계없이 품목별로 하나이며, 2027년 1월 1일부터 2028년 12월 31일까지 적용됩니다. 비료를 제외한 부문의 값에는 10%의 마크업이 이미 반영되어 있습니다. 2029년부터는 국가별 기본값으로 바뀔 예정입니다.",
+   "sources": [
+    "defaults",
+    "notice"
+   ],
+   "evidence": [
+    {
+     "page": "defaults-",
+     "contains": [
+      "The values apply to each Carbon Border Adjustment Mechanism (CBAM) good, regardless of origin."
+     ]
+    },
+    {
+     "page": "notice-the-carbon-border-adjustment-mechanism-default-values-force-of-law-notice",
+     "contains": [
+      "a markup of 10% has been applied in all sectors except fertiliser, where no markup is applied.",
+      "These default values will be in force from 1 January 2027 to 31 December 2028.",
+      "From 2029, the UK will move to country-specific default values, with one default value per CBAM good per country."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "choice",
+   "text": "기본값으로 신고한 뒤에는 실제배출량으로 수정할 수 없습니다. 최종 제품에 기본값을 적용하면서 전구물질에만 실제배출량을 적용할 수도 없습니다.",
+   "sources": [
+    "defaults"
+   ],
+   "evidence": {
+    "page": "defaults-",
+    "contains": [
+     "If you submit a CBAM return that uses default values, you cannot amend it later with actual emissions data.",
+     "You cannot use actual emissions data for precursor CBAM goods and default values for the final CBAM good."
+    ]
+   }
+  },
+  {
+   "key": "intensity",
+   "text": "실제배출량으로 신고하려면 영국의 요건을 갖춘 검증기관의 검증보고서가 필요합니다. EU CBAM 등 다른 제도에서 받은 검증기관 인정이나 검증보고서가 영국에서 자동으로 인정되지는 않습니다.",
+   "sources": [
+    "intensity"
+   ],
+   "links": [
+    {
+     "href": "#handbook-uk.emissions",
+     "text": "해설서에서 산정과 검증 보기"
+    }
+   ],
+   "evidence": {
+    "page": "intensity",
+    "contains": [
+     "If you’re using actual verified emissions you’ll need to get a verification report.",
+     "Accreditation for another CBAM scheme does not automatically qualify a verifier for UK CBAM.",
+     "A verification report produced for another CBAM scheme does not automatically qualify as a verification report for UK CBAM."
+    ]
+   }
+  },
+  {
+   "key": "relief",
+   "text": "생산 기반 탄소가격 경감은 제품을 제조하거나 가공한 사업장이 적격 탄소가격제도에 참여하고, 검증기관이 작성한 탄소가격 검증 양식을 갖추어야 신청할 수 있습니다. 대한민국 배출권거래제(K-ETS)는 영국 정부의 적격 제도 목록(2026년 11월 27일 기준)에 포함되어 있습니다. 무상 배출권으로 충당한 배출량은 경감 대상이 아닙니다.",
+   "sources": [
+    "rate",
+    "schemes"
+   ],
+   "links": [
+    {
+     "href": "#handbook-uk.rate-relief",
+     "text": "해설서에서 경감 요건 보기"
+    }
+   ],
+   "evidence": [
+    {
+     "path": "collected/archive/pages/uk-legislation/uksi-2026-809-full.txt",
+     "contains": [
+      "a good has been manufactured or processed by an installation participating in a qualifying carbon pricing scheme, including where such participation is on a voluntary basis, and",
+      "must obtain a carbon pricing verification form that has been completed by a verifier"
+     ]
+    },
+    {
+     "page": "schemes-",
+     "contains": [
+      "Korea Emissions Trading System (K-ETS)",
+      "is based on the information available as of 27 November 2026",
+      "Emissions covered by free allowances do not qualify for relief because no effective carbon price has been paid on them."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "conversion",
+   "text": "경감액은 수입한 분기의 직전 분기 탄소가격으로 계산하며, 변동 가격이면 그 분기의 평균을 적용합니다. 외화 금액은 영국 국세청이 고시한 환율로 환산한 뒤 소수점 둘째 자리까지 버림합니다. 경감액은 해당 품목의 CBAM 세액을 넘을 수 없습니다.",
+   "sources": [
+    "notice",
+    "exchange",
+    "relief"
+   ],
+   "evidence": [
+    {
+     "page": "notice-the-carbon-border-adjustment-mechanism-force-of-law-notice",
+     "contains": [
+      "the importer must take the price from the calendar quarter prior to the date of the tax point",
+      "if the headline carbon price was variable rather than fixed, the mean average from that quarter must be used",
+      "In all cases, following conversion, the liable person must round down to two decimal places."
+     ]
+    },
+    {
+     "path": "collected/archive/pages/uk-legislation/uksi-2026-1330-full.txt",
+     "contains": [
+      "The maximum amount that may be claimed by way of carbon price relief in relation to a CBAM good is a sum equivalent to the liability to CBAM."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "precursor",
+   "text": "다른 사업장에서 만든 전구물질을 사용한 제품은 전구물질과 제품의 경감액을 따로 계산해 더해야 합니다. 이 추정은 하나의 실효 탄소가격으로 계산하므로, 해당하는 제품은 실제 경감액과 차이가 있을 수 있습니다.",
+   "sources": [
+    "notice"
+   ],
+   "evidence": {
+    "page": "notice-the-carbon-border-adjustment-mechanism-force-of-law-notice",
+    "contains": [
+     "where a precursor good and complex CBAM good were not produced and processed at the same installation, the calculation of the carbon price relief must be done separately for",
+     "All of the amounts calculated for each precursor good and the complex good must be added together"
+    ]
+   }
+  },
+  {
+   "key": "rounding",
+   "text": "영국 규정은 문맥상 달리 해석해야 하는 경우가 아니면 톤 단위의 수치를 가장 가까운 톤으로 반올림하도록 정하고 있습니다. 이 추정은 물량과 내재배출량을 반올림하지 않고 계산하므로 신고 금액과 차이가 있을 수 있습니다.",
+   "sources": [
+    "emissions"
+   ],
+   "evidence": {
+    "path": "collected/archive/pages/uk-legislation/uksi-2026-995.txt",
+    "contains": [
+     "“tonne” means metric tonne, and any figure in tonnes must be rounded to the nearest tonne, unless the context otherwise requires;"
+    ]
+   }
+  },
+  {
+   "key": "payment",
+   "text": "2027년에 수입한 물량은 한 해 전체를 하나의 회계기간으로 신고합니다. 신고와 납부 기한은 2028년 5월 31일입니다.",
+   "sources": [
+    "transition"
+   ],
+   "links": [
+    {
+     "href": "#handbook-uk.returns",
+     "text": "해설서에서 신고 기한 보기"
+    }
+   ],
+   "evidence": {
+    "path": "collected/archive/pages/uk-legislation/uksi-2026-830.txt",
+    "contains": [
+     "in respect of the accounting period ending with 31st December 2027, before the end of 31st May 2028;"
+    ]
+   }
+  }
+ ]
+}

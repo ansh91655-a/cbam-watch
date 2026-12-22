@@ -49,7 +49,10 @@ export function costSection(good, now, rows, priceText, pathName) {
           ],
         }),
         h("p", { class: "sheet-how", text: how(now) }),
-        h("p", {}, h("a", { class: "btn", href: `#calc-${good.code}` }, [icon("emissions", 15), h("span", { text: "조건을 변경해 추정하기" })])),
+        h("p", { class: "sheet-acts" }, [
+          h("a", { class: "btn", href: `#calc-${good.code}` }, [icon("emissions", 15), h("span", { text: "조건을 변경해 추정하기" })]),
+          h("a", { class: "btn", href: `#ukcalc-${good.code}` }, [icon("pound", 15), h("span", { text: "영국 CBAM 비용 추정" })]),
+        ]),
       ]),
       h("div", { class: "sheet-block" }, [
         h("p", { class: "sheet-label" }, [h("span", { text: priced ? "연도별 비용" : "연도별 인증서 수" }), h("small", { text: priced ? "제품 1톤당 유로와 인증서 수" : "제품 1톤당" })]),

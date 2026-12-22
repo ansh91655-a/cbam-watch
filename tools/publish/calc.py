@@ -9,7 +9,6 @@
 검사: python -m tools.publish.calc   (문제가 있으면 0이 아닌 값으로 끝난다)
 """
 import json
-import pathlib
 import re
 import sys
 
@@ -17,52 +16,12 @@ from tools.calc import build
 from tools.check import style_check
 from tools.calc.source import Unreadable
 from tools.common.jsonio import read_json
+from tools.publish.evidence import DRIFT, evidence_problems, keys_of, phrases_of, text_of
 
 SOURCE = "data/calc.json"
 GOODS = build.TARGET
-STORED = (pathlib.Path("collected/archive"), pathlib.Path("originals/text"))  # 근거로 삼을 수 있는 받아 둔 글: 모아 둔 공식 기록, EU 집행위원회 문서에서 뽑은 본문
 SECTORS = ("cement", "fertilisers", "steel", "aluminium", "hydrogen")
-DRIFT = "근거 어긋남"
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-_texts = {}
-
-
-def _text(path):
-    """받아 둔 글을 빈칸을 하나로 줄여 돌려준다. 저장소의 받아 둔 자료 폴더 밖이거나 없으면 None."""
-    file = pathlib.Path(str(path))
-    if not any(folder in file.parents for folder in STORED) or ".." in file.parts or not file.exists():
-        return None
-    if str(file) not in _texts:
-        _texts[str(file)] = " ".join(file.read_text(encoding="utf-8").split())
-    return _texts[str(file)]
-
-
-def _phrases(evidence):
-    contains = (evidence or {}).get("contains")
-    return [contains] if isinstance(contains, str) else list(contains or [])
-
-
-def evidence_problems(where, evidence, values=()):
-    """근거 대목이 받아 둔 글에 있는지, 값들이 그 대목 안에 '10 %' 꼴로 들어 있는지 본다. 근거가 여럿이면(목록) 하나씩 본다."""
-    if isinstance(evidence, list):
-        return [row for one in evidence for row in evidence_problems(where, one, values)] if evidence else [(where, "근거 글의 경로나 대목이 없음")]
-    phrases = _phrases(evidence)
-    if not isinstance(evidence, dict) or not evidence.get("path") or not phrases:
-        return [(where, "근거 글의 경로나 대목이 없음")]
-    text = _text(evidence["path"])
-    if text is None:
-        return [(where, f"{DRIFT}: 근거 글이 없음: {evidence['path']}")]
-    found = [(where, f"{DRIFT}: 글에 없는 대목 '{phrase[:60]}'") for phrase in phrases if " ".join(phrase.split()) not in text]
-    joined = " ".join(phrases)
-    found += [(where, f"{DRIFT}: 대목에 값 {value:g} %가 없음") for value in values if not re.search(rf"(?<![\d.,]){value:g}\s?%", joined)]
-    return found
-
-
-def _keys(entry):
-    """항목이 가리키는 근거 자료의 열쇠들: source(하나)나 sources(여럿)로 적는다."""
-    if isinstance(entry.get("sources"), list):
-        return [key for key in entry["sources"] if isinstance(key, str)]
-    return [entry["source"]] if isinstance(entry.get("source"), str) else []
 
 
 def _years(values, low=0, high=100):
@@ -92,7 +51,7 @@ def terms_problems(terms):
         found.append(("부문 간 보정계수", "해마다의 값이 없음"))
     else:
         found += evidence_problems("부문 간 보정계수", cscf.get("evidence"), set(cscf["values"].values()))
-        phrase = " ".join(_phrases(cscf.get("evidence")))
+        phrase = " ".join(phrases_of(cscf.get("evidence")))
         years = sorted(int(year) for year in cscf["values"])
         if f"{years[0]} to {years[-1]}" not in phrase:
             found.append(("부문 간 보정계수", f"{DRIFT}: 대목에 기간 '{years[0]} to {years[-1]}'이 없음"))
@@ -107,7 +66,7 @@ def terms_problems(terms):
             where = f"연도 구간 ({period['key']})"
             found += evidence_problems(where, period.get("evidence"))
             short = f"{period['from']}-{str(period['to'])[2:]}"
-            if short not in " ".join(_phrases(period.get("evidence"))) or f"({period['key']})" not in " ".join(_phrases(period.get("evidence"))):
+            if short not in " ".join(phrases_of(period.get("evidence"))) or f"({period['key']})" not in " ".join(phrases_of(period.get("evidence"))):
                 found.append((where, f"{DRIFT}: 대목에 표시 ({period['key']})나 기간 '{short}'이 없음"))
     # 생산경로의 이름: '(C) Carbon Steel based on BF/BOF'가 표의 주석에 있어야 한다
     routes = terms.get("routes") or []
@@ -115,7 +74,7 @@ def terms_problems(terms):
     if len(set(keys)) != len(keys) or any(not route.get("key") or not route.get("name") or not route.get("en") for route in routes):
         found.append(("생산경로", "열쇠가 겹치거나 이름이 빠짐"))
     else:
-        text = _text((terms.get("routesEvidence") or {}).get("path", ""))
+        text = text_of((terms.get("routesEvidence") or {}).get("path", ""))
         if text is None:
             found.append(("생산경로", f"{DRIFT}: 근거 글이 없음"))
         else:
@@ -125,7 +84,7 @@ def terms_problems(terms):
     if any(not source.get("key") or not source.get("text") or not str(source.get("url", "")).startswith("https://") for source in terms.get("sources") or []) or not sources:
         found.append(("근거 자료", "열쇠, 이름, 주소 가운데 빠진 것이 있음"))
     formula = terms.get("formula") or {}
-    if not formula.get("text") or not _keys(formula) or not set(_keys(formula)) <= sources:
+    if not formula.get("text") or not keys_of(formula) or not set(keys_of(formula)) <= sources:
         found.append(("계산식", "글이 없거나 근거 자료를 가리키지 않음"))
     else:
         found += evidence_problems("계산식", formula.get("evidence"))
@@ -137,7 +96,7 @@ def terms_problems(terms):
         found.append(("설명 글", "글이 없거나 열쇠가 겹침"))
     for note in notes:
         where = f"설명 글 {note.get('key', '?')}"
-        if not note.get("text") or not _keys(note) or not set(_keys(note)) <= sources:
+        if not note.get("text") or not keys_of(note) or not set(keys_of(note)) <= sources:
             found.append((where, "글이 없거나 근거 자료를 가리키지 않음"))
         else:
             found += evidence_problems(where, note.get("evidence"))
@@ -152,7 +111,7 @@ def glossary_problems(glossary, sources):
         found.append(("용어 풀이", "풀이가 없거나 열쇠가 겹침"))
     for term in glossary:
         where = f"용어 풀이 {term.get('key', '?')}"
-        if not all(str(term.get(key, "")).strip() for key in ("key", "ko", "en", "text")) or not _keys(term) or not set(_keys(term)) <= sources:
+        if not all(str(term.get(key, "")).strip() for key in ("key", "ko", "en", "text")) or not keys_of(term) or not set(keys_of(term)) <= sources:
             found.append((where, "열쇠, 국문, 영문, 풀이 가운데 빠진 것이 있거나 근거 자료를 가리키지 않음"))
             continue
         found += [(where, f"표기: {hit['message']}") for hit in style_check.check(term["text"]) if hit["hard"]]
@@ -223,10 +182,10 @@ def public(terms, goods):
         "cscf": terms["cscf"]["values"],
         "periods": [{"key": period["key"], "from": period["from"], "to": period["to"]} for period in terms["periods"]],
         "routes": [{"key": route["key"], "name": route["name"]} for route in terms["routes"]],
-        "formula": {"text": terms["formula"]["text"], "sources": [sources[key] for key in _keys(terms["formula"])]},
-        "notes": [{"key": note["key"], "text": note["text"], "sources": [sources[key] for key in _keys(note)]} for note in terms["notes"]],
+        "formula": {"text": terms["formula"]["text"], "sources": [sources[key] for key in keys_of(terms["formula"])]},
+        "notes": [{"key": note["key"], "text": note["text"], "sources": [sources[key] for key in keys_of(note)]} for note in terms["notes"]],
         "glossary": [{"key": term["key"], "ko": term["ko"], "en": term["en"], "abbr": term.get("abbr", ""), "text": term["text"],
-                      "sources": [sources[key] for key in _keys(term)]} for term in terms["glossary"]],
+                      "sources": [sources[key] for key in keys_of(term)]} for term in terms["glossary"]],
         "sources": list(sources.values()),
         "korea": goods["builtFrom"]["defaults"]["korea"]["caption"],
         "rows": [[row["shown"], row["text"], row["origin"], row["direct"], row["indirect"], row["total"]] for row in goods["rows"]],

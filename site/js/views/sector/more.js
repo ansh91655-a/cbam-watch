@@ -23,7 +23,8 @@ export function calcSection(sector) {
     markups ? h("p", { class: "sector-markup" }, [h("b", { text: "기본값에 적용되는 마크업" }), h("span", { text: markups })]) : null,
     h("p", { class: "sector-side-links" }, [
       h("a", { class: "btn", href: `#sector-${sector.key}.values` }, [icon("sources", 15), h("span", { text: "품목별 값 보기" })]),
-      h("a", { class: "btn btn-main", href: calc.first ? `#calc-${calc.first}` : "#calc" }, [icon("emissions", 15), h("span", { text: "비용 추정하기" })]),
+      h("a", { class: "btn btn-main", href: calc.first ? `#calc-${calc.first}` : "#calc" }, [icon("emissions", 15), h("span", { text: "EU 비용 추정하기" })]),
+      h("a", { class: "btn", href: calc.first ? `#ukcalc-${calc.first}` : "#ukcalc" }, [icon("pound", 15), h("span", { text: "영국 비용 추정하기" })]),
     ]),
     h("p", { class: "count" }, [h("span", { text: "근거: " }), h("a", { href: "#law-32025R2621", text: "기본값 이행규정" }), h("span", { text: ", " }), h("a", { href: "#law-32025R2620", text: "무상할당 조정 이행규정" })]),
   ]);

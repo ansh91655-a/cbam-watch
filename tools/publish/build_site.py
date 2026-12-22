@@ -11,7 +11,7 @@ from tools.check import term_check
 from tools.common.jsonio import read_json, today, write_json
 from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
-from tools.publish import bundle, calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, quotes, regulations, report, routes, rule_steps, sectors, shelf, source_names, spread, thumbs, toolkit
+from tools.publish import bundle, calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, quotes, regulations, report, routes, rule_steps, sectors, share, shelf, source_names, spread, thumbs, toolkit, ukcalc
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
 LIST_KEY = {"items": "items", "events": "events", "digests": "digests", "terms": "terms", "topics": "topics", "prices": "prices"}
@@ -122,6 +122,17 @@ def main(argv):
         problems += spread_problems
         write_json(data_out / "spread.json", spread_body)
 
+    # 영국 CBAM 비용 추정의 자료(영국 정부가 공표한 기본값, 분기별 요율, 고시 환율). 위와 같이 본다
+    terms, values = read_json(ukcalc.SOURCE, None), read_json(ukcalc.VALUES, None)
+    uk_found = ukcalc.problems(terms, values)
+    problems += [f"영국 비용 추정: {where}: {what}" for where, what in ukcalc.blocking(uk_found)]
+    for where, what in uk_found:
+        if what.startswith(ukcalc.DRIFT):
+            print(f"알림: 영국 비용 추정: {where}: {what}")
+    if not ukcalc.blocking(uk_found):
+        (data_out / "ukcalc.json").write_text(calc.dump(ukcalc.public(terms, values)), encoding="utf-8")
+        counts["ukcalc"] = len(values["goods"])
+
     codes = read_json("data/cn.json", None)  # 품목 코드 조회의 목록(법령 원문에서 뽑은 것)
     if codes is None or not codes.get("current"):
         problems.append("data/cn.json 을 읽지 못함")
@@ -187,6 +198,9 @@ def main(argv):
     problems += [f"배출량 보고서 안내: {where}: {what}" for where, what in report_stop]
     for where, what in report_tell:   # 법령이 바뀌어 어긋난 근거와 새 판은 알리기만 한다
         print(f"배출량 보고서 안내 점검: {where}: {what}")
+    # 글마다의 공유용 쪽(s/<주소>.html): 링크를 보내면 그 글의 제목과 설명, 그림이 뜬다
+    counts["share"], share_problems = share.write(out, bodies["items"]["items"], rules, guide, read_json("sources/sectors.json", {}).get("sectors", []), kit.get("uses", []), bodies["topics"].get("topics", []))
+    problems += [f"공유용 쪽: {where}: {what}" for where, what in share_problems]
     print("규정 원문으로 이은 것:", linked)
     for where, what in unlinked:
         print(f"알림: 조문 잇기: {where}: {what}")

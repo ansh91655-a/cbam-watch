@@ -18,6 +18,7 @@ on:
       - "originals/units/**"
       - "language/glossary.json"
       - "sources/guides.json"
+      - "sources/share.json"
       - "deploy.json"
       - ".github/workflows/pages.yml"
   workflow_run:

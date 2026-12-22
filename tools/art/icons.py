@@ -31,6 +31,10 @@ ICONS = {
     "toolkit": "briefcase-business", "support": "hand-coins", "training": "graduation-cap", "form": "file-spreadsheet", "phone": "phone",
     # 의견: 메뉴와 의견의 종류
     "feedback": "message-square-text", "alert": "circle-alert", "idea": "lightbulb", "chat": "message-circle-more",
+    # 품목·비용: 영국 비용 추정, 국가별 기본값
+    "pound": "pound-sterling", "countries": "earth",
+    # 화면의 주소 보내기, 달력에 일정 담기
+    "share": "share-2", "addday": "calendar-plus",
 }
 
 

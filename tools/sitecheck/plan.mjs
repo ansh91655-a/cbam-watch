@@ -28,6 +28,8 @@ export function plan(site) {
   // 소식 화면은 가장 최근에 나온 소식으로 본다(날마다 새 글로 검사하게 된다)
   const newest = [...items].sort((a, b) => String(b.published || "").localeCompare(String(a.published || "")))[0];
   const item = newest ? `#item-${newest.id}` : null;
+  // 영국 CBAM 비용 추정: 처음 화면과 품목을 고른 화면
+  const british = (read(site, "ukcalc.json", { goods: [] }).goods || []).some((row) => row[0] === "72081000") ? ["#ukcalc", "#ukcalc-72081000"] : [];
   // 글에 나온 법령과 조문을 규정 원문으로 잇는 줄이 있는 소식 하나(요약 화면이 있는 것)
   const linked = Object.keys(read(site, "refs.json", { items: {} }).items || {}).map((id) => items.find((one) => one.id === id)).find((one) => one && !one.brief);
   const itemWithRefs = linked && (!newest || linked.id !== newest.id) ? `#item-${linked.id}` : null;
@@ -96,14 +98,14 @@ export function plan(site) {
     widths: [360, 390, 768, 1024, 1440, 1920, 2400],
     views: ["#home", "#news", topics[0] ? `#news-${topics[0].code}` : null, "#news-recent", "#toolkit", "#toolkit-support", "#toolkit-manual", "#toolkit-monthly", ...report, item, itemWithRefs, "#rules", ...(rules.groups || []).map((group) => `#rules-${group.code}`),
       "#rules-recent", "#rules-recent-90", ...procedure, ...missing,
-      "#price", "#calc", good, "#calendar", "#calendar-2027", "#calendar-2027.role-verifier", "#calendar-2028", ...prepare, "#cn", "#cn-7208", ...sheets, "#sector", "#sector-aluminium", "#sector-electricity", "#sector-steel.values", "#sector-cement.values", "#sector-electricity.values", ...handbook, ...drawn, ...scoped, whole, "#docs", ...laws, "#terms", "#about", "#design", ...search].filter(Boolean),
+      "#price", "#calc", good, ...british, "#calendar", "#calendar-2027", "#calendar-2027.role-verifier", "#calendar-2028", ...prepare, "#cn", "#cn-7208", ...sheets, "#sector", "#sector-aluminium", "#sector-electricity", "#sector-steel.values", "#sector-cement.values", "#sector-electricity.values", ...handbook, ...drawn, ...scoped, whole, "#docs", ...laws, "#terms", "#about", "#design", ...search].filter(Boolean),
     // 규제 화면: 규제마다 네 너비로
     ruleWidths: [360, 768, 1440, 1920],
     rules: (rules.regulations || []).map(rule),
     // 접근성: 주요 화면을 두 너비, 세 가지 색으로
     axeWidths: [1280, 390],
     themes: ["", "?theme=white", "?theme=midnight"],
-    axeViews: [...new Set(["#home", "#news", item, itemWithRefs, "#rules", "#rules-recent", procedure[0], procedure[3], missing[0], rule(withAnalysis), rule(withFigure), rule(withTable), "#price", "#calc", good,
+    axeViews: [...new Set(["#home", "#news", item, itemWithRefs, "#rules", "#rules-recent", procedure[0], procedure[3], missing[0], rule(withAnalysis), rule(withFigure), rule(withTable), "#price", "#calc", good, british[1],
       "#calendar", "#calendar-2027.role-verifier", prepare[0], prepare[1], "#cn-7208", sheets[0], "#sector", "#sector-electricity", "#sector-cement.values", handbook[0], handbook[1], ...drawn, ...scoped, "#docs", "#laws", law, acts[1] ? `#law-${acts[1].id}.art-1` : null, small ? `#pdf-${small}.p2` : null, actPdf ? `#pdf-${actPdf}.p2` : null, revised ? `#changes-${revised.id}` : null, "#news-recent", "#toolkit", "#toolkit-support", report[0], report[1], report[4], report[5], report[6], "#terms", "#about", search[1]].filter(Boolean))],
     good,
     // 글 속 용어 풀이를 다뤄 보는 화면: 해설서의 장 하나와, 요약에 용어가 나오는 소식 하나(용어의 자료가 있을 때), 범위가 있는 장

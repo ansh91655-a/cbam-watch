@@ -99,7 +99,10 @@ export function search(goods, text, limit = 8) {
   const query = String(text || "").trim().toLowerCase();
   if (!query) return [];
   const code = query.replace(/[\s.]/g, "");
-  if (/^\d+$/.test(code)) return goods.filter((good) => good.code.startsWith(code.slice(0, 8))).slice(0, limit);
+  if (/^\d+$/.test(code)) {
+    const asked = code.slice(0, 8);
+    return goods.filter((good) => good.code.startsWith(asked) || asked.startsWith(good.code)).slice(0, limit);   // 표가 4자리나 6자리로 적은 품목은 더 긴 코드로도 찾는다
+  }
   const words = query.split(/\s+/);
   return goods.filter((good) => words.every((word) => good.text.toLowerCase().includes(word))).slice(0, limit);
 }

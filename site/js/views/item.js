@@ -12,6 +12,7 @@ import { day } from "../ui/format.js";
 import { icon } from "../ui/icons.js";
 import { card } from "../ui/card.js";
 import { lawRefs } from "../ui/lawrefs.js";
+import { shareButton } from "../ui/share.js";
 import { topicName, topicOf } from "../ui/topics.js";
 
 const RELATED = 4;
@@ -35,6 +36,7 @@ function head(item, topic) {
       kindLabel(item.kind, topicName(topic)) ? h("span", { text: item.kind }) : null,
       item.sourceName ? h("span", { text: item.sourceName }) : null,
       isHigh(item) ? h("span", { class: "m-imp", text: HIGH_NAME }) : null,
+      shareButton(),
     ]),
   ]));
 }

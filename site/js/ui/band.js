@@ -1,8 +1,9 @@
-// 화면 머리 띠(첫 화면이 아닌 화면). 화면 너비 끝까지 가는 띠에 제목과 한 줄 설명, 마지막 갱신 시각을 둔다(시각은 app.js가 채운다).
+// 화면 머리 띠(첫 화면이 아닌 화면). 화면 너비 끝까지 가는 띠에 제목과 한 줄 설명, 마지막 갱신 시각(app.js가 채운다)과 공유 단추를 둔다.
 // 오른쪽에는 첫 화면의 지도를 옅게 깔아 모든 화면이 한 사이트로 보이게 하고, 그 위에 메뉴마다의 삽화를 놓는다. 둘 다 꾸밈이라 읽어 주지 않는다.
 import { art } from "./art.js";
 import { h, unsplit } from "./dom.js";
 import { heroMap } from "./heromap.js";
+import { shareButton } from "./share.js";
 
 // extra에는 머리 띠 안에 함께 둘 것(묶인 화면을 고르는 탭)을, picture에는 삽화의 이름(assets/art)을 넘긴다.
 export function band(title, lead, extra, picture) {
@@ -14,7 +15,7 @@ export function band(title, lead, extra, picture) {
     extra || null,
     h("h1", {}, unsplit(title)),
     lead ? h("p", { class: "lead", text: lead }) : null,
-    h("p", { class: "fresh", "data-fresh": "" }),
+    h("div", { class: "band-foot" }, [h("p", { class: "fresh", "data-fresh": "" }), shareButton()]),
     picture ? art(picture, { dark: true, eager: true, className: "band-art" }) : null,
   ]));
 }

@@ -142,6 +142,36 @@ def calc():
     return c
 
 
+def ukcalc():
+    """세액을 적은 신고서와 계산기, 파운드 동전, 부두에 내린 컨테이너."""
+    c = Canvas()
+    p.island(c, 178, 138, r=20)
+    p.paper(c, 22, 18, 0, 44, 58, lines=6, seal="e2")
+    p.calculator(c, 78, 22, 0, 50, 72)
+    p.coin(c, 150, 36, 0, 13, 3, sign="pound")
+    p.coin(c, 40, 62, 0, 15, 5, sign="pound")
+    p.shade(c, 30, 98, 52, 22)
+    p.container(c, 28, 96, 0, "b", length=48)
+    p.container(c, 28, 107, 0, "w", length=48)
+    p.container(c, 34, 101, 9, "y", length=40)
+    p.coin(c, 112, 112, 0, 12, 2, sign="pound")
+    return c
+
+
+def countries():
+    """나라를 가리키는 표시가 선, 높이가 서로 다른 기둥들."""
+    c = Canvas()
+    p.island(c, 188, 126, r=20)
+    for at, (x, y, high, tone) in enumerate(((20, 22, 58, "w"), (54, 22, 34, "w"), (88, 22, 72, "b"), (122, 22, 46, "w"), (146, 58, 26, "w"))):
+        p.shade(c, x + 2, y + 3, 24, 24)
+        c.box(x, y, 0, 22, 22, high, tone)
+        c.left(x + 4, y + 22, high - 12, 14, 5, "y2" if tone == "b" else "s2")
+        p.pin(c, x + 11, y + 11, high, color="y" if tone == "b" else "t", size=.8)
+    p.factory(c, 24, 66, 46, 34, 18, n=2)
+    p.stack(c, 88, 70, 0, 40, 34, 3, mark="y2")
+    return c
+
+
 def prepare():
     """할 일을 짚어 가는 목록과 달력."""
     c = Canvas()
@@ -239,5 +269,5 @@ def handbook():
     return c
 
 
-SCENES = {"news": news, "toolkit": toolkit, "report": report, "rules": rules, "procedure": procedure, "laws": laws, "docs": docs, "cn": cn, "calc": calc, "prepare": prepare,
+SCENES = {"news": news, "toolkit": toolkit, "report": report, "rules": rules, "procedure": procedure, "laws": laws, "docs": docs, "cn": cn, "calc": calc, "ukcalc": ukcalc, "countries": countries, "prepare": prepare,
           "terms": terms, "about": about, "feedback": feedback, "handbook": handbook}

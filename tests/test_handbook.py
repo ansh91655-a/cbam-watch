@@ -10,6 +10,7 @@ from tools.check import term_check
 from tools.common.jsonio import read_json
 from tools.publish import figures, handbook
 from tools.run import reference_health
+from tools.ukcalc import scope
 
 LAW_TEXT = "1. Embedded emissions in goods shall be calculated pursuant to the methods set out in Annex IV."
 STORED_TEXT = "The excess emissions penalty shall be EUR 100 for each tonne of carbon dioxide equivalent emitted."
@@ -297,7 +298,15 @@ class StoredBookTest(unittest.TestCase):
         used = {basis.get("source") for one in chapter["sections"] for basis in one["basis"] if basis.get("act") != "32023R0956"}
         self.assertNotIn(None, used)
         guidance = "uk-govuk-changes"
-        for name in used - {guidance}:
+        # 재무부와 국세청의 고시 초안: 받아 둔 고시의 글에 대고, 그 절의 글이나 단서가 고시에 따른 것임을 밝힌다
+        notices = {name for name in used if name.startswith("uk-notice-")}
+        for name in notices:
+            source = self.book["sources"][name]
+            self.assertTrue(source["path"].startswith("collected/archive/pages/uk-values/notice-") and source["url"].startswith("https://www.gov.uk/") and "초안" in source["short"], name)
+        for one in chapter["sections"]:
+            if any(basis.get("source") in notices for basis in one["basis"]):
+                self.assertIn("고시", self.text(f"uk.{one['id']}"), one["id"])
+        for name in used - {guidance} - notices:
             source = self.book["sources"][name]
             self.assertTrue(source["path"].startswith("collected/archive/pages/uk-legislation/") and source["url"].startswith("https://www.legislation.gov.uk/"), name)
             self.assertTrue(source.get("short"), name)
@@ -320,6 +329,19 @@ class StoredBookTest(unittest.TestCase):
         for period, duty in (("2027년 1월 1일~2027년 12월 31일", "uk-first-return"), ("2028년 1월 1일~2028년 3월 31일", "uk-return-2028-q1"), ("2028년 4월 1일~2028년 6월 30일", "uk-return-2028-q2")):
             year, month, day = (int(part) for part in duties[duty].split("-"))
             self.assertEqual(rows[period], f"{year}년 {month}월 {day}일이 끝날 때까지", period)
+
+    def test_the_united_kingdom_code_table_is_the_one_in_schedule_16(self):
+        def spread(cell):
+            found = []
+            for part in [] if cell == "없음" else cell.split(", "):
+                first, _, last = part.replace(" ", "").partition("~")
+                found += [str(code) for code in range(int(first), int(last) + 1)] if last else [first]
+            return sorted(found)
+
+        law = scope.read()
+        names = {"알루미늄 제품": "aluminium", "시멘트": "cement", "비료": "fertilisers", "수소": "hydrogen", "철강 제품": "steel"}
+        for name, inside, outside in self.sections["uk.goods"]["table"]["rows"]:
+            self.assertEqual((spread(inside), spread(outside)), (sorted(law[names[name]]["in"]), sorted(law[names[name]]["out"])), name)
 
     def test_every_basis_points_at_a_law_part_or_a_declared_source(self):
         for key, one in self.sections.items():
