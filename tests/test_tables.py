@@ -77,6 +77,16 @@ class PickTest(unittest.TestCase):
         self.assertEqual(kept[0]["caption"], "Korea, Republic of")
         self.assertTrue(kept[0]["rows"][0][0].startswith("Product CN Code"))
 
+    def test_every_country_is_written_as_codes_and_values(self):
+        row = "<tr><td>{code}</td><td>Goods</td><td>1,5</td><td>0,1</td><td>1,6</td><td>(C)</td></tr>"
+        head = "<tr><th>Product CN Code / TARIC Code</th><th>Description</th><th>Default Value (direct)</th><th>Default Value (indirect)</th><th>Default Value (total)</th><th>Route</th></tr>"
+        table = "<table>" + head + '<tr><td colspan="6">Cement</td></tr>' + row.format(code="2523 21 00") + row.format(code="2523100010") + "</table>"
+        page = "".join(f"<p>Country {number}</p>{table}" for number in range(101))
+        lines, count, rows, why = tables.country_lines(tables.data_tables(page))
+        self.assertEqual((count, rows, why), (101, 202, ""))
+        self.assertEqual(lines[1:4], ["[표 1] Country 0", "25232100|1,5|0,1|1,6|(C)", "2523100010|1,5|0,1|1,6|(C)"])
+        self.assertIn("나라별 표가 2개뿐임", tables.country_lines(tables.data_tables("".join(f"<p>C {number}</p>{table}" for number in range(2))))[3])
+
     def test_a_document_with_too_few_rows_is_not_taken_for_the_benchmark_table(self):
         kept, why = tables.pick_benchmarks(tables.data_tables(COUNTRY.format(name="x")))
         self.assertEqual(kept, [])
