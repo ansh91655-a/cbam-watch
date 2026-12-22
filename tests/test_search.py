@@ -105,7 +105,7 @@ console.log(JSON.stringify({
     oneReport: names(keep(one.found, 1).report), englishReport: names(keep(english.found, 1).report),
     oneBook: names(keep(one.found, 1).book), markup: names(keep(ask('마크업').found, 1).book), cscf: names(keep(ask('CSCF').found, 1).book), revise: names(keep(ask('2027년 개정').found, 2).book),
   },
-  pages: Object.fromEntries(['가격', '인증서 가격 추이', '탄소가격 차감', 'three months', 'hs', '규제', '규정', '신고 기한', '기본값', '가', '해설서', '비용 추정', '안내서'].map((query) => [query, findPages(query).map((page) => page.href)])),
+  pages: Object.fromEntries(['가격', '인증서 가격 추이', '탄소가격 차감', 'three months', 'hs', '규제', '규정', '신고 기한', '기본값', '마크업', '가', '해설서', '비용 추정', '안내서'].map((query) => [query, findPages(query).map((page) => page.href)])),
   codes: {
     read: ['7208', '7318 15 00', 'CN 7208', 'HS코드 7208.10', '7208.10-1000', '2027-01-01', '720', 'abc 7208', '2026년'].map(codeIn),
     verdicts: Object.fromEntries(['7208', '2026', 'cn 9999', '999999', '7202 21 00', '8544 49', '8708 10', '2507 00 80'].map((query) => { const found = codeVerdict(query, cn); return [query, found ? [found.state, found.later, found.council, found.rows.length] : null]; })),
@@ -208,7 +208,8 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(pages["규제"], ["#rules"])
         self.assertEqual(pages["규정"], ["#laws"])
         self.assertEqual(pages["신고 기한"], ["#calendar"])
-        self.assertEqual(pages["기본값"], [])
+        self.assertEqual(pages["기본값"], ["#countries"])                        # 국가별 기본값 비교 화면
+        self.assertEqual(pages["마크업"], [])                                    # 어느 화면의 이름도 찾는 말도 아닌 것
         self.assertEqual(pages["가"], [])
         self.assertEqual(pages["해설서"], ["#handbook"])
         self.assertEqual(pages["비용 추정"][0], "#calc")                          # 메뉴에 적는 짧은 이름으로도 그 화면을 찾는다
@@ -267,7 +268,7 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(menu["rules"], [["#rules", "law"], ["#rules-uk", "abroad"], ["#rules-recent", "clock"], ["#procedure", "procedure"]])   # 묶음 뒤에 변화 기록, 그 뒤에 함께 묶인 화면
         self.assertEqual(menu["years"], ["#calendar-2026", "#calendar-2027", "#prepare"])   # 일정이 있는 해, 그 뒤에 함께 묶인 화면(준비 목록)
         self.assertEqual(menu["keys"], ["calendar", "goods", "handbook", "library", "news", "rules", "toolkit"])  # 첫 화면만 목록이 없다
-        self.assertEqual(menu["goods"], [["#cn", True], ["#sector", True], ["#price", True], ["#calc", True], ["#ukcalc", True]])  # 화면이 여럿인 묶음은 그 화면들이 목록이고, 화면의 설명이 붙는다
+        self.assertEqual(menu["goods"], [["#cn", True], ["#sector", True], ["#price", True], ["#calc", True], ["#ukcalc", True], ["#countries", True]])  # 화면이 여럿인 묶음은 그 화면들이 목록이고, 화면의 설명이 붙는다
         self.assertEqual(menu["handbook"], ["#handbook", "#terms", "#about"])
         self.assertEqual(menu["library"], ["#laws", "#docs"])
         self.assertEqual(menu["bare"], 3)                                        # 메뉴 값이 없으면 주제를 모두 싣는다

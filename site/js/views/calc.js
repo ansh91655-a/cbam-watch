@@ -110,7 +110,10 @@ export async function render(main, arg) {
           draw(mode === "actual" ? "#calc-direct" : `[data-seg="mode:${mode}"]`);
         }),
         state.mode === "default"
-          ? h("p", { class: "count", text: origin === "kr" ? "법령이 정한 대한민국 기본값에 마크업을 더해 계산합니다." : "대한민국 기본값이 없는 품목으로, 법령에 따라 '그 밖의 나라와 영역'의 기본값에 마크업을 더해 계산합니다." })
+          ? h("p", { class: "count" }, [
+            h("span", { text: `${origin === "kr" ? "법령이 정한 대한민국 기본값에 마크업을 더해 계산합니다." : "대한민국 기본값이 없는 품목으로, 법령에 따라 '그 밖의 나라와 영역'의 기본값에 마크업을 더해 계산합니다."} ` }),
+            h("a", { href: `#countries-${good.code}`, text: "다른 국가의 기본값과 비교" }),
+          ])
           : null,
       ]),
       ...(state.mode === "actual" ? actualFields(ctx) : []),

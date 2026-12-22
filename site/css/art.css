@@ -70,4 +70,5 @@ html[data-theme="midnight"] .art { --a-k1: #1a2c74; --a-k2: #14225e; --a-k3: #0f
 /* 화면 머리 띠의 삽화: 오른쪽 아래에 놓고, 좁은 화면에서는 뺀다(제목과 설명이 먼저다) */
 .band-inner > .band-art { position: absolute; right: 20px; bottom: 10px; z-index: 0; width: 280px; height: 196px; pointer-events: none; }
 @media (max-width: 1023px) { .band-inner > .band-art { display: none; } }
-@media (min-width: 1024px) { .view-head[data-art] .band-inner { min-height: 232px; align-content: center; } .view-head[data-art] .band-inner > :not(.band-map, .band-art) { max-width: calc(100% - 330px); } }
+@media (min-width: 1024px) { .view-head[data-art] .band-inner { min-height: 232px; align-content: center; } .view-head[data-art] .band-inner > :not(.band-map, .band-art) { max-width: calc(100% - 330px); }
+  .view-head[data-art] .band-inner > .tabs { max-width: calc(100% - 288px); } }   /* 탭은 삽화 바로 옆까지: 화면이 여섯인 묶음도 한 줄에 놓인다 */

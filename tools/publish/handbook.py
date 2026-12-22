@@ -52,7 +52,7 @@ from tools.publish import crossrefs
 
 SOURCE = "data/handbook.json"
 DRIFT = "근거 어긋남"
-VIEWS = ("home", "news", "rules", "procedure", "price", "calc", "ukcalc", "calendar", "prepare", "sector", "cn", "laws", "law", "changes", "docs", "terms", "about", "handbook", "search", "toolkit", "report")
+VIEWS = ("home", "news", "rules", "procedure", "price", "calc", "ukcalc", "countries", "calendar", "prepare", "sector", "cn", "laws", "law", "changes", "docs", "terms", "about", "handbook", "search", "toolkit", "report")
 ID = re.compile(r"^[a-z][a-z0-9-]{1,39}$")
 WHOLE = "all"     # #handbook-all은 해설서 전체를 한 화면에 놓는 주소다(site/js/views/handbook.js). 장의 id로 쓰지 않는다
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")

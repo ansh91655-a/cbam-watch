@@ -11,7 +11,7 @@ from tools.check import term_check
 from tools.common.jsonio import read_json, today, write_json
 from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
-from tools.publish import bundle, calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, quotes, regulations, report, routes, rule_steps, sectors, share, shelf, source_names, spread, thumbs, toolkit, ukcalc
+from tools.publish import bundle, calc, countries, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, quotes, regulations, report, routes, rule_steps, sectors, share, shelf, source_names, spread, thumbs, toolkit, ukcalc
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
 LIST_KEY = {"items": "items", "events": "events", "digests": "digests", "terms": "terms", "topics": "topics", "prices": "prices"}
@@ -132,6 +132,17 @@ def main(argv):
     if not ukcalc.blocking(uk_found):
         (data_out / "ukcalc.json").write_text(calc.dump(ukcalc.public(terms, values)), encoding="utf-8")
         counts["ukcalc"] = len(values["goods"])
+
+    # 국가별 기본값 비교의 자료(법령의 나라별 표에서 만든 값과 설명 글). 위와 같이 본다
+    terms, values, names = read_json(countries.SOURCE, None), read_json(countries.VALUES, None), read_json(countries.NAMES, None)
+    country_found = countries.problems(terms, values, names)
+    problems += [f"국가별 기본값: {where}: {what}" for where, what in countries.blocking(country_found)]
+    for where, what in country_found:
+        if what.startswith(countries.DRIFT):
+            print(f"알림: 국가별 기본값: {where}: {what}")
+    if not countries.blocking(country_found):
+        (data_out / "countries.json").write_text(calc.dump(countries.public(terms, values, names)), encoding="utf-8")
+        counts["countries"] = len(names["countries"])
 
     codes = read_json("data/cn.json", None)  # 품목 코드 조회의 목록(법령 원문에서 뽑은 것)
     if codes is None or not codes.get("current"):

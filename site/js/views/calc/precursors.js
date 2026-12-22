@@ -69,6 +69,9 @@ export function precursorEditor(ctx) {
   return [
     state.precursors.length ? h("ol", { class: "calc-pre-list" }, state.precursors.map((item, index) => precursorRow(ctx, item, index))) : null,
     h("div", { class: "calc-pre-add" }, [form, status, list]),
-    h("p", { class: "count", text: `${blank} 다른 국가에서 생산한 전구물질은 해당 국가의 기본값과 생산경로에 맞게 입력해 주세요.` }),
+    h("p", { class: "count" }, [
+      h("span", { text: `${blank} 다른 국가에서 생산한 전구물질은 해당 국가의 기본값과 생산경로에 맞게 입력해 주세요. ` }),
+      h("a", { href: state.precursors.length ? `#countries-${state.precursors[state.precursors.length - 1].good.code}` : "#countries", text: "국가별 기본값 보기" }),
+    ]),
   ];
 }

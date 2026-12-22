@@ -1,0 +1,160 @@
+{
+ "about": "국가별 기본값 비교(#countries)의 설명 글. 값은 data/countryvalues.json에 있다(tools/countries/build.py가 법령의 표에서 만든다). 글마다 근거 대목(evidence)을 달고 tools/publish/countries.py가 받아 둔 글과 대조한다.",
+ "asOf": "2026-12-23",
+ "sources": [
+  {
+   "key": "defaults",
+   "text": "기본값 이행규정 (EU) 2025/2621 부속서 I(정정 규정 (EU) 2026/1740으로 대체된 표)",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1740"
+  },
+  {
+   "key": "act",
+   "text": "기본값 이행규정 (EU) 2025/2621",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2621"
+  },
+  {
+   "key": "cbam",
+   "text": "CBAM 규정 (EU) 2023/956",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0956"
+  },
+  {
+   "key": "faa",
+   "text": "무상할당 조정 이행규정 (EU) 2025/2620 부속서",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2620"
+  },
+  {
+   "key": "method",
+   "text": "내재배출량 산정 방법 이행규정 (EU) 2025/2547",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2547"
+  },
+  {
+   "key": "guidance4",
+   "text": "EU 집행위원회 가이던스 4(무상할당 조정의 산정, 2026년 8월 14일)",
+   "url": "https://taxation-customs.ec.europa.eu/document/download/3aa2c730-4f1b-4524-8f71-d9cfe4880ac7_en?filename=Guidance%20No.%204%20-%20CBAM%20calculation%20of%20the%20free%20allocation%20adjustment%20to%20the%20number%20of%20CBAM%20certificates%20to%20be%20surrendered.pdf"
+  },
+  {
+   "key": "uk",
+   "text": "영국 정부 기본값 안내",
+   "url": "https://www.gov.uk/government/publications/check-the-default-values-for-the-carbon-border-adjustment-mechanism-cbam"
+  }
+ ],
+ "notes": [
+  {
+   "key": "origin",
+   "text": "기본값은 수출국의 평균 배출집약도를 바탕으로 국가와 품목별로 정해져 있습니다. 같은 품목이라도 제품의 원산지에 따라 적용하는 값과 생산경로가 달라집니다.",
+   "sources": [
+    "cbam",
+    "guidance4"
+   ],
+   "evidence": [
+    {
+     "path": "collected/archive/pages/eu-fulltext/cbam-consolidated.txt",
+     "contains": [
+      "Default values shall be set at the average emission intensity of each exporting country and for each of the goods listed in Annex I other than electricity, increased by a proportionately designed mark-up."
+     ]
+    },
+    {
+     "path": "originals/text/3aa2c730-4f1b-4524-8f71-d9cfe4880ac7/6854641617e7.txt",
+     "contains": [
+      "If the country of origin of the good or precursor is known, the applicable production route shall be identified in the last column of the table set out in Annex I to the Default Values Act for the respective country and CN code."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "other",
+   "text": "표에 없는 국가에는 '그 밖의 나라와 영역' 표의 값을 적용합니다. 표에 있는 국가라도 해당 품목의 값이 비어 있으면 '그 밖의 나라와 영역' 표의 값을 적용합니다.",
+   "source": "defaults",
+   "evidence": {
+    "path": "collected/archive/pages/eu-acts/32026R1740.txt",
+    "contains": [
+     "Where a country or territory is not explicitly listed, the default value for the respective good from the table “Other countries and territories” needs to be selected.",
+     "Where a country or territory is explicitly listed but no value is provided or the relevant field shows “–”, the default value for the respective good from the table “Other countries and territories” needs to be selected."
+    ]
+   }
+  },
+  {
+   "key": "markup",
+   "text": "인증서 수를 계산할 때에는 총배출 기본값에 수입 연도의 마크업을 더합니다. 시멘트, 철강, 알루미늄, 수소는 2026년 10%, 2027년 20%, 2028년부터 30%이고 비료는 2026년부터 1%입니다.",
+   "source": "defaults",
+   "evidence": {
+    "path": "collected/archive/pages/eu-acts/32026R1740.txt",
+    "contains": [
+     "the default values of the column ‘total emissions’ shall be selected and increased as follows",
+     "For goods in the cement, iron and steel, aluminium and hydrogen sectors, the mark-up shall be 10 % for the year 2026, 20 % for the year 2027 and 30 % for the year 2028 and onwards.",
+     "For goods in the fertiliser sector, the mark-up shall be 1 % for the year 2026 and onwards."
+    ]
+   }
+  },
+  {
+   "key": "route",
+   "text": "무상할당 조정에 적용하는 CBAM 벤치마크는 원산지 국가의 표에 표시된 생산경로를 따릅니다. 따라서 기본값이 낮은 국가의 인증서 수가 항상 더 적은 것은 아닙니다. 같은 품목에 저합금강과 고합금강의 벤치마크가 함께 있으면 둘 중 큰 값을 적용했습니다.",
+   "sources": [
+    "faa",
+    "guidance4"
+   ],
+   "evidence": [
+    {
+     "path": "collected/archive/pages/eu-tables/benchmarks.txt",
+     "contains": [
+      "the same production route shall be used as indicated in Annex I to Commission Implementing Regulation (EU) 2025/2621 (1) for the country of origin of that good or precursor.",
+      "Where different alloy grades for steel are given in the table for the same CN code, the highest benchmark value given for the relevant production year is used."
+     ]
+    },
+    {
+     "path": "originals/text/3aa2c730-4f1b-4524-8f71-d9cfe4880ac7/6854641617e7.txt",
+     "contains": [
+      "the applicable production route shall be identified in the last column of the table set out in Annex I to the Default Values Act for the respective country and CN code."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "precursor",
+   "text": "복합제품을 실제배출량으로 산정하면서 전구물질에만 기본값을 적용할 수 있습니다. 이때에는 전구물질을 생산한 국가의 값을 적용하며, 생산국을 확인할 수 없으면 부속서 IV의 값을 적용합니다. 부속서 IV의 값은 품목별로 가장 높은 기본값입니다.",
+   "source": "act",
+   "links": [
+    {
+     "href": "#handbook-defaults.precursors",
+     "text": "전구물질의 기본값 보기"
+    }
+   ],
+   "evidence": {
+    "path": "collected/archive/pages/eu-acts/32025R2621.txt",
+    "contains": [
+     "the default values laid down in Annex I shall be used for those precursors.",
+     "By way of derogation from paragraph 2, where a country of production cannot be identified for a precursor, the default values laid down in Annex IV shall be used.",
+     "the default value to be used for that precursor should be the default value of the third country with the highest emission intensities for that precursor."
+    ]
+   }
+  },
+  {
+   "key": "review",
+   "text": "EU 집행위원회는 늦어도 2027년 12월까지 기본값을 재검토하도록 되어 있어, 이후 값이 달라질 수 있습니다.",
+   "source": "method",
+   "evidence": {
+    "path": "collected/archive/pages/eu-acts/32025R2547.txt",
+    "contains": [
+     "The Commission shall conduct a review of the default values by December 2027 at the latest."
+    ]
+   }
+  },
+  {
+   "key": "uk",
+   "text": "영국 CBAM의 기본값은 원산지와 관계없이 품목별로 하나입니다.",
+   "source": "uk",
+   "links": [
+    {
+     "href": "#ukcalc",
+     "text": "영국 CBAM 비용 추정"
+    }
+   ],
+   "evidence": {
+    "page": "defaults-",
+    "contains": [
+     "The values apply to each Carbon Border Adjustment Mechanism (CBAM) good, regardless of origin."
+    ]
+   }
+  }
+ ]
+}

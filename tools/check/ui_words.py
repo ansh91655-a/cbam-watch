@@ -28,6 +28,7 @@ TEXTS = {
     "data/procedures.json": ["lead"],
     "data/calc.json": ["formula.text", "notes.*.text", "glossary.*.text"],
     "data/ukcalc.json": ["formula.text", "notes.*.text"],
+    "data/countries.json": ["notes.*.text"],
     "data/factor.json": ["about"],
     "sources/item-sheet.json": ["basis.*.about"],
     "sources/guides.json": ["documents.*.name", "documents.*.remark"],

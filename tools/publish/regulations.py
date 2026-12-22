@@ -27,7 +27,7 @@ BASES = {"stored", "web", "press"}
 TEXT_FIELDS = ["summary", "status", "next", "nextTitle"]
 RELATED_LIMIT = 8
 FIGURES = {"cbam-factor"}  # 규제 화면에 붙일 수 있는 그림(site/js/views/rules/figure.js와 같은 이름)
-TOOLS = {"calc", "ukcalc"} # 규제 화면에서 이어 줄 수 있는 도구(site/js/views/rules/tool.js와 같은 이름)
+TOOLS = {"calc", "ukcalc", "countries"}  # 규제 화면에서 이어 줄 수 있는 도구(site/js/views/rules/tool.js와 같은 이름)
 
 
 def evidence_problem(evidence, date):

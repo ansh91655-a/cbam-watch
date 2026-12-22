@@ -4,6 +4,7 @@ import { icon } from "../../ui/icons.js";
 
 const TOOLS = {
   calc: { href: "#calc", icon: "emissions", name: "인증서 비용 추정", text: "이 규정의 값과 계산식으로 품목별 인증서 수와 비용을 추정할 수 있습니다." },
+  countries: { href: "#countries", icon: "countries", name: "국가별 기본값 비교", text: "이 규정의 표에 적힌 국가별 기본값을 품목별로 비교할 수 있습니다." },
   ukcalc: { href: "#ukcalc", icon: "pound", name: "영국 CBAM 비용 추정", text: "영국 정부가 공표한 기본값과 분기별 요율로 품목별 세액을 추정할 수 있습니다." },
 };
 

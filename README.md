@@ -27,12 +27,13 @@ EU 탄소국경조정제도(CBAM)의 규제 동향을 원문과 함께 정리해
 | 폴더 | 내용 |
 | --- | --- |
 | `sources/registry.json` | 출처 대장. 어디를 어떤 방법으로 보는지 적혀 있다 |
+| `sources/countries.json` | 기본값의 표에 나오는 121개 국가와 지역의 국문 이름과 두 글자 부호, 국가별 기본값 비교의 처음 화면에 놓는 국가(`compare`) |
 | `sources/labels.json` | 화면에 적는 출처의 국문 이름(대장의 이름은 운영에 쓰는 이름이다) |
 | `sources/share.json` | 링크를 보낼 때 뜨는 미리보기의 글과 그림의 목록(아래 '링크 공유와 미리보기') |
 | `collected/` | 수집 결과. `feed/`(그날 새로 보인 것), `state/`(이미 본 것의 열쇠), `pages/`(EU 공식 화면의 글), `status.json`(출처별 확인 결과), `archive/`(지난 소식을 한꺼번에 모은 것. 아래 '지난 소식 채우기' 참조. `archive/pdfs/`에는 법령의 관보 PDF를 둔다) |
 | `originals/` | EU 집행위원회 문서의 사본(`files/<문서 id>/<해시>/<원래 파일 이름>`), 뽑아 낸 본문(`text/`), 판 사이의 비교 결과(`diffs/`), 대장(`state.json`) `units/`에는 PDF에 적힌 짜임에서 읽은 뜻 단위(제목, 문단, 목록 항목, 표의 칸, 각주)를 둔다(`tools/pdfko/units.py`). |
 | `assets/fonts/` | 국문 PDF에 번역을 찍는 글꼴(Pretendard. OFL 1.1이고 허락글이 함께 있다) |
-| `data/` | 사이트에 게시한 데이터. 소식(`items.json`), 주제 목록(`topics.json`), 인증서 가격(`prices.json`, 프로그램이 가격표에서 만든다), 일정(`events.json`), 주간 요약(`digests.json`), 용어집(`terms.json`), 하나로 묶은 소식의 기록(`merged.json`), 규제별 진행 상황(`regulations.json`), 품목 코드 조회의 목록(`cn.json`), 법령에서 옮겨 온 참고 자료(`factor.json`, `duties.json`, `calc.json`, `calc-goods.json`, 영국의 `ukcalc.json`과 `ukvalues.json`), CBAM 해설서의 글(`handbook.json`), 역할별 준비 목록(`prepare.json`), 규정 원문과 안내 문서의 국문 번역(`laws-ko/`, 문서마다 한 파일) |
+| `data/` | 사이트에 게시한 데이터. 소식(`items.json`), 주제 목록(`topics.json`), 인증서 가격(`prices.json`, 프로그램이 가격표에서 만든다), 일정(`events.json`), 주간 요약(`digests.json`), 용어집(`terms.json`), 하나로 묶은 소식의 기록(`merged.json`), 규제별 진행 상황(`regulations.json`), 품목 코드 조회의 목록(`cn.json`), 법령에서 옮겨 온 참고 자료(`factor.json`, `duties.json`, `calc.json`, `calc-goods.json`, 영국의 `ukcalc.json`과 `ukvalues.json`, 국가별 기본값의 `countries.json`과 `countryvalues.json`), CBAM 해설서의 글(`handbook.json`), 역할별 준비 목록(`prepare.json`), 규정 원문과 안내 문서의 국문 번역(`laws-ko/`, 문서마다 한 파일) |
 | `reports/` | 보고 실행이 올리는 그날과 그 주의 보고 파일. 알림의 근거다 |
 | `language/` | 국문 표기 기준(용어집 `glossary.json`), 번역 실행들이 정해 둔 낱말(`translation-terms.json`), 번역을 지운 까닭(`translation-reviews.json`), 검수의 결과(`translation-checks.json`) |
 | `site/` | 공개 사이트의 화면 파일. 화면마다 모듈 하나(`js/views/`), 여러 메뉴가 함께 쓰는 설명 그림(`js/figure/`), 달력과 삽화 같은 부품(`js/ui/`), 디자인 값(`css/tokens.css`)과 색 변형(`css/themes.css`), 삽화(`assets/art/`), 파비콘과 공유 미리보기 그림과 라이선스 고지(`assets/`). 아래 '사이트의 디자인' 참조 |
@@ -60,6 +61,7 @@ EU 탄소국경조정제도(CBAM)의 규제 동향을 원문과 함께 정리해
 | `tools/laws` | 규정 원문 화면의 자료를 만드는 프로그램: 받아 둔 법령의 글을 조와 문단으로 나누기(`segment`), 안내 문서를 PDF의 뜻 단위에서 조각으로 만들기(`unit_segment`), 꼬리표가 없는 PDF의 글을 쪽·문단·절로 나누기(`pdf_pages`, `pdf_blocks`, `guide_segment`), 나누는 방식이 바뀐 문단에 옛 번역 옮겨 붙이기(`carry`), 싣는 문서의 목록(`catalog`, `guides`), 문서와 번역을 함께 읽기(`corpus`), 번역 자료 읽고 쓰기(`store`), 번역 검사(`check`, 용어는 `terms`), 전문용어의 영문 병기(`gloss`), 사이트 자료 만들기(`build`), 번역 실행마다 맡는 갈래(`plan`), 다음에 옮길 문단 고르기(`todo`)와 옮긴 것 넣기(`apply`, 끝맺음 맞추기는 `finish`), 번역 실행들이 정해 둔 낱말(`wording`), 검수(`verify`, 검수를 재려고 번역을 일부러 틀리게 바꾸는 `spoil`), 표본 검토(`review`), 모델 견주기 시험(`trial`), 진행 상황(`status`), 앞선 판과 견주기(`compare`)와 달라진 곳의 공개 자료(`revisions`), 같은 문장이 다르게 옮겨진 것 찾아 맞추기(`alike`). 아래 '규정 원문과 국문 번역' 참조 |
 | `tools/pdfko` | PDF로 받은 문서를 다루는 프로그램: 낱말의 자리(`geometry`), 글자와 내용 조각 번호(`glyphs`), 구조 꼬리표(`tags`), 뜻 단위(`units`) 읽기와, 국문 PDF 만들기(단위를 글자에 잇기 `bind`, 자리 정하기 `layout`, 원문 글자 들어내기 `erase`, 글꼴 `fonts`, 찍기 `typeset`, 문서 하나 `build`, 사이트에 싣기 `site`). 꼬리표가 없는 PDF는 글을 맞추어 자리를 찾는다(`match`) |
 | `tools/calc` | 인증서 비용 추정의 품목 자료를 법령의 표에서 만드는 프로그램: 받아 둔 표 읽기(`source`), 품목마다 기본값과 벤치마크를 짝지어 `data/calc-goods.json` 만들기(`build`) |
+| `tools/countries` | 국가별 기본값 비교에 쓰는 값: 법령의 나라별 표 읽기(`law`), EU 집행위원회의 기본값 엑셀 읽기와 두 자료의 대조(`workbook`), `data/countryvalues.json` 만들기(`build`) |
 | `tools/ukcalc` | 영국 CBAM 비용 추정의 값을 영국 정부의 문서에서 읽는 프로그램: 받아 둔 페이지 고르기와 읽기(`pages`), 품목별 기본값(`defaults`: 안내의 표와 고시의 표가 같은지 본다), 대상 품목의 범위(`scope`: 2026년 재정법 부칙 16), 분기 요율(`rates`), 고시 환율(`exchange`), `data/ukvalues.json` 만들기(`run`. 평일 수집이 돌린다) |
 | `tools/sitecheck` | 만든 사이트를 브라우저로 열어 가로 넘침, 화면 오류, 접근성을 검사하는 프로그램(Node). 아래 '화면 점검' 참조 |
 | `tools/art` | 사이트의 그림을 만드는 프로그램. 손으로 돌린다: 점 지도(`dotmap`, 뱃길은 `sealane`, 나라 경계 읽기는 `world`), 유리 면 위의 글자 대비 셈(`glass`), 아이콘(`icons`), 삽화(`iso/`), 라이선스 고지(`notices`), 공유 미리보기 그림의 원본(사이트 전체의 것 `social.html`, 화면마다의 것 `share.html`과 `share.mjs`) |
@@ -137,7 +139,11 @@ EU 탄소국경조정제도(CBAM)의 규제 동향을 원문과 함께 정리해
   - `ukvalues.json`은 손으로 고치지 않는다. 받아 둔 GOV.UK 페이지와 고시(`collected/archive/pages/uk-values/`)에서 `python -m tools.ukcalc.run`이 만든다: 품목별 기본값(안내의 표를 고시의 표, 재정법 부칙 16의 품목 코드와 대조한다), 분기별 부문별 요율, 분기 평균 고시 환율. 새 분기의 값은 더하고 지난 분기의 값은 남긴다. 이미 적은 값이 문서에서 바뀌면 새 값으로 고치고 `revisions`에 적는다. 읽지 못한 것은 어림하지 않고 `unparsed`에 적고, 상태 점검이 알린다. 분기가 시작되고 14일이 지나도 그 분기의 요율이 없을 때에도 알린다.
   - `ukcalc.json`은 손으로 적는 설명 글이다(계산식, 신고 의무자, 마크업, 경감, 환산, 반올림). 항목마다 근거 대목을 달고 받아 둔 글과 대조한다. GOV.UK 페이지의 이름은 분기와 초안 여부에 따라 바뀌므로 근거의 자리는 파일 이름의 앞부분(`page`)으로 적는다. 대조하는 일은 EU 비용 추정과 함께 `tools/publish/evidence.py`가 한다.
   - 셈은 `site/js/ukcalc/`가 한다(시험은 `tests/test_ukcalc.py`가 node로 돌린다): 세액은 순중량 × 톤당 내재배출량 × 그 분기의 요율이고(`compute.js`), 생산 기반 탄소가격 경감은 실효 탄소가격을 파운드로 바꾸어 뺀다(`relief.js`. 세액을 넘지 않는다). 내려받는 표는 `export.js`. 화면은 `site/js/views/ukcalc.js`와 `views/ukcalc/`이고, 품목 찾기와 넣는 칸은 EU 비용 추정의 것을 함께 쓴다. 같은 품목의 EU 부담을 나란히 놓아 비교한다(`europe.js`: EU 비용 추정과 같은 셈).
-- 규제 화면에서 추정 화면으로 이어 주려면 규제 자료에 `tool: calc`(영국은 `ukcalc`)를 적는다(`python -m tools.publish.rule_edit set --id <규제> --tool calc`).
+- 국가별 기본값 비교(`data/countries.json`과 `data/countryvalues.json`, 검사 `python -m tools.publish.countries`): '품목·비용 > 국가별 기본값' 화면(`#countries`)이 쓴다.
+  - `countryvalues.json`은 손으로 고치지 않는다. 받아 둔 법령의 표(정정 규정 (EU) 2026/1740의 부속서 I, `collected/archive/pages/eu-tables/countries.txt`)에서 `python -m tools.countries.build`가 만든다: 121개 국가와 '그 밖의 나라와 영역'의 표마다 품목별 직접·간접·총배출 기본값과 생산경로. `--check`는 받아 둔 표로 다시 만든 것과 같은지, EU 집행위원회가 게시한 기본값 엑셀과 같은지를 본다. 같은 대조를 상태 점검이 날마다 하고, 어긋나면 '국가별 기본값'으로 알린다. 표가 개정되면 비용 추정의 자료와 함께 다시 만든다.
+  - `countries.json`은 손으로 적는 설명 글이고 글마다 근거 대목을 단다. 국가의 국문 이름은 `sources/countries.json`에 있다. 표에 새 국가가 나오면 이름을 더할 때까지 만들기가 멈춘다.
+  - 셈은 `site/js/countries/`가 한다(시험은 `tests/test_countries.py`가 node로 돌린다). 국가의 표에 값이 없으면 '그 밖의 나라와 영역'의 값을 적용하고, 인증서 수는 EU 비용 추정과 같은 셈에 그 국가의 표에 적힌 생산경로의 벤치마크를 넣어 구한다(`compare.js`). 점이 겹치지 않게 놓는 셈은 `swarm.js`, 내려받는 표는 `export.js`. 대한민국의 값이 EU 비용 추정의 결과와 같은지를 모든 품목에 대해 시험한다.
+- 규제 화면에서 추정 화면으로 이어 주려면 규제 자료에 `tool: calc`(영국은 `ukcalc`, 국가별 기본값은 `countries`)를 적는다(`python -m tools.publish.rule_edit set --id <규제> --tool calc`).
 
 ## 규정 원문과 국문 번역
 
@@ -331,7 +337,7 @@ EU 집행위원회의 문서 링크 가운데 몇은 자동 실행의 요청을 
 
 화면과 그 묶음은 표 하나(`site/js/nav/map.js`)에 적는다. 머리글의 주 메뉴와 펼침 목록, 화면 안의 탭, 전체 메뉴, 바닥 메뉴, 안내 화면, 검색의 '화면으로 바로 가기'가 모두 이 표를 따른다.
 
-- 주 메뉴는 아홉 묶음이다: 최신 동향, 소식, 기업 활용 자료(지원사업과 자료, 배출량 보고서 안내), 규제(규제, 입법 절차), 일정(일정, 준비 목록), 품목·비용(품목 코드 조회, 부문별 정보, 인증서 가격, 비용 추정, 영국 비용 추정), 해설서(해설서, 용어집, 이용 안내), 원문·자료(규정 원문, 문서 자료실), 의견. 묶음의 첫 화면이 메뉴를 눌렀을 때 열리는 화면이고, 묶인 화면들은 화면 머리의 탭(`site/js/ui/tabs.js`의 `groupTabs`)으로 오간다.
+- 주 메뉴는 아홉 묶음이다: 최신 동향, 소식, 기업 활용 자료(지원사업과 자료, 배출량 보고서 안내), 규제(규제, 입법 절차), 일정(일정, 준비 목록), 품목·비용(품목 코드 조회, 부문별 정보, 인증서 가격, EU 비용 추정, 영국 비용 추정, 국가별 기본값), 해설서(해설서, 용어집, 이용 안내), 원문·자료(규정 원문, 문서 자료실), 의견. 묶음의 첫 화면이 메뉴를 눌렀을 때 열리는 화면이고, 묶인 화면들은 화면 머리의 탭(`site/js/ui/tabs.js`의 `groupTabs`)으로 오간다.
 - 화면을 더하거나 묶음을 바꿀 때에는 표를 고치고, `site/index.html`의 주 메뉴와 바닥 메뉴(처음 그릴 때 깜박이지 않게 적어 둔 것)를 맞춘다. 표와 어긋나면 시험이 알린다(`tests/test_nav.py`: 메뉴의 차례와 이름, 바닥 메뉴, 주소로 갈 수 있는 화면, 탭을 그리는 화면, 아이콘).
 - 펼침 목록: 주 메뉴에 마우스를 올리면 그 메뉴 아래의 목록이 펼쳐진다(소식의 주제, 규제의 묶음, 일정이 있는 해, 묶인 화면들). 마우스가 없는 기기와 자판을 위해 메뉴 옆에 펼침 단추가 있고, 메뉴에서 아래 화살표 키를 눌러도 펼쳐진다. 메뉴가 둘째 줄로 내려가는 너비(1000px까지)에서는 쓰지 않는다. 목록의 내용은 게시 데이터를 따른다: 주제는 `data/topics.json`, 규제 묶음과 일정이 있는 해, 소식이 있는 주제, 해설서의 장은 사이트 폴더를 만들 때 `site.json`의 `menu`에 실린다(`tools/publish/derive.py`의 `menu`). 화면은 `site/js/ui/navmenu.js`와 `site/css/navmenu.css`다.
 - 전체 메뉴: 머리글 오른쪽 끝의 단추가 모든 화면과 그 안에서 고를 수 있는 것(주제, 규제 묶음, 해, 해설서의 장)을 한 창에 펼쳐 보여 준다(`site/js/ui/allmenu.js`). 펼침 목록을 쓰지 않는 폰과 패드에서는 이 창이 모든 화면으로 가는 길이다. 폰에서는 주 메뉴에서 '최신 동향'을 빼고(이름표가 같은 화면으로 간다) 나머지 여섯 묶음을 한 줄에 보여 준다.

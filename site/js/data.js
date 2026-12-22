@@ -53,6 +53,8 @@ export const routes = () => load("routes", { sectors: [] }).then((body) => body.
 export const calc = () => load("calc", { goods: [] });
 // 영국 CBAM 비용 추정의 자료: 영국 정부가 공표한 품목별 기본값과 분기별 요율, 고시 환율(js/ukcalc/compute.js의 unpack이 편다).
 export const ukcalc = () => load("ukcalc", { goods: [], quarters: [] });
+// 국가별 기본값 비교의 자료: 법령의 나라별 표에 적힌 값(js/countries/compare.js의 unpack이 편다).
+export const countries = () => load("countries", { countries: [] });
 // CBAM 해설서(tools/publish/handbook.py): 장과 절, 절마다의 근거 조문, 한데 모은 용어 풀이
 export const handbook = () => load("handbook", { chapters: [] }).then((body) => ({ chapters: [], terms: [], ...body }));
 // 규정 원문: 법령의 목록과 차례, 법령 하나의 본문과 번역, 전체 규정 검색에 쓰는 글(크므로 찾을 때만 읽는다)

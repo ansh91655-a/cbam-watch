@@ -8,11 +8,11 @@ export function sourceLink(source) {
   return link || h("span", { text: source.text });
 }
 
-// 근거와 가정의 판. formula: { text, sources }, items: [{ text, sources, links(사이트 안의 링크) }], foot: 맨 아래의 글. EU와 영국의 비용 추정이 함께 쓴다.
+// 근거와 가정의 판. formula: { text, sources }(셈의 식. 식이 없는 화면은 적지 않는다), items: [{ text, sources, links(사이트 안의 링크) }], foot: 맨 아래의 글. EU와 영국의 비용 추정, 국가별 기본값 비교가 함께 쓴다.
 export function notesPanel(id, { formula, items, foot }) {
   return h("section", { class: "panel calc-notes", "aria-labelledby": id }, [
     h("h2", { id, text: "계산 근거와 가정" }),
-    h("p", { class: "calc-formula" }, [h("span", { text: formula.text }), ...formula.sources.map(sourceLink)]),
+    formula ? h("p", { class: "calc-formula" }, [h("span", { text: formula.text }), ...formula.sources.map(sourceLink)]) : null,
     h("ul", {}, items.map((item) => h("li", {}, [h("span", { text: item.text }), ...item.sources.map(sourceLink), ...(item.links || []).map((link) => h("a", link))]))),
     h("p", { class: "count", text: foot }),
   ]);

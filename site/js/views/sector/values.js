@@ -49,6 +49,7 @@ function detail(book, good, row, spans) {
     ]),
     h("p", { class: "sv-links" }, [
       h("a", { class: "btn", href: `#cn-${good.code}` }, [icon("search", 15), h("span", { text: "품목 종합 정보" })]),
+      h("a", { class: "btn", href: `#countries-${good.code}` }, [icon("countries", 15), h("span", { text: "국가별 기본값 비교" })]),
       h("a", { class: "btn", href: `#calc-${good.code}` }, [icon("emissions", 15), h("span", { text: "이 품목으로 비용 추정" })]),
     ]),
   ]);

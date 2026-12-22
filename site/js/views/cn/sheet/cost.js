@@ -51,6 +51,7 @@ export function costSection(good, now, rows, priceText, pathName) {
         h("p", { class: "sheet-how", text: how(now) }),
         h("p", { class: "sheet-acts" }, [
           h("a", { class: "btn", href: `#calc-${good.code}` }, [icon("emissions", 15), h("span", { text: "조건을 변경해 추정하기" })]),
+          h("a", { class: "btn", href: `#countries-${good.code}` }, [icon("countries", 15), h("span", { text: "국가별 기본값 비교" })]),
           h("a", { class: "btn", href: `#ukcalc-${good.code}` }, [icon("pound", 15), h("span", { text: "영국 CBAM 비용 추정" })]),
         ]),
       ]),
