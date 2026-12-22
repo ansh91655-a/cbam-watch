@@ -85,6 +85,10 @@ class PickTest(unittest.TestCase):
         lines, count, rows, why = tables.country_lines(tables.data_tables(page))
         self.assertEqual((count, rows, why), (101, 202, ""))
         self.assertEqual(lines[1:4], ["[표 1] Country 0", "25232100|1,5|0,1|1,6|(C)", "2523100010|1,5|0,1|1,6|(C)"])
+        highest = "<p>Annex IV</p><table><tr><th>CN Code</th><th>Description</th><th>Highest default value (tCO2eq/tonne of good)</th><th>Route</th></tr><tr><td>7208</td><td>Steel</td><td>4,2</td><td>(C)</td></tr></table>"
+        self.assertEqual(tables.country_lines(tables.data_tables(page + highest))[1:], (101, 202, ""))
+        narrow = page + highest.replace("Highest default value", "Default Value (total)")
+        self.assertIn("4열임", tables.country_lines(tables.data_tables(narrow))[3])
         self.assertIn("나라별 표가 2개뿐임", tables.country_lines(tables.data_tables("".join(f"<p>C {number}</p>{table}" for number in range(2))))[3])
 
     def test_a_document_with_too_few_rows_is_not_taken_for_the_benchmark_table(self):

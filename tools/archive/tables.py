@@ -72,6 +72,11 @@ def is_defaults(table):
     return any("default value" in cell.lower() for row in table["rows"][:2] for cell in row)
 
 
+def is_highest(table):
+    """전구물질에 쓰는 '가장 높은 기본값'의 표(부속서 IV). 나라의 표가 아니다."""
+    return any("highest default value" in cell.lower() for row in table["rows"][:2] for cell in row)
+
+
 def pick_defaults(tables):
     """(남길 표, 나라 이름 목록, 사유). 대한민국의 표와 '그 밖의 나라와 지역' 표가 모두 있어야 한다."""
     country = [titled(table) for table in tables if is_defaults(titled(table))]
@@ -85,9 +90,11 @@ def pick_defaults(tables):
 
 
 def country_lines(tables):
-    """(줄 목록, 표의 수, 행의 수, 사유). 나라마다 '[표 번호] 나라 이름' 줄 뒤에 '코드|직접|간접|합계|생산경로'를 한 줄씩 적는다. 부문 이름만 있는 행과 머리 행은 뺀다."""
+    """(줄 목록, 표의 수, 행의 수, 사유). 나라마다 '[표 번호] 나라 이름' 줄 뒤에 '코드|직접|간접|합계|생산경로'를 한 줄씩 적는다. 부문 이름만 있는 행과 머리 행, 부속서 IV의 표는 뺀다."""
     lines, count, rows = [], 0, 0
-    for table in (titled(table) for table in tables if is_defaults(titled(table))):
+    for table in map(titled, tables):
+        if not is_defaults(table) or is_highest(table):
+            continue
         if len(table["rows"][0]) != len(COUNTRY_COLUMNS):
             return [], 0, 0, f"{table['caption'][:60]}의 표가 {len(table['rows'][0])}열임(나라별 표는 {len(COUNTRY_COLUMNS)}열로 읽는다)"
         lines += ["", f"[표 {table['number']}] {table['caption']}"]
