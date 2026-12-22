@@ -1,0 +1,45 @@
+name: 바깥 링크 점검
+
+# 사이트에 실린 바깥 링크가 아직 열리는지 주마다 한 번 본다(tools/links). 배포된 사이트의 자료를 그대로 읽는다.
+# 결과는 collected/links.json에 적고, 두 번 이어서 없어진 것으로 나온 링크를 실행 확인(tools.run.health)이 월요일에 알린다.
+on:
+  schedule:
+    # 한국 시각 일요일 03:40. 예약 실행이 몇 시간 늦어도 월요일 아침의 주간 작업 전에 끝난다
+    - cron: "40 18 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: links
+  cancel-in-progress: false
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.SITE_REPO || github.repository }}
+          ref: gh-pages
+          path: _live
+          filter: blob:none
+          sparse-checkout: data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 링크 열어 보기
+        run: python -m tools.links.run _live --minutes 25
+      - name: 결과 올리기
+        run: |
+          git config user.name "cbam-watch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collected/links.json
+          git diff --cached --quiet || git commit -m "바깥 링크 점검 $(TZ=Asia/Seoul date '+%F %H:%M')"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash && git push && break
+            sleep 5
+          done
