@@ -1,6 +1,6 @@
 {
- "asOf": "2026-11-18",
- "note": "법령에 날짜가 명시된 의무 일정입니다. 공식 안내에만 있는 날짜는 별도로 표시했으며, 심의 중인 개정안의 일정은 제외했습니다. 매년 반복되는 의무는 이듬해와 그다음 해까지 표시합니다.",
+ "asOf": "2026-12-23",
+ "note": "법령에 날짜가 명시된 의무 일정입니다. 공식 안내에만 있는 날짜는 별도로 표시했으며, 심의 중인 개정안의 일정은 제외했습니다. 매년, 매 분기 반복되는 의무는 이듬해와 그다음 해까지 표시합니다.",
  "schemes": [
   {
    "key": "eu",
@@ -55,6 +55,33 @@
    "roles": [
     "declarant"
    ]
+  },
+  {
+   "id": "eu-quarter-end",
+   "scheme": "eu",
+   "date": "2027-03-31",
+   "kind": "기한",
+   "title": "2027년 1분기 말 인증서 보유 기준일",
+   "who": "승인된 CBAM 신고인",
+   "text": "이날 CBAM 등록부 계정에 있는 인증서 수가 2027년 초부터 수입한 모든 제품의 내재배출량의 50% 이상이어야 합니다. 이때 내재배출량은 마크업을 더하지 않은 기본값으로 정하거나 전년에 제출한 인증서 수로 정하며, 어느 쪽이든 무상할당 조정을 반영합니다. 단일 중량 임계값을 넘은 신고인은 넘은 분기의 다음 분기 말까지 이 의무를 지키면 됩니다.",
+   "basis": "CBAM 규정 제22조(2), 제22조(2a)",
+   "link": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:02023R0956-20251020",
+   "roles": [
+    "declarant"
+   ],
+   "quarterly": {
+    "title": "{year}년 {quarter}분기 말 인증서 보유 기준일",
+    "text": "이날 CBAM 등록부 계정에 있는 인증서 수가 {year}년 초부터 수입한 모든 제품의 내재배출량의 50% 이상이어야 합니다. 이때 내재배출량은 마크업을 더하지 않은 기본값으로 정하거나 전년에 제출한 인증서 수로 정하며, 어느 쪽이든 무상할당 조정을 반영합니다. 단일 중량 임계값을 넘은 신고인은 넘은 분기의 다음 분기 말까지 이 의무를 지키면 됩니다."
+   },
+   "evidence": {
+    "path": "collected/archive/pages/eu-fulltext/cbam-consolidated.txt",
+    "contains": [
+     "From 2027, the authorised CBAM declarant shall ensure that the number of CBAM certificates on its account in the CBAM registry at the end of each quarter corresponds to at least 50 % of the embedded emissions in all goods it has imported since the beginning of the calendar year",
+     "without the mark-up as referred to in point 4.1 of that Annex",
+     "the adjustment for free allocation referred to in Article 31 shall be taken into account",
+     "by the end of the quarter following that in which the single mass-based threshold is exceeded"
+    ]
+   }
   },
   {
    "id": "eu-certificate-sale",
@@ -503,6 +530,31 @@
      "From 1 January 2027, the Commission shall calculate the price of CBAM certificates every calendar week as the average of the auction clearing prices of allowances",
      "For each quarter in 2026, the Commission shall calculate the price of CBAM certificates as the quarterly average of the auction clearing prices of allowances",
      "For each auction, the auction clearing prices shall be weighted by the volume of auctioned allowances"
+    ]
+   }
+  },
+  {
+   "id": "eu-verification-report-registry",
+   "scheme": "eu",
+   "date": "2027-01-01",
+   "kind": "시행",
+   "title": "검증보고서의 CBAM 등록부 발행 시작",
+   "who": "인정받은 검증기관",
+   "text": "검증기관은 2027년 1월 1일부터 검증보고서를 CBAM 등록부에서 발행합니다. 사업자가 CBAM 등록부에 등록되어 있으면 등록부로 전달하고, 등록되어 있지 않으면 등록부에서 내보낸 검증보고서를 다른 방법으로 전달합니다.",
+   "basis": "검증기관 인정 조건 위임규정 (EU) 2025/2551 부속서 II",
+   "link": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2551",
+   "roles": [
+    "verifier",
+    "operator"
+   ],
+   "supplier": "CBAM 등록부에 등록한 사업자는 검증보고서를 등록부로 받고, 등록하지 않은 사업자는 검증기관에서 다른 방법으로 받습니다. 검증기관은 참고용 사본도 함께 제공합니다.",
+   "evidence": {
+    "path": "collected/archive/pages/eu-acts/32025R2551.txt",
+    "contains": [
+     "From 1 January 2027, the verifier shall issue the verification report in the CBAM registry.",
+     "the verification report shall be transmitted to the operator via the CBAM registry",
+     "the verifier shall export and transmit the verification report in its original standard software format to the operator via other means",
+     "The verifier shall also provide the operator with a copy of the verification report in a standardised electronic format widely accepted for digital documents, for information purposes only"
     ]
    }
   },

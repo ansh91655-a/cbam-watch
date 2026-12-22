@@ -2315,6 +2315,10 @@
       {
        "href": "#calendar",
        "text": "CBAM 일정"
+      },
+      {
+       "href": "#roadmap",
+       "text": "첫 신고 일정"
       }
      ],
      "basis": [
@@ -2532,6 +2536,10 @@
       {
        "href": "#handbook-price",
        "text": "인증서 가격과 구매"
+      },
+      {
+       "href": "#roadmap",
+       "text": "첫 신고 일정과 달력 파일"
       }
      ]
     },
@@ -7358,6 +7366,10 @@
       {
        "href": "#prepare-verifier",
        "text": "검증기관의 준비 목록"
+      },
+      {
+       "href": "#roadmap-verifier",
+       "text": "검증기관의 첫 신고 일정"
       }
      ],
      "basis": [
@@ -8581,6 +8593,10 @@
       {
        "href": "#calendar",
        "text": "CBAM 일정"
+      },
+      {
+       "href": "#roadmap-uk",
+       "text": "영국 수입자의 첫 신고 일정"
       }
      ],
      "basis": [

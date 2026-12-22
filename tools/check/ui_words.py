@@ -25,6 +25,7 @@ TEXTS = {
     "data/topics.json": ["topics.*.name", "topics.*.about"],
     "data/duties.json": ["note", "roles.*.name", "roles.*.about"],
     "data/prepare.json": ["lead", "note", "roles.*.about", "roles.*.groups.*.name", "roles.*.groups.*.items.*.title"],
+    "data/roadmap.json": ["lead", "note", "roles.*.prices", "periods.*.title", "periods.*.text"],
     "data/procedures.json": ["lead"],
     "data/calc.json": ["formula.text", "notes.*.text", "glossary.*.text"],
     "data/ukcalc.json": ["formula.text", "notes.*.text"],

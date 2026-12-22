@@ -80,9 +80,12 @@ class BuildTest(unittest.TestCase):
         {"id": "plain", "published": "2026-02-01", "title": "CBAM 규정 안내", "summary": "CBAM 규정은 중요합니다.", "impact": ""},
     ]
     DUTIES = [
-        {"id": "review", "date": "2026-04-30", "title": "임계값의 연례 평가", "basis": "CBAM 규정 제2a조(3)", "repeat": True},
-        {"id": "review-2027", "date": "2027-04-30", "title": "임계값의 연례 평가", "basis": "CBAM 규정 제2a조(3)", "repeat": True},
-        {"id": "review-2028", "date": "2028-04-30", "title": "임계값의 연례 평가", "basis": "CBAM 규정 제2a조(3)", "repeat": True},
+        {"id": "review", "date": "2026-04-30", "title": "임계값의 연례 평가", "basis": "CBAM 규정 제2a조(3)", "repeat": "year"},
+        {"id": "review-2027", "date": "2027-04-30", "title": "임계값의 연례 평가", "basis": "CBAM 규정 제2a조(3)", "repeat": "year"},
+        {"id": "review-2028", "date": "2028-04-30", "title": "임계값의 연례 평가", "basis": "CBAM 규정 제2a조(3)", "repeat": "year"},
+        {"id": "quarter-end", "date": "2026-09-30", "title": "3분기 말", "basis": "CBAM 규정 제22조(2)", "repeat": "quarter"},
+        {"id": "quarter-end-2026-q4", "date": "2026-12-31", "title": "4분기 말", "basis": "CBAM 규정 제22조(2)", "repeat": "quarter"},
+        {"id": "quarter-end-2027-q1", "date": "2027-03-31", "title": "1분기 말", "basis": "CBAM 규정 제22조(2)", "repeat": "quarter"},
         {"id": "declare", "date": "2027-09-30", "title": "첫 CBAM 신고서 제출", "basis": "CBAM 규정 제6조(1), 제22조(1)"},
         {"id": "uk", "date": "2027-01-01", "title": "영국 CBAM 시행", "basis": "Finance Act 2026 제143조"},
         {"id": "wrong", "date": "2027-01-01", "title": "잘못 적은 근거", "basis": "CBAM 규정 제99조"},
@@ -95,7 +98,7 @@ class BuildTest(unittest.TestCase):
     def test_each_source_gets_its_links(self):
         self.assertEqual(self.body["items"], {"new": [{"act": BASE, "part": "art-2a", "label": "CBAM 규정 제2a조 소량 면제"}],
                                               "old": [{"act": VALUES, "part": "", "label": "기본값 이행규정"}]})
-        self.assertEqual(sorted(self.body["duties"]), ["declare", "review", "review-2027", "review-2028"])
+        self.assertEqual(sorted(self.body["duties"]), ["declare", "quarter-end", "quarter-end-2026-q4", "quarter-end-2027-q1", "review", "review-2027", "review-2028"])
         self.assertEqual([ref["part"] for ref in self.body["duties"]["declare"]], ["art-6", "art-22"])
         self.assertEqual(list(self.body["terms"]), ["CBAM declaration"])
 
@@ -103,6 +106,7 @@ class BuildTest(unittest.TestCase):
         laws = self.body["laws"]
         self.assertEqual(laws[BASE]["art-2a"]["items"], [{"id": "new", "title": "임계값 평가", "date": "2026-11-10"}])
         self.assertEqual([duty["id"] for duty in laws[BASE]["art-2a"]["duties"]], ["review-2027"])   # 해마다 돌아오는 의무는 다가오는 것 하나만
+        self.assertEqual([duty["id"] for duty in laws[BASE]["art-22"]["duties"]], ["quarter-end-2026-q4", "declare"])   # 분기마다 돌아오는 것도 마찬가지다
         self.assertEqual(laws[BASE]["art-6"], {"items": [], "duties": [{"id": "declare", "title": "첫 CBAM 신고서 제출", "date": "2027-09-30"}],
                                                "terms": [{"en": "CBAM declaration", "ko": "CBAM 신고서"}], "more": 0})
         self.assertEqual(laws[VALUES][""]["items"], [{"id": "old", "title": "이행규정(EU) 2025/2621 관보 게재", "date": "2025-12-31", "link": "https://example.org/act"}])
@@ -129,7 +133,7 @@ class BuildTest(unittest.TestCase):
             (pathlib.Path(folder) / "laws" / "index.json").write_text(json.dumps(INDEX), encoding="utf-8")
             counts, problems = crossrefs.write(folder, self.ITEMS, self.DUTIES, self.TERMS, "2026-11-13")
             written = json.loads((pathlib.Path(folder) / "refs.json").read_text(encoding="utf-8"))
-        self.assertEqual((counts, len(problems)), ({"items": 2, "duties": 4, "terms": 1, "handbook": 0}, 1))
+        self.assertEqual((counts, len(problems)), ({"items": 2, "duties": 7, "terms": 1, "handbook": 0}, 1))
         self.assertEqual(sorted(written), ["duties", "items", "laws", "read", "terms"])
         self.assertEqual(written["read"], {"terms": {}, "rules": {}})   # 해설서가 없으면 돌아가는 길도 없다
 

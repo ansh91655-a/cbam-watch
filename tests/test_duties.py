@@ -67,7 +67,7 @@ class DutiesTest(unittest.TestCase):
         first = next(row for row in rows if row["duty"] == "eu-first-declaration")
         self.assertEqual((first["date"], first["kind"], first["scheme"]), ("2027-09-30", "기한", "EU CBAM"))
         public = duties.public(self.body, "2026-11-13")
-        self.assertTrue(all("evidence" not in duty and "covers" not in duty and "yearly" not in duty for duty in public["duties"]))
+        self.assertTrue(all("evidence" not in duty and "covers" not in duty and "yearly" not in duty and "quarterly" not in duty for duty in public["duties"]))
         self.assertEqual([duty["date"] for duty in public["duties"]], sorted(duty["date"] for duty in public["duties"]))
         self.assertEqual([role["key"] for role in public["roles"]], ["declarant", "operator", "verifier", "uk"])
 
@@ -76,16 +76,35 @@ class DutiesTest(unittest.TestCase):
         # 첫 일정은 그대로 두고, 이듬해부터 올해의 두 해 뒤까지 같은 날에 일정을 만든다
         self.assertEqual(sorted(key for key in made if key.startswith("eu-first-declaration")), ["eu-first-declaration", "eu-first-declaration-2028"])
         again = made["eu-first-declaration-2028"]
-        self.assertEqual((again["date"], again["title"], again["repeat"]), ("2028-09-30", "2027년분 CBAM 신고서 제출과 인증서 제출", True))
+        self.assertEqual((again["date"], again["title"], again["repeat"]), ("2028-09-30", "2027년분 CBAM 신고서 제출과 인증서 제출", "year"))
         self.assertIn("2027년 수입분", again["text"])
         self.assertIn("2027년 수입분의 보고기간", again["supplier"])  # 그해에 맞춘 글: 보고기간은 기본으로 수입한 해다(산정 방법 이행규정 제7조)
         self.assertNotIn("covers", again)                           # 게시 데이터의 일정과 겹치는지는 첫 일정으로만 본다
-        self.assertTrue(made["eu-first-declaration"]["repeat"])      # 원래 의무에도 해마다 돌아온다는 표시를 한다
+        self.assertEqual(made["eu-first-declaration"]["repeat"], "year")      # 원래 의무에도 해마다 돌아온다는 표시를 한다
         self.assertEqual(made["eu-verifier-plan-2027"]["text"], made["eu-verifier-plan"]["text"])   # 달리 적지 않은 글은 그대로 되풀이한다
         self.assertNotIn("repeat", made["eu-cancellation-2026"])
         # 해가 넘어가면 만드는 일정도 한 해 늘어난다
         self.assertIn("eu-verifier-plan-2029", {duty["id"] for duty in duties.expanded(self.body, "2027-01-02")})
         self.assertNotIn("eu-verifier-plan-2029", made)
+
+    def test_quarterly_duties_are_repeated_at_each_quarter_end(self):
+        made = {duty["id"]: duty for duty in duties.expanded(self.body, "2026-12-23")}
+        ids = [key for key in made if key.startswith("eu-quarter-end")]
+        self.assertEqual(ids, ["eu-quarter-end"] + [f"eu-quarter-end-{year}-q{quarter}" for year in (2027, 2028) for quarter in (1, 2, 3, 4) if (year, quarter) != (2027, 1)])
+        self.assertEqual([made[key]["date"] for key in ids][:5], ["2027-03-31", "2027-06-30", "2027-09-30", "2027-12-31", "2028-03-31"])
+        self.assertEqual(made["eu-quarter-end-2028-q2"]["title"], "2028년 2분기 말 인증서 보유 기준일")
+        self.assertTrue(all(made[key]["repeat"] == "quarter" for key in ids))
+        rows = {row["duty"]: row for row in duties.events(self.body, "2026-12-23")}
+        self.assertTrue(rows["eu-quarter-end-2027-q2"]["minor"])        # 일정선은 다른 일정의 이름을 먼저 단다
+        self.assertNotIn("minor", rows["eu-first-declaration"])
+
+    def test_a_quarterly_duty_starts_at_a_quarter_end_with_its_phrase(self):
+        body = copy.deepcopy(self.body)
+        duty = next(row for row in body["duties"] if row["id"] == "eu-quarter-end")
+        duty["date"] = "2027-03-30"
+        self.assertTrue([where for where, _ in duties.problems(body) if where == "의무 eu-quarter-end"])
+        duty["date"], duty["yearly"] = "2027-03-31", {}
+        self.assertTrue([where for where, _ in duties.problems(body, kinds=("format",)) if where == "의무 eu-quarter-end"])   # 해마다와 분기마다를 함께 적을 수 없다
 
     def test_a_yearly_duty_cannot_collide_or_fall_on_29_february(self):
         self.assertFalse(any("겹침" in what for _, what in duties.problems(self.body, kinds=("format",))))   # eu-cancellation-2026은 해마다 돌아오는 의무가 만드는 id가 아니다
@@ -93,7 +112,7 @@ class DutiesTest(unittest.TestCase):
         clash = copy.deepcopy(next(row for row in body["duties"] if row["id"] == "eu-cancellation-2026"))
         clash["id"] = "eu-verifier-plan-2031"
         body["duties"].append(clash)
-        self.assertIn(("의무 eu-verifier-plan-2031", "id가 해마다 돌아오는 의무 eu-verifier-plan가 만드는 일정의 id와 겹침"), duties.problems(body, kinds=("format",)))
+        self.assertIn(("의무 eu-verifier-plan-2031", "id가 돌아오는 의무 eu-verifier-plan가 만드는 일정의 id와 겹침"), duties.problems(body, kinds=("format",)))
         body = copy.deepcopy(self.body)
         next(row for row in body["duties"] if row["id"] == "eu-verifier-plan")["date"] = "2028-02-29"
         self.assertTrue(any("2월 29일" in what for where, what in duties.problems(body, kinds=("format",)) if where == "의무 eu-verifier-plan"))

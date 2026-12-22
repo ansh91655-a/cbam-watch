@@ -80,11 +80,11 @@ def _examples(book, path):
     return found
 
 
-def _laws(book, laws_dir):
+def _laws(book, laws_dir, texts=None):
     index = read_json(pathlib.Path(laws_dir) / "index.json", None) if laws_dir else None
-    if not index:
+    if not index and texts is None:
         return []
-    known, cache, found = handbook.known_laws(index), {}, []
+    known, cache, found = (handbook.known_laws(index), {}, []) if index else (handbook.known_texts(texts), dict(texts), [])
 
     def visit(where, node):
         if isinstance(node.get("laws"), list):
@@ -95,7 +95,7 @@ def _laws(book, laws_dir):
     return found
 
 
-def problems(book, files, laws_dir=None):
-    """(막을 문제들, 알리기만 할 것들)."""
+def problems(book, files, laws_dir=None, law_texts=None):
+    """(막을 문제들, 알리기만 할 것들). law_texts는 사이트의 규정 원문(laws_dir) 대신 대조할 글이다(handbook.corpus_texts가 만든다)."""
     texts = Texts(files)
-    return _quoted(book, texts) + _examples(book, files["template"]["file"]), _laws(book, laws_dir)
+    return _quoted(book, texts) + _examples(book, files["template"]["file"]), _laws(book, laws_dir, law_texts)

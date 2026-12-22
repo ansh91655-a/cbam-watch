@@ -15,13 +15,13 @@ export function hrefOf(roles, key, item = "") {
   return first && first.key === key ? "#prepare" : `#prepare-${key}`;
 }
 
-// 그 의무의 일정 가운데 다가오는 것. 해마다 돌아오는 의무(repeat)에는 "<id>-<해>"의 일정이 더 있고, 그 가운데 오늘이나 그 뒤의 첫 일정을 고른다.
+// 그 의무의 일정 가운데 다가오는 것. 돌아오는 의무(repeat)에는 "<id>-<해>"(해마다)나 "<id>-<해>-q<분기>"(분기마다)의 일정이 더 있고, 그 가운데 오늘이나 그 뒤의 첫 일정을 고른다.
 // 모두 지났으면 마지막 것, 한 번뿐인 의무는 그 일정, 없는 의무는 null.
 export function occurrence(duties, baseId, todayIso) {
   const base = (duties || []).find((duty) => duty.id === baseId);
   if (!base) return null;
   if (!base.repeat) return base;   // 이름이 "<id>-<해>"로 비슷한 다른 의무와 섞이지 않게, 되풀이하는 의무만 뒤 해의 일정을 찾는다
-  const made = new RegExp(`^${String(baseId).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(-20\\d\\d)?$`);
+  const made = new RegExp(`^${String(baseId).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(-20\\d\\d(-q[1-4])?)?$`);
   const mine = duties.filter((duty) => duty.repeat && made.test(String(duty.id))).sort((a, b) => String(a.date).localeCompare(String(b.date)));
   return mine.find((duty) => String(duty.date) >= String(todayIso)) || mine[mine.length - 1];
 }

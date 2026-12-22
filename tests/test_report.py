@@ -5,11 +5,13 @@ import re
 import shutil
 import subprocess
 import unittest
+from unittest import mock
 
 from tools.check import term_check
 from tools.common.jsonio import read_json
 from tools.publish import report
 from tools.publish.report import evidence, goods, public, shape, versions
+from tools.run import reference_health
 
 SCRIPT = r"""
 import { readFileSync } from 'node:fs';
@@ -121,6 +123,28 @@ class VersionTest(unittest.TestCase):
 
     def test_a_lost_file_stops_the_build(self):
         self.assertIsNone(versions.pinned(self.GUIDE, {"docs": {}})["template"])
+
+
+class HealthTest(unittest.TestCase):
+    """상태 점검이 날마다 보는 것: 법령에서 사라진 대목과, 양식의 새 판."""
+
+    def test_the_stored_texts_hold_every_quote(self):
+        self.assertEqual(reference_health.report_lines(), [])
+
+    def test_a_vanished_law_sentence_reaches_the_daily_report(self):
+        book = report.load()
+        book["guide"]["lead"]["laws"][0]["contains"] = ["No such sentence in the regulation"]
+        lines = reference_health.report_lines(book)
+        self.assertEqual(len(lines), 1)
+        self.assertTrue(lines[0].startswith("배출량 보고서 안내: guide.lead: 근거 어긋남: 32025R2547 art-10에 없는 대목"), lines[0])
+
+    def test_a_new_version_of_the_form_reaches_the_daily_report(self):
+        book, state = report.load(), copy.deepcopy(read_json(versions.STATE))
+        state["docs"][book["guide"]["documents"]["template"]["id"]]["versions"].append({"sha256": "f" * 64, "date": "2027-02-01", "file": "new.xlsx"})
+        with mock.patch.object(versions, "_documents", lambda given=None: (given or state)["docs"]):
+            lines = reference_health.report_lines(book)
+        self.assertEqual(len(lines), 1)
+        self.assertIn("새 판을 받음(2027-02-01)", lines[0])
 
 
 @unittest.skipUnless(shutil.which("node"), "node가 없으면 화면의 셈은 시험하지 않는다")

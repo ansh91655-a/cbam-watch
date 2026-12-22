@@ -1,0 +1,115 @@
+/* 첫 신고 일정(js/views/roadmap.js): 한 줄의 그림과 띠, 날짜별 목록, 달력 파일의 칸. 역할을 고르는 줄과 항목의 글은 준비 목록(prepare.css), 일정선은 yearline.css의 것을 쓴다. */
+.rm-stats .stat-value { font-variant-numeric: tabular-nums; }
+.rm-stats .stat-value small { white-space: nowrap; }
+
+/* 그림: 신고 전해부터 두 해를 그리므로 한 해의 일정선보다 넓게 잡는다. 화면이 좁으면 칸 안에서 옆으로 민다 */
+.rm-chart .yearline { min-width: 1040px; }
+.yl-dot[data-goal] { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+.yl-label[data-goal] .t { font-size: var(--fs-m); font-weight: 800; }
+
+/* 기간의 띠: 수입분·보고기간(term), 그동안 할 일(work), 다음 신고를 위한 할 일(next) */
+.rm-lanes { display: grid; gap: 14px; margin-top: 10px; padding: 16px 0 6px; border-top: 1px solid var(--line-2); }
+.rm-lane { position: relative; height: 36px; }
+[data-lane="term"] { --rm-tone: color-mix(in srgb, var(--chart-line) 52%, var(--surface)); }
+[data-lane="work"] { --rm-tone: var(--accent-strong); }
+[data-lane="next"] { --rm-tone: color-mix(in srgb, var(--accent-strong) 48%, var(--surface)); }
+.rm-bar { position: absolute; top: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }   /* 띠의 너비는 기간대로다. 이름이 더 길어도 띠가 늘어나지 않게 칸의 폭을 묶는다 */
+.rm-bar i { justify-self: stretch; height: 8px; margin-right: 3px; border-radius: 4px; background: var(--rm-tone); }
+.rm-bar[data-cut] i { margin-right: 0; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 60px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 60px), transparent); }
+.rm-cap { position: sticky; left: 18px; justify-self: start; display: flex; align-items: baseline; gap: 8px; width: max-content; padding-right: 14px; font-size: var(--fs-s); line-height: 1.5; white-space: nowrap; }   /* 옆으로 밀어도 띠가 보이는 동안 이름이 함께 보인다 */
+.rm-bar[data-side="right"] .rm-cap { justify-self: end; padding-right: 0; }
+.rm-cap b { font-weight: 700; color: var(--ink); }
+.rm-cap small { font-size: 0.78rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* 띠마다의 설명 */
+.rm-periods { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.rm-periods > li { display: grid; align-content: start; gap: 6px; padding: 18px 20px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+.rm-periods h3 { display: flex; align-items: baseline; gap: 9px; font-size: var(--fs-m); font-weight: 750; letter-spacing: -0.012em; }
+.rm-periods h3 i { flex: none; width: 18px; height: 8px; border-radius: 4px; background: var(--rm-tone); transform: translateY(-2px); }
+.rm-range { font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rm-about { color: var(--ink-2); }
+
+/* 달력 파일: 고른 수, 알림, 내려받기 */
+.rm-save { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 22px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--surface); box-shadow: var(--shadow-1); }
+.rm-picks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.rm-picks .count { font-size: var(--fs-m); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rm-picks .linklike { font-size: var(--fs-s); color: var(--link); }
+.rm-picks .linklike:disabled { color: var(--ink-3); cursor: default; text-decoration: none; }
+.rm-get { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.rm-remind.field { display: flex; align-items: center; gap: 10px; font-size: var(--fs-s); color: var(--ink-2); }
+.rm-remind.field select { min-width: 118px; }
+.rm-get .btn:disabled { border-color: var(--line); background: var(--surface-2); box-shadow: none; color: var(--ink-3); cursor: default; transform: none; }
+.rm-said { flex-basis: 100%; font-size: var(--fs-s); color: var(--ink-2); overflow-wrap: anywhere; }
+.rm-said:empty { display: none; }
+.rm-how > .panel { margin-top: 10px; }
+.rm-ways { display: grid; grid-template-columns: minmax(96px, max-content) minmax(0, 1fr); gap: 10px 22px; margin: 0; }
+.rm-ways dt { font-weight: 700; }
+.rm-ways dd { margin: 0; color: var(--ink-2); }
+.rm-ways a { white-space: nowrap; font-weight: 600; }
+.rm-hints { display: grid; gap: 4px; margin: 0; padding: 14px 0 0 18px; border-top: 1px solid var(--line-2); font-size: var(--fs-s); color: var(--ink-3); }
+
+/* 날짜별 목록: 왼쪽에 날짜와 남은 날 수, 오른쪽에 그날의 일정 */
+.rm-list { display: grid; margin: 0; padding: 4px 24px; list-style: none; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+.rm-day { display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 0 20px; padding: 19px 0 18px; }
+.rm-day + .rm-day { border-top: 1px solid var(--line-2); }
+.rm-when { display: grid; align-content: start; justify-items: start; gap: 6px; font-variant-numeric: tabular-nums; }
+.rm-date { font-weight: 700; letter-spacing: -0.012em; }
+.rm-left { padding: 0 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-size: 0.8rem; font-weight: 700; line-height: 1.75; }
+.rm-day[data-kind="기한"] .rm-left { background: var(--accent-soft); color: var(--on-accent); }
+html[data-theme="midnight"] .rm-day[data-kind="기한"] .rm-left { color: var(--accent); }
+.rm-day[data-past="true"] .rm-left, html[data-theme="midnight"] .rm-day[data-past="true"] .rm-left { background: var(--surface-2); color: var(--ink-2); }
+.rm-stack { display: grid; min-width: 0; }
+.rm-row { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 10px; min-width: 0; border-radius: 8px; }
+.rm-row[data-plain] { grid-template-columns: minmax(0, 1fr); }
+.rm-row + .rm-row { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-2); border-radius: 0; }
+.rm-row:focus { outline: none; }
+.rm-row:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 6px; border-radius: 8px; }
+.rm-row[data-flash="true"] { background: var(--accent-soft); box-shadow: 0 0 0 10px var(--accent-soft); }
+.rm-row .prep-head { font-weight: 400; }
+.rm-row .pill[data-tone="due"] { border-color: transparent; background: var(--accent-soft); color: var(--on-accent); font-weight: 700; }
+html[data-theme="midnight"] .rm-row .pill[data-tone="due"] { color: var(--accent); }
+/* 목표로 삼은 신고: 제목을 키우고 왼쪽에 굵은 금을 긋는다 */
+.rm-row[data-goal] .prep-head strong { font-size: var(--fs-l); }
+.rm-day:has(.rm-row[data-goal]) { position: relative; }
+.rm-day:has(.rm-row[data-goal])::before { content: ""; position: absolute; left: -24px; top: 14px; bottom: 14px; width: 5px; border-radius: 0 4px 4px 0; background: var(--accent-strong); }
+.rm-past[open] > .rm-list { margin-top: 12px; }
+
+/* 날짜가 정해지지 않은 준비 사항 */
+.rm-sub { max-width: 62em; font-size: var(--fs-s); color: var(--ink-3); }
+.rm-undated { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rm-undated a { display: flex; align-items: center; gap: 10px; height: 100%; padding: 12px 16px; border: 1px solid var(--pane-line); border-radius: 14px; background: var(--pane); color: var(--ink); font-weight: 600; text-decoration: none; }
+.rm-undated a .icon { flex: none; color: var(--brand-bright); }
+.rm-undated a:hover { border-color: var(--brand-bright); color: var(--link); }
+
+@media (max-width: 760px) {
+  .rm-list { padding: 2px 16px; }
+  .rm-day { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 0; }
+  .rm-when { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .rm-day:has(.rm-row[data-goal])::before { left: -16px; }
+}
+@media (max-width: 559px) {
+  .rm-chart .yearline { min-width: 1500px; }
+  .rm-save { padding: 16px 18px; }
+  .rm-get, .rm-get .btn { width: 100%; }
+  .rm-remind.field { justify-content: space-between; width: 100%; }
+  .rm-remind.field select { flex: 1; max-width: 240px; }
+  .rm-ways { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .rm-ways dd + dt { margin-top: 12px; }
+  .rm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .rm-stats .stat { padding: 16px 18px 18px; }
+  .rm-stats .stat-hero { grid-column: 1 / -1; }
+  .rm-stats .stat:not(.stat-hero) .stat-value { font-size: 1.45rem; }
+  .rm-stats .stat:nth-child(2) .stat-value small { display: block; margin: 2px 0 0; font-size: var(--fs-s); }
+  /* 띠의 설명은 한 판에 이어 놓는다 */
+  .rm-periods { gap: 0; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+  .rm-periods > li { padding: 16px 18px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .rm-periods > li + li { border-top: 1px solid var(--line-2); }
+}
+
+/* 인쇄: 고른 역할의 목록과 띠의 설명을 찍는다. 그림은 옆으로 넘치므로 뺀다 */
+@media print {
+  .rm-chart .yearline-card, .rm-save, .rm-how, .rm-undated a .icon { display: none !important; }
+  .rm-list, .rm-periods > li { border: 0; padding: 0; background: none; box-shadow: none; }
+  .rm-day { break-inside: avoid; }
+  .rm-day + .rm-day { border-top: 1px solid #bbb; }
+}

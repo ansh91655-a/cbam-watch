@@ -28,8 +28,9 @@ def load(folder=FOLDER):
     return {name: read_json(f"{folder}/{name}.json", None) for name in PARTS}
 
 
-def problems(book, laws_dir=None, term_index=None):
-    """(막을 문제들, 알리기만 할 것들). 꼴이 다르거나 양식과 설명서에 없는 대목이면 막고, 법령이 바뀌어 어긋난 것과 새 판은 알린다."""
+def problems(book, laws_dir=None, term_index=None, law_texts=None):
+    """(막을 문제들, 알리기만 할 것들). 꼴이 다르거나 양식과 설명서에 없는 대목이면 막고, 법령이 바뀌어 어긋난 것과 새 판은 알린다.
+    law_texts: 사이트의 규정 원문(laws_dir) 대신 근거를 대조할 글(상태 점검이 준다)."""
     missing = [name for name in PARTS if not isinstance(book.get(name), dict)]
     if missing:
         return [(f"data/report/{name}.json", "읽지 못함") for name in missing], []
@@ -38,7 +39,7 @@ def problems(book, laws_dir=None, term_index=None):
     stop += [("원문", f"안내가 설명하는 판의 파일이 없음: {name}") for name, one in files.items() if one is None]
     if stop:
         return stop, []
-    lines, drift = evidence.problems(book, files, laws_dir)
+    lines, drift = evidence.problems(book, files, laws_dir, law_texts)
     return stop + lines, drift + versions.newer(book["guide"])
 
 

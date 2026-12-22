@@ -172,6 +172,27 @@ def countries():
     return c
 
 
+def roadmap():
+    """계단을 올라 깃발에 닿는 길과, 날짜를 표시한 달력."""
+    c = Canvas()
+    p.island(c, 176, 132, r=20)
+    p.tree(c, 152, 104, .8)
+    p.calendar(c, 20, 40, 0, 62, 54, mark=(3, 2), color="n")
+    steps = ((16, 48), (43, 33), (70, 18), (97, 4))                  # 뒤의 높은 단부터 그린다
+    for y, high in steps:
+        c.box(92, y, 0, 50, 27, high, "b" if high == 48 else "w")
+    points = [(117, y + 13, high) for y, high in steps]
+    for (x, y, z), (_, _, up) in zip(points[1:], points):            # 단마다 앞면을 타고 올라가는 길
+        c.line([(x, y, z + .4), (x, y - 13, z + .4), (x, y - 13, up + .4), (x, y - 27, up + .4)], "path")
+    for x, y, z in points[1:]:
+        c.cyl(x, y, z, 7.5, 3.4, "b")
+    x, y, z = points[0]
+    c.cyl(x, y, z, 8.5, 3.6, "y")
+    p.flag(c, x, y, z + 3.6, 36)
+    p.paper(c, 34, 104, 0, 22, 28, lines=3, seal="y2")
+    return c
+
+
 def prepare():
     """할 일을 짚어 가는 목록과 달력."""
     c = Canvas()
@@ -269,5 +290,5 @@ def handbook():
     return c
 
 
-SCENES = {"news": news, "toolkit": toolkit, "report": report, "rules": rules, "procedure": procedure, "laws": laws, "docs": docs, "cn": cn, "calc": calc, "ukcalc": ukcalc, "countries": countries, "prepare": prepare,
+SCENES = {"news": news, "toolkit": toolkit, "report": report, "rules": rules, "procedure": procedure, "laws": laws, "docs": docs, "cn": cn, "calc": calc, "ukcalc": ukcalc, "countries": countries, "roadmap": roadmap, "prepare": prepare,
           "terms": terms, "about": about, "feedback": feedback, "handbook": handbook}

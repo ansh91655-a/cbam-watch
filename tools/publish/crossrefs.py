@@ -150,10 +150,10 @@ def _row(known, refs):
 
 
 def _next_of_each(duties, day):
-    """해마다 돌아오는 의무는 하나만: 오늘 뒤의 가장 가까운 것, 모두 지났으면 마지막 것."""
+    """돌아오는 의무는 하나만: 오늘 뒤의 가장 가까운 것, 모두 지났으면 마지막 것."""
     groups = {}
     for duty in sorted(duties, key=lambda row: row["date"]):
-        base = re.sub(r"-\d{4}$", "", duty["id"]) if duty.get("repeat") else duty["id"]
+        base = re.sub(r"-\d{4}(-q[1-4])?$", "", duty["id"]) if duty.get("repeat") else duty["id"]
         kept = groups.get(base)
         if kept is None or kept["date"] < day:
             groups[base] = duty

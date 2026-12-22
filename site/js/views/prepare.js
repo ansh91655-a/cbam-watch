@@ -115,6 +115,7 @@ export async function render(main, arg) {
       h("span", { text: " 체크 표시는 이 브라우저에만 저장되며 외부로 전송되지 않습니다." }),
     ]),
     h("p", { class: "prep-links" }, [
+      h("a", { href: role.key === roles[0].key ? "#roadmap" : `#roadmap-${role.key}` }, [icon("roadmap", 15), h("span", { text: `${role.name}의 첫 신고 일정` })]),
       h("a", { href: `#calendar-${dutyYear}.role-${role.key}` }, [icon("calendar", 15), h("span", { text: `${role.name}의 의무 일정` })]),
       h("a", { href: role.key === "uk" ? "#handbook-uk" : "#handbook-roles" }, [icon("guide", 15), h("span", { text: role.key === "uk" ? "해설서: 영국 CBAM" : "해설서: 역할과 의무" })]),
     ]),

@@ -1,16 +1,12 @@
 // 달력. 열두 달을 달력 모양으로 놓고, 일정이 있는 날을 표시하고, 달마다 그 달의 일정을 아래에 적는다.
+import { eventHref, eventId } from "../calendar/ids.js";
 import { weight } from "../calendar/upcoming.js";
 import { h, safeLink } from "./dom.js";
 import { countdown, daysUntil, koreanDate } from "./format.js";
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
-export function eventId(event) {
-  return `ev-${String(event.date)}-${Math.abs([...String(event.title)].reduce((sum, char) => (sum * 31 + char.codePointAt(0)) % 1000003, 7))}`;
-}
-
-// 일정 화면에서 그 일정이 있는 곳
-export const eventHref = (event) => `#calendar-${String(event.date).slice(0, 4)}.${eventId(event)}`;
+export { eventHref, eventId };
 
 // 출처. 같은 일정을 적은 출처가 여럿이면 모두 적는다(tools/publish/event_merge.py가 한 일정으로 묶는다).
 function sources(event) {

@@ -12,14 +12,18 @@ from tools.publish import duties, handbook, prepare
 LEFT_OUT = {"eu-threshold-review"}   # 집행위원회가 하는 평가
 
 SCRIPT = r"""
+import { repeatName } from './site/js/calendar/repeat.js';
 import { cleared, keeper, KEY, pruned, readDone, toggled, writeDone } from './site/js/prepare/done.js';
 import { hrefOf, itemsOf, occurrence, placeOf, progress, resolve, upcoming } from './site/js/prepare/plan.js';
 
 const roles = [{ key: 'declarant', groups: [{ items: [{ id: 'a' }, { id: 'b' }] }, { items: [{ id: 'c' }] }] }, { key: 'uk', groups: [] }];
 const duties = [
-  { id: 'plan', date: '2026-11-15', kind: '기한', title: '계획 통지', text: '해마다 보냅니다.', supplier: '사업자가 들어갑니다.', repeat: true },
-  { id: 'plan-2027', date: '2027-11-15', kind: '기한', title: '계획 통지', text: '해마다 보냅니다.', supplier: '사업자가 들어갑니다.', repeat: true },
-  { id: 'plan-2028', date: '2028-11-15', kind: '기한', title: '계획 통지', text: '해마다 보냅니다.', repeat: true },
+  { id: 'plan', date: '2026-11-15', kind: '기한', title: '계획 통지', text: '해마다 보냅니다.', supplier: '사업자가 들어갑니다.', repeat: 'year' },
+  { id: 'plan-2027', date: '2027-11-15', kind: '기한', title: '계획 통지', text: '해마다 보냅니다.', supplier: '사업자가 들어갑니다.', repeat: 'year' },
+  { id: 'plan-2028', date: '2028-11-15', kind: '기한', title: '계획 통지', text: '해마다 보냅니다.', repeat: 'year' },
+  { id: 'hold', date: '2026-09-30', kind: '기한', title: '3분기 말', text: '분기 말마다 둡니다.', repeat: 'quarter' },
+  { id: 'hold-2026-q4', date: '2026-12-31', kind: '기한', title: '4분기 말', text: '분기 말마다 둡니다.', repeat: 'quarter' },
+  { id: 'hold-2027-q1', date: '2027-03-31', kind: '기한', title: '1분기 말', text: '분기 말마다 둡니다.', repeat: 'quarter' },
   { id: 'planning', date: '2026-12-01', kind: '시행', title: '다른 일정', text: '이름이 비슷한 다른 일정입니다.' },
   { id: 'start', date: '2027-01-01', kind: '시행', title: '적용 시작', text: '이날부터 적용됩니다.' },
   { id: 'start-2028', date: '2028-01-01', kind: '시행', title: '이름만 비슷한 일정', text: '해마다 돌아오는 일정이 아닙니다.' },
@@ -57,6 +61,7 @@ const own = { id: 'g', title: '내 제목', text: '첫 계획에 관한 내 글'
 console.log(JSON.stringify({
   places: [placeOf('', roles), placeOf('uk', roles), placeOf('uk.u-records', roles), placeOf('nobody.x', roles), placeOf('declarant.d-holding', roles), placeOf('x', [])],
   hrefs: [hrefOf(roles, 'declarant'), hrefOf(roles, 'uk'), hrefOf(roles, 'declarant', 'a'), hrefOf(roles, 'uk', 'u-records')],
+  quarters: ['2026-09-30', '2026-10-01', '2027-01-02', '2027-06-01'].map((at) => occurrence(duties, 'hold', at).id), names: ['plan', 'hold', 'start'].map((id) => repeatName(occurrence(duties, id, day))),
   occurrences: [occurrence(duties, 'plan', day).id, occurrence(duties, 'plan', '2026-11-15').id, occurrence(duties, 'plan', '2029-01-01').id, occurrence(duties, 'start', day).id,
     occurrence(duties, 'planning', day).id, occurrence(duties, 'none', day), occurrence(duties, 'start', '2027-06-01').id],
   moved: [resolve(own, duties, '2026-11-15'), resolve(own, duties, day)].map((row) => [row.title, row.text, row.duty.id]),
@@ -236,6 +241,10 @@ class PlanTest(unittest.TestCase):
         # 지난 것 다음의 일정, 오늘이 기한이면 그날, 모두 지났으면 마지막, 한 번뿐인 일정, 이름이 비슷한 다른 일정과 섞이지 않음, 없는 일정
         # 끝의 것: 한 번뿐인 일정은 날이 지나도 이름만 비슷한 다른 일정("start-2028")으로 넘어가지 않는다
         self.assertEqual(self.seen["occurrences"], ["plan-2027", "plan", "plan-2028", "start", "planning", None, "start"])
+
+    def test_a_quarterly_duty_resolves_to_its_coming_quarter(self):
+        self.assertEqual(self.seen["quarters"], ["hold", "hold-2026-q4", "hold-2027-q1", "hold-2027-q1"])
+        self.assertEqual(self.seen["names"], ["매년", "매 분기", ""])
 
     def test_own_words_on_a_yearly_duty_are_for_its_first_date_only(self):
         # 첫 일정까지는 항목이 적은 제목과 글, 그 일정이 지나 다음 해로 넘어가면 일정의 제목과 글(글은 첫해를 말하는데 날짜는 다음 해인 어긋남이 없게)

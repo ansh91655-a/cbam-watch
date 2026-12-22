@@ -41,6 +41,8 @@ export const cn = () => load("cn", { current: [], proposed: [], council: { added
 export const events = () => load("events", { events: [] }).then((body) => body.events || []);
 // 실무 달력: 법령에 날짜가 적힌 의무 일정
 export const duties = () => load("duties", { duties: [] }).then((body) => ({ duties: [], ...body }));
+// 첫 신고 일정: 역할마다의 목표가 되는 신고와 그림에 띠로 놓는 기간(tools/publish/roadmap.py)
+export const roadmap = () => load("roadmap", { roles: [], periods: [] }).then((body) => ({ roles: [], periods: [], ...body }));
 // 역할별 준비 목록: 역할마다 챙길 일과, 항목마다 이어지는 해설서의 절·근거 조문·의무 일정(tools/publish/prepare.py)
 export const prepare = () => load("prepare", { roles: [] }).then((body) => ({ roles: [], ...body }));
 // CBAM 계수(무상할당을 줄여 가는 비율)의 현행 값과 개정안 값

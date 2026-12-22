@@ -52,7 +52,7 @@ from tools.publish import crossrefs
 
 SOURCE = "data/handbook.json"
 DRIFT = "근거 어긋남"
-VIEWS = ("home", "news", "rules", "procedure", "price", "calc", "ukcalc", "countries", "calendar", "prepare", "sector", "cn", "laws", "law", "changes", "docs", "terms", "about", "handbook", "search", "toolkit", "report")
+VIEWS = ("home", "news", "rules", "procedure", "price", "calc", "ukcalc", "countries", "calendar", "roadmap", "prepare", "sector", "cn", "laws", "law", "changes", "docs", "terms", "about", "handbook", "search", "toolkit", "report")
 ID = re.compile(r"^[a-z][a-z0-9-]{1,39}$")
 WHOLE = "all"     # #handbook-all은 해설서 전체를 한 화면에 놓는 주소다(site/js/views/handbook.js). 장의 id로 쓰지 않는다
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -73,6 +73,11 @@ def known_laws(index):
     """규정 원문의 목록(laws/index.json)에서 문서와 조각을 찾는 표. 법령뿐 아니라 가이던스와 안내서도 든다(crossrefs.label이 쓰는 꼴)."""
     acts = (index or {}).get("acts", [])
     return {"acts": {act["id"]: act for act in acts}, "parts": {act["id"]: {part["id"]: part for part in act.get("toc", [])} for act in acts}}
+
+
+def known_texts(texts):
+    """받아 둔 글(corpus_texts가 만든 것)에서 만든, known_laws와 같은 꼴의 표."""
+    return {"acts": {act_id: {} for act_id in texts}, "parts": {act_id: {part_id: {} for part_id in parts} for act_id, parts in texts.items()}}
 
 
 def _part_text(laws_dir, act_id, part_id, cache):
@@ -216,6 +221,8 @@ def _href_problem(href, known, places=None):
         role, _, item = rest.partition(".")
         if role not in places["prepare"] or (item and item not in places["prepare"][role]):
             return f"준비 목록에 없는 곳: {href}"
+    if view == "roadmap" and rest and places.get("prepare") is not None and rest not in places["prepare"]:   # 역할은 준비 목록과 같다
+        return f"첫 신고 일정에 없는 역할: {href}"
     return ""
 
 
@@ -341,7 +348,7 @@ def problems(body, term_index=None, laws_dir=None, kinds=("format", "evidence"),
         known = None
     cache = {}
     if texts is not None and known is None:
-        known = {"acts": {act_id: {} for act_id in texts}, "parts": {act_id: {part_id: {} for part_id in parts} for act_id, parts in texts.items()}}
+        known = known_texts(texts)
         cache.update(texts)
     sources = body.get("sources") if isinstance(body.get("sources"), dict) else {}
     places = {"handbook": {chapter.get("id"): {section.get("id") for section in chapter.get("sections") or [] if isinstance(section, dict)}

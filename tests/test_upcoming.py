@@ -28,7 +28,7 @@ console.log(JSON.stringify({
   some: firstDays(days, 3, 2).map((day) => [day.date, day.events.length, day.rest]),
   tight: firstDays(days.slice(2), 1, 5).map((day) => [day.date, day.events.length, day.rest]),
   lined: [0, 1].map((head) => firstDays(days, 6, 5, head).length),
-  weights: ['기한', '시행', '입법', '행사', '가격', ''].map((kind) => weight({ kind })),
+  weights: ['기한', '시행', '입법', '행사', '가격', ''].map((kind) => weight({ kind })), minor: weight({ kind: '기한', minor: true }),
   order: byInterest(rules, now).map((one) => one.id),
   latest: rules.map((one) => latest(one, now)),
   none: latest(rule('빈 것'), now),
@@ -52,6 +52,7 @@ class UpcomingTest(unittest.TestCase):
     def test_events_of_one_day_are_grouped_with_deadlines_first(self):
         self.assertEqual(self.seen["days"], [["2026-12", ["이달"]], ["2026-12-22", ["오늘"]], ["2027-01-01", ["가", "나", "라"]], ["2027-01-04", ["다"]]])
         self.assertEqual(self.seen["weights"], [3, 2, 1, 1, 0, 1])
+        self.assertEqual(self.seen["minor"], 0.5)   # 분기마다 돌아오는 기한은 같은 날의 다른 기한과 시행의 뒤에 적는다
 
     def test_the_panel_stops_at_its_size_but_never_stays_empty(self):
         self.assertEqual(self.seen["some"], [["2026-12", 1, 0], ["2026-12-22", 1, 0]])        # 다음 날의 두 건을 더하면 세 건을 넘는다

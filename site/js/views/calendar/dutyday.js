@@ -1,4 +1,5 @@
 // 의무 일정의 한 날: 왼쪽에 날짜 칸, 오른쪽에 그날의 의무를 차례로 놓는다. 같은 날의 의무를 한 칸에 모아 날짜를 되풀이해 적지 않는다.
+import { repeatName } from "../../calendar/repeat.js";
 import { h, safeLink } from "../../ui/dom.js";
 import { countdown, koreanDate } from "../../ui/format.js";
 import { outMark } from "../../ui/outmark.js";
@@ -22,7 +23,7 @@ function duty(one, refs) {
       h("span", { class: "duty-tags" }, [
         h("span", { class: "pill", "data-scheme": one.scheme, text: one.schemeName }),
         h("span", { class: "pill", "data-tone": one.kind === "기한" ? "due" : null, text: one.kind }),
-        one.repeat ? h("span", { class: "pill", text: "매년" }) : null,
+        one.repeat ? h("span", { class: "pill", text: repeatName(one) }) : null,
       ]),
     ]),
     h("p", { class: "duty-who" }, [h("span", { text: "대상" }), h("span", { text: one.who })]),

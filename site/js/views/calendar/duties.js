@@ -5,6 +5,7 @@ import { forRole, tally } from "../../calendar/roles.js";
 import { byDay, isAhead } from "../../calendar/upcoming.js";
 import { fill, h } from "../../ui/dom.js";
 import { koreanDate } from "../../ui/format.js";
+import { icon } from "../../ui/icons.js";
 import { dutyDay } from "./dutyday.js";
 
 // 이 해에 남은 의무가 없을 때: 다음 의무가 언제인지 적고 그 의무로 보낸다
@@ -59,7 +60,11 @@ export function dutyList(book, year, todayIso, role = "", onRole = () => {}, ref
   draw();
   return h("section", { class: "stack duty-sec", "aria-labelledby": "h-duty", id: "duties" }, [
     h("div", { class: "sec-head" }, [h("h3", { id: "h-duty", text: "의무 일정" }), size]),
-    h("p", { class: "duty-note" }, [h("span", { text: `${book.note || ""} ` }), h("a", { href: "#prepare", text: "역할별 할 일은 준비 목록에서 확인할 수 있습니다." })]),
+    h("p", { class: "duty-note", text: book.note || "" }),
+    h("p", { class: "prep-links" }, [
+      h("a", { href: "#roadmap" }, [icon("roadmap", 15), h("span", { text: "첫 신고까지의 일정과 달력 파일" })]),
+      h("a", { href: "#prepare" }, [icon("checklist", 15), h("span", { text: "역할별 준비 목록" })]),
+    ]),
     roles.length > 1 ? h("div", { class: "chips duty-roles", role: "group", "aria-label": "역할 선택" }, buttons.map(([, button]) => button)) : null,
     about,
     done,

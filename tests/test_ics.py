@@ -10,10 +10,10 @@ EVENTS = [
     {"id": "month-only", "date": "2027-02", "title": "달만 적힌 일정"},
 ]
 SCRIPT = """
-const { icsText, nextDay, fold } = await import('./site/js/calendar/ics.js');
+const { icsText, nextDay, fold, trigger } = await import('./site/js/calendar/ics.js');
 const events = %s;
 console.log(JSON.stringify({ text: icsText(events, { name: 'CBAM 일정', now: new Date('2026-12-23T01:02:03Z'), remind: 7 }), quiet: icsText(events.slice(0, 1), { now: new Date('2026-12-23T01:02:03Z') }),
-  days: ['2027-12-31', '2028-02-28', '2027-02-28'].map(nextDay), folded: fold('가'.repeat(60)) }));
+  days: ['2027-12-31', '2028-02-28', '2027-02-28'].map(nextDay), folded: fold('가'.repeat(60)), triggers: [1, 7, 30].map(trigger) }));
 """
 
 
@@ -53,7 +53,9 @@ class IcsTest(unittest.TestCase):
         self.assertIn("기한입니다.\\n근거: CBAM 규정", text)
 
     def test_reminder_only_when_asked(self):
-        self.assertEqual(unfold(self.seen["text"]).count("TRIGGER:-P7D"), 2)
+        # 종일 일정은 0시에 시작하므로, 7일 전 오전 9시는 그보다 6일 15시간 앞이다
+        self.assertEqual(unfold(self.seen["text"]).count("TRIGGER:-P6DT15H"), 2)
+        self.assertEqual(self.seen["triggers"], ["-PT15H", "-P6DT15H", "-P29DT15H"])
         self.assertNotIn("VALARM", self.seen["quiet"])
 
 

@@ -1,0 +1,421 @@
+{
+ "asOf": "2026-12-23",
+ "lead": "역할을 선택하면 첫 CBAM 신고까지 날짜가 정해진 일정을 순서대로 확인하고, 선택한 일정을 달력 파일로 내려받을 수 있습니다.",
+ "note": "법령과 공식 안내에 날짜가 명시된 일정만 제공합니다. 일정은 변경될 수 있으니 근거 조문에서 확인해 주세요. 법률 자문이 아닙니다.",
+ "roles": [
+  {
+   "key": "declarant",
+   "goals": [
+    "eu-first-declaration"
+   ],
+   "prices": "EU 집행위원회가 인증서 가격 페이지에 게시 예정일로 안내한 날짜입니다. 2026년 수입분의 인증서에는 제품을 수입한 분기의 가격이 적용됩니다.",
+   "undated": [
+    "d-scope",
+    "d-threshold",
+    "d-actual-default",
+    "d-verified-data",
+    "d-carbon-price",
+    "d-records"
+   ]
+  },
+  {
+   "key": "operator",
+   "goals": [
+    "eu-first-declaration"
+   ],
+   "undated": [
+    "o-who",
+    "o-registration",
+    "o-report",
+    "o-period",
+    "o-verification",
+    "o-cp-report",
+    "o-kets"
+   ]
+  },
+  {
+   "key": "verifier",
+   "goals": [
+    "eu-first-declaration"
+   ],
+   "undated": [
+    "v-accreditation",
+    "v-principles",
+    "v-cert-method"
+   ]
+  },
+  {
+   "key": "uk",
+   "goals": [
+    "uk-first-return",
+    "uk-return-2028-q1",
+    "uk-return-2028-q2"
+   ],
+   "undated": [
+    "u-threshold",
+    "u-emissions",
+    "u-relief"
+   ]
+  }
+ ],
+ "periods": [
+  {
+   "id": "import-2026",
+   "lane": "term",
+   "roles": [
+    "declarant"
+   ],
+   "from": "2026-01-01",
+   "to": "2026-12-31",
+   "title": "2026년 수입분",
+   "text": "첫 신고의 대상입니다. 2026년에 수입한 제품은 2027년 9월 30일까지 신고하고 인증서를 제출합니다.",
+   "basis": "CBAM 규정 제6조(1), 제22조",
+   "link": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:02023R0956-20251020",
+   "refs": [
+    {
+     "act": "32023R0956",
+     "part": "art-6"
+    },
+    {
+     "act": "32023R0956",
+     "part": "art-22"
+    }
+   ],
+   "evidence": {
+    "path": "collected/archive/pages/eu-fulltext/cbam-consolidated.txt",
+    "contains": [
+     "By 30 September of each year, and for the first time in 2027 for the year 2026, each authorised CBAM declarant shall use the CBAM registry",
+     "By 30 September of each year, and for the first time in 2027 for the year 2026, the authorised CBAM declarant shall surrender via the CBAM registry a number of CBAM certificates that corresponds to the embedded emissions"
+    ]
+   }
+  },
+  {
+   "id": "import-2027",
+   "lane": "term",
+   "roles": [
+    "declarant"
+   ],
+   "from": "2027-01-01",
+   "to": "2027-12-31",
+   "title": "2027년 수입분",
+   "text": "2027년에 수입한 제품은 2028년 9월 30일까지 신고합니다. 2027년부터는 분기 말마다 인증서 보유의무도 적용됩니다.",
+   "basis": "CBAM 규정 제6조(1), 제22조",
+   "link": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:02023R0956-20251020",
+   "refs": [
+    {
+     "act": "32023R0956",
+     "part": "art-6"
+    },
+    {
+     "act": "32023R0956",
+     "part": "art-22"
+    }
+   ],
+   "evidence": {
+    "path": "collected/archive/pages/eu-fulltext/cbam-consolidated.txt",
+    "contains": [
+     "By 30 September of each year, and for the first time in 2027 for the year 2026, each authorised CBAM declarant shall use the CBAM registry",
+     "From 2027, the authorised CBAM declarant shall ensure that the number of CBAM certificates on its account in the CBAM registry at the end of each quarter corresponds to at least 50 % of the embedded emissions in all goods it has imported since the beginning of the calendar year"
+    ]
+   }
+  },
+  {
+   "id": "import-2028",
+   "lane": "term",
+   "roles": [
+    "declarant"
+   ],
+   "from": "2028-01-01",
+   "to": "2028-12-31",
+   "title": "2028년 수입분",
+   "text": "2028년에 수입한 제품의 신고 기한은 다음 해 9월 30일입니다. 분기 말마다 인증서 보유의무도 적용됩니다.",
+   "basis": "CBAM 규정 제6조(1), 제22조",
+   "link": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:02023R0956-20251020",
+   "refs": [
+    {
+     "act": "32023R0956",
+     "part": "art-6"
+    },
+    {
+     "act": "32023R0956",
+     "part": "art-22"
+    }
+   ],
+   "evidence": {
+    "path": "collected/archive/pages/eu-fulltext/cbam-consolidated.txt",
+    "contains": [
+     "By 30 September of each year, and for the first time in 2027 for the year 2026, each authorised CBAM declarant shall use the CBAM registry",
+     "From 2027, the authorised CBAM declarant shall ensure that the number of CBAM certificates on its account in the CBAM registry at the end of each quarter corresponds to at least 50 % of the embedded emissions in all goods it has imported since the beginning of the calendar year"
+    ]
+   }
+  },
+  {
+   "id": "certificates-2026",
+   "lane": "work",
+   "roles": [
+    "declarant"
+   ],
+   "from": "2027-02-01",
+   "to": "2027-09-30",
+   "title": "2026년 수입분의 인증서 구매와 제출",
+   "text": "인증서는 2027년 2월 1일부터 판매됩니다. 2026년 수입분의 인증서는 2027년 9월 30일까지 제출합니다.",
+   "basis": "CBAM 규정 제20조(1), 제22조(1)",
+   "link": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:02023R0956-20251020",
+   "refs": [
+    {
+     "act": "32023R0956",
+     "part": "art-20"
+    },
+    {
+     "act": "32023R0956",
+     "part": "art-22"
+    }
+   ],
+   "evidence": {
+    "path": "collected/archive/pages/eu-fulltext/cbam-consolidated.txt",
+    "contains": [
+     "From 1 February 2027, a Member State shall sell CBAM certificates on a common central platform",
+     "By 30 September of each year, and for the first time in 2027 for the year 2026, the authorised CBAM declarant shall surrender via the CBAM registry a number of CBAM certificates that corresponds to the embedded emissions"
+    ]
+   }
+  },
+  {
+   "id": "certificates-2027",
+   "lane": "next",
+   "roles": [
+    "declarant"
+   ],
+   "from": "2027-02-01",
+   "to": "2028-09-30",
+   "title": "2027년 수입분의 인증서 구매와 제출",
+   "text": "2027년 수입분의 인증서는 2028년 9월 30일까지 제출합니다. 그 전에도 분기 말마다, 그해 초부터 수입한 제품의 내재배출량의 50% 이상에 해당하는 인증서를 계정에 두어야 합니다.",
+   "basis": "CBAM 규정 제20조(1), 제22조(1), 제22조(2)",
+   "link": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:02023R0956-20251020",
+   "refs": [
+    {
+     "act": "32023R0956",
+     "part": "art-20"
+    },
+    {
+     "act": "32023R0956",
+     "part": "art-22"
+    }
+   ],
+   "evidence": {
+    "path": "collected/archive/pages/eu-fulltext/cbam-consolidated.txt",
+    "contains": [
+     "From 1 February 2027, a Member State shall sell CBAM certificates on a common central platform",
+     "By 30 September of each year, and for the first time in 2027 for the year 2026, the authorised CBAM declarant shall surrender via the CBAM registry a number of CBAM certificates that corresponds to the embedded emissions",
+     "From 2027, the authorised CBAM declarant shall ensure that the number of CBAM certificates on its account in the CBAM registry at the end of each quarter corresponds to at least 50 % of the embedded emissions in all goods it has imported since the beginning of the calendar year"
+    ]
+   }
+  },
+  {
+   "id": "report-2026",
+   "lane": "term",
+   "roles": [
+    "operator",
+    "verifier"
+   ],
+   "from": "2026-01-01",
+   "to": "2026-12-31",
+   "title": "2026년 보고기간",
+   "text": "2026년에 수입된 제품의 보고기간은 2026년입니다. 첫 신고에 쓰는 배출량 자료의 기간입니다.",
+   "basis": "내재배출량 산정 방법 이행규정 (EU) 2025/2547 제7조(1)",
+   "link": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2547",
+   "refs": [
+    {
+     "act": "32025R2547",
+     "part": "art-7"
+    }
+   ],
+   "evidence": {
+    "path": "collected/archive/pages/eu-acts/32025R2547.txt",
+    "contains": [
+     "Where a good was imported during the year 2026, the reporting period shall be the year 2026."
+    ]
+   }
+  },
+  {
+   "id": "report-2027",
+   "lane": "term",
+   "roles": [
+    "operator",
+    "verifier"
+   ],
+   "from": "2027-01-01",
+   "to": "2027-12-31",
+   "title": "2027년 보고기간",
+   "text": "2027년에 수입된 제품의 기본 보고기간입니다. 실제 생산 시기를 밝힐 충분한 증거가 있으면 생산한 기간이 보고기간이 됩니다.",
+   "basis": "내재배출량 산정 방법 이행규정 (EU) 2025/2547 제7조(1)",
+   "link": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2547",
+   "refs": [
+    {
+     "act": "32025R2547",
+     "part": "art-7"
+    }
+   ],
+   "evidence": {
+    "path": "collected/archive/pages/eu-acts/32025R2547.txt",
+    "contains": [
+     "Where the good was imported during another year than 2026, the reporting period shall by default be the calendar year during which the good was imported.",
+     "if there is sufficient evidence to identify the actual time of production, the reporting period shall be the period during which the good was produced"
+    ]
+   }
+  },
+  {
+   "id": "report-2028",
+   "lane": "term",
+   "roles": [
+    "operator",
+    "verifier"
+   ],
+   "from": "2028-01-01",
+   "to": "2028-12-31",
+   "title": "2028년 보고기간",
+   "text": "2028년에 수입된 제품의 기본 보고기간입니다. 실제 생산 시기를 밝힐 충분한 증거가 있으면 생산한 기간이 보고기간이 됩니다.",
+   "basis": "내재배출량 산정 방법 이행규정 (EU) 2025/2547 제7조(1)",
+   "link": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2547",
+   "refs": [
+    {
+     "act": "32025R2547",
+     "part": "art-7"
+    }
+   ],
+   "evidence": {
+    "path": "collected/archive/pages/eu-acts/32025R2547.txt",
+    "contains": [
+     "Where the good was imported during another year than 2026, the reporting period shall by default be the calendar year during which the good was imported.",
+     "if there is sufficient evidence to identify the actual time of production, the reporting period shall be the period during which the good was produced"
+    ]
+   }
+  },
+  {
+   "id": "verification-2026",
+   "lane": "work",
+   "roles": [
+    "operator",
+    "verifier"
+   ],
+   "from": "2027-01-01",
+   "to": "2027-09-30",
+   "title": "2026년분 검증보고서 발행과 전달",
+   "text": "검증기관은 2027년 1월 1일부터 CBAM 등록부에서 검증보고서를 발행합니다. 신고인은 2027년 9월 30일까지 제출하는 신고서에 그 사본을 첨부합니다.",
+   "basis": "검증기관 인정 조건 위임규정 (EU) 2025/2551 부속서 II, CBAM 규정 제6조(2)",
+   "link": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2551",
+   "refs": [
+    {
+     "act": "32025R2551",
+     "part": "annex-ii"
+    },
+    {
+     "act": "32023R0956",
+     "part": "art-6"
+    }
+   ],
+   "evidence": {
+    "path": "collected/archive/pages/eu-acts/32025R2551.txt",
+    "contains": [
+     "From 1 January 2027, the verifier shall issue the verification report in the CBAM registry."
+    ],
+    "also": [
+     {
+      "path": "collected/archive/pages/eu-fulltext/cbam-consolidated.txt",
+      "contains": [
+       "By 30 September of each year, and for the first time in 2027 for the year 2026, each authorised CBAM declarant shall use the CBAM registry",
+       "where applicable, copies of verification reports, issued by accredited verifiers, under Article 8 and Annex VI"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "uk-2027",
+   "lane": "term",
+   "roles": [
+    "uk"
+   ],
+   "from": "2027-01-01",
+   "to": "2027-12-31",
+   "title": "첫 회계기간(2027년)",
+   "text": "2027년 한 해를 하나의 회계기간으로 봅니다. 신고와 납부 기한은 2028년 5월 31일입니다.",
+   "basis": "경과 규정(SI 2026/830) 제2조(3)",
+   "link": "https://www.legislation.gov.uk/uksi/2026/830/made",
+   "evidence": {
+    "path": "collected/archive/pages/uk-legislation/uksi-2026-830-full.txt",
+    "contains": [
+     "the period beginning with 1st January 2027 and ending with 31st December 2027",
+     "in respect of the accounting period ending with 31st December 2027, before the end of 31st May 2028"
+    ]
+   }
+  },
+  {
+   "id": "uk-2028-q1",
+   "lane": "term",
+   "roles": [
+    "uk"
+   ],
+   "from": "2028-01-01",
+   "to": "2028-03-31",
+   "title": "2028년 1~3월",
+   "text": "신고와 납부 기한은 2028년 7월 31일입니다.",
+   "basis": "경과 규정(SI 2026/830) 제2조(3)",
+   "link": "https://www.legislation.gov.uk/uksi/2026/830/made",
+   "evidence": {
+    "path": "collected/archive/pages/uk-legislation/uksi-2026-830-full.txt",
+    "contains": [
+     "the period beginning with 1st January 2028 and ending with 31st March 2028",
+     "in respect of the accounting period ending with 31st March 2028, before the end of 31st July 2028"
+    ]
+   }
+  },
+  {
+   "id": "uk-2028-q2",
+   "lane": "term",
+   "roles": [
+    "uk"
+   ],
+   "from": "2028-04-01",
+   "to": "2028-06-30",
+   "title": "2028년 4~6월",
+   "text": "신고와 납부 기한은 2028년 9월 29일입니다.",
+   "basis": "경과 규정(SI 2026/830) 제2조(3)",
+   "link": "https://www.legislation.gov.uk/uksi/2026/830/made",
+   "evidence": {
+    "path": "collected/archive/pages/uk-legislation/uksi-2026-830-full.txt",
+    "contains": [
+     "the period beginning with 1st April 2028 and ending with 30th June 2028",
+     "in respect of the accounting period ending with 30th June 2028, before the end of 29th September 2028"
+    ]
+   }
+  },
+  {
+   "id": "uk-registration",
+   "lane": "work",
+   "roles": [
+    "uk"
+   ],
+   "from": "2028-01-01",
+   "to": "2028-01-31",
+   "title": "등록",
+   "text": "2027년에 등록 의무가 발생한 수입자의 등록 기간입니다. 등록 개시일인 2028년 1월 1일은 영국 국세청의 안내에, 기한인 2028년 1월 31일은 법령에 적힌 날짜입니다.",
+   "basis": "경과 규정(SI 2026/830) 제2조(2), 영국 국세청 CBAM 안내",
+   "link": "https://www.legislation.gov.uk/uksi/2026/830/made",
+   "evidence": {
+    "path": "collected/archive/pages/uk-legislation/uksi-2026-830-full.txt",
+    "contains": [
+     "“31st January 2028” is treated as substituted",
+     "any person who triggers registration"
+    ],
+    "also": [
+     {
+      "path": "collected/archive/pages/uk-govuk/changes.txt",
+      "contains": [
+       "ahead of registration opening on 1 January 2028"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

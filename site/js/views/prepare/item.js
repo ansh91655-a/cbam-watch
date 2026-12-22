@@ -1,4 +1,5 @@
 // 준비 목록의 항목 한 줄: '확인함' 표시, 제목과 날짜, 글, 그리고 이어지는 곳(해설서의 절, 근거 조문, 일정, 사이트의 화면).
+import { repeatName } from "../../calendar/repeat.js";
 import { dutyHref } from "../../laws/refs.js";
 import { h } from "../../ui/dom.js";
 import { countdown, koreanDate } from "../../ui/format.js";
@@ -7,7 +8,7 @@ import { lawRefs } from "../../ui/lawrefs.js";
 
 const NOTE_NAMES = { supplier: "생산자 준비 사항", verifier: "검증기관 참고 사항" };
 
-// 날짜가 있는 항목의 날짜 표시: 날짜, 남은 날 수, 종류(기한·시행), 해마다
+// 날짜가 있는 항목의 날짜 표시: 날짜, 남은 날 수, 종류(기한·시행), 돌아오는 주기
 function when(row) {
   if (!row.duty) return [];
   const duty = row.duty;
@@ -17,7 +18,7 @@ function when(row) {
       h("span", { class: "prep-left", text: countdown(duty.date) }),
     ]),
     h("span", { class: "pill", text: duty.kind }),
-    duty.repeat ? h("span", { class: "pill", text: "매년" }) : null,
+    duty.repeat ? h("span", { class: "pill", text: repeatName(duty) }) : null,
   ];
 }
 

@@ -1,9 +1,9 @@
 // 일정의 셈: 아직 지나지 않은 것, 같은 날끼리 묶기, 먼저 적을 차례. 화면 요소를 다루지 않으므로 node로 시험한다(tests/test_upcoming.py).
 const dateOf = (event) => String(event.date);
 
-// 같은 날의 일정 가운데 먼저 적을 것을 고르는 무게
+// 같은 날의 일정 가운데 먼저 적을 것을 고르는 무게. 분기마다 돌아오는 의무(minor)는 한 번뿐이거나 한 해에 한 번인 것의 뒤에 적는다.
 const WEIGHT = { "기한": 3, "시행": 2, "입법": 1, "행사": 1, "가격": 0 };
-export const weight = (event) => WEIGHT[event.kind] ?? 1;
+export const weight = (event) => (event.minor ? 0.5 : WEIGHT[event.kind] ?? 1);
 
 export const byDate = (a, b) => dateOf(a).localeCompare(dateOf(b));
 
