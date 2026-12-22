@@ -27,7 +27,7 @@ export const SCREENS = {
     detail: "CBAM 대상 부문별로 대상 품목, EU 집행위원회 가이던스, 기본값, 소식을 한곳에 모았습니다." },
   price: { name: "인증서 가격", title: "CBAM 인증서 가격", icon: "price", art: "hb-price", about: "EU 집행위원회가 게시한 인증서 가격과 추세", words: ["가격", "price"],
     detail: "EU 집행위원회가 게시하는 CBAM 인증서 가격과 추세를 제공합니다." },
-  calc: { name: "EU 비용 추정", title: "인증서 비용 추정", icon: "emissions", art: "calc", about: "품목과 물량으로 추정하는 인증서 수와 비용", words: ["비용", "비용 추정", "추정", "계산", "계산기", "calculator", "cost"],
+  calc: { name: "EU 비용 추정", title: "EU CBAM 인증서 비용 추정", icon: "emissions", art: "calc", about: "품목과 물량으로 추정하는 인증서 수와 비용", words: ["비용", "비용 추정", "추정", "계산", "계산기", "calculator", "cost"],
     detail: "품목, 물량, 연도를 입력하면 제출할 CBAM 인증서 수와 비용을 추정합니다. 법령의 기본값과 벤치마크로 계산하며, 실제배출량, 전구물질, 제3국에서 지불한 탄소가격을 입력해 비교할 수도 있는 참고용 추정입니다." },
   ukcalc: { name: "영국 비용 추정", title: "영국 CBAM 비용 추정", icon: "pound", art: "ukcalc", about: "2027년부터 적용되는 영국 CBAM의 세액 추정", words: ["영국", "영국 비용", "영국 cbam 비용", "영국 요율", "영국 기본값", "세액", "파운드", "uk", "uk cbam", "uk calculator"],
     detail: "품목, 물량, 수입 시기를 입력하면 영국 수입자가 납부할 CBAM 세액을 추정합니다. 영국 정부가 공표한 기본값과 분기별 요율로 계산하며, 실제배출량과 탄소가격 경감을 반영하고 EU CBAM과 비교할 수 있습니다." },

@@ -47,6 +47,7 @@
   --on-deep: #ffffff;
   --on-deep-2: #c9d3f5;
   --on-deep-3: #9aa9da;
+  --tab-bg: #182145;   /* 머리 띠의 탭: 어두운 면에 흰색을 조금 섞은 색 */
   --glass: rgba(255, 255, 255, 0.075);
   --glass-line: rgba(255, 255, 255, 0.17);
   --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 18px 40px -26px rgba(0, 0, 0, 0.7);   /* 어두운 면 위의 유리판: 위쪽 가장자리의 빛과 그림자 */

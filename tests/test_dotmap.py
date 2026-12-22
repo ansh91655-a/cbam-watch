@@ -101,6 +101,11 @@ class PictureTest(unittest.TestCase):
         frames = re.findall(r"aspect-ratio: (\d+) / (\d+)", self.layout)
         self.assertEqual(set(frames), {(f"{dotmap.WIDTH:.0f}", f"{dotmap.HEIGHT:.0f}")})  # 첫 화면과 머리 띠의 틀이 그림의 크기와 같다
 
+    def test_the_map_leaves_the_header_band_together_with_the_picture(self):
+        """삽화가 있는 폭에서만 글의 오른쪽을 비워 둔다. 지도만 남으면 화면 설명과 탭이 점 위에 놓인다."""
+        gone = lambda sheet, name: re.search(rf"@media \(max-width: (\d+)px\) \{{ \.[^{{}}]*{name} \{{ display: none; \}}", pathlib.Path(f"site/css/{sheet}.css").read_text(encoding="utf-8")).group(1)
+        self.assertEqual(gone("layout", "band-map"), gone("art", "band-art"))
+
     def test_the_lanes_show_without_motion(self):
         still = self.map.split("@media (prefers-reduced-motion: reduce)")[1]
         self.assertIn("stroke-dashoffset: 0", still)                                    # 움직임을 줄인 기기에서도 뱃길은 그려져 있다

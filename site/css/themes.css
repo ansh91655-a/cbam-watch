@@ -13,6 +13,7 @@ html[data-theme="white"] {
   --on-deep: #0b1230;
   --on-deep-2: #3f486a;
   --on-deep-3: #5d6787;
+  --tab-bg: #f1f3f9;
   --glass: rgba(255, 255, 255, 0.78);
   --glass-line: #dde3f2;
   --map-land: rgba(43, 89, 224, 0.24);

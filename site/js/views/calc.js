@@ -24,7 +24,7 @@ const MODES = [["default", "기본값으로 신고"], ["actual", "실제배출�
 
 export async function render(main, arg) {
   const [raw, factorBook, prices] = await Promise.all([data.calc(), data.factor(), data.prices()]);
-  const head = band("인증서 비용 추정", "품목과 수입 물량을 입력하면 제출할 CBAM 인증서 수와 비용을 추정합니다. 실제배출량, 전구물질, 제3국에서 지불한 탄소가격도 반영할 수 있습니다.", groupTabs("calc"), "calc");
+  const head = band("EU CBAM 인증서 비용 추정", "품목과 수입 물량을 입력하면 제출할 CBAM 인증서 수와 비용을 추정합니다. 실제배출량, 전구물질, 제3국에서 지불한 탄소가격도 반영할 수 있습니다.", groupTabs("calc"), "calc");
   if (!raw || !Array.isArray(raw.goods) || !raw.goods.length || !factorBook.paths.length) {
     fill(main, head, empty("추정에 필요한 자료를 준비하고 있습니다."));
     return;

@@ -109,10 +109,11 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 .band-map { position: absolute; top: -58px; right: -500px; width: 900px; aspect-ratio: 1120 / 605; opacity: 0.8; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 30%, transparent 62%); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 30%, transparent 62%); }
 .band-map .map-over, .band-map .map-kr { display: none; }
-@media (max-width: 900px) { .band-map { display: none; } .band-inner { padding-block: 30px 28px; } }
-/* 주 메뉴 하나에 묶인 화면들을 고르는 탭(머리 띠 안) */
+@media (max-width: 1023px) { .band-map { display: none; } }   /* 삽화를 빼는 폭(art.css)과 같다: 지도만 남기면 설명 글과 탭이 점 위에 놓인다 */
+@media (max-width: 900px) { .band-inner { padding-block: 30px 28px; } }
+/* 주 메뉴 하나에 묶인 화면들을 고르는 탭(머리 띠 안). 바탕은 비치지 않는다: 탭이 여섯인 묶음은 끝이 점 지도에 걸린다 */
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.tabs a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 16px 7px 13px; border: 1px solid color-mix(in srgb, var(--on-deep) 24%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--on-deep) 7%, transparent); color: var(--on-deep-2); font-size: 0.92rem; font-weight: 600; text-decoration: none; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+.tabs a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 16px 7px 13px; border: 1px solid color-mix(in srgb, var(--on-deep) 24%, transparent); border-radius: 999px; background: var(--tab-bg); color: var(--on-deep-2); font-size: 0.92rem; font-weight: 600; text-decoration: none; transition: background 0.15s, border-color 0.15s, color 0.15s; }
 .tabs a:hover { border-color: color-mix(in srgb, var(--on-deep) 50%, transparent); color: var(--on-deep); }
 .tabs a[aria-current="page"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 700; }
 .view-head h1 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -0.03em; }
