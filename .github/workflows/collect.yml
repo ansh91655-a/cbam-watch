@@ -53,6 +53,13 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: python -m tools.cn.refresh
+      - name: 법령의 짜임 읽기
+        # 규정 원문 화면이 쓰는 단계, 표, 수식 그림을 원본 HTML에서 읽어 둔다. 새 법령이나 새 통합본이 들어온 날에만 받는다.
+        # 실패해도 나머지는 올린다. 짜임이 없는 법령은 화면이 문단만 늘어놓아 보여 주고, 다음 날 다시 받는다.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python -m tools.archive.structure
       # 아래 단계들은 앞 단계가 실패해도 돈다. 한 곳이 막혀도 나머지 결과는 올리고, 실행은 실패로 남아 알림이 간다.
       - name: 인증서 가격표 읽기
         if: ${{ !cancelled() }}
