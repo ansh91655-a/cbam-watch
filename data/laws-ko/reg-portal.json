@@ -1930,6 +1930,7 @@
   "dc89c2ad5ad7": "그림 178: 사용자가 등록 요청을 시작 – 사용 가능한 행위* 사용자는 이제 인정받은 기관의 회사 상세 정보에 관한 정보를 입력하기 시작할 수 있다. 위 화면에서도 볼 수 있듯이, 사용자는 해당 “Close and Resume later” 단추로 닫았다가 나중에 다시 시작할 수 있다.",
   "dc8d6abb1605": "• 제3국 사업장의 사업자",
   "dcc3ea2a4868": "사용자가 변경 요청을 제출한다.",
+  "ddb06107a822": "Operator’s explanation for right to be heard\", \"Accept operator’s explanation for right to be heard\" 및 \"Reject operator’s explanation for right to be heard\");",
   "ddc42e586fc5": "검증팀(검증팀장, 해당하는 경우 외주 기관 상세 정보 포함), 검증의견서(중요한 오류 및 중요한 부적합이 없음, 그리고 의견서 발행일)",
   "ddce15a32aa3": "타당성평가에 실패하면 제출이 차단되고, 실패한 탭(해당하는 경우 충당되지 않은 Good Code도)을 알려 주는 요약이 표시되며 편집기는 열린 채로 유지된다. 사용자는 문제를 바로잡고 횟수 제한 없이 다시 시도할 수 있다.",
   "ddd99c906283": "CBAM 등록을 요청하는 방법(Accredited Entity Information → Registration Request를 통하여).",
@@ -4508,11 +4509,5 @@
  ],
  "passed": [
   "1afdf4acc6c8"
- ],
- "held": {
-  "ddb06107a822": {
-   "tries": 6,
-   "why": "국문으로 옮기지 않음"
-  }
- }
+ ]
 }
