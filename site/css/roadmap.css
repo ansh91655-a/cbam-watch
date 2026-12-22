@@ -98,7 +98,8 @@ html[data-theme="midnight"] .rm-row .pill[data-tone="due"] { color: var(--accent
   .rm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .rm-stats .stat { padding: 16px 18px 18px; }
   .rm-stats .stat-hero { grid-column: 1 / -1; }
-  .rm-stats .stat:not(.stat-hero) .stat-value { font-size: 1.45rem; }
+  .rm-stats .stat:not(.stat-hero) .stat-value { font-size: min(1.45rem, calc((50vw - 66px) / 6)); }   /* 가장 긴 날짜('10월 31일(일)', 글자 크기의 여섯 배)가 반쪽 칸의 한 줄에 드는 크기 */
+  .rm-stats .stat:nth-child(2) .stat-value { white-space: nowrap; }
   .rm-stats .stat:nth-child(2) .stat-value small { display: block; margin: 2px 0 0; font-size: var(--fs-s); }
   /* 띠의 설명은 한 판에 이어 놓는다 */
   .rm-periods { gap: 0; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
