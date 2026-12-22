@@ -66,7 +66,7 @@ class PreloadTest(unittest.TestCase):
         self.assertEqual(paths[0], "js/app.js")
         self.assertEqual(len(paths), len(set(paths)))
         self.assertGreater(len(paths), 60)
-        for late in ("js/ui/feedback.js", "js/ui/subscribe.js", "js/theme.js"):   # 그때그때 받는 것과 모듈이 아닌 것
+        for late in ("js/ui/subscribe.js", "js/theme.js"):   # 그때그때 받는 것과 모듈이 아닌 것
             self.assertNotIn(late, paths)
         self.assertEqual(pathlib.Path("site/index.html").read_text(encoding="utf-8").count(preload.MARK), 1)
 

@@ -1,0 +1,8 @@
+{
+  "name": "cbam-watch-bundle",
+  "private": true,
+  "description": "지어 낸 사이트의 화면 모듈과 꾸밈 파일을 하나씩으로 묶는 데 쓰는 도구(tools/publish/bundle).",
+  "dependencies": {
+    "esbuild": "0.28.2"
+  }
+}

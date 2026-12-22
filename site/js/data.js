@@ -2,10 +2,12 @@
 // 데이터는 이 사이트의 data/ 폴더에 있는 JSON 파일이다. 한 번 읽은 파일은 다시 읽지 않는다.
 
 const cache = new Map();
+// 받아 둔 것이 있어도 바뀌었는지 서버에 묻고 쓴다. 새 소식은 바로 보이고, 바뀌지 않은 파일은 다시 내려받지 않는다.
+const FRESH = { cache: "no-cache" };
 
 async function load(name, fallback) {
   if (!cache.has(name)) {
-    cache.set(name, fetch(`data/${name}.json`, { cache: "no-store" })
+    cache.set(name, fetch(`data/${name}.json`, FRESH)
       .then((response) => (response.ok ? response.json() : fallback))
       .catch(() => fallback));
   }
@@ -70,7 +72,7 @@ export const moved = () => load("moved", { moved: {} }).then((body) => body.move
 
 // 판 비교 결과는 문서마다 따로 있어서 필요할 때만 읽는다.
 export function diff(path) {
-  return fetch(path, { cache: "no-store" }).then((response) => (response.ok ? response.json() : null)).catch(() => null);
+  return fetch(path, FRESH).then((response) => (response.ok ? response.json() : null)).catch(() => null);
 }
 
 // 소식의 날짜: 원문의 게시일. 게시일이 없으면 이 사이트에 실린 날을 쓴다.

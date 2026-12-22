@@ -20,14 +20,15 @@ export function byDay(events) {
 // 다가오는 일정만 날짜마다 묶는다.
 export const aheadByDay = (events, todayIso) => byDay((events || []).filter((one) => isAhead(one, todayIso)));
 
-// 가까운 날부터, 일정이 모두 size건을 넘지 않는 데까지(첫 날은 몇 건이든 싣는다). 한 날에 most건까지만 적고 나머지는 rest에 수를 적는다.
-export function firstDays(days, size, most) {
+// 가까운 날부터, 일정이 모두 size줄을 넘지 않는 데까지(첫 날은 몇 건이든 싣는다). 한 날에 most건까지만 적고 나머지는 rest에 수를 적는다.
+// 일정 하나를 한 줄로 셈하고, 날마다 날짜를 적는 자리로 head줄을 더 셈한다.
+export function firstDays(days, size, most, head = 0) {
   const picked = [];
   let used = 0;
   for (const one of days) {
     const shown = one.events.slice(0, most);
-    if (picked.length && used + shown.length > size) break;
-    used += shown.length;
+    if (picked.length && used + head + shown.length > size) break;
+    used += head + shown.length;
     picked.push({ date: one.date, events: shown, rest: one.events.length - shown.length });
   }
   return picked;

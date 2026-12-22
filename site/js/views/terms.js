@@ -48,4 +48,6 @@ export async function render(main, arg) {
     h("p", {}, more),
   );
   draw();
+  const picked = terms.find((term) => term.en === state.text);  // 다른 화면에서 용어 하나를 가리켜 온 주소
+  return picked ? `용어집: ${picked.ko}` : "";
 }

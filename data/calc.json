@@ -433,6 +433,19 @@
    ]
   },
   {
+   "key": "fee",
+   "text": "인증서 비용에는 판매 수수료가 포함되어 있지 않습니다. EU 집행위원회가 2026년 11월 25일에 채택한 판매·환매 위임규정은 수수료를 판매되는 인증서 1개당 0.05유로로 정했습니다. 이 위임규정은 아직 관보에 게재되지 않았습니다.",
+   "evidence": {
+    "path": "collected/archive/pages/eu-pending/sale-repurchase-adopted.txt",
+    "contains": [
+     "The fee shall be set at 0.05 euro per CBAM certificate sold."
+    ]
+   },
+   "sources": [
+    "sale"
+   ]
+  },
+  {
    "key": "who",
    "text": "인증서는 EU의 승인된 CBAM 신고인이 구매해 제출합니다. 이 추정은 해당 신고인이 부담할 비용을 계산한 것이며, 연간 수입한 대상 품목의 순중량 합계가 50톤을 넘지 않는 수입자는 CBAM 의무가 면제됩니다(전력과 수소 제외).",
    "source": "cbam",
@@ -496,6 +509,11 @@
    "key": "price",
    "text": "CBAM 인증서 가격 산정·공개 이행규정 (EU) 2025/2548",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2548"
+  },
+  {
+   "key": "sale",
+   "text": "CBAM 인증서 판매·환매 위임규정 채택본 C(2026) 8367(관보 게재 전)",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=PI_COM:C(2026)8367"
   }
  ],
  "watch": {

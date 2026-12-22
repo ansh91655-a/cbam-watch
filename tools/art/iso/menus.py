@@ -161,6 +161,36 @@ def about():
     return c
 
 
+def feedback():
+    """우체통에 넣는 편지와 말풍선."""
+    c = Canvas()
+    p.island(c, 158, 122, r=20)
+    p.tree(c, 136, 22, .9)
+    c.box(88, 32, 36, 54, 4, 38, "w")                               # 말풍선: 판과 꼬리, 그 안의 글줄
+    c.poly([(96, 36, 36), (110, 36, 36), (96, 36, 21)], "w2")
+    c.left(95, 36.2, 62, 40, 4, "b2")
+    c.left(95, 36.2, 53, 40, 2.8, "g2")
+    c.left(95, 36.2, 45, 27, 2.8, "g2")
+    p.shade(c, 22, 28, 46, 38)
+    c.box(22, 28, 0, 46, 38, 48, "b")                               # 우체통: 몸통과 둥근 지붕
+    p.vault(c, 22, 28, 48, 46, 38)
+    c.left(22, 66.2, 46.4, 46, 2.4, "b1")
+    c.left(30, 66.2, 34, 30, 4.6, "n3")
+    c.left(30, 66.2, 9, 30, 18, "w1")
+    for row in range(3):
+        c.left(34, 66.4, 21.6 - row * 4.8, 22 if row != 2 else 13, 2.2, "g2")
+    c.poly([(34, 66, 37), (56, 66, 37), (56, 88, 42), (34, 88, 42)], "w1")   # 넣는 중인 편지
+    c.poly([(34, 88, 42), (56, 88, 42), (45, 76, 39.4)], "g1")
+    p.shade(c, 82, 62, 56, 40)
+    c.box(82, 62, 0, 56, 40, 3.4, "w")                              # 앞에 놓인 봉투
+    c.poly([(82, 102, 3.5), (82, 62, 3.5), (106, 82, 3.5)], "w2")
+    c.poly([(138, 102, 3.5), (138, 62, 3.5), (114, 82, 3.5)], "w3")
+    c.poly([(82, 62, 3.6), (138, 62, 3.6), (110, 88, 3.6)], "s1")
+    c.line([(82, 62, 3.6), (110, 88, 3.6), (138, 62, 3.6)], "rib")
+    c.cyl(110, 85, 3.5, 5.4, 1.8, "y")
+    return c
+
+
 def handbook():
     """펼친 책 위에 선 공장과 배, 관문."""
     c = Canvas()
@@ -181,4 +211,4 @@ def handbook():
 
 
 SCENES = {"news": news, "toolkit": toolkit, "rules": rules, "procedure": procedure, "laws": laws, "docs": docs, "cn": cn, "calc": calc, "prepare": prepare,
-          "terms": terms, "about": about, "handbook": handbook}
+          "terms": terms, "about": about, "feedback": feedback, "handbook": handbook}

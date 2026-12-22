@@ -34,6 +34,8 @@ export const SCREENS = {
     detail: "CBAM 법령과 EU 집행위원회 가이던스의 원문과 국문 번역을 문단별로 나란히 제공합니다. 개정 전후를 비교할 수 있고, 가이던스는 원문 PDF와 번역 PDF를 쪽별로 나란히 볼 수 있습니다." },
   docs: { name: "문서 자료실", icon: "file", art: "docs", about: "EU 집행위원회가 게시한 CBAM 문서", words: ["원문 대장", "자료실", "문서", "자료", "pdf", "내려받기", "다운로드", "download"],
     detail: "EU 집행위원회의 가이던스와 서식을 화면에서 바로 보거나 내려받을 수 있습니다." },
+  feedback: { name: "의견 보내기", icon: "feedback", art: "feedback", about: "오류 신고, 자료 제보, 개선 의견", words: ["의견", "문의", "오류", "제보", "건의", "연락처", "메일", "feedback", "contact"],
+    detail: "잘못된 내용, 누락된 소식과 자료, 개선이 필요한 점을 메일로 알려 주실 수 있습니다." },
 };
 
 // 주 메뉴의 묶음(차례대로). 묶음의 첫 화면이 주 메뉴를 눌렀을 때 열리는 화면이다. about은 전체 메뉴와 바닥 메뉴에 적는 한 줄이다.
@@ -46,6 +48,7 @@ export const GROUPS = [
   { key: "goods", name: "품목·비용", about: "대상 품목 확인과 인증서 비용", views: ["cn", "sector", "price", "calc"] },
   { key: "handbook", name: "해설서", about: "제도 해설과 용어", views: ["handbook", "terms", "about"] },
   { key: "library", name: "원문·자료", about: "법령과 공식 문서의 원문", views: ["laws", "docs"] },
+  { key: "feedback", name: "의견", views: ["feedback"] },
 ];
 
 // 메뉴에 없는 화면이 어느 화면 아래인지: 소식 하나를 보는 화면은 '소식' 아래, 법령 하나를 보는 화면은 '규정 원문' 아래로 본다.

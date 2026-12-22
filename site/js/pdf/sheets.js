@@ -4,7 +4,7 @@
 // 쪽의 그림 위에는 눈에 보이지 않는 글자 층을 얹는다. 그 글자를 끌어서 고르고 복사할 수 있고, 문서 안 찾기(pdf/find.js)가 찾은 곳을 거기에 칠한다.
 import { h } from "../ui/dom.js";
 
-const BASE = new URL("../../vendor/pdfjs/", import.meta.url);
+const HOME = "vendor/pdfjs/";   // PDF.js의 자리. 화면 모듈은 배포할 때 한 파일로 묶이므로(tools/publish/bundle) 모듈의 자리가 아니라 페이지의 주소에서 셈한다
 const NEAR = "120% 0px";   // 화면 위아래로 이만큼은 미리 그려 둔다
 const KEEP = 10;           // 그려 둔 채로 두는 줄 수
 const SHARP = 2;           // 화면 점 하나에 그리는 점 수의 한도
@@ -12,10 +12,12 @@ const WIDEST = 1800;       // 그림 하나의 너비 한도(점)
 const SIDES = { en: "원문", ko: "번역" };
 let engine = null;
 
+const placed = (name) => new URL(HOME + name, document.baseURI).href;
+
 function library() {
   if (!engine) {
-    engine = import(new URL("pdf.min.js", BASE).href).then((pdfjs) => {
-      pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdf.worker.min.js", BASE).href;
+    engine = import(placed("pdf.min.js")).then((pdfjs) => {
+      pdfjs.GlobalWorkerOptions.workerSrc = placed("pdf.worker.min.js");
       return pdfjs;
     });
   }
@@ -29,7 +31,7 @@ export function address(path) {
 
 async function open(path) {
   const pdfjs = await library();
-  const task = pdfjs.getDocument({ url: address(path), wasmUrl: new URL("wasm/", BASE).href, standardFontDataUrl: new URL("standard_fonts/", BASE).href, isEvalSupported: false });
+  const task = pdfjs.getDocument({ url: address(path), wasmUrl: placed("wasm/"), standardFontDataUrl: placed("standard_fonts/"), isEvalSupported: false });
   return { task, file: await task.promise };
 }
 

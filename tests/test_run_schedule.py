@@ -1,9 +1,42 @@
-"""늦게 돌거나 빠진 예약 실행: 알림이 물을 날, 화요일의 주간 작업, 빠진 주간 요약, 오래 읽지 못하는 출처."""
+"""늦게 돌거나 빠진 예약 실행: 늦은 수집을 부르는 일, 알림이 물을 날, 화요일의 주간 작업, 빠진 주간 요약, 오래 읽지 못하는 출처."""
 import datetime
 import unittest
 
+from tools.collect import gate
 from tools.notify import run as notify
-from tools.run import day_summary, health, rules_watch, week_items
+from tools.run import day_summary, fresh_collect, health, rules_watch, week_items
+
+
+class FreshCollectTest(unittest.TestCase):
+    """07:05의 실행이 부르는 것: 오늘의 수집이 없으면 워크플로를 부르고 끝나기를 기다린다."""
+    OLD, NEW = {"checkedAt": "2026-12-22T22:00:15+09:00"}, {"checkedAt": "2026-12-23T07:12:00+09:00"}
+
+    def _ensure(self, statuses, runs, wait=100):
+        """statuses와 runs는 물을 때마다 차례로 돌려줄 값(다 쓰면 마지막 값). 부른 횟수를 함께 돌려준다."""
+        now, asked = [0], []
+        turn = lambda rows: (lambda: rows.pop(0) if len(rows) > 1 else rows[0])
+        code, _ = fresh_collect.ensure(wait, status=turn(statuses), run=turn(runs), begin=lambda: asked.append(1), day="2026-12-23",
+                                       sleep=lambda seconds: now.__setitem__(0, now[0] + seconds), clock=lambda: now[0])
+        return code, len(asked)
+
+    def test_todays_collection_is_not_run_again(self):
+        self.assertEqual(self._ensure([self.NEW], [(1, "completed", "success")]), (fresh_collect.DONE, 0))
+
+    def test_a_missing_collection_is_started_and_awaited(self):
+        runs = [(1, "completed", "success"), (1, "completed", "success"), (2, "in_progress", None), (2, "completed", "success")]
+        self.assertEqual(self._ensure([self.OLD, self.NEW], runs), (fresh_collect.DONE, 1))   # 앞의 실행이 끝난 것을 새 실행이 끝난 것으로 보지 않는다
+
+    def test_a_running_collection_is_awaited_not_doubled(self):
+        self.assertEqual(self._ensure([self.OLD, self.NEW], [(2, "queued", None), (2, "completed", "success")]), (fresh_collect.DONE, 0))
+
+    def test_time_out_and_failure_are_told_apart(self):
+        self.assertEqual(self._ensure([self.OLD], [(1, "completed", "success"), (2, "in_progress", None)]), (fresh_collect.RUNNING, 1))
+        self.assertEqual(self._ensure([self.OLD], [(1, "completed", "success"), (2, "completed", "failure")]), (fresh_collect.FAILED, 1))
+
+    def test_the_gate_compares_days_in_korean_time(self):
+        self.assertTrue(gate.collected_on(self.NEW, "2026-12-23"))
+        self.assertFalse(gate.collected_on(self.OLD, "2026-12-23"))
+        self.assertFalse(gate.collected_on(None, "2026-12-23"))
 
 
 class WatchDayTest(unittest.TestCase):

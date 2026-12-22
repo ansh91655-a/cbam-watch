@@ -1,5 +1,7 @@
 // 시작 지점. 사이트 정보를 읽어 머리글과 바닥글을 채우고, 주소에 맞는 화면을 그린다.
 import * as data from "./data.js";
+import { reportLine } from "./feedback/line.js";
+import { note } from "./feedback/origin.js";
 import { markNav, onRoute } from "./router.js";
 import { daysSince, minute } from "./ui/format.js";
 import { empty, h, moreHint } from "./ui/dom.js";
@@ -31,13 +33,14 @@ import { render as cn } from "./views/cn.js";
 import { render as sector } from "./views/sector.js";
 import { render as handbook } from "./views/handbook.js";
 import { render as about } from "./views/about.js";
+import { render as feedback } from "./views/feedback.js";
 import { render as design } from "./views/design.js";
 import { render as search } from "./views/search.js";
 import { render as missing } from "./views/missing.js";
 
-const VIEWS = { home, news, toolkit, item, rules, procedure, price, calc, calendar, prepare, docs, laws, law, changes, pdf, terms, cn, sector, handbook, about, design, search, missing };
+const VIEWS = { home, news, toolkit, item, rules, procedure, price, calc, calendar, prepare, docs, laws, law, changes, pdf, terms, cn, sector, handbook, about, feedback, design, search, missing };
 // 브라우저 탭에 적는 화면 이름. 화면이 이름을 돌려주면(소식 하나의 제목 등) 그것을 쓴다.
-const NAMES = { news: "소식", toolkit: "기업 활용 자료", item: "소식", rules: "규제", procedure: "입법 절차", price: "인증서 가격", calc: "인증서 비용 추정", calendar: "일정", prepare: "역할별 준비 목록", docs: "문서 자료실", laws: "규정 원문", pdf: "PDF 나란히 보기", law: "규정 원문", changes: "개정 비교", terms: "용어집", cn: "품목 코드 조회", sector: "부문별 정보", handbook: "CBAM 해설서", about: "이용 안내", design: "색 변형", search: "검색" };
+const NAMES = { news: "소식", toolkit: "기업 활용 자료", item: "소식", rules: "규제", procedure: "입법 절차", price: "인증서 가격", calc: "인증서 비용 추정", calendar: "일정", prepare: "역할별 준비 목록", docs: "문서 자료실", laws: "규정 원문", pdf: "PDF 나란히 보기", law: "규정 원문", changes: "개정 비교", terms: "용어집", cn: "품목 코드 조회", sector: "부문별 정보", handbook: "CBAM 해설서", about: "이용 안내", feedback: "의견 보내기", design: "색 변형", search: "검색" };
 const SITE_NAME = "CBAM 규제동향";
 const STALE_DAYS = 5; // 이보다 오래 갱신되지 않으면 알린다.
 const fresh = { text: "데이터를 불러오는 중", state: "ok" };
@@ -78,7 +81,7 @@ async function fillChrome() {
     maker.replaceChildren(h("span", { text: `Made by ${site.maker.name || ""}`.trim() }), h("a", { href: `mailto:${address}`, text: address }));
     maker.hidden = false;
   }
-  openFeatures(site.features || {}, address);
+  if ((site.features || {}).subscribe) openSubscribe();
   const operator = document.getElementById("operator");
   if (site.operator) {
     operator.textContent = `운영 ${site.operator}`;
@@ -89,38 +92,19 @@ async function fillChrome() {
   allMenu(document.getElementById("all-menu"), site);   // 머리글 오른쪽 끝의 '전체 메뉴' 단추
 }
 
-// 새 소식 받아 보기(구독 안내 창)와 의견 보내기(오른쪽 여백의 탭과 창). 설정(site.config.json의 features)에서 켠 것만 연다.
-// 꺼 둔 기능은 단추도 만들지 않고 그 모듈도 불러오지 않는다. 지금은 둘 다 임시로 닫아 두었다.
-async function openFeatures(features, address) {
-  const subscribe = Boolean(features.subscribe);
-  const feedback = Boolean(features.feedback) && Boolean(address);
-  if (!subscribe && !feedback) return;
+// 새 소식 받아 보기(구독 안내 창). 설정(site.config.json의 features.subscribe)에서 켰을 때만 연다.
+// 꺼 둔 동안에는 단추도 만들지 않고 그 모듈(ui/subscribe.js)도 불러오지 않는다. 지금은 닫아 두었다.
+function openSubscribe() {
   const foot = document.getElementById("foot-feeds");
-  foot.replaceChildren(...[
-    subscribe ? h("button", { type: "button", class: "linklike", "data-open": "subscribe", text: "새 소식 받아 보기(RSS)" }) : null,
-    feedback ? h("button", { type: "button", class: "linklike", "data-open": "feedback", text: "의견 보내기" }) : null,
-  ].filter(Boolean));
+  foot.replaceChildren(h("button", { type: "button", class: "linklike", "data-open": "subscribe", text: "새 소식 받아 보기(RSS)" }));
   foot.hidden = false;
-  if (subscribe) {  // 피드 리더가 주소를 찾을 수 있게 알린다
-    for (const [title, href] of [["CBAM 규제동향: 새 소식", "feed.xml"], ["CBAM 규제동향: 규제 변경", "rules.xml"]]) {
-      document.head.append(h("link", { rel: "alternate", type: "application/atom+xml", title, href }));
-    }
+  for (const [title, href] of [["CBAM 규제동향: 새 소식", "feed.xml"], ["CBAM 규제동향: 규제 변경", "rules.xml"]]) {  // 피드 리더가 주소를 찾을 수 있게 알린다
+    document.head.append(h("link", { rel: "alternate", type: "application/atom+xml", title, href }));
   }
-  if (feedback) {
-    const { feedbackTab } = await import("./ui/feedback.js");
-    const tab = feedbackTab(address);
-    if (tab) document.body.append(tab);
-  }
-  // 화면이 바뀌면서 새로 그려지는 단추(data-open)도 듣도록 문서 전체에서 누름을 듣는다.
+  // 화면이 바뀌면서 새로 그려지는 단추(data-open)도 듣도록 문서 전체에서 누름을 듣는다. 창을 띄울 수 없는 오래된 브라우저에서는 구독 주소로 바로 보낸다.
   document.addEventListener("click", async (event) => {
-    const button = event.target instanceof Element ? event.target.closest("[data-open]") : null;
-    if (!button) return;
-    const kind = button.dataset.open;
-    let opened = true;
-    if (kind === "subscribe" && subscribe) opened = (await import("./ui/subscribe.js")).openSubscribe();
-    if (kind === "feedback" && feedback) opened = (await import("./ui/feedback.js")).openFeedback(address);
-    // 창을 띄울 수 없는 오래된 브라우저에서는 구독 주소나 메일 쓰기로 바로 보낸다.
-    if (!opened) location.href = kind === "subscribe" ? "feed.xml" : `mailto:${address}`;
+    if (!(event.target instanceof Element && event.target.closest("[data-open='subscribe']"))) return;
+    if (!(await import("./ui/subscribe.js")).openSubscribe()) location.href = "feed.xml";
   });
 }
 
@@ -150,8 +134,18 @@ function previewBar() {
 // 좁은 화면에서 주 메뉴가 줄을 넘치면 오른쪽 끝을 흐리게 해 더 있음을 알린다(css/layout.css의 data-more).
 const placeInk = navInk(moreHint(document.querySelector(".site-nav")));
 const cueView = scrollCue();
+const showReport = reportLine(document.getElementById("main"));  // 내용을 싣는 화면의 끝에 놓는 한 줄: 의견 보내기
+
+// 브라우저 탭과 방문 기록에 적는 화면 이름: 화면이 돌려준 이름, 없으면 화면의 제목(규제나 주제의 이름이 들어 있다), 그것도 없으면 메뉴의 이름
+function nameOf(view, given, main) {
+  if (typeof given === "string" && given) return given;
+  const heading = view === "home" ? null : main.querySelector("h1");
+  return (heading && heading.textContent.trim()) || NAMES[view] || "";
+}
 
 async function show(route) {
+  const hash = location.hash;
+  note(route.name, NAMES[route.name], hash);  // 의견에 붙일 '방금 보던 화면'. 이름은 다 그린 뒤에 다시 적는다
   markNav(route.name);
   placeInk();
   const main = document.getElementById("main");
@@ -162,7 +156,12 @@ async function show(route) {
   } catch (error) {
     main.replaceChildren(empty("화면을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."));
   }
-  document.title = [typeof title === "string" && title ? title : NAMES[route.name], SITE_NAME].filter(Boolean).join(" - ");
+  if (location.hash === hash) {  // 그리는 사이에 다른 화면으로 옮겨 갔으면 그 화면의 이름을 덮지 않는다
+    const name = nameOf(route.name, title, main);
+    document.title = [name, SITE_NAME].filter(Boolean).join(" - ");
+    note(route.name, name, hash);
+    showReport(route.name);
+  }
   stamp();
   showPicked(main);  // 좁은 화면에서 가로로 넘겨 보는 고르기 줄에서 고른 것이 보이게 한다(ui/sidenav.js)
   watch(main);  // 새로 그린 것들이 화면에 들어올 때 차례로 나타나게 한다(ui/motion.js)

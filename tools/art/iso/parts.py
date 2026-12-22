@@ -524,6 +524,16 @@ def openbook(c, x, y, z=0, w=128, d=88, text=True):
     return top
 
 
+def vault(c, x, y, z, w, d, color="b"):
+    """반원 지붕(용마루가 x축과 나란하다). 우체통, 터널처럼 상자 위에 얹는다."""
+    r, mid = d / 2, y + d / 2
+    ring = lambda turn: (mid + r * math.cos(math.radians(turn)), z + r * math.sin(math.radians(turn)))
+    for one, two, tone in ((0, 40, 2), (40, 85, 1), (85, 130, 1)):
+        edge = [ring(one + (two - one) * at / 6) for at in range(7)]
+        c.poly([(x, a, b) for a, b in edge] + [(x + w, a, b) for a, b in reversed(edge)], f"{color}{tone}")
+    c.poly([(x + w, *ring(turn)) for turn in range(0, 181, 10)], f"{color}3")
+
+
 def calculator(c, x, y, z=0, w=50, d=74):
     shade(c, x, y, w, d, z)
     c.slab(x, y, z, w, d, 9, 6, "n")

@@ -49,6 +49,9 @@ jobs:
           path: .cache/pdfko
           key: pdfko-${{ hashFiles('data/laws-ko/**', 'originals/units/**', 'originals/state.json', 'sources/guides.json', 'tools/pdfko/**', 'assets/fonts/**') }}
           restore-keys: pdfko-
+      - name: 화면 파일을 묶는 도구 설치
+        # 배포하는 것과 같은 꼴(하나로 묶은 화면 파일)을 점검한다
+        run: npm ci --prefix tools/publish/bundle --ignore-scripts --no-audit --no-fund
       - name: 사이트 만들기
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils   # 국문 PDF를 만드는 데 쓴다(PDF 나란히 보기도 점검한다)

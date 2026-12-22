@@ -29,6 +29,12 @@ console.log(JSON.stringify({
   entries: sections(amending), heads: sections(annex), none: sections({ id: 'art-2', kind: 'article', blocks: [], shapes: ['h1', 'h1'] }),
   styled: cut('(a) CO2e 배출량(embedded emissions)과 (iii)호', { styles: [[6, 7, 'sub']], from: 4, glossed: true }),
   linked: cut('ELI: http://data.europa.eu/eli/reg/2023/956/oj).', {}),
+  unlinked: cut('www., http://www. 또는 https://www.로 시작한다. 예: https://www.example.com, http://example.com/a', {}),
+  josa: cut('https://ec.europa.eu/cbam에서 볼 수 있다', {}),
+  fixed: ['(https://www.ecb.europa.eu/stats/money/aggregates/anacredit/shared/pdf/List_of_national_iden tifiers.en.xlsx 참조). 이어서',
+    '참조: https://taxation-customs.ec.europa.eu/carbon-border-adjustmentmechanism/cbam-registry-and-reporting_en#o3ci.',
+    '[14] 참조: https://taxation-customs.ec.europa.eu/customs-4/customs-procedures-import-and-export-0/what-importation/inward-processing_en'].map((text) => pieces(text, {}).filter((one) => one.href).map((one) => [one.text.replace(/\u00a0/g, ' '), one.href])),
+  paired: cut('정의(https://ec.europa.eu/eurostat/index.php?title=Glossary:Combined_nomenclature_(CN))를 볼 것', {}),
   found: cut('내재배출량의 검증', { needles: ['검증'] }),
   drawn: cut('는 질량이다', { pictures: [[0, '001.jpg', 20, 18]] }),
   unit: cut('전기(kg N/t)와 사업자(operator)', { glossed: true }),
@@ -74,8 +80,21 @@ class LawLines(unittest.TestCase):
         self.assertEqual(self.found["styled"], ["CO", "2|sub", "e 배출량", "(embedded emissions)|gloss", "과 (iii)호"])
         self.assertEqual(self.found["unit"], ["전기(kg N/t)와 사업자", "(operator)|gloss"])
         self.assertEqual(self.found["linked"], ["ELI: ", "http://data.europa.eu/eli/reg/2023/956/oj|link", ")."])
+        self.assertEqual([one for one in self.found["unlinked"] if one.endswith("|link")], [])                  # 도메인이 없는 토막과 예시 주소
+        self.assertEqual(self.found["josa"], ["https://ec.europa.eu/cbam|link", "에서 볼 수 있다"])
+        self.assertEqual(self.found["paired"], ["정의(", "https://ec.europa.eu/eurostat/index.php?title=Glossary:Combined_nomenclature_(CN)|link", ")를 볼 것"])
         self.assertEqual(self.found["found"], ["내재배출량의 ", "검증|hit"])
         self.assertEqual(self.found["drawn"], ["[001.jpg]", "는 질량이다"])
+
+    def test_torn_addresses_lead_to_the_right_page(self):
+        """원문 PDF에서 끊긴 주소는 글자는 그대로 두고 바른 주소로 잇는다. 없어진 페이지는 잇지 않는다."""
+        ecb = "https://www.ecb.europa.eu/stats/money/aggregates/anacredit/shared/pdf/"
+        taxud = "https://taxation-customs.ec.europa.eu/"
+        self.assertEqual(self.found["fixed"], [
+            [[f"{ecb}List_of_national_iden tifiers.en.xlsx", f"{ecb}List_of_national_identifiers.en.xlsx"]],
+            [[f"{taxud}carbon-border-adjustmentmechanism/cbam-registry-and-reporting_en#o3ci", f"{taxud}carbon-border-adjustment-mechanism/cbam-registry-and-reporting_en#o3ci"]],
+            [],
+        ])
 
     def test_citation_reads_as_one_sentence(self):
         self.assertEqual(self.found["cited"], ["[원문] EmInst is the emissions of the installation;", "[국문] EmInst 는 사업장의 배출량이다;"])

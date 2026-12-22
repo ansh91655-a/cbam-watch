@@ -9,7 +9,7 @@ import { menuLists } from "./navmenu.js";
 import { topicList } from "./topics.js";
 
 // 창의 세 단에 놓는 묶음(넓은 창에서의 차례). 좁은 창에서는 이 차례대로 한 줄로 내려간다.
-const COLUMNS = [["home", "news", "rules", "calendar"], ["toolkit", "goods", "library"], ["handbook"]];
+const COLUMNS = [["home", "news", "rules", "calendar"], ["toolkit", "goods", "library", "feedback"], ["handbook"]];
 
 // 화면 하나: 아이콘, 이름, 한 줄 설명
 function row(one) {

@@ -27,6 +27,7 @@ console.log(JSON.stringify({
   days: days.map((day) => [day.date, day.events.map((event) => event.title)]),
   some: firstDays(days, 3, 2).map((day) => [day.date, day.events.length, day.rest]),
   tight: firstDays(days.slice(2), 1, 5).map((day) => [day.date, day.events.length, day.rest]),
+  lined: [0, 1].map((head) => firstDays(days, 6, 5, head).length),
   weights: ['기한', '시행', '입법', '행사', '가격', ''].map((kind) => weight({ kind })),
   order: byInterest(rules, now).map((one) => one.id),
   latest: rules.map((one) => latest(one, now)),
@@ -55,6 +56,7 @@ class UpcomingTest(unittest.TestCase):
     def test_the_panel_stops_at_its_size_but_never_stays_empty(self):
         self.assertEqual(self.seen["some"], [["2026-12", 1, 0], ["2026-12-22", 1, 0]])        # 다음 날의 두 건을 더하면 세 건을 넘는다
         self.assertEqual(self.seen["tight"], [["2027-01-01", 3, 0]])                           # 첫 날은 몇 건이든 싣는다
+        self.assertEqual(self.seen["lined"], [4, 2])   # 날짜를 적는 자리까지 셈하면 덜 싣는다
 
     def test_a_rule_says_its_next_date_or_what_changed_last(self):
         old, bill, passed, soon = self.seen["latest"]

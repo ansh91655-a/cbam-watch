@@ -10,11 +10,11 @@ body { background: none; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--field); pointer-events: none; }
 
 /* 2. 뒤를 흐리게 하는 면. 흐리게 하지 못하는 브라우저에서는 불투명한 면으로 둔다(글이 비쳐 겹치지 않게) */
-.nav-drop, .sheet, .sheet-head, .pdf-bar, .an-nav, .to-top, .edge-tab, .gloss-tip { background: var(--surface); }
+.nav-drop, .sheet, .sheet-head, .pdf-bar, .an-nav, .to-top, .gloss-tip { background: var(--surface); }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .nav-drop, .sheet, .sheet-head, .pdf-bar, .an-nav, .to-top, .edge-tab, .gloss-tip { background: var(--frost-bg); -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost); }
+  .nav-drop, .sheet, .sheet-head, .pdf-bar, .an-nav, .to-top, .gloss-tip { background: var(--frost-bg); -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost); }
 }
-.nav-drop, .pdf-bar, .to-top, .edge-tab, .gloss-tip { border-color: var(--pane-line); }
+.nav-drop, .pdf-bar, .to-top, .gloss-tip { border-color: var(--pane-line); }
 
 /* 3. 어두운 면 위의 유리판 */
 .ticker { box-shadow: none; }

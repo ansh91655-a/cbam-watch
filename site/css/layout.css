@@ -25,20 +25,24 @@ html:not([data-scrolled]) .site-head::before { background: var(--head-rest, var(
 .site-nav > a:hover { color: var(--on-deep); }
 .site-nav > a[aria-current="page"] { color: var(--on-deep); font-weight: 700; }
 .site-nav > a[aria-current="page"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); }
-/* 메뉴 여덟 개와 검색 칸이 한 줄에 들어가되 빠듯한 너비: 메뉴 사이와 칸 사이를 조금씩 줄인다 */
+/* 메뉴 아홉 개와 검색 칸이 한 줄에 들어가되 빠듯한 너비: 메뉴 사이와 칸 사이를 조금씩 줄인다 */
 @media (min-width: 1001px) and (max-width: 1499px) {
   .head-inner { column-gap: 22px; }
   .site-nav > a { padding-inline: 9px; }
   .site-nav > a[aria-current="page"]::after { left: 9px; right: 9px; }
 }
-/* 메뉴 여덟 개와 검색, 전체 메뉴 단추가 한 줄에 들어가지 않는 너비(1000px까지): 메뉴를 둘째 줄로 내린다 */
+@media (min-width: 1001px) and (max-width: 1060px) {
+  .head-inner { column-gap: 14px; }
+  .site-nav > a { padding-inline: 7px; font-size: 0.92rem; }
+}
+/* 메뉴와 검색, 전체 메뉴 단추가 한 줄에 들어가지 않는 너비(1000px까지): 메뉴를 둘째 줄로 내린다 */
 @media (max-width: 1000px) {
   .head-inner { padding-top: 12px; }
   .site-nav { width: 100%; }
   .site-nav > a { padding: 12px 12px 14px; }
 }
 @media (max-width: 480px) {
-  /* 폰: '최신 동향'은 이름표(CBAM 규제동향)가 같은 화면으로 가므로 빼고, 나머지 일곱 개의 간격을 줄인다. 넘치는 것은 옆으로 밀어 본다 */
+  /* 폰: '최신 동향'은 이름표(CBAM 규제동향)가 같은 화면으로 가므로 빼고, 나머지의 간격을 줄인다. 넘치는 것은 옆으로 밀어 본다 */
   .site-nav > a[data-key="home"] { display: none; }
   .site-nav > a { padding: 12px 8px 14px; font-size: 0.92rem; }
   .site-nav > a[aria-current="page"]::after { left: 8px; right: 8px; }
@@ -142,7 +146,6 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 .foot-brand .brand { margin-bottom: 2px; }
 .foot-brand .independent { color: var(--on-deep); font-weight: 600; }
 .foot-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; align-content: start; }
-.foot-links a[href="#about"] { grid-column: 1 / -1; }   /* 묶음의 화면이 셋이라 한 줄을 차지해, 다음 묶음(원문·자료)이 새 줄에서 짝을 이룬다 */
 .site-foot a { color: var(--on-deep-2); text-decoration: none; }
 .site-foot a:hover { color: var(--on-deep); text-decoration: underline; }
 .foot-meta { display: grid; gap: 8px; align-content: start; }

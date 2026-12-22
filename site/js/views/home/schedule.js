@@ -7,7 +7,8 @@ import { countdown, koreanDate, today } from "../../ui/format.js";
 import { eventHref } from "../../ui/monthgrid.js";
 import { panelHead } from "./panelhead.js";
 
-const EVENTS = 11;   // 옆 칸(가장 중요한 소식)의 높이에 맞는 일정의 수
+const LINES = 18.5;  // 옆 칸(가장 중요한 소식)의 높이에 맞는 줄 수. 일정 하나가 한 줄이다
+const HEAD = 1.5;    // 날마다 날짜를 적는 자리의 줄 수. 하루에 한 건씩인 때에 칸이 길어지지 않게 함께 셈한다
 const A_DAY = 5;     // 한 날에 이름을 적는 일정의 수
 
 function dateBox(value) {
@@ -34,7 +35,7 @@ function dayRow({ date, events, rest }) {
 }
 
 export function schedule(events) {
-  const days = firstDays(aheadByDay(events, today()), EVENTS, A_DAY);
+  const days = firstDays(aheadByDay(events, today()), LINES, A_DAY, HEAD);
   if (!days.length) return null;
   return h("section", { class: "panel b-5", "aria-labelledby": "h-events" }, [
     panelHead("h-events", "calendar", "다가오는 일정", "#calendar", "일정 모두 보기"),

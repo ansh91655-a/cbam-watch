@@ -68,4 +68,5 @@ export async function render(main, arg) {
       rename(`#calendar-${year}`);
     }, 0);
   }
+  return asked ? `${year}년 일정` : "";
 }

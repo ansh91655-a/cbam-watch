@@ -29,6 +29,8 @@ ICONS = {
     "checklist": "list-checks",
     # 기업 활용 자료: 메뉴와 묶음, 상담 전화
     "toolkit": "briefcase-business", "support": "hand-coins", "training": "graduation-cap", "form": "file-spreadsheet", "phone": "phone",
+    # 의견: 메뉴와 의견의 종류
+    "feedback": "message-square-text", "alert": "circle-alert", "idea": "lightbulb", "chat": "message-circle-more",
 }
 
 

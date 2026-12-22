@@ -180,4 +180,5 @@ export async function render(main, arg) {
   fill(main, head, h("section", { class: "cn-box" }, [form, examples, holder]), hint, notes(), listing(book),
     h("p", { class: "count", text: `목록 기준일 ${book.asOf}. ${book.law.name}` }));
   show();
+  return arg ? `품목 코드 조회: ${spaced(digits(arg))}` : "";
 }

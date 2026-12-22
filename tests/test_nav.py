@@ -14,7 +14,7 @@ import { allScreens, GROUPS, groupOf, SCREENS, screensOf, UNDER } from './site/j
 import { PAGES } from './site/js/search/pages.js';
 console.log(JSON.stringify({
   groups: GROUPS, screens: SCREENS, under: UNDER, all: allScreens(), pages: PAGES,
-  of: Object.fromEntries(['home', 'item', 'law', 'changes', 'pdf', 'calc', 'sector', 'handbook', 'terms', 'about', 'docs', 'search', 'design'].map((view) => [view, (groupOf(view) || {}).key || null])),
+  of: Object.fromEntries(['home', 'item', 'law', 'changes', 'pdf', 'calc', 'sector', 'handbook', 'terms', 'about', 'docs', 'feedback', 'search', 'design'].map((view) => [view, (groupOf(view) || {}).key || null])),
   first: GROUPS.map((group) => screensOf(group)[0].href),
 }));
 """
@@ -46,7 +46,7 @@ class MapTest(unittest.TestCase):
 
     def test_screens_outside_the_menu_fall_under_the_right_group(self):
         self.assertEqual(self.seen["of"], {"home": "home", "item": "news", "law": "library", "changes": "library", "pdf": "library", "calc": "goods", "sector": "goods",
-                                           "handbook": "handbook", "terms": "handbook", "about": "handbook", "docs": "library", "search": None, "design": None})
+                                           "handbook": "handbook", "terms": "handbook", "about": "handbook", "docs": "library", "feedback": "feedback", "search": None, "design": None})
 
     def test_the_header_menu_in_the_page_follows_the_table(self):
         nav = self.page.split('<nav class="site-nav"', 1)[1].split("</nav>", 1)[0]
@@ -54,8 +54,8 @@ class MapTest(unittest.TestCase):
         self.assertEqual(len(links), nav.count("<a "))                           # 모든 링크가 이 꼴이다
         groups = self.seen["groups"]
         self.assertEqual([(href, key, name) for href, key, _, name in links], [(first, group["key"], group["name"]) for group, first in zip(groups, self.seen["first"])])
-        # 첫 화면 말고는 모두 펼침 목록이 있다(목록의 내용은 js/ui/navmenu.js의 menuLists: tests/test_search.py가 본다)
-        self.assertEqual([menu for _, _, menu, _ in links], [""] + [group["key"] for group in groups[1:]])
+        # 첫 화면과 의견 말고는 모두 펼침 목록이 있다(목록의 내용은 js/ui/navmenu.js의 menuLists: tests/test_search.py가 본다)
+        self.assertEqual([menu for _, _, menu, _ in links], ["" if group["key"] in ("home", "feedback") else group["key"] for group in groups])
 
     def test_the_footer_lists_every_screen(self):
         foot = self.page.split('<nav class="foot-links"', 1)[1].split("</nav>", 1)[0]

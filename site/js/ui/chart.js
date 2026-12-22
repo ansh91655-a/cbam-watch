@@ -2,56 +2,18 @@
 // 값은 그림을 가리키지 않아도 아래 표에서 모두 볼 수 있다(그림 위의 풍선은 보조 수단이다).
 // 선에는 길이를 1로 적어 둔다(pathLength). 화면에 들어올 때 선이 왼쪽에서 그려지게 하는 데 쓴다(motion.css).
 // 마지막 점의 둘레(halo)는 지금 값이라는 뜻으로 천천히 번진다.
+import { timeTicks, valueAxis } from "./chartaxis.js";
 import { fill, h } from "./dom.js";
 import { price } from "./format.js";
 import { s } from "./svg.js";
 
 const DAY = 86400000;
+const NARROW = 520;   // 이보다 좁으면 그림을 낮추고, 눈금의 해를 달의 아래 줄에 적는다
 const time = (iso) => Date.parse(`${iso}T00:00:00Z`);
 
 // 계단의 한 칸: 기간의 시작부터 끝 다음 날까지.
 function steps(rows) {
   return rows.map((row) => ({ row, start: time(row.from), end: time(row.to) + DAY, value: Number(row.value) }));
-}
-
-function niceStep(span, count) {
-  const raw = span / count;
-  const magnitude = 10 ** Math.floor(Math.log10(raw));
-  const unit = raw / magnitude;
-  return (unit <= 1 ? 1 : unit <= 2 ? 2 : unit <= 5 ? 5 : 10) * magnitude;
-}
-
-function valueAxis(values) {
-  const low = Math.min(...values);
-  const high = Math.max(...values);
-  const pad = Math.max((high - low) * 0.3, high * 0.04);
-  const step = niceStep(high - low + pad * 2, 4);
-  const min = Math.floor((low - pad) / step) * step;
-  const max = Math.ceil((high + pad) / step) * step;
-  const ticks = [];
-  for (let value = min; value <= max + step / 1000; value += step) ticks.push(Math.round(value * 100) / 100);
-  return { min, max, ticks };
-}
-
-// 달의 첫날에 눈금을 둔다. 기간이 길어지면 석 달, 여섯 달, 한 해 간격으로 넓힌다.
-function timeTicks(from, to) {
-  const months = (to - from) / (30.44 * DAY);
-  const every = months <= 8 ? 1 : months <= 30 ? 3 : months <= 72 ? 6 : 12;
-  const ticks = [];
-  const cursor = new Date(from);
-  let year = cursor.getUTCFullYear();
-  let month = cursor.getUTCMonth();
-  for (let guard = 0; guard < 600; guard += 1) {
-    const at = Date.UTC(year, month, 1);
-    if (at > to) break;
-    if (at >= from && month % every === 0) {
-      const first = ticks.length === 0 || month === 0;
-      ticks.push({ at, label: first ? `${year}년 ${month + 1}월` : `${month + 1}월` });
-    }
-    month += 1;
-    if (month > 11) { month = 0; year += 1; }
-  }
-  return ticks;
 }
 
 // 값을 적어 둘 칸을 고른다. 칸이 몇 개 안 되면 모두, 많으면 마지막과 가장 높은 값과 가장 낮은 값만.
@@ -109,8 +71,9 @@ export function priceChart(rows, unit = "유로") {
     const width = Math.max(holder.clientWidth, 280);
     if (width === drawn) return;
     drawn = width;
-    const height = width < 520 ? 240 : 310;
-    const box = { top: 30, right: list.length > 4 ? 62 : 22, bottom: 32, left: 46 };
+    const narrow = width < NARROW;
+    const height = narrow ? 252 : 310;
+    const box = { top: 30, right: list.length > 4 ? 62 : 22, bottom: narrow ? 44 : 32, left: 46 };
     const from = list[0].start;
     const to = list[list.length - 1].end;
     const axis = valueAxis(list.map((step) => step.value));
@@ -126,7 +89,11 @@ export function priceChart(rows, unit = "유로") {
       s("g", { class: "axis" }, [
         ...axis.ticks.map((tick) => s("text", { x: box.left - 8, y: y(tick) + 4, "text-anchor": "end", text: tick })),
         s("line", { class: "base", x1: box.left, x2: width - box.right, y1: floor, y2: floor }),
-        ...timeTicks(from, to).map((tick) => s("text", { x: x(tick.at), y: floor + 20, "text-anchor": x(tick.at) < box.left + 30 ? "start" : "middle", text: tick.label })),
+        ...timeTicks(from, to, width - box.left - box.right, narrow).flatMap((tick) => {
+          const anchor = x(tick.at) < box.left + 30 ? "start" : "middle";
+          const name = (text, line) => s("text", { x: x(tick.at), y: floor + 20 + line * 15, "text-anchor": anchor, text });
+          return narrow ? [name(tick.month, 0), tick.year ? name(tick.year, 1) : null] : [name([tick.year, tick.month].filter(Boolean).join(" "), 0)];
+        }).filter(Boolean),
       ]),
       s("path", { class: "area", d: areaPath(list, x, y, floor) }),
       s("path", { class: "line", d: linePath(list, x, y), pathLength: 1 }),

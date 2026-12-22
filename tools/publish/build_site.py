@@ -11,7 +11,7 @@ from tools.check import term_check
 from tools.common.jsonio import read_json, today, write_json
 from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
-from tools.publish import calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, quotes, regulations, routes, rule_steps, sectors, shelf, source_names, spread, thumbs, toolkit
+from tools.publish import bundle, calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, quotes, regulations, routes, rule_steps, sectors, shelf, source_names, spread, thumbs, toolkit
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
 LIST_KEY = {"items": "items", "events": "events", "digests": "digests", "terms": "terms", "topics": "topics", "prices": "prices"}
@@ -205,9 +205,13 @@ def main(argv):
         (out / "feed.xml").write_text(feed.news(bodies["items"]["items"], bodies["topics"].get("topics", []), config["url"], config["builtAt"]), encoding="utf-8")
         (out / "rules.xml").write_text(feed.rules(rules, config["url"], config["builtAt"]), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
-    # 화면 모듈을 한꺼번에 받게 하는 줄을 index.html에 넣는다(처음 여는 사람의 첫 화면이 빨리 뜬다). 넣지 못해도 사이트는 그대로 돌아가므로 알리기만 한다
-    preloaded, why = preload.inject(out)
-    print(f"알림: 화면 모듈 미리 받기: {why}" if why else f"한꺼번에 받게 한 화면 모듈: {preloaded}")
+    # 화면 모듈과 꾸밈 파일을 하나씩으로 묶는다(처음 여는 사람의 첫 화면이 빨리 뜬다). 모듈을 묶지 못하면 나뉜 모듈을 한꺼번에 받게 하는 줄을 넣는다.
+    # 둘 다 하지 못해도 사이트는 그대로 돌아가므로 알리기만 한다
+    bundled, told = bundle.run(out)
+    print("\n".join(told))
+    if not bundled:
+        preloaded, why = preload.inject(out)
+        print(f"알림: 화면 모듈 미리 받기: {why}" if why else f"한꺼번에 받게 한 화면 모듈: {preloaded}")
 
     for path in data_out.rglob("*.json"):  # 만든 파일이 모두 JSON으로 풀리는지 확인
         try:
