@@ -2,82 +2,242 @@
  {
   "name": "korea-press",
   "url": "https://www.korea.kr/rss/pressrelease.xml",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 404,
+  "bytes": 1294,
+  "type": "text/html; charset=UTF-8",
+  "error": "HTTP Error 404: Not Found"
  },
  {
   "name": "korea-policy",
   "url": "https://www.korea.kr/rss/policy.xml",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 404,
+  "bytes": 1294,
+  "type": "text/html; charset=UTF-8",
+  "error": "HTTP Error 404: Not Found"
  },
  {
   "name": "korea-rsspage",
   "url": "https://www.korea.kr/etc/rss.do",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 200,
+  "bytes": 216412,
+  "type": "text/html;charset=UTF-8",
+  "error": "",
+  "count": 100,
+  "first": [
+   "대한민국 정책브리핑 | ",
+   "오늘의 정책뉴스 중수청·경찰청·해경, 중대범죄 인지통보·이첩 기준 합의 2026.12.22 | "
+  ],
+  "hits": [],
+  "feeds": []
  },
  {
   "name": "korea-search",
   "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%ED%83%84%EC%86%8C%EA%B5%AD%EA%B2%BD",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 200,
+  "bytes": 162812,
+  "type": "text/html;charset=UTF-8",
+  "error": "",
+  "count": 56,
+  "first": [
+   "대한민국 정책브리핑 | ",
+   "국민이 말하는 정책 | "
+  ],
+  "hits": [
+   [
+    "관세청, '2026년 수출기업 지원 우수사례 발표대회' 개최 ... 많은 기업이 관세청의 지원 정책을 활용해 실질적인 수출 성과를 창출할 수 있도록 마련됐다 . ",
+    "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793754&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-22&endDate=2026-12-22&srchWord=탄소국경&perio",
+    ""
+   ],
+   [
+    "내년부터 유럽연합 탄소국경조정제도 비용 부담… 정부, 기업지원 위해 제14차 합동 설명회 개최 내년부터 유럽연합 탄소국경조정제도 비용 부담 … 정부 , 기업지원 ",
+    "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792571&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-22&endDate=2026-12-22&srchWord=탄소국경&perio",
+    ""
+   ],
+   [
+    "내년부터 유럽연합 탄소국경조정제도 비용 부담… 정부, 기업지원 위해 제14차 합동 설명회 개최 ▷ 올해부터 본격 시행된 유럽연합 탄소국경조정제도 최신 동향과 기업",
+    "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792557&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-22&endDate=2026-12-22&srchWord=탄소국경&perio",
+    ""
+   ],
+   [
+    "수출 장벽 해외인증, 이제 한 곳에서 해결한다 ... * 표준협회 , KOTRA, 무역협회 , 중진공 , 산단공 , aT 및 시험연구원 등 23 개 기관 참여 최",
+    "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792481&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-22&endDate=2026-12-22&srchWord=탄소국경&perio",
+    ""
+   ],
+   [
+    "제31차 유엔기후변화협약 당사국총회 폐막 ... 사무국의 연례보고서와 제6.4조 감독기구의 연례보고서 및 권고안을 검토하고, 국제탄소시장의 이행과 운영 개선에 관",
+    "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790364&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-22&endDate=2026-12-22&srchWord=탄소국경&perio",
+    ""
+   ],
+   [
+    "(참고자료)제31차 유엔기후변화협약 당사국총회 폐막 ... 결정문 채택 – 라이즈 아시아 (RISE ASIA), 글로벌 고신뢰 탄소시장 (GVCM) 등 한국 주도",
+    "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790361&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-22&endDate=2026-12-22&srchWord=탄소국경&perio",
+    ""
+   ],
+   [
+    "(참고) 제31차 유엔기후변화협약 당사국총회 폐막 ... 의제에서는 결정문 채택 ▷ 라이즈 아시아(RISE ASIA), 글로벌 고신뢰 탄소시장(GVCM) 등 한국",
+    "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790322&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-22&endDate=2026-12-22&srchWord=탄소국경&perio",
+    ""
+   ],
+   [
+    "이억원 금융위원장, 글로벌 금융안정 공조와 한-유럽 금융협력 강화로 한국 금융의 지평 넓혀 ... 모범관행'의 이행상황을 점검하고, 글로벌 AI 서비스 제공 업체",
+    "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790306&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-22&endDate=2026-12-22&srchWord=탄소국경&perio",
+    ""
+   ]
+  ]
  },
  {
   "name": "korea-motir",
   "url": "https://www.korea.kr/rss/dept_motir.xml",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 404,
+  "bytes": 1294,
+  "type": "text/html; charset=UTF-8",
+  "error": "HTTP Error 404: Not Found"
  },
  {
   "name": "korea-mcee",
   "url": "https://www.korea.kr/rss/dept_mcee.xml",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 404,
+  "bytes": 1294,
+  "type": "text/html; charset=UTF-8",
+  "error": "HTTP Error 404: Not Found"
  },
  {
   "name": "korea-kcs",
   "url": "https://www.korea.kr/rss/dept_kcs.xml",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 404,
+  "bytes": 1294,
+  "type": "text/html; charset=UTF-8",
+  "error": "HTTP Error 404: Not Found"
  },
  {
   "name": "korea-customs",
   "url": "https://www.korea.kr/rss/dept_customs.xml",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 404,
+  "bytes": 1294,
+  "type": "text/html; charset=UTF-8",
+  "error": "HTTP Error 404: Not Found"
  },
  {
   "name": "korea-mss",
   "url": "https://www.korea.kr/rss/dept_mss.xml",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 404,
+  "bytes": 1294,
+  "type": "text/html; charset=UTF-8",
+  "error": "HTTP Error 404: Not Found"
  },
  {
   "name": "customs-press",
   "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttList.do?mi=2891&bbsId=1362",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 200,
+  "bytes": 94535,
+  "type": "text/html; charset=UTF-8",
+  "error": "",
+  "count": 71,
+  "first": [
+   "관세청 Korea Customs Service | ",
+   "사전공개 정보목록 | "
+  ],
+  "hits": []
  },
  {
   "name": "mss-press",
   "url": "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=86",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 200,
+  "bytes": 530448,
+  "type": "text/html;charset=utf-8",
+  "error": "",
+  "count": 64,
+  "first": [
+   "중소벤처기업부 인스타그램 새 창 열림 | ",
+   "중소벤처기업부 x 새 창 열림 | "
+  ],
+  "hits": []
  },
  {
   "name": "mss-notice",
   "url": "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 200,
+  "bytes": 242912,
+  "type": "text/html;charset=utf-8",
+  "error": "",
+  "count": 64,
+  "first": [
+   "중소벤처기업부 인스타그램 새 창 열림 | ",
+   "중소벤처기업부 x 새 창 열림 | "
+  ],
+  "hits": []
  },
  {
   "name": "mss-rss",
   "url": "https://www.mss.go.kr/rss/smba/board/86.do",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 200,
+  "bytes": 6776,
+  "type": "text/xml;charset=UTF-8",
+  "error": "",
+  "count": 20,
+  "first": [
+   "제3차 중기부-외교부 정책협의회 개최 재외공관 협업 중소기업 해외 진출 지원 강화 | 20261222151532",
+   "2027년 중소기업 정책자금 5.25조원 공급 | 20261222151448"
+  ],
+  "hits": []
  },
  {
   "name": "mss-rss-biz",
   "url": "https://www.mss.go.kr/rss/smba/board/310.do",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 200,
+  "bytes": 6367,
+  "type": "text/xml;charset=UTF-8",
+  "error": "",
+  "count": 20,
+  "first": [
+   "2027년도 중소기업 정책자금 융자계획 공고 | 20261222182341",
+   "2027년도 제조 창업 활성화 지원사업 주관기관 모집 공고 | 20261221154604"
+  ],
+  "hits": []
  },
  {
   "name": "bizinfo",
   "url": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 200,
+  "bytes": 110987,
+  "type": "text/html;charset=UTF-8",
+  "error": "",
+  "count": 23,
+  "first": [
+   "품목별 법정의무 인증제도 | ",
+   "입법·행정예고/고시 | "
+  ],
+  "hits": []
  },
  {
   "name": "bizinfo-new",
   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 200,
+  "bytes": 110802,
+  "type": "text/html;charset=UTF-8",
+  "error": "",
+  "count": 23,
+  "first": [
+   "품목별 법정의무 인증제도 | ",
+   "입법·행정예고/고시 | "
+  ],
+  "hits": []
  },
  {
   "name": "keiti",
@@ -129,7 +289,7 @@
   "url": "https://www.kita.net/board/totalTradeNews/totalTradeNewsList.do",
   "robots": "허용",
   "status": 200,
-  "bytes": 242224,
+  "bytes": 242222,
   "type": "text/html;charset=UTF-8",
   "error": "",
   "count": 28,
@@ -144,7 +304,7 @@
   "url": "https://www.kita.net/researchTrade/report/tradeFocus/tradeFocusList.do",
   "robots": "허용",
   "status": 200,
-  "bytes": 381672,
+  "bytes": 381702,
   "type": "text/html;charset=UTF-8",
   "error": "",
   "count": 28,
@@ -159,7 +319,7 @@
   "url": "https://www.kita.net/",
   "robots": "허용",
   "status": 200,
-  "bytes": 280121,
+  "bytes": 280125,
   "type": "text/html;charset=UTF-8",
   "error": "",
   "count": 32,
@@ -177,12 +337,32 @@
  {
   "name": "mofa-eu",
   "url": "https://overseas.mofa.go.kr/be-ko/brd/m_7566/list.do",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 200,
+  "bytes": 95475,
+  "type": "text/html;charset=UTF-8",
+  "error": "",
+  "count": 20,
+  "first": [
+   "FACEBOOK | ",
+   "INSTAGRAM | "
+  ],
+  "hits": []
  },
  {
   "name": "mofa-eu2",
   "url": "https://overseas.mofa.go.kr/be-ko/index.do",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 200,
+  "bytes": 168397,
+  "type": "text/html;charset=UTF-8",
+  "error": "",
+  "count": 81,
+  "first": [
+   "FACEBOOK | ",
+   "INSTAGRAM | "
+  ],
+  "hits": []
  },
  {
   "name": "kiep",
@@ -275,7 +455,23 @@
  {
   "name": "kbiz",
   "url": "https://www.kbiz.or.kr/ko/contents/bbs/list.do?mnSeq=207",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 200,
+  "bytes": 449160,
+  "type": "text/html;charset=UTF-8",
+  "error": "",
+  "count": 76,
+  "first": [
+   "중소기업중앙회(여의도) | ",
+   "중소기업DMC타워(상암) | "
+  ],
+  "hits": [
+   [
+    "EU-CBAM 설명회 다시보기",
+    "https://www.kbiz.or.kr/ko/contents/contents/contents.do?mnSeq=2021",
+    ""
+   ]
+  ]
  },
  {
   "name": "tongsang",
@@ -616,11 +812,21 @@
  {
   "name": "gir",
   "url": "https://www.gir.go.kr/home/board/list.do?menuId=10&boardMasterId=2",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "robots.txt가 자동 읽기를 막음"
  },
  {
   "name": "motir",
   "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "robots": "허용",
+  "status": 200,
+  "bytes": 125130,
+  "type": "text/html;charset=UTF-8",
+  "error": "",
+  "count": 82,
+  "first": [
+   "국가상징 알아보기 | ",
+   "정보공개제도안내 | "
+  ],
+  "hits": []
  }
 ]
