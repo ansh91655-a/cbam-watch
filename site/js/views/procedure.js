@@ -64,7 +64,7 @@ export async function render(main, arg) {
   const rules = body.regulations || [];
   const picked = kindOf(book, section) ? section : "";
   fill(main,
-    band(TITLE, book.lead, groupTabs("procedure")),
+    band(TITLE, book.lead, groupTabs("procedure"), "procedure"),
     h("div", { class: "with-side proc-page" }, [
       h("aside", { class: "side" }, side(book, section, picked)),
       h("div", { class: "stack-l" }, [board(book, rules), who(book, rules), acts(book), kinds(book, picked, rules)]),

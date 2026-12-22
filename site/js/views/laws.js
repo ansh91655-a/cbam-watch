@@ -1,6 +1,7 @@
 // 규정 원문의 첫 화면. 전체 규정과 안내 문서(가이던스, 등록부 안내서, 보고서)에서 낱말이나 질문으로 조문을 찾고, 문서를 골라 원문과 국문 번역을 나란히 보는 화면(#law-…)으로 간다.
 // #laws-<찾을 말>로 오면 그 말로 찾은 결과를 보여 준다(결과를 주소로 남겨 뒤로 가기와 공유가 되게 한다).
 import * as data from "../data.js";
+import { figureSection } from "../figure/section.js";
 import { find, marks, parse } from "../laws/engine.js";
 import { translation, waitLabel } from "../laws/ready.js";
 import { band } from "../ui/band.js";
@@ -112,12 +113,14 @@ export async function render(main, arg) {
   const go = (text) => { location.hash = text.trim() ? `#laws-${encodeURIComponent(text.trim())}` : "#laws"; };
   const holder = h("div", { class: "stack" });
   fill(main,
-    band("규정 원문", "CBAM 규정과 이행·위임규정, EU 집행위원회의 가이던스와 등록부 안내서를 국문 번역과 함께 제공합니다. 검색어나 질문으로 조문을 찾을 수 있습니다.", groupTabs("laws")),
+    band("규정 원문", "CBAM 규정과 이행·위임규정, EU 집행위원회의 가이던스와 등록부 안내서를 국문 번역과 함께 제공합니다. 검색어나 질문으로 조문을 찾을 수 있습니다.", groupTabs("laws"), "laws"),
     acts.length ? null : empty("규정 본문을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."),
     h("form", { class: "law-search", role: "search", onsubmit: (event) => { event.preventDefault(); go(input.value); } }, [
       h("label", { class: "sr", for: "law-q", text: "전체 규정 검색" }), icon("search", 20), input, h("button", { class: "btn btn-main", type: "submit", text: "검색" })]),
     h("p", { class: "find-examples" }, EXAMPLES.map((text) => h("button", { type: "button", class: "chip", text, onclick: () => go(text) }))),
     holder,
+    // 찾은 결과를 보고 있지 않을 때에는 규정들의 관계부터 보인다
+    query ? null : figureSection("h-law-map", "법령의 구성", "overview.laws", { lead: "세부 규정은 CBAM 규정의 위임에 따라 제정됩니다. 규정을 선택하면 원문과 국문 번역으로 이동합니다." }),
     ...GROUPS.map((entry) => group(entry, acts)),
   );
   if (query) await results(holder, query);

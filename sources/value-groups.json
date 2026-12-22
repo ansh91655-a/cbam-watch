@@ -1,0 +1,22 @@
+{
+ "about": "기본값의 분포 그림(tools/publish/spread.py)이 품목을 묶는 단위입니다. from과 to는 CN 코드 앞자리의 범위이고, 이름의 괄호 안이 그 범위입니다. 제72류의 묶음은 통합품목분류표의 하위 분류(제1차 재료, 철·비합금강, 스테인리스강, 그 밖의 합금강)를 따릅니다.",
+ "groups": [
+  {"sector": "steel", "name": "소결광(2601 12 00)", "from": "2601", "to": "2601"},
+  {"sector": "steel", "name": "선철, 합금철 등(7201~7205)", "from": "7201", "to": "7205"},
+  {"sector": "steel", "name": "철·비합금강(7206~7217)", "from": "7206", "to": "7217"},
+  {"sector": "steel", "name": "스테인리스강(7218~7223)", "from": "7218", "to": "7223"},
+  {"sector": "steel", "name": "그 밖의 합금강(7224~7229)", "from": "7224", "to": "7229"},
+  {"sector": "steel", "name": "철강 제품(제73류)", "from": "7301", "to": "7326"},
+  {"sector": "aluminium", "name": "미가공 알루미늄(7601)", "from": "7601", "to": "7601"},
+  {"sector": "aluminium", "name": "분말과 플레이크(7603)", "from": "7603", "to": "7603"},
+  {"sector": "aluminium", "name": "봉, 프로파일, 선, 판, 박(7604~7607)", "from": "7604", "to": "7607"},
+  {"sector": "aluminium", "name": "관과 그 밖의 제품(7608~7616)", "from": "7608", "to": "7616"},
+  {"sector": "cement", "name": "시멘트 클링커(2523 10 00)", "from": "252310", "to": "252310"},
+  {"sector": "cement", "name": "시멘트(2523 21~2523 90)", "from": "252321", "to": "252390"},
+  {"sector": "fertilisers", "name": "질산(2808 00 00)", "from": "2808", "to": "2808"},
+  {"sector": "fertilisers", "name": "암모니아(2814)", "from": "2814", "to": "2814"},
+  {"sector": "fertilisers", "name": "질산칼륨(2834 21 00)", "from": "2834", "to": "2834"},
+  {"sector": "fertilisers", "name": "질소비료(3102)", "from": "3102", "to": "3102"},
+  {"sector": "fertilisers", "name": "복합비료 등(3105)", "from": "3105", "to": "3105"}
+ ]
+}

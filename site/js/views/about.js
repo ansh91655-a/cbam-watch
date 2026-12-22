@@ -1,6 +1,7 @@
 // 안내. 이 사이트에서 볼 수 있는 것과 이용할 때 알아 둘 점을 적는다. 문구는 이 파일 한 곳에서만 정한다.
 import * as data from "../data.js";
 import { GROUPS, screensOf } from "../nav/map.js";
+import { art } from "../ui/art.js";
 import { band } from "../ui/band.js";
 import { fill, h } from "../ui/dom.js";
 import { icon } from "../ui/icons.js";
@@ -33,7 +34,7 @@ const SECTIONS = [
 
 function guide(one) {
   return h("a", { class: "guide-card", href: one.href }, [
-    h("span", { class: "chipicon" }, icon(one.icon, 20)),
+    art(one.art, { className: "guide-art" }),
     h("span", { class: "guide-text" }, [h("strong", { text: one.title }), h("span", { text: one.detail })]),
   ]);
 }
@@ -59,7 +60,7 @@ export async function render(main) {
   const features = (await data.site()).features || {};
   const sections = features.subscribe ? [...SECTIONS.slice(0, 2), SUBSCRIBE, ...SECTIONS.slice(2)] : SECTIONS;
   fill(main,
-    band("이용 안내", "사이트 구성과 이용 시 유의 사항입니다.", groupTabs("about")),
+    band("이용 안내", "사이트 구성과 이용 시 유의 사항입니다.", groupTabs("about"), "about"),
     screens(),
     h("div", { class: "about-grid" }, sections.map(section)),
   );

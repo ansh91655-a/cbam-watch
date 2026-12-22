@@ -2,9 +2,11 @@
 // 판정은 js/cn/match.js가 하고, 품목 목록은 법령 원문에서 뽑은 data/cn.json이다. 문구는 이 파일에서 정한다.
 // 대상 품목이면 그 아래에 한 장 보기(views/cn/sheet.js)를 놓는다: 값, 비용의 어림, 일정, 근거 조문, 읽을 곳.
 import * as data from "../data.js";
+import { bookFigure } from "../figure/book.js";
 import { digits, verdict } from "../cn/match.js";
 import { GAS, SECTOR, spaced, STATE } from "../cn/names.js";
 import { adopted, proposalRule } from "../cn/stage.js";
+import { art } from "../ui/art.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h, pill, safeLink } from "../ui/dom.js";
 import { icon } from "../ui/icons.js";
@@ -129,7 +131,7 @@ function listing(book) {
     ...order.map((sector) => {
       const mine = book.current.filter((entry) => entry.sector === sector);
       return h("details", { class: "cn-sector" }, [
-        h("summary", {}, [h("span", { class: "chipicon" }, icon(SECTOR_ICON[sector] || "file", 18)), h("strong", { text: SECTOR[sector] || sector }), h("span", { class: "count", text: `${mine.length}개` })]),
+        h("summary", {}, [art(`sector-${SECTOR_ICON[sector] || "steel"}`, { className: "cn-sector-art" }), h("strong", { text: SECTOR[sector] || sector }), h("span", { class: "count", text: `${mine.length}개` })]),
         h("ul", { class: "cn-list" }, mine.map((entry) => h("li", {}, [
           h("a", { class: "cn-code", href: `#cn-${entry.codes[0]}`, text: entry.shown }),
           h("span", { lang: "en", text: entry.text }),
@@ -154,14 +156,15 @@ function notes() {
 export async function render(main, arg) {
   const [book, rules] = await Promise.all([data.cn(), data.regulations()]);
   const rule = proposalRule(rules);
-  const head = band("품목 코드 조회", "CN 코드를 입력하면 CBAM 대상 여부와 법령 근거를 확인할 수 있습니다.", groupTabs("cn"));
+  const head = band("품목 코드 조회", "CN 코드를 입력하면 CBAM 대상 여부와 법령 근거를 확인할 수 있습니다.", groupTabs("cn"), "cn");
   if (!book || !Array.isArray(book.current) || !book.current.length) {
     fill(main, head, empty("품목 목록을 준비하고 있습니다."));
     return;
   }
   const holder = h("div", { "aria-live": "polite" });
   const input = h("input", { id: "cn-q", type: "search", inputmode: "numeric", autocomplete: "off", placeholder: "예: 7208 또는 7318 15 00", value: arg ? spaced(digits(arg)) : "" });
-  const show = () => fill(holder, result(input.value, book, rule));
+  const hint = bookFigure("scope.goods-cn", { wide: true });   // 코드를 넣기 전에는 코드의 자리가 무엇을 뜻하는지부터 보인다
+  const show = () => { hint.hidden = digits(input.value).length >= 4; fill(holder, result(input.value, book, rule)); };
   input.addEventListener("input", show);
   const form = h("form", { class: "cn-form", role: "search", onsubmit: (event) => {
     event.preventDefault();
@@ -174,7 +177,7 @@ export async function render(main, arg) {
   const examples = h("p", { class: "cn-examples" }, [h("span", { text: "예시" }), ...EXAMPLES.map((code) => h("button", {
     type: "button", class: "pill", text: code, onclick: () => { input.value = code; history.replaceState(null, "", `#cn-${digits(code)}`); show(); },
   }))]);
-  fill(main, head, h("section", { class: "cn-box" }, [form, examples, holder]), notes(), listing(book),
+  fill(main, head, h("section", { class: "cn-box" }, [form, examples, holder]), hint, notes(), listing(book),
     h("p", { class: "count", text: `목록 기준일 ${book.asOf}. ${book.law.name}` }));
   show();
 }

@@ -1,5 +1,5 @@
 // 부문별 모아 보기. 부문 하나(철강, 알루미늄, 시멘트, 비료, 수소, 전력)에 관한 것을 한 화면에 모은다:
-// 대상 품목, 안내 문서, 기본값과 비용 추정, 다가오는 의무 일정, 소식, 모든 부문에 함께 적용되는 문서.
+// 생산공정과 전구물질, 대상 품목, 안내 문서, 기본값과 비용 추정, 다가오는 의무 일정, 소식, 모든 부문에 함께 적용되는 문서.
 // 주소는 #sector-<부문>이고, 부문을 주지 않으면 첫 부문을 보여 준다. 자료는 data/sectors.json(tools/publish/sectors.py)이다.
 // 수와 글은 모두 사이트의 다른 자료(품목 목록, 규정 원문의 목록, 비용 추정의 자료, 게시한 소식)에서 만든 것이다.
 // #sector-<부문>.values는 그 부문 품목마다의 기본값과 CBAM 벤치마크의 표를 보여 준다(views/sector/values.js).
@@ -14,6 +14,7 @@ import { groupTabs } from "../ui/tabs.js";
 import { commonSection, docsSection } from "./sector/docs.js";
 import { goodsSection } from "./sector/goods.js";
 import { calcSection, dutySection, newsSection } from "./sector/more.js";
+import { routesSection } from "./sector/routes.js";
 import { valuesView } from "./sector/values.js";
 
 const TITLE = "부문별 정보";
@@ -45,14 +46,14 @@ function facts(sector) {
 export async function render(main, arg) {
   const [key, page = ""] = String(arg || "").split(".");
   const showValues = page === "values";
-  const [book, duties, calc] = await Promise.all([data.sectors(), data.duties(), showValues ? data.calc() : null]);
+  const [book, duties, calc, routes] = await Promise.all([data.sectors(), data.duties(), showValues ? data.calc() : null, showValues ? [] : data.routes()]);
   const sector = book.sectors.find((one) => one.key === key) || book.sectors[0];
   if (!sector) {
     fill(main, band(TITLE, "", groupTabs("sector")), empty("부문별 자료를 불러오지 못했습니다."));
     return TITLE;
   }
   const head = [
-    band(`${sector.name} 부문`, `${sector.name} 부문의 CBAM 대상 품목, 안내 문서, 기본값, 의무 일정, 소식을 한곳에 모았습니다.`, groupTabs("sector")),
+    band(`${sector.name} 부문`, `${sector.name} 부문의 CBAM 대상 품목, 안내 문서, 기본값, 의무 일정, 소식을 한곳에 모았습니다.`, groupTabs("sector"), `sector-${sector.key}`),
     h("div", { class: "sector-head" }, [picker(book.sectors, sector.key, showValues ? "values" : ""), pages(sector, showValues ? "values" : "")]),
   ];
   if (showValues) {
@@ -61,6 +62,7 @@ export async function render(main, arg) {
   }
   fill(main, ...head,
     facts(sector),
+    routesSection(sector, routes.find((one) => one.sector === sector.key)),
     h("div", { class: "cols sector-cols" }, [
       h("div", { class: "sector-main" }, [docsSection(sector), newsSection(sector)]),
       h("div", { class: "sector-aside" }, [calcSection(sector), dutySection(duties.duties, today())]),

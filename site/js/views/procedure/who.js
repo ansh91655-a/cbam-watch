@@ -1,6 +1,7 @@
 // 입법 절차 화면의 '기관'. 기관마다 한 줄 정의와 CBAM 관련 최근 활동을 보여 주고, 하는 일과 그 근거는 접어 둔다(기관이 아홉 곳이라 모두 펼치면 화면이 아주 길어진다).
 import { activity, alsoCalled } from "../../procedure/model.js";
 import { cites } from "../../procedure/parts.js";
+import { art } from "../../ui/art.js";
 import { h, unsplit } from "../../ui/dom.js";
 import { koreanDate } from "../../ui/format.js";
 
@@ -20,9 +21,12 @@ function seen(book, rules, one) {
 
 function card(book, rules, one) {
   return h("article", { class: "who-card", id: `pr-who-${one.key}`, tabindex: "-1", "data-who": one.key }, [
-    h("header", {}, [
-      h("h3", { text: one.name }),
-      h("p", { class: "who-en" }, [h("span", { lang: "en", text: one.en }), one.aka ? h("span", { text: alsoCalled(one.aka) }) : null]),
+    h("header", { class: "who-head" }, [
+      art(`spot-${one.key}`, { className: "who-art" }),
+      h("div", {}, [
+        h("h3", { text: one.name }),
+        h("p", { class: "who-en" }, [h("span", { lang: "en", text: one.en }), one.aka ? h("span", { text: alsoCalled(one.aka) }) : null]),
+      ]),
     ]),
     h("p", { class: "who-role", text: one.role }),
     seen(book, rules, one),

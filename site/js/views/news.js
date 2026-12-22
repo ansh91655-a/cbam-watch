@@ -149,7 +149,7 @@ export async function render(main, arg) {
   const about = onNotices ? NOTICE_ABOUT : (onRecent ? `최근 ${RECENT_DAYS}일 동안의 소식을 최신순으로 표시합니다. 기간을 '전체'로 변경하면 2025년 1월 이후 소식을 모두 확인할 수 있습니다.`
     : (picked ? topicAbout(picked) : "2025년 1월 이후의 CBAM 소식을 주제별로 정리했습니다. 제목을 선택하면 국문 요약과 원문 링크를 확인할 수 있습니다."));
   fill(main,
-    band(title, about),
+    band(title, about, null, "news"),
     h("div", { class: "with-side" }, [h("aside", { class: "side" }, side), h("div", { class: "stack-l" }, [filters, body, more])]),
   );
   draw();

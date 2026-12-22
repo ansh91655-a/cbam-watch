@@ -11,7 +11,7 @@ from tools.check import term_check
 from tools.common.jsonio import read_json, today, write_json
 from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
-from tools.publish import calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, regulations, rule_steps, sectors, source_names, thumbs
+from tools.publish import calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, regulations, routes, rule_steps, sectors, source_names, spread, thumbs
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
 LIST_KEY = {"items": "items", "events": "events", "digests": "digests", "terms": "terms", "topics": "topics", "prices": "prices"}
@@ -105,6 +105,10 @@ def main(argv):
     if not calc.blocking(calc_found):
         (data_out / "calc.json").write_text(calc.dump(calc.public(terms, goods)), encoding="utf-8")
         counts["calc"] = len(goods["goods"])
+        # 기본값의 분포(해설서와 부문별 정보의 그림이 쓴다). 위의 자료에서 부문과 품목 묶음마다 모은다
+        spread_body, spread_problems = spread.load()
+        problems += spread_problems
+        write_json(data_out / "spread.json", spread_body)
 
     codes = read_json("data/cn.json", None)  # 품목 코드 조회의 목록(법령 원문에서 뽑은 것)
     if codes is None or not codes.get("current"):
@@ -146,6 +150,16 @@ def main(argv):
     # 부문별 모아 보기: 부문마다 대상 품목, 안내 문서, 기본값·벤치마크, 소식을 모은다(무엇을 모을지는 sources/sectors.json)
     counts["sectors"], sector_problems = sectors.write(data_out, bodies["items"]["items"])
     problems += [f"부문별 모아 보기: {where}: {what}" for where, what in sector_problems]
+    # 부문별 생산공정: 공정도와 공정마다의 산정 범위. 꼴이 깨졌으면 멈추고, 근거로 적은 대목이 원문과 달라진 것은 알리기만 한다
+    routes_book = read_json(routes.SOURCE, None)
+    routes_found = routes.problems(routes_book, term_check.load(), data_out / "laws")
+    problems += [f"생산공정: {where}: {what}" for where, what in handbook.blocking(routes_found)]
+    for where, what in routes_found:
+        if what.startswith(handbook.DRIFT):
+            print(f"알림: 생산공정: {where}: {what}")
+    if not handbook.blocking(routes_found):
+        write_json(data_out / "routes.json", routes.public(routes_book, handbook.known_laws(read_json(data_out / "laws" / "index.json", None))))
+        counts["routes"] = len(routes_book["sectors"])
     # 글 속 용어 풀이: 소식, 규제, 해설서의 글에서 표시할 용어와 풀이(해설서가 풀이한 용어, 입법 절차의 용어, 용어집의 약어. 무엇을 빼는지는 sources/gloss.json)
     counts["gloss"], gloss_problems = gloss.write(data_out, bodies["terms"], read_json(data_out / "handbook.json", {}), rules, bodies["items"]["items"], guide_terms)
     problems += [f"글 속 용어 풀이: {where}: {what}" for where, what in gloss_problems]

@@ -178,7 +178,7 @@ export async function render(main, arg) {
   const go = (text) => { if (!visit(target(text))) window.scrollTo(0, 0); };
   const out = h("div", { class: "search-out" });
   fill(main,
-    band("검색", "소식, 규제, 해설서, 규정 원문, 용어집, 일정, 품목 코드, 문서 자료실을 통합 검색합니다."),
+    band("검색", "소식, 규제, 해설서, 규정 원문, 용어집, 일정, 품목 코드, 문서 자료실을 통합 검색합니다.", null, "terms"),
     h("form", { class: "law-search", role: "search", "aria-label": "통합 검색", onsubmit: (event) => { event.preventDefault(); go(input.value); } }, [
       h("label", { class: "sr", for: "search-q", text: "검색어" }), icon("search", 20), input, h("button", { class: "btn btn-main", type: "submit", text: "검색" })]),
     out,

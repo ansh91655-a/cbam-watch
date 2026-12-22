@@ -1,8 +1,9 @@
-// 해설서의 장 하나: 옆에 이 장의 절과 다른 장의 목록, 가운데에 절들, 맨 아래에 앞 장과 다음 장.
+// 해설서의 장 하나: 옆에 이 장의 절과 다른 장의 목록, 가운데에 핵심 정리(points.js)와 절들, 맨 아래에 앞 장과 다음 장.
 import { rename } from "../../router.js";
 import { h } from "../../ui/dom.js";
 import { icon } from "../../ui/icons.js";
 import { notice } from "./contents.js";
+import { keyPoints } from "./points.js";
 import { sectionNode } from "./section.js";
 
 const FLASH_MS = 1800;
@@ -62,6 +63,7 @@ export function chapterPage(book, at) {
     sideList(book, at),
     h("div", { class: "stack-l hb-body" }, [
       notice(book),
+      keyPoints(chapter, jump),
       ...chapter.sections.map((section) => sectionNode(chapter.id, section, false, chapter.scope)),
       pager(book, at),
     ]),

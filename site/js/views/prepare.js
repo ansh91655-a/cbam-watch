@@ -3,6 +3,7 @@
 // 주소: #prepare(첫 역할), #prepare-<역할>, #prepare-<역할>.<항목>(그 항목으로 옮겨 가 잠깐 표시한다).
 // '확인함' 표시는 이 브라우저에만 남는다(js/prepare/done.js. 저장소를 쓸 수 없으면 화면을 떠날 때까지만 기억한다). 항목 한 줄은 views/prepare/item.js, 다가오는 날짜는 views/prepare/soon.js가 그린다.
 import * as data from "../data.js";
+import { bookFigure } from "../figure/book.js";
 import { cleared, keeper, pruned, toggled } from "../prepare/done.js";
 import { hrefOf, itemsOf, placeOf, progress, resolve, upcoming } from "../prepare/plan.js";
 import { rename } from "../router.js";
@@ -14,6 +15,8 @@ import { groupTabs } from "../ui/tabs.js";
 import { itemRow } from "./prepare/item.js";
 import { soon } from "./prepare/soon.js";
 
+// 역할마다 맨 위에 놓는 그림: 해설서의 "장.절"(js/figure/book.js)
+const FIGURES = { declarant: "overview.flow", operator: "roles.operators", verifier: "verification.process", uk: "uk.overview" };
 const TITLE = "역할별 준비 목록";
 const FLASH_MS = 2200;
 
@@ -91,12 +94,13 @@ export async function render(main, arg) {
   state.tabIndex = -1;
 
   fill(main,
-    band(TITLE, book.lead || "", groupTabs("prepare")),
+    band(TITLE, book.lead || "", groupTabs("prepare"), "prepare"),
     h("nav", { class: "chips prep-roles", "aria-label": "역할 선택" }, roles.map((one) =>
       h("a", { class: "chip", href: hrefOf(roles, one.key), "aria-current": one.key === role.key ? "true" : null }, [
         h("span", { text: one.name }), h("span", { class: "n", text: itemsOf(one).length }),
       ]))),
     role.about ? h("p", { class: "prep-about", text: role.about }) : null,
+    FIGURES[role.key] ? bookFigure(FIGURES[role.key], { wide: true }) : null,
     soon(upcoming(rows, now), reach, (id) => hrefOf(roles, role.key, id)),
     h("div", { class: "prep-bar" }, [
       h("div", { class: "prep-state" }, [state, clear]),

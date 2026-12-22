@@ -4,6 +4,7 @@
 // 수입 연도와 인증서 가격의 칸은 calc/price.js, 실제 배출량으로 신고할 때의 칸은 calc/actual.js와 calc/precursors.js, 탄소가격 차감의 칸은 calc/carbon.js,
 // 여러 품목을 모아 보는 목록은 calc/basket.js, 넣은 값과 담아 둔 추정을 남겨 두는 일은 calc/memory.js가 한다.
 import * as data from "../data.js";
+import { bookFigure } from "../figure/book.js";
 import { unpack } from "../calc/compute.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h } from "../ui/dom.js";
@@ -23,7 +24,7 @@ const MODES = [["default", "기본값으로 신고"], ["actual", "실제배출�
 
 export async function render(main, arg) {
   const [raw, factorBook, prices] = await Promise.all([data.calc(), data.factor(), data.prices()]);
-  const head = band("인증서 비용 추정", "품목과 수입 물량을 입력하면 제출할 CBAM 인증서 수와 비용을 추정합니다. 실제배출량, 전구물질, 제3국에서 지불한 탄소가격도 반영할 수 있습니다.", groupTabs("calc"));
+  const head = band("인증서 비용 추정", "품목과 수입 물량을 입력하면 제출할 CBAM 인증서 수와 비용을 추정합니다. 실제배출량, 전구물질, 제3국에서 지불한 탄소가격도 반영할 수 있습니다.", groupTabs("calc"), "calc");
   if (!raw || !Array.isArray(raw.goods) || !raw.goods.length || !factorBook.paths.length) {
     fill(main, head, empty("추정에 필요한 자료를 준비하고 있습니다."));
     return;
@@ -75,11 +76,13 @@ export async function render(main, arg) {
     });
   }
 
+  const structure = bookFigure("certificates.sum", { wide: true, more: "해설서에서 자세히 보기" });   // 결과가 나오기 전에 보이는 그림: 인증서 수를 이루는 값
+
   function show() {
     remember(state, basket);
     if (!state.good) {
       said.textContent = "";
-      fill(out, empty("품목을 선택하면 추정 결과가 표시됩니다."), basket.length ? basketView(false) : null);
+      fill(out, empty("품목을 선택하면 추정 결과가 표시됩니다."), structure, basket.length ? basketView(false) : null);
       return;
     }
     const found = result(book, path(), state);

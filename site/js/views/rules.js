@@ -21,6 +21,7 @@ import { analysis } from "./rules/analysis.js";
 import { figure } from "./rules/figure.js";
 import { recentBlock, recentPage } from "./rules/recent.js";
 import { sideNav } from "./rules/side.js";
+import { stageBoard } from "./rules/stageboard.js";
 import { stepLine, steps } from "./rules/steps.js";
 import { tool } from "./rules/tool.js";
 
@@ -130,7 +131,7 @@ function detail(main, rule, group, items, drawing, acts, read, book) {
     return node ? h("li", {}, node) : null;
   });
   fill(main,
-    band(rule.name, rule.official, groupTabs("rules")),
+    band(rule.name, rule.official, groupTabs("rules"), "rules"),
     h("div", { class: "rule-page" }, [h("div", { class: "stack-l rule-detail", "data-reading": "" }, [  // 긴 글 화면: 머리글에 읽는 자리 표시가 보인다(ui/scrollcue.js)
       h("p", { class: "crumbs" }, [h("a", { href: "#rules", text: "규제" }), h("span", { text: "›" }), h("a", { href: `#rules-${group.code}`, text: group.name })]),
       h("section", { class: "rule-now", "data-tone": rule.tone || "progress", "aria-labelledby": "h-now" }, [
@@ -183,7 +184,7 @@ export async function render(main, arg) {
   const recent = changes(rules, today(), sideDays).length;   // 거기에 적는 건수
   if (days) {
     fill(main,
-      band("규제: 최근 변경 사항", `규제 ${rules.length}건의 연혁 중 최근 ${days}일의 변경 사항을 날짜순으로 정리했습니다.`, groupTabs("rules")),
+      band("규제: 최근 변경 사항", `규제 ${rules.length}건의 연혁 중 최근 ${days}일의 변경 사항을 날짜순으로 정리했습니다.`, groupTabs("rules"), "rules"),
       h("div", { class: "with-side" }, [h("aside", { class: "side" }, sideNav(rules, groups, RECENT, recent, sideDays)), h("div", { class: "stack-l" }, recentPage(rules, days))]),
     );
     return "규제: 최근 변경 사항";
@@ -202,11 +203,12 @@ export async function render(main, arg) {
     ]))),
   ]) : null;
   fill(main,
-    band(picked ? `규제: ${shown[0].name}` : "규제", picked ? shown[0].about : `규제별 현재 단계와 다음 절차를 정리했습니다. ${koreanDate(body.asOf)} 기준입니다.`, groupTabs("rules")),
+    band(picked ? `규제: ${shown[0].name}` : "규제", picked ? shown[0].about : `규제별 현재 단계와 다음 절차를 정리했습니다. ${koreanDate(body.asOf)} 기준입니다.`, groupTabs("rules"), "rules"),
     h("div", { class: "with-side" }, [
       h("aside", { class: "side" }, side),
       h("div", { class: "stack-l" }, [
         picked ? null : h("div", { class: "rule-heads" }, [soon, recentBlock(rules)]),
+        picked ? null : stageBoard(rules),
         ...shown.map((group) => h("section", { class: "stack", "aria-labelledby": `h-g-${group.code}` }, [
           h("div", { class: "sec-head" }, [h("h2", { id: `h-g-${group.code}`, text: group.name }), h("span", { class: "count", text: `${rules.filter((rule) => rule.group === group.code).length}건` })]),
           picked ? null : h("p", { class: "sec-lead", text: group.about }),

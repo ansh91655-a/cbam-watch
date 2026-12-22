@@ -120,7 +120,7 @@ html[data-theme="midnight"] .an-stale { color: var(--accent); }
 .rule-soon ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .rule-soon li { display: grid; gap: 2px 14px; grid-template-columns: minmax(0, 1fr); font-size: var(--fs-s); color: var(--on-feat-2); }
 @media (min-width: 720px) { .rule-soon li { grid-template-columns: 150px minmax(0, 240px) minmax(0, 1fr); align-items: baseline; } }
-.rule-soon time { color: var(--on-deep-link); font-weight: 700; font-variant-numeric: tabular-nums; }
+.rule-soon time { color: var(--on-feat-link); font-weight: 700; font-variant-numeric: tabular-nums; }
 .rule-soon a { color: var(--on-feat); font-weight: 700; }
 
 /* 규제 전체 화면의 머리: 곧 움직일 규제와 최근에 달라진 것을 나란히 둔다(좁으면 위아래로) */

@@ -117,6 +117,7 @@ html[data-theme="midnight"] .sector-remark { background: var(--surface-2); color
 .sv-detail th[scope="row"] { background: none; font-size: var(--fs-s); color: var(--ink); white-space: normal; }
 .sv-detail tbody tr:last-child th { border-bottom: 0; }
 .sv-detail th[scope="row"] .pill { margin-left: 8px; }
+.sv > .fig { max-width: none; }
 .sv-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
 .sv-pager { display: flex; flex-wrap: wrap; gap: 8px; }
 .sv-notes { display: grid; gap: 6px; max-width: 78em; font-size: var(--fs-s); color: var(--ink-3); }
@@ -134,4 +135,21 @@ html[data-theme="midnight"] .sector-remark { background: var(--surface-2); color
   .sv-table tr.sv-extra > td { font-size: inherit; font-weight: 400; }
   .sv-detail { padding: 14px 14px 16px; }
   .sv-table td.sv-open::before { display: none; }
+}
+
+/* 생산공정과 전구물질(js/views/sector/routes.js): 공정도와 공정별 산정 범위의 표 */
+.route { display: grid; gap: 14px; }
+.route .fig { max-width: none; }
+.route-lead { max-width: 92ch; line-height: 1.75; }
+.route h3 { margin-top: 6px; font-size: 1.05rem; }
+.route .table-wrap { box-shadow: none; }
+.route tbody th { min-width: 8em; background: none; font-size: inherit; font-weight: 700; color: var(--ink); text-align: left; white-space: normal; }
+.route td[data-col="cn"] { min-width: 8.5em; font-variant-numeric: tabular-nums; }
+.route td[data-col="route"], .route td[data-col="from"] { min-width: 9em; }
+.route-out { display: block; margin-top: 4px; color: var(--ink-2); font-weight: 600; }
+.route-notes { display: grid; gap: 5px; margin: 0; padding-left: 20px; list-style: disc; font-size: var(--fs-s); line-height: 1.65; color: var(--ink-2); }
+@media (max-width: 640px) {
+  .route tbody th { grid-column: 1 / -1; padding: 0; border: 0; font-size: 1.02rem; }
+  .route td[data-col="cn"], .route td[data-col="count"] { grid-column: 1 / -1; }
+  .route td[data-none] { display: none; }
 }

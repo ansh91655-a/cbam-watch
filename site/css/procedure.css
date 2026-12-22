@@ -129,6 +129,8 @@ a.who-chip:hover { text-decoration: underline; }
 .who-card { display: grid; gap: 12px; align-content: start; padding: var(--card-pad); border: 1px solid var(--pane-line); border-top: 3px solid var(--who, var(--ink-3)); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); scroll-margin-top: 92px; }
 .who-card:focus { outline: none; }
 .who-card[data-flash="true"] { box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-1); }
+.who-head { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 14px; }
+.who-art { width: 84px; height: 80px; }
 .who-card h3 { font-size: 1.15rem; letter-spacing: -0.02em; }
 .who-en { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 0.8rem; color: var(--ink-3); }
 .who-role { font-weight: 600; color: var(--ink); max-width: 60ch; }
@@ -182,10 +184,12 @@ a.who-chip:hover { text-decoration: underline; }
 
 /* 기관별 줄 그림: 기관마다 세로줄 하나, 단계는 그 일을 하는 기관의 줄에 놓인다 */
 .lanes { display: grid; grid-template-columns: repeat(var(--lanes, 3), minmax(0, 1fr)); gap: 8px 10px; padding: 14px; border-radius: var(--radius); background: var(--surface-2); }
-.lane-head { grid-row: 1; padding: 4px 6px; border-bottom: 3px solid var(--who, var(--ink-3)); font-size: 0.8rem; font-weight: 700; text-align: center; color: var(--ink); overflow-wrap: anywhere; }
+.lane-head { grid-row: 1; display: grid; justify-items: center; align-content: end; padding: 4px 6px; border-bottom: 3px solid var(--who, var(--ink-3)); font-size: 0.8rem; font-weight: 700; text-align: center; color: var(--ink); overflow-wrap: anywhere; }
+.lane-art { width: 74px; height: 70px; }
 .lane-line { justify-self: center; width: 2px; background: color-mix(in srgb, var(--brand-bright) 22%, var(--line)); }
 .lane-cell { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 6px; align-self: stretch; padding: 7px 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 0.78rem; font-weight: 600; line-height: 1.35; color: var(--ink); overflow-wrap: anywhere; }
 .lane-cell[data-wide="true"] { justify-content: center; background: color-mix(in srgb, var(--brand-bright) 7%, var(--surface)); }
 .lane-cell[data-optional="true"] { border-style: dashed; color: var(--ink-2); font-weight: 500; }
 .lane-n { flex: none; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--brand); color: var(--on-brand); font-size: 0.7rem; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
-@media (max-width: 480px) { .lanes { gap: 6px; padding: 10px 8px; } .lane-cell { padding: 6px; font-size: 0.72rem; } .lane-head { font-size: 0.72rem; } }
+@media (max-width: 480px) { .lanes { gap: 6px; padding: 10px 8px; } .lane-cell { padding: 6px; font-size: 0.72rem; } .lane-head { font-size: 0.72rem; } .lane-art { width: 56px; height: 53px; } .lane-cell:not([data-wide]) { flex-direction: column; gap: 3px; } }
+@media (max-width: 699px) { .kind-fig { display: none; } }

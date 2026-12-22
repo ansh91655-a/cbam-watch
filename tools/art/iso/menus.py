@@ -1,0 +1,166 @@
+"""메뉴의 머리에 놓는 삽화. 이름은 화면의 이름과 같다. 해설서의 장이나 부문에 알맞은 그림이 있으면 그것을 함께 쓴다(js/ui/art.js의 표)."""
+from tools.art.iso import parts as p
+from tools.art.iso.engine import Canvas, Lift
+
+
+def news():
+    """소식판과 접은 신문."""
+    c = Canvas()
+    p.island(c, 156, 120, r=20)
+    p.shade(c, 20, 26, 76, 4)
+    c.box(20, 24, 0, 80, 3, 68, "w")
+    c.left(20, 27, 58, 80, 10, "b2")
+    c.left(26, 27, 28, 32, 24, "s1")
+    c.poly([(26, 27, 28), (38, 27, 42), (46, 27, 34), (52, 27, 40), (58, 27, 32), (58, 27, 28)], "b1")
+    p.ring(c, "left", (34, 27, 46), 0, 0, 0, 3, "y2")
+    for row in range(5):
+        c.left(63, 27, 46 - row * 5, 31 if row != 4 else 18, 2.2, "g2")
+    for row in range(3):
+        c.left(26, 27, 20 - row * 5, 68 if row != 2 else 44, 2.2, "g2")
+    for at in range(4):
+        c.box(94 + at % 2, 58, at * 3.4, 46, 40, 2.8, "w")
+    c.flat(99, 63, 13, 36, 6, "n2")
+    c.flat(99, 73, 13, 16, 18, "s2")
+    for row in range(4):
+        c.flat(118, 73 + row * 5, 13, 17, 2, "g2")
+    p.pin(c, 48, 84)
+    return c
+
+
+def rules():
+    """양팔저울과 법령집, 도장이 찍힌 문서."""
+    c = Canvas()
+    p.island(c, 160, 122, r=20)
+    p.paper(c, 18, 22, 0, 46, 62, lines=6, seal="y2")
+    p.balance(c, 108, 50, 0, 66, 28)
+    p.books(c, 24, 68, 0, ("b", "y"), 44, 32, 9)
+    return c
+
+
+def procedure():
+    """의회와 기관 사이를 오가는 문서의 길."""
+    c = Canvas()
+    p.island(c, 178, 130, r=20)
+    p.columns(c, 20, 18, 58, 38, 28, n=5)
+    p.columns(c, 122, 20, 40, 32, 22, n=4, roof="n")
+    points = [(30, 98), (66, 98), (102, 98), (138, 98)]
+    c.line([(x, y, .4) for x, y in points], "path")
+    for at, (x, y) in enumerate(points):
+        c.cyl(x, y, 0, 8, 4, "y" if at == 3 else "b")
+    p.paper(c, 24, 97, 4, 13, 17, lines=3)
+    p.flag(c, 138, 98, 4, 30)
+    return c
+
+
+def laws():
+    """펼친 법령집과 책 더미."""
+    c = Canvas()
+    p.island(c, 172, 128, r=20)
+    p.books(c, 18, 16, 0, ("n", "b", "y", "w"), 50, 34, 10)
+    top = p.openbook(c, 44, 60, 0, 104, 56)
+    p.magnifier(c, 128, 76, 34, 15)
+    return c
+
+
+def docs():
+    """서류함과 꺼내 놓은 문서."""
+    c = Canvas()
+    p.island(c, 156, 124, r=20)
+    p.cabinet(c, 20, 18, 0, 46, 32, 72, 3, 1)
+    p.cabinet(c, 70, 18, 0, 46, 32, 72, 3, 2)
+    p.stack(c, 96, 78, 0, 30, 36, 5, mark="y2")
+    p.paper(c, 126, 40, 0, 24, 32, lines=4)
+    return c
+
+
+def cn():
+    """부호가 붙은 상자와 돋보기."""
+    c = Canvas()
+    p.island(c, 156, 124, r=20)
+    p.carton(c, 66, 18, 0, 46, 40, 34)
+    p.carton(c, 24, 40, 0, 66, 54, 48)
+    p.magnifier(c, 92, 98, 34, 18)
+    p.container(c, 120, 62, 0, "b", 30, axis="y")
+    return c
+
+
+def calc():
+    """계산기와 인증서, 동전."""
+    c = Canvas()
+    p.island(c, 156, 124, r=20)
+    p.paper(c, 20, 18, 0, 44, 58, lines=6, seal="y2")
+    p.calculator(c, 66, 34, 0, 52, 76)
+    p.coin(c, 36, 78, 0, 13, 5)
+    p.coin(c, 134, 46, 0, 12, 3)
+    return c
+
+
+def prepare():
+    """할 일을 짚어 가는 목록과 달력."""
+    c = Canvas()
+    p.island(c, 160, 122, r=20)
+    c.box(20, 24, 0, 58, 3.4, 78, "b")
+    c.left(24, 27.4, 4, 50, 68, "w1")
+    c.box(38, 26, 73, 22, 4, 8, "y")
+    for row in range(4):
+        z = 56 - row * 15
+        c.left(29, 27.6, z, 9, 9, "e2" if row < 3 else "k3")
+        if row < 3:
+            p.glyph(c, "tickw", lambda u, v, z=z: (33.5 + u * 3.2, 27.7, z + 4.5 + v * 3.2))
+        c.left(43, 27.6, z + 5, 26, 2.6, "g3")
+        c.left(43, 27.6, z + .6, 18, 2.2, "g2")
+    p.calendar(c, 92, 44, 0, 50, 42, mark=(2, 1), color="n")
+    points = [(30, 92), (64, 92), (98, 92)]
+    c.line([(x, y, .4) for x, y in points], "path")
+    for at, (x, y) in enumerate(points):
+        c.cyl(x, y, 0, 7, 3.4, "y" if at == 2 else "b")
+    p.flag(c, 98, 92, 3.4, 26)
+    return c
+
+
+def terms():
+    """펼친 사전과 돋보기."""
+    c = Canvas()
+    p.island(c, 160, 124, r=20)
+    p.openbook(c, 20, 24, 0, 118, 76)
+    p.magnifier(c, 104, 68, 36, 19)
+    return c
+
+
+def about():
+    """갈림길의 표지판과 지도."""
+    c = Canvas()
+    p.island(c, 150, 124, r=20)
+    c.box(20, 52, 0, 100, 58, 2.4, "w")
+    c.flat(24, 56, 2.4, 30, 50, "e1")
+    c.flat(56, 56, 2.4, 28, 50, "t1")
+    c.flat(86, 56, 2.4, 30, 50, "k3")
+    c.line([(30, 96, 2.8), (50, 80, 2.8), (72, 88, 2.8), (102, 68, 2.8)], "path navy")
+    p.pin(c, 102, 68, 2.4)
+    p.signpost(c, 66, 30, 0, 80)
+    p.tree(c, 126, 28, 1)
+    p.tree(c, 24, 26, .85)
+    return c
+
+
+def handbook():
+    """펼친 책 위에 선 공장과 배, 관문."""
+    c = Canvas()
+    p.island(c, 206, 140, r=22)
+    top = p.openbook(c, 14, 16, 0, 176, 104, text=False)
+    c.poly([(78, 16, top + .1), (128, 16, top + .1), (128, 120, top + .1), (78, 120, top + .1)], "t1")
+    for x, y in ((84, 30), (108, 36), (90, 108), (112, 100)):
+        c.line([(x, y, top + .3), (x + 12, y, top + .3)], "wave")
+    up = Lift(c, top)
+    p.chimney(up, 28, 30, 0, 44, 5)
+    p.smoke(up, 28, 30, 44, .8)
+    p.factory(up, 24, 46, 40, 32, 18, n=2)
+    p.ship(up, 74, 52, 62, load=("b", "y", "w"))
+    p.columns(up, 146, 34, 32, 28, 18, n=4)
+    p.pin(up, 164, 88)
+    p.tree(up, 36, 104, .7)
+    return c
+
+
+SCENES = {"news": news, "rules": rules, "procedure": procedure, "laws": laws, "docs": docs, "cn": cn, "calc": calc, "prepare": prepare,
+          "terms": terms, "about": about, "handbook": handbook}

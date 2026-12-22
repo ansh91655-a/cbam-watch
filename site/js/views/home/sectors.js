@@ -1,5 +1,6 @@
 // 부문별 보기로 가는 칸. 부문마다 그림이 있는 칸을 짙은 띠에 놓는다.
 // 누르면 그 부문의 대상 품목, 가이던스, 기본값, 소식을 모은 화면(#sector-<부문>)으로 간다. 가이던스의 원문과 국문은 그 화면에서 연다.
+import { art } from "../../ui/art.js";
 import { h } from "../../ui/dom.js";
 import { icon } from "../../ui/icons.js";
 
@@ -8,7 +9,7 @@ const SECTORS = [["steel", "철강", "5d"], ["aluminium", "알루미늄", "5e"],
 
 function tile([key, name, no]) {
   return h("a", { class: "sector", "data-sector": key, href: `#sector-${key}`, title: `${name} 부문의 대상 품목, 가이던스, 기본값, 소식 보기` }, [
-    h("span", { class: "sector-art", "aria-hidden": "true" }, icon(key, 92)),
+    h("span", { class: "sector-art", "aria-hidden": "true" }, art(`sector-${key}`, { dark: true })),
     h("span", { class: "sector-body" }, [
       h("span", { class: "tile-name", text: name }),
       h("span", { class: "tile-sub", text: `대상 품목, 가이던스 ${no}, 소식` }),

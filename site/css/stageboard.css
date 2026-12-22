@@ -1,0 +1,34 @@
+/* 규제 화면의 '단계별 현황'(js/views/rules/stageboard.js). 단계의 색은 rules.css의 [data-tone]이 정한다. */
+.stages { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.stage-box { position: relative; display: grid; gap: 10px; align-content: start; min-width: 0; padding: 14px 18px 12px; border: 1px solid var(--pane-line); border-top: 3px solid var(--rule-tone, var(--brand-bright)); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+.stage-head { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.stage-art { width: 62px; height: 60px; }
+.stage-head h3 { font-size: 1.06rem; letter-spacing: -0.02em; line-height: 1.4; }
+.stage-head p { font-size: 0.8rem; line-height: 1.5; color: var(--ink-3); }
+.stage-count { align-self: center; font-size: 0.86rem; color: var(--ink-2); white-space: nowrap; }
+.stage-count b { margin-right: 2px; font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: color-mix(in srgb, var(--rule-tone, var(--brand)) 80%, var(--ink)); font-variant-numeric: tabular-nums; }
+.stage-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.stage-list li { border-top: 1px solid var(--line-2); }
+.stage-list a { display: grid; gap: 1px; height: 100%; align-content: start; padding: 8px 0 9px; color: var(--ink); text-decoration: none; }
+.stage-list strong { font-size: 0.94rem; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; }
+.stage-list a > span { font-size: 0.8rem; line-height: 1.5; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.stage-list a:hover strong { color: var(--link); text-decoration: underline; }
+/* 좁은 화면의 접는 칸 */
+details.stage-box > summary { cursor: pointer; list-style: none; }
+details.stage-box > summary::-webkit-details-marker { display: none; }
+details.stage-box .stage-count::after { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 2px 4px 9px; border: solid var(--ink-3); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s; }
+details.stage-box[open] .stage-count::after { transform: translateY(4px) rotate(225deg); }
+@media (min-width: 760px) {
+  .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage-box[data-tone="live"] { grid-column: 1 / -1; }
+  .stage-box[data-tone="live"] .stage-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1180px) {
+  .stages { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .stage-box[data-tone="progress"] { grid-column: span 7; }
+  .stage-box[data-tone="progress"] .stage-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage-box[data-tone="adopted"] { grid-column: span 5; }
+  .stage-box[data-tone="dispute"], .stage-box[data-tone="ended"] { grid-column: span 6; }
+  /* 채택 전에서 채택으로 이어지는 화살표 */
+  .stage-box[data-tone="progress"] + .stage-box[data-tone="adopted"]::before { content: ""; position: absolute; z-index: 1; top: 38px; left: -14px; width: 9px; height: 9px; border: solid var(--ink-3); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+}

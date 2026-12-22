@@ -3,6 +3,7 @@
 import { tonnes, percent } from "../../calc/numbers.js";
 import { spaced } from "../../cn/names.js";
 import { markedUp, splitByPeriod } from "../../cn/sheet.js";
+import { figureNode } from "../../figure/figure.js";
 import { markupText } from "../../sector/facts.js";
 import { csv, filterRows, PAGE, routeRows, summary, valueRows } from "../../sector/values.js";
 import { h, pill, table } from "../../ui/dom.js";
@@ -93,6 +94,12 @@ function unpriced(sector) {
   ]);
 }
 
+// 품목군마다 기본값이 어디에 모여 있는지의 그림. 품목이 하나뿐인 부문에는 두지 않는다.
+const distribution = (sector, goods) => (goods > 1 ? figureNode({
+  kind: "spread", origin: "kr", sector: sector.key, title: `${sector.name} 품목군별 기본값의 분포`,
+  note: "점 하나가 품목 하나이며 세로선은 중앙값입니다. 대한민국의 총배출 기본값(마크업을 더하기 전)이고, 대한민국 값이 없는 품목은 포함하지 않았습니다.",
+}, "sector-spread") : null);
+
 // book은 비용 추정의 자료를 편 것(js/calc/compute.js의 unpack), sector는 부문별 자료의 한 부문
 export function valuesView(book, sector) {
   const all = valueRows(book, sector.key);
@@ -147,6 +154,7 @@ export function valuesView(book, sector) {
       h("div", {}, [h("dt", { text: "벤치마크의 생산 연도" }), h("dd", { text: spans.join(", ") })]),
       h("div", {}, [h("dt", { text: "생산경로가 구분되는 품목" }), h("dd", { text: facts.routed ? `${count(facts.routed)}개` : "없음" })]),
     ]),
+    distribution(sector, facts.goods),
     h("div", { class: "sv-tools" }, [
       h("label", { class: "field sv-find", for: "sv-find" }, [h("span", { text: "표 내 검색" }), find]),
       tally,

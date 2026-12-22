@@ -1,14 +1,15 @@
 // 첫 화면의 길잡이. 처음 온 사람이 무엇부터 보면 되는지를 네 갈래로 알려 주고, 모든 화면을 펼쳐 보는 '전체 메뉴'로 잇는다.
 // '접기'를 누르면 이 브라우저에서는 다시 보이지 않는다(브라우저의 저장소에 적어 둔다. 적지 못하는 환경에서는 그때만 접힌다).
+import { art } from "../../ui/art.js";
 import { h } from "../../ui/dom.js";
 import { icon } from "../../ui/icons.js";
 
 const KEY = "cbam.start.closed";
 const WAYS = [
-  { href: "#handbook", icon: "guide", title: "CBAM 제도 이해", text: "해설서에서 제도의 구조와 절차를 확인합니다." },
-  { href: "#cn", icon: "search", title: "대상 품목 확인", text: "CN 코드로 대상 여부와 근거를 조회합니다." },
-  { href: "#calc", icon: "emissions", title: "인증서 비용 추정", text: "품목과 물량으로 인증서 수와 비용을 추정합니다." },
-  { href: "#prepare", icon: "checklist", title: "역할별 할 일과 기한", text: "신고인, 사업자, 검증기관별 이행 사항을 확인합니다." },
+  { href: "#handbook", art: "handbook", title: "CBAM 제도 이해", text: "해설서에서 제도의 구조와 절차를 확인합니다." },
+  { href: "#cn", art: "cn", title: "대상 품목 확인", text: "CN 코드로 대상 여부와 근거를 조회합니다." },
+  { href: "#calc", art: "calc", title: "인증서 비용 추정", text: "품목과 물량으로 인증서 수와 비용을 추정합니다." },
+  { href: "#prepare", art: "prepare", title: "역할별 할 일과 기한", text: "신고인, 사업자, 검증기관별 이행 사항을 확인합니다." },
 ];
 
 function closed() {
@@ -36,7 +37,7 @@ export function startGuide() {
       ]),
     ]),
     h("div", { class: "start-ways" }, WAYS.map((way) => h("a", { class: "start-way", href: way.href }, [
-      h("span", { class: "chipicon" }, icon(way.icon, 20)),
+      art(way.art, { className: "start-art" }),
       h("span", { class: "start-text" }, [h("b", { text: way.title }), h("span", { text: way.text })]),
       icon("next", 16),
     ]))),

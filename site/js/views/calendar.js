@@ -3,6 +3,7 @@
 // #calendar-2027.role-verifier처럼 오면 의무 일정을 그 역할의 것만 보여 준다(역할을 바꾸면 주소도 따라 바뀐다).
 import { roleIn, roleTarget } from "../calendar/roles.js";
 import * as data from "../data.js";
+import { figureSection } from "../figure/section.js";
 import { rename } from "../router.js";
 import { band } from "../ui/band.js";
 import { fill, h } from "../ui/dom.js";
@@ -43,7 +44,7 @@ export async function render(main, arg) {
   const nextYear = next ? Number(String(next.date).slice(0, 4)) : null;
 
   fill(main,
-    band("일정", "출처에 날짜가 명시된 일정만 수록하고, 언론 보도로만 확인된 날짜는 '보도 기준'으로 표시합니다. 일정은 변경될 수 있으니 원문에서 확인해 주세요.", groupTabs("calendar")),
+    band("일정", "출처에 날짜가 명시된 일정만 수록하고, 언론 보도로만 확인된 날짜는 '보도 기준'으로 표시합니다. 일정은 변경될 수 있으니 원문에서 확인해 주세요.", groupTabs("calendar"), "hb-cycle"),
     h("div", { class: "year-nav" }, [
       h("h2", { class: "year", text: `${year}년` }),
       h("nav", { class: "chips", "aria-label": "연도" }, years.map((value) => h("a", { class: "chip", href: `#calendar-${value}`, "aria-current": value === year ? "true" : null, text: `${value}년` }))),
@@ -54,6 +55,7 @@ export async function render(main, arg) {
     // 법령에 날짜가 적힌 의무(실무 달력). 역할을 고르면 주소만 바꿔 둔다(다시 그리지 않는다)
     dutyList(duties, year, now, role, (key) => rename(`#calendar-${year}${key ? `.${roleTarget(key)}` : ""}`), refs.duties),
     h("section", { class: "stack", "aria-label": `${year}년 달력` }, monthGrid(events, year, now, show)),
+    figureSection("h-cycle", "매년 반복되는 기한", "cycle.year", { lead: "CBAM 규정이 정한 기한 중 매년 반복되는 것입니다. 항목을 선택하면 해설서의 설명으로 이동합니다." }),
   );
   if (role) {
     // 역할을 골라 온 주소: 의무 일정으로 옮겨 간다

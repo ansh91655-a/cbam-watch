@@ -21,16 +21,16 @@ export async function render(main, arg) {
     return TITLE;
   }
   if (chapterId === WHOLE) {
-    fill(main, band(`${TITLE} 전체`, book.lead, groupTabs("handbook")), wholeBook(book));
+    fill(main, band(`${TITLE} 전체`, book.lead, groupTabs("handbook"), "handbook"), wholeBook(book));
     return `전체 - ${TITLE}`;
   }
   const at = book.chapters.findIndex((chapter) => chapter.id === chapterId);
   if (at < 0) {
-    fill(main, band(TITLE, book.lead, groupTabs("handbook")), contents(book, Boolean(chapterId)));
+    fill(main, band(TITLE, book.lead, groupTabs("handbook"), "handbook"), contents(book, Boolean(chapterId)));
     return TITLE;
   }
   const chapter = book.chapters[at];
-  fill(main, band(`${at + 1}장 ${chapter.title}`, chapter.lead, groupTabs("handbook")), chapterPage(book, at));
+  fill(main, band(`${at + 1}장 ${chapter.title}`, chapter.lead, groupTabs("handbook"), `hb-${chapter.id}`), chapterPage(book, at));
   // 화면을 바꾼 뒤에는 맨 위에서 시작하므로(router.js), 그다음에 그 절로 옮겨 간다
   if (sectionId) setTimeout(() => reach(sectionId, true), 0);
   return `${chapter.title} - ${TITLE}`;

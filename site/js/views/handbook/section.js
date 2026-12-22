@@ -1,13 +1,13 @@
 // 해설서의 절 하나. 왼쪽에 글(문단, 그림, 목록, 식, 표), 오른쪽에 곁들이는 것(용어 풀이, 알아 둘 점, 근거 조문, 관련 화면)을 둔다.
 // 좁은 화면에서는 곁들이는 것이 글 아래로 내려간다(css/handbook.css).
+import { figureNode } from "../../figure/figure.js";
+import { formulaLine } from "../../figure/kinds/equation.js";
 import { lawHref } from "../../laws/refs.js";
 import { h, safeLink, table } from "../../ui/dom.js";
 import { gloss } from "../../ui/gloss.js";
 import { icon } from "../../ui/icons.js";
 import { outMark } from "../../ui/outmark.js";
 import { stackable } from "../../ui/stack.js";
-import { figureNode } from "./figure.js";
-import { formulaLine } from "./figures/equation.js";
 
 const list = (section) => (section.list ? h(section.ordered ? "ol" : "ul", { class: "hb-list" }, section.list.map((text) => h("li", { text }))) : null);
 

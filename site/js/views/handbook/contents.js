@@ -1,7 +1,10 @@
-// 해설서의 차례: 알아 둘 점 한 줄, 장의 목록, 용어로 찾아보기.
+// 해설서의 첫 화면: 알아 둘 점 한 줄, 장의 목록(cards.js), 제도의 흐름 그림, 주요 수(numbers.js), 용어로 찾아보기.
 import { h } from "../../ui/dom.js";
 import { count, koreanDate } from "../../ui/format.js";
 import { icon } from "../../ui/icons.js";
+import { bookFigure } from "../../figure/book.js";
+import { chapterCards } from "./cards.js";
+import { bigNumbers } from "./numbers.js";
 
 // 어디에서나 같은 한 줄: 무엇을 풀어 쓴 글이고 어디까지 믿을 수 있는지
 export function notice(book) {
@@ -9,18 +12,6 @@ export function notice(book) {
     icon("limits", 16),
     h("span", { text: `법령과 EU 집행위원회 안내 자료를 바탕으로 작성한 비공식 해설입니다. 법적 효력은 원문에만 있으므로, 절마다 연결된 조문에서 확인해 주세요.${book.asOf ? ` ${koreanDate(book.asOf)} 기준입니다.` : ""}` }),
   ]);
-}
-
-// 다른 제도를 다루는 장(scope가 있는 장: 영국 CBAM)은 EU CBAM의 장들 아래에 한 줄을 다 써서 놓는다(data-apart).
-function chapterCard(chapter, at) {
-  return h("li", { "data-apart": chapter.scope ? "true" : null }, h("a", { class: "hb-card", href: `#handbook-${chapter.id}` }, [
-    h("span", { class: "hb-no", "aria-hidden": "true", text: String(at + 1) }),
-    h("span", { class: "hb-card-text" }, [
-      h("h3", {}, [h("span", { class: "sr", text: `${at + 1}장 ` }), chapter.title]),
-      h("p", { text: chapter.lead }),
-      h("span", { class: "count", text: `절 ${count(chapter.sections.length)}개` }),
-    ]),
-  ]));
 }
 
 const termChips = (terms) => h("div", { class: "chips hb-term-chips" }, [...terms].sort((a, b) => a.ko.localeCompare(b.ko, "ko")).map((term) =>
@@ -50,8 +41,13 @@ export function contents(book, missing) {
     h("section", { class: "stack", "aria-labelledby": "h-hb-chapters" }, [
       h("div", { class: "sec-head" }, [h("h2", { id: "h-hb-chapters", text: "목차" }), h("span", { class: "count", text: `${count(book.chapters.length)}개 장` }),
         h("a", { href: "#handbook-all", text: "전체 보기(인쇄용)" })]),
-      h("ol", { class: "hb-chapters" }, book.chapters.map(chapterCard)),
+      chapterCards(book),
     ]),
+    h("section", { class: "stack", "aria-labelledby": "h-hb-journey" }, [
+      h("div", { class: "sec-head" }, [h("h2", { id: "h-hb-journey", text: "제도의 흐름" }), h("a", { href: "#handbook-overview.flow", text: "자세히 보기" })]),
+      bookFigure("overview.flow", { wide: true }),
+    ]),
+    bigNumbers(book),
     termIndex(book),
   ];
 }

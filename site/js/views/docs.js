@@ -2,6 +2,7 @@
 // 문서가 바뀌어 판이 둘 이상이면 바뀐 곳과 이전 판을 볼 수 있다.
 // #docs-찾는 말로 오면 그 말로 걸러 보여 준다(사이트 검색의 결과가 이 주소로 보낸다).
 import * as data from "../data.js";
+import { figureSection } from "../figure/section.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h, pill, safeLink } from "../ui/dom.js";
 import { bytes, count } from "../ui/format.js";
@@ -85,7 +86,7 @@ function row(doc) {
 export async function render(main, arg) {
   const asked = decode(arg).trim();
   const [documents, pageOf, unreachable] = await Promise.all([data.documents(), data.documentPages(), data.unreachableDocuments()]);
-  const head = band("문서 자료실", "EU 집행위원회가 게시한 CBAM 문서입니다. 화면에서 바로 보거나 내려받을 수 있고, 개정된 문서는 이전 판과의 변경 사항을 제공합니다. 국문 이름이 표시된 문서는 국문 번역도 볼 수 있습니다.", groupTabs("docs"));
+  const head = band("문서 자료실", "EU 집행위원회가 게시한 CBAM 문서입니다. 화면에서 바로 보거나 내려받을 수 있고, 개정된 문서는 이전 판과의 변경 사항을 제공합니다. 국문 이름이 표시된 문서는 국문 번역도 볼 수 있습니다.", groupTabs("docs"), "docs");
   if (!documents.length) {
     fill(main, head, empty("문서 목록을 준비하고 있습니다."));
     return;
@@ -106,6 +107,7 @@ export async function render(main, arg) {
       unreachable[page] ? h("p", { class: "count", text: `이 목록에 없는 문서 ${unreachable[page]}건은 위의 게시 페이지에서 확인할 수 있습니다.` }) : null,
     ]);
   });
+  const map = figureSection("h-doc-map", "안내 자료의 구성", "overview.guides", { lead: "EU 집행위원회가 낸 가이던스와 안내서를 주제별로 나눈 것입니다. 문서를 선택하면 원문과 국문 번역으로 이동합니다." });
   const none = h("div", { hidden: true }, empty("검색 결과가 없습니다. 다른 검색어로 다시 시도해 주세요."));
 
   function filter(text) {
@@ -123,6 +125,7 @@ export async function render(main, arg) {
     }
     status.textContent = words.length ? `문서 ${documents.length}건 중 ${shown}건` : `문서 ${documents.length}건`;
     none.hidden = shown > 0;
+    map.hidden = words.length > 0;
   }
 
   fill(main,
@@ -131,6 +134,7 @@ export async function render(main, arg) {
       h("label", { class: "field field-grow", for: "doc-q" }, [h("span", { text: "문서 검색" }), h("input", { id: "doc-q", type: "search", value: asked, placeholder: "예: guidance, default values, 5d", oninput: (event) => filter(event.target.value) })]),
       status,
     ]),
+    map,
     ...sections,
     none,
   );

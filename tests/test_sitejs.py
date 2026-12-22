@@ -1,7 +1,7 @@
 """화면 모듈 가운데 화면 요소를 다루지 않아 브라우저 없이 볼 수 있는 것: 국내 공지·자료 가르기(js/news/notices.js), 번역이 준비된 정도(js/laws/ready.js),
 문단 인용의 글(js/laws/cite.js), 낱말 단위로 달라진 곳 찾기(js/laws/worddiff.js), 의무를 역할로 고르기(js/calendar/roles.js),
 규정 원문과 그것을 적은 글을 잇는 주소(js/laws/refs.js), 부문별 모아 보기의 글(js/sector/facts.js), 최근 소식 가리기(js/news/recent.js),
-해설서 그림의 글(식 한 줄을 칸과 기호로 나누기 js/views/handbook/figures/equation.js, 날짜 적기 js/views/handbook/figures/timeline.js),
+해설서 그림의 글(식 한 줄을 칸과 기호로 나누기 js/figure/kinds/equation.js, 날짜 적기 js/figure/kinds/timeline.js),
 품목 한 장 보기의 셈(js/cn/sheet.js), 글 속 용어 풀이의 찾기(js/gloss/match.js)와 범위 가리기(js/gloss/scope.js)."""
 import json
 import shutil
@@ -22,8 +22,8 @@ import { scopeOf as glossScope, termsOf } from './site/js/gloss/scope.js';
 import { isNotice, NOTICES, split } from './site/js/news/notices.js';
 import { PERIODS, RECENT, RECENT_DAYS, within } from './site/js/news/recent.js';
 import { gasText, markupText, proposedText, scopeOf, scopeText, upcoming } from './site/js/sector/facts.js';
-import { tokens } from './site/js/views/handbook/figures/equation.js';
-import { whenText } from './site/js/views/handbook/figures/timeline.js';
+import { tokens } from './site/js/figure/kinds/equation.js';
+import { whenText } from './site/js/figure/kinds/timeline.js';
 
 const act = { id: '32023R0956', group: 'act', name: 'CBAM 규정', official: 'Regulation (EU) 2023/956', consolidated: '2025-10-20' };
 const article = { id: 'art-6', kind: 'article', label: 'Article 6', ko: '제6조', title: 'CBAM declaration', titleKo: 'CBAM 신고',

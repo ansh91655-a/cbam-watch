@@ -36,6 +36,10 @@ export const duties = () => load("duties", { duties: [] }).then((body) => ({ dut
 export const prepare = () => load("prepare", { roles: [] }).then((body) => ({ roles: [], ...body }));
 // CBAM 계수(무상할당을 줄여 가는 비율)의 현행 값과 개정안 값
 export const factor = () => load("factor", { paths: [] }).then((body) => ({ paths: [], ...body }));
+// 부속서의 기본값을 부문과 품목 묶음마다 모은 것(tools/publish/spread.py). 기본값의 분포 그림이 쓴다
+export const spread = () => load("spread", { rows: [] });
+// 부문별 생산공정: 공정도와 공정마다의 산정 범위(tools/publish/routes.py). 부문별 정보가 쓴다
+export const routes = () => load("routes", { sectors: [] }).then((body) => body.sectors || []);
 // 인증서 비용 추정의 자료(법령의 표에서 만든 품목별 CBAM 벤치마크와 기본값, 마크업 등). 품목이 많아 짧은 꼴로 실려 있다(js/calc/compute.js의 unpack이 편다).
 export const calc = () => load("calc", { goods: [] });
 // CBAM 해설서(tools/publish/handbook.py): 장과 절, 절마다의 근거 조문, 한데 모은 용어 풀이

@@ -8,6 +8,7 @@ import { citeBlock, citePart } from "../laws/cite.js";
 import { translation } from "../laws/ready.js";
 import { recent } from "../laws/recent.js";
 import { dutyHref, linkedTo, tally, termHref } from "../laws/refs.js";
+import { lawArt } from "../ui/art.js";
 import { band } from "../ui/band.js";
 import { copyText } from "../ui/copy.js";
 import { empty, fill, h, safeLink } from "../ui/dom.js";
@@ -227,7 +228,7 @@ export async function render(main, arg) {
       .map((other) => h("option", { value: other.id, selected: other.id === act.id || null, text: other.name })))));
   const changed = act.changes && act.changes.rows ? h("a", { href: `#changes-${act.id}`, text: `이전 판과 비교(변경 ${count(act.changes.rows)}건)` }) : null;
   fill(main,
-    band(act.name, about(act), groupTabs("laws")),
+    band(act.name, about(act), groupTabs("laws"), lawArt(act.id)),
     h("div", { class: "law-bar" }, [
       h("p", { class: "crumbs" }, [h("a", { href: "#laws", text: "규정 원문" }), h("span", { text: "›" }), h("span", { text: act.name })]),
       h("div", { class: "law-tools" }, [

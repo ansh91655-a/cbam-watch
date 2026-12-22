@@ -1,4 +1,4 @@
-"""CBAM 해설서: 글의 검사(tools.publish.handbook)와, 실린 글(data/handbook.json)의 수치가 다른 참고 자료와 맞는지."""
+"""CBAM 해설서: 글의 검사(tools.publish.handbook)와, 실린 글(data/handbook.json)의 수치가 다른 참고 자료와 맞는지. 실린 그림의 사실은 tests/test_handbook_figures.py가 본다."""
 import copy
 import json
 import pathlib
@@ -8,7 +8,7 @@ import unittest
 
 from tools.check import term_check
 from tools.common.jsonio import read_json
-from tools.publish import handbook, handbook_figures
+from tools.publish import figures, handbook
 from tools.run import reference_health
 
 LAW_TEXT = "1. Embedded emissions in goods shall be calculated pursuant to the methods set out in Annex IV."
@@ -122,10 +122,10 @@ def figure_problems(figure, **options):
 
 
 class FigureTest(unittest.TestCase):
-    """절의 그림(figure): 꼴은 tools/publish/handbook_figures.py가 본다."""
+    """절의 그림(figure): 꼴은 tools/publish/figures가 본다."""
 
     def test_every_kind_has_a_shape_that_passes(self):
-        self.assertEqual(set(FIGURES), set(handbook_figures.KINDS))
+        self.assertEqual(set(FIGURES), set(figures.simple.CHECKS))   # 관계와 값의 그림은 tests/test_figures.py가 본다
         for kind, figure in FIGURES.items():
             self.assertEqual(handbook.problems(book(section(figure=figure))), [], kind)
 
@@ -291,7 +291,10 @@ class StoredBookTest(unittest.TestCase):
         chapter = self.book["chapters"][-1]
         self.assertEqual((chapter["id"], chapter.get("scope")), ("uk", "uk"))
         self.assertEqual([one.get("scope") for one in self.book["chapters"][:-1]], [None] * 12)
-        used = {basis.get("source") for one in chapter["sections"] for basis in one["basis"]}
+        # EU CBAM과 비교하는 두 절만 EU CBAM 규정에도 근거를 댄다
+        european = {one["id"] for one in chapter["sections"] for basis in one["basis"] if basis.get("act") == "32023R0956"}
+        self.assertEqual(european, {"goods", "eu-compare"})
+        used = {basis.get("source") for one in chapter["sections"] for basis in one["basis"] if basis.get("act") != "32023R0956"}
         self.assertNotIn(None, used)
         guidance = "uk-govuk-changes"
         for name in used - {guidance}:
@@ -302,7 +305,7 @@ class StoredBookTest(unittest.TestCase):
         self.assertEqual(record["path"], "collected/archive/pages/uk-govuk/changes.txt")
         self.assertTrue(record["url"].startswith("https://www.gov.uk/") and record.get("short"))
         leaning = {f"uk.{one['id']}" for one in chapter["sections"] if any(basis.get("source") == guidance for basis in one["basis"])}
-        self.assertEqual(leaning, {"uk.registration", "uk.records", "uk.pending"})
+        self.assertEqual(leaning, {"uk.dates", "uk.registration", "uk.records", "uk.pending"})
         for key in leaning:
             self.assertRegex(self.text(key), "영국 국세청[^.]*안내", key)   # 한 문장 안에서 영국 국세청의 안내라고 밝힌다
         # 날짜가 일정 화면의 영국 의무와 같다: 기록 보관의 시작, 등록이 열리는 날, 2027년에 등록 의무가 생긴 사람의 등록 기한, 첫 세 회계기간의 신고와 납부 기한
@@ -357,118 +360,6 @@ class StoredBookTest(unittest.TestCase):
                       f"{embedded - allocation:.3f}", f"{(embedded - allocation) * 100:.1f}", "(C)", "7208 10 00"):
             self.assertIn(piece, text, piece)
         self.assertEqual(self.sections["certificates.example"]["see"][0]["href"], "#calc-72081000")
-
-
-class StoredFiguresTest(unittest.TestCase):
-    """실린 글의 그림: 그림은 그 절의 글을 한눈에 보이게 한 것이므로, 글에 없는 수나 날짜를 그림에만 적지 않는다."""
-
-    NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
-
-    @classmethod
-    def setUpClass(cls):
-        cls.book = read_json(handbook.SOURCE, None)
-        cls.sections = {f"{chapter['id']}.{one['id']}": one for chapter in cls.book["chapters"] for one in chapter["sections"]}
-        cls.figures = {key: one["figure"] for key, one in cls.sections.items() if one.get("figure")}
-
-    def text(self, key):
-        """절에 적힌 모든 글: 제목, 문단, 목록, 표, 식과 풀이, 용어 풀이, 단서."""
-        one = self.sections[key]
-        table = one.get("table") or {}
-        formula = one.get("formula") or {}
-        pieces = [one["title"], *one["body"], *one.get("list", []), *table.get("head", []), *(cell for row in table.get("rows", []) for cell in row),
-                  formula.get("text", ""), *(word for pair in formula.get("parts", []) for word in pair),
-                  *(word for term in one.get("terms", []) for word in (term["ko"], term["text"])), one.get("caveat", "")]
-        return " ".join(pieces)
-
-    def test_the_book_has_figures_of_several_kinds(self):
-        self.assertGreaterEqual(len(self.figures), 23)
-        self.assertGreaterEqual(len({figure["kind"] for figure in self.figures.values()}), 7)
-
-    def test_a_figure_shows_no_number_the_section_does_not_state(self):
-        for key, figure in self.figures.items():
-            stated = set(self.NUMBER.findall(self.text(key)))
-            # CBAM 계수의 그림은 적용하지 않는 해를 0으로 그렸다고 밝힌다(그 말의 0은 그림을 두고 한 말이다)
-            allowed = {"0"} if figure["kind"] == "factor" else set()
-            for text in handbook_figures.texts(figure):
-                for number in self.NUMBER.findall(text):
-                    self.assertIn(number, stated | allowed, f"{key}: {text}")
-
-    def test_the_dates_of_a_timeline_are_stated_in_the_section(self):
-        seen = 0
-        for key, figure in self.figures.items():
-            if figure["kind"] != "timeline":
-                continue
-            text = self.text(key)
-            for band in figure["bands"]:
-                for mark in band["marks"]:
-                    if mark.get("date"):
-                        year, month, day = (int(part) for part in mark["date"].split("-"))
-                        self.assertIn(f"{year}년 {month}월 {day}일{mark.get('edge', '')}", text, f"{key}: {mark['label']}")
-                    else:
-                        self.assertIn(mark["when"], text, f"{key}: {mark['label']}")
-                    seen += 1
-        self.assertGreaterEqual(seen, 10)
-
-    def test_the_coming_dates_of_a_timeline_are_duties_on_the_calendar(self):
-        # 앞으로 올 날짜(2027년부터)는 일정 화면의 의무에도 있는 날짜다
-        duties = {duty["date"] for duty in read_json("data/duties.json", {})["duties"]}
-        for key, figure in self.figures.items():
-            for band in figure.get("bands", []):
-                for mark in band["marks"]:
-                    if mark.get("date", "") >= "2027-01-01":
-                        self.assertIn(mark["date"], duties, f"{key}: {mark['label']}")
-
-    def test_the_markup_bars_are_the_ones_the_estimate_uses(self):
-        figure = self.figures["defaults.markup"]
-        self.assertEqual((figure["kind"], figure["unit"], figure["groups"]), ("bars", "%", ["2026년", "2027년", "2028년부터"]))
-        by_sector = {tuple(group["sectors"]): group["values"] for group in read_json("data/calc.json", {})["markups"]}
-        heavy, light = figure["series"]
-        self.assertEqual((heavy["name"], heavy["values"]), ("시멘트, 철강, 알루미늄, 수소", [by_sector[("cement", "steel", "aluminium", "hydrogen")][year] for year in ("2026", "2027", "2028")]))
-        self.assertEqual((light["name"], light["values"]), ("비료", [by_sector[("fertilisers",)]["2026"]] * 3))
-
-    def test_the_split_is_the_worked_example(self):
-        figure = self.figures["certificates.example"]
-        goods = read_json("data/calc-goods.json", {})
-        choice = next(one for one in goods["goods"] if one["code"] == "72081000")["defaults"][0]
-        terms = read_json("data/calc.json", {})
-        markup = next(group for group in terms["markups"] if "steel" in group["sectors"])["values"]["2026"]
-        factor = next(path for path in read_json("data/factor.json", {})["paths"] if path["key"] == "current")["values"]["2026"]
-        embedded = goods["rows"][choice["row"]]["total"] * (1 + markup / 100)
-        allocation = choice["benchmark"][0] * factor / 100 * terms["cscf"]["values"]["2026"] / 100
-        self.assertEqual(figure["unit"], "tCO2e")
-        self.assertEqual(figure["whole"]["value"], round(embedded, 3))
-        self.assertEqual([part["value"] for part in figure["parts"]], [round(allocation, 3), round(embedded - allocation, 3)])
-        self.assertIn(f"마크업 {markup}%", figure["whole"]["label"])
-
-    def test_the_factor_figure_draws_a_stored_path(self):
-        paths = {path["key"] for path in read_json("data/factor.json", {})["paths"]}
-        drawn = [figure["path"] for figure in self.figures.values() if figure["kind"] == "factor"]
-        self.assertEqual(drawn, ["current"])
-        self.assertLessEqual(set(drawn), paths)
-
-    def test_the_sector_tiles_are_the_six_sectors_of_the_site(self):
-        sectors = read_json("sources/sectors.json", {})["sectors"]
-        tiles = self.figures["overview.sectors"]["items"]
-        self.assertEqual(len(tiles), 6)
-        self.assertEqual({tile["href"] for tile in tiles}, {f"#sector-{sector['key']}" for sector in sectors})
-        self.assertEqual({tile["icon"] for tile in tiles}, {sector["key"] for sector in sectors})
-
-    def test_the_matrix_agrees_with_the_item_list_on_indirect_emissions(self):
-        # 품목 목록(data/cn.json)이 '직접배출량만'이라고 적은 품목과 그림이 같아야 한다. 철강 부문에서는 철광석 응결체(2601 12 00)만 간접배출량도 넣는다
-        figure = self.figures["scope.direct-only"]
-        rows = {row["title"]: row for row in figure["rows"]}
-        self.assertEqual(figure["cols"], ["직접배출량", "간접배출량"])
-        names = {"cement": "시멘트", "fertilisers": "비료", "steel": "철강", "aluminium": "알루미늄", "chemicals": "수소", "electricity": "전력"}
-        both, direct = {}, {}
-        for good in read_json("data/cn.json", {})["current"]:
-            (direct if good["directOnly"] else both).setdefault(good["sector"], []).append(good)
-        self.assertEqual(set(both) | set(direct), set(names))
-        for sector, name in names.items():
-            self.assertEqual(rows[name]["cells"], [True, sector not in direct], name)
-        mixed = [good for sector in set(both) & set(direct) for good in both[sector]]
-        self.assertEqual([good["codes"] for good in mixed], [["26011200"]])
-        self.assertEqual((rows["철광석 응결체"]["text"], rows["철광석 응결체"]["cells"]), ("2601 12 00", [True, True]))
-        self.assertEqual(len(rows), len(names) + len(mixed))
 
 
 class HealthTest(unittest.TestCase):

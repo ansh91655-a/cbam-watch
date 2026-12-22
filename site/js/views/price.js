@@ -2,6 +2,8 @@
 // 2026년은 분기 가격, 2027년부터는 주간 가격이다. 가격이 늘어나면 기간을 골라 볼 수 있다.
 // 해마다의 평균(탄소가격 차감의 기준가격을 정하는 값)은 price/means.js가 짓는다.
 import * as data from "../data.js";
+import { bookFigure } from "../figure/book.js";
+import { figureSection } from "../figure/section.js";
 import { priceChart } from "../ui/chart.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h, safeLink, table } from "../ui/dom.js";
@@ -90,7 +92,7 @@ export async function render(main) {
   const book = await data.prices();
   const rows = book.prices || [];
   const source = book.source || {};
-  const head = band("CBAM 인증서 가격", "EU 집행위원회가 게시한 CBAM 인증서 가격과 추세입니다.", groupTabs("price"));
+  const head = band("CBAM 인증서 가격", "EU 집행위원회가 게시한 CBAM 인증서 가격과 추세입니다.", groupTabs("price"), "hb-price");
   if (!rows.length) {
     fill(main, head, empty("가격표를 불러오지 못했습니다. 원문에서 확인해 주세요."), safeLink(source.url, "가격 원문 보기"));
     return;
@@ -122,6 +124,7 @@ export async function render(main) {
     meansSection(book, unit),
     h("section", { class: "stack", "aria-labelledby": "h-method" }, [
       h("h2", { id: "h-method", text: "가격 산정 방법" }),
+      bookFigure("price.method", { wide: true }),
       h("ul", { class: "note-list" }, [
         h("li", { text: "가격은 경매에 나온 EU 배출권의 경매 낙찰가격을 가중평균한 값입니다." }),
         h("li", { text: "2026년에는 분기 가격을 네 번 계산해 게시하고, 2027년부터는 주간 가격을 계산해 게시합니다." }),
@@ -133,6 +136,7 @@ export async function render(main) {
       lawRefs(METHOD_REFS, "근거 조문"),
       h("p", { class: "count", text: METHOD_NOTE }),
     ]),
+    figureSection("h-purchase", "인증서 구매 절차", "price.purchase", { lead: "2027년 2월 1일부터 승인된 CBAM 신고인이 공통 중앙 플랫폼에서 인증서를 사는 과정입니다." }),
   );
   draw();
 }

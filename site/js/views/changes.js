@@ -159,7 +159,7 @@ export async function render(main, arg) {
   const source = safeLink(revision.from.url, "이전 판 원문 보기");
   if (source) source.append(outMark(14));
   fill(main,
-    band(`${body.name}: 개정 비교`, `${labels.from}과 ${labels.to}을 문단별로 비교했습니다.`, groupTabs("laws")),
+    band(`${body.name}: 개정 비교`, `${labels.from}과 ${labels.to}을 문단별로 비교했습니다.`, groupTabs("laws"), "laws"),
     h("div", { class: "law-bar" }, [
       h("p", { class: "crumbs" }, [h("a", { href: "#laws", text: "규정 원문" }), h("span", { text: "›" }), h("a", { href: `#law-${actId}`, text: body.name }), h("span", { text: "›" }), h("span", { text: "개정 비교" })]),
       h("div", { class: "law-tools" }, [

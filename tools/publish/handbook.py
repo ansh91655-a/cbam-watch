@@ -5,7 +5,8 @@
 꼴
   {"asOf": "2026-11-14", "lead": "해설서를 소개하는 한두 문장",
    "sources": {"ets-directive": {"text": "EU 배출권거래제 지침 …", "url": "https://…", "path": "받아 둔 글의 저장소 안 경로", "short"?: "짧은 이름"}},   선택
-   "chapters": [{"id", "title", "lead", "scope"?, "sections": [{
+   "numbers": [{"value": "50톤", "label": "무엇의 값인지", "href": "#handbook-scope.de-minimis"}, …],   선택. 목차에 크게 보이는 수. 값은 가리키는 절의 글에 있어야 한다
+   "chapters": [{"id", "title", "lead", "scope"?, "points"?: [{"text": "장의 요점 한 문장", "section": "그 내용이 있는 절의 id"}, …], "sections": [{
        "id", "title",
        "body": ["문단", …],                                   꼭. 높임말로 쓴 문단 1~5개
        "list": ["항목", …], "ordered": true,                   선택. 글머리표 목록(ordered가 참이면 차례가 있는 목록)
@@ -14,7 +15,7 @@
        "terms": [{"ko", "en", "abbr"?, "text"}],              선택. 이 절에서 처음 나오는 용어의 풀이
        "basis": [{"act": "32023R0956", "part": "art-31", "contains": ["원문의 영문 대목", …]},   꼭. 근거 조문
                  {"source": "ets-directive", "label": "제10a조(1a)", "contains": […]}],       사이트의 규정 원문에 없는 문서(sources에 적은 것)
-       "figure": {"kind": "flow", "title": "그림의 이름", …},    선택. 글을 한눈에 보이게 한 그림(꼴은 tools/publish/handbook_figures.py)
+       "figure": {"kind": "flow", "title": "그림의 이름", …},    선택. 글을 한눈에 보이게 한 그림(꼴은 tools/publish/figures)
        "see": [{"href": "#calc", "text": "인증서 비용 추정"}],   선택. 사이트 안의 관련 화면
        "caveat": "아직 정해지지 않았거나 바뀔 수 있는 점"          선택
    }]}]}
@@ -45,19 +46,20 @@ import re
 import sys
 
 from tools.check import style_check, term_check
-from tools.publish import handbook_figures
+from tools.publish import figures
 from tools.common.jsonio import read_json
 from tools.publish import crossrefs
 
 SOURCE = "data/handbook.json"
 DRIFT = "근거 어긋남"
-VIEWS = ("home", "news", "rules", "price", "calc", "calendar", "prepare", "sector", "cn", "laws", "law", "changes", "docs", "terms", "about", "handbook", "search")
+VIEWS = ("home", "news", "rules", "procedure", "price", "calc", "calendar", "prepare", "sector", "cn", "laws", "law", "changes", "docs", "terms", "about", "handbook", "search")
 ID = re.compile(r"^[a-z][a-z0-9-]{1,39}$")
 WHOLE = "all"     # #handbook-all은 해설서 전체를 한 화면에 놓는 주소다(site/js/views/handbook.js). 장의 id로 쓰지 않는다
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 HANGUL = re.compile(r"[가-힣]")
 POINTER = re.compile(r"아래(?!\s*(?:표|절|식|그림))|다음(?:을|과 같)")   # 뒤따르는 목록을 가리키는 말(아래 표, 아래 절처럼 다른 것을 가리키는 말은 뺀다)
-LIMITS = {"title": 40, "lead": 220, "body": 420, "list": 220, "term": 280, "caveat": 280, "cell": 120, "formula": 200}
+LIMITS = {"title": 40, "lead": 220, "body": 420, "list": 220, "term": 280, "caveat": 280, "cell": 120, "formula": 200, "point": 120, "value": 14, "label": 44}
+NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 BODY_MAX = 5
 BASIS_MAX = 10
 PHRASE_MIN = 20   # 근거 대목은 이만큼은 길어야 한다(짧은 낱말은 어디에나 있다)
@@ -123,7 +125,59 @@ def _texts(section):
     return rows
 
 
-def _wording(where, text, limit, term_index, sentence):
+def section_text(section):
+    """절의 글과 표를 한 덩이로(요점과 큰 수가 그 절에 있는 말인지 보는 데 쓴다)."""
+    return " ".join(str(text) for _, text, _ in _texts(section))
+
+
+def numbers_missing(text, stated):
+    """text의 수 가운데 stated에 없는 것."""
+    known = set(NUMBER.findall(stated))
+    return [number for number in NUMBER.findall(text) if number not in known]
+
+
+def _point_problems(name, chapter, term_index):
+    """장의 요점(points): 셋이나 넷, 한 문장씩, 가리키는 절에 있는 수만 적는다."""
+    points = chapter.get("points")
+    if points is None:
+        return []
+    if not isinstance(points, list) or not 3 <= len(points) <= 4:
+        return [(name, "points는 3~4개여야 함")]
+    sections = {section.get("id"): section for section in chapter.get("sections") or [] if isinstance(section, dict)}
+    found = []
+    for at, point in enumerate(points, 1):
+        where = f"{name} 요점 {at}"
+        if not isinstance(point, dict) or point.get("section") not in sections:
+            found.append((where, "text와, 이 장에 있는 절의 id(section)가 있어야 함"))
+            continue
+        found += [(where, what) for _, what in wording("요점", point.get("text", ""), LIMITS["point"], term_index, True)]
+        found += [(where, f"그 절에 없는 수: {number}") for number in numbers_missing(point.get("text", ""), section_text(sections[point["section"]]))]
+    return found
+
+
+def _number_problems(body, term_index):
+    """목차에 크게 보이는 수(numbers): 가리키는 절에 그 수가 있는지 본다."""
+    rows = body.get("numbers")
+    if rows is None:
+        return []
+    if not isinstance(rows, list) or not 4 <= len(rows) <= 8:
+        return [("큰 수", "numbers는 4~8개여야 함")]
+    sections = {f"#handbook-{chapter.get('id')}.{section.get('id')}": section for chapter in body["chapters"] if isinstance(chapter, dict)
+                for section in chapter.get("sections") or [] if isinstance(section, dict)}
+    found = []
+    for at, row in enumerate(rows, 1):
+        where = f"큰 수 {at}"
+        if not isinstance(row, dict) or row.get("href") not in sections:
+            found.append((where, "value, label과, 해설서의 절을 가리키는 href가 있어야 함"))
+            continue
+        for key in ("value", "label"):
+            found += [(where, what) for _, what in wording(key, row.get(key, ""), LIMITS[key], term_index, False)]
+        text = section_text(sections[row["href"]])
+        found += [(where, f"그 절에 없는 수: {number}") for number in numbers_missing(f"{row.get('value', '')} {row.get('label', '')}", text)]
+    return found
+
+
+def wording(where, text, limit, term_index, sentence):
     """글 한 덩이의 꼴: 비어 있지 않고, 한도 안이고, 표기 규칙과 용어집을 지킨다. sentence이면 문장으로 끝나야 한다."""
     found = []
     text = str(text or "")
@@ -165,6 +219,53 @@ def _href_problem(href, known, places=None):
     return ""
 
 
+def basis_shape(where, basis, sources=()):
+    """근거의 꼴: 문서(act 또는 sources에 적은 source)와, 그 문서에 있는 영문 대목(contains)."""
+    found = []
+    if not isinstance(basis, list) or not 1 <= len(basis) <= BASIS_MAX:
+        found.append((where, f"근거 조문은 1~{BASIS_MAX}개여야 함"))
+    for one in basis if isinstance(basis, list) else []:
+        phrases = one.get("contains") if isinstance(one, dict) else None
+        if not isinstance(one, dict) or not (one.get("act") or one.get("source")) or not isinstance(phrases, list) or not phrases:
+            found.append((where, "근거에 act(또는 source)와 contains(영문 대목)가 있어야 함"))
+        elif one.get("source") and one["source"] not in sources:
+            found.append((where, f"sources에 없는 근거 문서: {one['source']}"))
+        elif any(not isinstance(phrase, str) or len(_squeeze(phrase)) < PHRASE_MIN or HANGUL.search(phrase) for phrase in phrases):
+            found.append((where, f"근거 대목은 원문의 영문 그대로 {PHRASE_MIN}자 이상이어야 함"))
+    return found
+
+
+def basis_evidence(where, basis, known, laws_dir, cache):
+    """규정 원문에 댄 근거가 실제로 그 조각에 있는지. known은 known_laws가 만든 표, cache는 읽은 글을 담아 두는 곳이다."""
+    found = []
+    for one in basis or []:
+        if not isinstance(one, dict) or not one.get("act"):
+            continue
+        act_id, part_id = one["act"], one.get("part", "")
+        if act_id not in known["acts"]:
+            found.append((where, f"{DRIFT}: 규정 원문에 없는 문서 {act_id}"))
+            continue
+        if part_id and part_id not in known["parts"][act_id] and not (laws_dir and _part_text(laws_dir, act_id, part_id, cache)):
+            # 차례(toc)에는 맺음과 각주가 들지 않으므로, 차례에 없으면 문서의 글에 있는 조각인지 한 번 더 본다
+            found.append((where, f"{DRIFT}: {act_id}에 없는 조각 {part_id}"))
+            continue
+        if laws_dir is None and act_id not in cache:
+            continue
+        text = _part_text(laws_dir, act_id, part_id, cache)
+        if text is None:
+            found.append((where, f"{DRIFT}: 원문을 읽지 못함 {act_id}"))
+            continue
+        found += [(where, f"{DRIFT}: {act_id} {part_id or '문서'}에 없는 대목 '{_squeeze(phrase)[:60]}'")
+                  for phrase in one.get("contains") or [] if isinstance(phrase, str) and _squeeze(phrase) not in text]
+    return found
+
+
+def basis_problems(where, basis, known=None, laws_dir=None, cache=None):
+    """근거의 꼴과, 규정 원문의 표(known)가 있으면 대목까지. 해설서 밖의 자료(생산공정)가 쓴다."""
+    found = basis_shape(where, basis)
+    return found + (basis_evidence(where, basis, known, laws_dir, cache if cache is not None else {}) if known else [])
+
+
 def section_problems(where, section, term_index=None, known=None, laws_dir=None, cache=None, kinds=("format", "evidence"), sources=None, places=None):
     found = []
     sources = sources or {}
@@ -178,7 +279,7 @@ def section_problems(where, section, term_index=None, known=None, laws_dir=None,
             found += [(f"{where} 문단 {at + 1}", "목록을 가리키는 문장은 본문의 마지막 문단에 둠") for at, text in enumerate(body[:-1]) if _points_down(text)]
         for name, text, limit in _texts(section):
             sentence = name.startswith(("문단", "용어", "단서"))
-            found += [(f"{where} {name}", what) for _, what in _wording(name, text, limit, term_index, sentence)]
+            found += [(f"{where} {name}", what) for _, what in wording(name, text, limit, term_index, sentence)]
         title = str(section.get("title", ""))
         if title.endswith((".", "다", "요")):
             found.append((where, "제목은 명사로 끝나는 구로 적음"))
@@ -196,10 +297,10 @@ def section_problems(where, section, term_index=None, known=None, laws_dir=None,
                 found.append((where, "표는 머리와 같은 칸 수의 줄들이어야 함"))
         figure = section.get("figure")
         if figure is not None:
-            found += [(f"{where} 그림", what) for what in handbook_figures.problems(figure, len(section.get("body") or []))]
-            for text in handbook_figures.texts(figure):   # 그림의 글도 표기 규칙과 용어집을 지킨다(짧은 구라서 문장의 꼴은 보지 않는다)
-                found += [(f"{where} 그림", what) for _, what in _wording("그림", text, 10 ** 6, term_index, False)]
-            for href in handbook_figures.hrefs(figure):
+            found += [(f"{where} 그림", what) for what in figures.problems(figure, len(section.get("body") or []))]
+            for text in figures.texts(figure):   # 그림의 글도 표기 규칙과 용어집을 지킨다(짧은 구라서 문장의 꼴은 보지 않는다)
+                found += [(f"{where} 그림", what) for _, what in wording("그림", text, 10 ** 6, term_index, False)]
+            for href in figures.hrefs(figure):
                 problem = _href_problem(href, known, places)
                 if problem:
                     found.append((f"{where} 그림", problem))
@@ -210,17 +311,7 @@ def section_problems(where, section, term_index=None, known=None, laws_dir=None,
             problem = _href_problem(link.get("href"), known, places)
             if problem:
                 found.append((where, problem))
-        basis = section.get("basis")
-        if not isinstance(basis, list) or not 1 <= len(basis) <= BASIS_MAX:
-            found.append((where, f"근거 조문은 1~{BASIS_MAX}개여야 함"))
-        for one in basis if isinstance(basis, list) else []:
-            phrases = one.get("contains") if isinstance(one, dict) else None
-            if not isinstance(one, dict) or not (one.get("act") or one.get("source")) or not isinstance(phrases, list) or not phrases:
-                found.append((where, "근거에 act(또는 source)와 contains(영문 대목)가 있어야 함"))
-            elif one.get("source") and one["source"] not in sources:
-                found.append((where, f"sources에 없는 근거 문서: {one['source']}"))
-            elif any(not isinstance(phrase, str) or len(_squeeze(phrase)) < PHRASE_MIN or HANGUL.search(phrase) for phrase in phrases):
-                found.append((where, f"근거 대목은 원문의 영문 그대로 {PHRASE_MIN}자 이상이어야 함"))
+        found += basis_shape(where, section.get("basis"), sources)
     if "evidence" in kinds:  # 받아 둔 글은 저장소 안에 있으므로 사이트의 규정 원문이 없어도 본다
         for one in section.get("basis") or []:
             if not isinstance(one, dict) or not one.get("source") or one["source"] not in sources:
@@ -232,25 +323,7 @@ def section_problems(where, section, term_index=None, known=None, laws_dir=None,
             found += [(where, f"{DRIFT}: {one['source']}에 없는 대목 '{_squeeze(phrase)[:60]}'")
                       for phrase in one.get("contains") or [] if isinstance(phrase, str) and _squeeze(phrase) not in text]
     if "evidence" in kinds and known is not None:
-        for one in section.get("basis") or []:
-            if not isinstance(one, dict) or not one.get("act"):
-                continue
-            act_id, part_id = one["act"], one.get("part", "")
-            if act_id not in known["acts"]:
-                found.append((where, f"{DRIFT}: 규정 원문에 없는 문서 {act_id}"))
-                continue
-            if part_id and part_id not in known["parts"][act_id] and not (laws_dir and _part_text(laws_dir, act_id, part_id, cache if cache is not None else {})):
-                # 차례(toc)에는 맺음과 각주가 들지 않으므로, 차례에 없으면 문서의 글에 있는 조각인지 한 번 더 본다
-                found.append((where, f"{DRIFT}: {act_id}에 없는 조각 {part_id}"))
-                continue
-            if laws_dir is None and act_id not in (cache or {}):
-                continue
-            text = _part_text(laws_dir, act_id, part_id, cache if cache is not None else {})
-            if text is None:
-                found.append((where, f"{DRIFT}: 원문을 읽지 못함 {act_id}"))
-                continue
-            found += [(where, f"{DRIFT}: {act_id} {part_id or '문서'}에 없는 대목 '{_squeeze(phrase)[:60]}'")
-                      for phrase in one.get("contains") or [] if isinstance(phrase, str) and _squeeze(phrase) not in text]
+        found += basis_evidence(where, section.get("basis"), known, laws_dir, cache if cache is not None else {})
     return found
 
 
@@ -278,7 +351,8 @@ def problems(body, term_index=None, laws_dir=None, kinds=("format", "evidence"),
     if "format" in kinds:
         if not DATE.match(str(body.get("asOf", ""))):
             found.append(("기준일", "asOf가 날짜가 아님"))
-        found += [("소개", what) for _, what in _wording("소개", body.get("lead", ""), LIMITS["lead"], term_index, True)]
+        found += [("소개", what) for _, what in wording("소개", body.get("lead", ""), LIMITS["lead"], term_index, True)]
+        found += _number_problems(body, term_index)
         if body.get("sources") is not None and not isinstance(body.get("sources"), dict):
             found.append(("근거 문서", "sources는 {이름: {text, url, path}} 꼴이어야 함"))
         for key, one in sources.items():
@@ -299,10 +373,11 @@ def problems(body, term_index=None, laws_dir=None, kinds=("format", "evidence"),
             seen.add(chapter.get("id"))
             if chapter.get("scope") is not None and not ID.match(str(chapter.get("scope"))):
                 found.append((name, "scope는 영문 소문자로 시작하는 짧은 이름이어야 함(이 장의 용어 풀이를 쓰는 글의 범위)"))
-            found += [(f"{name} {where}", what) for where, what in _wording("제목", chapter.get("title", ""), LIMITS["title"], term_index, False)]
-            found += [(f"{name} {where}", what) for where, what in _wording("요약", chapter.get("lead", ""), LIMITS["lead"], term_index, True)]
+            found += [(f"{name} {where}", what) for where, what in wording("제목", chapter.get("title", ""), LIMITS["title"], term_index, False)]
+            found += [(f"{name} {where}", what) for where, what in wording("요약", chapter.get("lead", ""), LIMITS["lead"], term_index, True)]
             if not isinstance(chapter.get("sections"), list) or not chapter["sections"]:
                 found.append((name, "절이 없음"))
+            found += _point_problems(name, chapter, term_index)
             ids = [section.get("id") for section in chapter.get("sections") or [] if isinstance(section, dict)]
             if len(ids) != len(set(ids)):
                 found.append((name, "절의 id가 겹침"))
@@ -352,8 +427,9 @@ def public(body, known=None):
                                          "label": crossrefs.label(known, one["act"], one.get("part", "")) if known and one["act"] in known["acts"] else one["act"]})
             sections.append(row)
             terms += [{**term, "chapter": chapter["id"], "section": section["id"], **scope} for term in section.get("terms") or []]
-        chapters.append({"id": chapter["id"], "title": chapter["title"], "lead": chapter.get("lead", ""), **scope, "sections": sections})
-    return {"asOf": body.get("asOf", ""), "lead": body.get("lead", ""), "chapters": chapters, "terms": terms}
+        points = {"points": chapter["points"]} if chapter.get("points") else {}
+        chapters.append({"id": chapter["id"], "title": chapter["title"], "lead": chapter.get("lead", ""), **scope, **points, "sections": sections})
+    return {"asOf": body.get("asOf", ""), "lead": body.get("lead", ""), "numbers": body.get("numbers") or [], "chapters": chapters, "terms": terms}
 
 
 def main(argv=None):
