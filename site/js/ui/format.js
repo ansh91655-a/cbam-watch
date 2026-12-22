@@ -14,8 +14,8 @@ export function minute(value) {
   return match ? `${match[1]} ${match[2]}` : day(value);
 }
 
-// "2523 29 00"처럼 숫자 사이의 띄어쓰기에서 줄이 바뀌지 않게 한다. CN 코드가 두 줄로 갈라지지 않는다.
-export const keepCodes = (text) => String(text || "").replace(/(\d) (?=\d)/g, "$1\u00a0");
+// 띄어 쓴 한 덩어리가 두 줄로 갈라지지 않게 한다: CN 코드("2523 29 00"), 규정 번호("(EU) 2025/2547"), 월과 일("9월 30일").
+export const keepWhole = (text) => String(text || "").replace(/(\d|\d월|\((?:EU|EC|EU, Euratom)\)) (?=\d)/g, "$1\u00a0");
 
 // 한국 시각의 오늘 날짜.
 export function today() {

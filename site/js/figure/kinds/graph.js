@@ -2,7 +2,6 @@
 // 넓은 자리에서는 선을 그리고, 좁은 자리에서는 칸을 차례로 쌓고 칸마다 '다음'을 적는다(선은 감춘다). 화면 낭독기는 어느 쪽에서나 글로 읽는다.
 import { art } from "../../ui/art.js";
 import { h } from "../../ui/dom.js";
-import { keepCodes } from "../../ui/format.js";
 import { icon } from "../../ui/icons.js";
 import { s } from "../../ui/svg.js";
 import { onPrint } from "../onprint.js";
@@ -16,7 +15,7 @@ function box(node, next) {
     art(node.art, { className: "fig-node-art" }),
     h("span", { class: "fig-node-text" }, [
       h("strong", { text: node.title }),
-      node.text ? h("span", { class: "fig-text", text: keepCodes(node.text) }) : null,
+      node.text ? h("span", { class: "fig-text", text: node.text }) : null,
       next.length ? h("span", { class: "fig-next" }, [h("span", { class: "sr", text: "다음: " }), icon("next", 12), h("span", { text: next.join(", ") })]) : null,
     ]),
   ];

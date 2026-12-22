@@ -3,7 +3,7 @@
 import { figureNode } from "../../figure/figure.js";
 import { lawHref } from "../../laws/refs.js";
 import { h, table } from "../../ui/dom.js";
-import { keepCodes } from "../../ui/format.js";
+import { keepWhole } from "../../ui/format.js";
 import { icon } from "../../ui/icons.js";
 import { stackable } from "../../ui/stack.js";
 
@@ -12,7 +12,7 @@ const NONE = "–";
 // 어느 줄에도 값이 없는 칸(생산경로)은 표에서 뺀다
 const COLUMNS = [["품목군", "name"], ["CN 코드", "cn"], ["생산경로", "route"], ["전구물질", "from"], ["직접배출량에 포함", "count"]];
 
-const cell = (step, key) => h("td", { "data-col": key, "data-none": step[key] ? null : "" }, [h("span", { text: keepCodes(step[key]) || NONE }), key === "count" && step.out ? h("span", { class: "route-out", text: `제외: ${step.out}` }) : null]);
+const cell = (step, key) => h("td", { "data-col": key, "data-none": step[key] ? null : "" }, [h("span", { text: keepWhole(step[key]) || NONE }), key === "count" && step.out ? h("span", { class: "route-out", text: `제외: ${step.out}` }) : null]);
 
 function steps(route, name) {
   const columns = COLUMNS.filter(([, key]) => route.steps.some((step) => step[key]));

@@ -1,5 +1,5 @@
 """그림의 셈 가운데 화면 요소를 다루지 않는 것: 관계도의 선(js/figure/wires.js), 한 해의 고리(js/figure/kinds/ring.js),
-CN 코드의 줄바꿈(js/ui/format.js의 keepCodes), 규제를 단계로 나누기(js/rules/stages.js)."""
+코드와 날짜의 줄바꿈(js/ui/format.js의 keepWhole), 때의 흐름의 날짜(js/figure/kinds/timeline.js), 규제를 단계로 나누기(js/rules/stages.js)."""
 import json
 import shutil
 import subprocess
@@ -12,7 +12,8 @@ import { readFileSync } from 'node:fs';
 import { badge, head, path, route, sides } from './site/js/figure/wires.js';
 import { angle, ringWhen, spreadOut } from './site/js/figure/kinds/ring.js';
 import { byStage, stageOf, STAGES, underName } from './site/js/rules/stages.js';
-import { keepCodes } from './site/js/ui/format.js';
+import { bandYear, whenText } from './site/js/figure/kinds/timeline.js';
+import { keepWhole } from './site/js/ui/format.js';
 
 const box = (x, y, w = 100, h = 40) => ({ x, y, w, h });
 const rules = JSON.parse(readFileSync('./data/regulations.json', 'utf8')).regulations;
@@ -25,7 +26,9 @@ console.log(JSON.stringify({
   path: path([[0, 0], [50, 0], [50, 40], [100, 40]]), line: path([[0, 0], [100, 0]]), badge: badge([[0, 0], [10, 0], [10, 80], [40, 80]]), head: head([[0, 0], [100, 0]]),
   angles: [angle('01-01'), angle('07-02'), angle('12-31')], spread: gaps(spreadOut([100, 101, 102, 300])), kept: spreadOut([10, 50, 90]), order: spreadOut([10, 10, 10, 10]),
   when: [ringWhen({ dates: ['09-30'], edge: '까지' }), ringWhen({ dates: ['03-31', '06-30'], when: '각 분기 말' }), ringWhen({ dates: ['11-01'] })],
-  codes: [keepCodes('2523 29 00'), keepCodes('7208 등 3개'), keepCodes(null)],
+  codes: [keepWhole('2523 29 00'), keepWhole('7208 등 3개'), keepWhole('정정 (EU) 2026/1740'), keepWhole('2027년 9월 30일까지 3건'), keepWhole(null)],
+  years: ['2027년', '2026년 7월~8월', '2026년 12월', '2026년분', '2027년부터', '2028년 1월 1일~2028년 3월 31일', '전환기간', null].map(bandYear),
+  marks: [whenText({ date: '2027-02-01', edge: '부터' }), whenText({ date: '2027-02-01', edge: '부터' }, '2027년 '), whenText({ date: '2028-05-31' }, '2027년 '), whenText({ when: '2026년 7월부터 12월까지' }, '2026년 '), whenText({ when: '늦어도 2027년' }, '2027년 '), whenText({ when: '2026년' }, '2026년 ')],
   stages: STAGES.map((stage) => stage.key), counted: byStage(rules).map((stage) => [stage.key, stage.rules.map((rule) => rule.id)]), empty: byStage([]),
   odd: [stageOf({ tone: 'unknown' }), stageOf({})],
   names: [underName({ tone: 'live', kind: '이행규정', official: 'Implementing Regulation (EU) 2025/2547', stage: '시행 중' }), underName({ tone: 'progress', stage: '유럽의회 심의', kind: '규정' })],
@@ -73,8 +76,12 @@ class GeometryTest(unittest.TestCase):
         self.assertEqual(self.seen["kept"], [10, 50, 90])     # 떨어져 있으면 그대로 둔다
         self.assertEqual(self.seen["order"], sorted(self.seen["order"]))
 
-    def test_a_code_does_not_break_across_lines(self):
-        self.assertEqual(self.seen["codes"], ["2523\u00a029\u00a000", "7208 등 3개", ""])
+    def test_codes_and_dates_do_not_break_across_lines(self):
+        self.assertEqual(self.seen["codes"], ["2523\u00a029\u00a000", "7208 등 3개", "정정 (EU)\u00a02026/1740", "2027년 9월\u00a030일까지 3건", ""])
+
+    def test_a_date_does_not_repeat_the_year_of_its_band(self):
+        self.assertEqual(self.seen["years"], ["2027년 ", "2026년 ", "2026년 ", "", "", "", "", ""])
+        self.assertEqual(self.seen["marks"], ["2027년 2월 1일부터", "2월 1일부터", "2028년 5월 31일", "7월부터 12월까지", "늦어도 2027년", "2026년"])
 
     def test_every_rule_stands_in_exactly_one_stage(self):
         rules = {rule["id"]: rule for rule in read_json("data/regulations.json", {})["regulations"]}
