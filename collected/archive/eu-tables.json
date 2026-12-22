@@ -1,12 +1,10 @@
 {
  "source": "eu-tables",
- "fetchedAt": "2026-12-23T03:27:54+09:00",
+ "fetchedAt": "2026-12-23T03:33:57+09:00",
  "since": "2025-01-01",
  "report": {
   "targets": 3,
-  "failures": [
-   "countries 32026R1740: If a production route is indicated for a group of CN codes a의 표가 4열임(나라별 표는 6열로 읽는다)"
-  ]
+  "failures": []
  },
  "entries": [
   {
@@ -26,6 +24,15 @@
    "tables": 2,
    "rows": 578,
    "textPath": "collected/archive/pages/eu-tables/defaults.txt"
+  },
+  {
+   "name": "countries",
+   "celex": "32026R1740",
+   "title": "기본값 이행규정 (EU) 2025/2621의 부속서 I(정정 규정 (EU) 2026/1740이 갈아 끼운 글)의 나라별 표. 품목 이름은 뺐다",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1740",
+   "tables": 122,
+   "rows": 12540,
+   "textPath": "collected/archive/pages/eu-tables/countries.txt"
   }
  ]
 }

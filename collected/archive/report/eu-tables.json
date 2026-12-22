@@ -1,10 +1,8 @@
 {
- "ranAt": "2026-12-23T03:27:54+09:00",
+ "ranAt": "2026-12-23T03:33:57+09:00",
  "since": "2025-01-01",
  "result": {
-  "stored": 2,
-  "failures": [
-   "countries 32026R1740: If a production route is indicated for a group of CN codes a의 표가 4열임(나라별 표는 6열로 읽는다)"
-  ]
+  "stored": 3,
+  "failures": []
  }
 }
