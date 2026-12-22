@@ -1,0 +1,626 @@
+[
+ {
+  "name": "korea-press",
+  "url": "https://www.korea.kr/rss/pressrelease.xml",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "korea-policy",
+  "url": "https://www.korea.kr/rss/policy.xml",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "korea-rsspage",
+  "url": "https://www.korea.kr/etc/rss.do",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "korea-search",
+  "url": "https://www.korea.kr/briefing/pressReleaseList.do?srchWord=%ED%83%84%EC%86%8C%EA%B5%AD%EA%B2%BD",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "korea-motir",
+  "url": "https://www.korea.kr/rss/dept_motir.xml",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "korea-mcee",
+  "url": "https://www.korea.kr/rss/dept_mcee.xml",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "korea-kcs",
+  "url": "https://www.korea.kr/rss/dept_kcs.xml",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "korea-customs",
+  "url": "https://www.korea.kr/rss/dept_customs.xml",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "korea-mss",
+  "url": "https://www.korea.kr/rss/dept_mss.xml",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "customs-press",
+  "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttList.do?mi=2891&bbsId=1362",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "mss-press",
+  "url": "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=86",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "mss-notice",
+  "url": "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "mss-rss",
+  "url": "https://www.mss.go.kr/rss/smba/board/86.do",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "mss-rss-biz",
+  "url": "https://www.mss.go.kr/rss/smba/board/310.do",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "bizinfo",
+  "url": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "bizinfo-new",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "keiti",
+  "url": "https://www.keiti.re.kr/site/keiti/ex/board/List.do?cbIdx=277",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 93758,
+  "type": "text/html; charset=utf-8",
+  "error": "",
+  "count": 92,
+  "first": [
+   "경영목표/전략과제 | ",
+   "기관법 및 정관 | "
+  ],
+  "hits": []
+ },
+ {
+  "name": "keiti-press",
+  "url": "https://www.keiti.re.kr/site/keiti/ex/board/List.do?cbIdx=318",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 104586,
+  "type": "text/html; charset=utf-8",
+  "error": "",
+  "count": 92,
+  "first": [
+   "경영목표/전략과제 | ",
+   "기관법 및 정관 | "
+  ],
+  "hits": []
+ },
+ {
+  "name": "kab",
+  "url": "https://www.kab.or.kr/",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 40258,
+  "type": "text/html;charset=utf-8",
+  "error": "",
+  "count": 29,
+  "first": [
+   "인정 마크 다운로드 → | ",
+   "인증기관(CAB) | "
+  ],
+  "hits": []
+ },
+ {
+  "name": "kita-news",
+  "url": "https://www.kita.net/board/totalTradeNews/totalTradeNewsList.do",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 242224,
+  "type": "text/html;charset=UTF-8",
+  "error": "",
+  "count": 28,
+  "first": [
+   "국제무역통상연구원 | ",
+   "KITA.net 가입 | "
+  ],
+  "hits": []
+ },
+ {
+  "name": "kita-report",
+  "url": "https://www.kita.net/researchTrade/report/tradeFocus/tradeFocusList.do",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 381672,
+  "type": "text/html;charset=UTF-8",
+  "error": "",
+  "count": 28,
+  "first": [
+   "국제무역통상연구원 | ",
+   "KITA.net 가입 | "
+  ],
+  "hits": []
+ },
+ {
+  "name": "kita-main",
+  "url": "https://www.kita.net/",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 280121,
+  "type": "text/html;charset=UTF-8",
+  "error": "",
+  "count": 32,
+  "first": [
+   "국제무역통상연구원 | ",
+   "KITA.net 가입 | "
+  ],
+  "hits": []
+ },
+ {
+  "name": "kotra-news",
+  "url": "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardList.do?MENU_ID=180",
+  "robots": "robots.txt가 자동 읽기를 막음"
+ },
+ {
+  "name": "mofa-eu",
+  "url": "https://overseas.mofa.go.kr/be-ko/brd/m_7566/list.do",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "mofa-eu2",
+  "url": "https://overseas.mofa.go.kr/be-ko/index.do",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "kiep",
+  "url": "https://www.kiep.go.kr/gallery.es?mid=a10101010000&bid=0001",
+  "robots": "robots.txt가 자동 읽기를 막음"
+ },
+ {
+  "name": "kiet",
+  "url": "https://www.kiet.re.kr/research/economyIndustryList",
+  "robots": "허용",
+  "status": 404,
+  "bytes": 2328,
+  "type": "text/html;charset=UTF-8",
+  "error": "HTTP Error 404: "
+ },
+ {
+  "name": "kei",
+  "url": "https://www.kei.re.kr/",
+  "robots": "robots.txt가 자동 읽기를 막음"
+ },
+ {
+  "name": "kosa",
+  "url": "https://www.kosa.or.kr/",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 768,
+  "type": "text/html; charset=UTF-8",
+  "error": "",
+  "count": 0,
+  "first": [],
+  "hits": []
+ },
+ {
+  "name": "kncpc",
+  "url": "https://www.kncpc.or.kr/",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 5930,
+  "type": "text/html;charset=UTF-8",
+  "error": "",
+  "count": 6,
+  "first": [
+   "국가청정생산지원센터 (KNCPC) | ",
+   "KNCPC 통합공지 | "
+  ],
+  "hits": []
+ },
+ {
+  "name": "energy-kr",
+  "url": "https://www.energy.or.kr/front/board/List2.do",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 94277,
+  "type": "text/html; charset=UTF-8",
+  "error": "",
+  "count": 116,
+  "first": [
+   "정보공개제도 안내 | ",
+   "공공데이터 제공 | "
+  ],
+  "hits": []
+ },
+ {
+  "name": "ktr",
+  "url": "https://www.ktr.or.kr/",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 1136,
+  "type": "text/html",
+  "error": "",
+  "count": 0,
+  "first": [],
+  "hits": []
+ },
+ {
+  "name": "kcci",
+  "url": "https://www.korcham.net/nCham/Service/Economy/appl/KcciReportList.asp",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 44207,
+  "type": "text/html",
+  "error": "",
+  "count": 23,
+  "first": [
+   "소플 so:ple | ",
+   "ERT-신기업가정신협의회 | "
+  ],
+  "hits": []
+ },
+ {
+  "name": "kbiz",
+  "url": "https://www.kbiz.or.kr/ko/contents/bbs/list.do?mnSeq=207",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "tongsang",
+  "url": "https://tongsangnews.kr/",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 18962,
+  "type": "text/html; charset=UTF-8",
+  "error": "",
+  "count": 16,
+  "first": [
+   "COVER STORY이슈 팩트 읽기 철강 등 K-제조업, 산정·검증 역량이 수출 성패 가른 | ",
+   "COVER STORY함께 풀기 “현금 안 나갔어도 비용 발생 시작됐다”… CBAM<탄소국경 | "
+  ],
+  "hits": [
+   [
+    "COVER STORY이슈 팩트 읽기 철강 등 K-제조업, 산정·검증 역량이 수출 성패 가른다 유럽연합(EU)의 탄소국경조정제도(CBAM)가 전환 기간을 마치고 지",
+    "https://tongsangnews.kr/webzine/202612/2026120280221.html",
+    ""
+   ],
+   [
+    "COVER STORY함께 풀기 “현금 안 나갔어도 비용 발생 시작됐다”… CBAM<탄소국경조정제도> 파고 넘을 데이터 체계 시급 2026년 1월 유럽연합(EU) ",
+    "https://tongsangnews.kr/webzine/202612/2026120280225.html",
+    ""
+   ],
+   [
+    "COVER STORY깊이 듣기 “CBAM, 배출 데이터가 경쟁력… 韓 기업 검증 대비 서둘러야” 유럽연합(EU) 탄소국경조정제도(CBAM)1)가 2026년 1월 ",
+    "https://tongsangnews.kr/webzine/202612/2026120280224.html",
+    ""
+   ],
+   [
+    "COVER STORY깊이 보기 EU CBAM 본격 시행, 저탄소 전환이 수출 경쟁력 좌우 한다 2026년 1월 1일(현지시각), 유럽연합(EU)의 탄소국경조정제도",
+    "https://tongsangnews.kr/webzine/202612/2026120280219.html",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "impacton",
+  "url": "https://www.impacton.net/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 449428,
+  "type": "application/xml",
+  "error": "",
+  "count": 50,
+  "first": [
+   "생태계 파괴는 신흥국, 수익 의존은 美·中…금융기관 환경 실사 필요성 제기 | 2026-12-22 19:12:37",
+   "유럽은 지금 콩 사재기 중…EUDR 시행 앞두고 대두박 500만톤 공급 부족 우려 | 2026-12-22 19:12:13"
+  ],
+  "hits": [
+   [
+    "英 CBAM 첫 적용 요율 공개…열연강판 1000톤에 5440만원 추산, 韓 배출권 비용 공제는",
+    "https://www.impacton.net/news/articleView.html?idxno=31185",
+    "2026-12-18 10:31:13"
+   ]
+  ]
+ },
+ {
+  "name": "impacton-search",
+  "url": "https://www.impacton.net/news/articleList.html?sc_area=A&view_type=sm&sc_word=CBAM",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 88982,
+  "type": "text/html; charset=utf-8",
+  "error": "",
+  "count": 34,
+  "first": [
+   "아시아·기타지역 | ",
+   "리스크 모니터링 | "
+  ],
+  "hits": []
+ },
+ {
+  "name": "esgeconomy",
+  "url": "https://www.esgeconomy.com/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 52291,
+  "type": "application/xml",
+  "error": "",
+  "count": 50,
+  "first": [
+   "그린테크 중국 경제 기여도는?...성장과 무역흑자 견인 | 2026-12-22 18:33:44",
+   "‘순살 기둥’ GTX-A 삼성역 안전한가…현대건설 품질관리 역량 도마 위 | 2026-12-22 17:18:13"
+  ],
+  "hits": [
+   [
+    "영국 배출권 가격 상승에 탄소국경세 부담 커질 전망",
+    "https://www.esgeconomy.com/news/articleView.html?idxno=17827",
+    "2026-12-18 15:08:11"
+   ]
+  ]
+ },
+ {
+  "name": "snmnews",
+  "url": "https://www.snmnews.com/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 49260,
+  "type": "application/xml",
+  "error": "",
+  "count": 50,
+  "first": [
+   "국표원, 고장력 볼트 'F14T' KS 확정…1,400MPa급 17년 만에 등급 추가 | 2026-12-22 18:11:50",
+   "[인사] 대한제강·YK스틸, 통합 운영 체제 전환…제조·경영부문 이원화 | 2026-12-22 16:40:00"
+  ],
+  "hits": [
+   [
+    "충남도, 전국 첫 ‘CBAM 대응 지원 조례’ 제정…철강 등 배출량 검증지원",
+    "http://www.snmnews.com/news/articleView.html?idxno=579094",
+    "2026-12-22 15:22:09"
+   ]
+  ]
+ },
+ {
+  "name": "ferrotimes",
+  "url": "https://www.ferrotimes.com/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 44818,
+  "type": "application/xml",
+  "error": "",
+  "count": 50,
+  "first": [
+   "日 동경제철, 고철값 나흘 만에 또 인하…다하라·큐슈 누적 1000엔↓ | 2026-12-22 16:27:18",
+   "(中 선물거래-12/22) 주요 철강재 거래 현황 | 2026-12-22 16:10:00"
+  ],
+  "hits": []
+ },
+ {
+  "name": "steeldaily",
+  "url": "https://www.steeldaily.co.kr/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 49296,
+  "type": "application/xml",
+  "error": "",
+  "count": 50,
+  "first": [
+   "세아해암학술장학재단, 차세대 공학연구자 심포지엄 개최 | 2026-12-22 19:45:00",
+   "美, 수입産 무연탄에 100% 추가 관세 | 2026-12-22 16:33:25"
+  ],
+  "hits": []
+ },
+ {
+  "name": "hkbs",
+  "url": "https://www.hkbs.co.kr/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 52309,
+  "type": "application/xml",
+  "error": "",
+  "count": 50,
+  "first": [
+   "정부, 내년부터 ‘3대 민생 프로젝트’ 추진 | 2026-12-22 18:41:58",
+   "보건복지부, ‘제16차 미래 건강전략 포럼’ 개최 | 2026-12-22 18:41:50"
+  ],
+  "hits": []
+ },
+ {
+  "name": "e2news",
+  "url": "https://www.e2news.com/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 51217,
+  "type": "application/xml",
+  "error": "",
+  "count": 50,
+  "first": [
+   "가스公-석유公 통합…리스크는 크고 시너지는 제한적 | 2026-12-22 20:14:37",
+   "지역인재 육성 앞장…전남도시가스, 장학금 2500만원 기탁 | 2026-12-22 17:22:11"
+  ],
+  "hits": []
+ },
+ {
+  "name": "electimes",
+  "url": "https://www.electimes.com/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 69619,
+  "type": "application/xml",
+  "error": "",
+  "count": 50,
+  "first": [
+   "전기공사협회, 첫해 성과 넘어 회원 실익 확대로 | 2026-12-22 17:57:33",
+   "목표는 48.2TWh, 낙찰은 0.75…수소경제 1차 계획 5년, 곳곳서 ‘삐걱’ | 2026-12-22 17:23:10"
+  ],
+  "hits": []
+ },
+ {
+  "name": "taxtimes",
+  "url": "https://www.taxtimes.co.kr/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 404,
+  "bytes": 3746,
+  "type": "text/html; charset=UTF-8",
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "name": "klnews",
+  "url": "https://www.klnews.co.kr/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 52010,
+  "type": "application/xml",
+  "error": "",
+  "count": 50,
+  "first": [
+   "CJ대한통운, 2029년까지 두 자릿수 성장 추진 | 2026-12-22 14:12:45",
+   "용마로지스, 팬스타그룹·산스타라인과 한-일 해상특송 협력 | 2026-12-22 14:12:45"
+  ],
+  "hits": []
+ },
+ {
+  "name": "energydaily",
+  "url": "https://www.energydaily.co.kr/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 55088,
+  "type": "application/xml",
+  "error": "",
+  "count": 50,
+  "first": [
+   "월성4호기, 감속재펌프 정지로 출력 자동 감소…정상화 후 증출력 | 2026-12-22 20:34:05",
+   "원자력 면허시험 AI 부정행위, 응시 제한 3년→10년 추진 | 2026-12-22 17:57:44"
+  ],
+  "hits": []
+ },
+ {
+  "name": "energy-news",
+  "url": "https://www.energy-news.co.kr/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 52999,
+  "type": "application/xml",
+  "error": "",
+  "count": 50,
+  "first": [
+   "LPG판매協 기술위, 히트펌프 보급 확대 대응 논의 | 2026-12-22 17:18:46",
+   "경동도시가스, 개인택시 기사 1000명과 가스안전망 확대 | 2026-12-22 16:38:01"
+  ],
+  "hits": []
+ },
+ {
+  "name": "todayenergy",
+  "url": "https://www.todayenergy.kr/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 153330,
+  "type": "application/xml",
+  "error": "",
+  "count": 50,
+  "first": [
+   "충북TP, 입주기업 이노베이션 어워드 개최 | 2026-12-22 17:52:30",
+   "HTP TCP, 연간 히트펌프 보고서 발간 | 2026-12-22 17:52:30"
+  ],
+  "hits": []
+ },
+ {
+  "name": "ebn",
+  "url": "https://www.ebn.co.kr/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 52853,
+  "type": "application/xml",
+  "error": "",
+  "count": 50,
+  "first": [
+   "이마트, 또 인력 효율화…이번엔 장기근속 사원·대리급 권고사직 | 2026-12-22 17:23:28",
+   "'폐암으로 가는 길'→'흡연의 끝은 폐암'…담뱃갑 경고 더 세진다 | 2026-12-22 17:20:34"
+  ],
+  "hits": []
+ },
+ {
+  "name": "greenpost",
+  "url": "https://www.greenpostkorea.co.kr/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 54119,
+  "type": "application/xml",
+  "error": "",
+  "count": 50,
+  "first": [
+   "SK온, 현대글로비스와 '동맹' …\"북미 ESS 시장 공략 가속도\" | 2026-12-22 18:00:54",
+   "\"바리스타부터 물류센터 현장관리까지\"··· 유통·식품업계, 시니어 채용 '후끈' | 2026-12-22 17:51:50"
+  ],
+  "hits": []
+ },
+ {
+  "name": "planet-times",
+  "url": "https://www.planet-times.com/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 403,
+  "bytes": 548,
+  "type": "text/html",
+  "error": "HTTP Error 403: Forbidden"
+ },
+ {
+  "name": "amenews",
+  "url": "https://www.amenews.kr/rss/allArticle.xml",
+  "robots": "허용",
+  "status": 404,
+  "bytes": 548,
+  "type": "text/html; charset=utf-8",
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "name": "yna-economy",
+  "url": "https://www.yna.co.kr/rss/economy.xml",
+  "robots": "robots.txt가 자동 읽기를 막음"
+ },
+ {
+  "name": "yna-industry",
+  "url": "https://www.yna.co.kr/rss/industry.xml",
+  "robots": "robots.txt가 자동 읽기를 막음"
+ },
+ {
+  "name": "cement",
+  "url": "http://www.cement.or.kr/",
+  "robots": "허용",
+  "status": 200,
+  "bytes": 43197,
+  "type": "text/html;charset=euc-kr; Charset=euc-kr",
+  "error": "",
+  "count": 35,
+  "first": [
+   "INTRANET | ",
+   "우리나라 시멘트의 역사 | "
+  ],
+  "hits": []
+ },
+ {
+  "name": "nonferrous",
+  "url": "http://www.nonferrous.or.kr/",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "gir",
+  "url": "https://www.gir.go.kr/home/board/list.do?menuId=10&boardMasterId=2",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ },
+ {
+  "name": "motir",
+  "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
+  "robots": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+ }
+]
