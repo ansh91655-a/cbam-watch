@@ -5,8 +5,16 @@ import { pieces } from "./pieces.js";
 // 겹친 꼴은 바깥 것부터 감싼다
 const TAGS = [["hit", "mark"], ["gloss", "span"], ["b", "b"], ["i", "i"], ["ref", "span"], ["sub", "sub"], ["sup", "sup"]];
 
+// 주소에는 띄어쓰기가 없어, 그냥 두면 줄 끝에서 부호 하나만 다음 줄로 넘어가기도 한다. 빗금 뒤에서 줄이 바뀌게 한다(글자는 그대로다)
+function address(text) {
+  const link = safeLink(text, "");
+  if (!link) return text;
+  link.append(...text.split(/(?<=[^/:]\/)/).flatMap((part, at) => (at ? [h("wbr"), part] : [part])));
+  return link;
+}
+
 function wrapped(text, names) {
-  if (names.includes("link")) return safeLink(text, text) || text;
+  if (names.includes("link")) return address(text);
   return TAGS.filter(([name]) => names.includes(name)).reduceRight((inner, [name, tag]) => h(tag, { class: ["gloss", "ref"].includes(name) ? `law-${name}` : null }, inner), text);
 }
 

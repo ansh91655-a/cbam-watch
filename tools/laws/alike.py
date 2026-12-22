@@ -5,12 +5,13 @@
 다른 문단으로 보아 따로 옮겨지고, 그러다 보면 같은 문장이 문서마다 조금씩 다르게 읽힌다.
 
 - 묶음: 원문에서 앞의 번호·글머리표와 각주 표시([12]), 끝의 문장부호를 떼고 소문자로 바꾼 글이 같은 문단들(짧은 글은 문맥에 따라 뜻이 달라 묶지 않는다).
+  개정 법령이 따옴표로 싸서 싣는 새 글은 통합본에 따옴표 없이 실린 글과 같은 글이다: 겉의 따옴표를 떼고 견준다(tools.laws.coat).
 - 묶음 안의 번역(같은 방식으로 다듬어 견준다)이 둘 이상이면 바탕으로 삼을 번역을 고른다:
   1) 법령의 문단이 쓰는 번역이 있으면 그것(안내 문서가 법령을 옮겨 적은 문장은 법령의 번역을 따른다),
   2) 그 가운데(법령의 것이 없으면 모두 가운데) 가장 많은 자리에서 쓰이는 번역, 같으면 문서의 차례에서 먼저 나온 것.
   3) 사람이나 검토자가 묶음마다 골라 둔 것이 있으면 그것이 먼저다(language/alike-picks.json의 "pick": {묶음의 열쇠: 바탕으로 삼을 문단의 열쇠}).
      "skip"에 적힌 묶음은 맞추지 않는다(자리마다 달리 옮기는 것이 옳은 문장).
-- 다른 문단의 번역은 바탕 번역으로 바꾸되 그 문단의 것을 지킨다: 앞의 번호와 글머리표, 각주 번호(원문의 차례대로 짝지어 바꾼다), 끝의 문장부호.
+- 다른 문단의 번역은 바탕 번역으로 바꾸되 그 문단의 것을 지킨다: 겉의 따옴표, 앞의 번호와 글머리표, 각주 번호(원문의 차례대로 짝지어 바꾼다), 끝의 문장부호.
   바꾼 번역이 넣기 전의 검사(tools.laws.check)에 걸리면 바꾸지 않고 알린다.
 - 넣는 것은 tools.laws.apply가 한다. 번역이 바뀐 문단은 검수 표시가 지워져 검수 실행이 원문과 다시 견준다.
 
@@ -26,7 +27,7 @@ import re
 import sys
 
 from tools.common.jsonio import read_json, write_json
-from tools.laws import check, corpus, store
+from tools.laws import check, coat, corpus, store
 
 PICKS = "language/alike-picks.json"   # 묶음마다 골라 둔 바탕: {"pick": {다듬은 원문: 문단의 열쇠}, "skip": [다듬은 원문], "why": {다듬은 원문: 까닭}}
 SHORTEST = 20     # 다듬은 원문이 이보다 짧으면 묶지 않는다("Source", "Total" 같은 말은 자리마다 뜻이 다를 수 있다)
@@ -36,10 +37,11 @@ SHORTEST = 20     # 다듬은 원문이 이보다 짧으면 묶지 않는다("So
 PIECE = re.compile(r"(?:(?:\(?\d{1,3}(?:\.\d{1,3}){0,4}[a-z]?[.)]|\([a-z]{1,3}\))(?=\s|$)|[—–\-](?=\s)|[•▪■●○])\s*")
 PIECES = 3        # 번호와 글머리표를 이만큼까지 뗀다: "• (a) (i) …"
 BULLETS = "—–-•▪■●○"
-MARK = re.compile(r"\[(\d+)\]")
+MARK = re.compile(r"\[\d+\]|\(\s\d+\s\)|\(\*\d+\)")   # 각주 표시: 안내 문서의 [12], 통합본의 ( 1 ), 개정 법령의 (*1)
 GLOSS = re.compile(r"\([A-Za-z][A-Za-z0-9 ,.'’/&\-]*\)")   # 번역에 붙인 영문 병기(견줄 때는 본다: 병기만 다른 번역은 같은 번역이다)
 TAILS = ".;:,"
 QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", " ": " "})
+ONE = str.maketrans({'"': "'"})   # 견줄 때는 홑따옴표와 겹따옴표를 가리지 않는다(통합본의 ‘importer’가 개정 법령에는 “importer”로 실린다)
 
 
 def leads(text):
@@ -85,22 +87,27 @@ def shape_ko(source, korean):
 
 
 def marks(text):
-    """글에 나온 각주 번호를 차례대로."""
+    """글에 나온 각주 표시를 차례대로("[12]")."""
     return MARK.findall(str(text))
 
 
+def bare(text):
+    """각주 표시를 그 앞의 띄어쓰기와 함께 뗀 글."""
+    return re.sub(r"\s*(?:" + MARK.pattern + ")", "", str(text))
+
+
 def norm(source):
-    """묶음의 열쇠: 번호와 각주 표시, 끝의 문장부호, 띄어쓰기와 따옴표의 꼴을 떼어 낸 원문."""
-    body = MARK.sub("", shape(str(source).translate(QUOTES))[1])
-    return re.sub(r"\s+", " ", body).strip().rstrip(TAILS).strip().lower()
+    """묶음의 열쇠: 겉의 따옴표와 번호, 각주 표시, 끝의 문장부호, 띄어쓰기와 따옴표의 꼴을 떼어 낸 원문."""
+    body = bare(shape(coat.split(source)[1].translate(QUOTES))[1])
+    return re.sub(r"\s+", " ", body).strip().rstrip(TAILS).strip().lower().translate(ONE)
 
 
 def kind(korean, source=None):
-    """번역을 견주는 꼴: 번호와 각주 표시, 끝의 문장부호, 띄어쓰기, 영문 병기를 떼어 낸 것. 원문을 주면 번호는 원문에 있을 때만 뗀다."""
-    korean = str(korean).translate(QUOTES)
-    body = shape(korean)[1] if source is None else shape_ko(str(source).translate(QUOTES), korean)[1]
+    """번역을 견주는 꼴: 겉의 따옴표와 번호, 각주 표시, 끝의 문장부호, 띄어쓰기, 영문 병기를 떼어 낸 것. 원문을 주면 번호는 원문에 있을 때만 뗀다."""
+    korean = coat.split(korean)[1].translate(QUOTES)
+    body = shape(korean)[1] if source is None else shape_ko(coat.split(source)[1].translate(QUOTES), korean)[1]
     body = GLOSS.sub("", MARK.sub("", body))
-    return re.sub(r"\s+", "", body).rstrip(TAILS)
+    return re.sub(r"\s+", "", body).rstrip(TAILS).translate(ONE)
 
 
 def groups(documents, memory, picks=None):
@@ -109,7 +116,8 @@ def groups(documents, memory, picks=None):
     picks는 골라 둔 바탕({"pick": {...}, "skip": [...]})이고, 주지 않으면 language/alike-picks.json을 읽는다.
     """
     picks = read_json(PICKS, {}) if picks is None else picks
-    chosen, skipped = picks.get("pick") or {}, set(picks.get("skip") or [])
+    chosen = {same.translate(ONE): block_key for same, block_key in (picks.get("pick") or {}).items()}
+    skipped = {same.translate(ONE) for same in picks.get("skip") or []}
     found = collections.OrderedDict()
     for act, parts in documents:
         law = act.get("group", "act") == "act"
@@ -151,15 +159,17 @@ def matched(base, row):
     if len(theirs) != len(mine) or sorted(inside) != sorted(theirs) or len(set(theirs)) != len(theirs):
         return "", "각주 번호를 짝지을 수 없음"
     renumber = dict(zip(theirs, mine))
-    base_lead, body, tail = shape_ko(base["source"], base["korean"])
-    lead, _, own_tail = shape_ko(row["source"], row["korean"])
+    base_source, own_source = coat.split(base["source"])[1], coat.split(row["source"])[1]
+    front, own, back = coat.split(row["korean"])
+    base_lead, body, tail = shape_ko(base_source, coat.split(base["korean"])[1])
+    lead, _, own_tail = shape_ko(own_source, own)
     # 번역이 원문의 번호를 그대로 지닌 것끼리만 맞춘다: 번호의 수가 원문과 다르면 어디까지가 번호인지 알 수 없다
-    if numbered(leads(base_lead)) != numbered(leads(base["source"])) or numbered(leads(lead)) != numbered(leads(row["source"])):
+    if numbered(leads(base_lead)) != numbered(leads(base_source)) or numbered(leads(lead)) != numbered(leads(own_source)):
         return "", "번호의 꼴이 원문과 달라 맞출 수 없음"
-    body = MARK.sub(lambda hit: f"[{renumber[hit.group(1)]}]", body)
-    if shape(base["source"])[2] != shape(row["source"])[2]:
+    body = MARK.sub(lambda hit: renumber[hit.group(0)], body)
+    if shape(base_source)[2] != shape(own_source)[2]:
         tail = own_tail   # 원문의 끝이 다르면(쉼표와 마침표) 이 문단의 끝을 지킨다
-    text = f"{lead}{body}{tail}"
+    text = f"{front}{lead}{coat.restyle(body, base_source, own_source)}{tail}{back}"
     hard = check.problems(row["source"], text)["hard"]
     return ("", "검사에 걸림: " + "; ".join(hard)[:160]) if hard else (text, "")
 
