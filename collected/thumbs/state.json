@@ -56,10 +56,10 @@
   },
   "f09b4d11634f90b4": {
    "url": "https://taxation-customs.ec.europa.eu/document/download/2c15cd0e-2447-4ef8-ab70-68b80b66ede8_en?filename=CBAM%20Communication%20template%20for%20installations_en_20241213.xlsx",
-   "tries": 1,
+   "tries": 2,
    "why": "Error: net::ERR_ABORTED at https://taxation-customs.ec.europa.eu/document/download/2c15cd0e-2447-4ef8-ab70-68b80b66ede8_en?filename=CBAM%20Communication%20templ",
-   "at": "2026-12-22T16:09:48+09:00"
+   "at": "2026-12-22T16:46:27+09:00"
   }
  },
- "updatedAt": "2026-12-22T16:09:48+09:00"
+ "updatedAt": "2026-12-22T16:46:27+09:00"
 }
