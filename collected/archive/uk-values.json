@@ -1,0 +1,196 @@
+{
+ "source": "uk-values",
+ "books": {
+  "defaults": "2026-11-19T11:20:45+00:00",
+  "goods": "2026-07-16T08:56:24+01:00",
+  "example": "2026-12-17T14:15:02+00:00",
+  "schemes": "2026-12-15T08:41:39+00:00",
+  "exchange": "2026-12-22T07:34:22+00:00",
+  "notice": "2026-12-18T11:08:35+00:00",
+  "policy": "2026-12-17T14:14:54+00:00"
+ },
+ "pages": [
+  {
+   "name": "defaults-aluminium-default-values",
+   "url": "https://www.gov.uk/government/publications/check-the-default-values-for-the-carbon-border-adjustment-mechanism-cbam/aluminium-default-values",
+   "title": "Aluminium default values",
+   "updated": "2026-11-19T11:20:45+00:00",
+   "firstPublished": "2026-10-16",
+   "textPath": "collected/archive/pages/uk-values/defaults-aluminium-default-values.txt",
+   "htmlPath": "collected/archive/pages/uk-values/defaults-aluminium-default-values.html"
+  },
+  {
+   "name": "defaults-cement-default-values",
+   "url": "https://www.gov.uk/government/publications/check-the-default-values-for-the-carbon-border-adjustment-mechanism-cbam/cement-default-values",
+   "title": "Cement default values",
+   "updated": "2026-11-19T11:20:45+00:00",
+   "firstPublished": "2026-10-16",
+   "textPath": "collected/archive/pages/uk-values/defaults-cement-default-values.txt",
+   "htmlPath": "collected/archive/pages/uk-values/defaults-cement-default-values.html"
+  },
+  {
+   "name": "defaults-fertilisers-default-values",
+   "url": "https://www.gov.uk/government/publications/check-the-default-values-for-the-carbon-border-adjustment-mechanism-cbam/fertilisers-default-values",
+   "title": "Fertilisers default values",
+   "updated": "2026-11-19T11:20:45+00:00",
+   "firstPublished": "2026-10-16",
+   "textPath": "collected/archive/pages/uk-values/defaults-fertilisers-default-values.txt",
+   "htmlPath": "collected/archive/pages/uk-values/defaults-fertilisers-default-values.html"
+  },
+  {
+   "name": "defaults-hydrogen-default-values",
+   "url": "https://www.gov.uk/government/publications/check-the-default-values-for-the-carbon-border-adjustment-mechanism-cbam/hydrogen-default-values",
+   "title": "Hydrogen default values",
+   "updated": "2026-11-19T11:20:45+00:00",
+   "firstPublished": "2026-10-16",
+   "textPath": "collected/archive/pages/uk-values/defaults-hydrogen-default-values.txt",
+   "htmlPath": "collected/archive/pages/uk-values/defaults-hydrogen-default-values.html"
+  },
+  {
+   "name": "defaults-iron-and-steel-default-values",
+   "url": "https://www.gov.uk/government/publications/check-the-default-values-for-the-carbon-border-adjustment-mechanism-cbam/iron-and-steel-default-values",
+   "title": "Iron and steel default values",
+   "updated": "2026-11-19T11:20:45+00:00",
+   "firstPublished": "2026-10-16",
+   "textPath": "collected/archive/pages/uk-values/defaults-iron-and-steel-default-values.txt",
+   "htmlPath": "collected/archive/pages/uk-values/defaults-iron-and-steel-default-values.html"
+  },
+  {
+   "name": "example-carbon-border-adjustment-mechanism-cbam-illustrative-cbam-rates-and-worked-examp",
+   "url": "https://www.gov.uk/government/publications/illustrative-cbam-rates-and-worked-example-for-carbon-border-adjustment-mechanism-cbam/carbon-border-adjustment-mechanism-cbam-illustrative-cbam-rates-and-worked-example",
+   "title": "Carbon Border Adjustment Mechanism (CBAM) — Worked example of calculating CBAM rates",
+   "updated": "2026-12-17T14:15:02+00:00",
+   "firstPublished": "2026-10-16",
+   "textPath": "collected/archive/pages/uk-values/example-carbon-border-adjustment-mechanism-cbam-illustrative-cbam-rates-and-worked-examp.txt",
+   "htmlPath": "collected/archive/pages/uk-values/example-carbon-border-adjustment-mechanism-cbam-illustrative-cbam-rates-and-worked-examp.html"
+  },
+  {
+   "name": "exchange-quarter-1-1-january-to-31-march-2027-carbon-price-relief-currency-exchange-rates",
+   "url": "https://www.gov.uk/government/publications/currency-exchange-rates-when-claiming-carbon-price-relief-on-carbon-border-adjustment-mechanism-cbam-goods/quarter-1-1-january-to-31-march-2027-carbon-price-relief-currency-exchange-rates",
+   "title": "Quarter 4 (1 October 2026 to 31 December 2026) — Carbon Price Relief currency exchange rates",
+   "updated": "2026-12-22T07:34:22+00:00",
+   "firstPublished": "2026-12-15",
+   "textPath": "collected/archive/pages/uk-values/exchange-quarter-1-1-january-to-31-march-2027-carbon-price-relief-currency-exchange-rates.txt",
+   "htmlPath": "collected/archive/pages/uk-values/exchange-quarter-1-1-january-to-31-march-2027-carbon-price-relief-currency-exchange-rates.html"
+  },
+  {
+   "name": "goods-goods-within-the-aluminium-sector",
+   "url": "https://www.gov.uk/government/publications/check-which-goods-are-in-scope-of-carbon-border-adjustment-mechanism-cbam/goods-within-the-aluminium-sector",
+   "title": "Goods within the aluminium sector",
+   "updated": "2026-07-16T08:56:24+01:00",
+   "firstPublished": "2026-07-16",
+   "textPath": "collected/archive/pages/uk-values/goods-goods-within-the-aluminium-sector.txt",
+   "htmlPath": "collected/archive/pages/uk-values/goods-goods-within-the-aluminium-sector.html"
+  },
+  {
+   "name": "goods-goods-within-the-cement-sector",
+   "url": "https://www.gov.uk/government/publications/check-which-goods-are-in-scope-of-carbon-border-adjustment-mechanism-cbam/goods-within-the-cement-sector",
+   "title": "Goods within the cement sector",
+   "updated": "2026-07-16T08:56:24+01:00",
+   "firstPublished": "2026-07-16",
+   "textPath": "collected/archive/pages/uk-values/goods-goods-within-the-cement-sector.txt",
+   "htmlPath": "collected/archive/pages/uk-values/goods-goods-within-the-cement-sector.html"
+  },
+  {
+   "name": "goods-goods-within-the-fertiliser-sector",
+   "url": "https://www.gov.uk/government/publications/check-which-goods-are-in-scope-of-carbon-border-adjustment-mechanism-cbam/goods-within-the-fertiliser-sector",
+   "title": "Goods within the fertiliser sector",
+   "updated": "2026-07-16T08:56:24+01:00",
+   "firstPublished": "2026-07-16",
+   "textPath": "collected/archive/pages/uk-values/goods-goods-within-the-fertiliser-sector.txt",
+   "htmlPath": "collected/archive/pages/uk-values/goods-goods-within-the-fertiliser-sector.html"
+  },
+  {
+   "name": "goods-goods-within-the-hydrogen-sector",
+   "url": "https://www.gov.uk/government/publications/check-which-goods-are-in-scope-of-carbon-border-adjustment-mechanism-cbam/goods-within-the-hydrogen-sector",
+   "title": "Goods within the hydrogen sector",
+   "updated": "2026-07-16T08:56:24+01:00",
+   "firstPublished": "2026-07-16",
+   "textPath": "collected/archive/pages/uk-values/goods-goods-within-the-hydrogen-sector.txt",
+   "htmlPath": "collected/archive/pages/uk-values/goods-goods-within-the-hydrogen-sector.html"
+  },
+  {
+   "name": "goods-goods-within-the-iron-and-steel-sector",
+   "url": "https://www.gov.uk/government/publications/check-which-goods-are-in-scope-of-carbon-border-adjustment-mechanism-cbam/goods-within-the-iron-and-steel-sector",
+   "title": "Goods within the iron and steel sector",
+   "updated": "2026-07-16T08:56:24+01:00",
+   "firstPublished": "2026-07-16",
+   "textPath": "collected/archive/pages/uk-values/goods-goods-within-the-iron-and-steel-sector.txt",
+   "htmlPath": "collected/archive/pages/uk-values/goods-goods-within-the-iron-and-steel-sector.html"
+  },
+  {
+   "name": "intensity",
+   "url": "https://www.gov.uk/guidance/getting-the-emissions-intensity-when-importing-carbon-border-adjustment-mechanism-cbam-goods",
+   "title": "Getting the emissions intensity when importing Carbon Border Adjustment Mechanism (CBAM) goods",
+   "updated": "2026-11-19T12:24:04+00:00",
+   "firstPublished": "2026-10-16",
+   "textPath": "collected/archive/pages/uk-values/intensity.txt",
+   "htmlPath": "collected/archive/pages/uk-values/intensity.html"
+  },
+  {
+   "name": "notice-carbon-border-adjustment-mechanism-system-boundaries-document-version-100",
+   "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document/carbon-border-adjustment-mechanism-system-boundaries-document-version-100",
+   "title": "Carbon Border Adjustment Mechanism: System boundaries document, version 1.00 dated 10th July 2026",
+   "updated": "2026-12-18T11:08:35+00:00",
+   "firstPublished": "2026-07-13",
+   "textPath": "collected/archive/pages/uk-values/notice-carbon-border-adjustment-mechanism-system-boundaries-document-version-100.txt",
+   "htmlPath": "collected/archive/pages/uk-values/notice-carbon-border-adjustment-mechanism-system-boundaries-document-version-100.html"
+  },
+  {
+   "name": "notice-the-carbon-border-adjustment-mechanism-default-values-force-of-law-notice-draft",
+   "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document/the-carbon-border-adjustment-mechanism-default-values-force-of-law-notice-draft--4",
+   "title": "The Carbon Border Adjustment Mechanism (Default Values) Force of Law Notice (Draft)",
+   "updated": "2026-12-18T11:08:35+00:00",
+   "firstPublished": "2026-10-16",
+   "textPath": "collected/archive/pages/uk-values/notice-the-carbon-border-adjustment-mechanism-default-values-force-of-law-notice-draft.txt",
+   "htmlPath": "collected/archive/pages/uk-values/notice-the-carbon-border-adjustment-mechanism-default-values-force-of-law-notice-draft.html"
+  },
+  {
+   "name": "notice-the-carbon-border-adjustment-mechanism-force-of-law-notice-draft",
+   "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document/the-carbon-border-adjustment-mechanism-force-of-law-notice-draft",
+   "title": "The Carbon Border Adjustment Mechanism (Administrative Provisions and Determination of Carbon Price Relief) Force of Law Notice (Draft)",
+   "updated": "2026-12-18T11:08:35+00:00",
+   "firstPublished": "2026-07-16",
+   "textPath": "collected/archive/pages/uk-values/notice-the-carbon-border-adjustment-mechanism-force-of-law-notice-draft.txt",
+   "htmlPath": "collected/archive/pages/uk-values/notice-the-carbon-border-adjustment-mechanism-force-of-law-notice-draft.html"
+  },
+  {
+   "name": "policy-carbon-border-adjustment-mechanism-cbam-policy-summary",
+   "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary/carbon-border-adjustment-mechanism-cbam-policy-summary",
+   "title": "Carbon Border Adjustment Mechanism (CBAM): Policy summary",
+   "updated": "2026-12-17T14:14:54+00:00",
+   "firstPublished": "2026-02-10",
+   "textPath": "collected/archive/pages/uk-values/policy-carbon-border-adjustment-mechanism-cbam-policy-summary.txt",
+   "htmlPath": "collected/archive/pages/uk-values/policy-carbon-border-adjustment-mechanism-cbam-policy-summary.html"
+  },
+  {
+   "name": "rates",
+   "url": "https://www.gov.uk/guidance/rates-for-the-carbon-border-adjustment-mechanism-cbam",
+   "title": "Rates for the Carbon Border Adjustment Mechanism (CBAM)",
+   "updated": "2026-12-17T12:29:12+00:00",
+   "firstPublished": "2026-10-16",
+   "textPath": "collected/archive/pages/uk-values/rates.txt",
+   "htmlPath": "collected/archive/pages/uk-values/rates.html"
+  },
+  {
+   "name": "relief",
+   "url": "https://www.gov.uk/guidance/work-out-your-carbon-price-relief",
+   "title": "Work out your Carbon Price Relief",
+   "updated": "2026-12-15T09:15:37+00:00",
+   "firstPublished": "2026-07-16",
+   "textPath": "collected/archive/pages/uk-values/relief.txt",
+   "htmlPath": "collected/archive/pages/uk-values/relief.html"
+  },
+  {
+   "name": "schemes-carbon-border-adjustment-mechanism-list-of-current-qualifying-carbon-pricing-sch",
+   "url": "https://www.gov.uk/government/publications/uk-cbam-current-qualifying-carbon-pricing-schemes/carbon-border-adjustment-mechanism-list-of-current-qualifying-carbon-pricing-schemes",
+   "title": "Carbon Border Adjustment Mechanism: List of current qualifying carbon pricing schemes",
+   "updated": "2026-12-15T08:41:39+00:00",
+   "firstPublished": "2026-08-27",
+   "textPath": "collected/archive/pages/uk-values/schemes-carbon-border-adjustment-mechanism-list-of-current-qualifying-carbon-pricing-sch.txt",
+   "htmlPath": "collected/archive/pages/uk-values/schemes-carbon-border-adjustment-mechanism-list-of-current-qualifying-carbon-pricing-sch.html"
+  }
+ ],
+ "failures": [],
+ "fetchedAt": "2026-12-23T03:28:57+09:00"
+}

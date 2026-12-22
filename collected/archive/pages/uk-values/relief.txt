@@ -1,0 +1,94 @@
+[주소] https://www.gov.uk/guidance/work-out-your-carbon-price-relief
+[제목] Work out your Carbon Price Relief
+[고친 시각] 2026-12-15T09:15:37+00:00
+
+To work out your import-based Carbon Price Relief, you’ll need to calculate the gross recognised import-based charge. This needs to be based on the rules of the import-based scheme that the goods have been subject to.
+To work out your production-based Carbon Price Relief, you’ll need to:
+work out the effective carbon price
+work out the production-based Carbon Price Relief
+You’ll also need to convert any Carbon Price Relief figure into pound sterling (GBP), where applicable.
+Before you start
+You can claim either:
+import-based Carbon Price Relief
+production-based Carbon Price Relief
+You can claim both types of Carbon Price Relief where a good is subject to a production-based carbon charge after the good was subject to the last recognised import-based charge.
+Where you claim both types of relief, the amounts are calculated separately and then added together.
+The total Carbon Price Relief you claim cannot exceed your CBAM liability for the good.
+Work out your import-based Carbon Price Relief
+Before you calculate your import-based Carbon Price Relief, you’ll need to check:
+if your CBAM goods have been subject to a recognised import-based charge
+you have the methodology of the recognised import-based scheme which was applied and resulted in the charge
+you have the information required by the recognised import-based scheme to calculate the gross recognised import-based charge
+You will then need to use the information available to calculate the gross recognised import-based charge that your good was subject to.
+Do not deduct any relief, allowance, exemption, offset, credit, reduction or other adjustment available under the law of the recognised import-based scheme.
+The gross recognised import-based charge is the amount that you can claim as Carbon Price Relief.
+Work out your production-based Carbon Price Relief
+Before you calculate your production-based Carbon Price Relief, you’ll need to check:
+if your CBAM goods have been subject to a qualifying carbon pricing scheme
+you have a completed carbon pricing verification form that’s independently verified for one of the two calendar years prior to the calendar year in which the CBAM good was imported
+you have the publicly available information you need to calculate your Carbon Price Relief
+Work out the effective carbon price
+Follow the calculation steps to work out the effective carbon price. Do not include the following in your calculations:
+emissions subject to free allowances or thresholds, as they have no price
+any compensation, refunds or rebates, as this is done afterwards
+Calculation steps
+Find the total installation emissions (tCO2e) on the carbon pricing verification form. You must check this figure was recorded for one of the two calendar years prior to the calendar year in which the CBAM good was imported.
+Identify the number of those emissions in ‘Step 1’ that were subject to different elements of the qualifying carbon pricing scheme, as listed on the carbon pricing verification form. If the qualifying carbon pricing the good has been subject to sets a limit on the number of emissions that can be subject to each element, this is the maximum amount of emissions that can be included in the calculation for Carbon Price Relief.
+Multiply the emissions subject to each element of the qualifying carbon pricing scheme by the price per tCO2e for each element. For emissions subject to a headline carbon price, greenhouse gas removals with a publicly available price or graduate carbon price, the price should be publicly available from the previous calendar quarter, and where not fixed must be mean average over this period. For greenhouse gas removals with a non-publicly available price, use the price that the verifier has specified on the completed carbon pricing verification form. Add together the resulting figures for each of the relevant elements.
+Divide the totalled figure in ‘Step 3’ by the total installation emissions that you found in ‘Step 1’. This gives you the effective carbon price.
+If there’s compensation
+If the installation has received or is due to receive compensation in the same calendar year as the emissions in ‘Step 1’ and it’s listed in the same carbon pricing verification form, you need to adjust the effective carbon price by:
+dividing the compensation by the total installation emissions from ‘Step 1’
+subtracting this from the effective carbon price worked out in ‘Step 4’
+This net figure is now the effective carbon price.
+For an example where compensation is received or due, read section ‘Example of compensation’.
+Example of working out the effective carbon price for production-based Carbon Price Relief
+The following is an example of an effective carbon price calculation. This example may not apply to every CBAM import.
+Step 1 You import a CBAM good in October 2030. The carbon pricing verification form shows the installations emissions recorded for 2028 were 100,000 tCO2e. The installation was subject to a qualifying carbon pricing scheme that prices emissions in dollars ($).
+Step 2 The 100,000 tCO2e emissions were subject to the following different elements of the qualifying carbon pricing scheme:
+the headline carbon price — 60,000 tCO2e
+free allowances — 20,000 tCO2e
+greenhouse gas removals with a publicly available price — 15,000 tCO2e
+greenhouse gas removals without a publicly available price — 5,000 tCO2e
+Do not calculate for free allowances as their price is $0, so it will not impact on the final effective carbon price.
+Step 3 The publicly available prices per tCO2e for each element in the previous calendar quarter (July to September 2030) are:
+headline carbon price at $15.50 per tCO2e
+greenhouse gas removals at $45 per tCO2e
+The carbon pricing verification form shows the price for the greenhouse gas removals without a publicly available price as $30 per tCO2e .
+Multiply the price by emissions relevant to each element:
+headline carbon price at $15.50 per tCO2e × 60,000 tCO2e = $930,000
+greenhouse gas removals with a publicly available price at $45.00 per tCO2e × 15,000 tCO2e = $675,000
+greenhouse gas removals without a publicly available price at $30.00 per tCO2e × 5,000 tCO2e = $150,000
+Add the amounts together:
+$930,000 + $675,000 + $150,000 = $1,755,000
+Step 4 To find the effective carbon price, divide the total figure from ‘Step 3’ by the total emissions from ‘Step 1’:
+$1,755,000 ÷ 100,000 tCO2e = $17.55 per tCO2e
+Example of compensation
+The following example will explain how to calculate the effective carbon price if compensation is due in the same calendar year as the emissions.
+The installation received or was due $800,000 compensation for the calendar year 2028.
+Divide this compensation by the total emissions from ‘Step 1’:
+$800,000 ÷ 100,000 tCO2e = $8 per tCO2e
+Subtract $8 that from the effective carbon price calculated at ‘Step 4’ to get the new effective carbon price:
+$17.55 per tCO2e – $8 per tCO2e = $9.55 per tCO2e.
+Work out the production-based Carbon Price Relief
+You’ll need to multiply together the:
+effective carbon price — the amount you’ve worked out in the calculation steps
+embodied emissions subject to a qualifying carbon pricing scheme — the amount of emissions that rate applies to
+For the embodied emissions figure, use the same emissions values used for your CBAM emissions reporting. This may be actual emissions or default values, depending on the method used to report the emissions.
+Do this for each CBAM good you wish to claim production-based Carbon Price Relief for. This includes where a CBAM good was used in manufacture and processing of another CBAM good.
+If your production-based Carbon Price Relief figure is in a foreign currency, you must convert it to pound sterling (GBP) so you can subtract it from your CBAM tax liability.
+Convert your Carbon Price Relief figure
+If you do not convert the Carbon Price Relief figure into sterling (GBP), you will not be able to claim the relief, and you’ll need to pay your full CBAM tax liability.
+You must use the published Carbon Price Relief currency exchange rates to convert your Carbon Price Relief into sterling (GBP).
+The exchange rates will be made available at the beginning of the calendar quarter for which they will apply.
+You must check and use the exchange rate for the calendar quarter prior to the point of import.
+The calendar quarters are:
+1 January up to and including 31 March
+1 April up to and including 30 June
+1 July up to and including 30 September
+1 October up to and including 31 December
+Example
+If your good was imported into the UK on 1 June 2030, you must use the exchange rate published for the period January to March 2030.
+Where a CBAM good was subject to multiple carbon prices in different jurisdictions, including carbon prices on precursor emissions, the correct exchange rate for each currency must be used.
+Following conversion, you must round down to two decimal places.
+The total relief claimed cannot exceed the amount of CBAM liability due.

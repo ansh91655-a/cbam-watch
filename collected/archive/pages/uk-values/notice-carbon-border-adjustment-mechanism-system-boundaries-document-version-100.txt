@@ -1,0 +1,570 @@
+[주소] https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document/carbon-border-adjustment-mechanism-system-boundaries-document-version-100
+[제목] Carbon Border Adjustment Mechanism: System boundaries document, version 1.00 dated 10th July 2026
+[고친 시각] 2026-12-18T11:08:35+00:00
+
+1. Definitions
+To determine embodied direct emissions within Carbon Border Adjustment Mechanism (CBAM) goods, as listed in Schedule 16 of the Finance Act 2026 the parameters for which production processes are relevant to the UK CBAM must be established. Those will be the same for both the use of actual monitoring, reporting and verification of actual embodied emissions as set out in the Carbon Border Adjustment Mechanism (Emissions and Verification) Regulations 2026 and for default emissions values published by HM Treasury.
+The system boundaries of production processes must be used alongside relevant data, including:
+emissions at the installation level
+the attribution of emissions to production processes
+emissions embodied within CBAM goods for the determination of embodied emissions as required for the fulfilment of reporting obligations under the CBAM
+Where relevant, liable persons must acquire this required information from the operators of installations producing the relevant CBAM goods imported to the UK.
+This document details the system boundaries relevant to all CBAM goods.
+For the purpose of this document, the following definitions apply:
+‘Biogas’ means gaseous fuels produced from biomass.
+‘Biomass’ means the biodegradable fraction of products, waste and residues from biological origin from agriculture, including vegetal and animal substances, from forestry and related industries, including fisheries and aquaculture, as well as the biodegradable fraction of waste, including industrial and municipal waste of biological origin.
+‘Combustion emissions’ means greenhouse gas emissions occurring during the exothermic reaction of a fuel with oxygen.
+‘Complex good’ means a good made using one or more precursor goods.
+‘Direct emissions’ means emissions related to the production processes of CBAM goods. This includes (but is not limited to) emissions from the production of heating and cooling consumed during the production processes, irrespective of whether the heating or cooling was produced on or off site.
+‘Emissions and verification notice’ means the notice made under the powers in the Carbon Border Adjustment Mechanism (Emissions and Verification) Regulations 2026.
+‘Functional unit’ means the amount of goods produced in tonnes (t) classified under the same commodity code. Where Regulation 2 of the Carbon Border Adjustment Mechanism (Emissions and Verification) Regulations 2026 refers to ‘weight’ determined in accordance with this document, that is a reference to the functional unit. Exceptions to this are as follows:
+a) for fertilisers, the kilograms of nitrogen contained in the goods produced under the respective commodity codes shall constitute the functional unit
+b) for commodity codes 2523 10 00, 2523 21 00, 2523 29 00, and 2523 90 00, the tonnes of clinker contained in the goods produced under the respective commodity codes shall constitute the functional unit
+‘Joint production process’ means the chemical or physical processes carried out to produce goods under multiple CN codes to which different functional units apply, where precursors relevant for complex goods are produced in the same installation as the complex goods, and where the respective precursors are not transferred out for sale or use in other production processes, and the operator covers the production of these precursors and complex goods under a joint production process.
+‘Multifunctional production process’ means the chemical or physical processes carried out to produce goods under multiple CN codes, to which different functional units apply, and its specified system boundaries regarding inputs, outputs, and corresponding emissions where the goods to which different functional units apply are produced through the same processes.
+‘Perfluorocarbons’ means tetrafluoromethane and hexafluoroethane.
+‘Process emissions’ means greenhouse gas emissions other than combustion emissions occurring as a result of intentional and unintentional reactions between substances or their transformation, for a primary purpose other than the generation of heat, including from the following processes:
+a) the chemical, electrolytic or pyrometallurgical reduction of metal compounds in ores, concentrates and secondary materials
+b) the removal of impurities from metals and metal compounds
+c) the decomposition of carbonates, including those used for flue gas cleaning
+d) chemical syntheses of products and intermediate products where the carbon bearing material participates in the reaction
+e) the use of carbon containing additives or raw materials
+f) the chemical or electrolytic reduction of metalloid oxides or non-metal oxides such as silicon oxides and phosphates
+‘Production process’ means —
+a) for goods under the same CN code and to which the same functional unit applies, the chemical or physical processes carried out to produce those goods and the specified system boundaries regarding inputs, outputs, and corresponding emissions
+b) a multifunctional production process
+c) a joint production process, where an operator elects to use this process for the purposes of the monitoring and calculation of embodied emissions
+‘Production route’ means a specific technology used in a production process to produce goods.
+‘Residue’ means a substance that is not the end product that a production process directly seeks to produce; it is not a primary aim of the production process and the process has not been deliberately modified to produce it.
+‘Waste’ means any substance or object which the holder discards or intends or is required to discard, excluding substances that have been intentionally modified or contaminated in order to meet this definition.
+‘Waste gas’ means a gas containing incompletely oxidised carbon in a gaseous state under standard conditions which is a result of any of the processes listed in definition (11).
+‘Weight’ is a term used in the Carbon Border Adjustment Mechanism (Emissions and Verification) Regulations 2026, but in this document is referred to as ‘functional units’ (see definition above).
+2. Mapping of commodity codes to aggregated goods categories
+Tables 1a to 1e define aggregated goods categories and relevant greenhouse gases for each commodity code listed in Schedule 16 to the Finance Act 2026. These categories are used to define system boundaries of production processes of CBAM goods.
+Table 1a: Mapping of commodity codes to aggregated goods categories — Aluminium goods
+Skip past table 1
+Commodity Code
+Classification
+Aggregated goods category
+Greenhouse gas
+7601
+Unwrought aluminium
+Unwrought aluminium
+Carbon dioxide and perfluorocarbons
+7603
+Aluminium powders and flakes
+Aluminium products
+Carbon dioxide and perfluorocarbons
+7604
+Aluminium bars, rods and profiles
+Aluminium products
+Carbon dioxide and perfluorocarbons
+7605
+Aluminium wire
+Aluminium products
+Carbon dioxide and perfluorocarbons
+7606
+Aluminium plates, sheets and strip, of a thickness exceeding 0.2 mm
+Aluminium products
+Carbon dioxide and perfluorocarbons
+7607
+Aluminium foil (whether or not printed or backed with paper, paper-board, plastics or similar backing materials) of a thickness (excluding any backing) not exceeding 0.2 mm
+Aluminium products
+Carbon dioxide and perfluorocarbons
+7608
+Aluminium tubes and pipes
+Aluminium products
+Carbon dioxide and perfluorocarbons
+7609 00 00
+Aluminium tube or pipe fittings (for example, couplings, elbows, sleeves)
+Aluminium products
+Carbon dioxide and perfluorocarbons
+7610
+Certain Aluminium structures (excluding prefabricated buildings of heading 9406) and parts of structures (for example, bridges and bridge-sections, towers, lattice masts, roofs, roofing frameworks, doors and windows and their frames and thresholds for doors, balustrades, pillars and columns); aluminium plates, rods, profiles, tubes and the like, prepared for use in structures
+Aluminium products
+Carbon dioxide and perfluorocarbons
+7611 00 00
+Aluminium reservoirs, tanks, vats and similar containers, for any material (other than compressed or liquefied gas), of a capacity exceeding 300 litres, whether or not lined or heat-insulated, but not fitted with mechanical or thermal equipment
+Aluminium products
+Carbon dioxide and perfluorocarbons
+7612
+Aluminium casks, drums, cans, boxes and similar containers (including rigid or collapsible tubular containers), for any material (other than compressed or liquefied gas), of a capacity not exceeding 300 litres whether or not lined or heat-insulated, but not fitted with mechanical or thermal equipment
+Aluminium products
+Carbon dioxide and perfluorocarbons
+7613 00 00
+Aluminium containers for compressed or liquefied gas
+Aluminium products
+Carbon dioxide and perfluorocarbons
+7614
+Stranded wire, cables, plaited bands and the like, of aluminium, not electrically insulated
+Aluminium products
+Carbon dioxide and perfluorocarbons
+7616
+Other articles of aluminium
+Aluminium products
+Carbon dioxide and perfluorocarbons
+Table 1b: Mapping of commodity codes to aggregated goods categories — Cement
+Skip past table 2
+Commodity Code
+Classification
+Aggregated goods category
+Greenhouse gas
+2507 00 80
+Other kaolinic clays
+Calcined clay
+Carbon dioxide
+2523 10 00
+Cement clinkers
+Cement clinker
+Carbon dioxide
+2523 21 00
+White Portland cement, whether or not artificially coloured
+Cement
+Carbon dioxide
+2523 29 00
+Other Portland cement
+Cement
+Carbon dioxide
+2523 30 00
+Aluminous cement
+Aluminous cement
+Carbon dioxide
+2523 90 00
+Other hydraulic cements
+Cement
+Carbon dioxide
+Table 1c: Mapping of commodity codes to aggregated goods categories — Fertilisers
+Skip past table 3
+Commodity Code
+Classification
+Aggregated goods category
+Greenhouse gas
+2808 00 00
+Nitric acid; sulphonitric acids
+Nitric acid
+Carbon dioxide and nitrous oxide
+2814
+Ammonia, anhydrous or in aqueous solution
+Ammonia
+Carbon dioxide
+2834 21 00
+Nitrates of potassium
+Mixed fertilisers
+Carbon dioxide and nitrous oxide
+3102, Except: 3102 10
+Mineral or chemical fertilisers, nitrogenous, Except: Urea
+Mixed fertilisers
+Carbon dioxide and nitrous oxide
+3102 10
+Urea, whether or not in aqueous solution
+Urea
+Carbon dioxide
+3105, Except: 3105 60
+Mineral or chemical fertilisers containing 2 or 3 of the fertilising elements nitrogen, phosphorus and potassium; other fertilisers; goods of this chapter in tablets or similar forms or in packages of a gross weight not exceeding 10 kg. Except: Mineral or chemical fertilisers containing the 2 fertilising elements phosphorus and potassium
+Mixed fertilisers
+Carbon dioxide and nitrous oxide
+Table 1d: Mapping of commodity codes to aggregated goods categories — Hydrogen
+Skip past table 4
+Commodity Code
+Classification
+Aggregated goods category
+Greenhouse gas
+2804 10 00
+Hydrogen
+Hydrogen
+Carbon dioxide
+Table 1e: Mapping of commodity codes to aggregated goods categories — Iron and steel goods
+Skip past table 5
+Commodity Code
+Classification
+Aggregated goods category
+Greenhouse gas
+2601 12
+Agglomerated iron ores and concentrates, other than roasted iron pyrites
+Sintered Ore
+Carbon dioxide
+7201
+Pig iron and spiegeleisen in pigs, blocks, or other primary forms. Some products under 7205 (Granules and powders, of pig iron, spiegeleisen, iron, or steel) may be covered here
+Pig Iron
+Carbon dioxide
+7202 1
+Ferro-manganese
+FeMn
+Carbon dioxide
+7202 29
+Ferro-silicon
+FeSi
+Carbon dioxide
+7202 4
+Ferro-chromium
+FeCr
+Carbon dioxide
+7202 6
+Ferro-nickel
+FeNi
+Carbon dioxide
+7203
+Ferrous products obtained by direct reduction of iron ore and other spongy ferrous products
+DRI
+Carbon dioxide
+7206
+Iron and non-alloy steel in ingots or other primary forms (excluding iron of heading 7203)
+Crude steel
+Carbon dioxide
+7207
+Semi-finished products of iron or non-alloy steel
+Iron or steel products
+Carbon dioxide
+7218
+Stainless steel in ingots or other primary forms; semi-finished products of stainless steel
+Iron or steel products
+Carbon dioxide
+7224
+Other alloy steel in ingots or other primary forms; semi-finished products of other alloy steel
+Iron or steel products
+Carbon dioxide
+7205
+Granules and powders, of pig iron, spiegeleisen, iron or steel (if not covered under category pig iron)
+Iron or steel products
+Carbon dioxide
+7208
+Flat-rolled products of iron or non-alloy steel, of a width of 600 mm or more, hot-rolled, not clad, plated or coated
+Iron or steel products
+Carbon dioxide
+7209
+Flat-rolled products of iron or non-alloy steel, of a width of 600 mm or more, cold-rolled (cold-reduced), not clad, plated or coated
+Iron or steel products
+Carbon dioxide
+7210
+Flat-rolled products of iron or non-alloy steel, of a width of 600 mm or more, clad, plated or coated
+Iron or steel products
+Carbon dioxide
+7211
+Flat-rolled products of iron or non-alloy steel, of a width of less than 600 mm, not clad, plated or coated
+Iron or steel products
+Carbon dioxide
+7212
+Flat-rolled products of iron or non-alloy steel, of a width of less than 600 mm, clad, plated or coated
+Iron or steel products
+Carbon dioxide
+7213
+Bars and rods, hot-rolled, in irregularly wound coils, of iron or non-alloy steel
+Iron or steel products
+Carbon dioxide
+7214
+Other bars and rods of iron or non-alloy steel, not further worked than forged, hot-rolled, hot-drawn or hot-extruded, but including those twisted after rolling
+Iron or steel products
+Carbon dioxide
+7215
+Other bars and rods of iron or non-alloy steel
+Iron or steel products
+Carbon dioxide
+7216
+Angles, shapes and sections of iron or non-alloy steel
+Iron or steel products
+Carbon dioxide
+7217
+Wire of iron or non-alloy steel
+Iron or steel products
+Carbon dioxide
+7219
+Flat-rolled products of stainless steel, of a width of 600 mm or more
+Iron or steel products
+Carbon dioxide
+7220
+Flat-rolled products of stainless steel, of a width of less than 600 mm
+Iron or steel products
+Carbon dioxide
+7221
+Bars and rods, hot-rolled, in irregularly wound coils, of stainless steel
+Iron or steel products
+Carbon dioxide
+7222
+Other bars and rods of stainless steel; angles, shapes and sections of stainless steel
+Iron or steel products
+Carbon dioxide
+7223
+Wire of stainless steel
+Iron or steel products
+Carbon dioxide
+7225
+Flat-rolled products of other alloy steel, of a width of 600 mm or more
+Iron or steel products
+Carbon dioxide
+7226
+Flat-rolled products of other alloy steel, of a width of less than 600 mm
+Iron or steel products
+Carbon dioxide
+7227
+Bars and rods, hot-rolled, in irregularly wound coils, of other alloy steel
+Iron or steel products
+Carbon dioxide
+7228
+Other bars and rods of other alloy steel; angles, shapes and sections, of other alloy steel; hollow drill bars and rods, of alloy or non-alloy steel
+Iron or steel products
+Carbon dioxide
+7229
+Wire of other alloy steel
+Iron or steel products
+Carbon dioxide
+7301
+Sheet piling of iron or steel, whether or not drilled, punched or made from assembled elements; welded angles, shapes and sections, of iron or steel
+Iron or steel products
+Carbon dioxide
+7302
+Railway or tramway track construction material of iron or steel, the following: rails, check-rails and rack rails, switch blades, crossing frogs, point rods and other crossing pieces, sleepers (cross-ties), fish- plates, chairs, chair wedges, sole plates (base plates), rail clips, bedplates, ties and other material specialised for jointing or fixing rails
+Iron or steel products
+Carbon dioxide
+7303
+Tubes, pipes and hollow profiles, of cast iron
+Iron or steel products
+Carbon dioxide
+7304
+Tubes, pipes and hollow profiles, seamless, of iron (other than cast iron) or steel
+Iron or steel products
+Carbon dioxide
+7305
+Other tubes and pipes (for example, welded, riveted or similarly closed), having circular cross-sections, the external diameter of which exceeds 406.4 mm, of iron or steel
+Iron or steel products
+Carbon dioxide
+7306
+Other tubes, pipes and hollow profiles (for example, open seam or welded, riveted or similarly closed), of iron or steel
+Iron or steel products
+Carbon dioxide
+7307
+Tube or pipe fittings (for example, couplings, elbows, sleeves), of iron or steel
+Iron or steel products
+Carbon dioxide
+7308
+Structures (excluding prefabricated buildings of heading 9406) and parts of structures (for example, bridges and bridge-sections, lock- gates, towers, lattice masts, roofs, roofing frameworks, doors and windows and their frames and thresholds for doors, shutters, balustrades, pillars and columns), of iron or steel; plates, rods, angles, shapes sections, tubes and the like, prepared for use in structures, of iron or steel
+Iron or steel products
+Carbon dioxide
+7309
+Reservoirs, tanks, vats and similar containers for any material (other than compressed or liquefied gas), of iron or steel, of a capacity exceeding 300 litres, whether or not lined or heat-insulated, but not fitted with mechanical or thermal equipment
+Iron or steel products
+Carbon dioxide
+7310
+Tanks, casks, drums, cans, boxes and similar containers, for any material (other than compressed or liquefied gas), of iron or steel, of a capacity not exceeding 300 litres, whether or not lined or heat-insulated, but not fitted with mechanical or thermal equipment
+Iron or steel products
+Carbon dioxide
+7311
+Containers for compressed or liquefied gas, of iron or steel
+Iron or steel products
+Carbon dioxide
+7318
+Screws, bolts, nuts, coach screws, screw hooks, rivets, cotters, cotter pins, washers (including spring washers) and similar articles, of iron or steel
+Iron or steel products
+Carbon dioxide
+7326
+Other articles of iron or steel
+Iron or steel products
+Carbon dioxide
+3. System boundaries
+3.1. Cross-sectoral rules
+Guidance note
+Embodied direct emissions of CBAM goods should include the emissions of the production process and, for complex goods, the embodied direct emissions of the precursor goods used to produce the functional unit of the complex good. The system boundaries are defined in accordance with the aggregated goods categories (see Tables 1a to 1e). They include the direct emissions from all processes directly or indirectly linked to the production processes, and the embodied emissions of precursor goods. This applies whether these precursors are produced in the same installation or acquired from a different installation.
+The details of each aggregated goods category are set out below in points 3.2. to 3.18. Any CBAM goods produced by means of a production route not listed in points 3.2. to 3.18 are subject to the cross-sectoral rules described in this point, and to the sector-specific rules if the production route is a combination of the production routes listed in points 3.2. to 3.18.
+The purchase and maintenance of infrastructure and equipment are excluded from the system boundaries.
+Aluminium goods
+3.2. Unwrought aluminium
+3.2.1. System boundary
+a) Primary (electrolytic) smelting
+For this production route, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes emitting carbon dioxide (CO2) emissions from the consumption of electrodes or electrode pastes
+all processes directly or indirectly linked to the production processes emitting CO2 emissions from any fuels used (such as for drying and pre-heating of raw materials, heating of electrolysis cells, heating required for casting)
+all processes directly or indirectly linked to the production processes emitting CO2 emissions from any flue gas treatment, from soda ash or limestone if relevant
+perfluorocarbon emissions caused by anode effects monitored in accordance with the heading entitled ‘Requirements for determining perfluorocarbon emissions’ in the emissions and verification notice
+Relevant precursors: none
+b) Secondary melting (recycling)
+Secondary melting (recycling) of aluminium uses aluminium scrap as main input. However, where unwrought aluminium from other sources is added, it is treated like a precursor.
+For this production route, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes emitting CO2 emissions from any fuels used for drying and pre-heating of raw materials, used in melting furnaces, in pre-treatment of scrap such as de-coating and de-oiling, and combustion of the related residues, and fuels required for casting of ingots, billets or slabs
+all processes directly or indirectly linked to the production processes emitting CO2 emissions from any fuels used in associated activities such as treatment of skimmings and slag recovery
+all processes directly or indirectly linked to the production processes emitting CO2 emissions from any flue gas treatment, from soda ash or limestone if relevant
+Relevant precursors: unwrought aluminium from other sources, if used in the process
+3.3. Aluminium products
+3.3.1. System boundary
+For aluminium products, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes emitting CO2 emissions from combustion of fuels and process emissions from flue gas treatment, excluding the following processes: cutting, welding and finishing of aluminium products
+Relevant precursors:
+unwrought aluminium, if used in the production process (treat primary and secondary aluminium separately, if data is known)
+aluminium products, if used in the production process
+Cement
+3.4. Calcined clay
+3.4.1. System boundary
+For calcined clay, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes, such as raw material preparation, mixing, drying, and calcining, and flue gas cleaning
+CO2 emissions from the combustion of fuels as well as from raw materials, where relevant
+Relevant precursors: none
+3.5. Cement clinker
+Guidance note
+No distinction shall be made between grey and white cement.
+3.5.1. System boundary
+For cement clinker, direct emissions monitoring shall encompass:
+calcination of limestone and other carbonates in the raw materials, conventional fossil kiln fuels, alternative fossil-based kiln fuels and raw materials, biomass kiln fuels (such as waste-derived fuels), non-kiln fuels, non-carbonate carbon content in raw materials, or alternative raw materials such as fly ash used in the raw meal in the kiln and raw materials used for flue gas scrubbing
+the additional provisions of the section entitled ‘Additional rules for Method B’ in the emissions and verification notice
+Relevant precursors: none
+3.6. Cement
+3.6.1. System boundary
+For cement, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes, where relevant for drying of materials
+Relevant precursors:
+cement clinker
+calcined clay, if used in the process
+3.7. Aluminous cement
+3.7.1. System boundary
+For aluminous cement, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes where fuel is combusted
+process emissions from carbonates in raw materials, if applicable, and flue gas cleaning
+Relevant precursors: none
+Fertilisers
+3.8. Nitric acid
+3.8.1. System boundary
+For nitric acid, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes, and from flue gas cleaning
+all sources emitting nitrous oxide (N2O) from the production process, including unabated and abated emissions. Any N2O emissions from the combustion of fuels are excluded from monitoring
+Relevant precursors: ammonia (as 100% ammonia)
+3.9. Ammonia
+3.9.1. System boundary
+a) Haber-Bosch process with steam reforming of natural gas or biogas
+For this production route, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes, and from flue gas cleaning
+all fuels are to be monitored, irrespective of whether used as energetic or non-energetic input
+where biogas is used, the provisions of the section entitled ‘Criteria for zero-rating of biomass emissions’ in the emissions and verification notice shall be taken into account
+b) Haber-Bosch process with gasification of coal or other fuels
+This production route applies where hydrogen is produced by gasification of coal, heavy refinery fuels or other fossil feedstock. Input materials may include biomass, for which the provisions of the section entitled ‘Criteria for zero-rating of biomass emissions’ in the emissions and verification notice shall be taken into account.
+For this production route, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes, and from flue gas cleaning
+each fuel input shall be monitored as one fuel stream, irrespective of whether it is used as energetic or non-energetic input
+Relevant precursors: separately produced hydrogen, if used in the process
+3.10. Mixed fertilisers
+Guidance note
+This point applies to the production of all kinds of nitrogen-containing fertilisers falling within the aggregated goods category of mixed fertilisers, including ammonium nitrate (CN 310230), calcium ammonium nitrate (CN 3102 4010 00), ammonium sulphate (CN 310221), ammonium phosphates (CN 310530 and 310540), urea ammonium nitrate solutions (CN 310280), as well as nitrogen-phosphorus (NP) (CN 310551 and CN 310559), nitrogen-potassium (NK) (CN 310590) and nitrogen-phosphorus-potassium (NPK) (CN 310520) fertilisers.
+The amounts of different nitrogen compounds contained in the final product shall be recorded as follows:
+content of N as ammonium (NH4+)
+content of N as nitrate (NO3–)
+content of N as urea
+content of N in other (organic) forms
+3.10.1. System boundary
+All kinds of operations are included such as mixing, neutralisation, granulation, prilling, irrespective of whether only physical mixing or chemical reactions take place.
+For mixed fertilisers, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes, such as driers and for heating input materials, and from flue gas cleaning
+Relevant precursors:
+ammonia (as 100% ammonia), if used in the process
+nitric acid (as 100% nitric acid), if used in the process
+urea, if used in the process
+mixed fertilisers (in particular salts containing ammonium or nitrate), if used in the process
+3.11. Urea
+3.11.1. System boundary
+For urea, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes, and from flue gas cleaning
+where CO2 is received from another installation as a process input, the amount of CO2 used as a process input shall be considered an embodied emission in the imported urea
+Relevant precursors: ammonia (as 100% ammonia)
+Hydrogen
+3.12. Hydrogen
+Guidance note
+Only the production of pure hydrogen or mixtures of hydrogen with nitrogen usable in ammonia production shall be considered.
+3.12.1. System boundary
+a) Steam reforming and partial oxidation
+For these production routes, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to hydrogen production and the separation of hydrogen and carbon monoxide, and flue gas cleaning
+all fuels used in the hydrogen production process irrespective of their energetic or non-energetic use, and fuels used for other combustion processes including for the purpose of producing hot water or steam
+b) Steam cracking
+For this production route, direct emissions monitoring shall encompass:
+all processes directly linked to hydrogen production
+all processes directly or indirectly linked to the production processes, and from flue gas cleaning
+Relevant precursors: none
+Iron and steel goods
+3.13. Sintered Ore
+Guidance note
+This aggregated goods category includes all kinds of iron ore pellet production (for sale of pellets as well as for direct use in the same installation) and sinter production. To the extent covered by commodity code 2601 12 00, also iron ores used as precursors for ferro-chromium (FeCr), ferro-silicon (FeSi), ferro-manganese (FeMn), ferro-nickel (FeNi) may be covered.
+3.13.1. System boundary
+For sintered ore, direct emissions monitoring shall encompass:
+all processes emitting CO2 from process materials such as limestone and other carbonates or carbonate ores
+all processes emitting CO2 from all fuels including coke, waste gases such as coke oven gas, blast furnace gas or converter gas; directly or indirectly linked to the production process, and materials used for flue gas cleaning
+Relevant precursors: none
+3.14. Pig Iron
+Guidance note
+This aggregated goods category includes non-alloyed pig iron from blast furnaces as well as alloy-containing pig irons (for example, spiegeleisen), irrespective of the physical form (such as ingots, granules). Nickel pig iron (NPI) is included if the nickel content is lower than 10%. In integrated steel plants, liquid pig iron (‘hot metal’) directly charged to the oxygen converter is the product which separates the production process for pig iron from the production process of crude steel. Where the installation does not sell or transfer pig iron to other installations, a joint production process including crude steel can be established subject to the rules of the section entitled ‘Production processes and functional unit’ in the emissions and verification notice.
+3.14.1. System boundary
+a) Blast furnace route
+For this production route, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes emitting CO2 from fuels and reducing agents such as coke, coke dust, coal, fuel oils, plastic wastes, natural gas, wood wastes, charcoal, as well as from waste gases such as coke oven gas, blast furnace gas or converter gas
+where biomass is used, the provisions of the section entitled ‘Criteria for zero-rating of biomass emissions’ in the emissions and verification notice shall be taken into account; all processes directly or indirectly linked to the production processes emitting CO2 from process materials such as limestone, magnesite, and other carbonates, carbonate ores; materials for flue gas cleaning
+carbon remaining in the product or in slags or wastes is taken into account by using a mass balance method in accordance with the section entitled ‘Mass balance method’ in the emissions and verification notice
+Relevant precursors:
+sintered ore
+pig iron or DRI from other installations or production processes, if used in the process
+FeMn, FeSi, FeCr, FeNi if used in the process
+hydrogen if used in the process
+b) Smelting reduction
+For this production route, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes emitting CO2 from fuels and reducing agents such as coke, coke dust, coal, fuel oils, plastic wastes, natural gas, wood wastes, charcoal, waste gases from the process or converter gas
+where biomass is used, the provisions of the section entitled ‘Criteria for zero-rating of biomass emissions’ in the emissions and verification notice shall be taken into account
+all processes directly or indirectly linked to the production processes emitting CO2 from process materials such as limestone, magnesite, and other carbonates, carbonate ores; materials for flue gas cleaning
+carbon remaining in the product or in slags or wastes is taken into account by using a mass balance method in accordance with the section entitled ‘Mass balance method’ in the emissions and verification notice
+3.15. FeMn, FeSi, FeCr and FeNi
+Guidance note
+This process covers only the production of the alloys identified under commodity codes 7202 1, 7202 29, 7202 4 and 7202 6. Other iron materials with significant alloy content such as spiegeleisen are not covered in the FeMn, FeSi, FeCr and FeNi aggregated goods categories. NPI is included if the nickel content is greater than 10%. Where waste gases or other flue gases are emitted without abatement, CO contained in the waste gas shall be considered as the molar equivalent of CO emissions.
+3.15.1. System boundary
+For FeMn, FeSi, FeCr and FeNi, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes emitting CO2 emissions caused by fuel inputs, irrespective of whether they are used for energetic or non-energetic use
+all processes directly or indirectly linked to the production processes emitting CO2 emissions from
+process inputs such as limestone and from flue gas cleaning
+all processes directly or indirectly linked to the production processes emitting CO2 emissions from the consumption of electrodes or electrode pastes
+carbon remaining in the product or in slags or wastes is taken into account by using a mass balance method in accordance with the section entitled ‘Mass balance method’ in the emissions and verification notice
+Relevant precursors: sintered ore, if used in the process
+3.16. DRI
+Guidance note
+There is only one production route defined, although different technologies may use different qualities of ores, which may require pelletisation or sintering, and different reducing agents (natural gas, diverse fossil fuels or biomass, hydrogen). Therefore, precursors sintered ore or hydrogen may be relevant. As products, iron sponge, hot briquetted iron (HBI) or other forms of direct reduced iron may be relevant, including DRI which is immediately fed to electric arc furnaces or other downstream processes.
+Where the installation does not sell or transfer DRI to other installations, a joint production process including steel can be established subject to the rules of the section entitled ‘Production processes and functional unit’ in the emissions and verification notice.
+3.16.1 System boundary
+For DRI, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes emitting CO2 from fuels and reducing agents, such as coal, natural gas, fuel oils, waste gases from the process or converter gas
+where biogas or other forms of biomass are used, the provisions of the section entitled ‘Criteria for zero-rating of biomass emissions’ in the emissions and verification notice shall be taken into account
+all processes directly or indirectly linked to the production processes emitting CO2 from process materials such as limestone, magnesite, and other carbonates, carbonate ores, materials for flue gas cleaning
+carbon remaining in the product or in slags or wastes is taken into account by using a mass balance method in accordance with the section entitled ‘Mass balance method’ in the emissions and verification notice
+Relevant precursors:
+sintered ore, if used in the process
+hydrogen, if used in the process
+pig iron or DRI from other installations or production processes, if used in the process
+FeMn, FeSi, FeCr, FeNi if used in the process
+3.17. Crude steel
+Guidance note
+The system boundary shall cover all necessary activities and units for obtaining crude steel:
+if the process starts from hot metal (liquid pig iron), the system boundary shall include the basic oxygen converter, vacuum degassing, secondary metallurgy, argon oxygen decarburisation / vacuum oxygen decarburisation, continuous casting or ingot casting, where relevant hot-rolling or forging, and all necessary auxiliary activities such as transfers, re-heating, and flue gas cleaning
+if the process uses an electric arc furnace, the system boundary shall include all relevant activities and units such as the electric arc furnace itself, secondary metallurgy, vacuum degassing, argon oxygen decarburisation/vacuum oxygen decarburisation, continuous casting or ingot casting, where relevant hot-rolling or forging, and all necessary auxiliary activities such as transfers, heating of raw materials and equipment, re-heating, and flue gas cleaning
+only primary hot-rolling and rough shaping by forging to obtain the semi-finished products under commodity codes 7207, 7218 and 7224 are included in this aggregated goods category. All other rolling and forging processes are included in the aggregated goods category ‘iron and steel products’
+3.17.1. System boundary
+a) Basic oxygen steelmaking
+For this production route, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes emitting CO2 from fuels such as coal, natural gas, fuel oils, waste gases such as blast furnace gas, coke oven gas or converter gas
+all processes directly or indirectly linked to the production processes emitting CO2 from process materials such as limestone, magnesite, and other carbonates, carbonate ores, materials for flue gas cleaning
+carbon entering the process in scrap, alloys, graphite and carbon remaining in the product or in slags or wastes is taken into account by using a mass balance method in accordance with the section entitled ‘Mass balance method’ in the emissions and verification notice
+Relevant precursors:
+pig iron, DRI, if used in the process
+FeMn, FeSi, FeCr, FeNi if used in the process
+crude steel from other installations or production processes if used in the process
+b) Electric arc furnace
+For this production route, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes emitting CO2 from fuels such as coal, natural gas, fuel oils, as well as from waste gases such as blast furnace gas, coke oven gas or converter gas
+all processes directly or indirectly linked to the production processes emitting CO2 from the consumption of electrodes and electrode pastes
+all processes directly or indirectly linked to the production processes emitting CO2 from process materials such as limestone, magnesite, and other carbonates, carbonate ores; materials for flue gas cleaning
+carbon entering the process, such as in the form of scrap, alloys and graphite, and carbon remaining in the product or in slags or wastes is taken into account by using a mass balance method in accordance with the section entitled ‘Mass balance method’ in the emissions and verification notice
+Relevant precursors:
+pig iron, DRI, if used in the process
+FeMn, FeSi, FeCr, FeNi if used in the process
+crude steel from other installations or production processes if used in the process
+3.18. Iron and steel products
+3.18.1. System boundary
+For iron or steel products, direct emissions monitoring shall encompass:
+all processes directly or indirectly linked to the production processes emitting CO2 emissions from combustion of fuels and process emissions from flue gas treatment, including re-heating, re-melting, casting, hot rolling, cold rolling, forging, annealing, coating, galvanizing, wire drawing, pickling and excluding the following processes:
+plating
+cutting
+welding
+finishing of iron or steel products
+Relevant precursors:
+crude steel, if used in the process
+pig iron, DRI, if used in the process
+FeMn, FeSi, FeCr, FeNi, if used in the process
+iron or steel products, if used in the process
