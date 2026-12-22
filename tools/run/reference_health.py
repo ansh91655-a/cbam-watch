@@ -85,11 +85,11 @@ def report_lines(book=None):
     return _lines("배출량 보고서 안내", stop + tell)
 
 
-def roadmap_lines():
+def roadmap_lines(day=None):
     """첫 신고 일정: 자료의 꼴과 근거, 다음 신고의 기한과 기간이 자료에 있는지."""
     body, dated = read_json(roadmap.SOURCE, None), read_json(duties.SOURCE, None)
     found = roadmap.problems(body, dated, read_json(prepare.SOURCE, None))
-    return _lines("첫 신고 일정", found + (roadmap.stale(body, dated) if not roadmap.blocking(found) else []))
+    return _lines("첫 신고 일정", found + (roadmap.stale(body, dated, day.isoformat() if day else None) if not roadmap.blocking(found) else []))
 
 
 def new_acts(terms, entries):
@@ -104,16 +104,17 @@ def new_acts(terms, entries):
     return sorted(set(found))
 
 
-def problems(entries=None):
+def problems(entries=None, day=None):
+    """참고 자료에서 사람이 볼 것 모두. day는 보는 날(datetime.date)이고, 주지 않으면 오늘이다."""
     entries = read_json(RELATED, {}).get("entries", []) if entries is None else entries
     found = _lines("CBAM 계수", factor.problems(read_json(factor.SOURCE, None)))
     found += _lines("실무 달력", duties.problems(read_json(duties.SOURCE, None)))
     terms = read_json(calc.SOURCE, None)
     found += _lines("인증서 비용 추정", calc.problems(terms, read_json(calc.GOODS, None)))
-    found += _lines("영국 비용 추정", ukcalc.problems(read_json(ukcalc.SOURCE, None), read_json(ukcalc.VALUES, None))) + uk_lines()
+    found += _lines("영국 비용 추정", ukcalc.problems(read_json(ukcalc.SOURCE, None), read_json(ukcalc.VALUES, None))) + uk_lines(day=day)
     found += country_lines()
     found += report_lines()
-    found += roadmap_lines()
+    found += roadmap_lines(day)
     found += _lines("조문 잇기", crossrefs.source_problems())
     found += handbook_lines()
     for celex, title in new_acts(terms, entries):

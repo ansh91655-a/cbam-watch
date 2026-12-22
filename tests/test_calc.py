@@ -1,16 +1,19 @@
 """인증서 비용 추정: 받아 둔 표 읽기(calc.source), 품목 자료 만들기(calc.build), 검사와 공개 모양(publish.calc), 화면의 셈(site/js/calc/compute.js)."""
 import copy
+import datetime
 import json
 import pathlib
 import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 from tools.calc import build, source
 from tools.calc.source import Unreadable
 from tools.common.jsonio import read_json
 from tools.publish import calc, factor
+from tools.publish.report import versions
 from tools.run import reference_health
 
 
@@ -188,18 +191,29 @@ class PublishTest(unittest.TestCase):
 
 
 class ReferenceHealthTest(unittest.TestCase):
+    DAY = datetime.date(2026, 12, 23)   # 자료를 맞춰 본 날. 오늘로 보면 날이 지나 알리는 것(영국의 새 분기 요율, 다음 신고의 기한) 때문에 시험이 실패한다
     ENTRIES = [
         {"celex": "32025R2620", "title": "Commission Implementing Regulation (EU) 2025/2620 of 16 December 2025 laying down rules"},
         {"celex": "32026R1740", "title": "Commission Implementing Regulation (EU) 2026/1740 correcting Implementing Regulation (EU) 2025/2621"},
         {"celex": "52026PC0619", "title": "Proposal amending Directive 2003/87/EC as regards revised benchmark values"},
     ]
 
+    def setUp(self):   # 양식의 새 판은 자동 수집이 받으므로, 받은 날에 이 시험이 실패하지 않게 한다(새 판의 알림은 test_report가 본다)
+        held = mock.patch.object(versions, "newer", lambda guide, state=None: [])
+        held.start()
+        self.addCleanup(held.stop)
+
     def test_nothing_is_reported_while_the_data_agrees_with_the_stored_texts(self):
-        self.assertEqual(reference_health.problems(self.ENTRIES), [])
+        self.assertEqual(reference_health.problems(self.ENTRIES, self.DAY), [])
+
+    def test_what_the_passing_days_bring_is_reported(self):
+        late = reference_health.problems(self.ENTRIES, datetime.date(2060, 1, 4))
+        for told in ("영국 비용 추정: 요율: ", "영국 비용 추정: 환율: ", "첫 신고 일정: 역할 "):
+            self.assertTrue(any(line.startswith(told) for line in late), told)
 
     def test_a_new_act_that_amends_a_law_behind_the_estimate_is_reported(self):
         newer = self.ENTRIES + [{"celex": "32027R0100", "title": "Commission Implementing Regulation (EU) 2027/100 amending Implementing Regulation (EU) 2025/2620 as regards the CBAM benchmarks"}]
-        found = reference_health.problems(newer)
+        found = reference_health.problems(newer, self.DAY)
         self.assertEqual(len(found), 1)
         self.assertIn("32027R0100", found[0])
         self.assertIn("인증서 비용 추정", found[0])

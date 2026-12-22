@@ -76,7 +76,7 @@ class DataTest(unittest.TestCase):
 
     def test_the_stored_roadmap_matches_the_legal_texts(self):
         self.assertEqual(self.problems(self.body), [])
-        self.assertEqual(roadmap.stale(self.body, self.duties), [])
+        self.assertEqual(roadmap.stale(self.body, self.duties, self.body["asOf"]), [])
 
     def test_a_moved_period_is_reported_as_drift(self):
         body = copy.deepcopy(self.body)
