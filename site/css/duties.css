@@ -22,14 +22,15 @@ html[data-theme="midnight"] .duty-day[data-kind="기한"] .date-box { color: var
 .duty[data-flash="true"] { background: var(--accent-soft); box-shadow: 0 0 0 10px var(--accent-soft); }
 .duty-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: 400; }
 .duty-head strong { font-size: var(--fs-l); font-weight: 750; letter-spacing: -0.015em; }
+.duty-tags { display: inline-flex; gap: 6px; }   /* 표시들은 한 덩어리로 줄을 바꾼다 */
 .duty .pill[data-tone="due"] { border-color: transparent; background: var(--accent-soft); color: var(--on-accent); font-weight: 700; }
 html[data-theme="midnight"] .duty .pill[data-tone="due"] { color: var(--accent); }
 .duty-text { max-width: 62em; color: var(--ink-2); }
 .duty-supplier { display: grid; gap: 2px; max-width: 66em; padding: 10px 14px; border-radius: 12px; background: var(--brand-soft); font-size: var(--fs-s); color: var(--ink-2); }
 .duty-supplier b { color: var(--brand); font-weight: 750; }
-.duty-who, .duty-basis { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: var(--fs-s); }
-.duty-who > span:first-child, .duty-basis > span:first-child { color: var(--ink-3); font-weight: 600; }
-.duty-basis a { display: inline-flex; align-items: center; gap: 4px; }
+.duty-who, .duty-basis { display: flex; align-items: baseline; gap: 10px; font-size: var(--fs-s); }   /* 이름은 왼쪽에, 긴 글은 오른쪽에서 줄을 바꾼다 */
+.duty-who > :first-child, .duty-basis > :first-child { flex: none; color: var(--ink-3); font-weight: 600; }
+.duty-who > :last-child, .duty-basis > :last-child { min-width: 0; }
 
 /* 지난 의무: 접어 두었다가 펼친다. 흐리게 하지 않고(글자의 대비가 떨어진다) 색을 빼서 가라앉힌다 */
 .duty-finished { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 16px 20px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); }

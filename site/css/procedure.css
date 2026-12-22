@@ -22,7 +22,6 @@ a.who-chip:hover { text-decoration: underline; }
 .cite-label { flex: none; font-weight: 700; }
 .cite-line ul { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; padding: 0; list-style: none; }
 .cite-line li { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
-.cite-line a { display: inline-flex; align-items: center; gap: 3px; }
 .cite-seen { font-variant-numeric: tabular-nums; }
 .cite-seen::before { content: "("; }
 .cite-seen::after { content: ")"; }
@@ -66,7 +65,6 @@ a.who-chip:hover { text-decoration: underline; }
 .ps-events time { font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
 .ps-event-text { color: var(--ink); max-width: 68ch; }
 .ps-event-src { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.8rem; }
-.ps-event-src a { display: inline-flex; align-items: center; gap: 3px; }
 .ps-note, .ps-none { font-size: var(--fs-s); color: var(--ink-2); max-width: 68ch; }
 .ps-none { color: var(--ink-3); }
 .ps-what { font-size: var(--fs-s); }

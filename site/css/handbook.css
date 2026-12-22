@@ -78,7 +78,6 @@ ol.hb-list { list-style: decimal; }
 .hb-caveat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; padding: 12px 14px; border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 15%, var(--surface)); font-size: var(--fs-s); }
 .hb-caveat .icon { margin-top: 3px; color: var(--warn); }
 .hb-refs { align-items: baseline; }
-.hb-refs a .icon { margin-left: 3px; vertical-align: -1px; }
 /* 바깥 문서의 근거: 문서의 링크 뒤에 그 문서에 댄 조와 항을 글로 적는다 */
 .hb-ref-doc { display: inline; }
 .hb-ref-parts { margin-left: 6px; color: var(--ink-2); }

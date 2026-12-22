@@ -45,7 +45,6 @@
 .chart-sources { display: grid; gap: 4px; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--line-2); list-style: none; font-size: var(--fs-s); }
 .chart-sources li { display: flex; flex-wrap: wrap; gap: 4px 10px; }
 .chart-sources strong { color: var(--ink-2); font-weight: 700; }
-.chart-sources a { display: inline-flex; align-items: center; gap: 4px; }
 
 /* 전체를 몫으로 나눈 막대(js/ui/splitbar.js). 몫 사이는 바탕색으로 2px 띄운다. 색은 선이 둘인 그림과 같은 짝(색 검사로 확인한 것)을 쓰고,
    몫이 셋이면 셋째 색(--chart-line-3)을 가운데에 둔다. */

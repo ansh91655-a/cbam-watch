@@ -17,7 +17,6 @@
 .sector-aside { gap: 20px; }
 .sector-sec { gap: 12px; }
 .sector-lead { max-width: 80em; font-size: var(--fs-s); color: var(--ink-3); }
-.sector-lead a { display: inline-flex; align-items: center; gap: 4px; }
 
 /* 문서마다 한 칸: 왼쪽에 이름과 가는 길, 오른쪽에 유의할 점과 큰 절 */
 .sector-docs { display: grid; gap: 12px; }

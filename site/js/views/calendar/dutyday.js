@@ -19,9 +19,11 @@ function duty(one, refs) {
   return h("article", { class: "duty", id: `duty-${one.id}`, tabindex: "-1" }, [
     h("h4", { class: "duty-head" }, [
       h("strong", { text: one.title }),
-      h("span", { class: "pill", "data-scheme": one.scheme, text: one.schemeName }),
-      h("span", { class: "pill", "data-tone": one.kind === "기한" ? "due" : null, text: one.kind }),
-      one.repeat ? h("span", { class: "pill", text: "매년" }) : null,
+      h("span", { class: "duty-tags" }, [
+        h("span", { class: "pill", "data-scheme": one.scheme, text: one.schemeName }),
+        h("span", { class: "pill", "data-tone": one.kind === "기한" ? "due" : null, text: one.kind }),
+        one.repeat ? h("span", { class: "pill", text: "매년" }) : null,
+      ]),
     ]),
     h("p", { class: "duty-who" }, [h("span", { text: "대상" }), h("span", { text: one.who })]),
     h("p", { class: "duty-text", text: one.text }),
