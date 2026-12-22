@@ -3,6 +3,7 @@
 import * as data from "../data.js";
 import { HIGH_NAME, isHigh } from "../news/importance.js";
 import { kindLabel } from "../news/kind.js";
+import { quoteBody, quoteName, quoteNote } from "../news/quote.js";
 import { isAside } from "../toolkit/shelf.js";
 import { empty, fill, h, safeLink, unsplit } from "../ui/dom.js";
 import { gloss } from "../ui/gloss.js";
@@ -39,9 +40,9 @@ function head(item, topic) {
 
 function excerpt(item) {
   return h("section", { class: "item-excerpt", "aria-labelledby": "h-excerpt" }, [
-    h("h2", { id: "h-excerpt", text: "원문 발췌" }),
-    h("blockquote", { lang: "en", cite: item.link || null }, String(item.excerpt).split("\n").filter(Boolean).map((line) => h("p", { text: line }))),
-    h("p", { class: "count", text: "요약의 근거가 된 원문의 해당 부분입니다." }),
+    h("h2", { id: "h-excerpt", text: quoteName(item.quote) }),
+    quoteBody(item),
+    h("p", { class: "count", text: quoteNote(item.quote) }),
   ]);
 }
 
@@ -72,7 +73,7 @@ function body(item, refs) {
       ? h("p", { class: "item-summary withdrawn", text: "요약 제공을 중단한 소식입니다. 원문에서 확인해 주세요." })
       : (item.summary ? h("p", { class: "item-summary", text: item.summary }) : h("p", { class: "item-summary withdrawn", text: "별도 요약 없이 제목과 원문 링크만 제공하는 소식입니다." })),
     !item.withdrawn && item.impact ? h("p", { class: "card-impact item-impact" }, [h("strong", { text: "실무 영향" }), h("span", { text: item.impact })]) : null,
-    !item.withdrawn && item.excerpt ? excerpt(item) : null,
+    !item.withdrawn && item.quote ? excerpt(item) : null,
     item.withdrawn ? null : lawRefs(refs, "관련 법령과 조문"),
     source ? h("div", { class: "item-actions" }, [source, host ? h("span", { class: "count", text: `${host}에서 열립니다` }) : null]) : null,
     // 제목만 옮겨 실은 소식(brief)에는 요약이 없으므로 요약이라고 부르지 않는다

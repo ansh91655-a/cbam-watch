@@ -414,14 +414,108 @@
    "sourceCode": "ec-news",
    "sourceName": "EC CBAM Communication and News",
    "link": "https://taxation-customs.ec.europa.eu/news/european-commission-publishes-series-guidance-documents-support-cbam-implementation-definitive-2026-08-14_en",
-   "excerpt": "The European Commission publishes a series of guidance documents to support CBAM implementation in the definitive period\nOn 14 August 2026, the European Commission published a series of ten guidance documents to help non-EU operators with the implementation of the Carbon Border Adjustment Mechanism (CBAM) during its definitive period.\n14 August 2026\nThe series is made up of four general guidance documents and six sector-specific guides:\nGuidance documents No. 5a–5f: Sector-specific guidance: dedicated overviews of production processes, value chains and monitoring and reporting considerations for each CBAM sector (cement, hydrogen, fertilisers, iron and steel, aluminium, electricity), each supplemented with worked examples.",
+   "excerpt": "The European Commission publishes a series of guidance documents to support CBAM implementation in the definitive period\nOn 14 August 2026, the European Commission published a series of ten guidance documents to help non-EU operators with the implementation of the Carbon Border Adjustment Mechanism (CBAM) during its definitive period.\nThe series is made up of four general guidance documents and six sector-specific guides:\nGuidance No.\n1\nIntroduction to CBAM concepts\n2\nQuick guide for non-EU operators\n3\nCalculation of embedded emissions\n4\nCalculation of the free allocation adjustment\n5a\nSector-specific guidance document on cement\n5b\nSector-specific guidance document on hydrogen\n5c\nSector-specific guidance document on fertilisers\n5d\nSector-specific guidance document on iron and steel\n5e\nSector-specific guidance document on aluminium\n5f\nSector-specific guidance document on electricity",
    "listed": "2026-11-10",
    "checkedAt": "2026-11-10T21:03:29+09:00",
    "authoring": "자동",
    "backfill": true,
    "use": "manual",
    "name": "확정기간 이행 가이던스 10종",
-   "about": "일반 4종(개념 소개, 비EU 사업자용 요약, 내재배출량 산정, 무상할당 조정)과 품목별 6종(시멘트, 수소, 비료, 철강, 알루미늄, 전력)입니다."
+   "about": "일반 4종(개념 소개, 비EU 사업자용 요약, 내재배출량 산정, 무상할당 조정)과 품목별 6종(시멘트, 수소, 비료, 철강, 알루미늄, 전력)입니다.",
+   "quote": {
+    "title": "The European Commission publishes a series of guidance documents to support CBAM implementation in the definitive period",
+    "parts": [
+     {
+      "kind": "p",
+      "text": "On 14 August 2026, the European Commission published a series of ten guidance documents to help non-EU operators with the implementation of the Carbon Border Adjustment Mechanism (CBAM) during its definitive period."
+     },
+     {
+      "kind": "p",
+      "text": "The series is made up of four general guidance documents and six sector-specific guides:"
+     }
+    ],
+    "table": {
+     "head": [
+      [
+       "번호",
+       "Guidance No."
+      ],
+      "가이던스"
+     ],
+     "rows": [
+      [
+       "1",
+       [
+        "CBAM 개념 소개",
+        "Introduction to CBAM concepts"
+       ]
+      ],
+      [
+       "2",
+       [
+        "비EU 사업자를 위한 CBAM 이행 요약 안내",
+        "Quick guide for non-EU operators"
+       ]
+      ],
+      [
+       "3",
+       [
+        "제품의 내재배출량 산정 방법",
+        "Calculation of embedded emissions"
+       ]
+      ],
+      [
+       "4",
+       [
+        "무상할당 조정 산정",
+        "Calculation of the free allocation adjustment"
+       ]
+      ],
+      [
+       "5a",
+       [
+        "시멘트",
+        "Sector-specific guidance document on cement"
+       ]
+      ],
+      [
+       "5b",
+       [
+        "수소",
+        "Sector-specific guidance document on hydrogen"
+       ]
+      ],
+      [
+       "5c",
+       [
+        "비료",
+        "Sector-specific guidance document on fertilisers"
+       ]
+      ],
+      [
+       "5d",
+       [
+        "철강",
+        "Sector-specific guidance document on iron and steel"
+       ]
+      ],
+      [
+       "5e",
+       [
+        "알루미늄",
+        "Sector-specific guidance document on aluminium"
+       ]
+      ],
+      [
+       "5f",
+       [
+        "전력",
+        "Sector-specific guidance document on electricity"
+       ]
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "20260731-ec-news-acf37c",
@@ -606,11 +700,60 @@
    "sourceCode": "ec-news",
    "sourceName": "EC CBAM Communication and News",
    "link": "https://taxation-customs.ec.europa.eu/news/first-cbam-certificate-price-be-published-7-april-2026-03-06_en",
-   "excerpt": "First CBAM Certificate price to be published on 7 April\nThe implementation of the EU’s Carbon Border Adjustment Mechanism (CBAM) reaches a new milestone: the first quarterly price of CBAM certificates will soon be published by the European Commission.\n6 March 2026\nThe price of a quarter will be calculated during the first calendar week of the following quarter, and published on the first working day of the calendar week following the calculation week. The first publication is expected on Tuesday, 7 April. For transparency and operational purposes, publication will take place on the European Commission’s CBAM webpage.\n7 April 2026\n6 July 2026\n5 October 2026\n4 January 2027",
+   "excerpt": "First CBAM Certificate price to be published on 7 April\nThe price of a quarter will be calculated during the first calendar week of the following quarter, and published on the first working day of the calendar week following the calculation week.\nThe quarterly prices of CBAM certificates applicable in 2026 will be published on the following dates:\nFirst quarter\n7 April 2026\nSecond quarter\n6 July 2026\nThird quarter\n5 October 2026\nFourth quarter\n4 January 2027",
    "listed": "2026-11-10",
    "checkedAt": "2026-11-10T21:03:29+09:00",
    "authoring": "자동",
-   "backfill": true
+   "backfill": true,
+   "quote": {
+    "title": "First CBAM Certificate price to be published on 7 April",
+    "parts": [
+     {
+      "kind": "p",
+      "text": "The price of a quarter will be calculated during the first calendar week of the following quarter, and published on the first working day of the calendar week following the calculation week."
+     },
+     {
+      "kind": "p",
+      "text": "The quarterly prices of CBAM certificates applicable in 2026 will be published on the following dates:"
+     }
+    ],
+    "table": {
+     "head": [
+      "2026년 분기",
+      "가격 게시일"
+     ],
+     "rows": [
+      [
+       [
+        "1분기",
+        "First quarter"
+       ],
+       "2026-04-07"
+      ],
+      [
+       [
+        "2분기",
+        "Second quarter"
+       ],
+       "2026-07-06"
+      ],
+      [
+       [
+        "3분기",
+        "Third quarter"
+       ],
+       "2026-10-05"
+      ],
+      [
+       [
+        "4분기",
+        "Fourth quarter"
+       ],
+       "2027-01-04"
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "20260302-ec-news-8d7942",
@@ -651,11 +794,52 @@
    "sourceCode": "ec-news",
    "sourceName": "EC CBAM Communication and News",
    "link": "https://taxation-customs.ec.europa.eu/news/cbam-successfully-entered-force-1-january-2026-2026-01-14_en",
-   "excerpt": "CBAM successfully entered into force on 1 January 2026\nThe Carbon Border Adjustment Mechanism (CBAM) successfully entered into force on 1 January 2026.\n14 January 2026\nMore than 12000 of economic operators submitted an application for CBAM authorisation till 7th January 2026.\nMore than 4100 CBAM economic operators successfully obtained CBAM authorized declarant status across EU prior to and immediately after 1 January 2026.\nIn total from the 1 January to 7 January 2026, 10483 Import Customs Declarations with CBAM goods were validated automatically and in real time via integrated customs systems.\nCBAM imports declared in the first reporting window (from 1 until 6 January 2026) covered 1.655.613 tonnes of goods with the following split per sector:\nIron & Steel: 98% of total CBAM-covered volumes",
+   "excerpt": "CBAM successfully entered into force on 1 January 2026\nMore than 12000 of economic operators submitted an application for CBAM authorisation till 7th January 2026.\nMore than 4100 CBAM economic operators successfully obtained CBAM authorized declarant status across EU prior to and immediately after 1 January 2026.\nIn total from the 1 January to 7 January 2026, 10483 Import Customs Declarations with CBAM goods were validated automatically and in real time via integrated customs systems.\nCBAM imports declared in the first reporting window (from 1 until 6 January 2026) covered 1.655.613 tonnes of goods with the following split per sector:\nIron & Steel: 98% of total CBAM-covered volumes\nAluminium: 0,3%\nFertilisers: 1,2%\nCement: 0,5%\nElectricity & Hydrogen: 0 % (Note: data to be considered as a preliminary snapshot. Import of electricity & hydrogen will appear as the transmission of data becomes complete.)",
    "listed": "2026-11-10",
    "checkedAt": "2026-11-10T21:03:29+09:00",
    "authoring": "자동",
-   "backfill": true
+   "backfill": true,
+   "quote": {
+    "title": "CBAM successfully entered into force on 1 January 2026",
+    "parts": [
+     {
+      "kind": "p",
+      "text": "More than 12000 of economic operators submitted an application for CBAM authorisation till 7th January 2026."
+     },
+     {
+      "kind": "p",
+      "text": "More than 4100 CBAM economic operators successfully obtained CBAM authorized declarant status across EU prior to and immediately after 1 January 2026."
+     },
+     {
+      "kind": "p",
+      "text": "In total from the 1 January to 7 January 2026, 10483 Import Customs Declarations with CBAM goods were validated automatically and in real time via integrated customs systems."
+     },
+     {
+      "kind": "p",
+      "text": "CBAM imports declared in the first reporting window (from 1 until 6 January 2026) covered 1.655.613 tonnes of goods with the following split per sector:"
+     },
+     {
+      "kind": "li",
+      "text": "Iron & Steel: 98% of total CBAM-covered volumes"
+     },
+     {
+      "kind": "li",
+      "text": "Aluminium: 0,3%"
+     },
+     {
+      "kind": "li",
+      "text": "Fertilisers: 1,2%"
+     },
+     {
+      "kind": "li",
+      "text": "Cement: 0,5%"
+     },
+     {
+      "kind": "li",
+      "text": "Electricity & Hydrogen: 0 % (Note: data to be considered as a preliminary snapshot. Import of electricity & hydrogen will appear as the transmission of data becomes complete.)"
+     }
+    ]
+   }
   },
   {
    "id": "20251223-ec-news-1aa8cc",
@@ -4359,11 +4543,56 @@
    "sourceName": "EC CBAM Newsletter",
    "link": "https://ec.europa.eu/newsroom/taxud/newsletter-archives/76921",
    "impact": "",
-   "excerpt": "CBAM Newsletter #2: The latest updates and become a CBAM Insider\n25/06/2026\nDue to GDPR rules, we kindly ask you to subscribe to our CBAM newsletter by 30 July 2026 to continue receiving updates from us. If you choose not to subscribe, we’ll unfortunately have to remove you from our mailing list after this date.\nFirst CBAM certificate price is available. Read more\nCouncil agreement on strengthening CBAM. Read more\nTechnical study on indirect emissions in the CBAM. Read more\nThe Commission’s CBAM website now features a dedicated page with a range of communications materials, including:\nA toolkit featuring ready-made text for newsletters and social media: ready for publication in your internal or external channels and regularly updated.\nFactsheets: key aspects of CBAM implementation explained in several languages\nFrequently Asked Questions (FAQs): answers to common CBAM questions",
+   "excerpt": "CBAM Newsletter #2: The latest updates and become a CBAM Insider\nDue to GDPR rules, we kindly ask you to subscribe to our CBAM newsletter by 30 July 2026 to continue receiving updates from us.\nWhat’s the latest on CBAM?\nFirst CBAM certificate price is available.\nCouncil agreement on strengthening CBAM.\nTechnical study on indirect emissions in the CBAM.\nShare CBAM information in your network\nThe Commission’s CBAM website now features a dedicated page with a range of communications materials, including:\nA toolkit featuring ready-made text for newsletters and social media: ready for publication in your internal or external channels and regularly updated.\nFactsheets: key aspects of CBAM implementation explained in several languages\nFrequently Asked Questions (FAQs): answers to common CBAM questions",
    "listed": "2026-11-10",
    "checkedAt": "2026-11-10T21:25:06+09:00",
    "authoring": "자동",
-   "backfill": true
+   "backfill": true,
+   "quote": {
+    "title": "CBAM Newsletter #2: The latest updates and become a CBAM Insider",
+    "parts": [
+     {
+      "kind": "p",
+      "text": "Due to GDPR rules, we kindly ask you to subscribe to our CBAM newsletter by 30 July 2026 to continue receiving updates from us."
+     },
+     {
+      "kind": "h",
+      "text": "What’s the latest on CBAM?"
+     },
+     {
+      "kind": "li",
+      "text": "First CBAM certificate price is available."
+     },
+     {
+      "kind": "li",
+      "text": "Council agreement on strengthening CBAM."
+     },
+     {
+      "kind": "li",
+      "text": "Technical study on indirect emissions in the CBAM."
+     },
+     {
+      "kind": "h",
+      "text": "Share CBAM information in your network"
+     },
+     {
+      "kind": "p",
+      "text": "The Commission’s CBAM website now features a dedicated page with a range of communications materials, including:"
+     },
+     {
+      "kind": "li",
+      "text": "A toolkit featuring ready-made text for newsletters and social media: ready for publication in your internal or external channels and regularly updated."
+     },
+     {
+      "kind": "li",
+      "text": "Factsheets: key aspects of CBAM implementation explained in several languages"
+     },
+     {
+      "kind": "li",
+      "text": "Frequently Asked Questions (FAQs): answers to common CBAM questions"
+     }
+    ]
+   }
   },
   {
    "id": "20260311-ec-newsletter-a7e4bf",
@@ -4449,12 +4678,49 @@
    "sourceCode": "ec-press",
    "sourceName": "European Commission Press corner",
    "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_25_3088",
-   "excerpt": "Additional anti-circumvention measures\nCBAM review report",
+   "excerpt": "Commission strengthens the Carbon Border Adjustment Mechanism\nExtension to downstream products\nTo combat this, the Commission plans to expand CBAM's reach to include 180 steel and aluminium-intensive products, like machinery and appliances, ensuring emissions are reduced rather than relocated.\nAdditional anti-circumvention measures\nKey proposals include enhanced reporting requirements for better traceability of CBAM goods and addressing emission intensity misdeclarations.\nTemporary Decarbonisation Fund\nFinancing will come from member state contributions, constituting 25% of revenues from CBAM certificate sales in 2026 and 2027, while the remaining 75% will be an EU Own Resource.\nCBAM review report\nThe Commission also published a report reviewing the experience with the delivery of the CBAM during the transitional period from October 2023 to the end of 2025.",
    "listed": "2026-11-10",
    "checkedAt": "2026-11-10T22:25:01+09:00",
    "authoring": "자동",
    "backfill": true,
-   "revised": "2026-11-14"
+   "revised": "2026-11-14",
+   "quote": {
+    "title": "Commission strengthens the Carbon Border Adjustment Mechanism",
+    "parts": [
+     {
+      "kind": "h",
+      "text": "Extension to downstream products"
+     },
+     {
+      "kind": "p",
+      "text": "To combat this, the Commission plans to expand CBAM's reach to include 180 steel and aluminium-intensive products, like machinery and appliances, ensuring emissions are reduced rather than relocated."
+     },
+     {
+      "kind": "h",
+      "text": "Additional anti-circumvention measures"
+     },
+     {
+      "kind": "p",
+      "text": "Key proposals include enhanced reporting requirements for better traceability of CBAM goods and addressing emission intensity misdeclarations."
+     },
+     {
+      "kind": "h",
+      "text": "Temporary Decarbonisation Fund"
+     },
+     {
+      "kind": "p",
+      "text": "Financing will come from member state contributions, constituting 25% of revenues from CBAM certificate sales in 2026 and 2027, while the remaining 75% will be an EU Own Resource."
+     },
+     {
+      "kind": "h",
+      "text": "CBAM review report"
+     },
+     {
+      "kind": "p",
+      "text": "The Commission also published a report reviewing the experience with the delivery of the CBAM during the transitional period from October 2023 to the end of 2025."
+     }
+    ]
+   }
   },
   {
    "id": "20260224-ec-press-055d0b",
@@ -5112,11 +5378,50 @@
    "sourceName": "EUR-Lex",
    "link": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:62023CJ0512",
    "impact": "CBAM 규정은 이 판결로 취소되지 않았으므로, 규정에 따른 의무와 일정은 그대로입니다.",
-   "excerpt": "Provisional text\nJUDGMENT OF THE COURT (Second Chamber)\n12 November 2026 (*)\n( Action for interim measures – Regulation (EU) 2023/956 – Carbon Border Adjustment Mechanism – Legal basis of that regulation – Determination – Act supplementing a pre-existing act – Article 192(1) TFEU – Point (a) of the first subparagraph of Article 192(2) TFEU – Provisions primarily of a fiscal nature – Strict interpretation – Market-based measure )\nIn Case C‑512/23,\nACTION for annulment under Article 263 TFEU, brought on 8 August 2023,\n1 By its application, the Republic of Poland claims that the Court should annul Regulation (EU) 2023/956 of the European Parliament and of the Council of 10 May 2023 establishing a carbon border adjustment mechanism (OJ 2023 L 130, p. 52; ‘the contested regulation’).",
+   "excerpt": "JUDGMENT OF THE COURT (Second Chamber)\nC‑512/23\n12 November 2026\nBy its application, the Republic of Poland claims that the Court should annul Regulation (EU) 2023/956 of the European Parliament and of the Council of 10 May 2023 establishing a carbon border adjustment mechanism\nIt follows from paragraphs 51 to 68 of the present judgment that the sole objective of the contested regulation is the protection of the environment.\nOn those grounds, the Court (Second Chamber) hereby:\n1. Dismisses the action;\n2. Orders the Republic of Poland to bears its own costs and to pay the costs incurred by the European Parliament and the Council of the European Union;\n3. Orders the European Commission to bear its own costs.",
    "listed": "2026-11-13",
    "checkedAt": "2026-11-13T08:20:59+09:00",
    "authoring": "자동",
-   "revised": "2026-11-13"
+   "revised": "2026-11-13",
+   "quote": {
+    "title": "Judgment of the Court (Second Chamber)",
+    "facts": [
+     [
+      "사건 번호",
+      "C‑512/23"
+     ],
+     [
+      "선고일",
+      "2026년 11월 12일"
+     ]
+    ],
+    "parts": [
+     {
+      "kind": "p",
+      "text": "By its application, the Republic of Poland claims that the Court should annul Regulation (EU) 2023/956 of the European Parliament and of the Council of 10 May 2023 establishing a carbon border adjustment mechanism …"
+     },
+     {
+      "kind": "p",
+      "text": "It follows from paragraphs 51 to 68 of the present judgment that the sole objective of the contested regulation is the protection of the environment."
+     },
+     {
+      "kind": "p",
+      "text": "On those grounds, the Court (Second Chamber) hereby:"
+     },
+     {
+      "kind": "li",
+      "text": "1. Dismisses the action;"
+     },
+     {
+      "kind": "li",
+      "text": "2. Orders the Republic of Poland to bears its own costs and to pay the costs incurred by the European Parliament and the Council of the European Union;"
+     },
+     {
+      "kind": "li",
+      "text": "3. Orders the European Commission to bear its own costs."
+     }
+    ]
+   }
   },
   {
    "id": "20261116-carbon-pulse-19bf1b",
@@ -5224,8 +5529,8 @@
   },
   {
    "id": "20261116-ec-documents-7a1a2a",
-   "title": "CBAM 인정 현황 문서 새 판: 협약 상대 표기에 IN NABCB 추가",
-   "summary": "EU 집행위원회의 CBAM 인정 현황(State-of-play CBAM accreditation) 문서가 새 판으로 바뀌었습니다. 표의 한 칸에 적힌 협약(Agreement) 상대가 UA의 NAAU와 UK UKAS에서 UA의 NAAU, UK UKAS, IN NABCB로 바뀌었습니다. 합계(Total) 줄의 수는 24, 20, 7, 7로 이전 판과 같습니다.",
+   "title": "CBAM 인정 현황 문서 새 판: 스웨덴 인정기구의 협약 상대에 인도 NABCB 추가",
+   "summary": "EU 집행위원회의 CBAM 인정 현황(State-of-play CBAM accreditation) 문서가 새 판으로 바뀌었습니다. 스웨덴 인정기구(Swedac)의 줄에서, 제3국 신청인의 인정에 동의했는지를 적은 칸의 협약(Agreement) 상대가 우크라이나 NAAU와 영국 UKAS에서 우크라이나 NAAU, 영국 UKAS, 인도 NABCB로 바뀌었습니다. 합계(Total) 줄의 수는 24, 20, 7, 7로 이전 판과 같습니다.",
    "kind": "원문 변경",
    "topic": "verify",
    "importance": "보통",
@@ -5238,10 +5543,61 @@
    "link": "https://taxation-customs.ec.europa.eu/document/download/a782dacf-ab68-44cc-986c-28fd1b4daa94_en?filename=State-of-play%20CBAM%20accreditation.pdf",
    "published": "",
    "impact": "",
-   "excerpt": "State-of-play CBAM accreditation\nYes\nYes\n+ Agreement with UA’s\nNAAU , UK UKAS & IN\nNABCB\nYes\nYes\nTotal\n24\n20\n7\n7",
+   "excerpt": "State-of-play CBAM accreditation\nCountry / NAB\nAgreed to provide CBAM accreditation\nReady to accept applications\nAgreed to accredit third-country applicants\nAlready accepting third-country applications\nSwedish Board for Accreditation and Conformity Assessment (Swedac)\nYes\nYes + Agreement with UA’s NAAU , UK UKAS & IN NABCB\nTotal\n24\n20\n7",
    "listed": "2026-11-16",
    "checkedAt": "2026-11-16T08:21:09+09:00",
-   "authoring": "자동"
+   "authoring": "자동",
+   "quote": {
+    "title": "State-of-play CBAM accreditation",
+    "table": {
+     "head": [
+      [
+       "국가인정기구",
+       "Country / NAB"
+      ],
+      [
+       "CBAM 인정 제공에 동의",
+       "Agreed to provide CBAM accreditation"
+      ],
+      [
+       "신청 접수 준비 완료",
+       "Ready to accept applications"
+      ],
+      [
+       "제3국 신청인 인정에 동의",
+       "Agreed to accredit third-country applicants"
+      ],
+      [
+       "제3국 신청 접수 중",
+       "Already accepting third-country applications"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "스웨덴",
+        "Swedish Board for Accreditation and Conformity Assessment (Swedac)"
+       ],
+       "Yes",
+       "Yes",
+       "Yes + Agreement with UA’s NAAU, UK UKAS & IN NABCB",
+       "Yes"
+      ],
+      [
+       [
+        "전체 합계",
+        "Total"
+       ],
+       "24",
+       "20",
+       "7",
+       "7"
+      ]
+     ]
+    },
+    "note": "NAAU는 우크라이나, UKAS는 영국, NABCB는 인도의 인정기구입니다."
+   },
+   "revised": "2026-12-22"
   },
   {
    "id": "20261116-kba-europe-e8bb89",
@@ -5612,10 +5968,62 @@
    "link": "https://taxation-customs.ec.europa.eu/document/download/5595ce5b-9fd2-42f6-9908-ed6325338ffa_en?filename=20251208-Updated-list-of-NCAs-for-CBAM.pdf",
    "published": "",
    "impact": "",
-   "excerpt": "CBAM\ncountry\nNational Competent Authority\nIS\n(Iceland)\nUmhverfis- og orkustofnun\nIcelandic Environment and Energy Agency\nContact point\nEmail: cbam@uos.is\nTel: +354 569 6000\nAddress\nSuðurlandsbraut 24, 108 Reykjavík\nWebsite\nhttps://uos.is/cbam\nNO\n(Norway)\nMiljødirektoratet\nNorwegian Environment Agency\nContact point\nE-mail: cbam@miljodir.no\nAddress\nGrensesvingen 7, 0661 Oslo\nPostboks 5672 Torgarden, 7485 Trondheim\nWebsite\nhttps://www.miljodirektoratet.no/ansvarsomrader/internasjonalt/eu\n-regelverk/cbam/",
+   "excerpt": "National Competent Authority\nCBAM country\nContact point\nWebsite\nIceland\nUmhverfis- og orkustofnun\nIcelandic Environment and Energy Agency\ncbam@uos.is\n+354 569 6000\nhttps://uos.is/cbam\nNorway\nMiljødirektoratet\nNorwegian Environment Agency\ncbam@miljodir.no\nhttps://www.miljodirektoratet.no/ansvarsomrader/internasjonalt/eu -regelverk/cbam/",
    "listed": "2026-11-25",
    "checkedAt": "2026-11-25T08:21:24+09:00",
-   "authoring": "자동"
+   "authoring": "자동",
+   "quote": {
+    "title": "National Competent Authority",
+    "table": {
+     "head": [
+      [
+       "국가",
+       "CBAM country"
+      ],
+      [
+       "관할당국",
+       "National Competent Authority"
+      ],
+      [
+       "연락처",
+       "Contact point"
+      ],
+      [
+       "웹사이트",
+       "Website"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "아이슬란드",
+        "Iceland"
+       ],
+       [
+        "Umhverfis- og orkustofnun",
+        "Icelandic Environment and Energy Agency"
+       ],
+       [
+        "cbam@uos.is",
+        "+354 569 6000"
+       ],
+       "https://uos.is/cbam"
+      ],
+      [
+       [
+        "노르웨이",
+        "Norway"
+       ],
+       [
+        "Miljødirektoratet",
+        "Norwegian Environment Agency"
+       ],
+       "cbam@miljodir.no",
+       "https://www.miljodirektoratet.no/ansvarsomrader/internasjonalt/eu-regelverk/cbam/"
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "20261125-ec-press-e2d11a",
@@ -5869,10 +6277,39 @@
    "sourceName": "EC CBAM 문서(원문 대장)",
    "link": "https://taxation-customs.ec.europa.eu/document/download/8d8c0277-4fcb-4148-a919-7e0ed5a18b68_en?filename=Notice%20CBAM%20implementation%20following%20EEA%20agreement.pdf",
    "published": "",
-   "excerpt": "Information notice on the application of CBAM following incorporation of CBAM in the\nEEA Agreement\nDecision 283/2026 of the EEA Joint Committee, adopted on 25 September 2026, incorporates\n1\nRegulation and its amending Regulation into the EEA Agreement￼. In doing so, it extends the EU\nCarbon Border Adjustment Mechanism (CBAM) to Iceland and Norway, thereby creating a\ncommon CBAM area. The Decision is not applicable to Liechtenstein.\nNorway and Iceland will apply the CBAM fully as of 1 January 2027. As Norway and Iceland\nthe application of the Union Customs Code. Decision 283/2026 entered into force on 18\nNovember 2026. As of this date, economic operators established in Norway or Iceland can apply\nfor CBAM authorisations with their national competent authority.\nAs of 1 January 2027, the annual cumulative threshold of 50 tonnes applicable to imports of\naluminium, iron and steel, fertilisers, and cement, pursuant to Article 2a of the CBAM Regulation,\nwill apply jointly to importations into the Union and the customs territories of Norway and\nIceland.\n3. Mutual recognition of CBAM authorisations\nEconomic operators established in Norway or Iceland must submit their CBAM applications\nbefore importing CBAM goods and latest by 31 March 2027, by following these steps:",
+   "excerpt": "Information notice on the application of CBAM following incorporation of CBAM in the EEA Agreement\nNorway and Iceland will apply the CBAM fully as of 1 January 2027.\nDecision 283/2026 entered into force on 18 November 2026. As of this date, economic operators established in Norway or Iceland can apply for CBAM authorisations with their national competent authority.\nSingle mass-based threshold of 50 tonnes (de minimis exemption)\nAs of 1 January 2027, the annual cumulative threshold of 50 tonnes applicable to imports of aluminium, iron and steel, fertilisers, and cement, pursuant to Article 2a of the CBAM Regulation, will apply jointly to importations into the Union and the customs territories of Norway and Iceland.\nMutual recognition of CBAM authorisations\nEconomic operators established in Norway or Iceland must submit their CBAM applications before importing CBAM goods and latest by 31 March 2027",
    "listed": "2026-11-25",
    "checkedAt": "2026-11-25T09:47:14+09:00",
-   "authoring": "자동"
+   "authoring": "자동",
+   "quote": {
+    "title": "Information notice on the application of CBAM following incorporation of CBAM in the EEA Agreement",
+    "parts": [
+     {
+      "kind": "p",
+      "text": "Norway and Iceland will apply the CBAM fully as of 1 January 2027."
+     },
+     {
+      "kind": "p",
+      "text": "Decision 283/2026 entered into force on 18 November 2026. As of this date, economic operators established in Norway or Iceland can apply for CBAM authorisations with their national competent authority."
+     },
+     {
+      "kind": "h",
+      "text": "Single mass-based threshold of 50 tonnes (de minimis exemption)"
+     },
+     {
+      "kind": "p",
+      "text": "As of 1 January 2027, the annual cumulative threshold of 50 tonnes applicable to imports of aluminium, iron and steel, fertilisers, and cement, pursuant to Article 2a of the CBAM Regulation, will apply jointly to importations into the Union and the customs territories of Norway and Iceland."
+     },
+     {
+      "kind": "h",
+      "text": "Mutual recognition of CBAM authorisations"
+     },
+     {
+      "kind": "p",
+      "text": "Economic operators established in Norway or Iceland must submit their CBAM applications before importing CBAM goods and latest by 31 March 2027 …"
+     }
+    ]
+   }
   },
   {
    "id": "20261126-ec-haveyoursay-ae2adb",
@@ -6443,13 +6880,101 @@
    "link": "https://taxation-customs.ec.europa.eu/document/download/fdefe841-6058-47fe-962b-0e6e8d904f69_en",
    "published": "",
    "impact": "",
-   "excerpt": "User Interface Manual\nCBAM - Accredited Entities and Operators of 3rd\nCountry Installations Portal\n17/11/2026\n5.00 EN\n17/11/2026\n4.10\n03/11/2026\nDescription\nImplementing review comments (QC61293)\nUpdated for release 3.3. Document\nsubmitted for review (SfR)\n4.6.2 Upload Emissions Report ................................................................................................. 104\n4.6.4 Request Verification ........................................................................................................ 106\n5.5.2 Verifier receives the verification request and downloads the Emissions Report ................ 134\n5.5.3 Verification Report editor ................................................................................................ 135\n5.5.5 Submit Verification Report .............................................................................................. 148\n5.7.2 Upload Emissions Report (Non-Registered Operators) ..................................................... 153",
+   "excerpt": "User Interface Manual CBAM - Accredited Entities and Operators of 3rd Country Installations Portal\nTable of contents\n4.6.2 Upload Emissions Report\n4.6.4 Request Verification\n5.5.2 Verifier receives the verification request and downloads the Emissions Report\n5.5.3 Verification Report editor\n5.5.5 Submit Verification Report\n5.7.2 Upload Emissions Report (Non-Registered Operators)\nVersion\nDate\nDescription\n5.00\n17/11/2026\nImplementing review comments (QC61293)\n4.10\n03/11/2026\nUpdated for release 3.3.",
    "listed": "2026-12-07",
    "checkedAt": "2026-12-07T08:20:35+09:00",
    "authoring": "자동",
    "use": "manual",
    "name": "제3국 사업장·인정 기관용 CBAM 포털 매뉴얼 5.00판",
-   "about": "배출량 보고서 업로드와 검증 요청, 검증보고서 작성과 제출 절차를 담은 포털 사용 설명서입니다(2026년 11월 17일판)."
+   "about": "배출량 보고서 업로드와 검증 요청, 검증보고서 작성과 제출 절차를 담은 포털 사용 설명서입니다(2026년 11월 17일판).",
+   "quote": {
+    "title": "User Interface Manual CBAM - Accredited Entities and Operators of 3rd Country Installations Portal",
+    "table": {
+     "head": [
+      [
+       "판",
+       "Version"
+      ],
+      [
+       "날짜",
+       "Date"
+      ],
+      [
+       "바뀐 내용",
+       "Description"
+      ]
+     ],
+     "rows": [
+      [
+       "5.00",
+       "2026-11-17",
+       [
+        "검토 의견 반영",
+        "Implementing review comments (QC61293)"
+       ]
+      ],
+      [
+       "4.10",
+       "2026-11-03",
+       [
+        "릴리스 3.3에 맞춰 갱신",
+        "Updated for release 3.3."
+       ]
+      ]
+     ]
+    },
+    "parts": [
+     {
+      "kind": "h",
+      "text": [
+       "새 판의 목차 가운데 배출량 보고서와 검증보고서에 관한 절",
+       "Table of contents"
+      ]
+     },
+     {
+      "kind": "li",
+      "text": [
+       "배출량 보고서 업로드",
+       "4.6.2 Upload Emissions Report"
+      ]
+     },
+     {
+      "kind": "li",
+      "text": [
+       "검증 요청",
+       "4.6.4 Request Verification"
+      ]
+     },
+     {
+      "kind": "li",
+      "text": [
+       "검증기관의 검증 요청 접수와 배출량 보고서 내려받기",
+       "5.5.2 Verifier receives the verification request and downloads the Emissions Report"
+      ]
+     },
+     {
+      "kind": "li",
+      "text": [
+       "검증보고서 편집기",
+       "5.5.3 Verification Report editor"
+      ]
+     },
+     {
+      "kind": "li",
+      "text": [
+       "검증보고서 제출",
+       "5.5.5 Submit Verification Report"
+      ]
+     },
+     {
+      "kind": "li",
+      "text": [
+       "배출량 보고서 업로드(등록하지 않은 사업자)",
+       "5.7.2 Upload Emissions Report (Non-Registered Operators)"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "20261207-ec-documents-509ae9",
@@ -6467,13 +6992,58 @@
    "link": "https://taxation-customs.ec.europa.eu/document/download/9afeaac7-a967-4d14-81a3-3a2f7802894e_en?filename=CBAM-UMN-UI-manual-Release-2.2-Declarant-Portal-SfA-v2.00-EN.pdf",
    "published": "",
    "impact": "",
-   "excerpt": "User Interface Manual\nCBAM – Declarant Portal\n17/11/2026\n7.00 EN\nVersion Date\n7.00\n17/11/2026\n6.10\n03/11/2026\n6.00\n16/07/2026\nDescription\nUpdated as per reviewer’s comments\n(QC61284).\nDocument submitted for acceptance (SfA)\nUpdated for release 3.3\n3.5.7 Export files ........................................................................................................................ 30",
+   "excerpt": "User Interface Manual CBAM – Declarant Portal\nVersion\nDate\nDescription\n7.00\n17/11/2026\nUpdated as per reviewer’s comments (QC61284).\n6.10\n03/11/2026\nUpdated for release 3.3\n6.00\n16/07/2026\nUpdated as per reviewer’s comments (QC60087).",
    "listed": "2026-12-07",
    "checkedAt": "2026-12-07T08:20:35+09:00",
    "authoring": "자동",
    "use": "manual",
    "name": "CBAM 신고인 포털 매뉴얼 7.00판",
-   "about": "EU의 CBAM 신고인이 쓰는 포털(Declarant Portal)의 사용자 인터페이스 매뉴얼입니다(2026년 11월 17일판)."
+   "about": "EU의 CBAM 신고인이 쓰는 포털(Declarant Portal)의 사용자 인터페이스 매뉴얼입니다(2026년 11월 17일판).",
+   "quote": {
+    "title": "User Interface Manual CBAM – Declarant Portal",
+    "table": {
+     "head": [
+      [
+       "판",
+       "Version"
+      ],
+      [
+       "날짜",
+       "Date"
+      ],
+      [
+       "바뀐 내용",
+       "Description"
+      ]
+     ],
+     "rows": [
+      [
+       "7.00",
+       "2026-11-17",
+       [
+        "검토 의견 반영",
+        "Updated as per reviewer’s comments (QC61284)."
+       ]
+      ],
+      [
+       "6.10",
+       "2026-11-03",
+       [
+        "릴리스 3.3에 맞춰 갱신",
+        "Updated for release 3.3"
+       ]
+      ],
+      [
+       "6.00",
+       "2026-07-16",
+       [
+        "검토 의견 반영",
+        "Updated as per reviewer’s comments (QC60087)."
+       ]
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "20261207-ec-documents-840555",
@@ -6492,10 +7062,39 @@
    "sourceName": "EC CBAM 문서(원문 대장)",
    "link": "https://taxation-customs.ec.europa.eu/document/download/8d8c0277-4fcb-4148-a919-7e0ed5a18b68_en?filename=Notice%20CBAM%20implementation%20following%20EEA%20agreement.pdf",
    "published": "",
-   "excerpt": "Information notice on the application of CBAM following incorporation of CBAM in the\nEEA Agreement\nEconomic operators established in Norway or Iceland must submit their CBAM applications\nbefore importing CBAM goods and latest by 31 March 2027, by following these steps:\nto be possible, economic operators that have been assigned a corporate identifier used in\nanother country must inform the relevant competent authority accordingly and in any case\nwhen applying for CBAM authorisation. This is foreseen in adaptations to Article 5 of the\nEORI-registered economic operators established in Norway or Iceland that are involved in\nCBAM operations must use their EORI number when they declare goods to EU customs.\nIn line with the provisions of the CBAM Regulation, importers established in Norway or Iceland that\nsubmit an application for CBAM authorisation by 31 March 2027 may continue importing goods\nuntil the relevant competent authority has taken a decision on their application.",
+   "excerpt": "Information notice on the application of CBAM following incorporation of CBAM in the EEA Agreement\nMutual recognition of CBAM authorisations\nFor the checks of CBAM authorisations to be possible, economic operators that have been assigned a corporate identifier used in another country must inform the relevant competent authority accordingly and in any case when applying for CBAM authorisation.\nTCUIN in the EORI record\nEORI-registered economic operators established in Norway or Iceland that are involved in CBAM operations must use their EORI number when they declare goods to EU customs.\nRegime for third country goods previously released for free circulation in the Union or EEA EFTA States, Norway or Iceland (and conversely)\nIn line with the provisions of the CBAM Regulation, importers established in Norway or Iceland that submit an application for CBAM authorisation by 31 March 2027 may continue importing goods until the relevant competent authority has taken a decision on their application.",
    "listed": "2026-12-07",
    "checkedAt": "2026-12-07T08:20:35+09:00",
-   "authoring": "자동"
+   "authoring": "자동",
+   "quote": {
+    "title": "Information notice on the application of CBAM following incorporation of CBAM in the EEA Agreement",
+    "parts": [
+     {
+      "kind": "h",
+      "text": "Mutual recognition of CBAM authorisations"
+     },
+     {
+      "kind": "p",
+      "text": "For the checks of CBAM authorisations to be possible, economic operators that have been assigned a corporate identifier used in another country must inform the relevant competent authority accordingly and in any case when applying for CBAM authorisation."
+     },
+     {
+      "kind": "h",
+      "text": "TCUIN in the EORI record"
+     },
+     {
+      "kind": "p",
+      "text": "EORI-registered economic operators established in Norway or Iceland that are involved in CBAM operations must use their EORI number when they declare goods to EU customs."
+     },
+     {
+      "kind": "h",
+      "text": "Regime for third country goods previously released for free circulation in the Union or EEA EFTA States, Norway or Iceland (and conversely)"
+     },
+     {
+      "kind": "p",
+      "text": "In line with the provisions of the CBAM Regulation, importers established in Norway or Iceland that submit an application for CBAM authorisation by 31 March 2027 may continue importing goods until the relevant competent authority has taken a decision on their application."
+     }
+    ]
+   }
   },
   {
    "id": "20261207-ec-registry-2ad63a",
@@ -7334,7 +7933,41 @@
    "listed": "2026-12-18",
    "checkedAt": "2026-12-18T08:21:18+09:00",
    "authoring": "자동",
-   "revised": "2026-12-22"
+   "revised": "2026-12-22",
+   "quote": {
+    "title": "EU Emissions Trading System: heat and fuel benchmark values for 2026–2030",
+    "facts": [
+     [
+      "절차 번호",
+      "2026/0211(COD)"
+     ],
+     [
+      "현재 단계",
+      [
+       "이사회 제1독회 입장 대기",
+       "Awaiting Council's 1st reading position"
+      ]
+     ]
+    ],
+    "table": {
+     "head": [
+      "날짜",
+      "기록",
+      "문서"
+     ],
+     "rows": [
+      [
+       "2026-09-15",
+       [
+        "유럽의회 제1독회 결정",
+        "Decision by Parliament, 1st reading"
+       ],
+       "T10-0420/2026"
+      ]
+     ]
+    },
+    "note": "입법 관측소에는 이 결정의 날짜가 2026년 9월 15일로 적혀 있습니다. EU 이사회 문서 17242/26이 알린 채택일은 2026년 12월 15일입니다."
+   }
   },
   {
    "id": "20261218-uk-govuk-db6004",
@@ -7613,10 +8246,140 @@
    "link": "https://taxation-customs.ec.europa.eu/document/download/a782dacf-ab68-44cc-986c-28fd1b4daa94_en?filename=State-of-play%20CBAM%20accreditation.pdf",
    "published": "",
    "impact": "",
-   "excerpt": "State-of-play CBAM accreditation\nCzech Republic\nCzech Accreditation Institute (CAI)\nRaad voor Accreditatie (RvA)\nNorway\nYes\nYes\nTotal\n24\n22\n7",
+   "excerpt": "State-of-play CBAM accreditation\nCountry / NAB\nAgreed to provide CBAM accreditation\nReady to accept applications\nAgreed to accredit third-country applicants\nAlready accepting third-country applications\nCzech Accreditation Institute (CAI)\nYes\nNo\nNorsk akkreditering (NA)\nN/A\nComité français d'accréditation (COFRAC)\nHellenic Accreditation System (ESYD)\nEnte Italiano di Accreditamento (Accredia)\nRaad voor Accreditatie (RvA)\nPolskie Centrum Akredytacji (PCA)\nSlovak National Accreditation Service (SNAS)\nSwedish Board for Accreditation and Conformity Assessment (Swedac)\nTotal\n24\n22\n7",
    "listed": "2026-12-22",
    "checkedAt": "2026-12-22T16:03:22+09:00",
-   "authoring": "자동"
+   "authoring": "자동",
+   "quote": {
+    "title": "State-of-play CBAM accreditation",
+    "table": {
+     "head": [
+      [
+       "국가인정기구",
+       "Country / NAB"
+      ],
+      [
+       "CBAM 인정 제공에 동의",
+       "Agreed to provide CBAM accreditation"
+      ],
+      [
+       "신청 접수 준비 완료",
+       "Ready to accept applications"
+      ],
+      [
+       "제3국 신청인 인정에 동의",
+       "Agreed to accredit third-country applicants"
+      ],
+      [
+       "제3국 신청 접수 중",
+       "Already accepting third-country applications"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "체코",
+        "Czech Accreditation Institute (CAI)"
+       ],
+       "Yes",
+       "Yes",
+       "No",
+       "No"
+      ],
+      [
+       [
+        "노르웨이",
+        "Norsk akkreditering (NA)"
+       ],
+       "Yes",
+       "Yes",
+       "No",
+       "N/A"
+      ],
+      [
+       [
+        "프랑스",
+        "Comité français d'accréditation (COFRAC)"
+       ],
+       "Yes",
+       "Yes",
+       "Yes",
+       "Yes"
+      ],
+      [
+       [
+        "그리스",
+        "Hellenic Accreditation System (ESYD)"
+       ],
+       "Yes",
+       "Yes",
+       "Yes",
+       "Yes"
+      ],
+      [
+       [
+        "이탈리아",
+        "Ente Italiano di Accreditamento (Accredia)"
+       ],
+       "Yes",
+       "Yes",
+       "Yes",
+       "Yes"
+      ],
+      [
+       [
+        "네덜란드",
+        "Raad voor Accreditatie (RvA)"
+       ],
+       "Yes",
+       "Yes",
+       "Yes",
+       "Yes"
+      ],
+      [
+       [
+        "폴란드",
+        "Polskie Centrum Akredytacji (PCA)"
+       ],
+       "Yes",
+       "Yes",
+       "Yes",
+       "Yes"
+      ],
+      [
+       [
+        "슬로바키아",
+        "Slovak National Accreditation Service (SNAS)"
+       ],
+       "Yes",
+       "Yes",
+       "Yes",
+       "Yes"
+      ],
+      [
+       [
+        "스웨덴",
+        "Swedish Board for Accreditation and Conformity Assessment (Swedac)"
+       ],
+       "Yes",
+       "Yes",
+       "Yes",
+       "Yes"
+      ],
+      [
+       [
+        "전체 합계",
+        "Total"
+       ],
+       "24",
+       "22",
+       "7",
+       "7"
+      ]
+     ]
+    },
+    "note": "이번 판에서 바뀐 체코와 노르웨이, 그리고 제3국 신청을 이미 받고 있는 7곳을 옮겼습니다."
+   }
   },
   {
    "id": "20261222-ec-haveyoursay-95b645",
@@ -7655,13 +8418,42 @@
    "sourceCode": "ec-news",
    "sourceName": "EC CBAM Communication and News",
    "link": "https://taxation-customs.ec.europa.eu/news/cbam-conversation-carbon-price-deduction-2026-12-15_en",
-   "excerpt": "CBAM: A conversation on the carbon price deduction\nThe European Commission has released the fifth in a series of online information sessions on the implementation of the EU’s Carbon Border Adjustment Mechanism (CBAM).\n18 December 2026\nFollowing previous live and pre-recorded webinars, this session takes the form of a recorded audio conversation. It aims to help businesses understand how the carbon price already effectively paid in a third country is accounted for under CBAM.\nFactoring in the net carbon price already paid can reduce the number of certificates CBAM declarants must purchase and surrender. The deduction is not applied automatically in CBAM declarations, so importers and producers in a third country must understand and take action on it.\nIn conversation with moderator Sofia Rosanelli, CBAM expert Xavier Vanden Bosch explained three critical aspects of the carbon price deduction under CBAM: the principle of avoiding double payment; the two routes for CBAM declarants to calculate their carbon price deduction (using default or actual carbon price); and the path from evidence to deduction in the annual CBAM declaration, complete with practical steps.\nNo automatic deduction — the claim must be backed by evidence\nTwo routes to carbon price deduction:\nDefault carbon price\nActual carbon price\nDefault carbon emissions open the first route; actual carbon emissions open both routes",
+   "excerpt": "CBAM: A conversation on the carbon price deduction\nFactoring in the net carbon price already paid can reduce the number of certificates CBAM declarants must purchase and surrender. The deduction is not applied automatically in CBAM declarations, so importers and producers in a third country must understand and take action on it.\nIn conversation with moderator Sofia Rosanelli, CBAM expert Xavier Vanden Bosch explained three critical aspects of the carbon price deduction under CBAM: the principle of avoiding double payment; the two routes for CBAM declarants to calculate their carbon price deduction (using default or actual carbon price); and the path from evidence to deduction in the annual CBAM declaration, complete with practical steps.\nCarbon price deduction stakeholders and their roles:\nExporter in a third country: Collects emissions data and prepares the carbon price report\nIndependent person: Certifies the carbon price report\nImporter: Uses the carbon price report to claim the deduction in the annual CBAM declaration",
    "listed": "2026-12-22",
    "checkedAt": "2026-12-22T16:03:22+09:00",
    "authoring": "자동",
    "use": "slides",
    "name": "제3국 탄소가격 차감 설명 녹음",
-   "about": "제3국에서 이미 지불한 탄소가격을 차감하는 두 가지 산정 방법과 연간 CBAM 신고서에서 차감을 받는 절차를 설명합니다."
+   "about": "제3국에서 이미 지불한 탄소가격을 차감하는 두 가지 산정 방법과 연간 CBAM 신고서에서 차감을 받는 절차를 설명합니다.",
+   "quote": {
+    "title": "CBAM: A conversation on the carbon price deduction",
+    "parts": [
+     {
+      "kind": "p",
+      "text": "Factoring in the net carbon price already paid can reduce the number of certificates CBAM declarants must purchase and surrender. The deduction is not applied automatically in CBAM declarations, so importers and producers in a third country must understand and take action on it."
+     },
+     {
+      "kind": "p",
+      "text": "In conversation with moderator Sofia Rosanelli, CBAM expert Xavier Vanden Bosch explained three critical aspects of the carbon price deduction under CBAM: the principle of avoiding double payment; the two routes for CBAM declarants to calculate their carbon price deduction (using default or actual carbon price); and the path from evidence to deduction in the annual CBAM declaration, complete with practical steps."
+     },
+     {
+      "kind": "p",
+      "text": "Carbon price deduction stakeholders and their roles:"
+     },
+     {
+      "kind": "li",
+      "text": "Exporter in a third country: Collects emissions data and prepares the carbon price report"
+     },
+     {
+      "kind": "li",
+      "text": "Independent person: Certifies the carbon price report"
+     },
+     {
+      "kind": "li",
+      "text": "Importer: Uses the carbon price report to claim the deduction in the annual CBAM declaration"
+     }
+    ]
+   }
   },
   {
    "id": "20261222-ec-news-80320d",
@@ -7705,10 +8497,41 @@
    "sourceName": "EUR-Lex",
    "link": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:22026A06647",
    "impact": "",
-   "excerpt": "C/2026/6647\n18.12.2026\nAGREEMENT ON NORWAY AND ICELAND JOINING THE JOINT PROCUREMENT AGREEMENT TO PROCURE THE CARBON BORDER ADJUSTMENT MECHANISM COMMON CENTRAL PLATFORM\nThis Agreement is made on 7 December 2026 between\nThis Agreement amends the Joint Procurement Agreement pursuant to Article 4(6) thereof. Upon entry into force of this Agreement, Iceland and Norway shall become parties to the Joint Procurement Agreement.\n4. This Agreement shall enter into force on the day following the date on which the Commission, Iceland and Norway sign the original of this Agreement, and the Commission receives the confirmations referred to in Annex I (confirmation of completion of national procedures for the approval of this Agreement or the absence of a need for such procedures).",
+   "excerpt": "AGREEMENT ON NORWAY AND ICELAND JOINING THE JOINT PROCUREMENT AGREEMENT TO PROCURE THE CARBON BORDER ADJUSTMENT MECHANISM COMMON CENTRAL PLATFORM\n7 December 2026\n18.12.2026\nC/2026/6647\nArticle 1 Subject matter\nThis Agreement amends the Joint Procurement Agreement pursuant to Article 4(6) thereof. Upon entry into force of this Agreement, Iceland and Norway shall become parties to the Joint Procurement Agreement.\nArticle 4 Signature and entry into force\n4. This Agreement shall enter into force on the day following the date on which the Commission, Iceland and Norway sign the original of this Agreement, and the Commission receives the confirmations referred to in Annex I (confirmation of completion of national procedures for the approval of this Agreement or the absence of a need for such procedures).",
    "listed": "2026-12-22",
    "checkedAt": "2026-12-22T16:03:22+09:00",
-   "authoring": "자동"
+   "authoring": "자동",
+   "quote": {
+    "title": "Agreement on Norway and Iceland joining the Joint Procurement Agreement to procure the Carbon Border Adjustment Mechanism Common Central Platform",
+    "facts": [
+     [
+      "협정 체결",
+      "2026년 12월 7일"
+     ],
+     [
+      "관보 게재",
+      "2026년 12월 18일(C/2026/6647)"
+     ]
+    ],
+    "parts": [
+     {
+      "kind": "h",
+      "text": "Article 1 Subject matter"
+     },
+     {
+      "kind": "p",
+      "text": "This Agreement amends the Joint Procurement Agreement pursuant to Article 4(6) thereof. Upon entry into force of this Agreement, Iceland and Norway shall become parties to the Joint Procurement Agreement."
+     },
+     {
+      "kind": "h",
+      "text": "Article 4 Signature and entry into force"
+     },
+     {
+      "kind": "p",
+      "text": "4. This Agreement shall enter into force on the day following the date on which the Commission, Iceland and Norway sign the original of this Agreement, and the Commission receives the confirmations referred to in Annex I (confirmation of completion of national procedures for the approval of this Agreement or the absence of a need for such procedures)."
+     }
+    ]
+   }
   },
   {
    "id": "20261222-uk-govuk-08edf6",

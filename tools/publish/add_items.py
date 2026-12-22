@@ -12,7 +12,9 @@
   검증 실행이 표기 차이라고 적은 값(factNote)만 넘어간다. 경계가 다른 것은 넘어가지 않는다.
 - 날짜: 유럽의회 절차 기록의 날짜가 문서 번호의 차례와 어긋나면(tools/archive/chronology.py) 싣지 않는다.
   다른 공식 문서로 날짜를 확인했으면 factNote에 그 문서 번호(T10-0420/2026 따위)와 확인한 자료를 적는다.
-원문 발췌(excerpt)는 EU 공식 출처(등급 A)이고 원문 글에 그대로 있을 때만 싣는다. 아니면 발췌만 빼고 싣는다.
+원문 발췌(excerpt)는 EU 공식 출처(등급 A)이고 원문 글에 그대로 있으며, 제목과 문장이나 표로 읽힐 때(tools/publish/quotes)만 싣는다.
+  낱말이나 숫자의 조각뿐이면 발췌만 빼고 싣는다(withoutExcerpt). 표로 된 문서는 초안의 quote에 표를 적어 두면 그것을 쓴다.
+  quote가 발췌와 어긋나면 쓰지 않고, 까닭을 결과의 quoteDropped에 적는다.
 기업 활용 자료의 값(use, series, until, untilNote, name, about: tools/publish/toolkit.py)도 꼴이 맞고 원문 글에 있는 사실일 때만 싣는다. 아니면 그 값만 빼고,
   결과의 toolkitDropped에 까닭을 적는다.
 초안에 brief가 참이면(본문을 읽지 못해 제목만 옮긴 소식) 그 표시를 그대로 싣는다. 사이트가 한 줄 소식으로 보여 준다.
@@ -27,7 +29,7 @@ import sys
 from tools.archive import chronology
 from tools.check import dates, excerpt_check, fact_check
 from tools.common.jsonio import read_json, stamp, today, write_json
-from tools.publish import toolkit, topics
+from tools.publish import quotes, toolkit, topics
 from tools.run import dbdump, feed_title
 
 KINDS = {"법령", "가이던스", "가격", "입법", "제도 안내", "국내", "해외", "행사", "원문 변경", "소식"}
@@ -158,7 +160,7 @@ def main(argv):
     event_keys = {(event["date"], event["title"]) for event in events["events"]}
 
     added, rejected, without_excerpt, with_note, topic_defaulted = [], [], [], [], []
-    known_topics, uses, toolkit_dropped = topics.codes(), {use["code"] for use in toolkit.load().get("uses", [])}, {}
+    known_topics, uses, toolkit_dropped, quote_dropped = topics.codes(), {use["code"] for use in toolkit.load().get("uses", [])}, {}, {}
     for item_id, verdict in sorted(verdicts.items()):
         item = items.get(item_id)
         if verdict.get("result") != "pass" or item is None or item_id in published:
@@ -180,11 +182,12 @@ def main(argv):
         row.update(kept)
         if dropped:
             toolkit_dropped[item_id] = dropped
-        excerpt = checked_excerpt(item, source)
-        if excerpt:
-            row["excerpt"] = excerpt
-        elif str(item.get("excerpt", "")).strip():
+        shown, unused = quotes.accepted(item, checked_excerpt(item, source))
+        row.update(shown)
+        if not shown and str(item.get("excerpt", "")).strip():
             without_excerpt.append(item_id)
+        if unused:
+            quote_dropped[item_id] = unused
         row.update({"listed": today(), "checkedAt": verdict.get("at", stamp()), "authoring": "자동"})
         data["items"].append(row)
         added.append(item_id)
@@ -202,7 +205,7 @@ def main(argv):
         data["builtAt"] = stamp()
         write_json("data/items.json", data)
         write_json("data/events.json", events)
-    print(json.dumps({"added": added, "rejected": rejected, "withoutExcerpt": without_excerpt, "withFactNote": with_note, "topicDefaulted": topic_defaulted, "toolkitDropped": toolkit_dropped, "total": len(data["items"])}, ensure_ascii=False))
+    print(json.dumps({"added": added, "rejected": rejected, "withoutExcerpt": without_excerpt, "withFactNote": with_note, "topicDefaulted": topic_defaulted, "toolkitDropped": toolkit_dropped, "quoteDropped": quote_dropped, "total": len(data["items"])}, ensure_ascii=False))
     return 0
 
 

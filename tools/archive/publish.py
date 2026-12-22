@@ -20,7 +20,7 @@ from tools.archive import gate
 from tools.archive.store import ROOT
 from tools.check import term_check
 from tools.common.jsonio import read_json, stamp, today, write_json
-from tools.publish import topics
+from tools.publish import quotes, topics
 from tools.publish.add_items import PUBLIC_FIELDS
 
 
@@ -75,10 +75,9 @@ def main(argv):
             continue
         row = {field: item[field] for field in PUBLIC_FIELDS if field in item and item[field] not in (None, "")}
         row.setdefault("impact", "")
-        excerpt = gate.excerpt_of(item, source)
-        if excerpt:
-            row["excerpt"] = excerpt
-        elif str(item.get("excerpt", "")).strip():
+        shown, _ = quotes.accepted(item, gate.excerpt_of(item, source))
+        row.update(shown)
+        if not shown and str(item.get("excerpt", "")).strip():
             without_excerpt.append(item_id)
         row.update({"listed": today(), "checkedAt": stamp(), "authoring": "자동", "backfill": True})
         data["items"].append(row)

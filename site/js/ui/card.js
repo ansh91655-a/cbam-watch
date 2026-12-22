@@ -5,14 +5,15 @@ import { icon } from "./icons.js";
 import { titleLink } from "./itemlink.js";
 import { HIGH_NAME, isHigh } from "../news/importance.js";
 import { kindLabel } from "../news/kind.js";
+import { quoteBody, quoteName } from "../news/quote.js";
 import { thumb } from "./thumb.js";
 import { topicName, topicOf } from "./topics.js";
 
 // 원문 발췌. 요약의 근거가 된 원문 대목을 그대로 보여 준다(EU 공식 자료만).
 function excerpt(item) {
   return h("details", { class: "excerpt" }, [
-    h("summary", { text: "원문 발췌 보기" }),
-    h("blockquote", { lang: "en", cite: item.link || null }, String(item.excerpt).split("\n").filter(Boolean).map((line) => h("p", { text: line }))),
+    h("summary", { text: `${quoteName(item.quote)} 보기` }),
+    quoteBody(item),
     h("p", { class: "count", text: `출처: ${item.sourceName || "원문"}` }),
   ]);
 }
@@ -40,7 +41,7 @@ export function card(item) {
   }
   const source = safeLink(item.link, "원문 보기");
   if (source) source.append(icon("out", 15));
-  const quote = !item.withdrawn && item.excerpt ? excerpt(item) : null;
+  const quote = !item.withdrawn && item.quote ? excerpt(item) : null;
   return h("article", { class: "card", "data-importance": item.importance || null, "data-topic": topic }, [
     thumb(item, topic),
     h("div", { class: "card-body" }, [

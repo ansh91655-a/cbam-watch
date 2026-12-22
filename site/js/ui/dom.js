@@ -59,10 +59,11 @@ function focusWhenScrollable(node) {
     // 오른쪽에 아직 가려진 칸이 있으면 표시를 달아, 표의 오른쪽 끝이 흐려지게 한다(components.css의 [data-more])
     node.toggleAttribute("data-more", wide && node.scrollLeft + node.clientWidth < node.scrollWidth - 1);
   };
+  node.tabIndex = 0;  // 너비를 재기 전에는 넘친다고 본다(잰 뒤에 바로잡는다)
   if (typeof ResizeObserver === "function") {
     new ResizeObserver(set).observe(node);
     node.addEventListener("scroll", set, { passive: true });
-  } else node.tabIndex = 0;
+  }
 }
 
 // 옆으로 밀어 보는 줄(일정선, 분석 글의 절 이름 줄): 오른쪽에 아직 가려진 것이 있는 동안 data-more를 단다.

@@ -12,7 +12,6 @@
 .item-impact strong { display: block; margin: 0 0 2px; font-size: var(--fs-s); }
 .item-excerpt { display: grid; gap: 10px; }
 .item-excerpt h2 { font-size: 1.05rem; }
-.item-excerpt blockquote { display: grid; gap: 8px; padding: 16px 20px; border-radius: var(--radius); background: var(--surface-2); color: var(--ink-2); font-size: 0.96rem; line-height: 1.7; }
 .item-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 4px; }
 .item-note { padding-top: 16px; border-top: 1px solid var(--line-2); font-size: var(--fs-s); color: var(--ink-3); }
 @media (max-width: 640px) { .item-body { padding: 22px 20px; } }

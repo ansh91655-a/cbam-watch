@@ -11,7 +11,7 @@ from tools.check import term_check
 from tools.common.jsonio import read_json, today, write_json
 from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
-from tools.publish import calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, regulations, routes, rule_steps, sectors, shelf, source_names, spread, thumbs, toolkit
+from tools.publish import calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, quotes, regulations, routes, rule_steps, sectors, shelf, source_names, spread, thumbs, toolkit
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
 LIST_KEY = {"items": "items", "events": "events", "digests": "digests", "terms": "terms", "topics": "topics", "prices": "prices"}
@@ -85,6 +85,10 @@ def main(argv):
     bodies["items"] = {**bodies["items"], "items": toolkit.attach(bodies["items"]["items"], kit)}
     write_json(data_out / "toolkit.json", toolkit.public(kit))
     counts["toolkit"] = sum(1 for item in bodies["items"]["items"] if item.get("use"))
+    # 원문 발췌를 제목, 문장, 목록, 표로 나눈 꼴(quote)로 바꾼다. 읽을 꼴이 되지 않는 발췌는 싣지 않고 알린다
+    for where, what in quotes.problems(bodies["items"]["items"]):
+        print(f"알림: 원문 발췌: {where}: {what}")
+    bodies["items"] = {**bodies["items"], "items": quotes.attach(bodies["items"]["items"])}
     # 미리보기 그림이 있는 소식에는 그림의 주소를 붙인다
     bodies["items"] = {**bodies["items"], "items": thumbs.attach(bodies["items"]["items"])}
     for name, body in bodies.items():  # 소식은 안에서만 쓰는 값(출처의 안쪽 이름 등)을 빼고 싣는다. 뒤의 단계들은 빼지 않은 자료를 쓴다
