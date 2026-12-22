@@ -1,11 +1,12 @@
 // 소식. 왼쪽에 주제 메뉴, 오른쪽에 소식. 주제를 고르지 않았을 때는 주제별로 나눠 보여 주고(기본) 최신순으로도 볼 수 있다.
 // 최신순과 주제를 고른 화면에서는 달마다 머리를 달아 지난 소식을 거슬러 보기 쉽게 한다.
-// 국내 기관의 게시판에 올라온 한 줄 소식(국내 공지·자료)은 기본 목록과 주제별 건수에서 빼고 #news-notices에 따로 모은다(news/notices.js).
+// 제목이 곧 내용인 국내 기관의 공지·자료와 월간 동향은 목록과 건수에서 빼고 기업 활용 자료(#toolkit)에서 보여 준다. 옛 주소(#news-notices)로 오면 그리로 넘긴다.
 // #news-recent는 최근 30일의 소식만 최신순으로 보여 준다. 첫 화면의 '최근 30일 소식' 칸이 센 것과 같다(news/recent.js).
 import * as data from "../data.js";
 import { IMPORTANCE } from "../news/importance.js";
-import { NOTICES, NOTICE_ABOUT, NOTICE_NAME, split } from "../news/notices.js";
 import { PERIODS, RECENT, RECENT_DAYS, within } from "../news/recent.js";
+import { moveTo } from "../router.js";
+import { isAside, isTool, TOOLKIT } from "../toolkit/shelf.js";
 import { band } from "../ui/band.js";
 import { card } from "../ui/card.js";
 import { empty, fill, h } from "../ui/dom.js";
@@ -16,18 +17,26 @@ import { topicAbout, topicList, topicName, topicOf } from "../ui/topics.js";
 
 const PAGE = 20;
 const PER_TOPIC = 3;
-const NOTICE_ROWS = 5;      // 주제별 화면의 끝에 보여 주는 국내 공지·자료의 수
-const NOTICE_ICON = "sources";
+const PREVIEW_FROM = 8;     // 주제마다 앞에 보일 소식을 이만큼의 새 소식 가운데에서 고른다
+const NOTICES = "notices";  // 없앤 화면(국내 공지·자료)의 주소에 쓰던 값
+
+// 주제마다 앞에 보일 소식: 새 소식 몇 건 가운데 요약이 있는 것을 먼저 고르고(제목이 곧 내용인 한 줄 소식은 그다음), 날짜 차례로 놓는다
+function preview(rows) {
+  const recent = rows.slice(0, PREVIEW_FROM);
+  const picked = new Set([...recent.filter((item) => !item.brief), ...recent.filter((item) => item.brief)].slice(0, PER_TOPIC));
+  return recent.filter((item) => picked.has(item));
+}
 
 export async function render(main, arg) {
-  const { news, notices } = split(data.newestFirst(await data.items()));
+  if (arg === NOTICES) return moveTo(`#${TOOLKIT}`);
+  const all = data.newestFirst(await data.items());
+  const news = all.filter((item) => !isAside(item));   // 이 화면이 다루는 소식
+  const tools = all.filter(isTool);
   const topics = topicList();
-  const onNotices = arg === NOTICES;
   const onRecent = arg === RECENT;
-  const picked = !onNotices && topics.some((topic) => topic.code === arg) ? arg : "";
-  const items = onNotices ? notices : news;   // 이 화면이 다루는 소식
-  const kinds = [...new Set(items.map((item) => item.kind).filter(Boolean))].sort();
-  const years = [...new Set(items.map((item) => data.dateOf(item).slice(0, 4)).filter(Boolean))].sort().reverse();
+  const picked = topics.some((topic) => topic.code === arg) ? arg : "";
+  const kinds = [...new Set(news.map((item) => item.kind).filter(Boolean))].sort();
+  const years = [...new Set(news.map((item) => data.dateOf(item).slice(0, 4)).filter(Boolean))].sort().reverse();
   const now = today();
   // when: 기간 조건. "d30"처럼 d로 시작하면 최근 며칠, "2026"처럼 네 자리이면 그해, ""이면 전체
   const state = { text: "", kind: "", importance: "", when: onRecent ? `d${RECENT_DAYS}` : "", latest: false, shown: PAGE };
@@ -45,19 +54,6 @@ export async function render(main, arg) {
     return state.text.toLowerCase().split(/\s+/).filter(Boolean).every((word) => haystack.includes(word));
   }
 
-  // 주제별 화면의 끝에 두는 칸: 국내 공지·자료의 가장 최근 것 몇 건과 모두 보는 길
-  function noticeStrip() {
-    if (!notices.length) return null;
-    return h("section", { class: "topic-sec notice-sec", "aria-labelledby": "h-notices" }, [
-      h("div", { class: "sec-head" }, [
-        h("h2", { id: "h-notices" }, [h("span", { class: "chipicon" }, icon(NOTICE_ICON, 22)), h("span", { text: NOTICE_NAME })]),
-        h("a", { href: `#news-${NOTICES}`, "aria-label": `${NOTICE_NAME} ${notices.length}건 모두 보기`, text: `${notices.length}건 모두 보기` }),
-      ]),
-      h("p", { class: "about", text: NOTICE_ABOUT }),
-      ...notices.slice(0, NOTICE_ROWS).map(card),
-    ]);
-  }
-
   function grouped(found) {
     return [...topics.map((topic) => {
       const mine = found.filter((item) => topicOf(item) === topic.code);
@@ -68,9 +64,9 @@ export async function render(main, arg) {
           mine.length > PER_TOPIC ? h("a", { href: `#news-${topic.code}`, "aria-label": `${topic.name} 소식 ${mine.length}건 모두 보기`, text: `${mine.length}건 모두 보기` }) : h("span", { class: "count", text: `${mine.length}건` }),
         ]),
         h("p", { class: "about", text: topic.about || "" }),
-        ...mine.slice(0, PER_TOPIC).map(card),
+        ...preview(mine).map(card),
       ]);
-    }), noticeStrip()];
+    })];
   }
 
   // 날짜가 늦은 것부터 늘어놓고, 달이 바뀌는 곳에 머리를 단다.
@@ -88,15 +84,15 @@ export async function render(main, arg) {
     return h("div", { class: "stack month-sec" }, nodes);  // month-sec: 넓은 화면에서 카드를 두 칸으로 놓는다(css/wide.css)
   }
 
-  // 주제를 고른 화면의 끝: 그 주제의 국내 공지·자료가 따로 있음을 알린다
+  // 목록 위의 알림: 지원사업, 교육, 매뉴얼은 기업 활용 자료에 모여 있음을 알린다(국내 동향과 전체를 볼 때만)
   function elsewhere() {
-    const mine = picked ? notices.filter((item) => topicOf(item) === picked).length : 0;
-    return mine ? h("p", { class: "notice-hint" }, [
-      h("span", { text: `이 주제의 ${NOTICE_NAME} ${mine}건은 별도 목록에서 제공합니다.` }), h("a", { href: `#news-${NOTICES}`, text: `${NOTICE_NAME} 보기` })]) : null;
+    if (!tools.length || (picked && picked !== "korea") || onRecent) return null;
+    return h("p", { class: "notice-hint" }, [
+      h("span", { text: `지원사업, 설명회, 매뉴얼, 서식 ${tools.length}건은 기업 활용 자료에서 종류별로 제공합니다.` }), h("a", { href: `#${TOOLKIT}`, text: "기업 활용 자료 보기" })]);
   }
 
   function draw() {
-    const found = items.filter(matches);
+    const found = news.filter(matches);
     const filtered = Boolean(state.text || state.kind || state.importance || state.when);
     count.textContent = `${found.length}건`;
     // 조건(검색어, 기간, 종류, 중요도)을 건 동안에는 주제로 나누지 않고 최신순으로 보여 준다. 보는 방법의 단추도 그 모습을 따른다
@@ -108,26 +104,26 @@ export async function render(main, arg) {
     if (!found.length) {
       fill(body, empty("조건에 맞는 소식이 없습니다. 검색어나 조건을 변경해 주세요."));
       more.hidden = true;
-    } else if (!picked && !onNotices && !state.latest && !filtered) {
+    } else if (!picked && !state.latest && !filtered) {
       fill(body, grouped(found));
       more.hidden = true;
     } else {
-      fill(body, byMonth(found), found.length <= state.shown ? elsewhere() : null);
+      fill(body, byMonth(found));
       more.hidden = found.length <= state.shown;
       more.textContent = `더 보기 (남은 ${found.length - state.shown}건)`;
     }
   }
 
   const side = h("nav", { class: "side-nav", "aria-label": "주제" }, [
-    h("a", { href: "#news", "aria-current": picked || onNotices || onRecent ? null : "true" }, [h("span", { class: "chipicon" }, icon("news", 17)), h("span", { text: "전체" }), h("span", { class: "n", text: news.length })]),
+    h("a", { href: "#news", "aria-current": picked || onRecent ? null : "true" }, [h("span", { class: "chipicon" }, icon("news", 17)), h("span", { text: "전체" }), h("span", { class: "n", text: news.length })]),
     ...topics.map((topic) => {
       const size = news.filter((item) => topicOf(item) === topic.code).length;
       if (!size && topic.code === "etc") return null;
       return h("a", { href: `#news-${topic.code}`, "data-topic": topic.code, "aria-current": picked === topic.code ? "true" : null, "data-empty": size ? null : "true" },
         [h("span", { class: "chipicon" }, icon(topic.code, 17)), h("span", { text: topic.name }), h("span", { class: "n", text: size })]);
     }),
-    notices.length ? h("a", { class: "side-apart", href: `#news-${NOTICES}`, "aria-current": onNotices ? "true" : null },
-      [h("span", { class: "chipicon" }, icon(NOTICE_ICON, 17)), h("span", { text: NOTICE_NAME }), h("span", { class: "n", text: notices.length })]) : null,
+    tools.length ? h("a", { class: "side-apart", href: `#${TOOLKIT}` },
+      [h("span", { class: "chipicon" }, icon("toolkit", 17)), h("span", { text: "기업 활용 자료" }), h("span", { class: "n", text: tools.length })]) : null,
   ]);
 
   const reset = (key) => (event) => { state[key] = event.target.value; state.shown = PAGE; draw(); };
@@ -137,21 +133,21 @@ export async function render(main, arg) {
   byTopic.addEventListener("click", setMode(false));
   byDate.addEventListener("click", setMode(true));
   const filters = h("div", { class: "filters" }, [
-    picked || onNotices ? null : h("div", { class: "seg", role: "group", "aria-label": "보기 방식" }, [byTopic, byDate]),
-    h("label", { class: "field field-grow", for: "news-q" }, [h("span", { text: "검색" }), h("input", { id: "news-q", type: "search", placeholder: onNotices ? "제목, 기관" : "제목, 요약, 출처", oninput: reset("text") })]),
+    picked ? null : h("div", { class: "seg", role: "group", "aria-label": "보기 방식" }, [byTopic, byDate]),
+    h("label", { class: "field field-grow", for: "news-q" }, [h("span", { text: "검색" }), h("input", { id: "news-q", type: "search", placeholder: "제목, 요약, 출처", oninput: reset("text") })]),
     select("news-when", "기간", [...PERIODS.map((days) => ({ value: `d${days}`, text: `최근 ${days}일` })), ...years.map((year) => ({ value: year, text: `${year}년` }))], reset("when"), state.when),
     kinds.length > 1 ? select("news-kind", "종류", kinds, reset("kind")) : null,
-    onNotices ? null : select("news-importance", "중요도", IMPORTANCE, reset("importance")),
+    select("news-importance", "중요도", IMPORTANCE, reset("importance")),
     count,
   ]);
   const recentName = `최근 ${RECENT_DAYS}일`;
-  const title = onNotices ? `소식: ${NOTICE_NAME}` : (onRecent ? `소식: ${recentName}` : (picked ? `소식: ${topicName(picked)}` : "소식"));
-  const about = onNotices ? NOTICE_ABOUT : (onRecent ? `최근 ${RECENT_DAYS}일 동안의 소식을 최신순으로 표시합니다. 기간을 '전체'로 변경하면 2025년 1월 이후 소식을 모두 확인할 수 있습니다.`
-    : (picked ? topicAbout(picked) : "2025년 1월 이후의 CBAM 소식을 주제별로 정리했습니다. 제목을 선택하면 국문 요약과 원문 링크를 확인할 수 있습니다."));
+  const title = onRecent ? `소식: ${recentName}` : (picked ? `소식: ${topicName(picked)}` : "소식");
+  const about = onRecent ? `최근 ${RECENT_DAYS}일 동안의 소식을 최신순으로 표시합니다. 기간을 '전체'로 변경하면 2025년 1월 이후 소식을 모두 확인할 수 있습니다.`
+    : (picked ? topicAbout(picked) : "2025년 1월 이후의 CBAM 소식을 주제별로 정리했습니다. 제목을 선택하면 국문 요약과 원문 링크를 확인할 수 있습니다.");
   fill(main,
     band(title, about, null, "news"),
-    h("div", { class: "with-side" }, [h("aside", { class: "side" }, side), h("div", { class: "stack-l" }, [filters, body, more])]),
+    h("div", { class: "with-side" }, [h("aside", { class: "side" }, side), h("div", { class: "stack-l" }, [filters, elsewhere(), body, more])]),
   );
   draw();
-  return onNotices ? NOTICE_NAME : (onRecent ? `${recentName} 소식` : "");
+  return onRecent ? `${recentName} 소식` : "";
 }

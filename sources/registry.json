@@ -856,9 +856,9 @@
    ],
    "filter": true,
    "minLine": 12,
-   "collector": "github",
+   "collector": "off",
    "note": "ESG·탄소규제 전문지(국문, 무료 열람)",
-   "ops": "그 매체가 공개한 RSS에서 제목에 핵심어가 든 글의 제목, 주소, 게시일만 받는다(2026-12-22 접속과 robots.txt 확인). 본문은 저장하지 않는다"
+   "ops": "일부 기사가 유료 구독자에게만 열린다(2026-12-22에 기사 하나가 중간에서 끊기는 것을 확인). RSS만으로는 어느 기사가 유료인지 알 수 없어 받지 않는다"
   },
   {
    "no": 48,
@@ -946,7 +946,7 @@
    "name": "통상(산업통상부 월간지)",
    "group": "국내",
    "url": "https://tongsangnews.kr/",
-   "tier": "C",
+   "tier": "B",
    "watch": [
     "links"
    ],
@@ -954,7 +954,35 @@
    "minLine": 12,
    "collector": "github",
    "note": "통상 정책 월간지의 CBAM 기사(국문, 무료 열람)",
-   "ops": "화면에 이용 조건 표시가 없어 제목과 링크만 다룬다(2026-12-22 확인)"
+   "ops": "산업통상부가 발행하는 간행물이라 기사의 요지를 짧게 요약한다. 문장을 길게 옮기지 않는다(2026-12-22 확인)"
+  },
+  {
+   "no": 54,
+   "code": "kita-iit",
+   "name": "한국무역협회 국제무역통상연구원",
+   "group": "국내",
+   "url": "https://www.kita.net/researchTrade/report/tradeBrief/tradeBriefDetail.do?no=2941",
+   "tier": "C",
+   "watch": [],
+   "filter": false,
+   "minLine": 12,
+   "collector": "off",
+   "note": "CBAM 관련 연구 보고서",
+   "ops": "자료 하나를 손으로 실은 출처다. 자동으로 받지 않는다(2026-12-22)"
+  },
+  {
+   "no": 55,
+   "code": "kotra-oak",
+   "name": "대한무역투자진흥공사(KOTRA)",
+   "group": "국내",
+   "url": "https://openknowledge.kotra.or.kr/handle/2014.oak/33914",
+   "tier": "B",
+   "watch": [],
+   "filter": false,
+   "minLine": 12,
+   "collector": "off",
+   "note": "CBAM 안내서",
+   "ops": "자료 하나를 손으로 실은 출처다. 자동으로 받지 않는다(2026-12-22)"
   }
  ]
 }

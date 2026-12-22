@@ -13,6 +13,8 @@
 - 날짜: 유럽의회 절차 기록의 날짜가 문서 번호의 차례와 어긋나면(tools/archive/chronology.py) 싣지 않는다.
   다른 공식 문서로 날짜를 확인했으면 factNote에 그 문서 번호(T10-0420/2026 따위)와 확인한 자료를 적는다.
 원문 발췌(excerpt)는 EU 공식 출처(등급 A)이고 원문 글에 그대로 있을 때만 싣는다. 아니면 발췌만 빼고 싣는다.
+기업 활용 자료의 값(use, series, until, untilNote, name, about: tools/publish/toolkit.py)도 꼴이 맞고 원문 글에 있는 사실일 때만 싣는다. 아니면 그 값만 빼고,
+  결과의 toolkitDropped에 까닭을 적는다.
 초안에 brief가 참이면(본문을 읽지 못해 제목만 옮긴 소식) 그 표시를 그대로 싣는다. 사이트가 한 줄 소식으로 보여 준다.
 마지막 줄에 결과를 JSON으로 출력한다.
 """
@@ -25,7 +27,7 @@ import sys
 from tools.archive import chronology
 from tools.check import dates, excerpt_check, fact_check
 from tools.common.jsonio import read_json, stamp, today, write_json
-from tools.publish import topics
+from tools.publish import toolkit, topics
 from tools.run import dbdump, feed_title
 
 KINDS = {"법령", "가이던스", "가격", "입법", "제도 안내", "국내", "해외", "행사", "원문 변경", "소식"}
@@ -127,6 +129,23 @@ def checked_excerpt(item, source):
     return excerpt if excerpt_check.check(excerpt, source)["ok"] else ""
 
 
+def toolkit_fields(item, source, codes):
+    """초안에 적힌 기업 활용 자료의 값 가운데 실어도 되는 것과, 빼는 것의 까닭. 원문 글이 있으면 이름과 설명, 마감일도 견준다."""
+    kept, dropped = {}, []
+    for key in toolkit.FIELDS:
+        value = item.get(key)
+        if value in (None, ""):
+            continue
+        found = toolkit.item_problems({key: value}, codes)
+        if not found and source is not None and key not in ("use", "series"):
+            found = [f"{key}: 원문에서 찾지 못함 {failure}" for failure in fact_check.failures(fact_check.check(str(value), source))]
+        if found:
+            dropped += found
+        else:
+            kept[key] = value
+    return kept, dropped
+
+
 def main(argv):
     parser = argparse.ArgumentParser()
     parser.add_argument("--db-dir", required=True)
@@ -139,7 +158,7 @@ def main(argv):
     event_keys = {(event["date"], event["title"]) for event in events["events"]}
 
     added, rejected, without_excerpt, with_note, topic_defaulted = [], [], [], [], []
-    known_topics = topics.codes()
+    known_topics, uses, toolkit_dropped = topics.codes(), {use["code"] for use in toolkit.load().get("uses", [])}, {}
     for item_id, verdict in sorted(verdicts.items()):
         item = items.get(item_id)
         if verdict.get("result") != "pass" or item is None or item_id in published:
@@ -157,6 +176,10 @@ def main(argv):
         if row.get("topic") not in known_topics:
             row["topic"] = topics.OTHER
             topic_defaulted.append(item_id)
+        kept, dropped = toolkit_fields(item, source, uses)
+        row.update(kept)
+        if dropped:
+            toolkit_dropped[item_id] = dropped
         excerpt = checked_excerpt(item, source)
         if excerpt:
             row["excerpt"] = excerpt
@@ -179,7 +202,7 @@ def main(argv):
         data["builtAt"] = stamp()
         write_json("data/items.json", data)
         write_json("data/events.json", events)
-    print(json.dumps({"added": added, "rejected": rejected, "withoutExcerpt": without_excerpt, "withFactNote": with_note, "topicDefaulted": topic_defaulted, "total": len(data["items"])}, ensure_ascii=False))
+    print(json.dumps({"added": added, "rejected": rejected, "withoutExcerpt": without_excerpt, "withFactNote": with_note, "topicDefaulted": topic_defaulted, "toolkitDropped": toolkit_dropped, "total": len(data["items"])}, ensure_ascii=False))
     return 0
 
 

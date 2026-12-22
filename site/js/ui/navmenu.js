@@ -1,10 +1,10 @@
 // 주 메뉴의 펼침 목록. 메뉴에 마우스를 올리면 그 메뉴 아래의 목록(소식의 주제, 규제의 묶음, 묶인 화면들)이 펼쳐진다.
 // 마우스가 없는 기기와 자판을 위해 메뉴 옆에 펼침 단추를 둔다(index.html). 단추를 누르거나, 메뉴에서 아래 화살표 키를 누르면 펼쳐진다.
 // 메뉴가 둘째 줄로 내려가는 좁은 화면에서는 쓰지 않는다(css/navmenu.css가 숨긴다). 그때는 화면 안의 탭과 목록으로 고른다.
-// 목록의 내용은 화면의 묶음(js/nav/map.js)과 게시 데이터를 따른다: 주제는 topics.json, 규제 묶음과 일정이 있는 해, 국내 공지·자료의 수는 site.json의 menu(tools/publish/derive.py의 menu).
+// 목록의 내용은 화면의 묶음(js/nav/map.js)과 게시 데이터를 따른다: 주제는 topics.json, 규제 묶음과 일정이 있는 해, 기업 활용 자료의 묶음은 site.json의 menu(tools/publish/derive.py의 menu).
 import { GROUPS, screensOf } from "../nav/map.js";
-import { NOTICES, NOTICE_NAME } from "../news/notices.js";
 import { hrefOf as ruleChanges } from "../rules/changes.js";
+import { ICONS as TOOL_ICONS } from "../toolkit/shelf.js";
 import { h } from "./dom.js";
 import { icon } from "./icons.js";
 import { topicList } from "./topics.js";
@@ -22,8 +22,9 @@ export function menuLists(site, topics) {
   const live = Array.isArray(menu.topics) ? new Set(menu.topics) : null;  // 소식이 하나도 없는 주제는 싣지 않는다
   const lists = {
     news: { cols: 2, items: [{ href: "#news", name: "전체 소식", icon: "news" },
-      ...(topics || []).filter((topic) => !live || live.has(topic.code)).map((topic) => ({ href: `#news-${topic.code}`, name: topic.name, icon: topic.code, topic: topic.code })),
-      ...(menu.notices ? [{ href: `#news-${NOTICES}`, name: NOTICE_NAME, icon: "sources" }] : [])] },
+      ...(topics || []).filter((topic) => !live || live.has(topic.code)).map((topic) => ({ href: `#news-${topic.code}`, name: topic.name, icon: topic.code, topic: topic.code }))] },
+    toolkit: { items: [{ href: "#toolkit", name: "전체 자료", icon: "toolkit" },
+      ...(menu.tools || []).map((use) => ({ href: `#toolkit-${use.code}`, name: use.name, icon: TOOL_ICONS[use.code] || "file" }))] },
     rules: { items: [{ href: "#rules", name: "전체 규제", icon: "law" },
       ...(menu.rules || []).map((group) => ({ href: `#rules-${group.code}`, name: group.name, icon: group.icon || "legis" })),
       { href: ruleChanges(), name: "최근 변경 사항", icon: "clock" }] },   // 연혁을 합쳐 최근에 달라진 것만 보는 화면

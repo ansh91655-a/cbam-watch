@@ -8,6 +8,7 @@ import unittest
 SCRIPT = r"""
 import { HIGH, HIGH_NAME, IMPORTANCE, isHigh, isLow, LOW } from './site/js/news/importance.js';
 import { leadFirst } from './site/js/news/lead.js';
+import { isUseful } from './site/js/news/useful.js';
 const items = [
   { id: 'low-new', published: '2026-11-13', importance: '낮음' },
   { id: 'mid-new', published: '2026-11-12', importance: '보통' },
@@ -24,6 +25,15 @@ console.log(JSON.stringify({
   week: ids(leadFirst(items, '2026-11-14', dateOf, 7)),
   none: leadFirst([], '2026-11-14', dateOf),
   same: leadFirst(items, '2026-11-14', dateOf).length === items.length,
+  work: ids(leadFirst([
+    { id: 'abroad', published: '2026-11-13', importance: '높음', topic: 'abroad' },
+    { id: 'korea-line', published: '2026-11-12', importance: '보통', topic: 'korea', brief: true },
+    { id: 'korea', published: '2026-11-10', importance: '보통', topic: 'korea' },
+    { id: 'verify-low', published: '2026-11-09', importance: '낮음', topic: 'verify' },
+    { id: 'form', published: '2026-11-08', importance: '보통', topic: 'legis', use: 'form' },
+    { id: 'korea-old', published: '2026-08-01', importance: '높음', topic: 'korea' },
+  ], '2026-11-14', dateOf)),
+  useful: [{ topic: 'price' }, { topic: 'legis' }, { topic: 'legis', impact: '기한이 바뀝니다.' }, { topic: 'law', kind: '가이던스' }, { topic: 'korea', brief: true }, null].map(isUseful),
   names: { HIGH, LOW, HIGH_NAME, IMPORTANCE },
   marks: [isHigh({ importance: '높음' }), isHigh({ importance: '보통' }), isHigh(null), isLow({ importance: '낮음' }), isLow({})],
 }));
@@ -45,6 +55,11 @@ class LeadTest(unittest.TestCase):
         self.assertEqual(self.seen["week"], ["mid-new", "low-new", "high", "plain", "low-2", "mid-old", "low-old"])   # 날수를 줄이면 그 안의 것만 앞으로 온다
         self.assertEqual(self.seen["none"], [])
         self.assertTrue(self.seen["same"])                                                                          # 빠지는 소식은 없다
+
+    def test_news_for_the_work_of_a_korean_company_comes_first(self):
+        # 최근의 소식 가운데 국내 동향과 실무 주제, 기업 활용 자료가 앞서고, 중요도가 낮은 것과 오래된 것은 주제가 맞아도 뒤에 남는다
+        self.assertEqual(self.seen["work"], ["korea", "form", "abroad", "korea-line", "verify-low", "korea-old"])
+        self.assertEqual(self.seen["useful"], [True, False, True, True, False, False])
 
     def test_the_badge_and_the_filter_use_one_name(self):
         names = self.seen["names"]

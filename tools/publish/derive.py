@@ -144,10 +144,10 @@ def events(listed, prices, rules=None):
     return sorted(kept + derived + rule_events(rules), key=lambda row: (str(row.get("date", "")), str(row.get("title", ""))))
 
 
-def menu(rules, listed, items=None, topics=None, handbook=None):
-    """주 메뉴의 펼침 목록과 전체 메뉴에 쓰는 값: 규제가 하나라도 든 규제 묶음(차례대로), 일정이 있는 해, 소식이 하나라도 있는 주제, 국내 공지·자료의 수, 해설서의 장.
+def menu(rules, listed, items=None, topics=None, handbook=None, uses=None):
+    """주 메뉴의 펼침 목록과 전체 메뉴에 쓰는 값: 규제가 하나라도 든 규제 묶음(차례대로), 일정이 있는 해, 소식이 하나라도 있는 주제, 자료가 있는 기업 활용 자료의 묶음, 해설서의 장.
 
-    제목이 곧 내용인 국내 공지·자료(brief)는 화면(js/news/notices.js)이 주제별 소식에서 빼고 따로 모으므로, 여기에서도 주제를 셀 때 빼고 수만 따로 적는다.
+    기업 활용 자료에만 싣는 것(aside: tools/publish/toolkit.py)은 소식 화면에 나오지 않으므로 주제를 셀 때 뺀다.
 
     화면이 처음 뜰 때 읽는 site.json에 실어, 메뉴를 그리려고 큰 자료(규제, 일정, 소식)를 따로 읽지 않게 한다.
     주제 목록(topics)을 넘기면 목록에 없는 주제의 소식은 화면과 같이 '기타'(etc)로 센다.
@@ -157,15 +157,16 @@ def menu(rules, listed, items=None, topics=None, handbook=None):
               for group in (rules or {}).get("groups", []) if group.get("code") in used]
     years = sorted({int(str(row.get("date", ""))[:4]) for row in listed or [] if str(row.get("date", ""))[:4].isdigit()})
     known = {topic.get("code") for topic in topics or []}
-    notices = [item for item in items or [] if item.get("brief") and not item.get("withdrawn")]
-    news = [item for item in items or [] if not (item.get("brief") and not item.get("withdrawn"))]
+    news = [item for item in items or [] if not item.get("aside")]
+    filled = {item.get("use") for item in items or [] if item.get("use") and not item.get("withdrawn")}
+    tools = [{"code": use["code"], "name": use["name"]} for use in uses or [] if use["code"] in filled]
     used_topics = sorted({str(item.get("topic") or "") if not known or item.get("topic") in known else "etc" for item in news} - {""})
     chapters = [{"id": chapter.get("id", ""), "title": chapter.get("title", "")} for chapter in (handbook or {}).get("chapters", [])]
-    return {"rules": groups, "years": years, "topics": used_topics, "notices": len(notices), "handbook": chapters}
+    return {"rules": groups, "years": years, "topics": used_topics, "tools": tools, "handbook": chapters}
 
 
-def site(counts, rules=None, listed=None, items=None, topics=None, handbook=None):
+def site(counts, rules=None, listed=None, items=None, topics=None, handbook=None, uses=None):
     config = read_json("site/site.config.json", {})
     status = read_json("collected/status.json", {})
-    config.update({"builtAt": stamp(), "lastCollected": status.get("checkedAt", ""), "counts": counts, "menu": menu(rules, listed, items, topics, handbook)})
+    config.update({"builtAt": stamp(), "lastCollected": status.get("checkedAt", ""), "counts": counts, "menu": menu(rules, listed, items, topics, handbook, uses)})
     return config

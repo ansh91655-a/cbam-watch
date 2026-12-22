@@ -73,6 +73,24 @@ def docs():
     return c
 
 
+def toolkit():
+    """서류 가방과 안내 책자, 지원금 동전, 확인을 마친 서류."""
+    c = Canvas()
+    p.island(c, 166, 126, r=20)
+    p.paper(c, 26, 24, 0, 42, 60, lines=6, seal="y2")
+    p.paper(c, 74, 20, 0, 42, 54, lines=5)
+    p.shade(c, 34, 52, 78, 24)
+    c.box(34, 52, 0, 78, 24, 46, "b")
+    c.left(34, 76, 24, 78, 3.4, "b1")
+    c.left(67, 76.2, 19, 12, 11, "y2")
+    c.line([(60, 64, 46.2), (60, 64, 56), (86, 64, 56), (86, 64, 46.2)], "path navy")
+    p.books(c, 124, 40, 0, ("y", "w", "n"), 30, 24, 8)
+    p.coin(c, 46, 100, 0, 12, 4)
+    p.coin(c, 74, 104, 0, 10, 2)
+    p.stack(c, 104, 88, 0, 34, 26, 4, mark="y2")
+    return c
+
+
 def cn():
     """부호가 붙은 상자와 돋보기."""
     c = Canvas()
@@ -162,5 +180,5 @@ def handbook():
     return c
 
 
-SCENES = {"news": news, "rules": rules, "procedure": procedure, "laws": laws, "docs": docs, "cn": cn, "calc": calc, "prepare": prepare,
+SCENES = {"news": news, "toolkit": toolkit, "rules": rules, "procedure": procedure, "laws": laws, "docs": docs, "cn": cn, "calc": calc, "prepare": prepare,
           "terms": terms, "about": about, "handbook": handbook}

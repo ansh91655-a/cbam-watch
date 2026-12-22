@@ -1,4 +1,4 @@
-"""화면 모듈 가운데 화면 요소를 다루지 않아 브라우저 없이 볼 수 있는 것: 국내 공지·자료 가르기(js/news/notices.js), 번역이 준비된 정도(js/laws/ready.js),
+"""화면 모듈 가운데 화면 요소를 다루지 않아 브라우저 없이 볼 수 있는 것: 번역이 준비된 정도(js/laws/ready.js),
 문단 인용의 글(js/laws/cite.js), 낱말 단위로 달라진 곳 찾기(js/laws/worddiff.js), 의무를 역할로 고르기(js/calendar/roles.js),
 규정 원문과 그것을 적은 글을 잇는 주소(js/laws/refs.js), 부문별 모아 보기의 글(js/sector/facts.js), 최근 소식 가리기(js/news/recent.js),
 해설서 그림의 글(식 한 줄을 칸과 기호로 나누기 js/figure/kinds/equation.js, 날짜 적기 js/figure/kinds/timeline.js),
@@ -19,7 +19,6 @@ import { dutyHref, lawHref, linkedTo, readRule, readTerm, tally as linkedTally, 
 import { wordDiff } from './site/js/laws/worddiff.js';
 import { compile, find } from './site/js/gloss/match.js';
 import { scopeOf as glossScope, termsOf } from './site/js/gloss/scope.js';
-import { isNotice, NOTICES, split } from './site/js/news/notices.js';
 import { PERIODS, RECENT, RECENT_DAYS, within } from './site/js/news/recent.js';
 import { gasText, markupText, proposedText, scopeOf, scopeText, upcoming } from './site/js/sector/facts.js';
 import { tokens } from './site/js/figure/kinds/equation.js';
@@ -32,14 +31,6 @@ const guide = { id: 'guide-3', group: 'guide', name: '가이던스 3: 제품의 
 const section = { id: 'sec-4-3-1', kind: 'section', label: '4.3.1', ko: '4.3.1', title: 'Definitive Period rules', titleKo: '확정기간 규칙', page: 37, pages: [37, 38],
   blocks: [['First.', '첫째.'], ['Second.', '둘째.']] };
 const base = 'https://example.org/cbam-watch/#law-old';
-
-const items = [
-  { id: 'a', title: '설명회 안내', brief: true },
-  { id: 'b', title: '요약이 있는 소식', summary: '요약입니다.' },
-  { id: 'c', title: '내린 한 줄 소식', brief: true, withdrawn: true },
-  { id: 'd', title: '자료실의 자료', brief: true },
-];
-const parts = split(items);
 
 const roles = [{ key: 'declarant', name: '신고인·수입자' }, { key: 'verifier', name: '검증기관' }, { key: 'uk', name: '영국 수입자' }];
 const duties = [{ id: 'one', roles: ['declarant'] }, { id: 'two', roles: ['declarant', 'verifier'] }, { id: 'three' }];
@@ -133,7 +124,6 @@ console.log(JSON.stringify({
   },
   ready: { states: [{ blocks: 10, done: 10 }, { blocks: 10, done: 4 }, { blocks: 10, done: 0 }, { blocks: 0, done: 0 }, null, { blocks: 3, done: 5 }].map(translation),
     labels: [{ blocks: 10, done: 10 }, { blocks: 10, done: 4 }, { blocks: 10, done: 0 }].map(waitLabel) },
-  notices: { name: NOTICES, ids: parts.notices.map((item) => item.id), news: parts.news.map((item) => item.id), empty: split(null), one: isNotice(null) },
   sheet: {
     under: [['7208', 2], ['720810', 1], ['7208100090', 1], ['72', 0], ['720', 0], ['', 0], ['7318', 0]].map(([query, size]) => goodsUnder(sheetBook.goods, query).length === size),
     near: [nearest(sheetBook.goods, '72081510'), nearest(sheetBook.goods, '72089900'), nearest(sheetBook.goods, '73181510'), nearest(sheetBook.goods, '7208')],
@@ -277,14 +267,6 @@ class SiteModulesTest(unittest.TestCase):
         self.assertEqual(recent["seen"], [True, True, False, True, False, False, True])
         self.assertEqual(recent["wider"], [True, False])
         self.assertFalse(recent["noToday"])
-
-    def test_title_only_notices_are_set_apart_from_the_news(self):
-        notices = self.seen["notices"]
-        self.assertEqual(notices["name"], "notices")
-        self.assertEqual(notices["ids"], ["a", "d"])          # 차례는 그대로다
-        self.assertEqual(notices["news"], ["b", "c"])         # 요약을 내린 것은 보통 소식으로 둔다(내렸다는 알림이 보여야 한다)
-        self.assertEqual(notices["empty"], {"news": [], "notices": []})
-        self.assertFalse(notices["one"])
 
     def test_sector_facts_are_worded_from_the_data(self):
         sector = self.seen["sector"]

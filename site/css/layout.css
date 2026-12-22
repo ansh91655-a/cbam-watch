@@ -25,14 +25,20 @@ html:not([data-scrolled]) .site-head::before { background: var(--head-rest, var(
 .site-nav > a:hover { color: var(--on-deep); }
 .site-nav > a[aria-current="page"] { color: var(--on-deep); font-weight: 700; }
 .site-nav > a[aria-current="page"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); }
-/* 메뉴 일곱 개와 검색, 전체 메뉴 단추가 한 줄에 들어가지 않는 너비(1000px까지): 메뉴를 둘째 줄로 내린다 */
+/* 메뉴 여덟 개와 검색 칸이 한 줄에 들어가되 빠듯한 너비: 메뉴 사이와 칸 사이를 조금씩 줄인다 */
+@media (min-width: 1001px) and (max-width: 1499px) {
+  .head-inner { column-gap: 22px; }
+  .site-nav > a { padding-inline: 9px; }
+  .site-nav > a[aria-current="page"]::after { left: 9px; right: 9px; }
+}
+/* 메뉴 여덟 개와 검색, 전체 메뉴 단추가 한 줄에 들어가지 않는 너비(1000px까지): 메뉴를 둘째 줄로 내린다 */
 @media (max-width: 1000px) {
   .head-inner { padding-top: 12px; }
   .site-nav { width: 100%; }
   .site-nav > a { padding: 12px 12px 14px; }
 }
 @media (max-width: 480px) {
-  /* 폰에서 메뉴가 한 줄에 다 보이게 한다: '최신 동향'은 이름표(CBAM 규제동향)가 같은 화면으로 가므로 빼고, 나머지 여섯 개의 간격을 줄인다 */
+  /* 폰: '최신 동향'은 이름표(CBAM 규제동향)가 같은 화면으로 가므로 빼고, 나머지 일곱 개의 간격을 줄인다. 넘치는 것은 옆으로 밀어 본다 */
   .site-nav > a[data-key="home"] { display: none; }
   .site-nav > a { padding: 12px 8px 14px; font-size: 0.92rem; }
   .site-nav > a[aria-current="page"]::after { left: 8px; right: 8px; }
@@ -40,6 +46,11 @@ html:not([data-scrolled]) .site-head::before { background: var(--head-rest, var(
 @media (max-width: 380px) {
   .site-nav > a { padding-inline: 7px; }
   .site-nav > a[aria-current="page"]::after { left: 7px; right: 7px; }
+}
+
+/* 옆으로 밀어 보는 메뉴 줄: 가려진 메뉴가 남아 있는 동안 오른쪽 끝을 흐리게 해 더 있음을 알린다(ui/dom.js의 moreHint가 표시를 단다) */
+@media (max-width: 1000px) {
+  .site-nav[data-more] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
 }
 
 /* 본문 */

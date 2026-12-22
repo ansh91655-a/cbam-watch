@@ -11,7 +11,7 @@ from tools.check import term_check
 from tools.common.jsonio import read_json, today, write_json
 from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
-from tools.publish import calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, regulations, routes, rule_steps, sectors, shelf, source_names, spread, thumbs
+from tools.publish import calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, regulations, routes, rule_steps, sectors, shelf, source_names, spread, thumbs, toolkit
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
 LIST_KEY = {"items": "items", "events": "events", "digests": "digests", "terms": "terms", "topics": "topics", "prices": "prices"}
@@ -79,6 +79,12 @@ def main(argv):
     if folded:
         print(f"일정: 같은 일을 적은 {folded}건을 묶음")
     counts["events"] = len(bodies["events"]["events"])
+    # 기업 활용 자료: 국내 기업이 바로 쓸 수 있는 소식에 묶음(use)과 자료를 낸 곳(origin)을 붙인다
+    kit = toolkit.load()
+    problems += [f"기업 활용 자료: {where}: {what}" for where, what in toolkit.problems(kit, bodies["items"]["items"])]
+    bodies["items"] = {**bodies["items"], "items": toolkit.attach(bodies["items"]["items"], kit)}
+    write_json(data_out / "toolkit.json", toolkit.public(kit))
+    counts["toolkit"] = sum(1 for item in bodies["items"]["items"] if item.get("use"))
     # 미리보기 그림이 있는 소식에는 그림의 주소를 붙인다
     bodies["items"] = {**bodies["items"], "items": thumbs.attach(bodies["items"]["items"])}
     for name, body in bodies.items():  # 소식은 안에서만 쓰는 값(출처의 안쪽 이름 등)을 빼고 싣는다. 뒤의 단계들은 빼지 않은 자료를 쓴다
@@ -189,7 +195,7 @@ def main(argv):
             (out / target).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, out / target)
     config = derive.site(counts, rules, bodies["events"]["events"], bodies["items"]["items"], bodies["topics"].get("topics", []),
-                         guide if counts.get("handbook") else None)
+                         guide if counts.get("handbook") else None, kit.get("uses"))
     write_json(data_out / "site.json", config)
     if feed.wanted(config):  # 구독 피드(새 소식 받아 보기를 열어 둔 동안에만 만든다)
         (out / "feed.xml").write_text(feed.news(bodies["items"]["items"], bodies["topics"].get("topics", []), config["url"], config["builtAt"]), encoding="utf-8")

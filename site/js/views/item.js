@@ -3,7 +3,7 @@
 import * as data from "../data.js";
 import { HIGH_NAME, isHigh } from "../news/importance.js";
 import { kindLabel } from "../news/kind.js";
-import { isNotice } from "../news/notices.js";
+import { isAside } from "../toolkit/shelf.js";
 import { empty, fill, h, safeLink, unsplit } from "../ui/dom.js";
 import { gloss } from "../ui/gloss.js";
 import { day } from "../ui/format.js";
@@ -98,7 +98,7 @@ export async function render(main, id) {
   }
   const topic = topicOf(item);
   const refs = (await data.refs()).items[item.id];  // 글에 또렷이 적힌 법령과 조문만 이어져 있다
-  const related = items.filter((entry) => entry.id !== item.id && !entry.withdrawn && !isNotice(entry) && topicOf(entry) === topic).slice(0, RELATED);
+  const related = items.filter((entry) => entry.id !== item.id && !entry.withdrawn && !isAside(entry) && topicOf(entry) === topic).slice(0, RELATED);
   fill(main,
     head(item, topic),
     h("div", { class: "cols item-cols" }, [body(item, refs), facts(item, topic)]),

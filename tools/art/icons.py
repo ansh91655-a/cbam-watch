@@ -27,6 +27,8 @@ ICONS = {
     "procedure": "route",
     # 역할별 준비 목록
     "checklist": "list-checks",
+    # 기업 활용 자료: 메뉴와 묶음, 상담 전화
+    "toolkit": "briefcase-business", "support": "hand-coins", "training": "graduation-cap", "form": "file-spreadsheet", "phone": "phone",
 }
 
 

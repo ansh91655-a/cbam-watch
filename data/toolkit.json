@@ -1,0 +1,49 @@
+{
+ "note": "기업 활용 자료(#toolkit)의 묶음과, 소식을 묶음에 넣는 규칙. 소식에 use가 적혀 있으면 그 값이 앞서고, 없으면 rules를 차례대로 견준다. 규칙은 sources에 적은 출처의 소식에만 쓴다. series는 새 판이 나오면 앞의 것을 '이전 판'으로 접을 자료의 이름이다. makers는 이 화면에서 쓰는 낸 곳의 짧은 이름이다. contacts는 checkedAt에 적은 날에 공개된 자료로 확인한 상담 창구다.",
+ "uses": [
+  { "code": "support", "name": "지원사업·상담", "about": "배출량 산정 컨설팅, 계측설비와 검증비 지원, 상담 안내" },
+  { "code": "training", "name": "설명회·교육", "about": "정부 합동 설명회와 배출량 산정 실무 교육 안내" },
+  { "code": "manual", "name": "매뉴얼·해설서", "about": "배출량 산정, 검증, 포털 이용에 활용하는 공식 안내서" },
+  { "code": "form", "name": "서식·도구", "about": "배출량 보고서 양식, 기본값과 벤치마크 표, 품목번호 연계표" },
+  { "code": "slides", "name": "발표자료·녹화본", "about": "정부 합동 설명회 발표자료집과 EU·영국 정부의 웨비나 녹화본" },
+  { "code": "monthly", "name": "월간 동향", "about": "한국환경공단 CBAM 헬프데스크가 매달 발행하는 동향과 주요 질의응답" },
+  { "code": "lawko", "name": "법령 번역·분석", "about": "국내 기관이 배포한 CBAM 법령의 국문 번역본과 분석 자료" }
+ ],
+ "contacts": [
+  { "name": "정부 합동 EU CBAM 헬프데스크", "org": "한국환경공단", "about": "배출량 산정 방법과 제도 전반의 상담", "phone": "1551-3213", "link": "https://www.keco.or.kr/web/lay1/bbs/S1T165C1421/A/279/list.do", "linkName": "헬프데스크 게시판", "checkedAt": "2026-12-22" },
+  { "name": "헬프데스크 자료실", "org": "COMPASS", "about": "국제환경규제 사전대응 지원시스템의 매뉴얼, 번역본, 발표자료 내려받기", "link": "https://www.compass.or.kr/eucbam/data/list", "linkName": "자료실 바로가기", "checkedAt": "2026-12-22" },
+  { "name": "중소기업 인프라구축 사업", "org": "중소벤처기업진흥공단", "about": "계측설비, 모니터링 시스템, 검증비 지원 신청", "link": "https://kdoctor.kosmes.or.kr/esgplatform/board/board13.do", "linkName": "ESG 통합플랫폼 공지", "checkedAt": "2026-12-22" },
+  { "name": "국내 CBAM 검증기관", "org": "한국표준협회 기후환경센터", "about": "국내에서 처음으로 인정받은 CBAM 검증기관의 검증 문의", "phone": "02-6240-4692", "link": "https://ksa.or.kr/ksa_kr/16254/subview.do", "linkName": "검증 안내", "checkedAt": "2026-12-22" }
+ ],
+ "origins": [
+  { "name": "영국", "codes": ["hmrc-cbam", "uk-"] },
+  { "name": "EU", "codes": ["ec-", "ep-", "eur-lex", "op-europa", "council-"] }
+ ],
+ "makers": [
+  { "name": "한국환경공단", "codes": ["keco-cbam"] },
+  { "name": "COMPASS 자료실", "codes": ["compass"] },
+  { "name": "중소벤처기업진흥공단", "codes": ["kosmes-esg"] },
+  { "name": "KOTRA", "codes": ["kotra-oak"] },
+  { "name": "영국 국세청(HMRC)", "codes": ["hmrc-cbam"] },
+  { "name": "영국 정부", "codes": ["uk-"] },
+  { "name": "EU 집행위원회", "codes": ["ec-"] }
+ ],
+ "first": ["20261222-ec-news-80320d", "20260330-compass-a3b539", "20260616-keco-cbam-2abaaa", "20261006-keco-cbam-df8974", "20260616-keco-cbam-b97090", "20260319-keco-cbam-914040", "20260219-compass-b58e51", "20260210-compass-384eb2"],
+ "sources": ["keco-cbam", "compass", "kosmes-esg"],
+ "rules": [
+  { "use": "monthly", "match": "월간 CBAM 동향" },
+  { "use": "slides", "match": "발표 ?자료|녹화본" },
+  { "use": "training", "match": "설명회|교육|아카데미|수강생" },
+  { "use": "support", "match": "지원사업|컨설팅|인프라 ?구축|참여기업|수요기업|대응 지원$|찾아가는" },
+  { "use": "lawko", "match": "법률 번역서|(이행|위임|개정) ?규정|개정안|기본법률" },
+  { "use": "form", "match": "엑셀|연계표|양식|서식|CN ?코드" },
+  { "use": "manual", "match": "매뉴얼|해설서|핸드북|사례집|가이드|Guidance|요약자료|안내자료|Q&A|비교" }
+ ],
+ "series": [
+  { "code": "monthly", "match": "월간 CBAM 동향" },
+  { "code": "infra", "match": "CBAM ?대응 인프라.*(기업|모집)" },
+  { "code": "lawbook", "match": "법률 번역서" },
+  { "code": "handbook-easy", "match": "알기쉽게 풀어쓰는 CBAM 해설서" },
+  { "code": "guideline", "match": "이행 가이드라인" }
+ ]
+}

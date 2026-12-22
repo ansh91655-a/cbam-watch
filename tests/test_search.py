@@ -119,7 +119,7 @@ console.log(JSON.stringify({
       goods: lists.goods.items.map((item) => [item.href, Boolean(item.about)]), handbook: lists.handbook.items.map((item) => item.href), library: lists.library.items.map((item) => item.href),
       keys: Object.keys(lists).sort(),
       bare: menuLists({}, [{ code: 'law', name: '제도·법령' }, { code: 'etc', name: '기타' }]).news.items.length,
-      notices: menuLists({ menu: { topics: ['law'], notices: 3 } }, [{ code: 'law', name: '제도·법령' }]).news.items.map((item) => [item.href, item.name]) }; })(),
+      tools: menuLists({ menu: { tools: [{ code: 'manual', name: '매뉴얼·해설서' }] } }, []).toolkit.items.map((item) => [item.href, item.name, item.icon]) }; })(),
 }));
 """
 
@@ -254,12 +254,12 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(menu["cols"], 2)
         self.assertEqual(menu["rules"], [["#rules", "law"], ["#rules-uk", "abroad"], ["#rules-recent", "clock"], ["#procedure", "procedure"]])   # 묶음 뒤에 변화 기록, 그 뒤에 함께 묶인 화면
         self.assertEqual(menu["years"], ["#calendar-2026", "#calendar-2027", "#prepare"])   # 일정이 있는 해, 그 뒤에 함께 묶인 화면(준비 목록)
-        self.assertEqual(menu["keys"], ["calendar", "goods", "handbook", "library", "news", "rules"])  # 첫 화면만 목록이 없다
+        self.assertEqual(menu["keys"], ["calendar", "goods", "handbook", "library", "news", "rules", "toolkit"])  # 첫 화면만 목록이 없다
         self.assertEqual(menu["goods"], [["#cn", True], ["#sector", True], ["#price", True], ["#calc", True]])  # 화면이 여럿인 묶음은 그 화면들이 목록이고, 화면의 설명이 붙는다
         self.assertEqual(menu["handbook"], ["#handbook", "#terms", "#about"])
         self.assertEqual(menu["library"], ["#laws", "#docs"])
         self.assertEqual(menu["bare"], 3)                                        # 메뉴 값이 없으면 주제를 모두 싣는다
-        self.assertEqual(menu["notices"][-1], ["#news-notices", "국내 공지·자료"])   # 국내 공지·자료가 있으면 주제 뒤에 싣는다
+        self.assertEqual(menu["tools"], [["#toolkit", "전체 자료", "toolkit"], ["#toolkit-manual", "매뉴얼·해설서", "guide"]])   # 자료가 있는 묶음만 싣는다
 
 
 class MenuDataTest(unittest.TestCase):
@@ -270,11 +270,14 @@ class MenuDataTest(unittest.TestCase):
         items = [{"topic": "price"}, {"topic": "law"}, {"topic": "price"}, {}]
         self.assertEqual(derive.menu(rules, events, items), {
             "rules": [{"code": "eu-law", "name": "EU CBAM 기본법", "icon": "law"}, {"code": "uk", "name": "영국 CBAM", "icon": ""}],
-            "years": [2026, 2027], "topics": ["law", "price"], "notices": 0, "handbook": []})
-        self.assertEqual(derive.menu(None, None), {"rules": [], "years": [], "topics": [], "notices": 0, "handbook": []})
-        # 제목이 곧 내용인 국내 공지·자료는 주제를 셀 때 빼고 수만 따로 적는다(요약을 내린 것은 보통 소식으로 센다)
-        briefs = [{"topic": "korea", "brief": True}, {"topic": "korea", "brief": True}, {"topic": "events", "brief": True, "withdrawn": True}]
-        self.assertEqual(derive.menu(None, None, items + briefs), {"rules": [], "years": [], "topics": ["events", "law", "price"], "notices": 2, "handbook": []})
+            "years": [2026, 2027], "topics": ["law", "price"], "tools": [], "handbook": []})
+        self.assertEqual(derive.menu(None, None), {"rules": [], "years": [], "topics": [], "tools": [], "handbook": []})
+        # 기업 활용 자료에만 싣는 것(aside)은 주제를 셀 때 뺀다. 묶음은 자료가 있는 것만 정해 둔 차례로 싣는다
+        asides = [{"topic": "korea", "use": "manual", "aside": True}, {"topic": "events", "use": "slides"}, {"topic": "abroad", "use": "form", "withdrawn": True}]
+        uses = [{"code": "form", "name": "서식·도구", "about": "…"}, {"code": "manual", "name": "매뉴얼·해설서", "about": "…"}, {"code": "slides", "name": "발표자료·녹화본", "about": "…"}]
+        found = derive.menu(None, None, items + asides, uses=uses)
+        self.assertEqual(found["topics"], ["abroad", "events", "law", "price"])
+        self.assertEqual(found["tools"], [{"code": "manual", "name": "매뉴얼·해설서"}, {"code": "slides", "name": "발표자료·녹화본"}])
         # 주제 목록을 넘기면, 목록에 없는 주제나 주제가 없는 소식은 화면처럼 '기타'로 센다
         topics = [{"code": "law"}, {"code": "price"}, {"code": "etc"}]
         self.assertEqual(derive.menu(None, None, items + [{"topic": "gone"}], topics)["topics"], ["etc", "law", "price"])
@@ -313,7 +316,7 @@ class ShellTest(unittest.TestCase):
 
     def test_every_menu_button_sits_right_after_its_menu(self):
         pairs = re.findall(r'<a href="#(\w+)" data-key="(\w+)" data-menu="(\w+)">([^<]+)</a>\s*<button class="nav-more" type="button" data-menu="(\w+)" aria-expanded="false" aria-label="([^"]+)"', self.nav)
-        self.assertEqual([pair[2] for pair in pairs], ["news", "rules", "calendar", "goods", "handbook", "library"])
+        self.assertEqual([pair[2] for pair in pairs], ["news", "toolkit", "rules", "calendar", "goods", "handbook", "library"])
         for _, key, menu, name, button, label in pairs:
             self.assertEqual((key, menu), (button, button))                      # 링크와 단추가 같은 묶음을 가리킨다
             self.assertTrue(label.startswith(name), label)
