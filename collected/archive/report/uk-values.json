@@ -1,9 +1,11 @@
 {
- "ranAt": "2026-12-23T03:57:47+09:00",
+ "ranAt": "2026-12-23T05:17:12+09:00",
  "since": "2025-01-01",
  "result": {
-  "pages": 20,
-  "reread": [],
+  "pages": 21,
+  "reread": [
+   "cover-notice"
+  ],
   "failures": []
  }
 }

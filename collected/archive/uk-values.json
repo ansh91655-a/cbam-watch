@@ -11,6 +11,15 @@
  },
  "pages": [
   {
+   "name": "cover-notice",
+   "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document",
+   "title": "Carbon Border Adjustment Mechanism: force of law notices and reference document",
+   "updated": "2026-12-18T11:08:35+00:00",
+   "firstPublished": "2026-07-13",
+   "textPath": "collected/archive/pages/uk-values/cover-notice.txt",
+   "htmlPath": "collected/archive/pages/uk-values/cover-notice.html"
+  },
+  {
    "name": "defaults-aluminium-default-values",
    "url": "https://www.gov.uk/government/publications/check-the-default-values-for-the-carbon-border-adjustment-mechanism-cbam/aluminium-default-values",
    "title": "Aluminium default values",
@@ -192,5 +201,5 @@
   }
  ],
  "failures": [],
- "fetchedAt": "2026-12-23T03:28:57+09:00"
+ "fetchedAt": "2026-12-23T05:17:12+09:00"
 }
