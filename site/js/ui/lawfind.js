@@ -43,7 +43,7 @@ export function hitLink(hit, names, needles) {
 
 // 질문에서 읽어 낸 낱말을 보여 준다(용어집의 낱말이면 원문에서 찾은 영문 표기를 함께 적는다).
 export function understood(parsed) {
-  return h("p", { class: "find-terms" }, [h("span", { text: "찾은 낱말" }),
+  return h("p", { class: "find-terms" }, [h("span", { text: "검색어" }),
     ...parsed.groups.map((group) => h("span", { class: "pill", text: group.en.length && /[가-힣]/.test(group.label) ? `${group.label} · ${group.en[0]}` : group.label }))]);
 }
 
@@ -55,27 +55,27 @@ export function findPanel({ examples = [], lead = "" } = {}) {
   async function ask(query) {
     input.value = query;
     if (!query.trim()) return;
-    out.replaceChildren(h("p", { class: "count", text: "규정에서 찾는 중입니다." }));
+    out.replaceChildren(h("p", { class: "count", text: "규정을 검색하고 있습니다." }));
     const { rows, index, names } = await corpus();
     const parsed = parse(query, index);
     const hits = find(rows, parsed, { limit: PANEL_LIMIT });
-    if (!rows.length) return out.replaceChildren(h("p", { class: "find-none", text: "규정의 글을 읽지 못했습니다. 잠시 뒤에 다시 찾아 주세요." }));
-    if (!hits.length) return out.replaceChildren(h("p", { class: "find-none", text: "관련된 조문을 찾지 못했습니다. 다른 낱말로 다시 찾아 주세요." }));
+    if (!rows.length) return out.replaceChildren(h("p", { class: "find-none", text: "규정 본문을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요." }));
+    if (!hits.length) return out.replaceChildren(h("p", { class: "find-none", text: "관련 조문을 찾지 못했습니다. 다른 검색어로 다시 시도해 주세요." }));
     const needles = marks(parsed);
     out.replaceChildren(
-      h("p", { class: "find-answer", text: `‘${parsed.groups.map((group) => group.label).join(", ")}’에 관한 내용은 아래 조문에 있습니다.` }),
+      h("p", { class: "find-answer", text: `‘${parsed.groups.map((group) => group.label).join(", ")}’ 관련 내용은 아래 조문에서 확인할 수 있습니다.` }),
       h("ol", { class: "find-list" }, hits.map((hit) => h("li", {}, hitLink(hit, names, needles)))),
-      h("a", { class: "find-more", href: `#laws-${encodeURIComponent(query.trim())}` }, [h("span", { text: "찾은 조문 모두 보기" }), icon("next", 14)]),
+      h("a", { class: "find-more", href: `#laws-${encodeURIComponent(query.trim())}` }, [h("span", { text: "검색 결과 모두 보기" }), icon("next", 14)]),
     );
   }
 
   return h("section", { class: "find-panel", "aria-labelledby": "h-find" }, [
-    h("h2", { id: "h-find" }, [icon("search", 17), h("span", { text: "규정에서 찾기" })]),
-    h("p", { class: "find-lead", text: lead || "궁금한 내용을 적으면 어느 규정의 몇 조에 있는지 알려 드립니다." }),
+    h("h2", { id: "h-find" }, [icon("search", 17), h("span", { text: "규정 검색" })]),
+    h("p", { class: "find-lead", text: lead || "검색어나 질문을 입력하면 관련 규정과 조문의 위치를 안내합니다." }),
     h("form", { class: "find-form", role: "search", onsubmit: (event) => { event.preventDefault(); ask(input.value); } }, [
-      h("label", { class: "sr", for: "find-q", text: "찾을 내용" }), input, h("button", { class: "btn", type: "submit", text: "찾기" })]),
+      h("label", { class: "sr", for: "find-q", text: "검색어" }), input, h("button", { class: "btn", type: "submit", text: "검색" })]),
     examples.length ? h("p", { class: "find-examples" }, examples.map((text) => h("button", { type: "button", class: "chip", text, onclick: () => ask(text) }))) : null,
     out,
-    h("p", { class: "find-note", text: "낱말이 나온 조문의 위치를 찾아 주는 기능입니다. 답은 조문에서 확인해 주세요." }),
+    h("p", { class: "find-note", text: "검색어가 포함된 조문을 찾는 기능입니다. 정확한 내용은 조문에서 확인해 주세요." }),
   ]);
 }

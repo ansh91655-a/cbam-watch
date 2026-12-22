@@ -28,7 +28,7 @@ export function linkedTo(refs, actId, partId = "") {
 // 한 줄로 간추린 말: "해설서 2곳, 의무 일정 1건, 소식 3건, 용어 2건"
 export function tally(row) {
   if (!row) return "";
-  return [["해설서", (row.handbook || []).length, "곳"], ["의무 일정", row.duties.length, "건"], ["소식", row.items.length + (row.more || 0), "건"], ["용어", row.terms.length, "건"]]
+  return [["해설서", (row.handbook || []).length, "건"], ["의무 일정", row.duties.length, "건"], ["소식", row.items.length + (row.more || 0), "건"], ["용어", row.terms.length, "건"]]
     .filter(([, size]) => size).map(([name, size, unit]) => `${name} ${size}${unit}`).join(", ");
 }
 

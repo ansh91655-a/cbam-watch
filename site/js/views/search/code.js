@@ -8,8 +8,8 @@ const ROWS = 2;  // 걸린 품목을 보여 주는 줄 수
 
 export function codeCard(found) {
   const [name, tone, about] = STATE[found.state];
-  const more = found.later ? "지금의 목록에는 없지만, EU 집행위원회가 낸 확대 개정안에는 든 코드입니다."
-    : (found.council ? "지금의 목록과 EU 집행위원회의 개정안에는 없지만, EU 이사회의 안이 더한 코드입니다." : "");
+  const more = found.later ? "현행 목록에는 없으나, EU 집행위원회가 제안한 대상 확대 개정안에 포함된 코드입니다."
+    : (found.council ? "현행 목록과 EU 집행위원회의 개정안에는 없으나, EU 이사회 안에서 추가된 코드입니다." : "");
   return h("a", { class: "search-code", href: `#cn-${found.code}` }, [
     h("span", { class: "search-code-top" }, [h("strong", { class: "cn-code", text: spaced(found.code) }), pill(name, tone)]),
     h("span", { class: "hit-text", text: [about, more].filter(Boolean).join(" ") }),

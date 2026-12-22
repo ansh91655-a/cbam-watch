@@ -204,7 +204,7 @@ class StoredListTest(unittest.TestCase):
         self.assertEqual([role["name"] for role in made["roles"]], [role["name"] for role in self.duty_body["roles"]])
         self.assertTrue(all(role["about"] for role in made["roles"]))
         rows = {item["id"]: item for role in made["roles"] for group in role["groups"] for item in group["items"]}
-        self.assertEqual(rows["d-holding"]["sections"], [{"href": "#handbook-cycle.surrender", "chapter": "한 해의 일정", "title": "인증서 제출과 분기말 인증서 보유의무"}])
+        self.assertEqual(rows["d-holding"]["sections"], [{"href": "#handbook-cycle.surrender", "chapter": "연간 일정", "title": "인증서 제출과 분기말 인증서 보유의무"}])
         self.assertEqual(rows["d-holding"]["duty"], "eu-quarterly-holding")
         self.assertEqual(rows["d-holding"]["refs"], [{"act": "32023R0956", "part": "art-22", "label": "32023R0956"}])   # 규정 원문의 목록을 넘기지 않으면 문서의 번호가 이름이다
         self.assertNotIn("from", rows["d-holding"])

@@ -16,6 +16,8 @@ import { dutyList } from "./calendar/duties.js";
 function flash(id) {
   const target = document.getElementById(id);
   if (!target) return;
+  const fold = target.closest("details");
+  if (fold) fold.open = true;   // 접어 둔 지난 의무 일정
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   target.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
   target.dataset.flash = "true";
@@ -41,7 +43,7 @@ export async function render(main, arg) {
   const nextYear = next ? Number(String(next.date).slice(0, 4)) : null;
 
   fill(main,
-    band("일정", "출처에 날짜가 적혀 있는 일정만 싣습니다. 언론 보도로만 알려진 날짜에는 '보도 기준'이라고 적었습니다. 날짜는 바뀔 수 있으니 원문에서 다시 확인하세요.", groupTabs("calendar")),
+    band("일정", "출처에 날짜가 명시된 일정만 수록하고, 언론 보도로만 확인된 날짜는 '보도 기준'으로 표시합니다. 일정은 변경될 수 있으니 원문에서 확인해 주세요.", groupTabs("calendar")),
     h("div", { class: "year-nav" }, [
       h("h2", { class: "year", text: `${year}년` }),
       h("nav", { class: "chips", "aria-label": "연도" }, years.map((value) => h("a", { class: "chip", href: `#calendar-${value}`, "aria-current": value === year ? "true" : null, text: `${value}년` }))),

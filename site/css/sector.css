@@ -1,6 +1,9 @@
 /* 부문별 모아 보기(#sector-<부문>): 부문을 고르는 줄, 한눈에 보는 사실, 왼쪽의 문서·품목·소식과 오른쪽의 비용·일정 */
+/* 부문을 고르는 줄과 보는 내용을 고르는 줄을 한 줄에 놓는다(자리가 모자라면 두 줄) */
+.sector-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; }
 .sector-pick { display: flex; flex-wrap: wrap; gap: 8px; }
-.sector-pick a { display: inline-flex; align-items: center; gap: 9px; padding: 7px 18px 7px 8px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--pane-2); color: var(--ink-2); font-weight: 600; text-decoration: none; }
+.sector-pick a { display: inline-flex; align-items: center; gap: 9px; padding: 5px 16px 5px 6px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--pane-2); color: var(--ink-2); font-weight: 600; text-decoration: none; }
+.sector-pick .chipicon { width: 34px; height: 34px; border-radius: 50%; }
 .sector-pick a:hover { border-color: var(--brand-bright); color: var(--brand-bright); }
 .sector-pick a[aria-current="page"] { border-color: var(--brand); background: var(--brand); color: var(--on-brand); font-weight: 700; }
 .sector-pick a[aria-current="page"] .chipicon { background: color-mix(in srgb, var(--on-brand) 16%, transparent); color: var(--on-brand); }
@@ -13,17 +16,20 @@
 .sector-main, .sector-aside { display: grid; gap: var(--gap-6); align-content: start; min-width: 0; }
 .sector-aside { gap: 20px; }
 .sector-sec { gap: 12px; }
-.sector-lead { max-width: 62em; font-size: var(--fs-s); color: var(--ink-3); }
+.sector-lead { max-width: 80em; font-size: var(--fs-s); color: var(--ink-3); }
 .sector-lead a { display: inline-flex; align-items: center; gap: 4px; }
 
-.sector-docs { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
-.sector-doc { gap: 8px; }
+/* 문서마다 한 칸: 왼쪽에 이름과 가는 길, 오른쪽에 유의할 점과 큰 절 */
+.sector-docs { display: grid; gap: 12px; }
+.sector-doc { gap: 14px 30px; padding: 20px 24px 22px; }
+@media (min-width: 641px) { .sector-doc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.sector-doc-name, .sector-doc-more { display: grid; gap: 8px; align-content: start; }
 .sector-doc h3 { font-size: var(--fs-l); letter-spacing: -0.015em; }
 .sector-doc h3 a { color: inherit; text-decoration: none; }
 .sector-doc h3 a:hover { color: var(--brand-bright); text-decoration: underline; }
 .sector-remark { padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: var(--on-accent); font-size: var(--fs-s); }
 html[data-theme="midnight"] .sector-remark { background: var(--surface-2); color: var(--ink-2); }
-.sector-toc { display: grid; gap: 2px; margin: 4px 0 2px; padding: 0; list-style: none; }
+.sector-toc { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .sector-toc a { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); gap: 8px; padding: 5px 0; border-top: 1px solid var(--line-2); color: var(--ink-2); text-decoration: none; }
 .sector-toc li:first-child a { border-top: 0; }
 .sector-toc a:hover span:last-child { color: var(--brand-bright); text-decoration: underline; }
@@ -55,6 +61,9 @@ html[data-theme="midnight"] .sector-remark { background: var(--surface-2); color
 @media (max-width: 640px) {
   .sector-news li { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .sector-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sector-goods.table-stack tr { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .sector-goods.table-stack td:nth-child(2) { grid-column: 1 / -1; }   /* 긴 영문 품목명은 줄을 다 쓴다 */
+  .sector-goods.table-stack td:nth-child(2)::before { display: none; }
 }
 
 /* 보는 내용을 고르는 줄(한눈에 보기, 기본값과 벤치마크) */
@@ -77,8 +86,8 @@ html[data-theme="midnight"] .sector-remark { background: var(--surface-2); color
 @media (min-width: 641px) {
   .sv-table > table > tbody > tr > td { vertical-align: middle; padding-inline: 12px; }
   .sv .sv-table > table > thead > tr > th { padding-inline: 12px; white-space: normal; line-height: 1.35; vertical-align: bottom; }   /* 위의 '줄을 바꾸지 않는다'는 규칙보다 앞선다 */
-  .sv .sv-table > table > thead > tr > th.num { min-width: 6.4em; }
-  .sv .sv-table > table > thead > tr > th:nth-last-child(2) { min-width: 6.5em; }
+  .sv .sv-table > table > thead > tr > th.num { min-width: 7.6em; }
+  .sv .sv-table > table > thead > tr > th:nth-last-child(2) { min-width: 11em; }
   .sv .sv-table > table > tbody > tr > td:nth-child(n+3):not(.num) { white-space: normal; }
   .sv-table > table > tbody > tr > td:first-child, .sv-table > table > thead > tr > th:first-child { padding-left: 18px; }
   .sv-table > table > tbody > tr > td:nth-child(2) { min-width: 200px; }

@@ -45,7 +45,7 @@
 .search-tabs .chip .n { font-size: 0.8rem; font-variant-numeric: tabular-nums; color: var(--ink-3); }
 .search-tabs .chip[aria-pressed="true"] { border-color: var(--brand); background: var(--brand); color: var(--on-brand); font-weight: 700; }
 .search-tabs .chip[aria-pressed="true"] .n { color: inherit; opacity: 0.85; }
-.search-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-5); align-content: start; }
+.search-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-5); align-content: start; margin-top: 10px; }
 .search-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-s); color: var(--ink-3); }
 .search-pages .chip { align-items: center; color: var(--link); font-weight: 600; }
 /* 갈래 하나 */
@@ -63,7 +63,7 @@ a.search-hit:hover .hit-name { color: var(--link); }
 a.search-hit:focus-visible, .search-code:focus-visible { outline-offset: -3px; border-radius: var(--radius-l); }
 .hit-meta { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 0.8rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .hit-name { font-size: var(--fs-m); line-height: 1.45; }
-.hit-name > .icon { margin-left: 5px; vertical-align: -1px; color: var(--ink-3); }
+.hit-name .out-mark > .icon { margin-left: 5px; vertical-align: -1px; color: var(--ink-3); }
 .hit-alt { margin-left: 8px; font-size: var(--fs-s); font-weight: 500; color: var(--ink-3); }
 .hit-code { margin-right: 8px; font-variant-numeric: tabular-nums; }
 .hit-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: var(--fs-s); line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }

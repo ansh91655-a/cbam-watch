@@ -6,10 +6,10 @@ import { h, pill, table } from "../../ui/dom.js";
 // 넣은 값을 다른 해에 어떻게 썼는지(실제 배출량이나 탄소가격을 넣었을 때만)
 function carried(state, rows) {
   const notes = [];
-  if (state.mode === "actual") notes.push("넣으신 배출량은 해마다 그대로 썼습니다.");
-  if (rows.some((row) => row.lines.some((line) => !line.see.given)) && state.scope === "process") notes.push("전구물질의 기본값에는 그해의 마크업을 더했습니다.");
-  if (rows.some((row) => row.lines.some((line) => line.sefa.scaled))) notes.push("넣으신 전구물질의 무상할당은 그해의 CBAM 계수에 맞추어 다시 계산했습니다.");
-  if (rows.some((row) => row.deduction)) notes.push("탄소가격은 넣으신 값을 해마다 그대로 썼고, 기준가격은 인증서 가격이 공개되지 않은 해에는 넣으신 인증서 가격을 썼습니다.");
+  if (state.mode === "actual") notes.push("입력한 배출량은 모든 연도에 동일하게 적용했습니다.");
+  if (rows.some((row) => row.lines.some((line) => !line.see.given)) && state.scope === "process") notes.push("전구물질의 기본값에는 해당 연도의 마크업을 더했습니다.");
+  if (rows.some((row) => row.lines.some((line) => line.sefa.scaled))) notes.push("입력한 전구물질의 무상할당은 해당 연도의 CBAM 계수에 맞게 다시 계산했습니다.");
+  if (rows.some((row) => row.deduction)) notes.push("탄소가격은 입력한 값을 모든 연도에 동일하게 적용했고, 인증서 가격이 공개되지 않은 연도의 기준가격은 입력한 인증서 가격을 적용했습니다.");
   return notes.join(" ");
 }
 
@@ -29,6 +29,6 @@ export function yearly(book, path, state) {
     h("td", { class: "num", text: tonnes(row.allocation) }),
     cut ? h("td", { class: "num", text: tonnes(row.relieved) }) : null,
   ])), "연도별 추정");
-  const lead = `같은 품목과 인증서 가격(${fixed(state.price || 0, 2)}유로)으로 해마다 계산한 값입니다. CBAM 계수는 '${path.name}'의 값을 썼습니다.`;
+  const lead = `동일한 품목과 인증서 가격(${fixed(state.price || 0, 2)}유로)을 기준으로 연도별로 계산한 값입니다. CBAM 계수는 '${path.name}' 값을 적용했습니다.`;
   return [h("p", { class: "sub calc-sub", text: [lead, carried(state, rows)].filter(Boolean).join(" ") }), grid];
 }

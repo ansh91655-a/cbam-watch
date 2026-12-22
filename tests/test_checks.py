@@ -77,6 +77,11 @@ class StyleCheckTest(unittest.TestCase):
         hits = style_check.check("제6조 제1항에 따릅니다.")
         self.assertEqual([hit["rule"] for hit in hits], ["citation"])
 
+    def test_wording_is_told_but_not_blocked(self):
+        hits = style_check.check("이 결정은 2026년 5월 6일자 유럽연합 관보에 실렸습니다. 두 값을 견주면 다릅니다.")
+        self.assertEqual([(hit["rule"], hit["hard"], hit["count"]) for hit in hits], [("wording", False, 2)])
+        self.assertEqual(style_check.check("관보에 게재되었습니다. 의견 주체는 매년 다릅니다. 의견주체도 같습니다."), [])
+
 
 
 class TermLookupTest(unittest.TestCase):

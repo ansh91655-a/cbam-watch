@@ -19,13 +19,13 @@ import { priceFields, startPrice } from "./calc/price.js";
 import { result } from "./calc/result.js";
 import { termsPanel } from "./calc/terms.js";
 
-const MODES = [["default", "기본값으로 신고"], ["actual", "실제 배출량으로 신고"]];
+const MODES = [["default", "기본값으로 신고"], ["actual", "실제배출량으로 신고"]];
 
 export async function render(main, arg) {
   const [raw, factorBook, prices] = await Promise.all([data.calc(), data.factor(), data.prices()]);
-  const head = band("인증서 비용 추정", "품목과 물량을 넣으면 제출할 CBAM 인증서 수와 비용을 어림해 드립니다. 기본값으로도, 실제 배출량과 전구물질, 제3국에서 낸 탄소가격을 넣어서도 계산합니다.", groupTabs("calc"));
+  const head = band("인증서 비용 추정", "품목과 수입 물량을 입력하면 제출할 CBAM 인증서 수와 비용을 추정합니다. 실제배출량, 전구물질, 제3국에서 지불한 탄소가격도 반영할 수 있습니다.", groupTabs("calc"));
   if (!raw || !Array.isArray(raw.goods) || !raw.goods.length || !factorBook.paths.length) {
-    fill(main, head, empty("추정에 쓸 자료를 준비하고 있습니다."));
+    fill(main, head, empty("추정에 필요한 자료를 준비하고 있습니다."));
     return;
   }
   const book = unpack(raw);
@@ -79,7 +79,7 @@ export async function render(main, arg) {
     remember(state, basket);
     if (!state.good) {
       said.textContent = "";
-      fill(out, empty("품목을 고르면 추정 결과가 여기에 나옵니다."), basket.length ? basketView(false) : null);
+      fill(out, empty("품목을 선택하면 추정 결과가 표시됩니다."), basket.length ? basketView(false) : null);
       return;
     }
     const found = result(book, path(), state);
@@ -107,7 +107,7 @@ export async function render(main, arg) {
           draw(mode === "actual" ? "#calc-direct" : `[data-seg="mode:${mode}"]`);
         }),
         state.mode === "default"
-          ? h("p", { class: "count", text: origin === "kr" ? "법령이 정한 대한민국의 기본값에 마크업을 더해 계산합니다." : "이 품목은 대한민국의 기본값이 없어, 법령이 정한 대로 '그 밖의 나라와 영역'의 기본값에 마크업을 더해 계산합니다." })
+          ? h("p", { class: "count", text: origin === "kr" ? "법령이 정한 대한민국 기본값에 마크업을 더해 계산합니다." : "대한민국 기본값이 없는 품목으로, 법령에 따라 '그 밖의 나라와 영역'의 기본값에 마크업을 더해 계산합니다." })
           : null,
       ]),
       ...(state.mode === "actual" ? actualFields(ctx) : []),
@@ -117,8 +117,8 @@ export async function render(main, arg) {
         h("p", { class: "count", text: "2028년부터 두 값이 달라집니다. 개정안은 심의 중인 제안입니다." }),
       ]),
       h("div", { class: "calc-foot" }, [
-        h("p", { class: "count", text: "넣으신 값은 이 브라우저 탭에만 남고 서버로 보내지 않습니다." }),
-        h("button", { type: "button", class: "btn calc-reset", text: "처음부터 다시", onclick: () => {
+        h("p", { class: "count", text: "입력한 값은 이 브라우저 탭에만 저장되며 서버로 전송되지 않습니다." }),
+        h("button", { type: "button", class: "btn calc-reset", text: "초기화", onclick: () => {
           Object.assign(state, fresh());  // 넣은 조건만 비운다. 담아 둔 추정은 그대로 둔다
           typed = "";
           history.replaceState(null, "", "#calc");

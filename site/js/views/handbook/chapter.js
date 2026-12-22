@@ -27,16 +27,16 @@ function jump(event, sectionId, href) {
 function sideList(book, at) {
   const chapter = book.chapters[at];
   return h("aside", { class: "side hb-side" }, [
-    h("a", { class: "hb-back", href: "#handbook" }, [icon("back", 14), h("span", { text: "해설서 차례" })]),
-    h("nav", { class: "hb-toc", "aria-label": "이 장의 절" }, [
-      h("h2", { text: "이 장의 절" }),
+    h("a", { class: "hb-back", href: "#handbook" }, [icon("back", 14), h("span", { text: "해설서 목차" })]),
+    h("nav", { class: "hb-toc", "aria-label": "이 장의 목차" }, [
+      h("h2", { text: "이 장의 목차" }),
       h("ol", {}, chapter.sections.map((section) => {
         const href = `#handbook-${chapter.id}.${section.id}`;
         return h("li", {}, h("a", { href, onclick: (event) => jump(event, section.id, href), text: section.title }));
       })),
     ]),
-    h("nav", { class: "hb-toc hb-others", "aria-label": "해설서의 장" }, [
-      h("h2", { text: "해설서의 장" }),
+    h("nav", { class: "hb-toc hb-others", "aria-label": "전체 목차" }, [
+      h("h2", { text: "전체 목차" }),
       h("ol", {}, book.chapters.map((one, index) => h("li", {}, h("a", { href: `#handbook-${one.id}`, "aria-current": index === at ? "page" : null }, [
         h("span", { class: "hb-toc-no", "aria-hidden": "true", text: String(index + 1) }), h("span", {}, [h("span", { class: "sr", text: `${index + 1}장 ` }), one.title]),
       ])))),
@@ -49,11 +49,11 @@ function pager(book, at) {
     const one = book.chapters[index];
     if (!one) return h("span", {});
     return h("a", { class: "hb-turn", "data-way": way, href: `#handbook-${one.id}` }, [
-      h("small", { text: way === "prev" ? "앞 장" : "다음 장" }),
+      h("small", { text: way === "prev" ? "이전 장" : "다음 장" }),
       h("b", { text: `${index + 1}장 ${one.title}` }),
     ]);
   };
-  return h("nav", { class: "hb-pager", "aria-label": "앞 장과 다음 장" }, [link(at - 1, "prev"), link(at + 1, "next")]);
+  return h("nav", { class: "hb-pager", "aria-label": "이전 장과 다음 장" }, [link(at - 1, "prev"), link(at + 1, "next")]);
 }
 
 export function chapterPage(book, at) {

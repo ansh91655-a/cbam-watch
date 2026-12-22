@@ -338,7 +338,7 @@ class StoredBookTest(unittest.TestCase):
         self.assertEqual(rows["시멘트, 철강, 알루미늄, 수소"], [f"{by_sector[('cement', 'steel', 'aluminium', 'hydrogen')][year]}%" for year in ("2026", "2027", "2028")])
         self.assertEqual(set(rows["비료"]), {f"{by_sector[('fertilisers',)]['2026']}%"})
         self.assertEqual({terms["cscf"]["values"][str(year)] for year in range(2026, 2031)}, {100})
-        self.assertIn("해마다 100%로 정했습니다", self.text("certificates.cscf"))
+        self.assertIn("매년 100%로 정했습니다", self.text("certificates.cscf"))
 
     def test_the_worked_example_follows_the_stored_tables(self):
         goods = read_json("data/calc-goods.json", {})

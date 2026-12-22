@@ -32,22 +32,22 @@ function detail(book, good, row, spans) {
     h("div", { class: "sv-block" }, [
       h("p", { class: "sv-label", text: "품목" }),
       h("p", { class: "sv-fullname", lang: "en", text: good.text }),
-      h("p", { class: "sv-label", text: "기본값 표의 줄" }),
+      h("p", { class: "sv-label", text: "기본값 표의 항목" }),
       h("p", {}, [h("span", { class: "cn-code", text: spaced(row.shown) }), h("span", { class: "sv-origin", text: ORIGIN[row.origin] || row.origin })]),
       h("p", { class: "sv-rowtext", lang: "en", text: row.rowText }),
-      marked.length ? h("p", { class: "sv-label", text: "총배출량에 마크업을 더한 값(기본값으로 신고할 때 쓰는 값)" }) : null,
+      marked.length ? h("p", { class: "sv-label", text: "총배출량에 마크업을 더한 값(기본값 신고 적용값)" }) : null,
       marked.length ? h("dl", { class: "sv-marked" }, marked.map((one) => h("div", {}, [h("dt", { text: `${one.year}년${one.onward ? "부터" : ""} ${percent(one.rate)}` }), h("dd", { text: tonnes(one.value) })]))) : null,
     ]),
     h("div", { class: "sv-block" }, [
       h("p", { class: "sv-label", text: "CBAM 벤치마크" }),
       table(head, routes.map((one) => h("tr", {}, [
-        h("th", { scope: "row" }, [h("span", { text: one.route ? `(${one.route}) ${one.name}` : "경로를 가르지 않음" }), one.used && routes.length > 1 ? pill("기본값 신고에 쓰는 값", "ok") : null]),
+        h("th", { scope: "row" }, [h("span", { text: one.route ? `(${one.route}) ${one.name}` : "생산경로 구분 없음" }), one.used && routes.length > 1 ? pill("기본값 신고 적용값", "ok") : null]),
         ...cells(one.b), ...cells(one.a),
       ])), `${spaced(good.code)}의 CBAM 벤치마크`),
-      used > 1 ? h("p", { class: "count", text: "기본값으로 신고할 때에는 표시한 두 생산경로의 B열 값 가운데 큰 값을 씁니다." }) : null,
+      used > 1 ? h("p", { class: "count", text: "기본값으로 신고할 때는 표시된 두 생산경로의 B열 값 중 큰 값을 적용합니다." }) : null,
     ]),
     h("p", { class: "sv-links" }, [
-      h("a", { class: "btn", href: `#cn-${good.code}` }, [icon("search", 15), h("span", { text: "품목 한 장 보기" })]),
+      h("a", { class: "btn", href: `#cn-${good.code}` }, [icon("search", 15), h("span", { text: "품목 종합 정보" })]),
       h("a", { class: "btn", href: `#calc-${good.code}` }, [icon("emissions", 15), h("span", { text: "이 품목으로 비용 추정" })]),
     ]),
   ]);
@@ -59,7 +59,7 @@ function line(book, row, index, columns, spans) {
   const id = `sv-${row.code}-${index}`;
   const more = h("button", { type: "button", class: "sv-more", "aria-expanded": "false", "aria-controls": id, "aria-label": `${spaced(row.code)} 자세히 보기` }, [h("span", { text: "자세히" }), icon("next", 14)]);
   const main = h("tr", {}, [
-    h("td", {}, [h("a", { class: "cn-code", href: `#cn-${row.code}`, title: "품목 한 장 보기", text: spaced(row.code) }),
+    h("td", {}, [h("a", { class: "cn-code", href: `#cn-${row.code}`, title: "품목 종합 정보 보기", text: spaced(row.code) }),
       row.split ? h("span", { class: "count", text: `세부 품목 ${spaced(row.shown)}` }) : null]),
     h("td", {}, [h("span", { class: "sv-name", lang: "en", title: row.split ? row.rowText : row.text, text: row.split ? row.rowText : row.text }), row.origin !== "kr" ? pill("그 밖의 나라와 영역의 값", "warn") : null]),
     num(row.direct), columns.indirect ? num(row.indirect) : null, num(row.total),
@@ -85,10 +85,10 @@ function download(book, sector) {
 function unpriced(sector) {
   return h("section", { class: "panel sv-none", "aria-labelledby": "h-sector-values" }, [
     h("h2", { id: "h-sector-values", text: "기본값과 CBAM 벤치마크" }),
-    h("p", { text: `${sector.name}의 기본값은 품목마다가 아니라 나라마다 정해져 있습니다. 기본값 이행규정 (EU) 2025/2621의 부속서 III에 EU로 전력을 보내는 나라들의 값이 있고, 대한민국은 그 표에 없습니다. 무상할당 조정에 쓰는 CBAM 벤치마크도 이 부문에는 없습니다.` }),
+    h("p", { text: `${sector.name}의 기본값은 품목별이 아닌 국가별로 정해져 있습니다. 기본값 이행규정 (EU) 2025/2621의 부속서 III에 EU로 전력을 보내는 국가의 값이 있으며, 대한민국은 포함되어 있지 않습니다. 무상할당 조정에 적용하는 CBAM 벤치마크도 이 부문에는 없습니다.` }),
     h("p", { class: "sv-links" }, [
       h("a", { class: "btn", href: "#pdf-32025R2621.p9" }, [icon("file", 15), h("span", { text: "부속서 III를 PDF로 보기" })]),
-      h("a", { class: "btn", href: "#law-32025R2621" }, [icon("law", 15), h("span", { text: "기본값 이행규정을 글로 보기" })]),
+      h("a", { class: "btn", href: "#law-32025R2621" }, [icon("law", 15), h("span", { text: "기본값 이행규정 본문 보기" })]),
     ]),
   ]);
 }
@@ -105,7 +105,7 @@ export function valuesView(book, sector) {
 
   const body = h("tbody");
   const head = ["CN 코드", "품목", { text: "직접배출 기본값", num: true }, columns.indirect ? { text: "간접배출 기본값", num: true } : null, { text: "총배출 기본값", num: true },
-    { text: columns.periods ? `벤치마크 ${short[0]}` : "벤치마크", num: true }, columns.periods ? { text: `벤치마크 ${short[1]}`, num: true } : null, "생산경로", { text: "펼치기" }].filter(Boolean);
+    { text: columns.periods ? `벤치마크 ${short[0]}` : "벤치마크", num: true }, columns.periods ? { text: `벤치마크 ${short[1]}`, num: true } : null, "생산경로", { text: "상세" }].filter(Boolean);
   const wrap = stackable(table(head, [], `${sector.name} 품목의 기본값과 CBAM 벤치마크`), { wideLast: true });
   wrap.querySelector("tbody").replaceWith(body);
   wrap.classList.add("sv-table");
@@ -122,11 +122,11 @@ export function valuesView(book, sector) {
     const labels = [...wrap.querySelectorAll("thead th")].map((cell) => cell.textContent);
     for (const row of body.querySelectorAll("tr:not(.sv-extra)")) [...row.children].forEach((cell, index) => cell.setAttribute("data-label", labels[index] || ""));
     tally.textContent = state.text
-      ? (found.length ? `찾은 줄 ${count(found.length)}개 가운데 ${count(visible.length)}개를 보고 있습니다.` : "찾는 품목이 없습니다. 코드의 앞자리나 품목 이름의 영문 낱말로 찾아 보세요.")
-      : `모두 ${count(found.length)}줄 가운데 ${count(visible.length)}줄을 보고 있습니다.`;
+      ? (found.length ? `검색 결과 ${count(found.length)}개 중 ${count(visible.length)}개 표시` : "일치하는 품목이 없습니다. 코드 앞자리나 영문 품목명으로 검색해 주세요.")
+      : `전체 ${count(found.length)}개 중 ${count(visible.length)}개 표시`;
     const left = found.length - visible.length;
     pager.hidden = left <= 0;
-    moreButton.textContent = `${count(Math.min(PAGE, left))}줄 더 보기`;
+    moreButton.textContent = `${count(Math.min(PAGE, left))}개 더 보기`;
   }
   moreButton.addEventListener("click", () => { state.shown += PAGE; draw(); });
   allButton.addEventListener("click", () => { state.shown = all.length; draw(); });
@@ -140,24 +140,24 @@ export function valuesView(book, sector) {
   const markups = markupText(facts.markups);
   const section = h("section", { class: "stack sector-sec sv", "aria-labelledby": "h-sector-values" }, [
     h("div", { class: "sec-head" }, [h("h2", { id: "h-sector-values", text: "기본값과 CBAM 벤치마크" }), h("a", { href: `#calc`, text: "인증서 비용 추정" })]),
-    h("p", { class: "sector-lead", text: `${sector.name} 품목 ${count(facts.goods)}개(8자리 CN 코드)에 법령이 정한 내재배출량의 기본값과 CBAM 벤치마크입니다. 값은 모두 ${UNIT}이고 법령의 표 그대로입니다. 품목 이름은 법령의 원문대로 적었습니다.` }),
+    h("p", { class: "sector-lead", text: `${sector.name} 품목 ${count(facts.goods)}개(8자리 CN 코드)의 내재배출량 기본값과 CBAM 벤치마크입니다. 값은 법령의 표와 같으며 단위는 ${UNIT}입니다. 품목명은 법령의 영문 표기를 그대로 사용합니다.` }),
     h("dl", { class: "sector-facts sv-facts" }, [
-      h("div", {}, [h("dt", { text: "기본값의 나라" }), h("dd", { text: facts.other ? `대한민국 ${count(facts.korea)}줄, 그 밖의 나라와 영역 ${count(facts.other)}줄` : "대한민국" })]),
-      markups ? h("div", {}, [h("dt", { text: "기본값에 더하는 마크업" }), h("dd", { text: markups })]) : null,
+      h("div", {}, [h("dt", { text: "기본값 적용 국가" }), h("dd", { text: facts.other ? `대한민국 ${count(facts.korea)}개, 그 밖의 나라와 영역 ${count(facts.other)}개` : "대한민국" })]),
+      markups ? h("div", {}, [h("dt", { text: "기본값에 적용되는 마크업" }), h("dd", { text: markups })]) : null,
       h("div", {}, [h("dt", { text: "벤치마크의 생산 연도" }), h("dd", { text: spans.join(", ") })]),
-      h("div", {}, [h("dt", { text: "생산경로를 가르는 품목" }), h("dd", { text: facts.routed ? `${count(facts.routed)}개` : "없음" })]),
+      h("div", {}, [h("dt", { text: "생산경로가 구분되는 품목" }), h("dd", { text: facts.routed ? `${count(facts.routed)}개` : "없음" })]),
     ]),
     h("div", { class: "sv-tools" }, [
-      h("label", { class: "field sv-find", for: "sv-find" }, [h("span", { text: "표에서 찾기" }), find]),
+      h("label", { class: "field sv-find", for: "sv-find" }, [h("span", { text: "표 내 검색" }), find]),
       tally,
       h("button", { type: "button", class: "btn sv-save", onclick: () => download(book, sector) }, [icon("download", 15), h("span", { text: "표 내려받기(CSV)" })]),
     ]),
     wrap,
     pager,
     h("div", { class: "sv-notes" }, [
-      h("p", { text: "기본값은 대한민국의 값입니다. 대한민국의 값이 없는 줄은 법령이 정한 대로 '그 밖의 나라와 영역'의 값을 실었고 줄에 표시했습니다. 기본값으로 신고할 때에는 총배출 기본값에 그해의 마크업을 더한 값을 씁니다." }),
-      h("p", { text: `표의 벤치마크는 기본값으로 신고할 때 쓰는 값(B열에서 기본값 표의 줄에 적힌 생산경로의 값)입니다. 줄을 펼치면 생산경로마다의 B열과 A열 값을 모두 볼 수 있습니다. A열은 실제 배출량으로 신고할 때 그 제품을 만드는 공정의 벤치마크입니다.${columns.indirect ? "" : " 이 부문은 직접배출량만 넣으므로 간접배출 기본값의 칸을 두지 않았습니다."}` }),
-      columns.indirect ? h("p", {}, [h("span", { text: "간접배출량을 실제 전력 사용량으로 산정할 때 쓰는 전력 배출계수의 기본값은 나라마다 따로 정해져 있습니다(기본값 이행규정 부속서 II). " }), h("a", { href: "#pdf-32025R2621.p5", text: "부속서 II를 PDF로 보기" })]) : null,
+      h("p", { text: "기본값은 대한민국 값입니다. 대한민국 값이 없는 품목은 법령에 따라 '그 밖의 나라와 영역'의 값을 적용하고 별도로 표시했습니다. 기본값으로 신고할 때는 총배출 기본값에 해당 연도의 마크업을 더한 값을 적용합니다." }),
+      h("p", { text: `표의 벤치마크는 기본값으로 신고할 때 적용하는 값(기본값 표에 표시된 생산경로의 B열 값)입니다. '자세히'를 선택하면 생산경로별 B열과 A열 값을 모두 확인할 수 있습니다. A열은 실제배출량으로 신고할 때 적용하는 생산공정의 벤치마크입니다.${columns.indirect ? "" : " 이 부문은 직접배출량만 산정하므로 간접배출 기본값은 표시하지 않습니다."}` }),
+      columns.indirect ? h("p", {}, [h("span", { text: "간접배출량을 실제 전력 사용량으로 산정할 때 적용하는 전력 배출계수의 기본값은 국가별로 정해져 있습니다(기본값 이행규정 부속서 II). " }), h("a", { href: "#pdf-32025R2621.p5", text: "부속서 II를 PDF로 보기" })]) : null,
       h("p", { class: "sv-sources" }, [
         h("span", { text: "근거: " }),
         h("a", { href: "#law-32026R1740", text: "기본값 이행규정 부속서 I(정정 규정 (EU) 2026/1740의 표)" }), h("span", { text: " · " }),

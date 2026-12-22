@@ -101,7 +101,7 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 .tabs a:hover { border-color: color-mix(in srgb, var(--on-deep) 50%, transparent); color: var(--on-deep); }
 .tabs a[aria-current="page"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 700; }
 .view-head h1 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -0.03em; }
-.view-head .lead { max-width: 58ch; color: var(--on-deep-2); }
+.view-head .lead { max-width: 88ch; color: var(--on-deep-2); text-wrap: pretty; }
 .view-head .fresh { font-size: 0.8rem; color: var(--on-deep-3); font-variant-numeric: tabular-nums; }
 .view-head .fresh[data-state="stale"], .view-head .fresh[data-state="bad"] { color: var(--accent); }
 
@@ -118,8 +118,9 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 .stack { display: grid; gap: var(--gap-4); align-content: start; }
 .stack-l { display: grid; gap: var(--gap-6); align-content: start; }
 .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.sec-head > .count:not(:last-child) { margin-right: auto; }   /* 이름, 건수, 길이 함께 있으면 건수는 이름 옆에 붙인다 */
 .sec-head a { font-size: var(--fs-s); font-weight: 600; }
-.sec-lead { color: var(--ink-2); max-width: 62ch; margin-top: -8px; }
+.sec-lead { color: var(--ink-2); max-width: 88ch; margin-top: -8px; text-wrap: pretty; }
 
 /* 바닥글 */
 .site-foot { background: var(--foot-bg); color: var(--on-deep-2); font-size: var(--fs-s); border-top: 1px solid var(--head-line); }
@@ -130,6 +131,7 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 .foot-brand .brand { margin-bottom: 2px; }
 .foot-brand .independent { color: var(--on-deep); font-weight: 600; }
 .foot-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; align-content: start; }
+.foot-links a[href="#about"] { grid-column: 1 / -1; }   /* 묶음의 화면이 셋이라 한 줄을 차지해, 다음 묶음(원문·자료)이 새 줄에서 짝을 이룬다 */
 .site-foot a { color: var(--on-deep-2); text-decoration: none; }
 .site-foot a:hover { color: var(--on-deep); text-decoration: underline; }
 .foot-meta { display: grid; gap: 8px; align-content: start; }

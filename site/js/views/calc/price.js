@@ -23,28 +23,28 @@ export function priceHint(prices, state) {
   if (byQuarter(prices, year)) {
     const rule = `${year}년 수입분에는 수입한 분기의 가격이 적용됩니다.`;
     const row = periodsOf(prices, year).find((one) => one.period === state.period);
-    if (row && row.value !== null) return `${rule} ${row.label} 가격 ${fixed(row.value, 2)}유로를 넣었습니다.`;
-    if (row) return `${rule} ${row.label} 가격은 ${row.published ? `${koreanDate(row.published)}에 게시될 예정입니다` : "아직 게시되지 않았습니다"}. 그때까지는 가격을 직접 넣어 주세요.`;
-    return `${rule} 지금은 직접 넣은 값으로 계산합니다.`;
+    if (row && row.value !== null) return `${rule} ${row.label} 가격 ${fixed(row.value, 2)}유로를 적용했습니다.`;
+    if (row) return `${rule} ${row.label} 가격은 ${row.published ? `${koreanDate(row.published)}에 게시될 예정입니다` : "아직 게시되지 않았습니다"}. 그때까지는 가격을 직접 입력해 주세요.`;
+    return `${rule} 현재 직접 입력한 값으로 계산합니다.`;
   }
   if (atPurchase(year)) {
-    const rule = `${year}년 수입분에는 인증서를 사는 때의 주간 가격이 적용됩니다.`;
-    if (state.period === CUSTOM) return `${rule} 지금은 직접 넣은 값으로 계산합니다.`;
+    const rule = `${year}년 수입분에는 인증서 구매 시점의 주간 가격이 적용됩니다.`;
+    if (state.period === CUSTOM) return `${rule} 현재 직접 입력한 값으로 계산합니다.`;
     const found = suggest(prices, year);
-    if (found.from === "period") return `${rule} 가장 최근에 게시된 ${found.label} 가격 ${fixed(found.value, 2)}유로를 넣어 두었습니다.`;
-    if (found.from === "latest") return `${rule} 그해의 가격은 아직 게시되지 않아, 가장 최근에 게시된 ${found.label} 가격 ${fixed(found.value, 2)}유로를 넣어 두었습니다.`;
-    return `${rule} 게시된 가격이 없어 가격을 직접 넣어 주세요.`;
+    if (found.from === "period") return `${rule} 가장 최근에 게시된 ${found.label} 가격 ${fixed(found.value, 2)}유로를 적용했습니다.`;
+    if (found.from === "latest") return `${rule} 해당 연도의 가격이 아직 게시되지 않아 가장 최근에 게시된 ${found.label} 가격 ${fixed(found.value, 2)}유로를 적용했습니다.`;
+    return `${rule} 게시된 가격이 없으니 가격을 직접 입력해 주세요.`;
   }
   const found = suggest(prices, year);
-  if (state.period === CUSTOM || found.from === "none") return "직접 넣은 값으로 계산합니다.";
-  return `가장 최근에 게시된 ${found.label} 가격 ${fixed(found.value, 2)}유로를 넣어 두었습니다.`;
+  if (state.period === CUSTOM || found.from === "none") return "직접 입력한 값으로 계산합니다.";
+  return `가장 최근에 게시된 ${found.label} 가격 ${fixed(found.value, 2)}유로를 적용했습니다.`;
 }
 
 // 분기를 고르는 칸의 항목: 게시된 분기는 가격을, 게시 전인 분기는 게시 예정일을 적는다
 function quarterOptions(prices, year) {
   const rows = periodsOf(prices, year).map((row) => [row.period,
     row.value !== null ? `${short(row.label)} · ${fixed(row.value, 2)}유로` : `${short(row.label)} · ${row.published ? `${koreanDate(row.published)} 게시 예정` : "게시 전"}`]);
-  return [...rows, [CUSTOM, "직접 넣기"]];
+  return [...rows, [CUSTOM, "직접 입력"]];
 }
 
 // ctx: { book(편 자료), state, prices(data/prices.json), show(결과만 다시 그린다), draw(칸들을 다시 그린다) }

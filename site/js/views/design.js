@@ -12,13 +12,13 @@ const VARIANTS = [
 export async function render(main) {
   const current = (window.CBAM_THEME || {}).key || "navy";
   fill(main,
-    band("화면 색", "화면의 색을 세 가지 가운데에서 골라 볼 수 있습니다. 내용과 기능은 모두 같습니다."),
+    band("화면 색", "화면 색을 세 가지 중에서 선택할 수 있습니다. 내용과 기능은 모두 같습니다."),
     h("div", { class: "proposals" }, VARIANTS.map((variant) => h("section", { class: "proposal", "data-current": variant.key === current ? "true" : null }, [
       h("div", { class: "swatches", "aria-hidden": "true" }, variant.colors.map((color) => h("span", { class: "swatch", style: `background:${color}` }))),
       h("h2", { text: `${variant.name}: ${variant.line}` }),
       h("p", { text: variant.about }),
       h("p", {}, variant.key === current
-        ? h("span", { class: "pill", "data-tone": "ok", text: "지금 보고 있는 색" })
+        ? h("span", { class: "pill", "data-tone": "ok", text: "현재 적용된 색" })
         : h("a", { class: "btn", href: `?theme=${variant.key}#home`, text: "이 색으로 보기" })),
     ]))),
   );

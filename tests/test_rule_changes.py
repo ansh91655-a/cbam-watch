@@ -82,7 +82,7 @@ class RepositoryTest(unittest.TestCase):
         self.assertIn("const recent = changes(rules, today(), sideDays).length;", view)            # 건수도 그 날수로 센다
         self.assertEqual(view.count("recent, sideDays)"), 2)                                       # 변화 기록 화면과 목록 화면 모두 그 날수를 넘긴다
         side = pathlib.Path("site/js/views/rules/side.js").read_text(encoding="utf-8")
-        self.assertIn('link(hrefOf(days), picked === RECENT, "clock", "최근 변화", recent, true)', side)
+        self.assertIn('link(hrefOf(days), picked === RECENT, "clock", "최근 변경 사항", recent, true)', side)
 
     def test_the_picked_entry_is_brought_into_view_on_narrow_screens(self):
         """좁은 화면에서는 왼쪽의 고르기가 가로로 넘겨 보는 줄이 된다. 줄의 끝에 있는 '최근 변화'를 골랐을 때 그것이 보여야 한다."""

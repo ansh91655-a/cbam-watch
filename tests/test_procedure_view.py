@@ -90,9 +90,9 @@ class ProcedureViewTest(unittest.TestCase):
     def test_the_summary_says_where_a_rule_stands(self):
         seen, rules = self.seen, self.rules
         talks = rules["talks"]["progress"]
-        self.assertEqual(seen["summaries"]["talks"], f"주요 단계 {talks['total']}개 가운데 {talks['passed']}개를 지났습니다. 지금은 ‘3자 협상’ 단계입니다.")
-        self.assertEqual(seen["summaries"]["done"], f"이 절차의 주요 단계 {rules['done']['progress']['total']}개를 모두 지났습니다.")
-        self.assertEqual(seen["current"]["early"], {"label": "지금", "names": ["의회: 위원회 심의와 표결", "이사회: 협상 입장"]})   # 같은 때에 나아가는 두 갈래
+        self.assertEqual(seen["summaries"]["talks"], f"주요 단계 {talks['total']}개 중 {talks['passed']}개를 완료했습니다. 현재 ‘3자 협상’ 단계입니다.")
+        self.assertEqual(seen["summaries"]["done"], f"이 절차의 주요 단계 {rules['done']['progress']['total']}개를 모두 완료했습니다.")
+        self.assertEqual(seen["current"]["early"], {"label": "현재", "names": ["의회: 위원회 심의와 표결", "이사회: 협상 입장"]})   # 같은 때에 나아가는 두 갈래
         self.assertIn("다음 단계는 ‘발효와 적용’입니다.", seen["summaries"]["waiting"])                    # 진행 중인 일이 없으면 기다리는 단계를 말한다
         self.assertEqual(seen["current"]["done"], {"label": "", "names": []})
         self.assertIsNone(seen["missing"])

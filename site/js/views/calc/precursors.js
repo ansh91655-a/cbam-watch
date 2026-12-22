@@ -33,11 +33,11 @@ function precursorRow(ctx, item, index) {
   return h("li", { class: "calc-pre", "aria-label": `전구물질 ${spaced(good.code)}` }, [
     h("div", { class: "calc-pre-head" }, [
       h("p", {}, [h("span", { class: "cn-code", text: spaced(good.code) }), h("span", { class: "calc-good-text", lang: "en", text: good.text })]),
-      h("button", { type: "button", class: "btn calc-pre-drop", "aria-label": `전구물질 ${spaced(good.code)} 지우기`, onclick: () => { state.precursors.splice(index, 1); draw("#calc-pre-q"); } },
-        [icon("close", 14), h("span", { text: "지우기" })]),
+      h("button", { type: "button", class: "btn calc-pre-drop", "aria-label": `전구물질 ${spaced(good.code)} 삭제`, onclick: () => { state.precursors.splice(index, 1); draw("#calc-pre-q"); } },
+        [icon("close", 14), h("span", { text: "삭제" })]),
     ]),
     h("div", { class: "calc-grid calc-pre-grid" }, [
-      field(`${base}-mass`, "제품 1톤에 들어간 양(톤)", numberInput(`${base}-mass`, item.mass, set("mass"), { placeholder: "예: 1.05" })),
+      field(`${base}-mass`, "제품 1톤당 투입량(톤)", numberInput(`${base}-mass`, item.mass, set("mass"), { placeholder: "예: 1.05" })),
       state.scope === "process" ? field(`${base}-see`, "내재배출량(tCO2e/t)", numberInput(`${base}-see`, item.see, set("see"), { placeholder: standard ? `기본값 ${tonnes(standard.see.value)}` : null })) : null,
       field(`${base}-sefa`, "고유 내재무상할당량(tCO2e/t)", numberInput(`${base}-sefa`, item.sefa, set("sefa"), { placeholder: standard ? `기본 ${tonnes(standard.sefa.value)}` : null })),
       variety,
@@ -62,13 +62,13 @@ export function precursorEditor(ctx) {
     state.precursors.push(item);
     draw(`#calc-pre-${item.id}-mass`);
   };
-  const [form, status, list] = finder(book.goods, add, { id: "calc-pre-q", label: "전구물질 더하기(CN 코드나 영문 품목 이름)", placeholder: "예: 7208 또는 clinker" });
+  const [form, status, list] = finder(book.goods, add, { id: "calc-pre-q", label: "전구물질 추가(CN 코드 또는 영문 품목명)", placeholder: "예: 7208 또는 clinker" });
   const blank = state.scope === "process"
-    ? "비워 둔 내재배출량은 대한민국 기본값에 마크업을 더한 값으로, 비워 둔 고유 내재무상할당량은 기본 벤치마크(B열)에 CBAM 계수와 부문 간 보정계수를 곱한 값으로 계산합니다."
-    : "비워 둔 고유 내재무상할당량은 기본 벤치마크(B열)에 CBAM 계수와 부문 간 보정계수를 곱한 값으로 계산합니다.";
+    ? "입력하지 않은 내재배출량은 대한민국 기본값에 마크업을 더한 값으로, 입력하지 않은 고유 내재무상할당량은 기본 벤치마크(B열)에 CBAM 계수와 부문 간 보정계수를 곱한 값으로 계산합니다."
+    : "입력하지 않은 고유 내재무상할당량은 기본 벤치마크(B열)에 CBAM 계수와 부문 간 보정계수를 곱한 값으로 계산합니다.";
   return [
     state.precursors.length ? h("ol", { class: "calc-pre-list" }, state.precursors.map((item, index) => precursorRow(ctx, item, index))) : null,
     h("div", { class: "calc-pre-add" }, [form, status, list]),
-    h("p", { class: "count", text: `${blank} 다른 나라에서 만든 전구물질은 그 나라의 기본값과 생산경로에 맞추어 넣어 주세요.` }),
+    h("p", { class: "count", text: `${blank} 다른 국가에서 생산한 전구물질은 해당 국가의 기본값과 생산경로에 맞게 입력해 주세요.` }),
   ];
 }

@@ -32,7 +32,6 @@ html[data-theme="white"] .site-nav > a[aria-current="page"]::after { background:
 html[data-theme="white"] .hero, html[data-theme="white"] .view-head { border-bottom: 1px solid var(--line-2); }
 html[data-theme="white"] .ahead .yl-dot, html[data-theme="white"] .ahead .yl-dot[data-kind="가격"] { border-color: #ffffff; }
 html[data-theme="white"] .ahead .yl-dot[data-kind="가격"] { background: #ffffff; }
-html[data-theme="white"] .ahead .yl-today span { color: #ffffff; }
 html[data-theme="white"] .pc-value b { color: var(--brand); }
 html[data-theme="white"] .ah-card .caveat, html[data-theme="white"] .ah-left { color: var(--warn); }
 html[data-theme="white"] .ah-dot[data-kind="기한"], html[data-theme="white"] .ah-card[data-kind="기한"] .ah-num { color: var(--on-accent); }
@@ -94,7 +93,7 @@ html[data-theme="midnight"] {
   --chart-line-2: #dd7435;
   --chart-line-3: #22a896;
 }
-html[data-theme="midnight"] .date-list li[data-kind="기한"] .date-box { color: var(--accent); }
+html[data-theme="midnight"] .date-list > li[data-kind="기한"] .date-box { color: var(--accent); }
 html[data-theme="midnight"] .cal-event[data-flash="true"] { background: var(--accent-soft); }
 html[data-theme="midnight"] .quote { background: var(--surface-2); }
 /* 이 변형의 대표색은 밝은 파랑이라 단추의 흰 글자가 묻힌다. 글자를 어둡게 한다. */

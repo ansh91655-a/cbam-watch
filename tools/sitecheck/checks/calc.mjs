@@ -32,7 +32,7 @@ const focused = (page) => page.evaluate(() => (document.activeElement ? document
 
 // 전구물질을 따로 넣고 탄소가격 차감을 넣어 본다. 그런 다음 다른 화면에 다녀와도 넣은 값이 남아 있는지 본다.
 async function detail(page, fail) {
-  if (!(await press(page, "따로 넣음"))) { fail("전구물질", "'따로 넣음' 단추가 없음"); return; }
+  if (!(await press(page, "별도 입력"))) { fail("전구물질", "'별도 입력' 단추가 없음"); return; }
   if (!(await fillIn(page, "#calc-pre-q", "7208 10"))) { fail("전구물질", "전구물질을 찾는 칸이 없음"); return; }
   const added = await page.evaluate(() => {
     const hit = document.querySelector(".calc-pre-add .calc-hit");
@@ -47,11 +47,11 @@ async function detail(page, fail) {
     await page.type(`#${mass}`, "1.05");
     await pause(250);
     if (!(await page.$(".calc-lines"))) fail("전구물질", "계산 내역에 전구물질의 줄이 나오지 않음");
-    if (!(await press(page, "들어 있지 않음(공정만의 값)"))) fail("전구물질", "넣은 배출량의 범위를 고르는 단추가 없음");
+    if (!(await press(page, "미포함(공정 값만)"))) fail("전구물질", "넣은 배출량의 범위를 고르는 단추가 없음");
     else if (!(await page.$(`#${mass.replace("-mass", "-see")}`))) fail("전구물질", "공정만의 값을 넣기로 했는데 전구물질의 내재배출량 칸이 나오지 않음");
   }
   if (!(await press(page, "실질적으로 지불된 탄소가격"))) fail("탄소가격 차감", "'실질적으로 지불된 탄소가격' 단추가 없음");
-  else if (!(await press(page, "계산해 보기"))) fail("탄소가격 차감", "'계산해 보기' 단추가 없음");
+  else if (!(await press(page, "항목별 계산"))) fail("탄소가격 차감", "'항목별 계산' 단추가 없음");
   else {
     for (const [selector, text] of [["#calc-cp-price", "10500"], ["#calc-cp-rate", "1480"], ["#calc-cp-free", "90"]]) {
       if (!(await fillIn(page, selector, text))) fail("탄소가격 차감", `칸이 없음: ${selector}`);
@@ -82,7 +82,7 @@ async function walk(browser, base, width, failures) {
     await pause(300);
     if ((await focused(page)) !== "calc-tonnes") fail("품목 고르기", "고른 뒤에 초점이 수입 물량 칸으로 가지 않음");
     if (!(await page.$(".calc-stats"))) fail("품목 고르기", "추정 결과가 나오지 않음");
-    if (!(await press(page, "실제 배출량으로 신고"))) fail("신고 방법", "'실제 배출량으로 신고' 단추가 없음");
+    if (!(await press(page, "실제배출량으로 신고"))) fail("신고 방법", "'실제배출량으로 신고' 단추가 없음");
     else {
       if ((await focused(page)) !== "calc-direct") fail("신고 방법", "초점이 직접배출량 칸으로 가지 않음");
       if (await page.$(".calc-stats")) fail("신고 방법", "값을 넣기 전인데 결과가 보임");
@@ -101,9 +101,9 @@ async function walk(browser, base, width, failures) {
     if (seen.overflow || seen.wide.length) fail("결과", `가로로 넘침(${seen.wide.join(", ") || `${seen.width}px`})`);
     if (seen.broken.length) fail("결과", `깨진 값이 찍힘(${seen.broken.join(", ")})`);
     for (const one of await violations(page)) fail("접근성", `${one.id}(${one.impact}) ${one.count}곳: ${one.at}`);
-    // 처음부터 다시: 넣은 것을 지우고 품목을 찾는 칸으로 돌아간다
-    if (!(await press(page, "처음부터 다시"))) fail("처음부터 다시", "'처음부터 다시' 단추가 없음");
-    else if ((await focused(page)) !== "calc-q" || (await page.$(".calc-stats"))) fail("처음부터 다시", "누른 뒤에 품목을 찾는 칸으로 돌아가지 않음");
+    // 초기화: 넣은 것을 지우고 품목을 찾는 칸으로 돌아간다
+    if (!(await press(page, "초기화"))) fail("초기화", "'초기화' 단추가 없음");
+    else if ((await focused(page)) !== "calc-q" || (await page.$(".calc-stats"))) fail("초기화", "누른 뒤에 품목을 찾는 칸으로 돌아가지 않음");
   }
   for (const error of took()) fail("화면 오류", error);
   await page.close();

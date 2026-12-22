@@ -16,27 +16,27 @@ import { goodsSection } from "./sector/goods.js";
 import { calcSection, dutySection, newsSection } from "./sector/more.js";
 import { valuesView } from "./sector/values.js";
 
-const TITLE = "부문별 보기";
+const TITLE = "부문별 정보";
 
 const PAGES = [["", "한눈에 보기"], ["values", "기본값과 벤치마크"]];
 
 // 부문을 바꿔도 보던 쪽(한눈에 보기, 기본값과 벤치마크)은 그대로 둔다
 function picker(sectors, current, page) {
-  return h("nav", { class: "sector-pick", "aria-label": "부문 고르기" }, sectors.map((sector) =>
+  return h("nav", { class: "sector-pick", "aria-label": "부문 선택" }, sectors.map((sector) =>
     h("a", { href: `#sector-${sector.key}${page ? `.${page}` : ""}`, "aria-current": sector.key === current ? "page" : null }, [h("span", { class: "chipicon" }, icon(sector.key, 18)), h("span", { text: sector.name })])));
 }
 
 function pages(sector, current) {
-  return h("nav", { class: "seg sector-pages", "aria-label": "보는 내용" }, PAGES.map(([key, text]) =>
+  return h("nav", { class: "seg sector-pages", "aria-label": "보기 선택" }, PAGES.map(([key, text]) =>
     h("a", { href: `#sector-${sector.key}${key ? `.${key}` : ""}`, "aria-current": key === current ? "page" : null, text })));
 }
 
 function facts(sector) {
   const rows = [
-    ["대상 품목", `CN 코드 ${count(sector.goods.rows.length)}줄`],
+    ["대상 품목", `CN 코드 ${count(sector.goods.rows.length)}개 항목`],
     ["온실가스", gasText(sector.goods.gases)],
     ["산정 범위", scopeText(sector.goods)],
-    ["기본값·벤치마크", sector.calc ? `${count(sector.calc.goods)}개 품목` : "비용 추정에 싣지 않음", sector.calc ? `#sector-${sector.key}.values` : ""],
+    ["기본값·벤치마크", sector.calc ? `${count(sector.calc.goods)}개 품목` : "비용 추정 미제공", sector.calc ? `#sector-${sector.key}.values` : ""],
     ["안내 문서", `${count(sector.docs.length)}건`],
   ].filter(([, value]) => value);
   return h("dl", { class: "sector-facts" }, rows.map(([name, value, href]) => h("div", {}, [h("dt", { text: name }), h("dd", {}, href ? h("a", { href, text: value }) : value)])));
@@ -52,9 +52,8 @@ export async function render(main, arg) {
     return TITLE;
   }
   const head = [
-    band(`${sector.name} 부문`, `CBAM 대상인 ${sector.name} 품목과, 그 품목에 관한 안내 문서, 기본값, 의무 일정, 소식을 한곳에 모았습니다.`, groupTabs("sector")),
-    picker(book.sectors, sector.key, showValues ? "values" : ""),
-    pages(sector, showValues ? "values" : ""),
+    band(`${sector.name} 부문`, `${sector.name} 부문의 CBAM 대상 품목, 안내 문서, 기본값, 의무 일정, 소식을 한곳에 모았습니다.`, groupTabs("sector")),
+    h("div", { class: "sector-head" }, [picker(book.sectors, sector.key, showValues ? "values" : ""), pages(sector, showValues ? "values" : "")]),
   ];
   if (showValues) {
     fill(main, ...head, calc && Array.isArray(calc.goods) ? valuesView(unpack(calc), sector) : empty("기본값과 벤치마크의 자료를 불러오지 못했습니다."));
@@ -63,9 +62,12 @@ export async function render(main, arg) {
   fill(main, ...head,
     facts(sector),
     h("div", { class: "cols sector-cols" }, [
-      h("div", { class: "sector-main" }, [docsSection(sector), goodsSection(sector, book), newsSection(sector), commonSection(book.common)]),
+      h("div", { class: "sector-main" }, [docsSection(sector), newsSection(sector)]),
       h("div", { class: "sector-aside" }, [calcSection(sector), dutySection(duties.duties, today())]),
     ]),
+    // 표와 긴 목록은 본문의 너비를 다 쓴다
+    goodsSection(sector, book),
+    commonSection(book.common),
   );
   return `${sector.name} 부문`;
 }

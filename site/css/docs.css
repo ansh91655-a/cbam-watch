@@ -1,0 +1,49 @@
+/* 원문 대장: 누르면 내려받는 문서 목록 */
+.doc-list { display: grid; gap: 8px; }
+.doc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.doc-row > :only-child { grid-column: 1 / -1; }
+.doc-save { display: grid; place-items: center; width: 40px; height: 40px; margin-right: 10px; border-radius: 10px; color: var(--ink-3); transition: background 0.15s, color 0.15s; }
+.doc-save:hover { background: var(--brand-soft); color: var(--link); }
+/* 문서를 화면에서 바로 보는 창 */
+.viewer { width: min(1120px, 96vw); height: 92vh; max-width: none; max-height: none; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #525659; box-shadow: 0 40px 120px -20px rgb(2 6 23 / 0.6); }
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.viewer::backdrop { background: rgb(5 11 36 / 0.66); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.viewer-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 11px 12px 11px 20px; background: #0b1437; color: #fff; }
+.viewer-title { display: grid; min-width: 0; }
+.viewer-title strong { overflow: hidden; font-size: 0.98rem; white-space: nowrap; text-overflow: ellipsis; }
+.viewer-title span { overflow: hidden; font-size: 0.78rem; color: #b9c4ea; white-space: nowrap; text-overflow: ellipsis; }
+.viewer-actions { display: flex; flex: none; gap: 6px; }
+.viewer-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid rgb(255 255 255 / 0.22); border-radius: 10px; background: rgb(255 255 255 / 0.06); color: #fff; font: inherit; font-size: 0.84rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+.viewer-btn:hover { background: rgb(255 255 255 / 0.16); }
+.viewer-close { background: #fff; color: #0b1437; border-color: #fff; }
+.viewer-close:hover { background: #e7ecfb; }
+.viewer-frame { width: 100%; height: 100%; border: 0; background: #525659; }
+/* 문서 하나가 카드 하나다: 위에 이름과 '바로 보기', '내려받기', 아래에 딸린 링크(국문 번역, 변경 사항, 이전 판) */
+.doc { display: grid; align-content: start; border: 1px solid var(--pane-line); border-radius: 14px; background: var(--pane); transition: border-color 0.15s, box-shadow 0.15s; }
+.doc:hover { border-color: color-mix(in srgb, var(--brand-bright) 45%, var(--line)); box-shadow: var(--shadow-1); }
+.doc-main { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 0 16px; padding: 13px 14px; border-radius: 14px; color: inherit; text-decoration: none; }
+.doc-type { grid-row: 1 / span 2; padding: 5px 0; border-radius: 9px; background: var(--brand-soft); color: var(--brand); font-size: 0.72rem; font-weight: 800; text-align: center; letter-spacing: 0.02em; }
+.doc-type[data-type="XLSX"] { background: color-mix(in srgb, var(--t-verify) 13%, var(--surface)); color: color-mix(in srgb, var(--t-verify) 80%, var(--ink)); }
+.doc-type[data-type="ZIP"] { background: var(--surface-2); color: var(--ink-2); }
+.doc-title { font-weight: 600; color: var(--ink); }
+.doc-main:hover .doc-title { color: var(--link); }
+/* 번역해 규정 원문에 실은 문서의 국문 이름. 줄이 하나 늘어나므로 왼쪽의 파일 종류와 오른쪽의 '바로 보기'가 세 줄에 걸친다 */
+.doc-ko { grid-column: 2; font-size: var(--fs-s); font-weight: 600; color: var(--ink-2); }
+.doc-main:has(.doc-ko) .doc-type, .doc-main:has(.doc-ko) .doc-get { grid-row: 1 / span 3; }
+.doc-meta { grid-column: 2; font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.doc-get { grid-row: 1 / span 2; grid-column: 3; display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-s); font-weight: 700; color: var(--link); white-space: nowrap; }
+.doc-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: -4px; padding: 0 16px 13px 84px; font-size: var(--fs-s); color: var(--ink-3); }
+.doc-extra .btn { padding: 3px 12px; }
+.diff { display: grid; gap: 8px; margin: 0 16px 16px 84px; padding: 14px 16px; border-radius: 14px; background: var(--surface-2); font-size: var(--fs-s); }
+.diff-block { display: grid; gap: 4px; padding-left: 10px; border-left: 3px solid var(--line); }
+.diff-block[data-op="added"] { border-left-color: var(--ok); }
+.diff-block[data-op="removed"] { border-left-color: var(--bad); }
+.diff-block[data-op="changed"] { border-left-color: var(--accent-strong); }
+.diff-label { font-weight: 700; color: var(--ink-2); }
+.diff-old { color: var(--ink-3); text-decoration: line-through; }
+@media (max-width: 560px) {
+  .doc-main { grid-template-columns: 46px minmax(0, 1fr); }
+  .doc-get { display: none; }
+  .doc-extra { padding: 0 14px 13px; }
+  .diff { margin: 0 14px 14px; }
+}

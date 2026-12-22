@@ -9,6 +9,8 @@
 .rule-kind { font-size: 0.8rem; color: var(--ink-3); }
 .rule-official { margin-top: -6px; font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .rule-status { color: var(--ink-2); max-width: 70ch; }
+/* 목록의 카드에서는 여섯 줄까지만 보인다(온 글은 규제 화면에 있다). 글이 긴 규제 하나 때문에 옆 카드가 비어 보이지 않게 */
+.rule-card .rule-status { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 6; }
 .rule-next { display: grid; gap: 2px; padding: 10px 14px; border-radius: var(--radius); background: var(--surface-2); font-size: var(--fs-s); color: var(--ink-2); }
 .rule-next strong { color: var(--ink); font-size: 0.8rem; }
 .rule-next time { color: var(--brand); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -140,13 +142,6 @@ html[data-theme="midnight"] .an-stale { color: var(--accent); }
 .tl-rule a { font-weight: 700; color: var(--ink); }
 .tl-all li { padding-bottom: 26px; }
 
-/* 첫 화면의 규제 진행 상황 */
-.rule-rows { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
-.rule-rows li { display: grid; gap: 4px 12px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 11px 0; border-top: 1px solid var(--line-2); }
-.rule-rows li:first-child { border-top: 0; padding-top: 0; }
-.rule-rows a { color: var(--ink); font-weight: 700; text-decoration: none; }
-.rule-rows a:hover { color: var(--link); text-decoration: underline; }
-.rule-rows small { grid-column: 1 / -1; color: var(--ink-3); font-size: var(--fs-s); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* 기관별 입장 비교표. 칸이 넷이라 글 폭(860px)에 가두지 않고 본문 폭을 다 쓴다.
    표가 오른쪽 칸(규정에서 찾기)의 자리까지 넓어지므로, 이 표가 있는 화면에서는 오른쪽 칸이 따라 내려오지 않게 한다(laws.css의 .rule-page:has(.pos-wide)). */

@@ -44,9 +44,9 @@ const parts = split(items);
 const roles = [{ key: 'declarant', name: '신고인·수입자' }, { key: 'verifier', name: '검증기관' }, { key: 'uk', name: '영국 수입자' }];
 const duties = [{ id: 'one', roles: ['declarant'] }, { id: 'two', roles: ['declarant', 'verifier'] }, { id: 'three' }];
 
-const backRefs = { laws: { '32023R0956': { 'art-9': { items: [], duties: [], terms: [], more: 0, handbook: [{ href: '#handbook-carbon-price.deduction', title: '탄소가격 차감의 뜻', chapter: '제3국에서 낸 탄소가격' }] } } },
-  read: { terms: { 'cbam declaration': { href: '#handbook-cycle.declaration', title: 'CBAM 신고서의 기한과 내용', chapter: '한 해의 일정' } },
-    rules: { 'ir-carbon-price': [{ href: '#handbook-carbon-price.rules-to-come', title: '집행위원회가 정할 세부 규칙', chapter: '제3국에서 낸 탄소가격' }] } } };
+const backRefs = { laws: { '32023R0956': { 'art-9': { items: [], duties: [], terms: [], more: 0, handbook: [{ href: '#handbook-carbon-price.deduction', title: '탄소가격 차감의 의미', chapter: '제3국에서 지불한 탄소가격' }] } } },
+  read: { terms: { 'cbam declaration': { href: '#handbook-cycle.declaration', title: 'CBAM 신고서의 기한과 내용', chapter: '연간 일정' } },
+    rules: { 'ir-carbon-price': [{ href: '#handbook-carbon-price.rules-to-come', title: '집행위원회가 정할 세부 규칙', chapter: '제3국에서 지불한 탄소가격' }] } } };
 const linkedRefs = { laws: { '32023R0956': {
   'art-6': { items: [], duties: [{ id: 'eu-first-declaration', title: '첫 신고', date: '2027-09-30' }], terms: [{ en: 'CBAM declaration', ko: 'CBAM 신고서' }, { en: 'CBAM obligation', ko: 'CBAM 의무' }], more: 0 },
   'art-7': { items: [], duties: [], terms: [], more: 0 },
@@ -289,11 +289,11 @@ class SiteModulesTest(unittest.TestCase):
     def test_sector_facts_are_worded_from_the_data(self):
         sector = self.seen["sector"]
         self.assertEqual(sector["gases"], ["이산화탄소, 과불화탄소", "이산화탄소, xx", ""])
-        self.assertEqual(sector["scope"], ["직접배출만 14줄, 직접배출과 간접배출 1줄", "직접배출만(부속서 II)", "직접배출과 간접배출", "", "직접배출만", "직접배출과 간접배출"])
+        self.assertEqual(sector["scope"], ["직접배출만 14개, 직접배출과 간접배출 1개", "직접배출만(부속서 II)", "직접배출과 간접배출", "", "직접배출만", "직접배출과 간접배출"])
         self.assertEqual(sector["markups"], ["2026년 10%, 2027년 20%, 2028년부터 30%", "2026년부터 1%", ""])   # 마지막 값은 그 뒤의 해에도 쓴다
         self.assertEqual(sector["next"], ["today", "soon", "late"])                                          # 오늘부터, 그 제도의 것만, 날짜 차례로
-        self.assertTrue(sector["proposed"][0].startswith("철강 품목 22줄과 복합 금속 제품 107줄을 더하려는 개정안이 심의 중입니다."))
-        self.assertTrue(sector["proposed"][1].startswith("복합 금속 제품 107줄을 더하려는"))
+        self.assertTrue(sector["proposed"][0].startswith("철강 품목 22개와 복합 금속 제품 107개를 추가하는 개정안이 심의 중입니다."))
+        self.assertTrue(sector["proposed"][1].startswith("복합 금속 제품 107개를 추가하는"))
         self.assertEqual(sector["proposed"][2:], ["", ""])
 
     def test_links_between_the_law_text_and_what_cites_it(self):
@@ -307,9 +307,9 @@ class SiteModulesTest(unittest.TestCase):
     def test_law_parts_terms_and_rules_lead_back_to_the_handbook(self):
         back = self.seen["refs"]["back"]
         # 해설서의 절만 이어진 조도 '이어진 내용'이 있는 조다
-        self.assertEqual(back["part"]["handbook"], [{"href": "#handbook-carbon-price.deduction", "title": "탄소가격 차감의 뜻", "chapter": "제3국에서 낸 탄소가격"}])
-        self.assertEqual(back["tally"], "해설서 1곳")
-        self.assertEqual(back["terms"], [{"href": "#handbook-cycle.declaration", "title": "CBAM 신고서의 기한과 내용", "chapter": "한 해의 일정"}, None, None, None])   # 영문 표기의 대소문자는 가리지 않는다
+        self.assertEqual(back["part"]["handbook"], [{"href": "#handbook-carbon-price.deduction", "title": "탄소가격 차감의 의미", "chapter": "제3국에서 지불한 탄소가격"}])
+        self.assertEqual(back["tally"], "해설서 1건")
+        self.assertEqual(back["terms"], [{"href": "#handbook-cycle.declaration", "title": "CBAM 신고서의 기한과 내용", "chapter": "연간 일정"}, None, None, None])   # 영문 표기의 대소문자는 가리지 않는다
         self.assertEqual(back["rules"], [["#handbook-carbon-price.rules-to-come"], [], []])
 
     def test_duties_are_picked_by_the_role_named_in_the_address(self):
@@ -330,14 +330,14 @@ class SiteModulesTest(unittest.TestCase):
             "[국문] 1. 매년 9월 30일까지 …",
             "[출처] CBAM 규정 제6조 CBAM 신고 (Regulation (EU) 2023/956, 2025-10-20 통합본)",
             "[주소] https://example.org/cbam-watch/#law-32023R0956.art-6.1",
-            "※ 국문은 CBAM 규제동향이 옮긴 비공식 번역입니다.",
+            "※ 국문은 CBAM 규제동향의 비공식 번역입니다.",
         ])
         # 아직 옮기지 않은 문단과, 옮길 글이 없어 원문 그대로인 줄(수와 기호)에는 국문 줄과 번역 알림이 없다
         self.assertEqual([line[:4] for line in cite["waiting"]], ["[원문]", "[출처]", "[주소]"])
         self.assertEqual([line[:4] for line in cite["same"]], ["[원문]", "[출처]", "[주소]"])
         self.assertTrue(cite["waiting"][-1].endswith("#law-32023R0956.art-6.2"))
         # 안내 문서는 그 문단이 있는 PDF의 쪽과 받은 판을 적는다
-        self.assertEqual(cite["paged"][2], "[출처] 가이던스 3: 제품의 내재배출량 산정 방법 4.3.1 확정기간 규칙, PDF 38쪽 (Guidance document 3, EU 집행위원회, 2026-11-10에 받은 판)")
+        self.assertEqual(cite["paged"][2], "[출처] 가이던스 3: 제품의 내재배출량 산정 방법 4.3.1 확정기간 규칙, PDF 38쪽 (Guidance document 3, EU 집행위원회, 2026-11-10 기준)")
         self.assertEqual(cite["paged"][3], "[주소] https://example.org/cbam-watch/#law-guide-3.sec-4-3-1.2")
 
     def test_a_cited_part_lists_the_whole_text_then_the_translation(self):
@@ -348,7 +348,7 @@ class SiteModulesTest(unittest.TestCase):
         self.assertEqual(cite["part"][at["[국문]"] + 1:at["[국문]"] + 4], ["1. 매년 9월 30일까지 …", "2. Not yet translated", "(12)"])  # 옮기지 않은 문단은 원문을 그 자리에 둔다
         self.assertEqual(cite["part"][-2], "[주소] https://example.org/cbam-watch/#law-32023R0956.art-6")
         self.assertIn("PDF 37쪽", cite["partPaged"][-3])       # 조각을 통째로 인용하면 조각이 시작하는 쪽을 적는다
-        self.assertIn("앞부분만 실려 있습니다", cite["partCut"])  # 뒷부분을 싣지 않은 부속서를 통째로 인용하면 전부가 아님을 밝힌다
+        self.assertIn("앞부분만 수록했습니다", cite["partCut"])  # 뒷부분을 싣지 않은 부속서를 통째로 인용하면 전부가 아님을 밝힌다
         self.assertEqual(cite["names"], ["제6조 CBAM 신고", "4.3.1 확정기간 규칙", "전문", ""])
         self.assertEqual(cite["sources"][1], "CBAM 규정 제6조 CBAM 신고 (Regulation (EU) 2023/956)")
         self.assertEqual(cite["links"], ["https://example.org/cbam-watch/#law-32023R0956.art-6", "https://example.org/x/#law-guide-3.sec-4-3-1.2"])

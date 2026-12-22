@@ -1,0 +1,46 @@
+/* 의무 일정(views/calendar/duties.js): 한 날이 한 칸이다. 왼쪽에 날짜, 오른쪽에 그날의 의무(할 일, 대상, 생산자가 준비할 것, 근거)를 차례로 놓는다 */
+.duty-sec { gap: 12px; }
+.duty-note { max-width: 78em; font-size: var(--fs-s); color: var(--ink-3); }
+/* 역할로 골라 보기(calendar/roles.js): 신고인·수입자, 제3국 사업자, 검증기관, 영국 수입자 */
+.duty-roles .chip { cursor: pointer; }
+.duty-roles .chip .n { font-size: 0.8rem; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.duty-roles .chip[aria-pressed="true"] { border-color: var(--brand); background: var(--brand); color: var(--on-brand); font-weight: 700; }
+.duty-roles .chip[aria-pressed="true"] .n { color: inherit; opacity: 0.85; }
+.duty-role-about { max-width: 78em; padding-left: 12px; border-left: 3px solid var(--brand-bright); font-size: var(--fs-s); color: var(--ink-2); }
+
+.duty-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.duty-list:empty { display: none; }
+.duty-day { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: start; gap: 0 20px; padding: 20px 24px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+.duty-day .date-box { position: sticky; top: 16px; }
+.duty-day[data-kind="기한"] .date-box { background: var(--accent-soft); color: var(--on-accent); }
+html[data-theme="midnight"] .duty-day[data-kind="기한"] .date-box { color: var(--accent); }
+.duty-stack { display: grid; min-width: 0; }
+.duty-when { display: flex; flex-wrap: wrap; gap: 2px 12px; padding-bottom: 6px; font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.duty { display: grid; gap: 6px; min-width: 0; border-radius: 10px; }
+.duty + .duty { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-2); border-radius: 0; }
+/* 검색 결과나 첫 화면에서 넘어온 의무 일정: 잠깐 표시한다(views/calendar.js의 flash) */
+.duty[data-flash="true"] { background: var(--accent-soft); box-shadow: 0 0 0 10px var(--accent-soft); }
+.duty-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: 400; }
+.duty-head strong { font-size: var(--fs-l); font-weight: 750; letter-spacing: -0.015em; }
+.duty .pill[data-tone="due"] { border-color: transparent; background: var(--accent-soft); color: var(--on-accent); font-weight: 700; }
+html[data-theme="midnight"] .duty .pill[data-tone="due"] { color: var(--accent); }
+.duty-text { max-width: 62em; color: var(--ink-2); }
+.duty-supplier { display: grid; gap: 2px; max-width: 66em; padding: 10px 14px; border-radius: 12px; background: var(--brand-soft); font-size: var(--fs-s); color: var(--ink-2); }
+.duty-supplier b { color: var(--brand); font-weight: 750; }
+.duty-who, .duty-basis { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: var(--fs-s); }
+.duty-who > span:first-child, .duty-basis > span:first-child { color: var(--ink-3); font-weight: 600; }
+.duty-basis a { display: inline-flex; align-items: center; gap: 4px; }
+
+/* 지난 의무: 접어 두었다가 펼친다. 흐리게 하지 않고(글자의 대비가 떨어진다) 색을 빼서 가라앉힌다 */
+.duty-finished { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 16px 20px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); }
+.duty-finished a { font-weight: 650; }
+.duty-past[open] > .duty-list { margin-top: 12px; }
+.duty-day[data-past="true"] { box-shadow: none; background: var(--surface-2); }
+.duty-day[data-past="true"] .date-box, html[data-theme="midnight"] .duty-day[data-past="true"] .date-box { background: var(--surface); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
+
+@media (max-width: 640px) {
+  .duty-day { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 16px 18px; }
+  .duty-day .date-box { display: none; }
+  .duty-when { font-size: var(--fs-m); font-weight: 700; color: var(--ink); }
+  .duty-when span { font-weight: 500; color: var(--ink-3); }
+}

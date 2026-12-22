@@ -5,7 +5,7 @@ import { countdown, koreanDate } from "../../ui/format.js";
 import { icon } from "../../ui/icons.js";
 import { lawRefs } from "../../ui/lawrefs.js";
 
-const NOTE_NAMES = { supplier: "생산자가 준비할 것", verifier: "검증기관이 알아 둘 것" };
+const NOTE_NAMES = { supplier: "생산자 준비 사항", verifier: "검증기관 참고 사항" };
 
 // 날짜가 있는 항목의 날짜 표시: 날짜, 남은 날 수, 종류(기한·시행), 해마다
 function when(row) {
@@ -17,7 +17,7 @@ function when(row) {
       h("span", { class: "prep-left", text: countdown(duty.date) }),
     ]),
     h("span", { class: "pill", text: duty.kind }),
-    duty.repeat ? h("span", { class: "pill", text: "해마다" }) : null,
+    duty.repeat ? h("span", { class: "pill", text: "매년" }) : null,
   ];
 }
 

@@ -7,7 +7,7 @@ import { splitBar } from "../../../ui/splitbar.js";
 
 function how(now) {
   const origin = now.row.origin === "kr" ? "대한민국 기본값" : "'그 밖의 나라와 영역' 기본값";
-  const tail = now.allocation > now.embedded ? "무상할당 조정이 내재배출량보다 커서 인증서를 0으로 보았습니다." : "내재배출량에서 무상할당 조정을 뺀 값이 인증서 대상입니다.";
+  const tail = now.allocation > now.embedded ? "무상할당 조정이 내재배출량보다 커서 인증서를 0으로 처리했습니다." : "내재배출량에서 무상할당 조정을 뺀 값이 인증서 대상입니다.";
   return `${origin} ${tonnes(now.value)}에 ${now.year}년 마크업 ${percent(now.markup)}를 더한 내재배출량은 ${tonnes(now.embedded)} tCO2e입니다. 무상할당 조정은 ${tonnes(now.allocation)} tCO2e입니다`
     + `(CBAM 벤치마크 ${tonnes(now.benchmark)} × CBAM 계수 ${percent(now.factor)} × 부문 간 보정계수 ${percent(now.cscf)}). ${tail}`;
 }
@@ -32,7 +32,7 @@ export function costSection(good, now, rows, priceText, pathName) {
   const priced = Boolean(priceText);
   return h("section", { class: "sheet-sec sheet-cost", "aria-labelledby": "h-sheet-cost" }, [
     h("div", { class: "sheet-sec-head" }, [
-      h("h3", { id: "h-sheet-cost", text: "인증서 비용의 어림" }),
+      h("h3", { id: "h-sheet-cost", text: "인증서 비용 추정" }),
       h("p", { class: "count", text: `${now.year}년 수입분, 제품 1톤, 기본값으로 신고할 때${now.more ? `(세부 품목 '${now.row.text}' 기준)` : ""}` }),
     ]),
     h("div", { class: "sheet-two" }, [
@@ -42,25 +42,25 @@ export function costSection(good, now, rows, priceText, pathName) {
           priced ? h("p", {}, [h("span", { text: "비용" }), h("b", {}, [h("span", { text: euros(now.costPerTonne) }), h("small", { text: "유로" })])]) : null,
         ]),
         splitBar({
-          label: `제품 1톤의 내재배출량 ${tonnes(now.embedded)}톤 가운데 무상할당 조정 ${tonnes(now.covered)}톤, 인증서 대상 ${tonnes(now.perTonne)}톤`,
+          label: `제품 1톤의 내재배출량 ${tonnes(now.embedded)}톤 중 무상할당 조정 ${tonnes(now.covered)}톤, 인증서 대상 ${tonnes(now.perTonne)}톤`,
           parts: [
             { name: "무상할당 조정", share: covered, note: `${tonnes(now.covered)} tCO2e`, tone: "free" },
             { name: "인증서 대상", share: 100 - covered, note: `${tonnes(now.perTonne)} tCO2e`, tone: "pay" },
           ],
         }),
         h("p", { class: "sheet-how", text: how(now) }),
-        h("p", {}, h("a", { class: "btn", href: `#calc-${good.code}` }, [icon("emissions", 15), h("span", { text: "물량과 연도, 신고 방법을 바꿔 추정하기" })])),
+        h("p", {}, h("a", { class: "btn", href: `#calc-${good.code}` }, [icon("emissions", 15), h("span", { text: "조건을 변경해 추정하기" })])),
       ]),
       h("div", { class: "sheet-block" }, [
-        h("p", { class: "sheet-label" }, [h("span", { text: priced ? "해마다의 비용" : "해마다의 인증서 수" }), h("small", { text: priced ? "제품 1톤당 유로와 인증서 수" : "제품 1톤당" })]),
+        h("p", { class: "sheet-label" }, [h("span", { text: priced ? "연도별 비용" : "연도별 인증서 수" }), h("small", { text: priced ? "제품 1톤당 유로와 인증서 수" : "제품 1톤당" })]),
         years(rows, now.year, priced),
       ]),
     ]),
     h("p", { class: "count sheet-foot", text: [
-      priced ? `인증서 가격은 모든 해에 ${priceText}를 썼고, CBAM 계수는 '${pathName}'의 값입니다.` : `공개된 인증서 가격이 없어 비용은 싣지 않았습니다. CBAM 계수는 '${pathName}'의 값입니다.`,
-      "2027년 수입분부터는 갱신된 CBAM 벤치마크가 적용될 예정입니다.",
-      late ? "2031년 이후의 CBAM 벤치마크와 부문 간 보정계수는 아직 정해지지 않아 2028~2030년의 벤치마크와 보정계수 100%를 그대로 썼습니다." : "",
-      "제3국에서 낸 탄소가격의 차감은 넣지 않았습니다.",
+      priced ? `인증서 가격은 모든 연도에 ${priceText}를 적용했고, CBAM 계수는 '${pathName}' 값입니다.` : `공개된 인증서 가격이 없어 비용은 표시하지 않았습니다. CBAM 계수는 '${pathName}' 값입니다.`,
+      "2027년 수입분부터는 개정된 CBAM 벤치마크가 적용될 예정입니다.",
+      late ? "2031년 이후의 CBAM 벤치마크와 부문 간 보정계수는 아직 정해지지 않아 2028~2030년 벤치마크와 보정계수 100%를 적용했습니다." : "",
+      "제3국에서 지불한 탄소가격의 차감은 반영하지 않았습니다.",
     ].filter(Boolean).join(" ") }),
   ]);
 }

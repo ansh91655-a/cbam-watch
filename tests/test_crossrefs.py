@@ -138,7 +138,7 @@ class HandbookTest(unittest.TestCase):
     """해설서로 돌아가는 길: 해설서의 절이 스스로 적어 둔 근거, 풀이한 용어, 관련 화면을 뒤집는다."""
 
     BOOK = {"chapters": [
-        {"id": "cycle", "title": "한 해의 일정", "sections": [
+        {"id": "cycle", "title": "연간 일정", "sections": [
             {"id": "declaration", "title": "CBAM 신고서의 기한과 내용", "terms": [{"ko": "CBAM 신고서", "en": "CBAM declaration", "text": "풀이입니다."}],
              "basis": [{"act": BASE, "part": "art-6", "label": "CBAM 규정 제6조 CBAM 신고서"}, {"act": BASE, "part": "art-6", "label": "CBAM 규정 제6조 CBAM 신고서"},
                        {"label": "EU 배출권거래제 지침", "url": "https://example.org/ets"}],
@@ -155,8 +155,8 @@ class HandbookTest(unittest.TestCase):
 
     def test_a_part_lists_the_sections_that_rest_on_it(self):
         laws = self.body["laws"]
-        here = {"href": "#handbook-cycle.declaration", "title": "CBAM 신고서의 기한과 내용", "chapter": "한 해의 일정"}
-        there = {"href": "#handbook-cycle.surrender", "title": "인증서 제출과 분기말 인증서 보유의무", "chapter": "한 해의 일정"}
+        here = {"href": "#handbook-cycle.declaration", "title": "CBAM 신고서의 기한과 내용", "chapter": "연간 일정"}
+        there = {"href": "#handbook-cycle.surrender", "title": "인증서 제출과 분기말 인증서 보유의무", "chapter": "연간 일정"}
         self.assertEqual(laws[BASE]["art-6"]["handbook"], [here, there])        # 한 절이 같은 조를 두 번 들어도 한 번만. 책의 차례대로
         self.assertEqual(laws[BASE]["art-6"]["terms"], [{"en": "CBAM declaration", "ko": "CBAM 신고서"}])   # 다른 것(용어)과 함께 실린다
         self.assertEqual(laws[BASE]["art-22"], {"items": [], "duties": [], "terms": [], "handbook": [there], "more": 0})
@@ -166,7 +166,7 @@ class HandbookTest(unittest.TestCase):
 
     def test_terms_and_rules_lead_back_to_their_sections(self):
         read = self.body["read"]
-        self.assertEqual(read["terms"], {"cbam declaration": {"href": "#handbook-cycle.declaration", "title": "CBAM 신고서의 기한과 내용", "chapter": "한 해의 일정"},
+        self.assertEqual(read["terms"], {"cbam declaration": {"href": "#handbook-cycle.declaration", "title": "CBAM 신고서의 기한과 내용", "chapter": "연간 일정"},
                                          "default value": {"href": "#handbook-defaults.tables", "title": "기본값을 찾는 표", "chapter": "기본값과 마크업"}})   # 영문 표기의 대소문자는 가리지 않는다
         # 관련 화면으로 그 규제를 가리킨 절들. 규제가 아닌 주소(규제 묶음, 다른 화면)는 싣지 않는다
         self.assertEqual({rule: [one["href"] for one in rows] for rule, rows in read["rules"].items()},

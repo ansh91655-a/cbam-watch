@@ -39,7 +39,7 @@ function split(now) {
   const share = (value) => (value / whole) * 100;
   const cut = now.deduction ? `, 탄소가격 차감 ${tonnes(now.relieved)}톤` : "";
   return splitBar({
-    label: `제품 1톤의 내재배출량 ${tonnes(now.embedded)}톤 가운데 무상할당 조정 ${tonnes(now.covered)}톤${cut}, 인증서 대상 ${tonnes(now.perTonne)}톤`,
+    label: `제품 1톤의 내재배출량 ${tonnes(now.embedded)}톤 중 무상할당 조정 ${tonnes(now.covered)}톤${cut}, 인증서 대상 ${tonnes(now.perTonne)}톤`,
     parts: [
       { name: "무상할당 조정", share: share(now.covered), note: `${tonnes(now.covered)} tCO2e`, tone: "free" },
       now.deduction ? { name: "탄소가격 차감", share: share(now.relieved), note: `${tonnes(now.relieved)} tCO2e`, tone: "cut" } : null,
@@ -51,14 +51,14 @@ function split(now) {
 // 그해의 값 가운데 법령으로 정해지지 않아 가정한 것이 있으면 알린다.
 function flags(now) {
   const found = [];
-  if (now.assumed.benchmark || now.assumed.cscf) found.push("2031년 이후의 CBAM 벤치마크와 부문 간 보정계수는 아직 정해지지 않아, 2028~2030년의 벤치마크와 보정계수 100%를 그대로 썼습니다.");
-  else if (now.assumed.updated) found.push("2027년 수입분부터는 갱신된 CBAM 벤치마크가 적용될 예정입니다. 지금 시행 중인 값으로 계산한 참고용 추정입니다.");
+  if (now.assumed.benchmark || now.assumed.cscf) found.push("2031년 이후의 CBAM 벤치마크와 부문 간 보정계수는 아직 정해지지 않아 2028~2030년 벤치마크와 보정계수 100%를 적용했습니다.");
+  else if (now.assumed.updated) found.push("2027년 수입분부터는 개정된 CBAM 벤치마크가 적용될 예정입니다. 현행 값으로 계산한 참고용 추정입니다.");
   return found.map((text) => h("p", { class: "calc-flag", text }));
 }
 
 // 아직 추정할 수 없을 때의 안내
 function waiting(state) {
-  if (state.mode === "actual") return "제품 1톤당 직접배출량을 넣으면 추정 결과가 나옵니다.";
+  if (state.mode === "actual") return "제품 1톤당 직접배출량을 입력하면 추정 결과가 표시됩니다.";
   return "이 조건으로는 추정할 수 없습니다. 연도와 값을 확인해 주세요.";
 }
 
@@ -75,7 +75,7 @@ export function result(book, path, state) {
       h("h2", { id: "h-calc-split", text: `제품 1톤의 배출량(${now.year}년)` }),
       split(now),
       steps(book, now, state, row),
-      h("p", { class: "count", text: "내재배출량, 마크업, 전구물질, CBAM 벤치마크, CBAM 계수, 부문 간 보정계수, 탄소가격 차감의 뜻은 아래 '용어 풀이'에 있습니다." }),
+      h("p", { class: "count", text: "내재배출량, 마크업, CBAM 벤치마크 등 주요 용어의 의미는 아래 '용어 설명'에서 확인할 수 있습니다." }),
       compare(book, path, state, now),
     ]),
     h("section", { class: "stack", "aria-labelledby": "h-calc-years" }, [

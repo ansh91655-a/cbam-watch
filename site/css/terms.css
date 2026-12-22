@@ -1,0 +1,14 @@
+/* 용어집(views/terms.js): 국문 표기, 영문과 약어, 설명의 세 칸. 설명 아래 한 줄에 해설서, 근거 조문, 쓰인 곳을 찾는 길을 모은다 */
+.term-table { overflow-x: clip; }
+.term-table table { table-layout: fixed; }
+.term-table th:nth-child(1) { width: 23%; }
+.term-table th:nth-child(2) { width: 27%; }
+.term-table td:nth-child(2) { color: var(--ink-2); }
+.term-abbr { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-size: 0.78rem; font-weight: 700; line-height: 1.8; }
+.term-links { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 20px; margin-top: 4px; font-size: var(--fs-s); }
+.term-used { display: inline-flex; align-items: center; gap: 5px; font-weight: 550; }
+@media (max-width: 640px) {
+  .term-table table { table-layout: auto; }
+  .term-table tr { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .term-table td::before { display: none; }
+}

@@ -20,7 +20,7 @@ export function goodLine(good) {
   ];
 }
 
-// 고른 품목을 보여 주는 칸. '다른 품목 고르기'를 누르면 onPick(null)을 부른다.
+// 고른 품목을 보여 주는 칸. '품목 변경'를 누르면 onPick(null)을 부른다.
 function chosenCard(good, onPick) {
   return h("div", { class: "calc-chosen" }, [
     h("span", { class: "chipicon" }, icon(SECTOR_ICON[good.sector] || "file", 20)),
@@ -28,9 +28,9 @@ function chosenCard(good, onPick) {
       h("p", {}, [h("span", { class: "cn-code", text: spaced(good.code) }), h("span", { class: "pill", text: SECTOR[good.sector] || good.sector })]),
       h("p", { class: "calc-good-text", lang: "en", text: good.text }),
       // 그 품목의 대상 여부, 기본값과 벤치마크, 일정, 근거 조문을 모은 화면으로
-      h("p", { class: "calc-chosen-more" }, h("a", { href: `#cn-${good.code}`, text: "이 품목 한 장 보기" })),
+      h("p", { class: "calc-chosen-more" }, h("a", { href: `#cn-${good.code}`, text: "품목 종합 정보 보기" })),
     ]),
-    h("button", { type: "button", class: "btn calc-change", onclick: () => onPick(null), text: "다른 품목 고르기" }),
+    h("button", { type: "button", class: "btn calc-change", onclick: () => onPick(null), text: "품목 변경" }),
   ]);
 }
 
@@ -44,7 +44,7 @@ export function finder(goods, onPick, { id, label, placeholder, typed = "" }) {
     const hits = search(goods, input.value, LIMIT + 1);
     const asked = input.value.trim();
     list.replaceChildren(...hits.slice(0, LIMIT).map((good) => h("li", {}, h("button", { type: "button", class: "calc-hit", onclick: () => onPick(good) }, goodLine(good)))));
-    status.textContent = !asked ? "" : !hits.length ? "맞는 품목이 없습니다. CN 코드의 앞 4자리부터 넣어 보세요." : hits.length > LIMIT ? `${LIMIT}개까지 보여 드립니다. 더 길게 넣으면 좁혀집니다.` : `${hits.length}개를 찾았습니다.`;
+    status.textContent = !asked ? "" : !hits.length ? "일치하는 품목이 없습니다. CN 코드를 앞 4자리부터 입력해 주세요." : hits.length > LIMIT ? `상위 ${LIMIT}개를 표시합니다. 더 입력하면 범위가 좁혀집니다.` : `${hits.length}개를 찾았습니다.`;
   };
   input.addEventListener("input", show);
   if (typed) show();
@@ -57,7 +57,7 @@ export function finder(goods, onPick, { id, label, placeholder, typed = "" }) {
 // goods: 품목 목록, chosen: 고른 품목(없으면 찾는 칸을 보여 준다), onPick(품목 또는 null), typed: 찾는 칸에 미리 넣어 둘 글
 export function picker(goods, chosen, onPick, typed = "") {
   if (chosen) return chosenCard(chosen, onPick);
-  const [form, status, list] = finder(goods, onPick, { id: "calc-q", label: "품목(CN 코드 8자리나 영문 품목 이름)", placeholder: "예: 7208 10 00 또는 hot-rolled", typed });
+  const [form, status, list] = finder(goods, onPick, { id: "calc-q", label: "품목(CN 코드 8자리 또는 영문 품목명)", placeholder: "예: 7208 10 00 또는 hot-rolled", typed });
   const known = EXAMPLES.map((code) => goods.find((good) => good.code === code)).filter(Boolean);
   return h("div", { class: "calc-picker" }, [
     form,

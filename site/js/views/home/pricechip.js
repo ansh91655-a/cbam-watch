@@ -15,7 +15,7 @@ export function priceChip(book) {
     h("span", { class: "pc-value" }, [h("b", { text: price(latest.value) }), h("small", { text: unit })]),
     h("span", { class: "pc-note" }, [
       h("span", { text: latest.label }),
-      change !== null ? h("span", { class: "pc-change", "data-dir": change > 0 ? "up" : change < 0 ? "down" : null, text: `직전보다 ${signed(change)}` }) : null,
+      change !== null ? h("span", { class: "pc-change", "data-dir": change > 0 ? "up" : change < 0 ? "down" : null, text: `직전 대비 ${signed(change)}` }) : null,
     ]),
   ]);
 }

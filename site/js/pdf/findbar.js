@@ -9,12 +9,12 @@ const WAIT = 280;   // 글자를 치다 멈춘 뒤 찾기 시작하기까지(ms)
 // pages는 sheets()가 돌려준 것, pageCount는 쪽 수, sides()는 지금 보이는 쪽들, top()은 도구 줄 아래 끝의 높이(px).
 // 돌려주는 것: { node, again(): 보는 방식이 바뀐 뒤 다시 찾는다, focus(), close() }
 export function findBar(pages, pageCount, sides, top) {
-  const input = h("input", { id: "pdf-find", type: "search", placeholder: "문서 안에서 찾기", autocomplete: "off", enterkeyhint: "search", spellcheck: "false" });
+  const input = h("input", { id: "pdf-find", type: "search", placeholder: "문서 내 검색", autocomplete: "off", enterkeyhint: "search", spellcheck: "false" });
   const tally = h("span", { class: "pdf-find-count", role: "status" });
-  const before = h("button", { type: "button", class: "btn pdf-find-step", "data-way": "up", "aria-label": "앞의 찾은 곳", disabled: "" }, icon("next", 18));
-  const after = h("button", { type: "button", class: "btn pdf-find-step", "data-way": "down", "aria-label": "다음 찾은 곳", disabled: "" }, icon("next", 18));
+  const before = h("button", { type: "button", class: "btn pdf-find-step", "data-way": "up", "aria-label": "이전 결과", disabled: "" }, icon("next", 18));
+  const after = h("button", { type: "button", class: "btn pdf-find-step", "data-way": "down", "aria-label": "다음 결과", disabled: "" }, icon("next", 18));
   const find = finder(pages, pageCount, sides, ({ query, total, at, busy }) => {
-    tally.textContent = !query ? "" : total ? `${count(at + 1)} / ${count(total)}${busy ? " …" : ""}` : busy ? "찾는 중" : "없음";
+    tally.textContent = !query ? "" : total ? `${count(at + 1)} / ${count(total)}${busy ? " …" : ""}` : busy ? "검색 중" : "결과 없음";
     tally.dataset.state = query && !total && !busy ? "none" : "";
     before.disabled = total < 2;
     after.disabled = total < 2;
@@ -37,7 +37,7 @@ export function findBar(pages, pageCount, sides, top) {
   after.addEventListener("click", () => find.next());
 
   const node = h("label", { class: "field pdf-find", for: "pdf-find" }, [
-    h("span", { text: "찾기" }),
+    h("span", { text: "검색" }),
     h("span", { class: "pdf-find-box" }, [input, tally, before, after]),
   ]);
   return {

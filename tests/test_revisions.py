@@ -81,7 +81,7 @@ class CompareTest(unittest.TestCase):
 
 class RevisionsTest(unittest.TestCase):
     ACT = {"id": "32023R0956", "celex": "32023R0956", "name": "CBAM 규정", "group": "act", "format": "act", "consolidated": "2025-10-20", "path": "now.txt", "url": "", "rule": ""}
-    BEFORE = {"tag": "20230516", "date": "2023-05-16", "label": "2023-05-16 관보에 실린 처음 글", "path": "old.txt", "url": "https://example.eu/old"}
+    BEFORE = {"tag": "20230516", "date": "2023-05-16", "label": "2023-05-16 관보 게재본", "path": "old.txt", "url": "https://example.eu/old"}
 
     def setUp(self):
         patches = [unittest.mock.patch.object(revisions, "chain", return_value=[self.BEFORE]),
@@ -104,7 +104,7 @@ class RevisionsTest(unittest.TestCase):
                   store.key("CBAM declaration"): "CBAM 신고서"}
         body = revisions.public(self.ACT, NEW, memory)
         newest = body["revisions"][0]
-        self.assertEqual((newest["from"]["label"], newest["to"]["label"], newest["to"]["date"]), ("2023-05-16 관보에 실린 처음 글", "2025-10-20 통합본", "2025-10-20"))
+        self.assertEqual((newest["from"]["label"], newest["to"]["label"], newest["to"]["date"]), ("2023-05-16 관보 게재본", "2025-10-20 통합본", "2025-10-20"))
         self.assertEqual(newest["stats"], {"changed": 2, "added": 4, "removed": 2, "same": 6, "parts": 4})
         self.assertEqual([(part["id"], part["gone"]) for part in newest["parts"]], [("art-2a", False), ("art-6", False), ("art-7", False), ("art-9", True)])
         declaration = newest["parts"][1]
@@ -115,7 +115,7 @@ class RevisionsTest(unittest.TestCase):
         self.assertEqual(row["new"][1], "1. 매년 9월 30일까지 신고인은 신고서를 제출하여야 한다.")
         self.assertEqual(newest["parts"][0]["rows"][0], {"op": "added", "new": ["De minimis exemption", ""], "at": 0})   # 이름은 0번째
         # 목록과 문서의 머리에 싣는 한 줄. 조각마다 달라진 문단의 수는 지금의 판에 있는 조각만 싣는다(없어진 제9조는 갈 곳이 없다)
-        self.assertEqual(revisions.brief(body), {"rows": 8, "from": "2023-05-16 관보에 실린 처음 글", "to": "2025-10-20 통합본", "date": "2025-10-20",
+        self.assertEqual(revisions.brief(body), {"rows": 8, "from": "2023-05-16 관보 게재본", "to": "2025-10-20 통합본", "date": "2025-10-20",
                                                  "parts": {"art-2a": 2, "art-6": 1, "art-7": 3}})
 
     def test_a_document_without_changes_gets_no_file(self):
@@ -145,7 +145,7 @@ class ChainTest(unittest.TestCase):
             act = {"id": "32023R0956", "celex": "32023R0956", "group": "act", "consolidated": "2027-03-01"}
             with unittest.mock.patch.object(revisions.earlier, "entries", return_value=kept):
                 found = revisions.chain(act)
-            self.assertEqual([(row["tag"], row["label"]) for row in found], [("20230516", "2023-05-16 관보에 실린 처음 글"), ("20251020", "2025-10-20 통합본")])
+            self.assertEqual([(row["tag"], row["label"]) for row in found], [("20230516", "2023-05-16 관보 게재본"), ("20251020", "2025-10-20 통합본")])
             self.assertEqual(revisions.current(act)["label"], "2027-03-01 통합본")
 
     def test_a_document_takes_its_earlier_versions_and_those_of_the_file_it_replaced(self):
@@ -163,9 +163,9 @@ class ChainTest(unittest.TestCase):
             with unittest.mock.patch.object(revisions, "read_json", return_value=state):
                 found = revisions.chain(act)
             self.assertEqual([(row["tag"], row["label"], row["url"]) for row in found], [
-                ("20260301", "2026-03-01에 받은 판", "https://example.eu/old"), ("20260601", "2026-06-01에 받은 판", "https://example.eu/old"),
-                ("20261110", "2026-11-10에 받은 판", "https://example.eu/new")])   # 글을 받아 두지 못한 판은 건너뛴다
-            self.assertEqual(revisions.current(act)["label"], "2027-01-05에 받은 판")
+                ("20260301", "2026-03-01 기준", "https://example.eu/old"), ("20260601", "2026-06-01 기준", "https://example.eu/old"),
+                ("20261110", "2026-11-10 기준", "https://example.eu/new")])   # 글을 받아 두지 못한 판은 건너뛴다
+            self.assertEqual(revisions.current(act)["label"], "2027-01-05 기준")
             with unittest.mock.patch.object(revisions, "read_json", return_value={"docs": {}}):
                 self.assertEqual(revisions.chain(act), [])
 
@@ -181,7 +181,7 @@ class ViewTest(unittest.TestCase):
         self.assertIn('const nth = rest.find((one) => /^\\d+$/.test(one)) || "1";', changes)      # 숫자는 몇 번째 대조인지
         self.assertIn('const partId = rest.find((one) => !/^\\d+$/.test(one)) || "";', changes)  # 그 밖의 것은 가서 볼 조각
         self.assertIn("if (partId) setTimeout(() => reach(partId), 0);", changes)
-        self.assertIn('href: `#law-${actId}.${part.id}`, text: "지금의 글 보기"', changes)        # 돌아가는 길
+        self.assertIn('href: `#law-${actId}.${part.id}`, text: "현행본 보기"', changes)        # 돌아가는 길
         self.assertIn("href: partHref(actId, which, part.id)", changes)                         # 차례의 링크도 온전한 주소다(새 탭으로 열어도 그 조각으로 간다)
         # 차례에서 조각을 고르면 다시 그리지 않고 주소만 그 조각의 것으로 바꿔 둔다(규정 원문의 조, 해설서의 절과 같다).
         # 길잡이가 아는 방법으로 바꿔야 떠날 때의 자리도 바뀐 주소로 기억한다

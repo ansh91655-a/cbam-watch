@@ -134,6 +134,8 @@ a.who-chip:hover { text-decoration: underline; }
 .who-card h3 { font-size: 1.15rem; letter-spacing: -0.02em; }
 .who-en { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 0.8rem; color: var(--ink-3); }
 .who-role { font-weight: 600; color: var(--ink); max-width: 60ch; }
+.who-more summary { width: fit-content; color: var(--link); font-size: var(--fs-s); font-weight: 600; cursor: pointer; }
+.who-more[open] summary { margin-bottom: 12px; }
 .who-points { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .who-points > li { padding-left: 14px; border-left: 2px solid var(--line-2); }
 .who-points p { color: var(--ink-2); max-width: 64ch; }

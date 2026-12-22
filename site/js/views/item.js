@@ -2,6 +2,7 @@
 // 주소는 #item-<소식 번호>이고, 새 소식 구독(RSS)의 링크도 이 화면으로 온다.
 import * as data from "../data.js";
 import { HIGH_NAME, isHigh } from "../news/importance.js";
+import { kindLabel } from "../news/kind.js";
 import { isNotice } from "../news/notices.js";
 import { empty, fill, h, safeLink, unsplit } from "../ui/dom.js";
 import { gloss } from "../ui/gloss.js";
@@ -29,7 +30,7 @@ function head(item, topic) {
     h("h1", {}, unsplit(item.title)),
     h("p", { class: "item-meta" }, [
       date ? h("time", { datetime: day(date), text: day(date) }) : null,
-      item.kind ? h("span", { text: item.kind }) : null,
+      kindLabel(item.kind, topicName(topic)) ? h("span", { text: item.kind }) : null,
       item.sourceName ? h("span", { text: item.sourceName }) : null,
       isHigh(item) ? h("span", { class: "m-imp", text: HIGH_NAME }) : null,
     ]),
@@ -40,25 +41,25 @@ function excerpt(item) {
   return h("section", { class: "item-excerpt", "aria-labelledby": "h-excerpt" }, [
     h("h2", { id: "h-excerpt", text: "원문 발췌" }),
     h("blockquote", { lang: "en", cite: item.link || null }, String(item.excerpt).split("\n").filter(Boolean).map((line) => h("p", { text: line }))),
-    h("p", { class: "count", text: "요약의 근거가 된 원문 대목입니다." }),
+    h("p", { class: "count", text: "요약의 근거가 된 원문의 해당 부분입니다." }),
   ]);
 }
 
 function facts(item, topic) {
   const rows = [
     ["원문 게시일", item.published ? day(item.published) : ""],
-    ["이 사이트에 실은 날", item.listed ? day(item.listed) : ""],
-    ["요약을 고친 날", item.revised ? day(item.revised) : ""],
-    ["종류", item.kind || ""],
+    ["수록일", item.listed ? day(item.listed) : ""],
+    ["요약 수정일", item.revised ? day(item.revised) : ""],
+    ["종류", kindLabel(item.kind, "")],
     ["출처", item.sourceName || ""],
   ].filter(([, value]) => value);
   const tags = (item.topics || []).filter(Boolean);
-  return h("aside", { class: "panel item-facts", "aria-label": "이 소식의 정보" }, [
+  return h("aside", { class: "panel item-facts", "aria-label": "소식 정보" }, [
     h("dl", {}, [
       ...rows.flatMap(([name, value]) => [h("dt", { text: name }), h("dd", { text: value })]),
       h("dt", { text: "주제" }), h("dd", {}, h("a", { href: `#news-${topic}`, text: topicName(topic) })),
     ]),
-    tags.length ? h("ul", { class: "item-tags", "aria-label": "다룬 내용" }, tags.map((tag) => h("li", { text: tag }))) : null,
+    tags.length ? h("ul", { class: "item-tags", "aria-label": "관련 태그" }, tags.map((tag) => h("li", { text: tag }))) : null,
   ]);
 }
 
@@ -68,14 +69,14 @@ function body(item, refs) {
   if (source) source.append(icon("out", 15));
   return h("article", { class: "item-body" }, [
     item.withdrawn
-      ? h("p", { class: "item-summary withdrawn", text: "이 소식의 요약은 내렸습니다. 원문에서 확인해 주세요." })
-      : (item.summary ? h("p", { class: "item-summary", text: item.summary }) : h("p", { class: "item-summary withdrawn", text: "이 소식은 제목이 곧 내용이어서 따로 요약을 두지 않았습니다." })),
+      ? h("p", { class: "item-summary withdrawn", text: "요약 제공을 중단한 소식입니다. 원문에서 확인해 주세요." })
+      : (item.summary ? h("p", { class: "item-summary", text: item.summary }) : h("p", { class: "item-summary withdrawn", text: "별도 요약 없이 제목과 원문 링크만 제공하는 소식입니다." })),
     !item.withdrawn && item.impact ? h("p", { class: "card-impact item-impact" }, [h("strong", { text: "실무 영향" }), h("span", { text: item.impact })]) : null,
     !item.withdrawn && item.excerpt ? excerpt(item) : null,
-    item.withdrawn ? null : lawRefs(refs, "이 소식에 나온 법령과 조문"),
+    item.withdrawn ? null : lawRefs(refs, "관련 법령과 조문"),
     source ? h("div", { class: "item-actions" }, [source, host ? h("span", { class: "count", text: `${host}에서 열립니다` }) : null]) : null,
     // 제목만 옮겨 실은 소식(brief)에는 요약이 없으므로 요약이라고 부르지 않는다
-    h("p", { class: "item-note", text: item.brief ? "제목만 옮겨 실은 소식입니다. 내용은 원문에서 확인해 주세요." : "이 요약은 원문을 바탕으로 정리한 참고 자료입니다. 정확한 내용은 원문에서 확인해 주세요." }),
+    h("p", { class: "item-note", text: item.brief ? "제목만 국문으로 제공하는 소식입니다. 내용은 원문에서 확인해 주세요." : "이 요약은 원문을 바탕으로 정리한 참고 자료입니다. 정확한 내용은 원문에서 확인해 주세요." }),
   ]);
 }
 
@@ -90,8 +91,8 @@ export async function render(main, id) {
     }
     fill(main,
       h("div", { class: "view-head bleed" }, h("div", { class: "band-inner" }, [h("h1", { text: "소식을 찾지 못했습니다" })])),
-      empty("주소가 바뀌었거나 내린 소식일 수 있습니다."),
-      h("p", {}, h("a", { class: "btn", href: "#news", text: "소식 목록으로 가기" })),
+      empty("주소가 변경되었거나 제공이 중단된 소식일 수 있습니다."),
+      h("p", {}, h("a", { class: "btn", href: "#news", text: "소식 목록으로 이동" })),
     );
     return "소식";
   }
@@ -102,7 +103,7 @@ export async function render(main, id) {
     head(item, topic),
     h("div", { class: "cols item-cols" }, [body(item, refs), facts(item, topic)]),
     related.length ? h("section", { class: "stack", "aria-labelledby": "h-related" }, [
-      h("div", { class: "sec-head" }, [h("h2", { id: "h-related", text: `${topicName(topic)}의 다른 소식` }), h("a", { href: `#news-${topic}`, text: "이 주제 모두 보기" })]),
+      h("div", { class: "sec-head" }, [h("h2", { id: "h-related", text: `${topicName(topic)}의 다른 소식` }), h("a", { href: `#news-${topic}`, text: "모두 보기" })]),
       h("div", { class: "cards-2" }, related.map(card)),
     ]) : null,
   );

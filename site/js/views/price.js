@@ -15,7 +15,7 @@ const RANGES = [["all", "전체", null], ["year", "최근 1년", 365], ["quarter
 const RANGE_FROM = 9; // 가격이 이만큼 쌓이면 기간 고르기를 보여 준다.
 const TABLE_FOLD = 16; // 가격표의 줄이 이보다 많으면(주간 가격이 쌓이면) 최근 것만 보이고 나머지는 접어 둔다.
 const TABLE_SHOWN = 12;
-// 가격을 정하는 방법의 근거. 규정은 '종가의 평균'이라 적고 이행규정이 그 계산법을 정해, 사이트의 다른 화면(규제 요약)과 말이 달라 보이지 않게 둘을 잇는다.
+// 가격 산정 방법의 근거. 규정은 '종가의 평균'이라 적고 이행규정이 그 계산법을 정해, 사이트의 다른 화면(규제 요약)과 말이 달라 보이지 않게 둘을 잇는다.
 const METHOD_REFS = [
   { act: "32023R0956", part: "art-21", label: "CBAM 규정 제21조" },
   { act: "32025R2548", part: "art-1", label: "이행규정 (EU) 2025/2548 제1조(2026년 분기 가격)" },
@@ -45,7 +45,7 @@ function stats(book) {
       h("span", { class: "stat-note", text: latest.published ? `${koreanDate(latest.published)} 게시` : "" }),
     ]),
     change === null ? null : h("div", { class: "stat" }, [
-      h("span", { class: "stat-label", text: `${before.label}보다` }),
+      h("span", { class: "stat-label", text: `${before.label} 대비` }),
       h("span", { class: "stat-value" }, [h("span", { text: signed(change), "data-count": "" }), h("small", { text: unit })]),
       h("span", { class: "stat-note", text: `${signed((change / before.value) * 100, 1)}%. 이 사이트가 계산한 값입니다.` }),
     ]),
@@ -75,10 +75,10 @@ function priceTable(rows, unit) {
 // 최근 것부터 shown개의 줄. '직전보다'는 접힌 줄과도 견준다.
 function priceRows(rows, shown, unit) {
   const newest = [...rows].reverse();
-  return stackable(table(["적용 기간", { text: "게시일", num: true }, { text: `가격(${unit})`, num: true }, { text: "직전보다", num: true }], newest.slice(0, shown).map((row, index) => {
+  return stackable(table(["적용 기간", { text: "게시일", num: true }, { text: `가격(${unit})`, num: true }, { text: "직전 대비", num: true }], newest.slice(0, shown).map((row, index) => {
     const before = newest[index + 1];
     return h("tr", {}, [
-      h("td", {}, [h("span", { text: row.label }), row.assumed ? h("span", { class: "count", text: "기간은 표의 날짜에서 추정했습니다." }) : null]),
+      h("td", {}, [h("span", { text: row.label }), row.assumed ? h("span", { class: "count", text: "적용 기간은 게시일을 기준으로 추정했습니다." }) : null]),
       h("td", { class: "num", text: row.published || "" }),
       h("td", { class: "num" }, h("strong", { text: price(row.value) })),
       h("td", { class: "num", text: before ? signed(row.value - before.value) : "" }),
@@ -90,9 +90,9 @@ export async function render(main) {
   const book = await data.prices();
   const rows = book.prices || [];
   const source = book.source || {};
-  const head = band("CBAM 인증서 가격", "EU 집행위원회가 게시한 CBAM 인증서 가격과 그 추세입니다.", groupTabs("price"));
+  const head = band("CBAM 인증서 가격", "EU 집행위원회가 게시한 CBAM 인증서 가격과 추세입니다.", groupTabs("price"));
   if (!rows.length) {
-    fill(main, head, empty("가격표를 아직 읽지 못했습니다. 원문에서 확인하세요."), safeLink(source.url, "가격 원문 보기"));
+    fill(main, head, empty("가격표를 불러오지 못했습니다. 원문에서 확인해 주세요."), safeLink(source.url, "가격 원문 보기"));
     return;
   }
   const unit = book.unit || "유로";
@@ -111,7 +111,7 @@ export async function render(main) {
     rows.length >= RANGE_FROM ? h("div", { class: "filters" }, h("div", { class: "seg", role: "group", "aria-label": "기간" }, buttons)) : null,
     h("section", { class: "chart-card", "aria-labelledby": "h-chart" }, [
       h("h2", { id: "h-chart", text: "가격 추세" }),
-      h("p", { class: "sub", text: `단위는 ${unit}입니다. 가격은 적용 기간 동안 같은 값이어서 계단 모양으로 그렸습니다.` }),
+      h("p", { class: "sub", text: `단위는 ${unit}이며, 적용 기간 동안 같은 가격이 유지되므로 계단형으로 표시합니다.` }),
       chartHolder,
     ]),
     h("section", { class: "stack", "aria-labelledby": "h-table" }, [
@@ -121,7 +121,7 @@ export async function render(main) {
     ]),
     meansSection(book, unit),
     h("section", { class: "stack", "aria-labelledby": "h-method" }, [
-      h("h2", { id: "h-method", text: "가격을 정하는 방법" }),
+      h("h2", { id: "h-method", text: "가격 산정 방법" }),
       h("ul", { class: "note-list" }, [
         h("li", { text: "가격은 경매에 나온 EU 배출권의 경매 낙찰가격을 가중평균한 값입니다." }),
         h("li", { text: "2026년에는 분기 가격을 네 번 계산해 게시하고, 2027년부터는 주간 가격을 계산해 게시합니다." }),
@@ -129,7 +129,7 @@ export async function render(main) {
         h("li", { text: "2027년부터의 주간 가격은 경매가 있었던 주의 다음 주 첫 근무일에 게시되고, 게시된 다음 근무일부터 그다음 주의 첫 근무일까지 적용됩니다. 그 기간에 판매되는 CBAM 인증서의 가격입니다." }),
         h("li", { text: "2027년 2월부터 모든 CBAM 인증서는 공통 중앙 플랫폼에서 구매합니다." }),
       ]),
-      h("p", { class: "count" }, [h("span", { text: "2026년 11월 10일에 확인한 원문을 옮긴 것입니다. 바뀌었을 수 있으니 원문에서 확인하세요. " }), safeLink(source.url, source.name || "가격 원문")]),
+      h("p", { class: "count" }, [h("span", { text: "2026년 11월 10일에 확인한 원문을 정리한 내용입니다. 이후 변경되었을 수 있으니 원문에서 확인해 주세요. " }), safeLink(source.url, source.name || "가격 원문")]),
       lawRefs(METHOD_REFS, "근거 조문"),
       h("p", { class: "count", text: METHOD_NOTE }),
     ]),

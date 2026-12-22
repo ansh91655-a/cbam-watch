@@ -2,7 +2,7 @@
 import { spaced } from "../../cn/names.js";
 import { gasText, proposedText, scopeOf } from "../../sector/facts.js";
 import { h, safeLink, table } from "../../ui/dom.js";
-import { icon } from "../../ui/icons.js";
+import { outMark } from "../../ui/outmark.js";
 import { stackable } from "../../ui/stack.js";
 
 function row(good) {
@@ -19,13 +19,15 @@ function row(good) {
 export function goodsSection(sector, book) {
   const goods = sector.goods;
   const basis = safeLink((book.law || {}).url, (book.law || {}).name || "CBAM 규정 부속서 I");
-  if (basis) basis.append(icon("out", 13));
+  if (basis) basis.append(outMark());
   const proposed = proposedText(sector.name, sector.proposed);
+  const list = stackable(table(["CN 코드", "품목", "온실가스", "산정 범위", "기본값·벤치마크"], goods.rows.map(row), `${sector.name} 대상 품목`));
+  list.classList.add("sector-goods");
   return h("section", { class: "stack sector-sec", "aria-labelledby": "h-sector-goods" }, [
     h("div", { class: "sec-head" }, [h("h2", { id: "h-sector-goods", text: "대상 품목" }), h("a", { href: "#cn", text: "품목 코드 조회" })]),
-    h("p", { class: "sector-lead" }, [h("span", { text: `부속서 I의 ${sector.name} 품목은 CN 코드 ${goods.rows.length}줄입니다. 품목 이름은 법령의 원문대로 적었습니다. 근거: ` }), basis || h("span", { text: "CBAM 규정 부속서 I" })]),
-    stackable(table(["CN 코드", "품목", "온실가스", "산정 범위", "기본값·벤치마크"], goods.rows.map(row), `${sector.name} 대상 품목`)),
-    goods.rows.some((good) => good.ex) ? h("p", { class: "count", text: "코드 앞의 ex는 그 코드의 품목 가운데 품목 이름에 해당하는 것만 든다는 뜻입니다." }) : null,
+    h("p", { class: "sector-lead" }, [h("span", { text: `부속서 I의 ${sector.name} 품목은 CN 코드 ${goods.rows.length}개 항목입니다. 품목명은 법령의 영문 표기를 그대로 사용합니다. 근거: ` }), basis || h("span", { text: "CBAM 규정 부속서 I" })]),
+    list,
+    goods.rows.some((good) => good.ex) ? h("p", { class: "count", text: "코드 앞의 ex는 해당 코드의 품목 중 품목명에 해당하는 것만 대상이라는 의미입니다." }) : null,
     proposed ? h("p", { class: "sector-proposed" }, [h("span", { text: proposed }), h("a", { href: "#cn", text: "개정안의 품목 보기" })]) : null,
   ]);
 }

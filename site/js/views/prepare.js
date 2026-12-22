@@ -36,7 +36,7 @@ export async function render(main, arg) {
   const [book, duties, refs] = await Promise.all([data.prepare(), data.duties(), data.refs()]);
   const roles = book.roles || [];
   if (!roles.length) {
-    fill(main, band(TITLE, "", groupTabs("prepare")), empty("준비 목록을 읽지 못했습니다."));
+    fill(main, band(TITLE, "", groupTabs("prepare")), empty("준비 목록을 불러오지 못했습니다."));
     return TITLE;
   }
   const place = placeOf(arg, roles);
@@ -49,7 +49,7 @@ export async function render(main, arg) {
   const rowsByGroup = (role.groups || []).map((group) => ({ name: group.name, rows: (group.items || []).map((item) => resolve(item, duties.duties, now)) }));
   const rows = rowsByGroup.flatMap((group) => group.rows);
   const state = h("span", { class: "count", role: "status" });
-  const clear = h("button", { type: "button", class: "linklike", text: "표시 지우기" });
+  const clear = h("button", { type: "button", class: "linklike", text: "체크 모두 해제" });
   const counts = rowsByGroup.map(() => h("span", { class: "count" }));
 
   const ahead = upcoming(rows, now, 1)[0];
@@ -92,7 +92,7 @@ export async function render(main, arg) {
 
   fill(main,
     band(TITLE, book.lead || "", groupTabs("prepare")),
-    h("nav", { class: "chips prep-roles", "aria-label": "역할 고르기" }, roles.map((one) =>
+    h("nav", { class: "chips prep-roles", "aria-label": "역할 선택" }, roles.map((one) =>
       h("a", { class: "chip", href: hrefOf(roles, one.key), "aria-current": one.key === role.key ? "true" : null }, [
         h("span", { text: one.name }), h("span", { class: "n", text: itemsOf(one).length }),
       ]))),
@@ -100,7 +100,7 @@ export async function render(main, arg) {
     soon(upcoming(rows, now), reach, (id) => hrefOf(roles, role.key, id)),
     h("div", { class: "prep-bar" }, [
       h("div", { class: "prep-state" }, [state, clear]),
-      h("button", { type: "button", class: "btn", onclick: () => window.print() }, [icon("download", 15), h("span", { text: "인쇄하거나 PDF로 저장" })]),
+      h("button", { type: "button", class: "btn", onclick: () => window.print() }, [icon("download", 15), h("span", { text: "인쇄 또는 PDF 저장" })]),
     ]),
     rowsByGroup.map((group, at) => h("section", { class: "prep-group", "aria-labelledby": `h-prep-${at}` }, [
       h("div", { class: "sec-head" }, [h("h2", { id: `h-prep-${at}`, text: group.name }), counts[at]]),
@@ -108,11 +108,11 @@ export async function render(main, arg) {
     ])),
     h("p", { class: "prep-note" }, [
       h("span", { text: book.note || "" }),
-      h("span", { text: " 확인함 표시는 이 브라우저에만 남고 사이트로 보내지 않습니다." }),
+      h("span", { text: " 체크 표시는 이 브라우저에만 저장되며 외부로 전송되지 않습니다." }),
     ]),
     h("p", { class: "prep-links" }, [
       h("a", { href: `#calendar-${dutyYear}.role-${role.key}` }, [icon("calendar", 15), h("span", { text: `${role.name}의 의무 일정` })]),
-      h("a", { href: role.key === "uk" ? "#handbook-uk" : "#handbook-roles" }, [icon("guide", 15), h("span", { text: role.key === "uk" ? "해설서: 영국 CBAM" : "해설서: 누가 무엇을 하는지" })]),
+      h("a", { href: role.key === "uk" ? "#handbook-uk" : "#handbook-roles" }, [icon("guide", 15), h("span", { text: role.key === "uk" ? "해설서: 영국 CBAM" : "해설서: 역할과 의무" })]),
     ]),
   );
   tell();

@@ -8,6 +8,6 @@ export function groupTabs(view) {
   const group = groupOf(view);
   if (!group || group.views.length < 2) return null;
   const now = UNDER[view] || view;
-  return h("nav", { class: "tabs", "aria-label": `${group.name}에서 볼 것 고르기` }, screensOf(group).map((one) =>
+  return h("nav", { class: "tabs", "aria-label": `${group.name} 하위 메뉴` }, screensOf(group).map((one) =>
     h("a", { href: one.href, "aria-current": one.view === now ? "page" : null }, [icon(one.icon, 16), h("span", { text: one.name })])));
 }

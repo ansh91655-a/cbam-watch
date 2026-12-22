@@ -7,16 +7,16 @@ import { h } from "./dom.js";
 import { icon } from "./icons.js";
 
 export const SUBJECT_TAG = "[CBAM 규제동향 의견]";
-const KINDS = ["잘못된 내용", "빠진 소식", "고쳤으면 하는 점", "그 밖의 의견"];
+const KINDS = ["잘못된 내용", "누락된 소식", "개선 의견", "기타 의견"];
 
 function mailBody(text) {
-  return `${text.trim() || "(여기에 의견을 적어 주세요)"}\n\n보고 있던 화면: ${location.href}\n`;
+  return `${text.trim() || "(여기에 의견을 입력해 주세요)"}\n\n보고 있던 화면: ${location.href}\n`;
 }
 
 export function openFeedback(address) {
   if (!address) return false;
   const state = { kind: KINDS[0] };
-  const text = h("textarea", { id: "fb-text", rows: 6, placeholder: "어느 화면의 무엇이 어떻게 잘못되었는지, 또는 무엇이 있으면 좋겠는지 적어 주세요." });
+  const text = h("textarea", { id: "fb-text", rows: 6, placeholder: "잘못된 내용이 있는 화면과 수정할 내용, 필요한 기능을 입력해 주세요." });
   const subject = () => `${SUBJECT_TAG} ${state.kind}`;
   const mail = h("a", { class: "btn btn-main" }, [icon("mail", 16), h("span", { text: "메일 앱으로 보내기" })]);
   const gmail = h("a", { class: "btn", target: "_blank", rel: "noopener" }, [h("span", { text: "Gmail에서 쓰기" }), icon("out", 14)]);
@@ -37,7 +37,7 @@ export function openFeedback(address) {
   text.addEventListener("input", sync);
   sync();
   return openDialog("의견 보내기", [
-    h("p", { text: "잘못된 내용이나 빠진 소식, 고쳤으면 하는 점을 알려 주세요. 아래에 적은 내용이 메일로 옮겨집니다." }),
+    h("p", { text: "잘못된 내용이나 누락된 소식, 개선이 필요한 점을 알려 주세요. 입력한 내용은 메일 본문에 표시됩니다." }),
     kinds,
     h("label", { class: "field", for: "fb-text" }, [h("span", { text: "내용" }), text]),
     h("div", { class: "sheet-actions" }, [mail, gmail]),

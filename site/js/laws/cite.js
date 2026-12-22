@@ -10,10 +10,10 @@
 // 아직 옮기지 않은 문단은 [국문] 줄과 마지막 줄이 없다.
 
 const SITE = "CBAM 규제동향";
-const NOTE = `※ 국문은 ${SITE}이 옮긴 비공식 번역입니다.`;
-const CUT = "※ 이 부속서는 앞부분만 실려 있습니다. 전체는 EUR-Lex의 원문에서 확인하세요.";
+const NOTE = `※ 국문은 ${SITE}의 비공식 번역입니다.`;
+const CUT = "※ 이 부속서는 앞부분만 수록했습니다. 전체 내용은 EUR-Lex 원문에서 확인해 주세요.";
 const isAct = (act) => (act.group || "act") === "act";
-const FOLDED = { front: "제목과 근거", recitals: "전문", closing: "맺음", notes: "각주", cover: "표지와 일러두기" };
+const FOLDED = { front: "제목과 근거", recitals: "전문", closing: "맺음말", notes: "각주", cover: "표지와 일러두기" };
 
 // 조각의 이름: "제6조 CBAM 신고", "부속서 IV 내재배출량의 산정 방법", "4.3.1 생산공정에 관한 확정기간 규칙"
 export function partName(part) {
@@ -26,7 +26,7 @@ export function partName(part) {
 export function source(act, part, page) {
   const where = [act.name, partName(part)].filter(Boolean).join(" ");
   const sheet = !isAct(act) && page ? `, PDF ${page}쪽` : "";
-  const edition = isAct(act) ? (act.consolidated ? `${act.consolidated} 통합본` : "") : ["EU 집행위원회", act.received ? `${act.received}에 받은 판` : ""].filter(Boolean).join(", ");
+  const edition = isAct(act) ? (act.consolidated ? `${act.consolidated} 통합본` : "") : ["EU 집행위원회", act.received ? `${act.received} 기준` : ""].filter(Boolean).join(", ");
   const detail = [act.official, edition].filter(Boolean).join(", ");
   return `${where}${sheet}${detail ? ` (${detail})` : ""}`;
 }

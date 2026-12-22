@@ -10,13 +10,13 @@ import { decode } from "../ui/sitesearch.js";
 import { groupTabs } from "../ui/tabs.js";
 import { canView, openViewer } from "../ui/viewer.js";
 
-const LABEL = { added: "더해짐", removed: "빠짐", changed: "바뀜" };
+const LABEL = { added: "추가", removed: "삭제", changed: "변경" };
 
 function diffView(result) {
-  if (!result) return empty("비교 결과를 읽지 못했습니다.");
+  if (!result) return empty("비교 결과를 불러오지 못했습니다.");
   const stats = result.stats || {};
   return h("div", { class: "diff" }, [
-    h("p", { class: "count", text: `${result.fromDate} 판과 ${result.toDate} 판의 비교: 바뀜 ${stats.changed || 0}, 더해짐 ${stats.added || 0}, 빠짐 ${stats.removed || 0}${result.truncated ? " (앞부분만 표시)" : ""}` }),
+    h("p", { class: "count", text: `${result.fromDate} 판과 ${result.toDate} 판 비교: 변경 ${stats.changed || 0}, 추가 ${stats.added || 0}, 삭제 ${stats.removed || 0}${result.truncated ? " (앞부분만 표시)" : ""}` }),
     ...(result.blocks || []).map((block) => h("div", { class: "diff-block", "data-op": block.op }, [
       h("span", { class: "diff-label", text: LABEL[block.op] || block.op }),
       block.old ? h("p", { class: "diff-old", text: block.old }) : null,
@@ -57,13 +57,13 @@ function row(doc) {
   const save = viewable ? safeLink(doc.download, "", { class: "doc-save", target: null, download: doc.filename, title: `${doc.filename} 내려받기`, "aria-label": `${doc.title} 내려받기` }) : null;
   if (save) save.append(icon("download", 18));
   const changed = doc.diff ? h("button", {
-    class: "btn", type: "button", text: "바뀐 곳 보기", "aria-expanded": "false",
+    class: "btn", type: "button", text: "변경 사항 보기", "aria-expanded": "false",
     onclick: async (event) => {
       const open = detail.hidden;
       detail.hidden = !open;
       event.target.setAttribute("aria-expanded", String(open));
       if (open && !detail.childNodes.length) {
-        detail.replaceChildren(h("p", { class: "count", text: "읽는 중" }));
+        detail.replaceChildren(h("p", { class: "count", text: "불러오는 중" }));
         detail.replaceChildren(diffView(await data.diff(doc.diff)));
       }
     },
@@ -73,7 +73,7 @@ function row(doc) {
     doc.versions > 1 ? h("span", { text: `${doc.versions}번째 판` }) : null,
     changed,
     ...(doc.earlier || []).map((version) => safeLink(version.download, `${version.date} 판 내려받기`, { target: null })),
-    doc.linked === false ? pill("원래 화면에서 링크가 사라짐", "warn") : null,
+    doc.linked === false ? pill("게시 페이지에서 링크 삭제됨", "warn") : null,
   ].filter(Boolean);
   return h("li", { class: "doc", "data-text": `${doc.title} ${doc.filename} ${doc.ko || ""}`.toLowerCase() }, [
     h("div", { class: "doc-row" }, [main || h("span", { class: "doc-main" }, h("span", { class: "doc-title", text: doc.title })), save]),
@@ -85,7 +85,7 @@ function row(doc) {
 export async function render(main, arg) {
   const asked = decode(arg).trim();
   const [documents, pageOf, unreachable] = await Promise.all([data.documents(), data.documentPages(), data.unreachableDocuments()]);
-  const head = band("원문 대장", "EU 집행위원회가 올린 CBAM 문서입니다. 문서 이름을 누르면 내려받지 않고 바로 볼 수 있습니다. 문서가 바뀌면 바뀐 곳을 함께 보여 줍니다. 국문 이름이 적힌 문서는 원문과 국문 번역을 나란히 볼 수 있습니다.", groupTabs("docs"));
+  const head = band("문서 자료실", "EU 집행위원회가 게시한 CBAM 문서입니다. 화면에서 바로 보거나 내려받을 수 있고, 개정된 문서는 이전 판과의 변경 사항을 제공합니다. 국문 이름이 표시된 문서는 국문 번역도 볼 수 있습니다.", groupTabs("docs"));
   if (!documents.length) {
     fill(main, head, empty("문서 목록을 준비하고 있습니다."));
     return;
@@ -99,14 +99,14 @@ export async function render(main, arg) {
     const mine = documents.filter((doc) => (doc.page || "") === page).sort((a, b) => String(a.title).localeCompare(String(b.title), "en", { numeric: true }));
     return h("section", { class: "stack", "data-group": "true" }, [
       h("div", { class: "sec-head" }, [
-        h("h2", { text: source ? source.name : "그 밖의 문서" }),
-        source ? safeLink(source.url, "EU 집행위원회의 원래 화면 열기") : null,
+        h("h2", { text: source ? source.name : "기타 문서" }),
+        source ? safeLink(source.url, "EU 집행위원회 게시 페이지 열기") : null,
       ]),
       h("ul", { class: "doc-list" }, mine.map(row)),
-      unreachable[page] ? h("p", { class: "count", text: `이 목록에 없는 문서가 ${unreachable[page]}건 더 있습니다. 위의 화면 링크에서 받을 수 있습니다.` }) : null,
+      unreachable[page] ? h("p", { class: "count", text: `이 목록에 없는 문서 ${unreachable[page]}건은 위의 게시 페이지에서 확인할 수 있습니다.` }) : null,
     ]);
   });
-  const none = h("div", { hidden: true }, empty("찾는 문서가 없습니다. 다른 낱말로 찾아보세요."));
+  const none = h("div", { hidden: true }, empty("검색 결과가 없습니다. 다른 검색어로 다시 시도해 주세요."));
 
   function filter(text) {
     const words = text.toLowerCase().split(/\s+/).filter(Boolean);
@@ -121,14 +121,14 @@ export async function render(main, arg) {
       section.hidden = inGroup === 0;
       shown += inGroup;
     }
-    status.textContent = words.length ? `문서 ${documents.length}건 가운데 ${shown}건` : `문서 ${documents.length}건`;
+    status.textContent = words.length ? `문서 ${documents.length}건 중 ${shown}건` : `문서 ${documents.length}건`;
     none.hidden = shown > 0;
   }
 
   fill(main,
     head,
     h("div", { class: "filters" }, [
-      h("label", { class: "field field-grow", for: "doc-q" }, [h("span", { text: "문서 찾기" }), h("input", { id: "doc-q", type: "search", value: asked, placeholder: "예: guidance, default values, 5d", oninput: (event) => filter(event.target.value) })]),
+      h("label", { class: "field field-grow", for: "doc-q" }, [h("span", { text: "문서 검색" }), h("input", { id: "doc-q", type: "search", value: asked, placeholder: "예: guidance, default values, 5d", oninput: (event) => filter(event.target.value) })]),
       status,
     ]),
     ...sections,

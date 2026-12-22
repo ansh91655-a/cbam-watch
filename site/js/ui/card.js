@@ -4,6 +4,7 @@ import { day } from "./format.js";
 import { icon } from "./icons.js";
 import { titleLink } from "./itemlink.js";
 import { HIGH_NAME, isHigh } from "../news/importance.js";
+import { kindLabel } from "../news/kind.js";
 import { thumb } from "./thumb.js";
 import { topicName, topicOf } from "./topics.js";
 
@@ -18,12 +19,13 @@ function excerpt(item) {
 
 export function card(item) {
   const topic = topicOf(item);
+  const kind = kindLabel(item.kind, topicName(topic));
   const meta = h("p", { class: "card-meta" }, [
     item.published
       ? h("time", { class: "m-date", datetime: day(item.published), text: day(item.published) })
       : (item.listed ? h("span", { class: "m-date", text: `${day(item.listed)} 수록` }) : null),
     h("a", { class: "m-topic", href: `#news-${topic}`, text: topicName(topic) }),
-    item.kind ? h("span", { class: "m-kind", text: item.kind }) : null,
+    kind ? h("span", { class: "m-kind", text: kind }) : null,
     isHigh(item) ? h("span", { class: "m-imp", text: HIGH_NAME }) : null,
     item.sourceName ? h("span", { class: "m-src", text: item.sourceName }) : null,
   ]);
@@ -38,16 +40,16 @@ export function card(item) {
   }
   const source = safeLink(item.link, "원문 보기");
   if (source) source.append(icon("out", 15));
+  const quote = !item.withdrawn && item.excerpt ? excerpt(item) : null;
   return h("article", { class: "card", "data-importance": item.importance || null, "data-topic": topic }, [
     thumb(item, topic),
     h("div", { class: "card-body" }, [
       meta,
       h("h3", { class: "card-title" }, title),
-      item.withdrawn ? h("p", { class: "card-summary withdrawn", text: "이 소식의 요약은 내렸습니다. 원문에서 확인해 주세요." }) : null,
+      item.withdrawn ? h("p", { class: "card-summary withdrawn", text: "요약 제공을 중단한 소식입니다. 원문에서 확인해 주세요." }) : null,
       !item.withdrawn && item.summary ? h("p", { class: "card-summary", text: item.summary }) : null,
       !item.withdrawn && item.impact ? h("p", { class: "card-impact" }, [h("strong", { text: "실무 영향" }), h("span", { text: item.impact })]) : null,
-      !item.withdrawn && item.excerpt ? excerpt(item) : null,
-      source ? h("div", { class: "card-foot" }, source) : null,
+      source || quote ? h("div", { class: "card-foot" }, [source, quote]) : null,
     ]),
   ]);
 }

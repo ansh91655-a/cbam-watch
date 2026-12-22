@@ -36,10 +36,10 @@ import { render as missing } from "./views/missing.js";
 
 const VIEWS = { home, news, item, rules, procedure, price, calc, calendar, prepare, docs, laws, law, changes, pdf, terms, cn, sector, handbook, about, design, search, missing };
 // 브라우저 탭에 적는 화면 이름. 화면이 이름을 돌려주면(소식 하나의 제목 등) 그것을 쓴다.
-const NAMES = { news: "소식", item: "소식", rules: "규제", procedure: "입법 절차", price: "인증서 가격", calc: "인증서 비용 추정", calendar: "일정", prepare: "역할별 준비 목록", docs: "원문 대장", laws: "규정 원문", pdf: "PDF 나란히 보기", law: "규정 원문", changes: "달라진 곳", terms: "용어집", cn: "품목 코드 조회", sector: "부문별 보기", handbook: "CBAM 해설서", about: "안내", design: "색 변형", search: "검색" };
+const NAMES = { news: "소식", item: "소식", rules: "규제", procedure: "입법 절차", price: "인증서 가격", calc: "인증서 비용 추정", calendar: "일정", prepare: "역할별 준비 목록", docs: "문서 자료실", laws: "규정 원문", pdf: "PDF 나란히 보기", law: "규정 원문", changes: "개정 비교", terms: "용어집", cn: "품목 코드 조회", sector: "부문별 정보", handbook: "CBAM 해설서", about: "이용 안내", design: "색 변형", search: "검색" };
 const SITE_NAME = "CBAM 규제동향";
 const STALE_DAYS = 5; // 이보다 오래 갱신되지 않으면 알린다.
-const fresh = { text: "데이터를 읽는 중", state: "ok" };
+const fresh = { text: "데이터를 불러오는 중", state: "ok" };
 
 // 화면마다 있는 '마지막 갱신' 자리를 채운다.
 function stamp() {
@@ -61,11 +61,11 @@ async function fillChrome() {
     const stale = age !== null && age > STALE_DAYS;
     fresh.state = stale ? "stale" : "ok";
     fresh.text = stale
-      ? `마지막 갱신 ${minute(site.builtAt)}. ${age}일 동안 갱신되지 않았습니다. 최신 내용은 원문에서 확인하세요.`
-      : `마지막 갱신 ${minute(site.builtAt)}`;
+      ? `최종 업데이트 ${minute(site.builtAt)}. ${age}일 동안 업데이트되지 않았습니다. 최신 내용은 원문에서 확인해 주세요.`
+      : `최종 업데이트 ${minute(site.builtAt)}`;
   } else {
     fresh.state = "bad";
-    fresh.text = "게시 데이터를 읽지 못했습니다.";
+    fresh.text = "게시 데이터를 불러오지 못했습니다.";
   }
   stamp();
   document.getElementById("notice").textContent = site.notice || "";
@@ -101,7 +101,7 @@ async function openFeatures(features, address) {
   ].filter(Boolean));
   foot.hidden = false;
   if (subscribe) {  // 피드 리더가 주소를 찾을 수 있게 알린다
-    for (const [title, href] of [["CBAM 규제동향: 새 소식", "feed.xml"], ["CBAM 규제동향: 규제 변화", "rules.xml"]]) {
+    for (const [title, href] of [["CBAM 규제동향: 새 소식", "feed.xml"], ["CBAM 규제동향: 규제 변경", "rules.xml"]]) {
       document.head.append(h("link", { rel: "alternate", type: "application/atom+xml", title, href }));
     }
   }
@@ -158,7 +158,7 @@ async function show(route) {
   try {
     title = await VIEWS[route.name](main, route.arg);
   } catch (error) {
-    main.replaceChildren(empty("화면을 그리지 못했습니다. 잠시 뒤에 다시 열어 주세요."));
+    main.replaceChildren(empty("화면을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."));
   }
   document.title = [typeof title === "string" && title ? title : NAMES[route.name], SITE_NAME].filter(Boolean).join(" - ");
   stamp();

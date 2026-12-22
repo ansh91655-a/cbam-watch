@@ -8,14 +8,14 @@ export function acts(book) {
   const rows = codes.map((one) => h("tr", {}, [h("th", { scope: "row" }, h("code", { text: one.code })), h("td", {}, [h("p", { text: one.text }), cites(book, one.basis)])]));
   return h("section", { class: "stack proc-sec", id: "pr-acts", tabindex: "-1", "aria-labelledby": "h-pr-acts" }, [
     h("div", { class: "sec-head" }, [h("h2", { id: "h-pr-acts", text: "법령의 종류" }), h("span", { class: "count", text: `${book.acts.length}가지` })]),
-    h("p", { class: "sec-lead", text: "EU의 법령은 꼴에 따라 구속하는 범위가 다르고, 누가 어떤 절차로 만들었는지에 따라 법률과 하위 법령으로 나뉩니다." }),
+    h("p", { class: "sec-lead", text: "EU 법령은 형식에 따라 구속력의 범위가 다르고, 제정 기관과 절차에 따라 법률과 하위 법령으로 나뉩니다." }),
     h("dl", { class: "act-list" }, book.acts.map((one) => h("div", { class: "act", id: `pr-acts-${one.key}`, tabindex: "-1" }, [
       h("dt", {}, [h("span", { text: one.name }), h("span", { class: "act-en", lang: "en", text: one.en })]),
       h("dd", {}, [h("p", { text: one.text }), cites(book, one.basis)]),
     ]))),
     rows.length ? h("div", { class: "stack code-guide" }, [
       h("h3", { id: "h-pr-codes", text: "문서 번호 읽는 법" }),
-      stackable(table(["번호의 예", "뜻"], rows, "문서 번호 읽는 법")),
+      stackable(table(["번호 예시", "의미"], rows, "문서 번호 읽는 법")),
     ]) : null,
   ]);
 }

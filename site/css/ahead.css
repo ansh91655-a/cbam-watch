@@ -1,5 +1,5 @@
 /* 첫 화면 큰 머리의 '앞으로 12개월 일정'(js/views/home/ahead.js), 단추 줄의 지금 인증서 가격(js/views/home/pricechip.js), 주 단추.
-   큰 머리는 상자와 빛 번짐 없이 남색 바탕 위에 글자와 선으로 놓는다(2026-12-17). 일정 그림은 일정 화면의 일정선(calendar.css의 .yearline)을 색만 바꿔 쓴다. */
+   큰 머리는 상자와 빛 번짐 없이 남색 바탕 위에 글자와 선으로 놓는다(2026-12-17). 일정 그림은 일정 화면의 일정선(yearline.css)을 색만 바꿔 쓴다. */
 
 /* 지금 인증서 가격: 단추 옆에 세로선 하나로 나눈 글자 */
 .price-chip { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0 12px; margin-left: 10px; padding: 2px 0 2px 20px; border-left: 1px solid var(--glass-line); color: var(--on-deep); text-decoration: none; }
@@ -12,18 +12,18 @@
 .pc-change[data-dir="up"]::before { content: "▲ "; font-size: 0.66rem; color: var(--accent); }
 .pc-change[data-dir="down"]::before { content: "▼ "; font-size: 0.66rem; color: var(--on-deep-2); }
 
-/* 앞으로 12개월 일정: 판 없이 위쪽 가는 선 하나로 나누고 남색 바탕 위에 바로 그린다. 일정선(calendar.css)의 색을 어두운 면의 값으로 바꾼다 */
+/* 앞으로 12개월 일정: 판 없이 위쪽 가는 선 하나로 나누고 남색 바탕 위에 바로 그린다. 일정선(yearline.css)의 색을 어두운 면의 값으로 바꾼다 */
 .ahead { position: relative; z-index: 2; display: grid; gap: 4px; padding-top: 28px; border-top: 1px solid var(--glass-line); color: var(--on-deep); }
 .ah-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .ah-head h2 { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-m); font-weight: 700; letter-spacing: -0.01em; }
 .ah-head h2 .icon { display: none; }
 .ah-head a { font-size: var(--fs-s); color: var(--on-deep-link); }
 .ahead .yearline-card { border: 0; background: none; box-shadow: none; }
-.ahead .yl-label { background: none; }
-.ahead .yearline { margin: 14px 8px; }
-.ahead .yl-legend, .ahead .yearline-card > .count { padding-left: 0; padding-right: 0; }
-.ahead .yl-label .d, .ahead .yl-legend, .ahead .yearline-card > .count { color: var(--on-deep-2); }
+.ahead .yearline { margin: 14px 8px 10px; }
+.ahead .yl-foot { padding-left: 0; padding-right: 0; }
+.ahead .yl-label .d, .ahead .yl-foot, .ahead .yl-note { color: var(--on-deep-2); }
 .ahead .yl-label .t { color: var(--on-deep); }
+.ahead .yl-label[data-past] .t { color: var(--on-deep-2); }
 .ahead .yl-label:hover .t { color: var(--on-deep-link); }
 .ahead .yl-stem { background: var(--glass-line); }
 .ahead .yl-line { background: var(--glass-line); }
@@ -32,9 +32,11 @@
 .ahead .yl-dot[data-kind="기한"] { background: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .ahead .yl-dot[data-kind="가격"] { background: var(--deep-2); }
 .ahead .yl-today { background: var(--on-deep); }
-.ahead .yl-today span { background: var(--on-deep); color: var(--deep-1); }
-.ahead .yl-months span { border-left-color: var(--glass-line); color: var(--on-deep-3); white-space: nowrap; }
-.ahead .yl-months span:nth-child(3n + 1) { border-left-color: var(--on-deep-3); }
+.ahead .yl-legend i.yl-key-today { background: var(--on-deep); }
+.ahead .yl-months span { border-left-color: var(--glass-line); }
+.ahead .yl-months span:has(small) { border-left-color: var(--on-deep-3); }
+.ahead .yl-months b { color: var(--on-deep-2); }
+.ahead .yl-months small { color: var(--on-deep-3); }
 /* 큰 머리의 주 단추: 빛과 알약 모양 없이 모서리 8px(다른 곳의 주 단추는 그대로) */
 .hero .btn-main { padding: 12px 20px; border-radius: 8px; box-shadow: none; }
 .hero .btn-main:hover { transform: none; }

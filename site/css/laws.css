@@ -53,7 +53,7 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 
 /* 법령의 목록 */
 .law-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.law-card { display: grid; gap: 6px; align-content: start; padding: 20px 22px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+.law-card { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
 .law-card h3 { font-size: 1.1rem; line-height: 1.4; }
 .law-card h3 a { color: var(--ink); text-decoration: none; }
 .law-card h3 a:hover { color: var(--brand-bright); }
@@ -61,7 +61,7 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .law-remark { font-size: var(--fs-s); color: var(--ink-2); font-weight: 600; }
 .law-card .law-remark { font-weight: 400; }
 .law-card .count { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-.law-card-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 6px; font-size: var(--fs-s); }
+.law-card-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: auto; padding-top: 6px; font-size: var(--fs-s); }
 
 /* 법령 하나: 위쪽의 도구, 알림, 차례와 본문 */
 .law-bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }

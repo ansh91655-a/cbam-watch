@@ -13,23 +13,24 @@ import { copyText } from "../ui/copy.js";
 import { empty, fill, h, safeLink } from "../ui/dom.js";
 import { count, day } from "../ui/format.js";
 import { icon } from "../ui/icons.js";
+import { outMark } from "../ui/outmark.js";
 import { groupTabs } from "../ui/tabs.js";
 
-const MODES = [["both", "나란히"], ["en", "원문"], ["ko", "국문"]];
-const FOLDED = { front: "제목과 근거", recitals: "전문", closing: "맺음", notes: "각주", cover: "표지와 일러두기" };  // 접어 두는 조각
+const MODES = [["both", "원문·국문"], ["en", "원문"], ["ko", "국문"]];
+const FOLDED = { front: "제목과 근거", recitals: "전문", closing: "맺음말", notes: "각주", cover: "표지와 일러두기" };  // 접어 두는 조각
 // 갈래마다 다른 말: 법령과, EU 집행위원회가 낸 문서(가이던스와 질의응답, 등록부 이용 안내서, 보고서와 안내 자료)
 const WORDS = {
-  act: { piece: "조문", toc: "이 법령의 차례", source: "EUR-Lex에서 원문 보기",
+  act: { piece: "조문", toc: "이 법령의 목차", source: "EUR-Lex에서 원문 보기",
     credit: "원문: © European Union, EUR-Lex. 출처를 밝히고 재이용합니다. 번역: 이 사이트(용어집의 표기를 따릅니다)." },
-  doc: { piece: "부분", toc: "이 문서의 차례", source: "원문 PDF 보기",
+  doc: { piece: "부분", toc: "이 문서의 목차", source: "원문 PDF 보기",
     credit: "원문: © European Union, EU 집행위원회 조세·관세동맹 총국. 출처를 밝히고 재이용합니다. 번역: 이 사이트(용어집의 표기를 따릅니다)." },
 };
 const PICK_GROUPS = [["act", "법령"], ["guide", "가이던스와 질의응답"], ["manual", "등록부 이용 안내서"], ["paper", "보고서와 안내 자료"]];
 // 문서의 성격을 알리는 말(갈래마다)
 const NATURE = {
-  guide: "이 문서는 EU 집행위원회가 낸 설명 자료로 법적 구속력이 없습니다. PDF의 글과 표를 옮겨 실었습니다. 식과 그림은 원문 PDF에서 확인해 주세요.",
-  manual: "이 문서는 EU 집행위원회가 낸 등록부 이용 안내서입니다. PDF의 글과 표를 옮겨 실었습니다. 화면 그림은 원문 PDF에서 확인해 주세요.",
-  paper: "이 문서는 EU 집행위원회가 낸 자료로 법적 구속력이 없습니다. PDF의 글과 표를 옮겨 실었습니다. 그림은 원문 PDF에서 확인해 주세요.",
+  guide: "EU 집행위원회가 발간한 설명 자료로 법적 구속력은 없습니다. PDF의 본문과 표를 수록했으며, 수식과 그림은 원문 PDF에서 확인해 주세요.",
+  manual: "EU 집행위원회가 발간한 등록부 이용 안내서입니다. PDF의 본문과 표를 수록했으며, 화면 예시는 원문 PDF에서 확인해 주세요.",
+  paper: "EU 집행위원회가 발간한 자료로 법적 구속력은 없습니다. PDF의 본문과 표를 수록했으며, 그림은 원문 PDF에서 확인해 주세요.",
 };
 const BACK_MS = 2000;    // 복사했다는 표시를 되돌리는 시간
 const FLASH_MS = 2600;   // 주소로 가리킨 문단을 표시해 두는 시간
@@ -37,19 +38,19 @@ const isAct = (act) => (act.group || "act") === "act";
 
 // 번역이 준비된 정도에 따라 머리의 안내가 달라진다(퍼센트는 적지 않는다)
 const LEADS = {
-  ready: "국문은 이 사이트가 옮긴 비공식 번역입니다.",
-  partial: "국문은 이 사이트가 옮긴 비공식 번역입니다. 검수를 마친 번역만 싣고, 아직 준비하지 못한 문단은 ‘번역 준비 중’으로 표시합니다.",
-  none: "이 문서의 국문 번역은 준비 중입니다. 지금은 원문만 실려 있습니다.",
+  ready: "국문은 이 사이트의 비공식 번역입니다.",
+  partial: "국문은 이 사이트의 비공식 번역입니다. 검수를 마친 번역만 제공하며, 나머지 문단은 ‘번역 준비 중’으로 표시합니다.",
+  none: "이 문서의 국문 번역은 준비 중이며, 현재 원문만 제공합니다.",
 };
 
 function note(act, state) {
   const lead = LEADS[state];
   if (!isAct(act)) return `${lead} ${NATURE[act.group] || NATURE.guide}`;
-  return `${lead} 법적 효력은 유럽연합 관보에 실린 원문에 있습니다.${act.consolidated ? " 통합본은 여러 개정을 한데 모은 참고용 문서입니다." : ""}`;
+  return `${lead} 법적 효력은 유럽연합 관보에 게재된 원문에 있습니다.${act.consolidated ? " 통합본은 개정 내용을 하나로 정리한 참고용 문서입니다." : ""}`;
 }
 
 function about(act) {
-  if (!isAct(act)) return [act.official, act.pages ? `${count(act.pages)}쪽` : "", act.received ? `${act.received}에 받은 판` : ""].filter(Boolean).join(", ");
+  if (!isAct(act)) return [act.official, act.pages ? `${count(act.pages)}쪽` : "", act.received ? `${act.received} 기준` : ""].filter(Boolean).join(", ");
   return `${act.official}${act.consolidated ? `, ${act.consolidated} 통합본` : ""}`;
 }
 
@@ -64,7 +65,7 @@ function heading(part, paged, citable, changed) {
     english ? h("span", { class: "law-head-en", lang: "en", text: english }) : null,
   ]);
   const tools = [
-    changed ? h("a", { class: "law-page", href: changed.href, text: `달라진 곳 ${count(changed.rows)}곳`, title: "앞선 판과 견줘 이 부분에서 달라진 문단 보기" }) : null,
+    changed ? h("a", { class: "law-page", href: changed.href, text: `변경 ${count(changed.rows)}건`, title: "이전 판과 비교해 변경된 문단 보기" }) : null,
     paged && part.page ? h("a", { class: "law-page", href: `#pdf-${paged}.p${part.page}`, text: `PDF ${count(part.page)}쪽`, title: "이 부분을 원문과 번역 PDF로 나란히 보기" }) : null,
     citable ? h("button", { class: "law-cite-part", type: "button", "data-cite": part.id, title: "이 부분의 원문과 국문, 출처, 주소를 복사합니다" }, [icon("copy", 14), h("span", { text: "인용 복사" })]) : null,
   ].filter(Boolean);
@@ -81,9 +82,9 @@ function citeTool(part) {
 function cutNote(part, source) {
   if (!part.cut) return null;
   const link = safeLink(source, "EUR-Lex의 원문");
-  if (link) link.append(icon("out", 13));
+  if (link) link.append(outMark());
   return h("p", { class: "law-cut-note" }, [
-    h("span", { text: `이 부속서의 글은 앞부분만 실었습니다. 뒤의 ${count(part.cut)}줄은 싣지 않았습니다. 전체는 ` }), link || h("span", { text: "EUR-Lex의 원문" }), h("span", { text: "에서 확인하세요." }),
+    h("span", { text: `이 부속서는 앞부분만 수록했으며 이후 ${count(part.cut)}개 행은 생략했습니다. 전체 내용은 ` }), link || h("span", { text: "EUR-Lex의 원문" }), h("span", { text: "에서 확인해 주세요." }),
   ]);
 }
 
@@ -94,7 +95,7 @@ function linkedBlock(row, name) {
   const itemLink = (item) => {
     if (!item.link) return h("a", { href: `#item-${item.id}`, text: item.title });
     const link = safeLink(item.link, item.title);   // 제목만 실은 소식은 원문으로 바로 간다
-    if (link) link.append(icon("out", 13));
+    if (link) link.append(outMark());
     return link || h("span", { text: item.title });
   };
   const dated = (date, link) => h("li", {}, [h("time", { datetime: date, text: day(date) }), link]);
@@ -111,16 +112,16 @@ function linkedBlock(row, name) {
   ]);
 }
 
-const LINKED_NAMES = { article: "이 조와 이어진 내용", annex: "이 부속서와 이어진 내용" };
+const LINKED_NAMES = { article: "이 조문의 관련 자료", annex: "이 부속서의 관련 자료" };
 
 // 법령의 수식은 원문에 그림으로 실려 있어 받아 둔 글에는 번호만 남는다. 그런 조각의 머리에 원문에서 보라고 알린다.
 function formulaNote(part, source) {
   if (!part.formulas) return null;
   const link = safeLink(source, "EUR-Lex의 원문");
-  if (link) link.append(icon("out", 13));
+  if (link) link.append(outMark());
   return h("p", { class: "law-cut-note" }, [
-    h("span", { text: `이 ${part.kind === "annex" ? "부속서" : "부분"}의 수식 ${count(part.formulas)}개는 원문에 그림으로 실려 있어, 여기에는 식의 번호((Equation 4) 같은 줄)만 보입니다. 식은 ` }),
-    link || h("span", { text: "EUR-Lex의 원문" }), h("span", { text: "에서 확인하세요." }),
+    h("span", { text: `이 ${part.kind === "annex" ? "부속서" : "부분"}의 수식 ${count(part.formulas)}개는 원문에 이미지로 포함되어 있어 수식 번호(예: (Equation 4))만 표시됩니다. 수식은 ` }),
+    link || h("span", { text: "EUR-Lex의 원문" }), h("span", { text: "에서 확인해 주세요." }),
   ]);
 }
 
@@ -140,10 +141,10 @@ function section(part, target, needles, piece, paged, source, linked, changed) {
   }
   return h("section", { class: "law-part", id: `p-${part.id}`, "data-here": here ? "" : null, "data-waiting": waiting ? "" : null }, [
     heading(part, paged, part.blocks.length > 0, changed),
-    waiting ? h("p", { class: "law-wait-note", text: `이 ${piece}의 국문 번역은 준비 중입니다. 원문만 보입니다.` }) : null,
-    some ? h("p", { class: "law-wait-note", text: `이 ${piece}의 일부 문단은 번역 준비 중입니다. 그 문단은 원문만 보입니다.` }) : null,
+    waiting ? h("p", { class: "law-wait-note", text: `이 ${piece}의 국문 번역은 준비 중이며, 현재 원문만 제공합니다.` }) : null,
+    some ? h("p", { class: "law-wait-note", text: `이 ${piece}의 일부 문단은 번역 준비 중으로, 원문만 표시됩니다.` }) : null,
     formulaNote(part, source), ...rows,
-    cutNote(part, source), linkedBlock(linked, LINKED_NAMES[part.kind] || "이 부분과 이어진 내용")]);
+    cutNote(part, source), linkedBlock(linked, LINKED_NAMES[part.kind] || "이 부분의 관련 자료")]);
 }
 
 function jump(event, id, href) {
@@ -174,7 +175,7 @@ function wireCite(body, act, said) {
     const part = act.parts.find((one) => one.id === partId);
     if (!part) return;
     const done = await copyText(at === undefined ? citePart(act, part, base) : citeBlock(act, part, Number(at), base));
-    said.textContent = done ? "인용할 글을 복사했습니다." : "복사하지 못했습니다.";
+    said.textContent = done ? "인용문을 복사했습니다." : "복사하지 못했습니다.";
     button.dataset.state = done ? "done" : "failed";
     const words = button.querySelector("span");
     if (words) words.textContent = done ? "복사했습니다" : "복사하지 못했습니다";
@@ -202,7 +203,7 @@ export async function render(main, arg) {
   const [actId, target = "", at = ""] = String(arg || "").split(".");
   const [act, acts, pdfs, refs] = await Promise.all([data.law(actId), data.laws(), data.pdfs(), data.refs()]);
   if (!act) {
-    fill(main, band("규정 원문", "", groupTabs("laws")), empty("이 문서의 원문을 찾지 못했습니다."), h("p", {}, h("a", { href: "#laws", text: "규정 원문의 목록으로" })));
+    fill(main, band("규정 원문", "", groupTabs("laws")), empty("이 문서의 원문을 찾지 못했습니다."), h("p", {}, h("a", { href: "#laws", text: "규정 원문 목록으로" })));
     return "규정 원문";
   }
   document.body.dataset.wide = "";
@@ -224,34 +225,34 @@ export async function render(main, arg) {
   const picker = h("select", { id: "law-pick", onchange: (event) => { location.hash = `#law-${event.target.value}`; } },
     PICK_GROUPS.map(([key, label]) => h("optgroup", { label }, acts.filter((other) => (other.group || "act") === key)
       .map((other) => h("option", { value: other.id, selected: other.id === act.id || null, text: other.name })))));
-  const changed = act.changes && act.changes.rows ? h("a", { href: `#changes-${act.id}`, text: `앞선 판과 달라진 곳 ${count(act.changes.rows)}곳 보기` }) : null;
+  const changed = act.changes && act.changes.rows ? h("a", { href: `#changes-${act.id}`, text: `이전 판과 비교(변경 ${count(act.changes.rows)}건)` }) : null;
   fill(main,
     band(act.name, about(act), groupTabs("laws")),
     h("div", { class: "law-bar" }, [
       h("p", { class: "crumbs" }, [h("a", { href: "#laws", text: "규정 원문" }), h("span", { text: "›" }), h("span", { text: act.name })]),
       h("div", { class: "law-tools" }, [
         h("label", { class: "field", for: "law-pick" }, [h("span", { text: "문서" }), picker]),
-        state === "none" ? null : h("div", { class: "field" }, [h("span", { text: "보는 방식" }), h("div", { class: "seg", role: "group", "aria-label": "보는 방식" }, buttons)]),
+        state === "none" ? null : h("div", { class: "field" }, [h("span", { text: "보기 방식" }), h("div", { class: "seg", role: "group", "aria-label": "보기 방식" }, buttons)]),
       ]),
     ]),
     h("div", { class: "law-note" }, [
       act.remark ? h("p", { class: "law-remark", text: act.remark }) : null,
       h("p", { text: note(act, state) }),
       h("p", { class: "law-note-links" }, [
-        pdfs[act.id] ? h("a", { href: `#pdf-${act.id}`, text: "원문과 번역을 PDF로 나란히 보기" }) : null,
+        pdfs[act.id] ? h("a", { href: `#pdf-${act.id}`, text: "PDF로 나란히 보기" }) : null,
         changed,
         safeLink(act.url, words.source),
         act.rule ? h("a", { href: `#rules-${act.rule}`, text: "이 규제의 진행 상황" }) : null,
-        h("a", { href: "#laws", text: "전체 규정에서 찾기" }),
+        h("a", { href: "#laws", text: "전체 규정 검색" }),
       ]),
-      linkedBlock(linkedTo(refs, act.id), "이 문서와 이어진 내용"),
-      h("p", { class: "law-cite-tip", text: `문단 오른쪽의 복사 표시나 ${words.piece} 머리의 ‘인용 복사’를 누르면 원문과 국문, 출처, 주소가 함께 복사됩니다.` }),
+      linkedBlock(linkedTo(refs, act.id), "이 문서의 관련 자료"),
+      h("p", { class: "law-cite-tip", text: `문단 오른쪽의 복사 아이콘이나 ${words.piece} 상단의 ‘인용 복사’를 선택하면 원문, 국문, 출처, 주소가 함께 복사됩니다.` }),
     ]),
     h("div", { class: "law-layout" }, [contents(act, words.toc), body]),
     said,
     h("p", { class: "law-source", text: words.credit }),
   );
-  for (const link of main.querySelectorAll(".law-note-links a[target]")) link.append(icon("out", 14));
+  for (const link of main.querySelectorAll(".law-note-links a[target]")) link.append(outMark(14));
   if (target) setTimeout(() => reach(target, at), 0);
   return act.name;
 }

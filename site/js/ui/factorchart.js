@@ -2,7 +2,7 @@
 // 값은 그림을 가리키지 않아도 아래 '표로 보기'에서 모두 볼 수 있다(그림 위의 풍선은 보조 수단이다).
 // 선의 색은 경로를 가르는 데만 쓰고, 글은 모두 글자색 이름을 쓴다. 범례는 선과 같은 모양의 짧은 줄로 보여 준다.
 import { fill, h, safeLink, table } from "./dom.js";
-import { icon } from "./icons.js";
+import { outMark } from "./outmark.js";
 import { s } from "./svg.js";
 
 const TICKS = [0, 25, 50, 75, 100];
@@ -46,7 +46,7 @@ function valueTable(paths, years) {
 function sources(paths) {
   return h("ul", { class: "chart-sources" }, paths.map((path) => {
     const link = safeLink(path.source.url, path.source.text);
-    if (link) link.append(icon("out", 13));
+    if (link) link.append(outMark());
     return h("li", {}, [h("strong", { text: path.name }), link]);
   }));
 }

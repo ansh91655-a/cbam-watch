@@ -5,7 +5,7 @@
 
 export const NOTICES = "notices";  // 주소에 쓰는 값: #news-notices
 export const NOTICE_NAME = "국내 공지·자료";
-export const NOTICE_ABOUT = "국내 기관의 게시판에 올라온 행사·교육 안내와 지원사업 공고, 자료입니다. 제목이 곧 내용이어서 요약 없이 제목과 원문 링크만 싣습니다.";
+export const NOTICE_ABOUT = "국내 기관이 게시한 행사·교육 안내, 지원사업 공고, 자료입니다. 요약 없이 제목과 원문 링크만 제공합니다.";
 
 export function isNotice(item) {
   return Boolean(item && item.brief && !item.withdrawn);

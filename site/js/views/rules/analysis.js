@@ -5,6 +5,7 @@
 import { h, moreHint, safeLink } from "../../ui/dom.js";
 import { koreanDate } from "../../ui/format.js";
 import { icon } from "../../ui/icons.js";
+import { outMark } from "../../ui/outmark.js";
 
 const FLASH_MS = 1800;
 
@@ -48,7 +49,7 @@ function sources(list) {
     h("h3", { id: "h-an-src", text: "근거 자료" }),
     h("ol", {}, list.map((source, index) => {
       const link = safeLink(source.url, source.text) || h("span", { text: source.text });
-      if (link.tagName === "A") link.append(icon("out", 13));
+      if (link.tagName === "A") link.append(outMark());
       return h("li", { "data-source": index + 1 }, [link, source.press ? h("span", { class: "tl-press", text: "언론 보도" }) : null]);
     })),
   ]);
@@ -86,13 +87,13 @@ export function analysis(rule) {
   let holder = null;
   const root = () => holder;
   holder = h("div", { class: "rule-analysis" }, [
-    book.stale ? h("p", { class: "an-stale" }, [icon("clock", 16), h("span", { text: "이 분석을 쓴 뒤에 이 규제의 단계나 연혁이 달라졌습니다. 가장 새로운 내용은 위의 '현재 상황'과 아래의 연혁에 있습니다." })]) : null,
-    moreHint(h("div", { class: "an-nav", role: "group", "aria-label": "분석의 절" }, book.sections.map((part) => h("button", {
+    book.stale ? h("p", { class: "an-stale" }, [icon("clock", 16), h("span", { text: "이 분석을 작성한 뒤 규제의 단계나 연혁이 변경되었습니다. 최신 내용은 위의 '현재 상황'과 아래의 연혁에서 확인해 주세요." })]) : null,
+    moreHint(h("div", { class: "an-nav", role: "group", "aria-label": "분석 항목" }, book.sections.map((part) => h("button", {
       type: "button", text: part.title, "data-to": part.key, onclick: () => goTo(holder.querySelector(`[data-part="${part.key}"] h3`), "start"),
     })))),
     ...book.sections.map((part) => section(part, numbers, root)),
     (book.sources || []).length ? sources(book.sources) : null,
-    h("p", { class: "an-foot", text: `${koreanDate(book.asOf)} 기준으로 쓴 분석입니다. 원문을 바탕으로 정리한 참고 자료이므로, 정확한 내용은 근거 자료의 원문에서 확인해 주세요.` }),
+    h("p", { class: "an-foot", text: `${koreanDate(book.asOf)} 기준으로 작성한 분석입니다. 원문을 바탕으로 정리한 참고 자료이므로, 정확한 내용은 근거 자료의 원문에서 확인해 주세요.` }),
   ]);
   follow(holder);
   return holder;

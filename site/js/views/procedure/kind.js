@@ -20,12 +20,12 @@ function laneFigure(book, kind) {
   ]);
 }
 
-// 이 절차를 따르는 규제와 그 규제가 지금 서 있는 단계
+// 이 절차가 적용되는 규제와 그 규제가 지금 서 있는 단계
 function followers(kind, rules) {
   const mine = rules.filter((rule) => rule.progress && rule.progress.kind === kind.key);
   if (!mine.length) return null;
   return h("div", { class: "kind-rules" }, [
-    h("strong", { text: "이 절차를 따르는 규제" }),
+    h("strong", { text: "이 절차가 적용되는 규제" }),
     h("ul", {}, mine.map((rule) => {
       const where = current(kind, rule);
       return h("li", { "data-tone": rule.tone || "progress" }, [
@@ -44,7 +44,7 @@ function stepRow(book, kind, step, index, before) {
     h("div", { class: "ps-body" }, [
       h("div", { class: "ps-head" }, [
         h("strong", { class: "ps-name", text: step.name }),
-        step.optional ? h("span", { class: "ps-optional", text: "절차에 따라 없을 수 있음" }) : null,
+        step.optional ? h("span", { class: "ps-optional", text: "경우에 따라 생략" }) : null,
         whoChips(book, step),
       ]),
       h("p", { class: "ps-text", text: step.text }),
@@ -70,9 +70,9 @@ function panel(book, kind, rules) {
 export function kinds(book, picked, rules) {
   const kind = kindOf(book, picked) || book.kinds[0];
   return h("section", { class: "stack proc-sec", id: "pr-kinds", tabindex: "-1", "aria-labelledby": "h-pr-kinds" }, [
-    h("div", { class: "sec-head" }, [h("h2", { id: "h-pr-kinds", text: "절차: 어떤 차례로 만들어지는지" }), h("span", { class: "count", text: `${book.kinds.length}가지` })]),
-    h("p", { class: "sec-lead", text: "절차를 고르면 단계마다 누가 무엇을 하는지와 근거를 볼 수 있습니다." }),
-    h("nav", { class: "kind-tabs", "aria-label": "절차 고르기" }, book.kinds.map((one) =>
+    h("div", { class: "sec-head" }, [h("h2", { id: "h-pr-kinds", text: "절차별 단계" }), h("span", { class: "count", text: `${book.kinds.length}가지` })]),
+    h("p", { class: "sec-lead", text: "절차를 선택하면 단계별 담당 기관과 내용, 근거를 확인할 수 있습니다." }),
+    h("nav", { class: "kind-tabs", "aria-label": "절차 선택" }, book.kinds.map((one) =>
       h("a", { href: `#procedure-${one.key}`, "aria-current": one.key === kind.key ? "true" : null, text: one.name }))),
     panel(book, kind, rules),
   ]);

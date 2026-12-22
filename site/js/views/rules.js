@@ -11,6 +11,7 @@ import { empty, fill, h, safeLink, table, unsplit } from "../ui/dom.js";
 import { countdown, day, koreanDate, today } from "../ui/format.js";
 import { gloss } from "../ui/gloss.js";
 import { icon } from "../ui/icons.js";
+import { outMark } from "../ui/outmark.js";
 import { changes, periodOf, RECENT, sidePeriod } from "../rules/changes.js";
 import { findPanel } from "../ui/lawfind.js";
 import { stackable } from "../ui/stack.js";
@@ -33,7 +34,7 @@ function nextLine(rule) {
   const when = rule.nextDate ? h("time", { datetime: rule.nextDate, text: `${koreanDate(rule.nextDate)}, ${countdown(rule.nextDate)}` }) : null;
   const from = rule.nextDate && rule.nextSource ? safeLink(rule.nextSource.url, rule.nextSource.text) : null;
   return h("p", { class: "rule-next" }, [h("strong", { text: "다음 단계" }), h("span", { text: rule.next }), when,
-    from ? h("span", { class: "rule-next-from" }, [h("span", { text: "날짜의 출처 " }), from]) : null]);
+    from ? h("span", { class: "rule-next-from" }, [h("span", { text: "날짜 출처 " }), from]) : null]);
 }
 
 // book: 입법 절차의 자료(카드에 따르는 절차와 지금 서 있는 세부 단계를 한 줄로 적는다)
@@ -48,7 +49,7 @@ function ruleCard(rule, book) {
     h("p", { class: "rule-status", text: rule.status }),
     nextLine(rule),
     h("p", { class: "rule-foot" }, [
-      last ? h("span", { class: "count", text: `최근 ${day(last.date) || last.date}` }) : null,
+      last ? h("span", { class: "count", text: `최근 변경 ${day(last.date) || last.date}` }) : null,
       h("a", { href: `#rules-${rule.id}`, text: "연혁과 원문 보기" }),
     ]),
   ]);
@@ -57,7 +58,7 @@ function ruleCard(rule, book) {
 function timeline(rule) {
   return h("ol", { class: "tl" }, [...rule.timeline].reverse().map((event) => {
     const source = safeLink(event.link, event.source);
-    if (source) source.append(icon("out", 14));
+    if (source) source.append(outMark(14));
     return h("li", { "data-press": event.press ? "true" : null }, [
       h("time", { datetime: event.date, text: koreanDate(event.date) || event.date }),
       h("p", { text: event.text }),
@@ -81,21 +82,21 @@ function positions(rule) {
   wrap.classList.add("pos-table");
   const sources = h("ul", { class: "pos-sources" }, book.parties.map((party) => {
     const link = safeLink(party.link, party.source);
-    if (link) link.append(icon("out", 13));
+    if (link) link.append(outMark());
     return h("li", {}, [h("strong", { text: party.name }), h("time", { datetime: party.date, text: day(party.date) }), link]);
   }));
-  // 표를 만들 때 함께 대조한 문서(예: 기관 간 협상용 대조 문서)
+  // 표를 만들 때 함께 참고한 문서(예: 기관 간 협상용 대조 문서)
   for (const extra of book.also || []) {
     const link = safeLink(extra.link, extra.text);
     if (!link) continue;
-    link.append(icon("out", 13));
-    sources.append(h("li", {}, [h("strong", { text: "함께 대조한 문서" }), extra.date ? h("time", { datetime: extra.date, text: day(extra.date) }) : null, link]));
+    link.append(outMark());
+    sources.append(h("li", {}, [h("strong", { text: "함께 참고한 문서" }), extra.date ? h("time", { datetime: extra.date, text: day(extra.date) }) : null, link]));
   }
   // 규제가 채택 단계에 들어가면 이 표는 지난 이야기가 된다. 그때는 협상 전의 기록이라고 스스로 밝힌다.
   const past = adopted(rule);
   return h("section", { class: "stack pos-wide", "aria-labelledby": "h-pos" }, [
-    h("div", { class: "sec-head" }, [h("h2", { id: "h-pos", text: past ? "기관별 입장 비교(협상 전의 기록)" : "기관별 입장 비교" }), h("span", { class: "count", text: `${day(book.asOf)} 기준` })]),
-    past ? h("p", { class: "pos-past", text: `이 규제는 지금 '${rule.stage}' 단계입니다. 아래 표는 협상 전에 각 기관이 낸 안을 기록으로 남긴 것이며, 최종 법령의 내용과 다를 수 있습니다.` }) : null,
+    h("div", { class: "sec-head" }, [h("h2", { id: "h-pos", text: past ? "기관별 입장 비교(협상 전 기록)" : "기관별 입장 비교" }), h("span", { class: "count", text: `${day(book.asOf)} 기준` })]),
+    past ? h("p", { class: "pos-past", text: `이 규제는 현재 '${rule.stage}' 단계입니다. 아래 표는 협상 전 각 기관의 안을 기록한 것으로, 최종 법령의 내용과 다를 수 있습니다.` }) : null,
     wrap,
     sources,
     h("p", { class: "pos-note", text: book.note }),
@@ -109,12 +110,12 @@ function aside(rule, acts, read) {
   return h("aside", { class: "rule-aside", "aria-label": "규정 원문과 해설서" }, [
     own.length ? h("div", { class: "law-open" }, [
       h("strong", { text: "원문과 국문 번역" }),
-      h("p", { text: "조문마다 원문과 번역을 나란히 봅니다." }),
+      h("p", { text: "조문별로 원문과 번역을 나란히 볼 수 있습니다." }),
       ...own.map((act) => h("a", { href: `#law-${act.id}` }, [h("span", { text: act.name }), icon("next", 15)])),
     ]) : null,
     read.length ? h("div", { class: "law-open" }, [
-      h("strong", { text: "해설서에서 읽기" }),
-      h("p", { text: "이 규제가 다루는 내용을 제도의 차례에 맞춰 풀어 쓴 절입니다." }),
+      h("strong", { text: "해설서에서 보기" }),
+      h("p", { text: "이 규제의 내용을 설명한 해설서 항목입니다." }),
       ...read.map((one) => h("a", { href: one.href }, [h("span", { text: one.title }), icon("next", 15)])),
     ]) : null,
     findPanel({ examples: ["인증서 제출 기한", "내재배출량 검증", "기본값"] }),
@@ -125,7 +126,7 @@ function detail(main, rule, group, items, drawing, acts, read, book) {
   const related = (rule.relatedItems || []).map((id) => items.find((item) => item.id === id)).filter(Boolean);
   const links = (rule.links || []).map((link) => {
     const node = safeLink(link.url, link.text);
-    if (node) node.append(icon("out", 14));
+    if (node) node.append(outMark(14));
     return node ? h("li", {}, node) : null;
   });
   fill(main,
@@ -149,12 +150,12 @@ function detail(main, rule, group, items, drawing, acts, read, book) {
       tool(rule),  // 이 규제의 값으로 계산해 보는 도구(있는 규제만)
       positions(rule),
       h("section", { class: "stack", "aria-labelledby": "h-tl" }, [
-        h("div", { class: "sec-head" }, [h("h2", { id: "h-tl", text: "연혁" }), h("span", { class: "count", text: `${rule.timeline.length}건, 새 일부터` })]),
+        h("div", { class: "sec-head" }, [h("h2", { id: "h-tl", text: "연혁" }), h("span", { class: "count", text: `${rule.timeline.length}건, 최신순` })]),
         timeline(rule),
       ]),
-      links.some(Boolean) ? h("section", { class: "stack", "aria-labelledby": "h-links" }, [h("h2", { id: "h-links", text: "원문과 공식 화면" }), h("ul", { class: "rule-links" }, links)]) : null,
+      links.some(Boolean) ? h("section", { class: "stack", "aria-labelledby": "h-links" }, [h("h2", { id: "h-links", text: "원문과 공식 페이지" }), h("ul", { class: "rule-links" }, links)]) : null,
       related.length ? h("section", { class: "stack", "aria-labelledby": "h-rel" }, [
-        h("div", { class: "sec-head" }, [h("h2", { id: "h-rel", text: "관련 소식" }), h("a", { href: "#news", text: "소식 전체" })]),
+        h("div", { class: "sec-head" }, [h("h2", { id: "h-rel", text: "관련 소식" }), h("a", { href: "#news", text: "소식 모두 보기" })]),
         ...related.map(card),
       ]) : null,
     ]), aside(rule, acts, read)]),
@@ -169,7 +170,7 @@ export async function render(main, arg) {
   const rules = body.regulations || [];
   const groups = (body.groups || []).filter((group) => rules.some((rule) => rule.group === group.code));
   if (!rules.length) {
-    fill(main, band("규제", "규제마다 지금 어느 단계에 있는지 보여 줍니다.", groupTabs("rules")), empty("규제 자료를 읽지 못했습니다. 잠시 뒤에 다시 열어 주세요."));
+    fill(main, band("규제", "규제별 현재 단계를 정리했습니다.", groupTabs("rules")), empty("규제 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."));
     return;
   }
   const one = rules.find((rule) => rule.id === arg);
@@ -182,10 +183,10 @@ export async function render(main, arg) {
   const recent = changes(rules, today(), sideDays).length;   // 거기에 적는 건수
   if (days) {
     fill(main,
-      band("규제: 최근 변화", `규제 ${rules.length}건의 연혁에서 최근 ${days}일 동안 달라진 것만 날짜순으로 모았습니다.`, groupTabs("rules")),
+      band("규제: 최근 변경 사항", `규제 ${rules.length}건의 연혁 중 최근 ${days}일의 변경 사항을 날짜순으로 정리했습니다.`, groupTabs("rules")),
       h("div", { class: "with-side" }, [h("aside", { class: "side" }, sideNav(rules, groups, RECENT, recent, sideDays)), h("div", { class: "stack-l" }, recentPage(rules, days))]),
     );
-    return "규제: 최근 변화";
+    return "규제: 최근 변경 사항";
   }
   const picked = groups.some((group) => group.code === arg) ? arg : "";
   const shown = groups.filter((group) => !picked || group.code === picked);
@@ -193,7 +194,7 @@ export async function render(main, arg) {
   const upcoming = rules.filter((rule) => rule.nextDate && rule.nextDate >= today())
     .sort((a, b) => a.nextDate.localeCompare(b.nextDate)).slice(0, 4);
   const soon = !picked && upcoming.length ? h("section", { class: "rule-soon", "aria-labelledby": "h-soon" }, [
-    h("h2", { id: "h-soon", text: "곧 움직일 규제" }),
+    h("h2", { id: "h-soon", text: "다가오는 규제 일정" }),
     h("ul", {}, upcoming.map((rule) => h("li", {}, [
       h("time", { datetime: rule.nextDate, text: koreanDate(rule.nextDate) }),
       h("a", { href: `#rules-${rule.id}` }, unsplit(rule.name)),
@@ -201,7 +202,7 @@ export async function render(main, arg) {
     ]))),
   ]) : null;
   fill(main,
-    band(picked ? `규제: ${shown[0].name}` : "규제", picked ? shown[0].about : `규제마다 지금 어느 단계에 있는지, 다음에 무엇이 남았는지 정리했습니다. ${koreanDate(body.asOf)} 기준입니다.`, groupTabs("rules")),
+    band(picked ? `규제: ${shown[0].name}` : "규제", picked ? shown[0].about : `규제별 현재 단계와 다음 절차를 정리했습니다. ${koreanDate(body.asOf)} 기준입니다.`, groupTabs("rules")),
     h("div", { class: "with-side" }, [
       h("aside", { class: "side" }, side),
       h("div", { class: "stack-l" }, [
@@ -212,8 +213,8 @@ export async function render(main, arg) {
           h("div", { class: "rule-grid" }, rules.filter((rule) => rule.group === group.code).map((rule) => ruleCard(rule, book))),
         ])),
         h("p", { class: "rule-note" }, [
-          h("span", { text: "연혁의 각 줄에는 원문 링크를 달았습니다. 공식 발표 없이 언론 보도로만 알려진 일은 '언론 보도'로 표시했습니다. 최종 판단은 원문으로 해 주세요. " }),
-          h("a", { href: "#procedure", text: "단계의 뜻과 기관의 역할은 입법 절차 화면에서 볼 수 있습니다." }),
+          h("span", { text: "연혁에는 항목별로 원문 링크를 제공합니다. 공식 발표 없이 언론 보도로만 확인된 내용은 '언론 보도'로 표시했습니다. 정확한 내용은 원문에서 확인해 주세요. " }),
+          h("a", { href: "#procedure", text: "단계의 의미와 기관의 역할은 입법 절차에서 확인할 수 있습니다." }),
         ]),
       ]),
     ]),

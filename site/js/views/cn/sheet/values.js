@@ -17,7 +17,7 @@ function defaultBlock(book, good, pair) {
   return h("div", { class: "sheet-default" }, [
     h("p", { class: "sheet-rowhead" }, [
       h("span", { class: "cn-code", text: spaced(String(pair.row.shown).replace(/\s/g, "")) }), h("span", { class: "sheet-origin", text: ORIGIN[pair.row.origin] || pair.row.origin }),
-      route ? h("span", { class: "sheet-origin", text: `생산경로 표시 (${pair.route}) ${route}` }) : null,
+      route ? h("span", { class: "sheet-origin", text: `생산경로 (${pair.route}) ${route}` }) : null,
     ]),
     h("p", { class: "sheet-rowtext", lang: "en", text: pair.row.text }),
     h("dl", { class: "sheet-cells" }, [cell("직접배출량", pair.row.direct), cell("간접배출량", pair.row.indirect), cell("총배출량", pair.row.total, true)]),
@@ -36,7 +36,7 @@ function benchmarkTable(book, good, used) {
     : ["생산경로", { text: "기본 벤치마크(B열)", num: true }, { text: "공정 벤치마크(A열)", num: true }];
   const cells = (values) => (split ? values : values.slice(0, 1)).map(num);
   return table(head, rows.map((row) => h("tr", {}, [
-    h("th", { scope: "row" }, [h("span", { text: row.route ? `(${row.route}) ${row.name}` : "경로를 가르지 않음" }), used.includes(row.route) && rows.length > 1 ? pill("기본값 신고에 쓰는 값", "ok") : null]),
+    h("th", { scope: "row" }, [h("span", { text: row.route ? `(${row.route}) ${row.name}` : "생산경로 구분 없음" }), used.includes(row.route) && rows.length > 1 ? pill("기본값 신고 적용값", "ok") : null]),
     ...cells(row.b), ...cells(row.a),
   ])), "CBAM 벤치마크");
 }
@@ -48,8 +48,8 @@ export function valuesSection(book, good, now) {
   // 세부 품목이 여럿이면 줄마다 쓰는 경로가 다르므로 표에 표시하지 않는다(줄마다 생산경로 표시를 적어 두었다)
   const used = now && good.defaults.length === 1 ? [now.route, now.routeAlt].filter(Boolean) : [];
   const usedNote = used.length > 1
-    ? "기본값으로 신고할 때에는 표시한 두 생산경로의 B열 값 가운데 큰 값을 씁니다."
-    : "기본값으로 신고할 때에는 B열에서 기본값 표의 줄에 적힌 생산경로의 값을 씁니다.";
+    ? "기본값으로 신고할 때는 표시된 두 생산경로의 B열 값 중 큰 값을 적용합니다."
+    : "기본값으로 신고할 때는 기본값 표에 표시된 생산경로의 B열 값을 적용합니다.";
   return h("section", { class: "sheet-sec sheet-values", "aria-labelledby": "h-sheet-values" }, [
     h("h3", { id: "h-sheet-values", text: "기본값과 CBAM 벤치마크" }),
     h("p", { class: "sheet-name", lang: "en", text: good.text }),
@@ -58,15 +58,15 @@ export function valuesSection(book, good, now) {
         h("p", { class: "sheet-label" }, [h("span", { text: "내재배출량의 기본값" }), h("small", { text: "제품 1톤당 tCO2e" })]),
         ...good.defaults.map((pair) => defaultBlock(book, good, pair)),
         h("p", { class: "count", text: [
-          origins.includes("other") ? "대한민국의 기본값이 없는 줄은 법령이 정한 대로 '그 밖의 나라와 영역'의 값입니다." : "법령이 대한민국에 정한 기본값입니다.",
-          "기본값으로 신고할 때에는 총배출량에 그해의 마크업을 더한 값을 씁니다.",
-          directOnly ? "이 품목은 직접배출량만 넣으므로 간접배출량의 값이 없습니다." : "",
+          origins.includes("other") ? "대한민국 기본값이 없는 항목은 법령에 따라 '그 밖의 나라와 영역'의 값을 적용합니다." : "법령이 정한 대한민국 기본값입니다.",
+          "기본값으로 신고할 때는 총배출량에 해당 연도의 마크업을 더한 값을 적용합니다.",
+          directOnly ? "이 품목은 직접배출량만 산정하므로 간접배출량 값이 없습니다." : "",
         ].filter(Boolean).join(" ") }),
       ]),
       h("div", { class: "sheet-block" }, [
         h("p", { class: "sheet-label" }, [h("span", { text: "CBAM 벤치마크" }), h("small", { text: "제품 1톤당 tCO2e" })]),
         benchmarkTable(book, good, used),
-        h("p", { class: "count", text: `${usedNote} A열은 실제 배출량으로 신고할 때 그 제품을 만드는 공정의 벤치마크이며, 전구물질에 내재된 무상할당을 따로 더합니다.` }),
+        h("p", { class: "count", text: `${usedNote} A열은 실제배출량으로 신고할 때 적용하는 생산공정의 벤치마크이며, 전구물질에 내재된 무상할당을 별도로 더합니다.` }),
       ]),
     ]),
   ]);
@@ -77,8 +77,8 @@ export function valuesSection(book, good, now) {
 export function goodsSection(query, lines, total, year, priceText) {
   return h("section", { class: "sheet-sec sheet-list", "aria-labelledby": "h-sheet-values" }, [
     h("div", { class: "sheet-sec-head" }, [
-      h("h3", { id: "h-sheet-values", text: `${spaced(query)} 아래의 품목 ${total}개` }),
-      h("p", { class: "count", text: "8자리 코드를 누르면 그 품목의 값과 비용을 자세히 봅니다." }),
+      h("h3", { id: "h-sheet-values", text: `${spaced(query)} 하위 품목 ${total}개` }),
+      h("p", { class: "count", text: "8자리 코드를 선택하면 해당 품목의 상세 정보를 확인할 수 있습니다." }),
     ]),
     h("ul", { class: "sheet-goods" }, lines.slice(0, LIST_LIMIT).map((one) => h("li", {}, [
       h("a", { class: "cn-code", href: `#cn-${one.code}`, text: spaced(one.code) }),
@@ -89,7 +89,7 @@ export function goodsSection(query, lines, total, year, priceText) {
         priceText ? h("div", {}, [h("dt", { text: "비용" }), h("dd", { text: `${euros(one.costPerTonne)}유로` })]) : null,
       ]),
     ]))),
-    total > LIST_LIMIT ? h("p", { class: "count", text: `이 밖에 ${total - LIST_LIMIT}개가 더 있습니다. 코드를 더 길게 넣으면 좁혀집니다.` }) : null,
-    h("p", { class: "count", text: `${year}년 수입분을 기본값으로 신고할 때의 제품 1톤당 값입니다. 기본값은 총배출량(tCO2e)이고, 인증서는 마크업과 무상할당 조정을 반영한 수입니다.${priceText ? ` 비용에는 ${priceText}를 썼습니다.` : ""}` }),
+    total > LIST_LIMIT ? h("p", { class: "count", text: `이 밖에 ${total - LIST_LIMIT}개가 더 있습니다. 코드를 더 입력하면 범위가 좁혀집니다.` }) : null,
+    h("p", { class: "count", text: `${year}년 수입분을 기본값으로 신고할 때의 제품 1톤당 값입니다. 기본값은 총배출량(tCO2e)이며, 인증서는 마크업과 무상할당 조정을 반영한 수량입니다.${priceText ? ` 비용에는 ${priceText}를 적용했습니다.` : ""}` }),
   ]);
 }

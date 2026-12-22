@@ -7,13 +7,14 @@ import { band } from "../ui/band.js";
 import { empty, fill, h } from "../ui/dom.js";
 import { bytes, count } from "../ui/format.js";
 import { icon } from "../ui/icons.js";
+import { outMark } from "../ui/outmark.js";
 import { groupTabs } from "../ui/tabs.js";
 
-const MODES = [["both", "나란히"], ["en", "원문"], ["ko", "번역"]];
+const MODES = [["both", "원문·번역"], ["en", "원문"], ["ko", "번역"]];
 const ZOOMS = [0.75, 1, 1.25, 1.5, 2];
 const NARROW = "(max-width: 760px)";
-const NOTE = "번역 PDF는 이 사이트가 원문과 같은 자리에 번역을 앉혀 만든 비공식 자료입니다. 자리를 잡지 못한 일부 문단과 그림 안의 글자, 머리말·꼬리말, 가로로 놓인 쪽은 원문 그대로입니다.";
-const USE = "쪽의 글자는 끌어서 고르고 복사할 수 있습니다. 문서 전체에서 낱말을 찾으려면 도구 줄의 찾기 칸을 써 주세요.";
+const NOTE = "번역 PDF는 원문과 같은 위치에 번역문을 배치한 이 사이트의 비공식 자료입니다. 배치할 수 없는 일부 문단, 그림 속 글자, 머리말·꼬리말, 가로 방향의 쪽은 원문 그대로 표시됩니다.";
+const USE = "본문은 드래그해 복사할 수 있습니다. 문서 전체에서 검색하려면 도구 모음의 검색란을 이용해 주세요.";
 const TITLE = "PDF 나란히 보기";
 let open = null;  // 지금 열어 둔 것. 화면을 떠나면 닫는다
 
@@ -21,8 +22,8 @@ let open = null;  // 지금 열어 둔 것. 화면을 떠나면 닫는다
 function partNote(entry) {
   if (!entry.part) return null;
   const spans = entry.part.kept.map(([first, last]) => (first === last ? `${count(first)}` : `${count(first)}~${count(last)}`)).join(", ");
-  const what = entry.part.about ? `${entry.part.about}만 골라 ` : "";
-  return h("p", { text: `이 법령의 관보 PDF는 모두 ${count(entry.part.of)}쪽입니다. 나라별 기본값의 표가 대부분이어서 ${what}${count(entry.pages)}쪽을 실었습니다(관보의 ${spans}쪽). 나머지 쪽은 EUR-Lex의 원문 PDF에서 보실 수 있습니다.` });
+  const what = entry.part.about ? `${entry.part.about}만 선별해 ` : "";
+  return h("p", { text: `이 법령의 관보 PDF는 총 ${count(entry.part.of)}쪽입니다. 국가별 기본값 표가 대부분이어서 ${what}${count(entry.pages)}쪽을 수록했습니다(관보 ${spans}쪽). 나머지는 EUR-Lex 원문 PDF에서 확인할 수 있습니다.` });
 }
 
 function close() {
@@ -44,14 +45,14 @@ export async function render(main, arg) {
   const entry = docs[id];
   if (!act || !entry) {
     fill(main, band(TITLE, "", groupTabs("laws")), empty("이 문서의 PDF를 찾지 못했습니다."),
-      h("p", {}, h("a", act ? { href: `#law-${id}`, text: "이 문서를 글로 보기" } : { href: "#laws", text: "규정 원문의 목록으로" })));
+      h("p", {}, h("a", act ? { href: `#law-${id}`, text: "이 문서를 본문으로 보기" } : { href: "#laws", text: "규정 원문 목록으로" })));
     return TITLE;
   }
   document.body.dataset.wide = "";
   const state = { mode: window.matchMedia(NARROW).matches ? "ko" : "both", zoom: 1 };
   const failed = h("p", { class: "pdf-failed", role: "alert", hidden: "" });
   const pages = sheets(entry, state, (side) => {
-    failed.textContent = `${side === "en" ? "원문" : "번역"} PDF를 불러오지 못했습니다. 아래의 내려받기 링크로 파일을 열어 보실 수 있습니다.`;
+    failed.textContent = `${side === "en" ? "원문" : "번역"} PDF를 불러오지 못했습니다. 아래 링크에서 파일을 직접 열어 주세요.`;
     failed.hidden = false;
   });
   // 보는 방식과 크기는 이 틀에 적어 두고 꾸밈이 따라간다
@@ -89,13 +90,13 @@ export async function render(main, arg) {
   // 찾기는 지금 보이는 쪽(나란히면 원문과 번역 둘 다)에서 한다
   const find = findBar(pages, entry.pages, () => (state.mode === "both" ? ["en", "ko"] : [state.mode]), () => bar.getBoundingClientRect().bottom);
   const bar = h("div", { class: "pdf-bar" }, [
-    h("div", { class: "field" }, [h("span", { text: "보는 방식" }), h("div", { class: "seg", role: "group", "aria-label": "보는 방식" }, modes)]),
-    h("div", { class: "field" }, [h("span", { text: "크기" }), h("div", { class: "pdf-zooms" }, [
-      h("button", { type: "button", class: "btn", "aria-label": "작게", text: "−", onclick: () => zoom(-1) }), zoomText,
-      h("button", { type: "button", class: "btn", "aria-label": "크게", text: "+", onclick: () => zoom(1) })])]),
+    h("div", { class: "field" }, [h("span", { text: "보기 방식" }), h("div", { class: "seg", role: "group", "aria-label": "보기 방식" }, modes)]),
+    h("div", { class: "field" }, [h("span", { text: "배율" }), h("div", { class: "pdf-zooms" }, [
+      h("button", { type: "button", class: "btn", "aria-label": "축소", text: "−", onclick: () => zoom(-1) }), zoomText,
+      h("button", { type: "button", class: "btn", "aria-label": "확대", text: "+", onclick: () => zoom(1) })])]),
     h("label", { class: "field", for: "pdf-page" }, [h("span", { text: "쪽" }), h("span", { class: "pdf-pick" }, [pick, h("span", { text: `/ ${count(entry.pages)}` })])]),
     // 좁은 화면에서는 이 단추로 찾기 칸을 펼친다
-    h("button", { type: "button", class: "btn pdf-find-toggle", "aria-label": "문서 안에서 찾기", "aria-expanded": "false", onclick: (event) => {
+    h("button", { type: "button", class: "btn pdf-find-toggle", "aria-label": "문서 내 검색", "aria-expanded": "false", onclick: (event) => {
       const opened = bar.toggleAttribute("data-find");
       event.currentTarget.setAttribute("aria-expanded", String(opened));
       place();
@@ -112,7 +113,7 @@ export async function render(main, arg) {
       partNote(entry),
       h("p", { text: USE }),
       h("p", { class: "law-note-links" }, [
-        h("a", { href: `#law-${id}`, text: "글로 보기(문단마다 원문과 번역)" }),
+        h("a", { href: `#law-${id}`, text: "본문으로 보기(문단별 원문과 번역)" }),
         h("a", { href: address(entry.en), target: "_blank", rel: "noopener nofollow", text: `원문 PDF 열기(${bytes(entry.enBytes)})` }),
         h("a", { href: address(entry.ko), target: "_blank", rel: "noopener nofollow", text: `번역 PDF 열기(${bytes(entry.koBytes)})` }),
         entry.origin ? h("a", { href: entry.origin, target: "_blank", rel: "noopener nofollow", text: "EUR-Lex의 원문 PDF" }) : null,
@@ -120,7 +121,7 @@ export async function render(main, arg) {
     ]),
     bar, failed, frame,
   );
-  for (const link of main.querySelectorAll(".law-note-links a[target]")) link.append(icon("out", 14));
+  for (const link of main.querySelectorAll(".law-note-links a[target]")) link.append(outMark(14));
 
   let waiting = 0;
   const onScroll = () => {

@@ -7,7 +7,7 @@ import { target } from "../../ui/sitesearch.js";
 import { codeCard } from "./code.js";
 import { hitNode } from "./hits.js";
 
-export const NAMES = { terms: "용어집", book: "해설서", rules: "규제", news: "소식", dates: "일정", codes: "품목 코드", files: "원문 대장", laws: "규정 원문" };
+export const NAMES = { terms: "용어집", book: "해설서", rules: "규제", news: "소식", dates: "일정", codes: "품목 코드", files: "문서 자료실", laws: "규정 원문" };
 // 규정 원문 구역 안의 작은 제목
 const PART_NAMES = { laws: "문서", acts: "법령의 조문", guides: "가이던스와 안내 자료" };
 const PARTS = ["laws", "acts", "guides"];
@@ -16,7 +16,7 @@ const EXAMPLES = ["기본값", "검증기관 인정", "인증서 가격", "하�
 function head(title, total, shown, more) {
   return h("div", { class: "search-head" }, [
     h("h2", { text: title }),
-    h("span", { class: "count", text: `${count(total)}건${total > shown ? ` 가운데 ${count(shown)}건` : ""}` }),
+    h("span", { class: "count", text: `${count(total)}건${total > shown ? ` 중 ${count(shown)}건` : ""}` }),
     more || null,
   ]);
 }
@@ -47,7 +47,7 @@ export function lawSection(kept, limits, context, query, more) {
       lists.length > 1 ? h("h3", { class: "search-sub", text: PART_NAMES[kind] }) : null,
       list(kind, kept[kind].slice(0, limits[kind]), context),
     ]),
-    more ? null : h("p", { class: "search-more" }, h("a", { href: `#laws-${encodeURIComponent(query)}` }, [h("span", { text: "규정 원문 화면에서 이 말로 찾기" }), icon("next", 14)])),
+    more ? null : h("p", { class: "search-more" }, h("a", { href: `#laws-${encodeURIComponent(query)}` }, [h("span", { text: "규정 원문에서 검색" }), icon("next", 14)])),
   ]);
 }
 
@@ -64,7 +64,7 @@ export function shortcuts(pages) {
 
 // 찾을 말의 예. 누르면 그 말로 찾는다.
 export function examples() {
-  return h("p", { class: "find-examples" }, [h("span", { class: "search-eg", text: "이렇게 찾아보세요" }),
+  return h("p", { class: "find-examples" }, [h("span", { class: "search-eg", text: "추천 검색어" }),
     ...EXAMPLES.map((text) => h("a", { class: "chip", href: target(text), text }))]);
 }
 

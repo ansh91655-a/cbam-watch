@@ -17,7 +17,7 @@ export async function render(main, arg) {
   const book = await data.handbook();
   const [chapterId, sectionId = ""] = String(arg || "").split(".");
   if (!book.chapters.length) {
-    fill(main, band(TITLE, "", groupTabs("handbook")), empty("해설서를 불러오지 못했습니다. 잠시 뒤에 다시 열어 주세요."));
+    fill(main, band(TITLE, "", groupTabs("handbook")), empty("해설서를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."));
     return TITLE;
   }
   if (chapterId === WHOLE) {

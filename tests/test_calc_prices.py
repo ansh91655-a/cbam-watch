@@ -104,15 +104,15 @@ class PricePickingTest(unittest.TestCase):
 
     def test_the_hint_says_which_price_applies_and_which_one_was_put_in(self):
         hints = self.got["hints"]
-        self.assertEqual(hints["quarter"], "2026년 수입분에는 수입한 분기의 가격이 적용됩니다. 2026년 3분기 가격 82.32유로를 넣었습니다.")
+        self.assertEqual(hints["quarter"], "2026년 수입분에는 수입한 분기의 가격이 적용됩니다. 2026년 3분기 가격 82.32유로를 적용했습니다.")
         self.assertIn("2026년 4분기 가격은 2027년 1월 4일", hints["unpublished"])
-        self.assertIn("가격을 직접 넣어 주세요", hints["unpublished"])
-        self.assertIn("직접 넣은 값", hints["customQuarter"])
-        self.assertIn("인증서를 사는 때의 주간 가격이 적용됩니다", hints["nextYear"])
+        self.assertIn("가격을 직접 입력해 주세요", hints["unpublished"])
+        self.assertIn("직접 입력한 값", hints["customQuarter"])
+        self.assertIn("인증서 구매 시점의 주간 가격이 적용됩니다", hints["nextYear"])
         self.assertIn("가장 최근에 게시된 2026년 3분기 가격 82.32유로", hints["nextYear"])
         self.assertIn("2027년 2주(1월 11일~1월 17일) 가격 81.50유로", hints["weekly"])
-        self.assertIn("직접 넣은 값", hints["customWeekly"])
-        self.assertIn("가격을 직접 넣어 주세요", hints["nothing"])
+        self.assertIn("직접 입력한 값", hints["customWeekly"])
+        self.assertIn("가격을 직접 입력해 주세요", hints["nothing"])
 
 
 if __name__ == "__main__":

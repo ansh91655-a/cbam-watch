@@ -88,10 +88,10 @@
 .chipicon { transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1); }
 .tile:hover .chipicon, .side-nav a:hover .chipicon, .step:hover .chipicon { transform: scale(1.08) rotate(-4deg); }
 .date-box { transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1); }
-.date-list li:hover .date-box { transform: scale(1.06); }
+.date-list > li:hover .date-box { transform: scale(1.06); }
 /* 바깥으로 나가는 링크의 화살표가 나가는 쪽으로 조금 움직인다 */
-a[target="_blank"] > svg.icon { transition: transform 0.18s; }
-a[target="_blank"]:hover > svg.icon { transform: translate(2px, -2px); }
+a[target="_blank"] > svg.icon, .out-mark > svg.icon { transition: transform 0.18s; }
+a[target="_blank"]:hover > svg.icon, a[target="_blank"]:hover > .out-mark > svg.icon { transform: translate(2px, -2px); }
 
 /* 주 메뉴의 밑줄: 메뉴 사이를 미끄러져 옮겨 간다(js/ui/navink.js) */
 .site-nav { position: relative; }

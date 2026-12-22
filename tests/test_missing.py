@@ -78,7 +78,7 @@ class PageTest(unittest.TestCase):
 
     def test_it_is_not_indexed_and_says_what_it_is(self):
         self.assertIn('<meta name="robots" content="noindex, nofollow">', self.page)
-        self.assertIn("<h1>찾는 주소가 없습니다</h1>", self.page)
+        self.assertIn("<h1>페이지를 찾을 수 없습니다</h1>", self.page)
         self.assertIn("비공식 사이트", self.page)
 
     def test_every_link_goes_to_a_screen_of_this_site(self):

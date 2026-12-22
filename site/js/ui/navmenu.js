@@ -26,7 +26,7 @@ export function menuLists(site, topics) {
       ...(menu.notices ? [{ href: `#news-${NOTICES}`, name: NOTICE_NAME, icon: "sources" }] : [])] },
     rules: { items: [{ href: "#rules", name: "전체 규제", icon: "law" },
       ...(menu.rules || []).map((group) => ({ href: `#rules-${group.code}`, name: group.name, icon: group.icon || "legis" })),
-      { href: ruleChanges(), name: "최근 변화", icon: "clock" }] },   // 연혁을 합쳐 최근에 달라진 것만 보는 화면
+      { href: ruleChanges(), name: "최근 변경 사항", icon: "clock" }] },   // 연혁을 합쳐 최근에 달라진 것만 보는 화면
     calendar: { items: (menu.years || []).map((year) => ({ href: `#calendar-${year}`, name: `${year}년 일정`, icon: "calendar" })) },
   };
   for (const group of GROUPS) {
@@ -39,7 +39,7 @@ export function menuLists(site, topics) {
 }
 
 function panel(key, name, list) {
-  return h("div", { class: "nav-drop", id: `nav-drop-${key}`, role: "group", "aria-label": `${name} 목록` },
+  return h("div", { class: "nav-drop", id: `nav-drop-${key}`, role: "group", "aria-label": `${name} 하위 메뉴` },
     h("ul", { class: "nav-list", "data-cols": list.cols || null, style: list.cols ? `--rows:${Math.ceil(list.items.length / list.cols)}` : null }, list.items.map((item) => h("li", {},
       h("a", { href: item.href, "data-topic": item.topic || null }, [
         h("span", { class: "chipicon" }, icon(item.icon || "etc", 16)),

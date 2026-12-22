@@ -1,10 +1,10 @@
 // 계산 근거와 가정. 글은 자료(data/calc.json)에서 오고, 글마다 근거가 된 법령의 원문을 가리킨다.
 import { h, safeLink } from "../../ui/dom.js";
-import { icon } from "../../ui/icons.js";
+import { outMark } from "../../ui/outmark.js";
 
 export function sourceLink(source) {
   const link = safeLink(source.url, source.text);
-  if (link) link.append(icon("out", 13));
+  if (link) link.append(outMark());
   return link || h("span", { text: source.text });
 }
 
@@ -15,11 +15,11 @@ export function notes(book, factorBook) {
     h("ul", {}, [
       ...book.notes.map((note) => h("li", {}, [h("span", { text: note.text }), ...note.sources.map(sourceLink)])),
       h("li", {}, [
-        h("span", { text: "CBAM 계수는 현행 지침의 값과 개정안의 값을 골라 볼 수 있습니다. 개정안은 심의 중이어서 바뀔 수 있습니다." }),
+        h("span", { text: "CBAM 계수는 현행 지침과 개정안 중에서 선택할 수 있습니다. 개정안은 심의 중이므로 변경될 수 있습니다." }),
         ...factorBook.paths.map((path) => sourceLink(path.source)),
-        h("a", { href: "#rules-ets-review", text: "두 값을 견준 그림 보기" }),
+        h("a", { href: "#rules-ets-review", text: "두 값 비교 그래프 보기" }),
       ]),
     ]),
-    h("p", { class: "count", text: `자료 기준일 ${book.asOf}. 품목 ${book.goods.length}개의 CBAM 벤치마크와 기본값을 법령의 표에서 옮겼고, 품목 이름은 법령의 영문 그대로입니다.` }),
+    h("p", { class: "count", text: `자료 기준일 ${book.asOf}. 품목 ${book.goods.length}개의 CBAM 벤치마크와 기본값은 법령의 표를 따르며, 품목명은 법령의 영문 표기를 그대로 사용합니다.` }),
   ]);
 }

@@ -8,7 +8,7 @@ import { waitLabel } from "../../laws/ready.js";
 import { remember } from "../../laws/recent.js";
 import { h, safeLink } from "../../ui/dom.js";
 import { count, koreanDate } from "../../ui/format.js";
-import { icon } from "../../ui/icons.js";
+import { outMark } from "../../ui/outmark.js";
 import { hasPage } from "../../ui/itemlink.js";
 import { eventId } from "../../ui/monthgrid.js";
 import { topicName, topicOf } from "../../ui/topics.js";
@@ -50,7 +50,7 @@ function newsHit(hit, { needles }) {
   // 제목이 곧 내용인 한 줄 소식은 원문으로 바로 간다(바깥으로 나간다는 표시를 붙인다)
   const link = safeLink(item.link, "", { class: "search-hit" });
   if (!link) return h("div", { class: "search-hit" }, children);
-  children[1].append(icon("out", 14), h("span", { class: "sr", text: " (원문이 새 창에서 열립니다)" }));
+  children[1].append(outMark(14), h("span", { class: "sr", text: " (원문이 새 창에서 열립니다)" }));
   link.append(...children.filter(Boolean));
   return link;
 }
@@ -69,7 +69,7 @@ function termHit(hit, { needles }) {
   return inside(`#terms-${encodeURIComponent(term.en || term.ko)}`, [
     facts([term.category]),
     name([...marked(term.ko, needles), h("span", { class: "hit-alt", lang: "en" }, marked([term.en, term.abbr ? `(${term.abbr})` : ""].filter(Boolean).join(" "), needles))]),
-    text([term.alt ? `달리 쓰는 표기: ${term.alt}.` : "", term.note || ""].filter(Boolean).join(" "), needles),
+    text([term.alt ? `다른 표기: ${term.alt}.` : "", term.note || ""].filter(Boolean).join(" "), needles),
   ]);
 }
 

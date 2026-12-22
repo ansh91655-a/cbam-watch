@@ -11,7 +11,7 @@ from tools.check import term_check
 from tools.common.jsonio import read_json, today, write_json
 from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
-from tools.publish import calc, crossrefs, derive, duties, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, regulations, rule_steps, sectors, source_names, thumbs
+from tools.publish import calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, regulations, rule_steps, sectors, source_names, thumbs
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
 LIST_KEY = {"items": "items", "events": "events", "digests": "digests", "terms": "terms", "topics": "topics", "prices": "prices"}
@@ -71,6 +71,11 @@ def main(argv):
         kept = [event for event in bodies["events"]["events"] if not duties.superseded(event, duty_book)]
         bodies["events"] = {**bodies["events"], "events": sorted(kept + duties.events(duty_book), key=lambda row: (str(row.get("date", "")), str(row.get("title", ""))))}
         write_json(data_out / "duties.json", duties.public(duty_book))
+    # 여러 소식이 알린 같은 일은 하나로 묶는다(출처는 모두 남는다)
+    merged, folded = event_merge.merge(bodies["events"]["events"])
+    bodies["events"] = {**bodies["events"], "events": merged}
+    if folded:
+        print(f"일정: 같은 일을 적은 {folded}건을 묶음")
     counts["events"] = len(bodies["events"]["events"])
     # 미리보기 그림이 있는 소식에는 그림의 주소를 붙인다
     bodies["items"] = {**bodies["items"], "items": thumbs.attach(bodies["items"]["items"])}

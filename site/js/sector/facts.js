@@ -19,7 +19,7 @@ export function scopeText(goods) {
   if (!direct && !both) return "";
   if (!both) return "직접배출만(부속서 II)";
   if (!direct) return "직접배출과 간접배출";
-  return `직접배출만 ${direct}줄, 직접배출과 간접배출 ${both}줄`;
+  return `직접배출만 ${direct}개, 직접배출과 간접배출 ${both}개`;
 }
 
 // 기본값에 더하는 마크업: { 2026: 10, 2027: 20, 2028: 30 } → "2026년 10%, 2027년 20%, 2028년부터 30%"
@@ -38,6 +38,6 @@ export function upcoming(duties, todayIso, size = 3, scheme = "") {
 // 개정안이 더하려는 품목을 알리는 말. 더하려는 것이 없으면 빈 글.
 export function proposedText(name, proposed) {
   if (!proposed) return "";
-  const parts = [proposed.own ? `${name} 품목 ${proposed.own}줄` : "", proposed.combined ? `복합 금속 제품 ${proposed.combined}줄` : ""].filter(Boolean);
-  return parts.length ? `${parts.join("과 ")}을 더하려는 개정안이 심의 중입니다. 아직 법이 아니며, 최종 목록은 협상 결과에 따라 달라질 수 있습니다.` : "";
+  const parts = [proposed.own ? `${name} 품목 ${proposed.own}개` : "", proposed.combined ? `복합 금속 제품 ${proposed.combined}개` : ""].filter(Boolean);
+  return parts.length ? `${parts.join("와 ")}를 추가하는 개정안이 심의 중입니다. 아직 확정된 법령이 아니며, 최종 목록은 협상 결과에 따라 달라질 수 있습니다.` : "";
 }

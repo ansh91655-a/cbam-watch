@@ -28,7 +28,7 @@ def _act_chain(act):
     for row in earlier.entries():
         if row.get("act") != act.get("celex") or not str(row.get("date", "")) < now or not pathlib.Path(row.get("textPath", "")).is_file():
             continue
-        label = f"{row['date']} 관보에 실린 처음 글" if row.get("kind") == "adopted" else f"{row['date']} 통합본"
+        label = f"{row['date']} 관보 게재본" if row.get("kind") == "adopted" else f"{row['date']} 통합본"
         found.append({"tag": row["date"].replace("-", ""), "date": row["date"], "label": label, "path": row["textPath"], "url": row.get("url", "")})
     return sorted(found, key=lambda row: row["date"])
 
@@ -51,7 +51,7 @@ def _document_chain(act):
         while tag in tags:   # 같은 날에 판이 둘이면 뒤의 것에 표시를 붙인다
             tag += "b"
         tags.add(tag)
-        found.append({"tag": tag, "date": version.get("date", ""), "label": f"{version.get('date', '')}에 받은 판", "path": path, "url": doc.get("url", "")})
+        found.append({"tag": tag, "date": version.get("date", ""), "label": f"{version.get('date', '')} 기준", "path": path, "url": doc.get("url", "")})
     return found
 
 
@@ -64,9 +64,9 @@ def current(act):
     """지금의 판의 이름과 날짜."""
     if act.get("group", "act") == "act":
         day = act.get("consolidated", "")
-        return {"tag": "", "date": day, "label": f"{day} 통합본" if day else "지금의 글"}
+        return {"tag": "", "date": day, "label": f"{day} 통합본" if day else "현행본"}
     day = act.get("received", "")
-    return {"tag": "", "date": day, "label": f"{day}에 받은 판" if day else "지금의 판"}
+    return {"tag": "", "date": day, "label": f"{day} 기준" if day else "현행본"}
 
 
 def steps(act, parts):

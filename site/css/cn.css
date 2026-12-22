@@ -31,10 +31,11 @@
 .cn-except ul, .cn-list { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
 .cn-except li, .cn-list li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 10px; color: var(--ink-2); }
 .cn-basis { display: flex; flex-wrap: wrap; gap: 4px; font-size: var(--fs-s); color: var(--ink-3); }
-.cn-basis a { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; }
+.cn-basis a { font-weight: 600; }
+.cn-basis .out-mark > .icon { margin-left: 3px; vertical-align: -1px; }
 .cn-later { display: grid; gap: 10px; padding: 18px; border: 1px dashed color-mix(in srgb, var(--accent-strong) 70%, var(--line)); border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
 .cn-later h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 1.05rem; }
-.cn-notes ul { display: grid; gap: 8px; padding-left: 18px; color: var(--ink-2); }
+.cn-notes ul { display: grid; gap: 8px; padding-left: 18px; color: var(--ink-2); list-style: disc; }
 .cn-sector { border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--pane-2); }
 .cn-sector summary { display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; list-style: none; }
 .cn-sector summary::-webkit-details-marker { display: none; }

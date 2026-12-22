@@ -4,6 +4,7 @@ import { lawHref } from "../../laws/refs.js";
 import { h, safeLink, table } from "../../ui/dom.js";
 import { gloss } from "../../ui/gloss.js";
 import { icon } from "../../ui/icons.js";
+import { outMark } from "../../ui/outmark.js";
 import { stackable } from "../../ui/stack.js";
 import { figureNode } from "./figure.js";
 import { formulaLine } from "./figures/equation.js";
@@ -36,7 +37,7 @@ function terms(section) {
   ]));
 }
 
-const caveat = (text) => (text ? h("p", { class: "hb-caveat" }, [icon("limits", 16), h("span", {}, [h("b", { text: "알아 둘 점" }), h("span", { text: ` ${text}` })])]) : null);
+const caveat = (text) => (text ? h("p", { class: "hb-caveat" }, [icon("limits", 16), h("span", {}, [h("b", { text: "유의 사항" }), h("span", { text: ` ${text}` })])]) : null);
 
 // 근거: 사이트의 규정 원문에 있는 조문은 그 조문으로, 그 밖의 문서는 원문이 있는 바깥 주소로 잇는다.
 // 바깥 문서는 문서마다 한 번만 잇고, 그 문서에 댄 조와 항(parts)은 링크 뒤에 글로 적는다(문서의 주소가 하나다).
@@ -45,14 +46,14 @@ function basis(refs) {
     if (ref.act) return h("a", { href: lawHref(ref), text: ref.label });
     const link = safeLink(ref.url, ref.label, ref.name ? { title: ref.name } : {});
     if (!link) return null;
-    link.append(icon("out", 13), h("span", { class: "sr", text: " (새 창에서 열립니다)" }));
+    link.append(outMark(), h("span", { class: "sr", text: " (새 창에서 열립니다)" }));
     return ref.parts && ref.parts.length ? h("span", { class: "hb-ref-doc" }, [link, h("span", { class: "hb-ref-parts", text: ref.parts.join(", ") })]) : link;
   }).filter(Boolean);
   return links.length ? h("p", { class: "ref-links hb-refs" }, [h("span", { class: "ref-name" }, [icon("law", 14), h("span", { text: "근거" })]), ...links]) : null;
 }
 
 const see = (links) => (links && links.length
-  ? h("p", { class: "ref-links hb-refs" }, [h("span", { class: "ref-name" }, [icon("next", 14), h("span", { text: "관련 화면" })]), ...links.map((link) => h("a", { href: link.href, text: link.text }))])
+  ? h("p", { class: "ref-links hb-refs" }, [h("span", { class: "ref-name" }, [icon("next", 14), h("span", { text: "관련 메뉴" })]), ...links.map((link) => h("a", { href: link.href, text: link.text }))])
   : null);
 
 // chapterId는 절의 주소(#handbook-<장>.<절>)를 만드는 데 쓴다.

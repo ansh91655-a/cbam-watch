@@ -1,7 +1,7 @@
 // 입법 절차 화면과 규제 화면의 '세부 절차'가 함께 쓰는 작은 조각들: 하는 기관의 표시, 근거 자료의 줄, 작은 진행 표시.
 import { h, safeLink } from "../ui/dom.js";
 import { day } from "../ui/format.js";
-import { icon } from "../ui/icons.js";
+import { outMark } from "../ui/outmark.js";
 import { STATES } from "./model.js";
 
 // 그 단계를 하는 곳. 기관은 입법 절차 화면의 그 기관 풀이로 이어지고, 기관 목록에 없는 곳(by)은 글로만 적는다.
@@ -19,11 +19,11 @@ export function cites(book, names) {
     const source = (book.sources || {})[name];
     const link = source ? safeLink(source.url, source.text) : null;
     if (!link) return null;
-    link.append(icon("out", 12));
+    link.append(outMark(12));
     return h("li", {}, [
       link,
       source.checkedOn ? h("span", { class: "cite-seen", text: `${day(source.checkedOn)} 확인` }) : null,
-      source.read ? h("a", { class: "cite-read", href: source.read, text: "이 사이트에서 읽기" }) : null,
+      source.read ? h("a", { class: "cite-read", href: source.read, text: "이 사이트에서 보기" }) : null,
     ]);
   }).filter(Boolean);
   return links.length ? h("div", { class: "cite-line" }, [h("span", { class: "cite-label", text: "근거" }), h("ul", {}, links)]) : null;

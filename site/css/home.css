@@ -41,7 +41,7 @@
 .feature-more a { color: var(--on-feat); font-weight: 600; text-decoration: none; }
 .feature-more a:hover { text-decoration: underline; }
 
-/* 타일: 주제별 소식 */
+/* 타일(첫 화면의 주제별 소식은 home-panels.css가 두 줄로 놓는다) */
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
 .tile { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 14px; padding: 16px 18px; border: 1px solid var(--pane-line); border-radius: 16px; background: var(--pane); color: inherit; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
 .tile:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--t, var(--brand-bright)) 45%, var(--line-2)); box-shadow: var(--shadow-1); }
@@ -49,18 +49,6 @@
 .tile-name { font-weight: 700; }
 .tile-sub { font-size: var(--fs-s); color: var(--ink-3); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
 .tile-n { margin-left: 6px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.tiles-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (min-width: 560px) { .tiles-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.tiles-compact .tile { align-items: start; padding: 13px 14px 14px; }
-.tiles-compact .chipicon { width: 36px; height: 36px; border-radius: 10px; }
-.tiles-compact .tile-sub { -webkit-line-clamp: 2; line-height: 1.45; }
-@media (max-width: 559px) {
-  .tiles-compact .tile { padding: 11px 10px 12px; gap: 2px 10px; }
-  .tiles-compact .chipicon { width: 30px; height: 30px; border-radius: 9px; }
-  .tiles-compact .chipicon svg { width: 16px; height: 16px; }
-  .tiles-compact .tile-name { font-size: 0.94rem; white-space: nowrap; }
-  .tiles-compact .tile-sub { -webkit-line-clamp: 1; }
-}
 .tile[data-empty="true"] { --t: var(--t-etc); background: transparent; }
 .tile[data-empty="true"] .tile-name { color: var(--ink-3); font-weight: 600; }
 
@@ -88,17 +76,6 @@
 [data-sector="fertilisers"] { --g: #6fd899; }
 [data-sector="electricity"] { --g: #ffcc00; }
 [data-sector="hydrogen"] { --g: #52d6c8; }
-
-/* 날짜가 앞에 오는 목록(다가오는 일정) */
-.date-list { display: grid; }
-.date-list li { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: center; gap: 2px 16px; padding: 12px 0; border-top: 1px solid var(--line-2); }
-.date-list li:first-child { border-top: 0; padding-top: 2px; }
-.date-box { grid-row: 1 / span 2; display: grid; justify-items: center; padding: 6px 0 7px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); line-height: 1.15; }
-.date-box b { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.date-box span { font-size: 0.72rem; font-weight: 600; }
-.date-list .what { font-weight: 600; }
-.date-list .when { font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.date-list li[data-kind="기한"] .date-box { background: var(--accent-soft); color: var(--on-accent); }
 
 /* 주간 요약: 왼쪽에 제목, 오른쪽에 본문 */
 .quote { display: grid; gap: 14px 44px; padding: 30px 34px; border: 1px solid color-mix(in srgb, var(--brand-bright) 16%, var(--line-2)); border-radius: var(--radius-l); background: linear-gradient(135deg, color-mix(in srgb, var(--brand-bright) 10%, var(--pane)), var(--pane)); box-shadow: var(--shadow-1); }

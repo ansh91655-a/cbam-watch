@@ -21,8 +21,8 @@ function bookOf(raw) {
 
 function head(code) {
   return h("div", { class: "cn-sheet-head" }, [
-    h("h2", { id: "h-cn-sheet", text: `${spaced(code)} 한 장 보기` }),
-    h("p", { class: "count", text: "이 품목에 관한 값과 비용의 어림, 일정, 근거 조문, 읽을 곳을 한 장에 모았습니다." }),
+    h("h2", { id: "h-cn-sheet", text: `${spaced(code)} 종합 정보` }),
+    h("p", { class: "count", text: "기본값과 벤치마크, 비용 추정, 의무 일정, 근거 조문, 해설을 한 번에 확인할 수 있습니다." }),
   ]);
 }
 
@@ -31,11 +31,11 @@ function noValues(now, book, sector) {
   const say = (text, link) => h("section", { class: "sheet-sec sheet-none", "aria-labelledby": "h-sheet-values" }, [
     h("h3", { id: "h-sheet-values", text: "기본값과 CBAM 벤치마크" }), h("p", { text }), link ? h("p", {}, link) : null,
   ]);
-  if (!book) return say("값을 불러오지 못했습니다. 인증서 비용 추정 화면에서 확인해 주세요.", h("a", { href: `#calc-${now.query.slice(0, 8)}`, text: "인증서 비용 추정으로 가기" }));
-  if (sector && !sector.calc) return say("이 부문의 품목은 인증서 비용 추정에 싣지 않았습니다. 기본값이 실린 곳은 아래의 근거 조문에서 확인해 주세요.");
+  if (!book) return say("값을 불러오지 못했습니다. 인증서 비용 추정 화면에서 확인해 주세요.", h("a", { href: `#calc-${now.query.slice(0, 8)}`, text: "인증서 비용 추정으로 이동" }));
+  if (sector && !sector.calc) return say("이 부문의 품목은 인증서 비용 추정을 제공하지 않습니다. 기본값은 아래의 근거 조문에서 확인해 주세요.");
   const near = nearest(book.goods, now.query);
-  return say(`기본값과 CBAM 벤치마크의 표에 ${spaced(now.query)}의 품목이 없습니다. 8자리 CN 코드가 맞는지 확인해 주세요.`,
-    near ? h("a", { href: `#cn-${near.code}`, text: `앞자리 ${spaced(near.code)} 아래의 품목 ${near.count}개 보기` }) : null);
+  return say(`기본값과 CBAM 벤치마크 표에 ${spaced(now.query)} 품목이 없습니다. 8자리 CN 코드가 맞는지 확인해 주세요.`,
+    near ? h("a", { href: `#cn-${near.code}`, text: `${spaced(near.code)} 하위 품목 ${near.count}개 보기` }) : null);
 }
 
 function build(now, raw, factorBook, prices, duties, sectorBook, links) {

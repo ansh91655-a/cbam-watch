@@ -54,13 +54,13 @@ const last = { query: "", pick: "all" };
 
 // 찾은 것이 없을 때의 말: [굵게 적을 말, 덧붙일 말]
 function nothingWords(query, hasWords, hasPages) {
-  if (hasPages) return [`‘${query}’에 맞는 화면이 있습니다.`, hasWords ? "글에서는 찾지 못했습니다." : "흔히 쓰는 낱말이어서 글에서는 찾지 않습니다."];
-  if (!hasWords) return ["찾을 낱말을 읽지 못했습니다.", ""];
-  return [`‘${query}’에 맞는 내용을 찾지 못했습니다.`, ""];
+  if (hasPages) return [`‘${query}’ 관련 메뉴가 있습니다.`, hasWords ? "본문 검색 결과는 없습니다." : "일반적인 단어는 본문 검색에서 제외됩니다."];
+  if (!hasWords) return ["검색어를 인식하지 못했습니다.", ""];
+  return [`‘${query}’에 대한 검색 결과가 없습니다.`, ""];
 }
 
 async function results(out, query) {
-  fill(out, h("p", { class: "count", role: "status", text: "찾는 중입니다." }));
+  fill(out, h("p", { class: "count", role: "status", text: "검색하고 있습니다." }));
   const { index, cn, ruleGroups, actNames, rows: mine } = await book();
   const code = codeVerdict(query, cn);
   const parsed = code ? { query, groups: [codeWords(code.code)] } : parse(query, index);  // 품목 코드는 자리마다 나누지 않고 낱말 하나로 찾는다
@@ -71,7 +71,7 @@ async function results(out, query) {
   last.query = query;
 
   const status = h("p", { class: "search-status", role: "status" });
-  const tabs = h("div", { class: "search-tabs", role: "group", "aria-label": "갈래 고르기" });
+  const tabs = h("div", { class: "search-tabs", role: "group", "aria-label": "검색 범위 선택" });
   const body = h("div", { class: "search-body" });
 
   // 갈래를 고른다. 자판으로 골랐을 때 초점이 사라지지 않게, 고른 갈래의 단추로 초점을 옮긴다.
@@ -125,9 +125,9 @@ async function results(out, query) {
     fill(status,
       h("strong", { text: lead }),
       note ? h("span", { text: note }) : null,
-      waiting ? h("span", { text: "규정 원문에서는 찾는 중입니다." }) : null,
-      loosened ? h("span", { text: "낱말이 모두 함께 나오는 곳이 없어, 낱말의 일부가 나오는 곳을 보여 드립니다." }) : null,
-      gone.length && total ? h("span", { text: `어디에도 나오지 않는 낱말: ${gone.join(", ")}` }) : null,
+      waiting ? h("span", { text: "규정 원문을 검색하고 있습니다." }) : null,
+      loosened ? h("span", { text: "모든 검색어가 포함된 결과가 없어 일부 검색어가 포함된 결과를 표시합니다." }) : null,
+      gone.length && total ? h("span", { text: `검색 결과가 없는 단어: ${gone.join(", ")}` }) : null,
     );
 
     // 갈래 고르기: 찾은 것이 있는 갈래만 보인다. 고쳐 그려도 초점이 있던 단추는 초점을 지킨다.
@@ -157,8 +157,8 @@ async function results(out, query) {
         after: one && hits.length > limit ? h("p", {}, h("button", { type: "button", class: "btn", text: `더 보기 (남은 ${count(hits.length - limit)}건)`, onclick: () => further(kind) })) : null,
       }) });
     }
-    if (nothing && !pages.length && !parsed.groups.length) wanted.push({ key: "unread", make: () => empty("‘기본값’, ‘검증기관 인정’처럼 찾을 내용을 낱말로 적어 주세요.") });
-    if (nothing && !pages.length && parsed.groups.length) wanted.push({ key: "none", make: () => h("p", { class: "find-none", text: "다른 낱말로 다시 찾아 주세요. 낱말을 줄이거나 영문 표기로 적으면 더 잘 찾습니다." }) });
+    if (nothing && !pages.length && !parsed.groups.length) wanted.push({ key: "unread", make: () => empty("‘기본값’, ‘검증기관 인정’과 같이 단어로 입력해 주세요.") });
+    if (nothing && !pages.length && parsed.groups.length) wanted.push({ key: "none", make: () => h("p", { class: "find-none", text: "다른 검색어로 다시 시도해 주세요. 검색어를 줄이거나 영문 표기로 입력하면 더 정확하게 검색됩니다." }) });
     if (nothing && !pages.length) wanted.push({ key: "examples", make: examples });
     settle(body, wanted);
   }
@@ -174,13 +174,13 @@ export async function render(main, arg) {
   const query = decode(arg).trim();
   // 이 화면의 칸에서 찾았으면 초점을 칸에 그대로 둔다. 화면 자판을 쓰는 기기에서는 그러지 않는다(자판이 결과를 가린다).
   const typing = Boolean(document.activeElement) && document.activeElement.id === "search-q" && !window.matchMedia("(pointer: coarse)").matches;
-  const input = h("input", { id: "search-q", type: "search", value: query, placeholder: "찾는 말을 적어 주세요. 예: 기본값, 검증기관 인정, 7208", autocomplete: "off", spellcheck: "false", enterkeyhint: "search" });
+  const input = h("input", { id: "search-q", type: "search", value: query, placeholder: "검색어를 입력하세요. 예: 기본값, 검증기관 인정, 7208", autocomplete: "off", spellcheck: "false", enterkeyhint: "search" });
   const go = (text) => { if (!visit(target(text))) window.scrollTo(0, 0); };
   const out = h("div", { class: "search-out" });
   fill(main,
-    band("검색", "소식, 규제, 해설서, 규정 원문, 용어집, 일정, 품목 코드, 원문 대장을 한 번에 찾습니다."),
-    h("form", { class: "law-search", role: "search", "aria-label": "검색 화면의 검색", onsubmit: (event) => { event.preventDefault(); go(input.value); } }, [
-      h("label", { class: "sr", for: "search-q", text: "찾는 말" }), icon("search", 20), input, h("button", { class: "btn btn-main", type: "submit", text: "찾기" })]),
+    band("검색", "소식, 규제, 해설서, 규정 원문, 용어집, 일정, 품목 코드, 문서 자료실을 통합 검색합니다."),
+    h("form", { class: "law-search", role: "search", "aria-label": "통합 검색", onsubmit: (event) => { event.preventDefault(); go(input.value); } }, [
+      h("label", { class: "sr", for: "search-q", text: "검색어" }), icon("search", 20), input, h("button", { class: "btn btn-main", type: "submit", text: "검색" })]),
     out,
   );
   if (!query) {

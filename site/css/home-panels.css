@@ -1,0 +1,54 @@
+/* 첫 화면의 판들(js/views/home/의 schedule, pricepanel, topics, rulespanel). 놓는 자리(.bento)는 home.css에 있다. */
+
+/* 다가오는 일정: 날짜 하나에 그날의 일정을 모두 묶는다 */
+.date-list { display: grid; }
+.date-list > li { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: start; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line-2); }
+.date-list > li:first-child { border-top: 0; padding-top: 2px; }
+.date-list > li:last-child { padding-bottom: 0; }
+.date-box { display: grid; justify-items: center; padding: 6px 0 7px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); line-height: 1.15; }
+.date-box b { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.date-box span { font-size: 0.72rem; font-weight: 600; }
+.date-list > li[data-kind="기한"] .date-box { background: var(--accent-soft); color: var(--on-accent); }
+.day-body { display: grid; gap: 3px; min-width: 0; }
+.date-list .when { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.date-list .what { display: grid; gap: 4px; }
+.date-list .what a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.date-list .what a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.date-list .what:has(li + li) li { position: relative; padding-left: 13px; }
+.date-list .what:has(li + li) li::before { content: ""; position: absolute; left: 1px; top: 0.72em; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); }
+.day-rest { width: fit-content; margin-top: 2px; font-size: var(--fs-s); font-weight: 600; }
+@media (max-width: 899px) { .date-list > li:nth-child(n + 5) { display: none; } }
+
+/* 인증서 가격 추세: 다음 게시일은 판의 바닥에 붙인다 */
+.panel:has(> .price-next) { grid-template-rows: auto auto 1fr auto; }
+.panel:has(> .price-next) > .chart { align-self: center; }
+.price-next { display: flex; flex-wrap: wrap; gap: 2px 10px; padding-top: 14px; border-top: 1px solid var(--line-2); font-size: var(--fs-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.price-next b { font-weight: 700; color: var(--ink); }
+
+/* 주제별 소식: 두 줄로 놓아 열 주제가 빈자리 없이 다섯 줄이 된다 */
+.tiles-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tiles-topics .tile { padding: 9px 14px; column-gap: 13px; }
+.tiles-topics .chipicon { width: 36px; height: 36px; border-radius: 10px; }
+.tiles-topics .tile-sub { display: block; white-space: nowrap; text-overflow: ellipsis; }
+@media (max-width: 559px) {
+  .tiles-topics { gap: 8px; }
+  .tiles-topics .tile { grid-template-columns: auto minmax(0, 1fr); padding: 10px; column-gap: 10px; }
+  .tiles-topics .chipicon { grid-row: auto; width: 30px; height: 30px; border-radius: 9px; }
+  .tiles-topics .chipicon svg { width: 16px; height: 16px; }
+  .tiles-topics .tile-name { font-size: 0.94rem; white-space: nowrap; }
+  .tiles-topics .tile-sub { display: none; }
+}
+
+/* 규제 진행 상황: 왼쪽에 규제와 단계, 오른쪽에 다음 일정이나 최근 변경 */
+.rule-rows { display: grid; }
+.rule-rows > li { display: grid; gap: 6px 32px; padding: 15px 0; border-top: 1px solid var(--line-2); }
+.rule-rows > li:first-child { border-top: 0; padding-top: 2px; }
+.rule-rows > li:last-child { padding-bottom: 0; }
+.rr-name { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 6px 12px; }
+.rr-name a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.rr-name a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.rr-last { display: grid; gap: 2px; align-content: start; }
+.rr-when { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rr-when b { font-weight: 700; color: var(--ink-2); }
+.rr-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: var(--fs-s); color: var(--ink-2); text-wrap: pretty; }
+@media (min-width: 900px) { .rule-rows > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }

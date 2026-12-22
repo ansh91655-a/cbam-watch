@@ -7,7 +7,7 @@ import { priceChip } from "./pricechip.js";
 
 // dated는 날짜가 있는 소식(날짜 차례), ordered는 그것을 첫 화면에 먼저 보일 차례로 놓은 것(news/lead.js)
 export function hero(book, events, items, dated, ordered = dated) {
-  return h("section", { class: "hero bleed", "aria-label": "소개와 지금 알아 둘 것" }, h("div", { class: "hero-inner" }, [
+  return h("section", { class: "hero bleed", "aria-label": "소개와 주요 현황" }, h("div", { class: "hero-inner" }, [
     heroMap(),
     h("div", { class: "hero-copy" }, [
       h("p", { class: "hero-fresh", "data-fresh": "" }),

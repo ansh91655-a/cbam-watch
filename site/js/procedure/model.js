@@ -2,7 +2,7 @@
 // 화면 요소를 다루지 않으므로 node로 시험한다. 단계의 상태를 정하는 일은 사이트를 만들 때 한다(tools/publish/rule_steps.py).
 
 // 단계의 상태와 화면에 적는 말
-export const STATES = { done: "마침", now: "진행 중", next: "다음", none: "기록 없음", todo: "남음" };
+export const STATES = { done: "완료", now: "진행 중", next: "다음", none: "기록 없음", todo: "남음" };
 
 export function kindOf(book, key) {
   return ((book && book.kinds) || []).find((kind) => kind.key === key) || null;
@@ -44,7 +44,7 @@ export function dots(kind, rule) {
 export function current(kind, rule) {
   const progress = (rule && rule.progress) || {};
   const names = (keys) => keys.map((key) => (kind.steps || []).find((step) => step.key === key)).filter(Boolean).map((step) => step.name);
-  if ((progress.now || []).length) return { label: "지금", names: names(progress.now) };
+  if ((progress.now || []).length) return { label: "현재", names: names(progress.now) };
   if (progress.next) return { label: "다음", names: names([progress.next]) };
   return { label: "", names: [] };
 }
@@ -54,9 +54,9 @@ export function summary(kind, rule) {
   const progress = (rule && rule.progress) || {};
   const where = current(kind, rule);
   const quoted = where.names.map((name) => `‘${name}’`).join(", ");
-  if (progress.finished) return `이 절차의 주요 단계 ${progress.total}개를 모두 지났습니다.`;
-  const head = `주요 단계 ${progress.total}개 가운데 ${progress.passed}개를 지났습니다.`;
-  if (where.label === "지금") return `${head} 지금은 ${quoted} 단계입니다.`;
+  if (progress.finished) return `이 절차의 주요 단계 ${progress.total}개를 모두 완료했습니다.`;
+  const head = `주요 단계 ${progress.total}개 중 ${progress.passed}개를 완료했습니다.`;
+  if (where.label === "현재") return `${head} 현재 ${quoted} 단계입니다.`;
   if (where.label === "다음") return `${head} 다음 단계는 ${quoted}입니다.`;
   return head;
 }

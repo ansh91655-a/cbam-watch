@@ -2,7 +2,7 @@
 // 가리키거나 초점을 두면 멈추고, 탭이 가려져 있으면 넘기지 않는다. 움직임 줄이기를 켠 사람에게는 첫 줄만 보여 준다.
 // 보이는 줄만 초점을 받고 읽힌다. 같은 소식은 아래의 '최근 소식'에도 모두 있다.
 import { h } from "./dom.js";
-import { day } from "./format.js";
+import { day, koreanDate } from "./format.js";
 import { hasPage } from "./itemlink.js";
 import { moving } from "./motion.js";
 
@@ -13,7 +13,7 @@ function line(item, index) {
   const when = item.published || item.listed;
   const href = hasPage(item) ? `#item-${item.id}` : "#news";
   return h("a", { class: "ticker-line", href, "data-on": index === 0 ? "true" : null, tabindex: index === 0 ? null : "-1", "aria-hidden": index === 0 ? null : "true" }, [
-    when ? h("time", { datetime: day(when), text: day(when).slice(5) }) : null,
+    when ? h("time", { datetime: day(when), text: koreanDate(when, false).replace(/\(.\)$/, "") }) : null,
     h("span", { text: item.title }),
   ]);
 }
@@ -22,7 +22,7 @@ export function ticker(items) {
   const picked = items.slice(0, LINES);
   if (!picked.length) return null;
   const lines = picked.map(line);
-  const root = h("div", { class: "ticker", role: "group", "aria-label": "방금 올라온 소식" }, [
+  const root = h("div", { class: "ticker", role: "group", "aria-label": "새 소식" }, [
     h("span", { class: "ticker-tag" }, [h("i", { "aria-hidden": "true" }), "새 소식"]),
     h("div", { class: "ticker-view" }, lines),
   ]);

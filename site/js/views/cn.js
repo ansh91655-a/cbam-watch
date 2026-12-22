@@ -8,6 +8,7 @@ import { adopted, proposalRule } from "../cn/stage.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h, pill, safeLink } from "../ui/dom.js";
 import { icon } from "../ui/icons.js";
+import { outMark } from "../ui/outmark.js";
 import { groupTabs } from "../ui/tabs.js";
 import { sheet } from "./cn/sheet.js";
 
@@ -36,16 +37,16 @@ function entryCard(hit, proposed) {
       h("div", {}, [h("p", { class: "cn-code", text: entry.shown }), h("p", { class: "cn-text", lang: "en", text: entry.text })]),
     ]),
     h("dl", { class: "cn-facts" }, facts.flatMap(([name, value]) => [h("dt", { text: name }), h("dd", { text: value })])),
-    entry.ex ? h("p", { class: "cn-note", text: "코드 앞의 ex는 이 코드의 품목 가운데 위 품목 이름에 해당하는 것만 든다는 뜻입니다." }) : null,
+    entry.ex ? h("p", { class: "cn-note", text: "코드 앞의 ex는 이 코드의 품목 중 위 품목명에 해당하는 것만 대상이라는 의미입니다." }) : null,
     listed.length ? h("div", { class: "cn-except" }, [h("p", { text: hit.excluded.length ? "이 코드가 해당하는 제외 품목" : "이 품목에서 제외되는 코드" }), h("ul", {}, listed.map(goods))]) : null,
     others.length ? h("details", { class: "cn-except cn-except-other" }, [
-      h("summary", { text: `이 줄에서 따로 제외하는 코드 ${others.length}줄 보기(조회한 코드와는 겹치지 않습니다)` }), h("ul", {}, others.map(goods))]) : null,
+      h("summary", { text: `이 항목에서 제외되는 코드 ${others.length}개 보기(조회한 코드는 해당 없음)` }), h("ul", {}, others.map(goods))]) : null,
   ]);
 }
 
 function basis(source, lead) {
   const link = safeLink(source.url, source.name);
-  if (link) link.append(icon("out", 14));
+  if (link) link.append(outMark(14));
   return h("p", { class: "cn-basis" }, [h("span", { text: lead }), link || h("span", { text: source.name })]);
 }
 
@@ -55,21 +56,21 @@ function proposalWords(rule) {
   if (adopted(rule)) {
     return {
       stage,
-      commission: `이 개정안은 지금 '${stage}' 단계입니다. 아래는 협상 전에 집행위원회가 제안한 목록이어서 최종 법령의 목록과 다를 수 있습니다. 최종 목록은 유럽연합 관보에 실린 원문에서 확인해 주세요.`,
-      council: `이 개정안은 지금 '${stage}' 단계입니다. 아래는 협상 전의 이사회 안이어서 최종 법령의 목록과 다를 수 있습니다.`,
+      commission: `이 개정안은 현재 '${stage}' 단계입니다. 아래는 협상 전 집행위원회가 제안한 목록으로, 최종 법령의 목록과 다를 수 있습니다. 최종 목록은 유럽연합 관보에 게재된 원문에서 확인해 주세요.`,
+      council: `이 개정안은 현재 '${stage}' 단계입니다. 아래는 협상 전 이사회 안으로, 최종 법령의 목록과 다를 수 있습니다.`,
     };
   }
   return {
     stage,
-    commission: "아직 법이 아니며, 최종 목록은 유럽의회와 EU 이사회의 협상 결과에 따라 달라집니다.",
-    council: "집행위원회의 제안에는 없던 코드이며, 최종 목록에 들어갈지는 협상 결과에 달려 있습니다.",
+    commission: "아직 확정된 법령이 아니며, 최종 목록은 유럽의회와 EU 이사회의 협상 결과에 따라 달라집니다.",
+    council: "집행위원회의 제안에는 없던 코드로, 최종 목록에 포함될지는 협상 결과에 따라 결정됩니다.",
   };
 }
 
 function result(text, book, rule) {
   const now = verdict(text, book.current);
   if (now.state === "short") {
-    return h("div", { class: "cn-result" }, empty(digits(text) ? "코드를 4자리 이상 넣어 주세요." : "CN 코드나 HS 코드의 앞 4~8자리를 넣어 주세요."));
+    return h("div", { class: "cn-result" }, empty(digits(text) ? "코드를 4자리 이상 입력해 주세요." : "CN 코드 또는 HS 코드의 앞 4~8자리를 입력해 주세요."));
   }
   const [name, tone, about] = STATE[now.state];
   const open = !["in", "part"].includes(now.state); // 지금의 목록으로 대상이 아닐 때만 개정안을 알린다
@@ -85,20 +86,20 @@ function result(text, book, rule) {
   const blocks = [];
   if (open && live(later) && added.length) {
     blocks.push(h("section", { class: "cn-later" }, [
-      h("h3", {}, [h("span", { text: "확대 개정안에는 들어 있습니다" }), pill(words.stage || "제안 단계", "warn")]),
-      h("p", { text: `EU 집행위원회가 2025년 12월에 낸 하류제품 확대 개정안의 부속서에 이 코드${later.state === "mixed" ? " 아래의 일부 코드" : ""}가 들어 있습니다. ${words.commission}` }),
+      h("h3", {}, [h("span", { text: "대상 확대 개정안에 포함된 코드" }), pill(words.stage || "제안 단계", "warn")]),
+      h("p", { text: `EU 집행위원회가 2025년 12월에 제안한 하류제품 확대 개정안의 부속서에 이 코드${later.state === "mixed" ? "의 일부 하위 코드" : ""}가 포함되어 있습니다. ${words.commission}` }),
       h("div", { class: "cn-entries" }, added.slice(0, LIMIT).map((hit) => entryCard(hit, true))),
-      added.length > LIMIT ? h("p", { class: "count", text: `이 밖에 ${added.length - LIMIT}줄이 더 있습니다. 코드를 더 길게 넣으면 좁혀집니다.` }) : null,
-      live(cut) ? h("div", { class: "cn-except" }, [h("p", { text: "EU 이사회의 안은 이 가운데 다음 코드를 뺐습니다" }), h("ul", {}, cut.rows.map((hit) => goods(hit.entry)))]) : null,
+      added.length > LIMIT ? h("p", { class: "count", text: `이 밖에 ${added.length - LIMIT}개가 더 있습니다. 코드를 더 입력하면 범위가 좁혀집니다.` }) : null,
+      live(cut) ? h("div", { class: "cn-except" }, [h("p", { text: "EU 이사회 안에서 제외된 코드" }), h("ul", {}, cut.rows.map((hit) => goods(hit.entry)))]) : null,
       basis(book.proposal, "근거: "),
     ]));
   }
   if (open && live(more)) {
     blocks.push(h("section", { class: "cn-later" }, [
-      h("h3", {}, [h("span", { text: "EU 이사회의 안에는 들어 있습니다" }), pill(words.stage || "협상 단계", "warn")]),
-      h("p", { text: `EU 이사회가 2026년 6월 12일에 정한 일반적 접근은 집행위원회의 목록에 이 코드${more.state === "mixed" ? " 아래의 일부 코드" : ""}를 더했습니다. ${words.council}` }),
+      h("h3", {}, [h("span", { text: "EU 이사회 안에 포함된 코드" }), pill(words.stage || "협상 단계", "warn")]),
+      h("p", { text: `EU 이사회는 2026년 6월 12일에 정한 일반적 접근에서 집행위원회의 목록에 이 코드${more.state === "mixed" ? "의 일부 하위 코드" : ""}를 추가했습니다. ${words.council}` }),
       h("div", { class: "cn-except" }, h("ul", {}, more.rows.slice(0, LIMIT).map((hit) => goods(hit.entry)))),
-      more.rows.length > LIMIT ? h("p", { class: "count", text: `이 밖에 ${more.rows.length - LIMIT}개가 더 있습니다. 코드를 더 길게 넣으면 좁혀집니다.` }) : null,
+      more.rows.length > LIMIT ? h("p", { class: "count", text: `이 밖에 ${more.rows.length - LIMIT}개가 더 있습니다. 코드를 더 입력하면 범위가 좁혀집니다.` }) : null,
       basis(council, "근거: "),
     ]));
   }
@@ -128,11 +129,11 @@ function listing(book) {
     ...order.map((sector) => {
       const mine = book.current.filter((entry) => entry.sector === sector);
       return h("details", { class: "cn-sector" }, [
-        h("summary", {}, [h("span", { class: "chipicon" }, icon(SECTOR_ICON[sector] || "file", 18)), h("strong", { text: SECTOR[sector] || sector }), h("span", { class: "count", text: `${mine.length}줄` })]),
+        h("summary", {}, [h("span", { class: "chipicon" }, icon(SECTOR_ICON[sector] || "file", 18)), h("strong", { text: SECTOR[sector] || sector }), h("span", { class: "count", text: `${mine.length}개` })]),
         h("ul", { class: "cn-list" }, mine.map((entry) => h("li", {}, [
           h("a", { class: "cn-code", href: `#cn-${entry.codes[0]}`, text: entry.shown }),
           h("span", { lang: "en", text: entry.text }),
-          entry.except && entry.except.length ? h("span", { class: "count", text: `제외 ${entry.except.length}줄` }) : null,
+          entry.except && entry.except.length ? h("span", { class: "count", text: `제외 ${entry.except.length}개` }) : null,
         ]))),
       ]);
     }),
@@ -141,11 +142,11 @@ function listing(book) {
 
 function notes() {
   return h("section", { class: "panel cn-notes", "aria-labelledby": "h-cn-notes" }, [
-    h("h2", { id: "h-cn-notes", text: "함께 알아 둘 점" }),
+    h("h2", { id: "h-cn-notes", text: "유의 사항" }),
     h("ul", {}, [
       h("li", { text: "한 해 동안 수입한 대상 품목의 순중량 합계가 50톤(단일 중량 임계값)을 넘지 않는 수입자는 CBAM 의무가 면제됩니다. 전력과 수소에는 이 면제가 적용되지 않습니다(CBAM 규정 제2a조, 부속서 VII)." }),
-      h("li", { text: "이 조회는 코드의 앞자리를 부속서의 목록과 견주어 보여 주는 참고 자료입니다. 실제 품목 분류는 EU 세관의 판단을 따르므로, 신고 전에는 수입자와 함께 8자리 CN 코드를 확인해 주세요." }),
-      h("li", { text: "품목 이름은 법령 원문(영문) 그대로입니다. CBAM 규정의 새 통합본이 나오면 목록을 다시 만듭니다." }),
+      h("li", { text: "조회 결과는 입력한 코드를 부속서의 목록과 대조한 참고 자료입니다. 실제 품목 분류는 EU 세관의 판단에 따르므로, 신고 전에 수입자와 함께 8자리 CN 코드를 확인해 주세요." }),
+      h("li", { text: "품목명은 법령 원문의 영문 표기를 그대로 사용합니다. CBAM 규정의 새 통합본이 게시되면 목록도 업데이트합니다." }),
     ]),
   ]);
 }
@@ -153,7 +154,7 @@ function notes() {
 export async function render(main, arg) {
   const [book, rules] = await Promise.all([data.cn(), data.regulations()]);
   const rule = proposalRule(rules);
-  const head = band("품목 코드 조회", "CN 코드를 넣으면 CBAM 대상 품목인지와 그 근거를 보여 줍니다.", groupTabs("cn"));
+  const head = band("품목 코드 조회", "CN 코드를 입력하면 CBAM 대상 여부와 법령 근거를 확인할 수 있습니다.", groupTabs("cn"));
   if (!book || !Array.isArray(book.current) || !book.current.length) {
     fill(main, head, empty("품목 목록을 준비하고 있습니다."));
     return;
@@ -167,8 +168,8 @@ export async function render(main, arg) {
     history.replaceState(null, "", `#cn-${digits(input.value)}`);
     show();
   } }, [
-    h("label", { class: "field", for: "cn-q" }, [h("span", { text: "CN 코드(HS 코드의 앞 6자리도 됩니다)" }), input]),
-    h("button", { class: "btn btn-primary", type: "submit" }, [icon("search", 16), h("span", { text: "확인" })]),
+    h("label", { class: "field", for: "cn-q" }, [h("span", { text: "CN 코드(HS 코드 앞 6자리도 가능)" }), input]),
+    h("button", { class: "btn btn-primary", type: "submit" }, [icon("search", 16), h("span", { text: "조회" })]),
   ]);
   const examples = h("p", { class: "cn-examples" }, [h("span", { text: "예시" }), ...EXAMPLES.map((code) => h("button", {
     type: "button", class: "pill", text: code, onclick: () => { input.value = code; history.replaceState(null, "", `#cn-${digits(code)}`); show(); },

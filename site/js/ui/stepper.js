@@ -2,7 +2,7 @@
 import { h } from "./dom.js";
 
 export function stepper(path, at, compact) {
-  const label = `${path.length}단계 가운데 ${at + 1}단계: ${path[at]}`;
+  const label = `${path.length}단계 중 ${at + 1}단계: ${path[at]}`;
   return h("ol", { class: compact ? "stepper compact" : "stepper", "aria-label": label }, path.map((name, index) =>
     h("li", { "data-state": index < at ? "done" : index === at ? "now" : "todo", "aria-current": index === at ? "step" : null }, [
       h("span", { class: "dot", "aria-hidden": "true" }),

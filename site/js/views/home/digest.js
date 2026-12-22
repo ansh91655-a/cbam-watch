@@ -1,5 +1,5 @@
 // 요약 칸. 큰 머리 바로 아래에 가장 최근의 요약을 둔다: 왼쪽에 이름과 제목과 기간, 오른쪽에 첫 문단.
-// 나머지 문단과 근거가 된 소식은 '요약 이어서 읽기'를 눌러 본다.
+// 나머지 문단과 근거가 된 소식은 '요약 전체 보기'를 눌러 본다.
 import { h, unsplit } from "../../ui/dom.js";
 import { koreanDate, today } from "../../ui/format.js";
 import { icon } from "../../ui/icons.js";
@@ -24,7 +24,7 @@ function sources(digest, byId) {
   const found = (digest.itemIds || []).map((id) => byId.get(id)).filter((item) => item && !item.withdrawn);
   if (!found.length) return null;
   return h("div", { class: "quote-refs" }, [
-    h("p", { text: `이 요약에 든 소식 ${found.length}건` }),
+    h("p", { text: `관련 소식 ${found.length}건` }),
     h("ul", {}, found.map((item) => h("li", {}, h("a", { href: `#item-${item.id}`, text: item.title })))),
   ]);
 }
@@ -44,7 +44,7 @@ export function digestPanel(digest, items) {
     h("div", { class: "quote-body" }, [
       first ? h("p", { text: first }) : null,
       rest.length || refs ? h("details", { class: "quote-rest" }, [
-        h("summary", { text: "요약 이어서 읽기" }),
+        h("summary", { text: "요약 전체 보기" }),
         ...rest.map((text) => h("p", { text })),
         refs,
       ]) : null,

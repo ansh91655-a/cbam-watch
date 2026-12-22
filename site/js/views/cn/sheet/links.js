@@ -3,7 +3,7 @@ import { dutyHref, lawHref } from "../../../laws/refs.js";
 import { proposedText, upcoming } from "../../../sector/facts.js";
 import { h, safeLink } from "../../../ui/dom.js";
 import { day, koreanDate } from "../../../ui/format.js";
-import { icon } from "../../../ui/icons.js";
+import { outMark } from "../../../ui/outmark.js";
 
 const NEWS = 4; // 한 장에 싣는 소식의 수(더 보려면 부문별 보기로 간다)
 
@@ -21,7 +21,7 @@ function duties(list, todayIso) {
     h("ul", { class: "sheet-links sheet-dates" }, next.map((duty) => h("li", {}, [
       h("time", { datetime: duty.date, text: koreanDate(duty.date) }), h("a", { href: dutyHref(duty), text: duty.title }),
     ]))),
-    h("p", { class: "count", text: "의무 일정은 모든 품목에 같습니다." }),
+    h("p", { class: "count", text: "의무 일정은 모든 품목에 동일합니다." }),
   ]);
 }
 
@@ -34,7 +34,7 @@ function basis(rows) {
 
 function read(rows) {
   if (!rows.length) return null;
-  return block("h-sheet-read", "해설서에서 읽기", h("a", { class: "more", href: "#handbook", text: "해설서 차례" }), [
+  return block("h-sheet-read", "해설서에서 보기", h("a", { class: "more", href: "#handbook", text: "해설서 목차" }), [
     h("ul", { class: "sheet-links" }, rows.map((row) => h("li", {}, [h("span", { class: "sheet-about", text: row.chapter }), h("a", { href: row.href, text: row.title })]))),
   ]);
 }
@@ -48,7 +48,7 @@ export function guideSection(dutyList, todayIso, basisRows, readRows) {
 function newsLink(item) {
   if (!item.link) return h("a", { href: `#item-${item.id}`, text: item.title });
   const link = safeLink(item.link, item.title);   // 제목만 실은 소식은 원문으로 바로 간다
-  if (link) link.append(icon("out", 13));
+  if (link) link.append(outMark());
   return link || h("span", { text: item.title });
 }
 
@@ -60,11 +60,11 @@ export function sectorSection(sector) {
   return h("section", { class: "sheet-sec sheet-sector", "aria-labelledby": "h-sheet-sector" }, [
     h("div", { class: "sheet-block-head" }, [
       h("h3", { id: "h-sheet-sector", text: `${sector.name} 부문의 소식` }),
-      h("a", { class: "more", href: `#sector-${sector.key}`, text: `${sector.name} 부문의 안내 문서와 소식 모아 보기` }),
+      h("a", { class: "more", href: `#sector-${sector.key}`, text: `${sector.name} 부문 정보 보기` }),
     ]),
     items.length
       ? h("ul", { class: "sheet-links sheet-dates" }, items.map((item) => h("li", {}, [h("time", { datetime: item.date, text: day(item.date) }), newsLink(item)])))
-      : h("p", { class: "count", text: "이 부문의 낱말이 나오는 소식이 아직 없습니다." }),
+      : h("p", { class: "count", text: "이 부문과 관련된 소식이 없습니다." }),
     proposed ? h("p", { class: "sheet-proposed" }, [h("span", { text: proposed }), h("a", { href: "#rules-cbam-downstream", text: "개정안의 진행 상황 보기" })]) : null,
   ]);
 }

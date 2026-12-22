@@ -30,6 +30,8 @@ function target(book, section, part) {
 function reach(id) {
   const node = id ? document.getElementById(id) : null;
   if (!node) return;
+  const fold = node.querySelector(".who-more");
+  if (fold) fold.open = true;   // 기관을 가리킨 주소로 왔으면 접어 둔 역할과 근거를 펼친다
   node.scrollIntoView({ block: "start" });
   node.focus({ preventScroll: true });
   node.dataset.flash = "true";
@@ -40,7 +42,7 @@ function reach(id) {
 function side(book, section, picked) {
   const link = (href, on, picture, name) => h("a", { href, "aria-current": on ? "true" : null },
     [h("span", { class: "chipicon" }, icon(picture, 17)), h("span", { text: name }), h("span", { class: "n" })]);
-  return h("nav", { class: "side-nav", "aria-label": "입법 절차 화면의 차례" }, [
+  return h("nav", { class: "side-nav", "aria-label": "입법 절차 목차" }, [
     link("#procedure-board", section === "board" || !section, "clock", "진행 중인 규제"),
     link("#procedure-who", section === "who", "who", "기관"),
     link("#procedure-acts", section === "acts", "law", "법령의 종류"),
@@ -55,7 +57,7 @@ function side(book, section, picked) {
 export async function render(main, arg) {
   const [book, body] = await Promise.all([data.procedures(), data.regulations()]);
   if (!book.kinds.length) {
-    fill(main, band(TITLE, "", groupTabs("procedure")), empty("입법 절차 자료를 불러오지 못했습니다. 잠시 뒤에 다시 열어 주세요."));
+    fill(main, band(TITLE, "", groupTabs("procedure")), empty("입법 절차 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."));
     return TITLE;
   }
   const [section, part = ""] = String(arg || "").split(".");
