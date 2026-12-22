@@ -1542,10 +1542,10 @@
     ]
    },
    "analysis": {
-    "asOf": "2026-12-15",
+    "asOf": "2026-12-23",
     "basedOn": {
      "stage": "잠정 합의, 공식 채택 대기",
-     "events": 15
+     "events": 16
     },
     "sections": [
      {
@@ -1646,9 +1646,10 @@
         ]
        },
        {
-        "text": "2026년 10월 20일에 열린 첫 3자 협상에서는 전체 합의에 이르지 못했고 다음 회의가 2026년 11월 30일로 잡혔다는 보도가 있습니다. EU 기관의 공식 발표로는 확인되지 않았습니다.",
+        "text": "유럽의회 입법 관측소에는 2026년 10월 20일과 2026년 11월 30일에 3자 협상이 열린 것으로 기록되어 있습니다. 첫 3자 협상에서는 전체 합의에 이르지 못했다는 보도가 있습니다.",
         "refs": [
-         "trilogue"
+         "trilogue",
+         "oeil-trilogue"
         ]
        },
        {
@@ -1852,6 +1853,13 @@
        "procedure": "2025/0419(COD)",
        "date": "2026-12-10"
       }
+     },
+     {
+      "key": "oeil-trilogue",
+      "text": "유럽의회 입법 관측소: 2025/0419(COD)",
+      "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+      "basis": "stored",
+      "path": "collected/archive/pages/ep-oeil/2025-0419-COD.txt"
      }
     ]
    },
@@ -2689,10 +2697,10 @@
     ]
    },
    "analysis": {
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "basedOn": {
      "stage": "제안 심의 중",
-     "events": 9
+     "events": 10
     },
     "sections": [
      {
