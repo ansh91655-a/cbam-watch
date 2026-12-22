@@ -1110,11 +1110,32 @@
     },
     {
      "date": "2026-10-20",
-     "text": "첫 3자 협상이 열렸으나 전체 합의에는 이르지 못했고 다음 회의가 2026년 11월 30일로 잡혔다는 보도가 있었습니다. 공식 발표는 확인되지 않았습니다.",
-     "source": "cbamguide.com 보도(Agence Europe 인용)",
-     "link": "https://cbamguide.com/news/2026-10-23-cbam-downstream-first-trilogue-no-deal/",
-     "basis": "press",
-     "checkedOn": "2026-11-10",
+     "text": "유럽의회, EU 이사회, EU 집행위원회의 3자 협상이 열렸습니다.",
+     "source": "유럽의회 입법 관측소",
+     "link": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+     "basis": "stored",
+     "evidence": {
+      "index": "ep-oeil",
+      "where": {
+       "procedure": "2025/0419(COD)",
+       "date": "2026-10-20"
+      }
+     },
+     "step": "trilogue"
+    },
+    {
+     "date": "2026-11-30",
+     "text": "유럽의회, EU 이사회, EU 집행위원회의 3자 협상이 다시 열렸습니다.",
+     "source": "유럽의회 입법 관측소",
+     "link": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)",
+     "basis": "stored",
+     "evidence": {
+      "index": "ep-oeil",
+      "where": {
+       "procedure": "2025/0419(COD)",
+       "date": "2026-11-30"
+      }
+     },
      "step": "trilogue"
     },
     {
@@ -1834,7 +1855,7 @@
      }
     ]
    },
-   "changedOn": "2026-12-15",
+   "changedOn": "2026-12-23",
    "procedure": "cod",
    "nextDate": "2027-04-12",
    "nextTitle": "CBAM 하류제품 확대·우회방지 개정안 유럽의회 본회의 예정일(잠정)"
@@ -2589,6 +2610,20 @@
      }
     },
     {
+     "date": "2026-11-12",
+     "text": "벤치마크 값 개정안에 대해 유럽의회, EU 이사회, EU 집행위원회의 3자 협상이 열렸습니다.",
+     "source": "유럽의회 입법 관측소",
+     "link": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0211(COD)",
+     "basis": "stored",
+     "evidence": {
+      "index": "ep-oeil",
+      "where": {
+       "procedure": "2026/0211(COD)",
+       "date": "2026-11-12"
+      }
+     }
+    },
+    {
      "date": "2026-12-07",
      "text": "유럽의회 소관 위원회(ENVI)가 본 개정안에 대해 표결로 위원회 입장을 정했습니다.",
      "source": "유럽의회 입법 관측소",
@@ -2886,7 +2921,7 @@
     ]
    },
    "figure": "cbam-factor",
-   "changedOn": "2026-12-22",
+   "changedOn": "2026-12-23",
    "procedure": "cod",
    "procedureNote": "이 규제는 제안 둘을 함께 다룹니다. 세부 절차는 본 개정안(2026/0212(COD))을 기준으로 적었습니다. 벤치마크 값 개정안(2026/0211(COD))의 진행은 아래 연혁에서 볼 수 있습니다."
   },
