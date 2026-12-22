@@ -21,6 +21,7 @@ HEAD_LINES, LINE_LIMIT = 90, 600
 WHOLE = "https://www.legislation.gov.uk/{kind}/{year}/{number}/made/data.htm"
 ACT_PART = "https://www.legislation.gov.uk/ukpga/2026/11/part/5/data.htm"
 ACT_SCHEDULE = "https://www.legislation.gov.uk/ukpga/2026/11/schedule/{number}/data.htm"
+ACT_GOODS = "16"  # 적용 대상 품목의 코드 표가 있는 부칙(제142조와 제143조가 가리킨다). 차례의 이름에 CBAM이 없어 번호로 받는다
 SCHEDULE = re.compile(r"/ukpga/2026/11/schedule/(\d+)$")
 FULL_LINES, FULL_LINE_LIMIT = 6000, 2400
 
@@ -101,7 +102,7 @@ def crawl():
             wanted = [(ACT_PART, "ukpga-2026-11-part-5")]
             for url, label in act_links or []:
                 found = SCHEDULE.search(url)
-                if found and re.search(r"CBAM|carbon border", label, re.I):
+                if found and (found.group(1) == ACT_GOODS or re.search(r"CBAM|carbon border", label, re.I)):
                     wanted.append((ACT_SCHEDULE.format(number=found.group(1)), f"ukpga-2026-11-schedule-{found.group(1)}"))
             entry["fullTextPaths"] = []
             for url, name in wanted:

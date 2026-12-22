@@ -63,10 +63,10 @@ jobs:
         timeout-minutes: 5
         run: python -m tools.collect.articles
       - name: 규제 진행 상황에 쓰는 공식 기록 갱신
-        # 유럽의회 절차, 집행위 의견수렴과 보도자료, EU 법령 데이터베이스의 연관 문서, 영국 법령, 미국 연방관보. 실패해도 나머지 수집은 계속한다.
+        # 유럽의회 절차, 집행위 의견수렴과 보도자료, EU 법령 데이터베이스의 연관 문서, 영국 법령, 영국 CBAM의 요율과 기본값, 미국 연방관보. 실패해도 나머지 수집은 계속한다.
         continue-on-error: true
         timeout-minutes: 15
-        run: python -m tools.archive.crawl --budget-minutes 10 eur-lex-related eur-lex-docs ep-oeil ec-hys ec-press-recent uk-legislation uk-govuk-recent us-fedreg to-feed
+        run: python -m tools.archive.crawl --budget-minutes 10 eur-lex-related eur-lex-docs ep-oeil ec-hys ec-press-recent uk-legislation uk-govuk-recent uk-values us-fedreg to-feed
       - name: 품목 코드 목록 갱신
         # CBAM 규정의 새 통합본이 위의 기록에 보일 때만 본문을 받아 목록(data/cn.json)을 다시 만든다. 없으면 아무것도 받지 않는다.
         continue-on-error: true

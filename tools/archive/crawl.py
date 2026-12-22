@@ -9,14 +9,14 @@ import argparse
 import sys
 import time
 
-from tools.archive import actpdf, acts, boards, cellar, council, docs, earlier, ecnews, efta, eurlex, fedreg, fulltext, govuk, hys, newsletter, oeil, pending, presscorner, primary, structure, tables, tofeed, ukleg
+from tools.archive import actpdf, acts, boards, cellar, council, docs, earlier, ecnews, efta, eurlex, fedreg, fulltext, govuk, hys, newsletter, oeil, pending, presscorner, primary, structure, tables, tofeed, ukleg, ukvalues
 from tools.archive.store import ROOT, SINCE
 from tools.common.jsonio import stamp, write_json
 
 STEPS = [("ec-news", ecnews.crawl), ("ec-newsletter", newsletter.crawl), ("eur-lex", eurlex.crawl), ("eur-lex-related", cellar.crawl),
          ("eur-lex-docs", docs.crawl), ("ep-oeil", oeil.crawl), ("ec-hys", hys.crawl), ("ec-press", presscorner.crawl), ("ec-press-recent", presscorner.recent),
          ("eu-council", council.crawl), ("eu-fulltext", fulltext.crawl), ("eu-acts", acts.crawl), ("eu-pending", pending.crawl), ("eu-structure", structure.crawl), ("eu-pdfs", actpdf.crawl), ("eu-earlier", earlier.crawl), ("eu-tables", tables.crawl), ("eu-primary", primary.crawl), ("efta-eea-lex", efta.crawl),
-         ("uk-govuk", govuk.crawl), ("uk-govuk-recent", govuk.recent), ("uk-legislation", ukleg.crawl), ("us-fedreg", fedreg.crawl), ("kr-boards", boards.crawl),
+         ("uk-govuk", govuk.crawl), ("uk-govuk-recent", govuk.recent), ("uk-legislation", ukleg.crawl), ("uk-values", ukvalues.crawl), ("us-fedreg", fedreg.crawl), ("kr-boards", boards.crawl),
          ("to-feed", tofeed.run)]
 
 
