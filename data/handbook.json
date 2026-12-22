@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-22",
+ "asOf": "2026-12-23",
  "lead": "CBAM 업무를 처음 맡은 담당자를 위해 제도의 구조와 절차를 순서대로 설명한 해설서입니다. 절마다 근거가 된 CBAM 규정과 이행규정의 조문으로 연결됩니다. 마지막 장에서는 영국 CBAM을 영국 법령에 따라 설명합니다.",
  "sources": {
   "ets-directive": {
@@ -91,8 +91,14 @@
    "url": "https://www.legislation.gov.uk/ukpga/2026/11/introduction",
    "path": "collected/archive/pages/uk-legislation/ukpga-2026-11.txt"
   },
+  "uk-notices": {
+   "text": "영국 CBAM 고시와 참조 문서 안내(Carbon Border Adjustment Mechanism: force of law notices and reference document, GOV.UK)",
+   "short": "영국 정부의 고시와 참조 문서 안내",
+   "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document",
+   "path": "collected/archive/pages/uk-values/cover-notice.txt"
+  },
   "uk-notice-admin": {
-   "text": "영국 CBAM 행정·탄소가격 경감 고시 초안(The Carbon Border Adjustment Mechanism Force of Law Notice (Draft))",
+   "text": "영국 CBAM 행정·탄소가격 경감 고시 초안(The Carbon Border Adjustment Mechanism (Administrative Provisions and Determination of Carbon Price Relief) Force of Law Notice (Draft))",
    "short": "행정·탄소가격 경감 고시 초안",
    "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document",
    "path": "collected/archive/pages/uk-values/notice-the-carbon-border-adjustment-mechanism-force-of-law-notice-draft.txt"
@@ -9180,16 +9186,10 @@
       },
       {
        "source": "uk-si-809",
-       "label": "제5조",
+       "label": "제5조, 제6조(1)",
        "contains": [
         "a good has been manufactured or processed by an installation participating in a qualifying carbon pricing scheme, including where such participation is on a voluntary basis",
-        "the requirements relating to verification in Part 4 of these Regulations have been met"
-       ]
-      },
-      {
-       "source": "uk-si-809",
-       "label": "제6조(1)",
-       "contains": [
+        "the requirements relating to verification in Part 4 of these Regulations have been met",
         "and in which the use of any revenue collected by the scheme is determined by or on behalf of such city",
         "participate in the scheme as a matter of law",
         "which imposes a cost on relevant emissions produced by participants of the scheme in some or all instances",
@@ -9220,9 +9220,17 @@
        "contains": [
         "by multiplying the effective carbon price by the relevant embodied emissions (A x B)."
        ]
+      },
+      {
+       "source": "uk-notices",
+       "label": "2026년 12월 18일에 수정된 안내",
+       "contains": [
+        "These documents are in draft and have not yet commenced.",
+        "They will have force of law when they come into effect on 1 January 2027."
+       ]
       }
      ],
-     "caveat": "분기별 부문별 국내 가격은 재무부가 요율(CBAM rate)로 공표하며, 영국 CBAM 비용 추정에서 확인할 수 있습니다. 경감액은 국세청 고시 초안에 따라 실효 탄소가격에 해당 내재배출량을 곱해 구하며, 고시는 확정 과정에서 바뀔 수 있습니다.",
+     "caveat": "분기별 부문별 국내 가격은 재무부가 요율(CBAM rate)로 공표하며, 영국 CBAM 비용 추정에서 확인할 수 있습니다. 경감액은 국세청 고시 초안에 따라 실효 탄소가격에 해당 내재배출량을 곱해 구합니다. 영국 정부는 이 고시가 2027년 1월 1일에 시행되면 법적 효력을 갖는다고 안내하고 있습니다.",
      "see": [
       {
        "href": "#handbook-carbon-price",
@@ -9335,9 +9343,18 @@
        "contains": [
         "Each of the following are to be regarded as a “recognised import based scheme” for the purposes of calculating import based carbon price relief: European Union Carbon Border Adjustment Mechanism (EU CBAM) United Kingdom Carbon Border Adjustment Mechanism (UK CBAM)"
        ]
+      },
+      {
+       "source": "uk-notices",
+       "label": "2026년 12월 18일에 수정된 안내",
+       "contains": [
+        "These documents are in draft and have not yet commenced.",
+        "They will have force of law when they come into effect on 1 January 2027.",
+        "No further changes are expected before they come into force."
+       ]
       }
      ],
-     "caveat": "고시는 아직 초안이므로 확정 과정에서 바뀔 수 있습니다.",
+     "caveat": "인정 수입 기반 제도를 지정하는 고시는 아직 초안입니다. 영국 정부는 이 고시가 2027년 1월 1일에 시행되면 법적 효력을 갖고, 그 전에 추가로 바뀔 내용은 없을 것으로 예상한다고 안내하고 있습니다.",
      "see": [
       {
        "href": "#handbook-uk.rate-relief",
@@ -9673,18 +9690,12 @@
       },
       {
        "source": "uk-si-995",
-       "label": "제12조(1)",
+       "label": "제12조(1), 제15조(1)",
        "contains": [
         "the importer(9) of the CBAM good,",
         "the installation at which the CBAM good was produced or its operator, and",
         "any installation at which a precursor good for the CBAM good was produced or the operator of the installation",
-        "is accredited by an accreditation body to verify relevant emissions for the type of CBAM good to which those emissions relate"
-       ]
-      },
-      {
-       "source": "uk-si-995",
-       "label": "제15조(1)",
-       "contains": [
+        "is accredited by an accreditation body to verify relevant emissions for the type of CBAM good to which those emissions relate",
         "be a full member of the Global Accreditation Cooperation Incorporated",
         "meet the requirements specified in a notice published by the Commissioners"
        ]
@@ -9702,6 +9713,13 @@
        "contains": [
         "a markup of 10% has been applied in all sectors except fertiliser, where no markup is applied.",
         "These default values will be in force from 1 January 2027 to 31 December 2028. From 2029, the UK will move to country-specific default values, with one default value per CBAM good per country."
+       ]
+      },
+      {
+       "source": "uk-notices",
+       "label": "2026년 12월 18일에 수정된 안내",
+       "contains": [
+        "These documents are in draft and have not yet commenced."
        ]
       }
      ],
@@ -10351,6 +10369,13 @@
        "contains": [
         "The Treasury may publish a notice specifying recognised import based schemes.",
         "The Commissioners may publish a notice setting out further provision about the calculation to be undertaken in accordance with paragraph (1)(b)"
+       ]
+      },
+      {
+       "source": "uk-notices",
+       "label": "2026년 12월 18일에 수정된 안내",
+       "contains": [
+        "These documents are in draft and have not yet commenced."
        ]
       }
      ],

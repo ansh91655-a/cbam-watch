@@ -38,7 +38,7 @@
   },
   {
    "key": "notice",
-   "text": "기본값 고시와 신고·경감 고시",
+   "text": "기본값 고시와 신고·경감 고시의 초안",
    "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document"
   },
   {
@@ -183,6 +183,21 @@
      ]
     }
    ]
+  },
+  {
+   "key": "draft",
+   "text": "기본값과 탄소가격 경감의 계산 방법을 정한 고시는 아직 초안이며, 2026년 12월 18일에 수정된 초안을 적용했습니다. 영국 정부는 고시가 2027년 1월 1일에 시행되면 법적 효력을 갖고, 그 전에 추가로 바뀔 내용은 없을 것으로 예상한다고 안내하고 있습니다.",
+   "sources": [
+    "notice"
+   ],
+   "evidence": {
+    "page": "cover-notice",
+    "contains": [
+     "These documents are in draft and have not yet commenced.",
+     "They will have force of law when they come into effect on 1 January 2027.",
+     "No further changes are expected before they come into force."
+    ]
+   }
   },
   {
    "key": "choice",

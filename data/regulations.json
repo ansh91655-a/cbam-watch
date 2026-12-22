@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-22",
+ "asOf": "2026-12-23",
  "groups": [
   {
    "code": "eu-law",
@@ -7753,7 +7753,7 @@
     ]
    },
    "analysis": {
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "basedOn": {
      "stage": "2027년 1월 1일 시행 예정",
      "events": 12
@@ -7867,15 +7867,17 @@
        },
        {
         "label": "고시와 참조 문서",
-        "text": "영국 정부 누리집에는 법적 효력이 있는 고시의 초안 셋(행정 규정과 탄소가격 경감, 배출량과 검증, 기본값)과 시스템 경계 문서(2026년 7월 10일자 1.00판), 탄소가격 검증 양식이 게시되어 있습니다. 그 페이지는 고시가 아직 시행되지 않았고 현재는 법적 효력이 없다고 적고 있습니다. 부문별 기본값을 안내하는 페이지는 2026년 10월 16일에 게시되었고, 수소의 기본값 페이지는 그 값이 고시의 값을 옮긴 것이며 원산지와 관계없이 적용된다고 적고 있습니다.",
+        "text": "영국 정부 누리집에는 법적 효력이 있는 고시의 초안 셋(행정 규정과 탄소가격 경감, 배출량과 검증, 기본값)과 시스템 경계 문서(2026년 7월 10일자 1.00판), 탄소가격 검증 양식이 게시되어 있습니다. 그 페이지는 고시가 초안이며 아직 시행되지 않았고, 2027년 1월 1일에 시행되면 법적 효력을 갖는다고 적고 있습니다. 시행 전에 추가로 바뀔 내용은 없을 것으로 예상한다고도 적고 있습니다. 2026년 12월 15일에는 탄소가격 경감의 개정 규정이 반영되었고, 12월 18일에는 전구물질의 경감액 계산에 관한 설명이 더해지고 배출량과 검증 고시 초안에 빠졌던 식과 전구물질 모니터링 부분이 정정되었습니다. 부문별 기본값을 안내하는 페이지는 2026년 10월 16일에 처음 게시되었고, 그 값은 고시의 값을 옮긴 것이며 원산지와 관계없이 적용된다고 적고 있습니다.",
         "refs": [
          "govuk-notices",
+         "govuk-boundary",
+         "hmrc",
          "govuk-defaults"
         ]
        },
        {
         "label": "요율의 공표",
-        "text": "영국 국세청의 안내는 2027년 1월 1일부터 CBAM 요율을 분기마다 그 분기가 시작될 때까지 공표하겠다고 적고 있습니다. 안내에 따르면 적용되는 요율은 제품이 속한 부문과 수입한 분기로 정해집니다. 2027년 1분기(1월 1일~3월 31일)의 요율은 이산화탄소 환산 톤당 철강 10.33파운드, 알루미늄 10.43파운드, 시멘트 9.36파운드, 비료 1.55파운드, 수소 9.85파운드입니다.",
+        "text": "영국 국세청의 안내는 CBAM 요율이 분기마다 바뀌며, 각 분기의 요율을 그 분기가 시작될 때 되도록 빨리 공표한다고 적고 있습니다. 요율은 직전 분기의 영국 배출권 경매 가격에 따라 정해지므로, 정확한 공표일은 직전 분기의 마지막 경매가 열리는 날에 따라 달라집니다. 적용되는 요율은 제품이 속한 부문과 수입한 분기로 정해집니다. 2027년 1분기(1월 1일~3월 31일)의 요율은 이산화탄소 환산 톤당 철강 10.33파운드, 알루미늄 10.43파운드, 시멘트 9.36파운드, 비료 1.55파운드, 수소 9.85파운드입니다.",
         "refs": [
          "govuk-rates"
         ]
@@ -7934,7 +7936,7 @@
        },
        {
         "label": "한국에서 지불한 탄소가격",
-        "text": "탄소가격 경감은 규정이 정한 요건을 갖춘 탄소가격제도에서 낸 금액에 주어집니다. 영국 정부가 2026년 8월 27일에 게시한 '현재의 적격 탄소가격제도 목록'에는 한국 배출권거래제(Korea Emissions Trading System, K-ETS)가 들어 있습니다. 이 목록은 2026년 6월 19일까지의 정보로 만든 초안이고 모든 제도를 담은 것은 아니라고 밝히고 있습니다. 무상할당으로 충당된 배출량은 경감을 받지 못한다고 적고 있으며, 요건에 맞는지 판단하고 경감을 청구하고 기록을 남길 책임은 납세의무자에게 있다고 적고 있습니다.",
+        "text": "탄소가격 경감은 규정이 정한 요건을 갖춘 탄소가격제도에서 낸 금액에 주어집니다. 영국 정부의 '현재의 적격 탄소가격제도 목록'에는 한국 배출권거래제(Korea Emissions Trading System, K-ETS)가 포함되어 있습니다. 2026년 12월 15일에 수정된 이 목록은 2026년 11월 27일 기준의 정보를 바탕으로 한 것이며, 모든 제도를 수록한 것은 아니라고 밝히고 있습니다. 무상할당으로 충당된 배출량은 경감을 받지 못한다고 적고 있으며, 요건에 맞는지 판단하고 경감을 청구하고 기록을 남길 책임은 납세의무자에게 있다고 적고 있습니다.",
         "refs": [
          "si-rate",
          "govuk-qcps"
@@ -8016,31 +8018,38 @@
      },
      {
       "key": "govuk-qcps",
-      "text": "영국 정부: 현재의 적격 탄소가격제도 목록(GOV.UK, 2026년 8월 27일 게시)",
+      "text": "영국 정부: 현재의 적격 탄소가격제도 목록(GOV.UK, 2026년 12월 15일 수정)",
       "url": "https://www.gov.uk/government/publications/uk-cbam-current-qualifying-carbon-pricing-schemes",
-      "basis": "web",
-      "checkedOn": "2026-11-18"
+      "basis": "stored",
+      "path": "collected/archive/pages/uk-values/schemes-carbon-border-adjustment-mechanism-list-of-current-qualifying-carbon-pricing-sch.txt"
      },
      {
       "key": "govuk-notices",
-      "text": "영국 정부: CBAM의 법적 효력이 있는 고시와 참조 문서(GOV.UK)",
+      "text": "영국 정부: CBAM의 법적 효력이 있는 고시와 참조 문서(GOV.UK, 2026년 12월 18일 수정)",
       "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document",
-      "basis": "web",
-      "checkedOn": "2026-11-18"
+      "basis": "stored",
+      "path": "collected/archive/pages/uk-values/cover-notice.txt"
+     },
+     {
+      "key": "govuk-boundary",
+      "text": "영국 정부: CBAM 시스템 경계 문서 1.00판(2026년 7월 10일자, GOV.UK)",
+      "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document/carbon-border-adjustment-mechanism-system-boundaries-document-version-100",
+      "basis": "stored",
+      "path": "collected/archive/pages/uk-values/notice-carbon-border-adjustment-mechanism-system-boundaries-document-version-100.txt"
      },
      {
       "key": "govuk-defaults",
-      "text": "영국 정부: CBAM 기본값 확인의 수소 기본값 페이지(GOV.UK, 2026년 10월 16일 게시)",
+      "text": "영국 정부: CBAM 기본값 확인의 수소 기본값 페이지(GOV.UK, 2026년 11월 19일 수정)",
       "url": "https://www.gov.uk/government/publications/check-the-default-values-for-the-carbon-border-adjustment-mechanism-cbam/hydrogen-default-values",
-      "basis": "web",
-      "checkedOn": "2026-11-18"
+      "basis": "stored",
+      "path": "collected/archive/pages/uk-values/defaults-hydrogen-default-values.txt"
      },
      {
       "key": "govuk-rates",
-      "text": "영국 국세청: CBAM 요율 안내(GOV.UK, 2026년 10월 16일 게시)",
+      "text": "영국 국세청: CBAM 요율 안내(GOV.UK, 2026년 12월 17일 수정)",
       "url": "https://www.gov.uk/guidance/rates-for-the-carbon-border-adjustment-mechanism-cbam",
-      "basis": "web",
-      "checkedOn": "2026-12-22"
+      "basis": "stored",
+      "path": "collected/archive/pages/uk-values/rates.txt"
      },
      {
       "key": "si-relief",

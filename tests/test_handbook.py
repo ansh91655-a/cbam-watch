@@ -306,7 +306,12 @@ class StoredBookTest(unittest.TestCase):
         for one in chapter["sections"]:
             if any(basis.get("source") in notices for basis in one["basis"]):
                 self.assertIn("고시", self.text(f"uk.{one['id']}"), one["id"])
-        for name in used - {guidance} - notices:
+        # 고시가 초안인지, 언제부터 효력이 있는지는 고시 페이지의 글에 댄다. 글에 '초안'이라고 적은 절마다 그 근거가 있어야, 고시가 확정된 날 상태 점검이 다시 볼 절을 알린다
+        cover = "uk-notices"
+        self.assertEqual(self.book["sources"][cover]["path"], "collected/archive/pages/uk-values/cover-notice.txt")
+        self.assertEqual({one["id"] for one in chapter["sections"] if any(basis.get("source") == cover for basis in one["basis"])},
+                         {one["id"] for one in chapter["sections"] if "고시 초안" in self.text(f"uk.{one['id']}") or "고시는 아직 초안" in self.text(f"uk.{one['id']}")})
+        for name in used - {guidance, cover} - notices:
             source = self.book["sources"][name]
             self.assertTrue(source["path"].startswith("collected/archive/pages/uk-legislation/") and source["url"].startswith("https://www.legislation.gov.uk/"), name)
             self.assertTrue(source.get("short"), name)

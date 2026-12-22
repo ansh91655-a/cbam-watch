@@ -90,7 +90,7 @@ export async function render(main, arg) {
       ]),
       row("신고 방법", [
         seg("uk-mode", "신고 방법", MODES, state.mode, (mode) => { state.mode = mode; draw(mode === "actual" ? "#ukcalc-intensity" : `[data-seg="uk-mode:${mode}"]`); }),
-        state.mode === "default" ? h("p", { class: "count", text: "영국 재무부가 고시한 기본값으로 계산합니다. 원산지와 관계없이 품목별로 같은 값이 적용됩니다." }) : null,
+        state.mode === "default" ? h("p", { class: "count", text: "영국 정부가 공표한 기본값으로 계산합니다. 원산지와 관계없이 품목별로 같은 값이 적용됩니다." }) : null,
       ]),
       state.mode === "actual" ? h("div", { class: "calc-grid" }, [
         field("ukcalc-intensity", "배출집약도(tCO2e/t)", numberInput("ukcalc-intensity", state.intensity, set("intensity"), { placeholder: `기본값 ${good.value}` }),

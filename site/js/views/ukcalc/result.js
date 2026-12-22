@@ -41,7 +41,7 @@ function reliefText(now) {
 }
 
 function steps(book, now, state) {
-  const source = now.mode === "actual" ? "입력한 배출집약도" : "영국 재무부가 고시한 기본값";
+  const source = now.mode === "actual" ? "입력한 배출집약도" : "영국 정부가 공표한 기본값";
   const rate = state.quarter === CUSTOM ? "직접 입력한 요율" : `${quarterName(book, state)} ${SECTOR[state.good.sector]} 부문의 공표 요율`;
   const rows = [
     ["내재배출량", `${fixed(now.emissions, 3)} tCO2e`, `${source} ${intensity(now.intensity)} tCO2e/t × 물량 ${weight(now.tonnes)}톤.`],
