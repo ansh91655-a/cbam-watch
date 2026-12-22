@@ -1,7 +1,7 @@
 """소급 수집의 준비 단계. 목록 화면을 받아 글, 표, 링크와 화면의 원래 내용을 그대로 적어 둔다.
 
 화면의 짜임(목록의 꼴, 쪽 넘김 주소)을 보고 뽑는 규칙을 정하려는 것이다. 결과는 _dump/ 아래에 쓰고,
-워크플로가 archive-probe 가지에 올린다(main에는 올리지 않는다).
+워크플로가 실행마다 새 가지(archive-probe-실행 번호)에 올린다(main에는 올리지 않는다).
 쓰는 법: python -m tools.archive.dump [대상 파일]   대상 파일의 기본값은 tools/archive/probe_targets.json
 """
 import json

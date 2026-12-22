@@ -10,7 +10,7 @@ on:
         options: [probe, crawl, clean]
         default: probe
       steps:
-        description: "crawl일 때 돌릴 출처 이름(띄어 적는다. 비우면 모두). 예: ec-news ep-oeil. probe일 때는 대상 파일의 경로(비우면 기본 대상)"
+        description: "crawl일 때 돌릴 출처 이름(띄어 적는다. 비우면 모두). 예: ec-news ep-oeil. probe일 때는 대상 파일의 경로(비우면 기본 대상). clean일 때는 지울 가지 이름"
         type: string
         default: ""
 
@@ -39,17 +39,25 @@ jobs:
           TARGETS: ${{ inputs.steps }}
         run: |
           # steps 칸에 대상 파일의 경로를 적으면 그 파일의 주소들을 살펴본다(비우면 기본 대상)
+          # 결과는 실행마다 새 가지(archive-probe-실행 번호)에 올려 앞서 살펴본 자료를 덮어쓰지 않는다
           python -m tools.archive.dump $TARGETS
           git config user.name "cbam-watch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -q --orphan archive-probe
-          git rm -rq --cached .
+          git checkout -q --orphan "archive-probe-$GITHUB_RUN_ID"
+          git rm -rqf --cached .
           git add -f _dump
           git commit -qm "소급 수집 준비 자료 $(TZ=Asia/Seoul date '+%F %H:%M')"
-          git push -f origin archive-probe
+          git push origin "archive-probe-$GITHUB_RUN_ID"
       - name: 살펴본 자료 가지 지우기
         if: inputs.mode == 'clean'
-        run: git push origin --delete archive-probe || echo "지울 가지가 없음"
+        env:
+          BRANCH: ${{ inputs.steps }}
+        run: |
+          # steps 칸에 적은 가지 하나만 지운다. 살펴본 자료의 가지(archive-probe로 시작하는 이름)가 아니면 지우지 않는다
+          case "$BRANCH" in
+            archive-probe*) git push origin --delete "$BRANCH" || echo "지울 가지가 없음" ;;
+            *) echo "steps 칸에 지울 가지 이름(archive-probe…)을 적을 것"; exit 1 ;;
+          esac
       - name: 지난 소식 모으기
         if: inputs.mode == 'crawl'
         timeout-minutes: 40
