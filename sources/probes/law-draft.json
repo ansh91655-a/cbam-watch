@@ -1,0 +1,16 @@
+{
+ "note": "의견수렴 중인 초안의 부속서 HTML. 집행위원회 문서의 표와 제목이 어떤 꼴로 적히는지 살펴본다.",
+ "targets": [
+  {
+   "code": "law-draft",
+   "headers": {
+    "Accept": "application/xhtml+xml, text/html;q=0.9",
+    "Accept-Language": "eng"
+   },
+   "urls": [
+    "http://publications.europa.eu/resource/cellar/607b7fd8-e432-11f1-b745-01aa75ed71a1.0001.02/DOC_2",
+    "http://publications.europa.eu/resource/cellar/607b7fd8-e432-11f1-b745-01aa75ed71a1.0001.02/DOC_3"
+   ]
+  }
+ ]
+}
