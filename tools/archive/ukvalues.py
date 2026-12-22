@@ -3,8 +3,10 @@
 GOV.UK의 내용 자료(JSON)에서 문서의 본문 HTML을 읽어 collected/archive/pages/uk-values/에 둘씩 쓴다:
 <이름>.html은 표를 읽는 프로그램(tools/ukcalc)이 쓰고, <이름>.txt는 사람이 찾아보고 근거를 대조할 때 쓴다.
 간행물(publication)은 겉장만 날마다 읽고, 겉장의 고친 시각이 달라졌을 때에만 그 안의 문서들을 다시 읽는다.
+고시의 겉장은 그 글도 cover-notice로 받아 둔다. 고시가 초안인지, 언제부터 효력이 있는지는 겉장에만 적혀 있다.
 문서를 읽지 못한 날에는 앞서 받아 둔 것을 그대로 두고, 까닭을 report의 failures에 적는다.
 """
+import html
 import re
 
 from tools.archive import govuk
@@ -27,6 +29,7 @@ BOOKS = [("defaults", "/government/publications/check-the-default-values-for-the
          ("exchange", "/government/publications/currency-exchange-rates-when-claiming-carbon-price-relief-on-carbon-border-adjustment-mechanism-cbam-goods"),
          ("notice", "/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document"),
          ("policy", "/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary")]
+COVERED = ("notice",)  # 겉장의 글도 받아 둘 간행물
 SHORT = 200  # 본문이 이보다 짧으면 받지 못한 것으로 본다
 
 
@@ -52,6 +55,12 @@ def name_of(prefix, path):
     """저장할 이름: 간행물의 이름 뒤에 문서 주소의 마지막 조각을 붙인다."""
     tail = re.sub(r"[^a-z0-9]+", "-", path.rstrip("/").rsplit("/", 1)[-1].lower()).strip("-")
     return f"{prefix}-{tail[:80].strip('-')}"
+
+
+def with_lead(cover):
+    """겉장의 소개 글(description)을 본문 앞에 붙인 문서. 소개 글은 본문 HTML에 들어 있지 않다."""
+    details = cover.get("details") or {}
+    return {**cover, "details": {**details, "body": f"<p>{html.escape(str(cover.get('description') or ''))}</p>\n{details.get('body') or ''}"}}
 
 
 def store(name, path, document):
@@ -100,6 +109,8 @@ def crawl():
         if cover is None:
             failures.append(f"{path} ({error})")
             continue
+        if prefix in COVERED:
+            take(f"cover-{prefix}", path, with_lead(cover))
         inside = {name_of(prefix, child): child for child in attachments(cover)}
         have = {name for name in pages if name.startswith(prefix + "-")}
         if books.get(prefix) == updated(cover) and set(inside) == have:
