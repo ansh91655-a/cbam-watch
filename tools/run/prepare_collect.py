@@ -12,6 +12,7 @@ import datetime
 import sys
 
 from tools.common.jsonio import now_kst, read_json, write_json
+from tools.publish import shelf
 from tools.run import dbdump
 
 DAYS = 14
@@ -36,8 +37,8 @@ def main(argv):
         date = (today - datetime.timedelta(days=back)).isoformat()
         feed = read_json(f"collected/feed/{date}.json", None)
         for item in (feed or {}).get("items", []):
-            if item["id"] in known:
-                continue
+            if item["id"] in known or not shelf.listed(by_code.get(item["source"], {})):
+                continue  # 이미 다룬 후보이거나, 사이트에 싣지 않기로 한 출처(sources/registry.json의 listed)의 옛 수집분
             if len(fresh) >= args.limit:
                 waiting += 1
                 continue

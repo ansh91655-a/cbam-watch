@@ -11,7 +11,7 @@ from tools.check import term_check
 from tools.common.jsonio import read_json, today, write_json
 from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
-from tools.publish import calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, regulations, routes, rule_steps, sectors, source_names, spread, thumbs
+from tools.publish import calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, regulations, routes, rule_steps, sectors, shelf, source_names, spread, thumbs
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
 LIST_KEY = {"items": "items", "events": "events", "digests": "digests", "terms": "terms", "topics": "topics", "prices": "prices"}
@@ -32,6 +32,8 @@ def main(argv):
         if body is None or not isinstance(body.get(LIST_KEY[name]), list):
             problems.append(f"data/{name}.json 을 읽지 못함")
             body = {LIST_KEY[name]: []}
+        if name == "items":  # 싣지 않기로 한 출처(원문이 유료인 매체)의 소식은 여기에서 빠진다. 뒤의 모든 것은 남은 소식만 본다
+            body = {**body, "items": shelf.visible(body["items"], shelf.hidden())}
         counts[name] = len(body[LIST_KEY[name]])
         bodies[name] = body
     # 출처의 이름을 화면에 적는 국문 이름으로 바꾼다(저장소의 자료는 그대로다). 뒤의 모든 것(소식, 일정, 가격, 피드)이 바꾼 이름을 쓴다

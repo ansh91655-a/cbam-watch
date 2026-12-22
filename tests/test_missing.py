@@ -89,7 +89,7 @@ class PageTest(unittest.TestCase):
         for link in links:
             self.assertTrue(link.startswith(self.site), link)                         # 사이트의 주소(site.config.json의 url)로 시작한다
             rest = link[len(self.site):]
-            self.assertTrue(rest in ("", "assets/favicon.svg") or (rest.startswith("#") and rest[1:] in views), link)
+            self.assertTrue(rest in ("", "assets/icon/favicon.svg") or (rest.startswith("#") and rest[1:] in views), link)
         self.assertIn(f'id="home" href="{self.site}"', self.page)                     # 경로를 사이트의 주소로 넘길 때 이 링크의 주소를 쓴다
 
     def test_the_build_carries_it_to_the_top_of_the_site(self):
