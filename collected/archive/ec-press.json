@@ -1,11 +1,11 @@
 {
  "source": "ec-press",
- "fetchedAt": "2026-12-21T08:49:41+09:00",
+ "fetchedAt": "2026-12-22T11:33:47+09:00",
  "since": "2025-01-01",
  "report": {
   "pages": 8,
   "listed": 400,
-  "opened": 5,
+  "opened": 2,
   "kept": 0,
   "failures": [],
   "oldest": "2025-02-18",
@@ -140,6 +140,7 @@
    "MEX/26/2853",
    "MEX/26/2873",
    "MEX/26/2882",
+   "MEX/26/2893",
    "MEX/26/462",
    "QANDA/25/1268",
    "QANDA/25/1688",
@@ -258,6 +259,7 @@
    "STATEMENT/26/2830",
    "STATEMENT/26/2861",
    "STATEMENT/26/2889",
+   "STATEMENT/26/2902",
    "STATEMENT/26/53"
   ]
  },

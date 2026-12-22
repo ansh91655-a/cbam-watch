@@ -1,6 +1,6 @@
 {
  "source": "uk-govuk",
- "fetchedAt": "2026-12-21T08:49:50+09:00",
+ "fetchedAt": "2026-12-22T11:33:53+09:00",
  "since": "2025-01-01",
  "report": {
   "documents": 19,
@@ -8,11 +8,22 @@
   "changes": 247,
   "failures": [],
   "recent": {
-   "reread": 4,
+   "reread": 3,
    "failures": []
   }
  },
  "entries": [
+  {
+   "date": "2026-12-21",
+   "title": "HMRC email updates, videos and webinars for tax agents and advisers",
+   "note": "A recorded webinar about ‘trading losses for individuals subject to Income Tax rules’ has been added.",
+   "url": "https://www.gov.uk/guidance/help-and-support-for-agents",
+   "type": "detailed_guide",
+   "firstPublished": "2017-11-30",
+   "via": "collection",
+   "key": "/guidance/help-and-support-for-agents@2026-12-21",
+   "textPath": "collected/archive/pages/uk-govuk/changes.txt"
+  },
   {
    "date": "2026-12-18",
    "title": "Carbon Border Adjustment Mechanism: force of law notices and reference document",
