@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/probe.yml"
       - "tools/probe/**"
+      - "sources/probes/korea.json"
 
 permissions:
   contents: write
@@ -26,7 +27,7 @@ jobs:
       - name: 본문 추출 도구 설치
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: 점검 실행
-        run: python -m tools.probe.probe
+        run: python -m tools.probe.candidates
       - name: 결과 올리기
         run: |
           git config user.name "cbam-watch-bot"
