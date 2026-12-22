@@ -1,5 +1,5 @@
 {
- "acceptedAt": "2026-12-15T19:47:46+09:00",
+ "acceptedAt": "2026-12-22T16:09:27+09:00",
  "seen": {
   "의회 절차의 사건": {
    "2025/0039(COD) 2025-02-26 Legislative proposal published": "COM(2025)0087",
@@ -39,6 +39,7 @@
    "2025/0419(COD) 2026-09-15 Decision by Parliament, 1st reading": "T10-0276/2026",
    "2025/0419(COD) 2026-09-15 Results of vote in Parliament": "",
    "2025/0419(COD) 2026-09-15 Matter referred back to the committee responsible for interinstitutional negotiations": "",
+   "2026/0211(COD) 2026-09-15 Decision by Parliament, 1st reading": "T10-0420/2026",
    "2026/0212(COD) 2026-09-17 Committee referral announced in Parliament, 1st reading": "",
    "2026/0211(COD) 2026-10-19 Vote in committee, 1st reading": "",
    "2026/0211(COD) 2026-10-19 Committee report tabled for plenary, 1st reading": "A10-0276/2026",
@@ -55,7 +56,7 @@
    "2025/0418(COD)": "Awaiting Parliament's position in 1st reading",
    "2026/0212(COD)": "Awaiting Parliament's position in 1st reading",
    "2025/0574(CNS)": "Awaiting committee decision",
-   "2026/0211(COD)": "Awaiting Parliament's position in 1st reading"
+   "2026/0211(COD)": "Awaiting Council's 1st reading position"
   },
   "의회 절차의 예정 일정": {
    "2025/0039(COD)": "",
@@ -66,11 +67,11 @@
    "2026/0211(COD)": ""
   },
   "집행위 의견수렴": {
-   "16932 CBAM declarations": "ISC_WORKFLOW/OPEN/2026/11/19~2026/12/17",
    "16933 Rules on the adjustment of CBAM certificates to reflect the EU ETS free allocation": "INIT_PLANNED/DISABLED/2026/02/19~",
    "14123 Qualifications for accreditation of verifiers and verification principles for CBAM purposes": "INIT_PLANNED/DISABLED/2024/01/18~",
    "15132 Amendment of the Implementing Act on the CBAM Registry": "INIT_PLANNED/DISABLED/2025/10/09~",
    "14115 Rules for customs procedures for CBAM purposes": "INIT_PLANNED/DISABLED/2024/01/17~",
+   "16932 CBAM declarations": "ISC_WORKFLOW/CLOSED/2026/11/19~2026/12/17",
    "14829 Adjustment of the obligation to surrender CBAM certificates to take account of ETS free allowances phase-out": "PLANNING_WORKFLOW/CLOSED/2025/08/28~2025/09/25",
    "14748 Extension of the scope of the carbon border adjustment mechanism to downstream products and anti-circumvention measures": "OPC_LAUNCHED/CLOSED/2025/07/01~2025/08/26",
    "14828 Carbon border adjustment mechanism (CBAM) methodology for the definitive period": "PLANNING_WORKFLOW/CLOSED/2025/08/28~2025/09/25",
@@ -83,6 +84,8 @@
    "14759 Commission Implementing Regulation for goods brought to the exclusive economic zone of Member States": "ADOPTION_WORKFLOW/DISABLED/2025/11/30~"
   },
   "법령 데이터베이스의 연관 문서": {
+   "32025R2083R(02)": "2026-12-16 ",
+   "22026A06647": "2026-12-07 Agreement on Norway and Iceland joining the Joint Procurement Agreement to procure the Carbon Border Adjustment Mechanis",
    "32023R0956R(05)": "2026-11-27 ",
    "52026SC0348": "2026-11-19 COMMISSION STAFF WORKING DOCUMENT Second Biennial Transparency Report and Ninth National Communication Accompanying the ",
    "62023CJ0512": "2026-11-12 Judgment of the Court (Second Chamber) of 12 November 2026.#Republic of Poland v European Parliament and Council of the ",
@@ -120,6 +123,7 @@
    "32025R2621": "2025-12-16 Commission Implementing Regulation (EU) 2025/2621 of 16 December 2025 laying down rules for the application of Regulatio",
    "32025R2620": "2025-12-16 Commission Implementing Regulation (EU) 2025/2620 of 16 December 2025 laying down rules for the application of Regulatio",
    "32025R2619": "2025-12-16 Commission Implementing Regulation (EU) 2025/2619 of 16 December 2025 laying down rules for the application of Regulatio",
+   "C/2026/06574": "2025-12-15 Verbatim report of proceedings of 15 December 2025",
    "32025R2550": "2025-12-10 Commission Implementing Regulation (EU) 2025/2550 of 10 December 2025 amending and correcting Implementing Regulation (E",
    "32025R2549": "2025-12-10 Commission Implementing Regulation (EU) 2025/2549 of 10 December 2025 amending and correcting Implementing Regulation (E",
    "32025R2548": "2025-12-10 Commission Implementing Regulation (EU) 2025/2548 of 10 December 2025 laying down rules for the application of Regulatio",
@@ -204,6 +208,7 @@
    "62024CO0519": "없음"
   },
   "집행위 보도자료": {
+   "READ/26/2859": "2026-12-16 Joint press release following the EU-India Leaders' Meeting",
    "MEX/26/2638": "2026-12-01 Daily News 01 / 12 / 2026",
    "IP/26/2634": "2026-12-01 Commission welcomes political agreement on the strengthening of the Carbon Border Adjustment Mechanism ",
    "STATEMENT/26/2512": "2026-11-20 Joint Statement of the European Union and the United Kingdom Summit, 20 November 2026",
@@ -271,6 +276,13 @@
    "2026 c. 11": "Finance Act 2026"
   },
   "영국 정부 자료": {
+   "/guidance/help-and-support-for-agents@2026-12-21": "HMRC email updates, videos and webinars for tax agents and advisers | A recorded webinar about ‘trading losses for individuals subject to Income Tax r",
+   "/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document@2026-12-18": "Carbon Border Adjustment Mechanism: force of law notices and reference document | Updates made to the ‘The Carbon Border Adjustment Mechanism (Administrative Prov",
+   "/government/publications/carbon-border-adjustment-mechanism-cbam-technical-guidance-for-monitoring-verifying-and-reporting-emissions@2026-12-18": "Carbon Border Adjustment Mechanism (CBAM): technical guidance for monitoring, verifying and reportin | The 'Carbon Border Adjustment Mechanism (CBAM) — technical guide' has been updat",
+   "/guidance/rates-for-the-carbon-border-adjustment-mechanism-cbam@2026-12-17": "Rates for the Carbon Border Adjustment Mechanism (CBAM) | Information about 'Quarter 1 2027 Exchange rates when claiming Carbon Border Adj",
+   "/government/publications/illustrative-cbam-rates-and-worked-example-for-carbon-border-adjustment-mechanism-cbam@2026-12-17": "Illustrative CBAM rates and worked example for Carbon Border Adjustment Mechanism (CBAM) | Can we go with just the second sentence. “Page updated to remove the illustrativ",
+   "/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary@2026-12-17": "Carbon border adjustment mechanism (CBAM): Policy summary | Page updated to reflect the publication of actual CBAM rates for Quarter 1 (1 Ja",
+   "/government/publications/carbon-border-adjustment-mechanism-cbam-communications-resources@2026-12-16": "Carbon Border Adjustment Mechanism (CBAM) — communications resources | Page republished to include fully updated communications resources.",
    "/guidance/keeping-records-for-carbon-border-adjustment-mechanism-cbam@2026-12-15": "Keeping records for Carbon Border Adjustment Mechanism (CBAM) | Information about claiming import-based Carbon Price Relief and how you calculat",
    "/government/publications/uk-cbam-current-qualifying-carbon-pricing-schemes@2026-12-15": "UK CBAM: Current qualifying carbon pricing schemes | Page updated to include additional qualifying carbon pricing schemes.",
    "/government/publications/currency-exchange-rates-when-claiming-carbon-price-relief-on-carbon-border-adjustment-mechanism-cbam-goods@2026-12-15": "Currency exchange rates when claiming Carbon Price Relief on Carbon Border Adjustment Mechanism (CBA | First published.",
