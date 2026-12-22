@@ -17,7 +17,7 @@ def fact_problems(item, source):
     """제목·요약·실무 영향의 수치와 날짜가 원문 글에 있는지 본다. factAllow에 적은 값은 사유(factNote)가 있을 때만 넘어간다."""
     result = fact_check.check(_joined(item, TEXT_FIELDS), source)
     allowed = {str(value) for value in item.get("factAllow", [])} if str(item.get("factNote", "")).strip() else set()
-    missing = [value for value in result["missingDates"] + result["missingNumbers"] if value not in allowed]
+    missing = [value for value in fact_check.failures(result) if value not in allowed]
     return ["사실 대조: 원문에서 찾지 못함 " + ", ".join(missing)[:120]] if missing else []
 
 

@@ -55,7 +55,8 @@ def summarize(runs, day):
         if not verify:
             problems.append(NO_VERIFY)
     monday = (date - datetime.timedelta(days=1)).isoformat()
-    if date.weekday() == 1 and not any(run.get("kind") == "weekly" and str(run.get("startedAt", "")).startswith(monday) for run in runs):
+    # 월요일에 돌지 못한 주간 작업을 화요일에 늦게라도 돌렸으면 빠진 것이 아니다
+    if date.weekday() == 1 and not any(run.get("kind") == "weekly" and monday <= str(run.get("startedAt", ""))[:10] <= day for run in runs):
         problems.append(NO_WEEKLY)
     for run in collect + verify + adhoc + translate + review:
         for problem in run.get("problems", []) or []:

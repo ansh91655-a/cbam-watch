@@ -152,7 +152,7 @@ def problems(rule, check_text, kinds=("format", "evidence")):
             if stored and len(stored) == len(cited):  # 모아 둔 자료만 가리키는 문단: 날짜와 수를 자료의 글과 대조한다
                 result = fact_check.check(f"{item.get('label') or ''} {text}", texts)  # 자료의 글마다 따로 넘긴다(같은 글은 한 번만 읽힌다)
                 if not result["ok"]:
-                    found.append((spot, f"근거 어긋남: 자료에서 찾지 못한 날짜 {result['missingDates']}, 수 {result['missingNumbers']}"))
+                    found.append((spot, f"근거 어긋남: 자료에서 찾지 못한 날짜 {result['missingDates']}, 수 {result['missingNumbers']}, 원문과 다른 경계 {result['boundMismatch']}"))
     unused = [key for key in keys if key not in used]
     if unused:
         found.append((where, f"어느 문단도 가리키지 않는 근거 자료: {unused}"))

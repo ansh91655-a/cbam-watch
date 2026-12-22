@@ -1,6 +1,8 @@
 """주간 작업이 다룰 지난주의 게시 항목을 고른다.
 
 지난주는 오늘이 속한 주의 바로 앞 주(월요일부터 일요일, 한국 시각)다.
+빠진 주(missedWeeks): 지난 몇 주 가운데 그 주에 나온 소식이 실렸는데 주간 요약이 없는 주. 주간 실행이 돌지 못한 주를 다음 주간 실행이 메우게 한다.
+  메울 때는 --date에 그 주의 다음 월요일(missedWeeks의 date)을 주고 --audit-backfill 0으로 돌린다.
 쓰는 법: python -m tools.run.week_items --out /tmp/run/week.json [--audit 5] [--date 2026-11-16]
 - week.json: 기간, 그 주의 항목, 다시 대조할 표본(audit)
 - 그 주의 항목은 그 주에 이 사이트에 오른 것이다(listed). 지난 소식을 한꺼번에 채운 항목(backfill 표시)은 오른 날이 뜻이 없으므로
@@ -20,6 +22,7 @@ from tools.common.jsonio import now_kst, read_json, write_json
 from tools.run import dbdump
 
 LONG_SUMMARY = 120  # 이보다 짧은 요약은 제목만 옮긴 한 줄짜리로 본다
+MISSED_BACK = 4  # 요약이 빠졌는지 돌아보는 주의 수(바로 앞 주는 빼고)
 LATE_DAYS = 7  # 원문이 그 주가 시작되기 이만큼보다 더 전에 나온 소식은 뒤늦게 실은 것으로 본다
 
 
@@ -63,6 +66,25 @@ def backfill_sample(everything, week_id, size, db_dir):
     return left[:size]
 
 
+def missed_weeks(everything, digests, day, back=MISSED_BACK):
+    """요약이 빠진 주의 목록, 이른 것부터: [{"id", "from", "to", "date", "items"}]. 바로 앞 주는 지금 쓸 것이므로 넣지 않는다.
+
+    그 주에 나온 소식이 없는 주는 요약을 쓰지 않는 것이 맞으므로 빠진 것으로 보지 않는다. 첫 요약보다 앞선 주도 보지 않는다.
+    """
+    have = {str(row.get("id", "")) for row in digests}
+    if not have:
+        return []
+    first = min(str(row.get("from", "")) for row in digests)
+    found = []
+    for weeks in range(back, 0, -1):
+        start, end = last_week(day - datetime.timedelta(days=7 * weeks))
+        week_id = f"{start.isoformat()}_{end.isoformat()}"
+        fresh = [item for item in of_week(everything, start, end) if not item["late"]]
+        if week_id not in have and start.isoformat() >= first and fresh:
+            found.append({"id": week_id, "from": start.isoformat(), "to": end.isoformat(), "date": (end + datetime.timedelta(days=1)).isoformat(), "items": len(fresh)})
+    return found
+
+
 def main(argv):
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
@@ -82,13 +104,16 @@ def main(argv):
     audit = [item["id"] for item in auto[:max(0, args.audit)]]
     in_week = {item["id"] for item in items}  # 그 주의 항목은 위의 표본에서 뽑으므로 지난 소식 표본에서는 뺀다
     older = backfill_sample([item for item in everything if item["id"] not in in_week], week_id, args.audit_backfill, args.db_dir)
+    missed = missed_weeks(everything, read_json("data/digests.json", {"digests": []}).get("digests", []), day)
     out = pathlib.Path(args.out)
     write_json(out, {"id": week_id, "from": start.isoformat(), "to": end.isoformat(), "items": items, "audit": audit,
-                     "auditBackfill": [item["id"] for item in older], "backfillItems": older})
+                     "auditBackfill": [item["id"] for item in older], "backfillItems": older, "missedWeeks": missed})
     text = "\n\n".join(f"{item.get('title', '')}\n{item.get('summary', '')}\n{item.get('impact', '')}" for item in items)
     out.with_suffix(".txt").write_text(text + "\n", encoding="utf-8")
     late = sum(1 for item in items if item["late"])
     print(f"지난주 {start} ~ {end}: 항목 {len(items)}건(뒤늦게 실은 것 {late}건), 다시 대조할 표본 {len(audit)}건, 지난 소식 표본 {len(older)}건")
+    for week in missed:
+        print(f"요약이 빠진 주: {week['from']} ~ {week['to']}(그 주의 소식 {week['items']}건). --date {week['date']}로 메운다")
     for item in items:
         mark = "*" if item["id"] in audit else " "
         when = str(item.get("published", "") or "날짜 없음")[:10]

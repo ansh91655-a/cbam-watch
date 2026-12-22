@@ -10,6 +10,7 @@
   --dry-run을 붙이면 적을 글만 출력한다.
 """
 import argparse
+import datetime
 import hashlib
 import json
 import os
@@ -18,6 +19,17 @@ import sys
 from tools.common.jsonio import now_kst, read_json, today
 from tools.notify import github, messages, reports
 from tools.run import health
+
+WATCH_AT = datetime.time(11, 0)  # .github/workflows/notify.yml의 예약 시각(11:10)보다 조금 앞
+
+
+def watch_day(moment):
+    """'오늘 보고가 없는가'를 물을 날. GitHub의 예약 실행은 늦게 시작하는 일이 있다(2026-12-14 11:10의 것이 다음 날 02:16에 돌아 아직 올 때가 아닌 보고가 없다고 알렸다).
+
+    그래서 11:10이 되기 전에 돌면 앞날의 것이 늦게 돈 것으로 본다.
+    """
+    late = moment.time() < WATCH_AT
+    return (moment - datetime.timedelta(days=1)).date() if late else moment.date()
 
 
 def pending(event, message, owner, sha="", url="", report="", name=""):
@@ -41,8 +53,9 @@ def pending(event, message, owner, sha="", url="", report="", name=""):
         body = {"daily": messages.daily, "weekly": messages.weekly}.get(report["kind"])
         text = body(report, owner) if body else messages.test(report.get("message", ""), owner)
         notices.append((messages.marker(report["kind"], report["_key"]), text))
-    if event == "watch" and now_kst().weekday() < 5 and not reports.has_daily(found, day):
-        notices.append((messages.marker("watch", day), messages.watch(day, health.report(), owner)))
+    due = watch_day(now_kst())
+    if event == "watch" and due.weekday() < 5 and not reports.has_daily(found, due.isoformat()):
+        notices.append((messages.marker("watch", due.isoformat()), messages.watch(due.isoformat(), health.report(), owner)))
     return notices
 
 

@@ -1,9 +1,10 @@
 """유럽의회 입법 관측소(Legislative Observatory)의 절차 기록에서 주요 사건(Key events)을 모은다."""
 import time
 
+from tools.archive import chronology
 from tools.archive.store import ROOT, SINCE, iso_from_numbers, save_index, save_text
 from tools.common.htmltext import decode, parse
-from tools.common.jsonio import read_json
+from tools.common.jsonio import read_json, today
 from tools.common.net import fetch, header
 
 PAGE = "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference={reference}"
@@ -91,5 +92,7 @@ def crawl():
             entry.update({"url": url, "textPath": path})
         entries += [entry for entry in found if entry["date"] >= SINCE]
         report["procedures"][reference] = {"title": title, "events": len(found), "status": status_of(lines), "forecasts": forecasts_of(rows), "url": url}
-    save_index("ep-oeil", sorted(entries, key=lambda entry: (entry["date"], entry["procedure"])), report)
+    entries = sorted(chronology.first_seen(entries, before.get("entries", []), today()), key=lambda entry: (entry["date"], entry["procedure"]))
+    report["dateDoubts"] = list(chronology.doubts(entries).values())
+    save_index("ep-oeil", entries, report)
     return report

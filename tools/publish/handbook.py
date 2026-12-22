@@ -239,7 +239,8 @@ def section_problems(where, section, term_index=None, known=None, laws_dir=None,
             if act_id not in known["acts"]:
                 found.append((where, f"{DRIFT}: 규정 원문에 없는 문서 {act_id}"))
                 continue
-            if part_id and part_id not in known["parts"][act_id]:
+            if part_id and part_id not in known["parts"][act_id] and not (laws_dir and _part_text(laws_dir, act_id, part_id, cache if cache is not None else {})):
+                # 차례(toc)에는 맺음과 각주가 들지 않으므로, 차례에 없으면 문서의 글에 있는 조각인지 한 번 더 본다
                 found.append((where, f"{DRIFT}: {act_id}에 없는 조각 {part_id}"))
                 continue
             if laws_dir is None and act_id not in (cache or {}):

@@ -7,8 +7,11 @@
 - 형식: id, 제목, 요약, 종류, 중요도, 링크, 게시일의 꼴
 - 주제(topic)는 data/topics.json의 code 가운데 하나여야 한다. 비었거나 목록에 없으면 막지 않고 '기타'(etc)로 싣고,
   결과의 topicDefaulted에 적는다(주제가 틀렸다고 검증을 통과한 소식을 묵히지 않는다).
-- 사실: 저장소에 원문 글(sourceTextPath)이 있으면, 제목·요약·실무 영향에 나온 수치와 날짜가 그 글에 있어야 한다.
-  검증 실행이 표기 차이라고 사유(factNote)를 적은 경우에만 넘어간다.
+- 사실: 저장소에 원문 글(sourceTextPath)이 있으면, 제목·요약·실무 영향에 나온 수치와 날짜가 그 글에 있고 경계(이상·초과 따위)가 같아야 한다.
+  제목만으로 쓴 소식(등급 C, brief)은 수집 기록의 원문 제목과 견준다.
+  검증 실행이 표기 차이라고 적은 값(factNote)만 넘어간다. 경계가 다른 것은 넘어가지 않는다.
+- 날짜: 유럽의회 절차 기록의 날짜가 문서 번호의 차례와 어긋나면(tools/archive/chronology.py) 싣지 않는다.
+  다른 공식 문서로 날짜를 확인했으면 factNote에 그 문서 번호(T10-0420/2026 따위)와 확인한 자료를 적는다.
 원문 발췌(excerpt)는 EU 공식 출처(등급 A)이고 원문 글에 그대로 있을 때만 싣는다. 아니면 발췌만 빼고 싣는다.
 초안에 brief가 참이면(본문을 읽지 못해 제목만 옮긴 소식) 그 표시를 그대로 싣는다. 사이트가 한 줄 소식으로 보여 준다.
 마지막 줄에 결과를 JSON으로 출력한다.
@@ -19,12 +22,14 @@ import pathlib
 import re
 import sys
 
-from tools.check import excerpt_check, fact_check
+from tools.archive import chronology
+from tools.check import dates, excerpt_check, fact_check
 from tools.common.jsonio import read_json, stamp, today, write_json
 from tools.publish import topics
-from tools.run import dbdump
+from tools.run import dbdump, feed_title
 
 KINDS = {"법령", "가이던스", "가격", "입법", "제도 안내", "국내", "해외", "행사", "원문 변경", "소식"}
+OEIL = "collected/archive/ep-oeil.json"  # 유럽의회 절차 기록
 LEVELS = {"높음", "보통", "낮음"}
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{5,79}$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -61,15 +66,57 @@ def _source_text(item):
     return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else None
 
 
+def explained(failure, note):
+    """판정이 적은 표기 차이(factNote)가 이 어긋남을 설명하는가. 적힌 값과 같은 날이나 수여야 한다(다른 어긋남까지 넘기지 않는다)."""
+    if failure.startswith("경계가 다름"):
+        return False
+    if failure in note:
+        return True
+    big = re.fullmatch(r"([\d,.]+)\s*[만억조].*", failure)
+    if big and big[1] in fact_check.numbers(note):  # '12만'의 12를 환산이라고 적은 것
+        return True
+    noted, rest = dates.find(note)
+    months, _ = dates.find_months(rest)
+    return failure in {f"{y}-{m:02d}-{d:02d}" for y, m, d in noted} | {f"{y}-{m:02d}" for y, m in months}
+
+
 def fact_problems(item, verdict, source):
-    """원문 글이 있을 때 수치와 날짜를 대조한다. 어긋나면 사유를, 아니면 빈 목록을 돌려준다."""
-    if source is None or str(verdict.get("factNote", "")).strip():
+    """원문 글이 있을 때 수치, 날짜, 경계(이상·초과 따위)를 대조한다. 어긋나면 사유를, 아니면 빈 목록을 돌려준다.
+
+    판정에 표기 차이(factNote)가 적혀 있으면 거기에 적힌 값만 넘어간다. 경계가 다른 것은 표기 차이가 아니므로 넘기지 않는다.
+    """
+    if source is None:
         return []
     text = "\n".join(str(item.get(field, "")) for field in ("title", "summary", "impact"))
     result = fact_check.check(text, source)
-    if result["ok"]:
+    note = str(verdict.get("factNote", "")).strip()
+    left = [failure for failure in fact_check.failures(result) if not (note and explained(failure, note))]
+    return ["사실 대조: 원문에서 찾지 못함 " + ", ".join(left)[:120]] if left else []
+
+
+def _title_text(item):
+    """제목만으로 쓴 소식의 원문: 수집 프로그램이 출처 화면에서 읽은 제목들. 본문 없이 실리는 소식도 수와 경계를 대조하게 한다."""
+    if not (item.get("brief") is True or item.get("tier") == "C"):
+        return None
+    texts = [str(entry.get("text", "")) for entry in feed_title.lookup(item)["entries"]]
+    return "\n".join(texts) if any(text.strip() for text in texts) else None
+
+
+def doubted_dates(item, verdict, rows=None):
+    """유럽의회 절차 기록의 소식이 믿기 어려운 날짜를 옮겼으면 그 까닭. 판정의 factNote가 그 문서 번호를 대고 날짜를 확인했다고 적었으면 넘어간다."""
+    if not str(item.get("sourceCode", "")).startswith("ep-oeil"):
         return []
-    return ["사실 대조: 원문에서 찾지 못함 " + ", ".join(result["missingDates"] + result["missingNumbers"])[:80]]
+    rows = read_json(OEIL, {}).get("entries", []) if rows is None else rows
+    text = "\n".join(str(item.get(field, "")) for field in ("title", "summary", "impact"))
+    said, _ = dates.find(text)
+    said = {f"{y}-{m:02d}-{d:02d}" for y, m, d in said} | {str(item.get("published", ""))}
+    note, found = str(verdict.get("factNote", "")), []
+    for at, why in chronology.doubts(rows).items():
+        row = rows[at]
+        code = "ep-oeil-" + str(row.get("procedure", "")).split("(")[0].replace("/", "-")
+        if item["sourceCode"] == code and row.get("date") in said and not (row.get("reference") and row["reference"] in note):
+            found.append(why[:160])
+    return found
 
 
 def checked_excerpt(item, source):
@@ -98,7 +145,7 @@ def main(argv):
         if verdict.get("result") != "pass" or item is None or item_id in published:
             continue
         source = _source_text(item)
-        found = format_problems(item) or fact_problems(item, verdict, source)
+        found = format_problems(item) or fact_problems(item, verdict, source if source is not None else _title_text(item)) or doubted_dates(item, verdict)
         if found:
             rejected.append({"id": item_id, "problems": found})
             continue

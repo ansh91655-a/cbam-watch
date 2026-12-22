@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-26",
+ "asOf": "2026-12-22",
  "lead": "CBAM을 처음 맡은 담당자를 위해 제도가 어떻게 돌아가는지를 차례로 풀어 쓴 해설서입니다. 절마다 근거가 된 CBAM 규정과 이행규정의 조문으로 이어집니다. 마지막 장은 영국 CBAM을 영국 법령에 따라 설명합니다.",
  "sources": {
   "ets-directive": {
@@ -72,6 +72,12 @@
    "short": "영국 국세청 안내의 갱신 기록",
    "url": "https://www.gov.uk/government/collections/carbon-border-adjustment-mechanism",
    "path": "collected/archive/pages/uk-govuk/changes.txt"
+  },
+  "uk-si-1330": {
+   "text": "영국 CBAM 탄소가격 경감·기타 개정 규정(The Carbon Border Adjustment Mechanism (Carbon Price Relief and Miscellaneous Amendments) Regulations 2026, SI 2026/1330)",
+   "short": "탄소가격 경감 개정 규정(SI 2026/1330)",
+   "url": "https://www.legislation.gov.uk/uksi/2026/1330/made",
+   "path": "collected/archive/pages/uk-legislation/uksi-2026-1330-full.txt"
   }
  },
  "chapters": [
@@ -5247,7 +5253,7 @@
       "영국 CBAM은 영국으로 수입되는 CBAM 대상 품목에 내재된 배출량에 매기는 세금입니다. 2026년 재정법(Finance Act 2026) 제5편은 탄소국경조정제도(carbon border adjustment mechanism, CBAM)라는 세금을 부과한다고 정하고, CBAM 대상 품목이 영국으로 수입될 때 그 품목의 내재배출량에 과세합니다.",
       "제5편은 2027년 1월 1일 이후 영국으로 수입되는 제품에 적용됩니다. CBAM의 징수와 관리는 영국 국세청(HMRC)이 맡습니다.",
       "제5편은 과세(제143조~제150조와 부칙(Schedule) 16), 행정과 집행(제151조와 부칙 17), 범죄(제152조와 부칙 18), 일반 규정(제153조~제158조와 부칙 19)으로 이루어집니다. 세부 사항은 재무부와 국세청이 만드는 규정과 고시(notice)에 맡겼습니다.",
-      "2026년에 만들어진 하위 법령은 아래 표와 같습니다. 네 규정의 시행일은 모두 2027년 1월 1일입니다. 이자 시행일 명령은 2009년 재정법의 이자 규정이 CBAM에 적용되기 시작하는 날을 2027년 1월 1일로 정합니다."
+      "2026년에 만들어진 하위 법령은 아래 표와 같습니다. 행정 규정, 요율·탄소가격 경감 규정, 경과 규정, 배출량·검증 규정의 시행일은 모두 2027년 1월 1일입니다. 탄소가격 경감 개정 규정도 2027년 1월 1일에 시행되며, 시행일 조항(제1조)과 배출량·검증 규정을 고치는 제19조(2)만 하루 앞선 2026년 12월 31일에 시행됩니다. 이자 시행일 명령은 2009년 재정법의 이자 규정이 CBAM에 적용되기 시작하는 날을 2027년 1월 1일로 정합니다."
      ],
      "table": {
       "head": [
@@ -5280,6 +5286,11 @@
         "배출량·검증 규정(SI 2026/995)",
         "내재배출량의 산정, 모니터링 기간, 검증기관과 인정기구, 검증보고서, 기록, 행정 규정의 기록과 신고서 기재 사항의 보완",
         "2026년 9월 8일"
+       ],
+       [
+        "탄소가격 경감 개정 규정(SI 2026/1330)",
+        "수입 기반 탄소가격 경감의 도입, 생산 기반 탄소가격 경감 계산의 보완, 원산지 기록을 비롯한 행정 규정과 배출량·검증 규정의 개정",
+        "2026년 12월 14일"
        ]
       ]
      },
@@ -5305,9 +5316,10 @@
       },
       {
        "source": "uk-fa-part5",
-       "label": "제143조(1)",
+       "label": "제143조(1), 제158조(1)",
        "contains": [
-        "CBAM is charged on the emissions embodied in a CBAM good when the good is imported into the United Kingdom."
+        "CBAM is charged on the emissions embodied in a CBAM good when the good is imported into the United Kingdom.",
+        "This Part has effect in relation to goods imported into the United Kingdom on or after 1 January 2027."
        ]
       },
       {
@@ -5316,13 +5328,6 @@
        "contains": [
         "Regulations under this Part may make provision by reference to things specified in a notice that is",
         "may be amended or withdrawn by a further notice"
-       ]
-      },
-      {
-       "source": "uk-fa-part5",
-       "label": "제158조(1)",
-       "contains": [
-        "This Part has effect in relation to goods imported into the United Kingdom on or after 1 January 2027."
        ]
       },
       {
@@ -5371,6 +5376,15 @@
         "Made 8th September 2026 Laid before the House of Commons 9th September 2026",
         "These Regulations come into force on 1st January 2027.",
         "This Statutory Instrument has been made partly in consequence of a defect in S.I. 2026/802"
+       ]
+      },
+      {
+       "source": "uk-si-1330",
+       "label": "머리와 제1조",
+       "contains": [
+        "at 3.15 p.m. on 14th December 2026",
+        "subject to paragraph (2), come into force on 1st January 2027.",
+        "This regulation and regulation 19(2) come into force on 31st December 2026."
        ]
       }
      ],
@@ -5636,8 +5650,8 @@
       "세액은 부문별 국내 가격(sectoral domestic price)에 그 품목의 내재배출량(이산화탄소 환산톤)을 곱한 금액입니다. 재무부는 부문별 국내 가격을 CBAM 부문마다, 분기마다 계산해 공표합니다. 품목에는 그 품목이 속한 부문과 납세의무가 생긴 분기의 가격을 씁니다.",
       "계산은 두 단계입니다. 먼저 직전 분기에 열린 영국 배출권거래제(UK ETS) 배출권 경매의 낙찰가격을 모두 평균합니다. 그 분기에 경매로 팔린 배출권이 없었으면, 경매로 배출권이 팔린 가장 최근 분기의 낙찰가격을 모두 평균합니다. 이어서 그 가격을 그 부문의 기준 무상할당 비율에 조정 계수를 적용한 비율만큼 낮춥니다. 조정 계수는 위임규정 (EU) 2019/331 제16조(14)가 그 분기가 속한 해에 대응하는 의무이행연도에 대해 정한 계수와 같습니다. 규정의 각주에 따르면 이 제16조는 영국 법령(SI 2026/278)으로 개정되었고, 제16조(14)는 영국 CBAM 부문에서 가동하는 일부 하위사업장의 사업자가 2027~2030년 의무이행연도마다 받을 무상 배출권을 계산할 때 적용하는 영국 CBAM 감축 계수를 정합니다.",
       "기준 무상할당 비율은 그 부문의 품목을 생산하는 영국 안 하위사업장의 배출량 가운데 무상 배출권으로 덮인 비율의 평균입니다. 2019년 의무이행연도에는 EU 배출권거래제의 무상 배출권을, 2022년과 2023년 의무이행연도에는 영국 배출권거래제의 무상 배출권을 봅니다. 그 부문의 배출량이 없던 연도는 빼고 셉니다.",
-      "같은 배출량에 대해 세금, 배출권거래제의 배출권 대가, 다른 나라가 수입 때 물리는 금액 같은 다른 금전 부담이 있으면 세액을 줄일 수 있습니다. 이미 낸 금액과 앞으로 낼 금액, 배출량과 간접적으로 관련된 금액도 여기에 들어갑니다. 규정은 이 경감을 받을 요건으로, 제품을 제조하거나 가공한 사업장이 적격 탄소가격제도에 참여하고 있을 것(자발적 참여를 포함)과 검증 요건을 갖출 것을 정합니다.",
-      "경감을 받으려는 수입자는 검증기관이 작성해 사업장에 준 탄소가격 검증 양식을 얻고, 그 자료로 실효 탄소가격과 경감액을 직접 계산합니다. 경감액은 실효 탄소가격과, 적격 탄소가격제도가 적용되지 않은 배출량을 뺀 내재배출량으로 정하며, 그 품목의 CBAM 세액을 넘을 수 없습니다. 외화로 계산한 경감액은 국세청 고시의 환율로 파운드로 바꿉니다."
+      "같은 배출량에 대해 세금, 배출권거래제의 배출권 대가, 다른 나라가 수입 때 물리는 금액 같은 다른 금전 부담이 있으면 세액을 줄일 수 있습니다. 이미 낸 금액과 앞으로 낼 금액, 배출량과 간접적으로 관련된 금액도 여기에 들어갑니다. 2026년 12월 14일에 제정된 개정 규정(SI 2026/1330)은 경감을 두 가지로 나눕니다. 적격 탄소가격제도에 따라 내는 금액에 대한 생산 기반 탄소가격 경감과, 영국에 들어오기 전에 다른 나라가 그 품목의 수입에 물린 인정 수입 기반 부과금에 대한 수입 기반 탄소가격 경감입니다. 생산 기반 경감을 받으려면 제품을 제조하거나 가공한 사업장이 적격 탄소가격제도에 참여하고 있어야 하고(자발적 참여를 포함) 검증 요건을 갖추어야 합니다.",
+      "생산 기반 경감을 받으려는 수입자는 검증기관이 작성해 사업장에 준 탄소가격 검증 양식을 얻고, 그 자료로 실효 탄소가격과 경감액을 직접 계산합니다. 경감액은 실효 탄소가격과, 적격 탄소가격제도가 적용되지 않은 배출량을 뺀 내재배출량으로 정합니다. 외화로 계산한 경감액은 국세청 고시의 환율로 파운드로 바꿉니다."
      ],
      "formula": {
       "text": "세액 = 부문별 국내 가격 × 내재배출량(이산화탄소 환산톤)",
@@ -5669,7 +5683,7 @@
        "ko": "탄소가격 경감",
        "en": "carbon price relief",
        "abbr": "",
-       "text": "같은 배출량에 대해 세금이나 배출권 대가 같은 다른 금액을 내야 할 때(이미 냈거나 앞으로 낼 금액을 포함합니다) 규정이 정한 요건에 따라 영국 CBAM 세액을 줄여 주는 것입니다. 경감액은 그 품목의 세액을 넘지 못합니다."
+       "text": "같은 배출량에 대해 세금이나 배출권 대가 같은 다른 금액을 내야 할 때(이미 냈거나 앞으로 낼 금액을 포함합니다) 규정이 정한 요건에 따라 영국 CBAM 세액을 줄여 주는 것입니다. 생산 기반 경감과 수입 기반 경감이 있습니다. 경감액은 그 품목의 세액을 넘지 못합니다."
       },
       {
        "ko": "적격 탄소가격제도",
@@ -5770,11 +5784,10 @@
       },
       {
        "source": "uk-si-809",
-       "label": "제13조",
+       "label": "제13조(1)",
        "contains": [
         "“A” is the effective carbon price for that good;",
-        "“B” is the emissions embodied in that good, disregarding emissions not subject to a qualifying carbon pricing scheme.",
-        "The maximum sum that may be claimed by way of carbon price relief in relation to a CBAM good is a sum equivalent to the liability to CBAM."
+        "“B” is the emissions embodied in that good, disregarding emissions not subject to a qualifying carbon pricing scheme."
        ]
       },
       {
@@ -5819,6 +5832,66 @@
        }
       ]
      }
+    },
+    {
+     "id": "import-relief",
+     "title": "수입 기반 탄소가격 경감",
+     "body": [
+      "다른 나라도 수입품의 배출량에 금액을 물릴 수 있습니다. 2026년 12월 14일에 제정된 탄소가격 경감 개정 규정(SI 2026/1330)은 그런 금액이 이미 부과된 품목을 위해 수입 기반 탄소가격 경감을 새로 두었습니다. 이 규정은 2027년 1월 1일에 시행됩니다.",
+      "수입 기반 경감은 재무부가 고시로 지정한 인정 수입 기반 제도의 부과금에만 주어집니다. 품목이 영국에 들어오기 전에 그런 부과금이 여러 번 부과되었으면 마지막 부과금만 봅니다. 경감액은 그 제도의 산정 방법에 따라, 감면이나 공제를 반영하기 전의 총액으로 계산합니다.",
+      "두 경감은 하나만 청구하는 것이 원칙입니다. 인정 수입 기반 부과금을 내야 하게 된 뒤에 그 품목에 탄소가격이 생긴 경우에만 둘을 함께 청구할 수 있고, 이때는 두 금액을 더합니다. 어느 경우이든 경감액은 그 품목의 CBAM 세액을 넘을 수 없습니다."
+     ],
+     "terms": [
+      {
+       "ko": "수입 기반 탄소가격 경감",
+       "en": "import based carbon price relief",
+       "abbr": "",
+       "text": "CBAM 대상 품목이 영국에 들어오기 전에, 재무부가 고시로 지정한 다른 나라의 제도에 따라 수입과 관련해 배출량에 대한 금액이 부과되었을 때 주어지는 탄소가격 경감입니다."
+      }
+     ],
+     "basis": [
+      {
+       "source": "uk-si-1330",
+       "label": "제1조",
+       "contains": [
+        "subject to paragraph (2), come into force on 1st January 2027."
+       ]
+      },
+      {
+       "source": "uk-si-1330",
+       "label": "제3조, 제4조(요율·탄소가격 경감 규정 제4A조~제4F조)",
+       "contains": [
+        "“import based carbon price relief” means carbon price relief in respect of a recognised import based charge;",
+        "“production based carbon price relief” means carbon price relief in respect of an amount payable under a qualifying carbon pricing scheme;",
+        "but may only claim both types of relief in relation to a CBAM good where regulation 4B applies.",
+        "a carbon price is incurred in relation to a CBAM good after a recognised import based charge has become payable in relation to that good",
+        "is a sum equivalent to the liability to CBAM.",
+        "The Treasury may publish a notice specifying recognised import based schemes.",
+        "only the last recognised import based charge to which the good was subject before importation"
+       ]
+      },
+      {
+       "source": "uk-si-1330",
+       "label": "제10조, 제14조(요율·탄소가격 경감 규정 제10조, 제13A조, 제13B조)",
+       "contains": [
+        "must use the data in the carbon pricing verification form to undertake the calculation of the relief due in accordance with regulations 11 to 13.",
+        "in accordance with the methodology of whichever recognised import based scheme is applicable",
+        "before taking account of any relief, allowance, exemption, offset, credit, reduction or other adjustment",
+        "must be calculated by adding the sum obtained by carrying out the calculation in accordance with regulation 13(1)"
+       ]
+      }
+     ],
+     "caveat": "재무부가 인정 수입 기반 제도로 어떤 제도를 지정했는지는 이 장의 근거로 받아 둔 글에 들어 있지 않아 적지 않았습니다.",
+     "see": [
+      {
+       "href": "#handbook-uk.rate-relief",
+       "text": "세액의 계산과 탄소가격 경감"
+      },
+      {
+       "href": "#rules-uk-cbam",
+       "text": "영국 CBAM 규제 현황"
+      }
+     ]
     },
     {
      "id": "returns",
@@ -6181,8 +6254,8 @@
      "id": "records",
      "title": "기록 보관",
      "body": [
-      "행정 규정의 시행일인 2027년 1월 1일부터, 사업 과정에서 CBAM 대상 품목을 수입하는 사람은 품목마다 8자리 품목 코드와 품명, 수입일, 가액, 무게, 해당하면 제147조(2)의 과세 제외에 든다는 사실을 증명하는 기록을 남깁니다. 규정은 이 의무에 등록 여부를 조건으로 두지 않았습니다. 영국 국세청도 등록이 열리기 전인 2027년 1월 1일부터 기록을 보관해야 한다고 안내합니다.",
-      "등록자는 등록할 때 내는 정보를 증명하는 기록을 남깁니다. 신고서를 내는 사람은 원산지를 증명하는 기록과, 실제 자료를 쓴 품목이면 신고한 배출집약도의 검증보고서나 품목별 검증 요약을 남깁니다. 탄소가격 경감을 받는 사람은 탄소가격 검증 양식과 계산의 근거를 남깁니다.",
+      "행정 규정의 시행일인 2027년 1월 1일부터, 사업 과정에서 CBAM 대상 품목을 수입하는 사람은 품목마다 8자리 품목 코드와 품명, 수입일, 가액, 무게, 원산지와, 해당하면 제147조(2)의 과세 제외에 든다는 사실을 증명하는 기록을 남깁니다. 규정은 이 의무에 등록 여부를 조건으로 두지 않았습니다. 영국 국세청도 등록이 열리기 전인 2027년 1월 1일부터 기록을 보관해야 한다고 안내합니다.",
+      "등록자는 등록할 때 내는 정보를 증명하는 기록을 남깁니다. 신고서를 내는 사람은 실제 자료를 쓴 품목이면 신고한 배출집약도의 검증보고서나 품목별 검증 요약을 남깁니다. 생산 기반 탄소가격 경감을 청구하는 사람은 탄소가격 검증 양식과 계산의 근거를, 수입 기반 탄소가격 경감을 청구하는 사람은 품목이 인정 수입 기반 부과금의 대상이었다는 사실과 그 총액의 계산을 보여 주는 근거를 남깁니다. 원산지의 기록은 신고서를 내는 사람에게만 지우던 의무였으나, 2026년 12월 14일의 개정 규정(SI 2026/1330)이 사업 과정에서 수입하는 모든 사람의 기록 항목으로 옮겼습니다.",
       "기록은 6년간 보관합니다. 기간은 회계기간에 관한 기록이면 그 회계기간이 끝난 다음 날부터, 그 밖의 기록이면 만든 날부터 셉니다. 행정 규정에 따른 기록과 탄소가격 경감의 근거 기록은 서면으로 남겨야 합니다.",
       "신고서에 적은 무게가 틀렸거나 무게 기록을 남기지 않은 것으로 보이면 국세청 공무원이 그 품목의 무게를 정할 수 있습니다. 이때 추정이나 가정을 하거나 성질이 비슷한 제품과 견줄 수 있습니다.",
       "부칙 19는 2008년 재정법 부칙 36(정보와 조사 권한)의 '관여한 제3자' 정의에, CBAM 대상 품목의 생산이나 영국으로의 수입, 영국에서의 수출, 그와 이어진 활동에 어떤 자격으로든 관여한 사람을 더합니다. 대상 문서는 그 사람이 관여한 사항에 관한 문서입니다."
@@ -6194,7 +6267,7 @@
       "items": [
        {
         "title": "사업 과정에서 수입하는 사람",
-        "text": "8자리 품목 코드와 품명, 수입일, 가액, 무게"
+        "text": "8자리 품목 코드와 품명, 수입일, 가액, 무게, 원산지"
        },
        {
         "title": "등록자",
@@ -6202,11 +6275,11 @@
        },
        {
         "title": "신고서를 내는 사람",
-        "text": "원산지의 증명, 실제 자료를 쓴 품목의 검증보고서나 품목별 검증 요약"
+        "text": "실제 자료를 쓴 품목의 검증보고서나 품목별 검증 요약"
        },
        {
         "title": "탄소가격 경감을 받는 사람",
-        "text": "탄소가격 검증 양식과 계산의 근거"
+        "text": "탄소가격 검증 양식이나 수입 기반 부과금의 증명, 계산의 근거"
        }
       ],
       "note": "기록은 6년간 보관합니다."
@@ -6214,7 +6287,7 @@
      "basis": [
       {
        "source": "uk-si-802",
-       "label": "제1조(2), 제5조, 제6조, 제8조, 제11조, 제12조",
+       "label": "제1조(2), 제5조, 제6조, 제8조, 제12조",
        "contains": [
         "A person who imports a CBAM good in the course of a business must keep a record evidencing the following for that good",
         "the 8 digit commodity code(8) and description for the good;",
@@ -6223,7 +6296,6 @@
         "the weight of the good.",
         "that record must be preserved for a period of 6 years beginning with the day after the end of the accounting period",
         "All records must be kept and preserved in writing.",
-        "A person who makes a return for a CBAM good must keep records evidencing the place of origin of that good.",
         "the record must be preserved for a period of 6 years beginning with the day on which the record is created",
         "These Regulations come into force on 1st January 2027.",
         "A registered person must keep records evidencing the information required to be provided under regulation 7.",
@@ -6266,6 +6338,15 @@
         "definition of involved third parties",
         "A person involved (in any capacity) in the production, or importation to or exportation from the United Kingdom, of CBAM goods",
         "Documents relating to matters in which the person is or has been involved"
+       ]
+      },
+      {
+       "source": "uk-si-1330",
+       "label": "제16조, 제18조, 제19조(2)",
+       "contains": [
+        "An importer who claims import based carbon price relief in respect of a CBAM good must keep written records of any evidence they rely on to show",
+        "Omit regulation 11 (record-keeping for returns).",
+        "“(f)the place of origin of the good.”"
        ]
       }
      ],
@@ -6432,7 +6513,7 @@
        ],
        [
         "다른 나라의 탄소가격",
-        "탄소가격 경감. 같은 배출량에 대해 내야 하는 다른 금액(이미 냈거나 앞으로 낼 금액 포함)이 있으면 요건에 따라 세액을 줄임. 경감액은 그 품목의 세액까지",
+        "탄소가격 경감. 같은 배출량에 대해 내야 하는 다른 금액(이미 냈거나 앞으로 낼 금액 포함)이 있으면 요건에 따라 세액을 줄임. 생산 기반 경감과 수입 기반 경감이 있음. 경감액은 그 품목의 세액까지",
         "제3국에서 낸 탄소가격만큼 제출할 인증서 수를 줄임"
        ]
       ]
@@ -6492,10 +6573,11 @@
        ]
       },
       {
-       "source": "uk-si-809",
-       "label": "제13조(6)",
+       "source": "uk-si-1330",
+       "label": "제4조(요율·탄소가격 경감 규정 제4A조, 제4C조)",
        "contains": [
-        "The maximum sum that may be claimed by way of carbon price relief in relation to a CBAM good is a sum equivalent to the liability to CBAM."
+        "An importer may claim either import based carbon price relief or production based carbon price relief",
+        "is a sum equivalent to the liability to CBAM."
        ]
       }
      ],
@@ -6527,7 +6609,7 @@
      "title": "고시와 앞으로의 규정에 맡긴 것",
      "body": [
       "영국 CBAM의 여러 세부 사항은 재무부와 국세청의 고시나 앞으로 만들 규정에 맡겨져 있습니다. 이 장은 그 고시의 내용을 다루지 않습니다.",
-      "영국 국세청 안내의 갱신 기록에 따르면 '법적 효력이 있는 고시와 참조 문서' 화면은 2026년 7월 13일에 처음 게시되어 2026년 10월 16일에 새 고시가 더해졌습니다. 기본값을 확인하는 화면과 CBAM 요율 안내는 2026년 10월 16일에, 현재의 적격 탄소가격제도 목록은 2026년 8월 27일에 처음 게시되었습니다. 대상 부문을 정유 제품으로 넓히는 방안에 대한 협의도 2026년 10월 28일에 시작되었습니다.",
+      "영국 국세청 안내의 갱신 기록에 따르면 '법적 효력이 있는 고시와 참조 문서' 화면은 2026년 7월 13일에 처음 게시되어 2026년 10월 16일에 새 고시가 더해졌고, 12월 15일과 18일에 고시 초안이 고쳐졌습니다. 기본값을 확인하는 화면과 CBAM 요율 안내는 2026년 10월 16일에, 현재의 적격 탄소가격제도 목록은 2026년 8월 27일에 처음 게시되었습니다. 2027년 1분기의 실제 요율은 2026년 12월 17일에 공표되었습니다. 대상 부문을 정유 제품으로 넓히는 방안에 대한 협의도 2026년 10월 28일에 시작되었습니다.",
       "2026년 11월 23일에는 EU, 유럽경제지역(EEA), 스위스 원산지 제품을 영국 CBAM에서 면제하는 법안 초안이 처음 게시되었습니다. 같은 날 기록 보관 안내에는 이 면제가 제품을 들여온 곳이 아니라 원산지를 기준으로 하므로 원산지를 보여 줄 기록을 계속 보관해야 한다는 내용이 더해졌습니다. 영국 정부 누리집에서 확인한 요지는 영국 CBAM 규제 현황에 적었습니다.",
       "법령이 고시와 앞으로의 규정에 맡긴 주요 사항은 아래와 같습니다."
      ],
@@ -6538,6 +6620,7 @@
       "전구물질의 배출량, 검증기관과 인정기구가 더 갖출 요건, 검증의 요건: 국세청 고시에 따릅니다(배출량·검증 규정 제7조, 제12조, 제13조, 제15조).",
       "다기능 제품의 조건과 시멘트, 비료의 환산식: 재무부 고시에 따릅니다(배출량·검증 규정 제5조).",
       "탄소가격 경감에서 자료를 검증할 해와 경감액 계산의 자료와 방법: 국세청이 고시로 정할 수 있습니다(요율·탄소가격 경감 규정 제7조(3), 제13조(2)).",
+      "인정 수입 기반 제도의 지정과 수입 기반 경감 계산의 세부: 제도의 지정은 재무부가, 계산의 세부는 국세청이 고시로 정할 수 있습니다(요율·탄소가격 경감 규정 제4E조, 제13A조(2)).",
       "탄소가격 검증 양식에 더 적을 정보와 파운드로 바꾸는 환율과 절차: 국세청 고시에 따릅니다(요율·탄소가격 경감 규정 제9조(2), 제14조).",
       "납부의 방법: 국세청 고시가 정한 방법으로 냅니다(부칙 17 제6항(4)).",
       "신고서를 내는 방법과 신고서의 추가 기재 사항: 국세청이 고시로 정할 수 있습니다(부칙 17 제7항(4), 행정 규정 제10조(3)).",
@@ -6603,7 +6686,7 @@
       },
       {
        "source": "uk-govuk-changes",
-       "label": "2026년 7월~11월의 갱신",
+       "label": "2026년 7월~12월의 갱신",
        "contains": [
         "2026-07-13 | Carbon Border Adjustment Mechanism: force of law notices and reference document | First published.",
         "2026-10-16 | Carbon Border Adjustment Mechanism: force of law notices and reference document | Page updated to include new 'force of law' notices.",
@@ -6612,7 +6695,18 @@
         "2026-08-27 | UK CBAM: Current qualifying carbon pricing schemes | First published.",
         "2026-10-28 | Carbon Border Adjustment Mechanism (CBAM): a consultation on sectoral scope expansion to include refinery products | First published.",
         "2026-11-23 | Draft legislation: exemption for EU, EEA and Swiss-origin goods from CBAM | First published.",
-        "You still need to keep records to demonstrate their origin, as the exemption is based on where the goods originate, not where they are imported from."
+        "You still need to keep records to demonstrate their origin, as the exemption is based on where the goods originate, not where they are imported from.",
+        "Page updated to reflect the publication of actual CBAM rates for Quarter 1 (1 January to 31 March 2027) of 2027.",
+        "2026-12-18 | Carbon Border Adjustment Mechanism: force of law notices and reference document",
+        "2026-12-15 | Carbon Border Adjustment Mechanism: force of law notices and reference document"
+       ]
+      },
+      {
+       "source": "uk-si-1330",
+       "label": "제4조, 제14조(요율·탄소가격 경감 규정 제4E조, 제13A조(2))",
+       "contains": [
+        "The Treasury may publish a notice specifying recognised import based schemes.",
+        "The Commissioners may publish a notice setting out further provision about the calculation to be undertaken in accordance with paragraph (1)(b)"
        ]
       }
      ],
@@ -6658,7 +6752,7 @@
   },
   "uk-cbam": {
    "stage": "2027년 1월 1일 시행 예정",
-   "events": 10
+   "events": 12
   }
  }
 }

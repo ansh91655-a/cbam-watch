@@ -15,6 +15,7 @@ from tools.common.siteinfo import deploy_remote
 from tools.run import articles_health, cn_health, laws_health, reference_health, rules_health
 
 FAIL_LIMIT = 3  # 출처를 이만큼 이어서 읽지 못하면 문제로 본다
+STALE_LIMIT = 10  # 이만큼 이어지면 날마다 알리지 않고 월요일에 한 줄로 묶어 알린다(같은 줄이 날마다 되풀이되면 새 문제가 묻힌다). 수집은 계속 시도한다
 
 
 LAG_HOURS = 3   # 사이트에 실릴 것이 main에 올라간 뒤 이만큼 지나도록 배포가 없으면 문제로 본다
@@ -85,11 +86,20 @@ def _kst_date(iso_text):
         return ""
 
 
-def _source_problems(status, claude, active=None):
-    """출처를 읽지 못한 문제. active는 지금 예약 실행이 직접 여는 출처의 code들이다(주면 그 밖의 옛 기록은 보지 않는다)."""
+def stale_sources(status):
+    """오래 읽지 못하는 출처의 [(code, 이어서 실패한 수, 사유)]."""
+    return [(code, int(row.get("failCount", 0) or 0), str(row.get("note", ""))[:60]) for code, row in sorted(status.get("sources", {}).items())
+            if int(row.get("failCount", 0) or 0) >= STALE_LIMIT]
+
+
+def _source_problems(status, claude, active=None, monday=True):
+    """출처를 읽지 못한 문제. 오래된 것(STALE_LIMIT)은 월요일에만 묶어 적는다. active는 지금 예약 실행이 직접 여는 출처의 code들이다(주면 그 밖의 옛 기록은 보지 않는다)."""
     problems = []
+    stale = stale_sources(status)
+    if stale and monday:
+        problems.append(f"오래 읽지 못하는 출처 {len(stale)}곳(주소를 바꾸거나 대장에서 뺄지 정해야 함): " + ", ".join(f"{code} {count}회({note})" for code, count, note in stale)[:300])
     for code, row in sorted(status.get("sources", {}).items()):
-        if int(row.get("failCount", 0) or 0) >= FAIL_LIMIT:
+        if FAIL_LIMIT <= int(row.get("failCount", 0) or 0) < STALE_LIMIT:
             problems.append(f"출처 {code}: {row['failCount']}회 연속 읽지 못함({str(row.get('note', ''))[:60]})")
         if "구조가 바뀐" in str(row.get("note", "")):
             problems.append(f"출처 {code}: 화면 구조가 바뀐 것으로 보임")
@@ -151,7 +161,7 @@ def report():
     if workday and not collect_today:
         problems.append(f"출처 자동 수집이 오늘 돌지 않음(마지막 {status.get('checkedAt', '없음')})")
     registry = read_json("sources/registry.json", {"sources": []}).get("sources", [])
-    problems += _source_problems(status, claude, {source["code"] for source in registry if source.get("collector") == "claude"})
+    problems += _source_problems(status, claude, {source["code"] for source in registry if source.get("collector") == "claude"}, monday=now_kst().weekday() == 0)
     prices = read_json("data/prices.json", {}) or {}
     problems += _price_problems(prices)
     switched_off = {source.get("url") for source in registry if source.get("collector") == "off"}  # 이미 수집에서 뺀 출처는 다시 알리지 않는다
@@ -180,6 +190,7 @@ def report():
         **rule_counts,
         "collectCheckedAt": status.get("checkedAt", ""),
         "collectToday": collect_today,
+        "sourcesStale": [code for code, _, _ in stale_sources(status)],
         "sourcesChecked": len(status.get("sources", {})),
         "originalsCheckedAt": originals.get("checkedAt", ""),
         "originalsDocs": len(originals.get("docs", {})),

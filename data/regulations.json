@@ -7575,7 +7575,7 @@
    "id": "uk-cbam",
    "group": "uk",
    "name": "영국 CBAM",
-   "official": "Finance Act 2026 Part 5 · SI 2026/802, 809, 830, 994, 995",
+   "official": "Finance Act 2026 Part 5 · SI 2026/802, 809, 830, 994, 995, 1330",
    "kind": "법률·하위 법령",
    "path": [
     "법률 제정",
@@ -7586,7 +7586,7 @@
    "stage": "2027년 1월 1일 시행 예정",
    "tone": "adopted",
    "summary": "영국으로 수입되는 CBAM 대상 제품의 내재배출량에 매기는 세금입니다. 근거는 2026년 재정법(Finance Act 2026) 제5편이고, 행정 절차, 요율과 탄소가격 경감, 경과 조치, 배출량 산정과 검증을 다루는 하위 법령이 만들어졌습니다. EU CBAM과는 별개의 제도입니다.",
-   "status": "근거 법률이 2026년 3월 18일에 제정되었고, 하위 법령이 2026년 7월과 9월에 제정되어 2027년 1월 1일에 시행됩니다. 영국 국세청 안내에 따르면 2027년 1월 1일부터 기록을 보관해야 하고, 등록은 2028년 1월 1일에 열립니다. 2026년 10월 28일에는 대상 부문을 정유 제품으로 넓히는 방안에 대한 협의가 시작되어 2027년 1월 20일까지 의견을 받습니다. 2026년 11월 23일에는 EU, 유럽경제지역(EEA), 스위스 원산지 제품을 영국 CBAM에서 면제하는 법안 초안이 게시되었습니다.",
+   "status": "근거 법률이 2026년 3월 18일에 제정되었고, 하위 법령이 2026년 7월, 9월, 12월에 제정되어 2027년 1월 1일에 시행됩니다. 영국 국세청 안내에 따르면 2027년 1월 1일부터 기록을 보관해야 하고, 등록은 2028년 1월 1일에 열립니다. 2026년 10월 28일에는 대상 부문을 정유 제품으로 넓히는 방안에 대한 협의가 시작되어 2027년 1월 20일까지 의견을 받습니다. 2026년 11월 23일에는 EU, 유럽경제지역(EEA), 스위스 원산지 제품을 영국 CBAM에서 면제하는 법안 초안이 게시되었습니다.",
    "next": "영국 CBAM이 시행됩니다.",
    "nextDate": "2027-01-01",
    "calendar": false,
@@ -7740,15 +7740,16 @@
     },
     {
      "date": "2026-12-14",
-     "text": "탄소가격 경감 및 기타 개정 규정(SI 2026/1330)이 제정되었습니다. 시행일은 규정 제1조에 따릅니다.",
+     "text": "탄소가격 경감 및 기타 개정 규정(SI 2026/1330)이 제정되었습니다. 수입 기반 탄소가격 경감을 새로 두고 원산지를 수입자의 기록 항목에 넣었습니다. 일부 조항을 뺀 시행일은 2027년 1월 1일입니다.",
      "source": "영국 법령 누리집",
      "link": "https://www.legislation.gov.uk/uksi/2026/1330/made",
      "basis": "stored",
      "evidence": {
-      "path": "collected/archive/pages/uk-legislation/uksi-2026-1330.txt",
+      "path": "collected/archive/pages/uk-legislation/uksi-2026-1330-full.txt",
       "contains": [
        "14th December 2026",
-       "in accordance with regulation 1"
+       "subject to paragraph (2), come into force on 1st January 2027.",
+       "“(f)the place of origin of the good.”"
       ]
      },
      "step": "made"
@@ -7912,7 +7913,7 @@
        },
        {
         "label": "탄소가격 경감 개정 규정",
-        "text": "탄소가격 경감 및 기타 개정 규정(SI 2026/1330)이 2026년 12월 14일에 제정되었습니다. 시행일은 이 규정의 제1조에 따릅니다.",
+        "text": "탄소가격 경감 및 기타 개정 규정(SI 2026/1330)이 2026년 12월 14일에 제정되어, 일부 조항을 빼고 2027년 1월 1일에 시행됩니다. 탄소가격 경감을 생산 기반 경감과 수입 기반 경감으로 나눕니다. 수입 기반 경감은 품목이 영국에 들어오기 전에 재무부가 고시로 지정한 다른 나라의 수입 기반 제도에 따른 부과금이 부과되었을 때 주어집니다. 원산지의 기록은 신고서를 내는 사람만이 아니라 사업 과정에서 CBAM 대상 품목을 수입하는 모든 사람이 남기도록 바뀌었습니다.",
         "refs": [
          "si-relief"
         ]
@@ -8074,10 +8075,10 @@
      },
      {
       "key": "si-relief",
-      "text": "The Carbon Border Adjustment Mechanism (Carbon Price Relief and Miscellaneous Amendments) Regulations 2026",
+      "text": "탄소가격 경감 및 기타 개정 규정(SI 2026/1330), 영국 법령 누리집",
       "url": "https://www.legislation.gov.uk/uksi/2026/1330/made",
       "basis": "stored",
-      "path": "collected/archive/pages/uk-legislation/uksi-2026-1330.txt"
+      "path": "collected/archive/pages/uk-legislation/uksi-2026-1330-full.txt"
      }
     ]
    },

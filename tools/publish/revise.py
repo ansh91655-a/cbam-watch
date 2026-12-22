@@ -63,7 +63,7 @@ def problems(old, summary, impact, source, term_index=None):
     else:
         result = fact_check.check(text, str(old.get("title", "")) + "\n" + source)
         if not result["ok"]:
-            found.append("사실 대조: 뽑은 글에서 찾지 못함 " + ", ".join(result["missingDates"] + result["missingNumbers"])[:120])
+            found.append("사실 대조: 뽑은 글에서 찾지 못함 " + ", ".join(fact_check.failures(result))[:120])
     return found
 
 
