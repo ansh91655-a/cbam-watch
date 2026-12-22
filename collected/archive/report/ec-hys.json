@@ -1,8 +1,7 @@
 {
- "ranAt": "2026-12-22T22:05:44+09:00",
+ "ranAt": "2026-12-23T01:53:00+09:00",
  "since": "2025-01-01",
  "result": {
-  "rows": 15,
-  "remembered": 1
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
  }
 }
