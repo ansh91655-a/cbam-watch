@@ -118,7 +118,7 @@ class SiteTest(unittest.TestCase):
     def test_every_picture_named_in_the_scripts_is_drawn(self):
         named = {}
         for name, text in self.scripts.items():
-            for picture in re.findall(r'["\'](spot-[a-z-]+)["\']', text) + re.findall(r'art: "([a-z-]+)" ?[,}]', text):
+            for picture in re.findall(r'["\'](spot-[a-z-]+)["\']', text) + re.findall(r'\bart: "([a-z-]+)" ?[,}]', text):
                 named.setdefault(picture, name)
         self.assertGreaterEqual(len(named), 19)
         self.assertEqual({picture: name for picture, name in named.items() if picture not in self.pictures}, {})

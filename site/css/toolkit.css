@@ -28,6 +28,8 @@
 .tool h3 a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .tool h3 a svg { margin-left: 4px; vertical-align: -1px; color: var(--ink-3); }
 .tool-text { max-width: 62ch; font-size: var(--fs-s); color: var(--ink-2); text-wrap: pretty; }
+.tool-guide { display: inline-flex; align-items: center; justify-self: start; gap: 5px; font-size: var(--fs-s); font-weight: 700; text-decoration: none; }
+.tool-guide:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tool-meta { display: grid; justify-items: start; gap: 2px; padding-top: 2px; font-size: 0.8rem; line-height: 1.5; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .tool-state { padding: 0 9px; border-radius: 999px; background: var(--surface-2); color: var(--ink-3); font-size: 0.76rem; font-weight: 700; line-height: 1.75; white-space: nowrap; }
 .tool-state[data-open] { background: var(--accent); color: var(--on-accent); }

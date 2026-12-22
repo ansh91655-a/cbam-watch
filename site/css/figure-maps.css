@@ -142,6 +142,11 @@ a.fig-box:hover, a.fig-leaf:hover, a.fig-root:hover, a.fig-end:hover { border-co
   .fig-compare tbody tr:last-child { border-bottom: 0; }
   .fig-compare tbody th { grid-column: 1 / -1; width: auto; padding: 10px 12px 0; border: 0; }
   .fig-compare tbody td { padding: 4px 12px 10px; border: 0; }
+  /* 셋을 견줄 때에는 칸의 자리만으로 누구의 것인지 알기 어려우므로, 한 줄에 하나씩 놓고 앞에 이름을 붙인다 */
+  .fig-compare table[data-sides="3"] thead tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fig-compare table[data-sides="3"] tbody td { grid-column: 1 / -1; display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 8px; padding: 3px 12px; }
+  .fig-compare table[data-sides="3"] tbody td:last-child { padding-bottom: 10px; }
+  .fig-compare table[data-sides="3"] tbody td::before { content: attr(data-side); font-weight: 600; color: var(--ink-3); }
 }
 
 /* ── 임계값의 앞과 뒤 ── */

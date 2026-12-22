@@ -9,6 +9,8 @@ export const SCREENS = {
     detail: "CBAM 관련 소식을 주제별로 정리했습니다. 제목을 선택하면 국문 요약과 원문 링크를 확인할 수 있습니다." },
   toolkit: { name: "기업 활용 자료", icon: "toolkit", art: "toolkit", about: "지원사업, 교육, 매뉴얼, 서식과 상담 창구", words: ["기업", "지원", "지원사업", "컨설팅", "교육", "설명회", "매뉴얼", "양식", "서식", "헬프데스크", "상담", "발표자료", "국내 공지", "toolkit"],
     detail: "국내 기업이 활용할 수 있는 지원사업, 교육, 매뉴얼, 서식과 상담 창구를 모았습니다." },
+  report: { name: "배출량 보고서 안내", title: "사업자 배출량 보고서 작성 안내", icon: "form", art: "report", about: "EU 공식 양식의 시트별 국문 안내와 자료 점검표", words: ["배출량 보고서", "배출량 보고서 양식", "양식", "엑셀", "시트", "사업자 보고서", "작성 방법", "점검표", "자료 점검표", "버블접근법", "template", "report", "operator emissions report"],
+    detail: "제3국 사업자가 작성하는 EU 공식 배출량 보고서 양식을 시트별로 설명합니다. 품목별 입력 항목, 부문별 자료 점검표, 자주 묻는 질문을 함께 제공합니다." },
   rules: { name: "규제", icon: "legis", art: "rules", about: "규제별 현재 단계와 남은 절차", words: ["진행 상황", "진행 단계", "입법"],
     detail: "규제별 현재 단계와 연혁, 다음 절차를 정리했습니다." },
   procedure: { name: "입법 절차", title: "EU 입법 절차와 기관", icon: "procedure", art: "procedure", about: "EU 기관의 역할과 입법 단계", words: ["기관", "절차", "집행위원회", "이사회", "유럽의회", "3자 협상", "일반입법절차", "통상입법절차", "위임규정", "이행규정", "procedure"],
@@ -42,7 +44,7 @@ export const SCREENS = {
 export const GROUPS = [
   { key: "home", name: "최신 동향", views: ["home"] },
   { key: "news", name: "소식", views: ["news"] },
-  { key: "toolkit", name: "기업 활용 자료", views: ["toolkit"] },
+  { key: "toolkit", name: "기업 활용 자료", about: "지원사업, 교육, 서식과 배출량 보고서 안내", views: ["toolkit", "report"] },
   { key: "rules", name: "규제", about: "규제별 진행 단계와 입법 절차", views: ["rules", "procedure"] },
   { key: "calendar", name: "일정", about: "날짜가 정해진 일정과 역할별 할 일", views: ["calendar", "prepare"] },
   { key: "goods", name: "품목·비용", about: "대상 품목 확인과 인증서 비용", views: ["cn", "sector", "price", "calc"] },

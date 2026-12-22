@@ -6,6 +6,7 @@ import { dateOf } from "../../data.js";
 import { split } from "../../laws/engine.js";
 import { waitLabel } from "../../laws/ready.js";
 import { remember } from "../../laws/recent.js";
+import { hrefOf as reportHref } from "../../report/place.js";
 import { h, safeLink } from "../../ui/dom.js";
 import { count, koreanDate } from "../../ui/format.js";
 import { outMark } from "../../ui/outmark.js";
@@ -111,6 +112,12 @@ function bookHit(hit, { needles }) {
   ]);
 }
 
+// 배출량 보고서 안내의 시트나 질문 하나
+function reportHit(hit, { needles }) {
+  const { at, from, title, lead } = hit.row.ref;
+  return inside(reportHref(...at), [facts(["배출량 보고서 안내", from]), name(marked(title, needles)), passage(hit, needles, lead)]);
+}
+
 // 규정 원문의 문서(법령, 가이던스) 하나
 function lawHit(hit, { needles }) {
   const act = hit.row.ref;
@@ -132,7 +139,7 @@ function partHit(hit, { needles, actNames }) {
   ], { onclick: () => remember(needles) });
 }
 
-const DRAW = { news: newsHit, rules: ruleHit, terms: termHit, book: bookHit, dates: dateHit, codes: codeHit, files: fileHit, laws: lawHit, acts: partHit, guides: partHit };
+const DRAW = { news: newsHit, rules: ruleHit, terms: termHit, book: bookHit, report: reportHit, dates: dateHit, codes: codeHit, files: fileHit, laws: lawHit, acts: partHit, guides: partHit };
 
 // 찾은 것 하나를 그린다. kind는 갈래(js/search/find.js의 KINDS와 조문의 acts, guides).
 export function hitNode(kind, hit, context) {

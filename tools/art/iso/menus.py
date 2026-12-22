@@ -27,6 +27,35 @@ def news():
     return c
 
 
+def report():
+    """세워 둔 표 계산 시트(노란 칸과 초록 칸, 아래의 시트 이름표), 그 앞의 공장과 확인을 마친 보고서."""
+    c = Canvas()
+    p.island(c, 172, 128, r=20)
+    p.shade(c, 26, 20, 104, 5)
+    c.box(26, 20, 0, 104, 4, 78, "w")                               # 시트: 머리줄, 줄 번호, 칸
+    c.left(26, 24.2, 70, 104, 8, "b2")
+    for col in range(5):
+        c.left(43 + col * 17.4, 24.4, 72.6, 8, 2.8, "w1")
+    c.left(26, 24.2, 11, 10, 59, "k2")
+    tones = {(0, 0): "y1", (1, 0): "y1", (2, 0): "y1", (0, 1): "y1", (1, 1): "y1", (0, 2): "y1", (2, 2): "y1", (1, 3): "y1", (4, 0): "e1", (4, 1): "e1", (3, 2): "e1", (4, 2): "e1", (4, 3): "e1", (3, 4): "e1", (4, 4): "e1"}
+    for row in range(5):
+        z = 59 - row * 11.6
+        c.left(29, 24.4, z + 3, 4, 3, "g3")
+        for col in range(5):
+            c.left(37.6 + col * 18.2, 24.4, z, 16.6, 10, tones.get((col, row), "s1" if (col + row) % 2 else "w2"))
+            if (col, row) in tones:
+                c.left(40.4 + col * 18.2, 24.6, z + 3.8, 9.5 if (col + row) % 2 else 7, 2.4, "n2" if tones[(col, row)] == "y1" else "e3")
+    for at, tone in enumerate(("y2", "b2", "g2", "g2", "g2")):      # 시트 이름표
+        c.left(30 + at * 17, 24.4, 3, 14.6, 6.4, tone)
+    p.factory(c, 20, 56, 60, 40, 22, n=3)
+    p.chimney(c, 32, 64, 22, 30, r=5)
+    p.smoke(c, 32, 64, 54, size=.62, count=3)
+    p.stack(c, 104, 70, 0, 36, 44, 4, mark="y2")
+    p.tree(c, 152, 44, 1.05)
+    p.tree(c, 148, 62, .8)
+    return c
+
+
 def rules():
     """양팔저울과 법령집, 도장이 찍힌 문서."""
     c = Canvas()
@@ -210,5 +239,5 @@ def handbook():
     return c
 
 
-SCENES = {"news": news, "toolkit": toolkit, "rules": rules, "procedure": procedure, "laws": laws, "docs": docs, "cn": cn, "calc": calc, "prepare": prepare,
+SCENES = {"news": news, "toolkit": toolkit, "report": report, "rules": rules, "procedure": procedure, "laws": laws, "docs": docs, "cn": cn, "calc": calc, "prepare": prepare,
           "terms": terms, "about": about, "feedback": feedback, "handbook": handbook}

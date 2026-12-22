@@ -19,6 +19,11 @@ export const items = () => load("items", { items: [] }).then((body) => body.item
 export const topics = () => load("topics", { topics: [] }).then((body) => body.topics || []);
 // 기업 활용 자료의 묶음과 상담 창구(tools/publish/toolkit.py)
 export const toolkit = () => load("toolkit", { uses: [], contacts: [] }).then((body) => ({ uses: [], contacts: [], ...body }));
+// 사업자 배출량 보고서 안내(tools/publish/report): 개요와 질문, 시트별 안내, 자료 점검표, 양식의 품목 목록. 읽지 못하면 null
+export const reportGuide = () => load("report/guide", null);
+export const reportSheets = () => load("report/sheets", null);
+export const reportChecklist = () => load("report/checklist", { lead: "", sectors: [], groups: [] });
+export const reportGoods = () => load("report/goods", { sectors: [], categories: {}, groups: [], codes: [] });
 export const prices = () => load("prices", { prices: [] }).then((body) => ({ prices: [], upcoming: [], ...body }));
 export const documents = () => load("documents", { documents: [] }).then((body) => body.documents || []);
 // 문서가 걸려 있는 EU 집행위원회 화면의 이름과 주소. 화면 코드별.

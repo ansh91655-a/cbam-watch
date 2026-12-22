@@ -9,6 +9,7 @@
   maker   낸 곳의 짧은 이름(toolkit.json의 makers). 없으면 화면이 출처의 이름을 쓴다
   name    자료의 이름. 제목이 소식의 문장이거나 길 때 이 화면에서만 쓴다
   about   이름 아래에 적는 한 줄 설명. 원문이나 공식 보도자료로 확인한 사실만 적는다(없으면 화면이 요약의 앞 문장을 쓴다)
+  guide   이 사이트에 그 자료를 설명하는 메뉴가 있을 때의 링크: {"href": "#report", "text": "시트별 작성 안내"}
   rank    먼저 놓을 자료의 차례(toolkit.json의 first에 적은 차례)
   past    참이면 지난 자료로 접는다(모집이 끝난 공고, 전환기간 자료)
   aside   참이면 소식 목록에는 싣지 않고 기업 활용 자료에만 싣는다(제목이 곧 내용인 한 줄 소식과 월간 동향)
@@ -21,6 +22,7 @@ from tools.common.jsonio import read_json
 
 SOURCE = "data/toolkit.json"
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+GUIDE = re.compile(r"^#[a-z]+(-[\w.-]+)?$")   # 이 사이트의 메뉴
 FIELDS = ("use", "series", "until", "untilNote", "name", "about")  # 초안에 적을 수 있는 값(tools/publish/add_items.py가 게시할 때 본다)
 ALWAYS_ASIDE = {"monthly"}  # 요약이 있어도 소식 목록에는 싣지 않는 묶음(달마다 같은 제목이 이어진다)
 
@@ -112,6 +114,9 @@ def item_problems(item, codes):
     for key, most in (("about", 120), ("name", 60)):
         if len(str(item.get(key, ""))) > most:
             found.append(f"{key}이 {most}자를 넘음")
+    guide = item.get("guide")
+    if guide is not None and not (isinstance(guide, dict) and GUIDE.match(str(guide.get("href", ""))) and 0 < len(str(guide.get("text", ""))) <= 24):
+        found.append(f"guide의 꼴: {guide}")
     return found
 
 

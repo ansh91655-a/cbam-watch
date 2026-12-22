@@ -1907,7 +1907,13 @@
         "art": "spot-declarant"
        }
       ]
-     }
+     },
+     "see": [
+      {
+       "href": "#report",
+       "text": "사업자 배출량 보고서 작성 안내"
+      }
+     ]
     },
     {
      "id": "verifiers",

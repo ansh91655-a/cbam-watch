@@ -3,9 +3,9 @@
 import { digits, verdict } from "../cn/match.js";
 import { spaced } from "../cn/names.js";
 
-// "7208", "7318 15 00", "CN 7208", "HS코드 7208.10"처럼 숫자만 적은 말에서 코드를 읽는다. 코드로 볼 수 없으면 "".
+// "7208", "7318 15 00", "CN 7208", "HS코드 7208.10", "7208.10-1000"(한국의 10자리 표기)처럼 숫자만 적은 말에서 코드를 읽는다. 코드로 볼 수 없으면 "".
 export function codeIn(query) {
-  const hit = String(query || "").trim().match(/^(?:(?:cn|hs|taric)\s*)?(?:(?:코드|code)\s*)?[:：]?\s*(\d[\d\s.]{2,13}\d)$/i);
+  const hit = String(query || "").trim().replace(/(\d{4}\.?\d{2})-(\d{4})$/, "$1 $2").match(/^(?:(?:cn|hsk?|taric)\s*)?(?:(?:코드|code)\s*)?[:：]?\s*(\d[\d\s.]{2,13}\d)$/i);
   if (!hit) return "";
   const code = digits(hit[1]);
   return code.length >= 4 ? code : "";

@@ -28,13 +28,16 @@ export function toolName(item) {
   return link;
 }
 
+// 이 사이트에 그 자료를 설명하는 메뉴가 있으면(소식의 guide) 그리로 잇는다
+export const guideLink = (item, attrs = {}) => (item.guide ? h("a", { href: item.guide.href, ...attrs }, [icon("next", 14), h("span", { text: item.guide.text })]) : null);
+
 const state = (label, open) => (label ? h("span", { class: "tool-state", "data-open": open ? "" : null, text: label }) : null);
 const when = (item) => (item.published ? h("time", { datetime: day(item.published), text: day(item.published) }) : null);
 
 export function toolRow({ item, label }) {
   const text = gist(item);
   return h("li", { class: "tool" }, [
-    h("div", { class: "tool-main" }, [h("h3", {}, toolName(item)), text ? h("p", { class: "tool-text", text }) : null]),
+    h("div", { class: "tool-main" }, [h("h3", {}, toolName(item)), text ? h("p", { class: "tool-text", text }) : null, guideLink(item, { class: "tool-guide" })]),
     h("p", { class: "tool-meta" }, [state(label, true), h("span", { text: item.maker || item.sourceName || "" }), when(item)]),
     hasPage(item) ? h("a", { class: "tool-more", href: `#item-${item.id}`, "aria-label": `국문 요약: ${item.name || item.title}`, text: "국문 요약" }) : null,
   ]);

@@ -11,7 +11,7 @@ from tools.check import term_check
 from tools.common.jsonio import read_json, today, write_json
 from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
-from tools.publish import bundle, calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, quotes, regulations, routes, rule_steps, sectors, shelf, source_names, spread, thumbs, toolkit
+from tools.publish import bundle, calc, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, quotes, regulations, report, routes, rule_steps, sectors, shelf, source_names, spread, thumbs, toolkit
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
 LIST_KEY = {"items": "items", "events": "events", "digests": "digests", "terms": "terms", "topics": "topics", "prices": "prices"}
@@ -181,6 +181,12 @@ def main(argv):
     # 역할별 준비 목록: 역할마다 챙길 일을 해설서의 절과 의무 일정에서 골라 놓은 것(data/prepare.json). 글의 날짜와 수가 기대는 글에 있는지도 본다
     counts["prepare"], prepare_problems = prepare.write(data_out, {rule.get("id") for rule in rules.get("regulations", [])})
     problems += [f"준비 목록: {where}: {what}" for where, what in prepare_problems]
+
+    # 사업자 배출량 보고서 안내: 양식을 시트별로 설명하는 글, 부문별 자료 점검표, 양식의 품목 목록에서 뽑은 조회 자료(data/report/)
+    counts["report"], report_stop, report_tell = report.write(data_out, term_check.load())
+    problems += [f"배출량 보고서 안내: {where}: {what}" for where, what in report_stop]
+    for where, what in report_tell:   # 법령이 바뀌어 어긋난 근거와 새 판은 알리기만 한다
+        print(f"배출량 보고서 안내 점검: {where}: {what}")
     print("규정 원문으로 이은 것:", linked)
     for where, what in unlinked:
         print(f"알림: 조문 잇기: {where}: {what}")

@@ -4,6 +4,7 @@ import * as data from "../data.js";
 import { HIGH_NAME, isHigh } from "../news/importance.js";
 import { kindLabel } from "../news/kind.js";
 import { quoteBody, quoteName, quoteNote } from "../news/quote.js";
+import { guideLink } from "../toolkit/entry.js";
 import { isAside } from "../toolkit/shelf.js";
 import { empty, fill, h, safeLink, unsplit } from "../ui/dom.js";
 import { gloss } from "../ui/gloss.js";
@@ -75,7 +76,7 @@ function body(item, refs) {
     !item.withdrawn && item.impact ? h("p", { class: "card-impact item-impact" }, [h("strong", { text: "실무 영향" }), h("span", { text: item.impact })]) : null,
     !item.withdrawn && item.quote ? excerpt(item) : null,
     item.withdrawn ? null : lawRefs(refs, "관련 법령과 조문"),
-    source ? h("div", { class: "item-actions" }, [source, host ? h("span", { class: "count", text: `${host}에서 열립니다` }) : null]) : null,
+    source ? h("div", { class: "item-actions" }, [source, item.withdrawn ? null : guideLink(item, { class: "btn" }), host ? h("span", { class: "count", text: `${host}에서 열립니다` }) : null]) : null,
     // 제목만 옮겨 실은 소식(brief)에는 요약이 없으므로 요약이라고 부르지 않는다
     h("p", { class: "item-note", text: item.brief ? "제목만 국문으로 제공하는 소식입니다. 내용은 원문에서 확인해 주세요." : "이 요약은 원문을 바탕으로 정리한 참고 자료입니다. 정확한 내용은 원문에서 확인해 주세요." }),
   ]);

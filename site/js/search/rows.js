@@ -78,6 +78,22 @@ export function bookRows(book) {
   }));
 }
 
+// 배출량 보고서 안내: 양식의 시트(와 요약본) 하나, 자주 묻는 질문 하나가 한 줄이다. 칸의 영문 이름으로도 찾는다.
+// ref에는 주소(화면 안의 자리: [part, value])와 결과의 위에 적을 말(from), 대신 보여 줄 글(lead)을 넣는다.
+export function reportRows(guide, book) {
+  const { sheets = [], result = null } = book || {};
+  const noted = (notes) => (notes || []).map((note) => note.text);
+  const cells = (one) => (one.blocks || []).flatMap((block) => [block.text, ...(block.rows || []).flatMap((cell) => [`${cell.ko}: ${cell.text}`, (cell.en || []).join(", ")])]);
+  const sheet = (one) => row("report", `sheet-${one.id}`, [one.title, one.sheet], lines((one.lead || {}).text, cells(one), noted(one.notes), one.prepare),
+  { at: [one.id, ""], from: `${one.id.toUpperCase()} 시트`, title: one.title, lead: (one.lead || {}).text });
+  return [
+    ...sheets.map(sheet),
+    ...(result ? [row("report", "result", [result.title], lines((result.lead || {}).text, (result.sheets || []).map((one) => [`${one.title}: ${one.text}`, one.sheet]), noted(result.notes)),
+      { at: ["result", ""], from: "요약본", title: result.title, lead: (result.lead || {}).text })] : []),
+    ...((guide && guide.faq) || []).map((one) => row("report", `faq-${one.id}`, [one.q], lines(noted(one.a)), { at: ["faq", one.id], from: "자주 묻는 질문", title: one.q, lead: noted(one.a)[0] })),
+  ];
+}
+
 // 규정 원문의 문서: 법령과 안내 문서의 이름(국문 이름, 공식 이름, 짧은 이름). 본문은 따로 찾는다(js/ui/lawfind.js의 corpus).
 export function lawRows(acts) {
   return (acts || []).filter((act) => act && act.id).map((act) =>

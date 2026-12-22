@@ -8,6 +8,7 @@ import { band } from "../ui/band.js";
 import { empty, fill, h } from "../ui/dom.js";
 import { today } from "../ui/format.js";
 import { icon } from "../ui/icons.js";
+import { groupTabs } from "../ui/tabs.js";
 
 const PREVIEW = 4;   // 전체를 볼 때 묶음마다 보여 주는 자료의 수
 const LEAD = "국내 기업의 CBAM 실무에 필요한 지원사업, 교육, 매뉴얼, 서식을 모았습니다. 국내외 공공기관이 무료로 공개한 자료입니다.";
@@ -50,7 +51,7 @@ export async function render(main, arg) {
     ...list.map((shelf) => line(`#${TOOLKIT}-${shelf.use.code}`, shelf.use.name, ICONS[shelf.use.code] || "file", count(shelf), shelf === picked)),
   ]);
   fill(main,
-    band(picked ? `기업 활용 자료: ${picked.use.name}` : "기업 활용 자료", picked ? `${picked.use.about}입니다.` : LEAD, null, TOOLKIT),
+    band(picked ? `기업 활용 자료: ${picked.use.name}` : "기업 활용 자료", picked ? `${picked.use.about}입니다.` : LEAD, groupTabs("toolkit"), TOOLKIT),
     contactList(picked && picked.use.code !== "support" ? [] : book.contacts),
     h("div", { class: "with-side" }, [h("aside", { class: "side" }, side),
       h("div", { class: "stack-l" }, list.length ? (picked ? [picked] : list).map((shelf) => section(shelf, Boolean(picked))) : empty("게시된 자료가 없습니다."))]),

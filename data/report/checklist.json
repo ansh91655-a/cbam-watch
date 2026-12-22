@@ -1,0 +1,669 @@
+{
+ "lead": "양식을 열기 전에 모아 둘 자료입니다. 부문을 선택하면 그 부문에 필요한 항목만 볼 수 있습니다.",
+ "sectors": [
+  [
+   "steel",
+   "철강"
+  ],
+  [
+   "aluminium",
+   "알루미늄"
+  ],
+  [
+   "cement",
+   "시멘트"
+  ],
+  [
+   "fertilisers",
+   "비료"
+  ],
+  [
+   "hydrogen",
+   "수소"
+  ],
+  [
+   "electricity",
+   "전력"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "decide",
+   "title": "먼저 정할 사항",
+   "items": [
+    {
+     "id": "year",
+     "title": "보고 연도",
+     "text": "2026년에 EU로 수입된 제품은 2026년을 보고기간으로 합니다.",
+     "sheets": [
+      "a"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "art-7",
+       "contains": [
+        "Where a good was imported during the year 2026, the reporting period shall be the year 2026."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "registry",
+     "title": "CBAM 등록부 등록 여부",
+     "text": "등록 여부에 따라 검증기관과 신고인에게 자료를 전달하는 방법이 달라집니다.",
+     "sheets": [
+      "a"
+     ],
+     "manual": [
+      "there are two reporting routes:"
+     ]
+    },
+    {
+     "id": "process",
+     "title": "생산공정을 묶는 방식",
+     "text": "권장 묶음을 그대로 쓸지, 버블접근법을 적용할지 정합니다. 공정의 이름은 나중에 바꾸면 다른 시트의 입력이 어긋납니다.",
+     "sheets": [
+      "e"
+     ],
+     "template": [
+      "Do you accept the use of suggested production processes? (Mandatory entry)"
+     ],
+     "manual": [
+      "Therefore, operators should carefully plan their data entries."
+     ]
+    },
+    {
+     "id": "plan",
+     "title": "모니터링 계획",
+     "text": "보고서는 영문 모니터링 계획에 따라 작성하며, A 시트에 그 버전을 입력합니다.",
+     "sheets": [
+      "a"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "art-5",
+       "contains": [
+        "operators shall design and implement a monitoring plan containing at least the elements outlined in point A.5 of Annex II.",
+        "The monitoring plan shall be submitted in English."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "actual",
+     "title": "전구물질에 적용할 값",
+     "text": "구매한 전구물질마다 실제값을 쓸지 기본값을 쓸지 정합니다. 둘을 함께 쓸 수 있습니다.",
+     "sheets": [
+      "j"
+     ],
+     "sectors": [
+      "steel",
+      "aluminium",
+      "cement",
+      "fertilisers"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "art-15",
+       "contains": [
+        "default values for one or more precursors of the complex goods."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "site",
+   "title": "사업자와 사업장",
+   "items": [
+    {
+     "id": "operator",
+     "title": "사업자 정보",
+     "text": "영문 이름과 주소, 법인 등록번호, CBAM 등록부의 사업자 식별번호",
+     "sheets": [
+      "a"
+     ],
+     "template": [
+      "Up to 25 alpha-num. Char.; Must start with country code; Mandatory"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-iv",
+       "contains": [
+        "corporate or activity registration number of the operator"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "installation",
+     "title": "사업장 정보",
+     "text": "영문 이름과 주소, UN/LOCODE, CBAM 등록부의 사업장 식별번호",
+     "sheets": [
+      "a"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-iv",
+       "contains": [
+        "applicable United Nations Code for Trade and Transport Location (UN/LOCODE) of the location"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "coordinates",
+     "title": "주 배출원의 좌표",
+     "text": "배출이 가장 큰 배출원의 위도와 경도(소수점 아래 여섯 자리)",
+     "sheets": [
+      "a"
+     ],
+     "template": [
+      "Mandatory; 6 decimal places; -90…+90"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-iv",
+       "contains": [
+        "geographical coordinates of the installation’s main emission source"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "connected",
+     "title": "거래하는 사업장",
+     "text": "전구물질, 열, 전력, 폐가스, 이산화탄소를 주고받는 사업장의 이름, 사업자, 국가",
+     "sheets": [
+      "f"
+     ],
+     "template": [
+      "the operator must list here all such installations with their registry ID, country, etc."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emission",
+   "title": "연료, 원료, 배출량",
+   "items": [
+    {
+     "id": "activity",
+     "title": "연료와 원료의 사용량",
+     "text": "소스스트림마다 보고 연도의 사용량과 계량 기록",
+     "sheets": [
+      "b"
+     ],
+     "template": [
+      "The activity data is the data on the amount of fuels or materials consumed or produced by a process as relevant for the calculation-based monitoring methodology"
+     ]
+    },
+    {
+     "id": "factors",
+     "title": "산정계수",
+     "text": "순발열량, 배출계수, 탄소함량의 분석 성적서 또는 적용한 표준값의 출처",
+     "sheets": [
+      "b"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-iv",
+       "contains": [
+        "activity data per production process and calculation factors for each source stream used"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "biomass",
+     "title": "바이오매스 증빙",
+     "text": "바이오매스를 쓰는 경우 영(0) 처리 기준을 충족한다는 증거",
+     "sheets": [
+      "a",
+      "b"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-ii",
+       "contains": [
+        "unless evidence for meeting the criteria for zero rating in accordance with point B.3.3 of this Annex is provided."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2o",
+     "title": "아산화질소 연속측정 기록",
+     "text": "질산을 생산하는 경우 배가스의 농도, 유량, 운전 시간. 아산화질소는 측정 기반 방법으로 산정해야 합니다.",
+     "sheets": [
+      "b"
+     ],
+     "sectors": [
+      "fertilisers"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-ii",
+       "contains": [
+        "N2O emissions shall be determined using a measurement-based methodology."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pfc",
+     "title": "양극효과 기록",
+     "text": "1차 알루미늄을 생산하는 경우 양극효과의 빈도와 지속 시간 또는 과전압",
+     "sheets": [
+      "b"
+     ],
+     "sectors": [
+      "aluminium"
+     ],
+     "template": [
+      "Method A: The frequency of anode effects (number of anode effects/cell-day)",
+      "Method B: The anode effect overvoltage per cell (mV)"
+     ]
+    },
+    {
+     "id": "central",
+     "title": "공용 설비의 배출량",
+     "text": "여러 공정에 열이나 전력을 공급하는 보일러, 열병합발전의 연료와 배출량",
+     "sheets": [
+      "c",
+      "g"
+     ],
+     "template": [
+      "The central heat and electricity production may be boilers, CHP plants etc. serving the whole installation"
+     ]
+    },
+    {
+     "id": "wastegas",
+     "title": "폐가스 자료",
+     "text": "발생하거나 주고받은 폐가스의 양(TJ)과 배출계수",
+     "sheets": [
+      "a",
+      "i"
+     ],
+     "sectors": [
+      "steel"
+     ],
+     "template": [
+      "If waste gases are relevant in this production process, you have to mandatorily indicate the imported and exported quantity of waste gases in TJ."
+     ]
+    },
+    {
+     "id": "noncbam",
+     "title": "CBAM 대상이 아닌 공정",
+     "text": "같은 사업장에서 CBAM 대상이 아닌 제품을 생산하는 경우 그 공정의 이름과 배출량",
+     "sheets": [
+      "c"
+     ],
+     "template": [
+      "However, if you produce non-CBAM goods in this installation, filling of the list of non-CBAM production processes (section 1.a.iv) is mandatory."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "energy",
+   "title": "열과 전력",
+   "items": [
+    {
+     "id": "heat",
+     "title": "공정별 열 사용량",
+     "text": "생산공정마다 쓴 열과 내보낸 열(TJ), 다른 사업장에서 받은 열과 배출계수",
+     "sheets": [
+      "g"
+     ],
+     "template": [
+      "For each heat source (row), the operator has to define for each production process (column), how much heat (in TJ) is consumed."
+     ]
+    },
+    {
+     "id": "power",
+     "title": "공정별 전력 사용량",
+     "text": "간접배출량을 산정하는 공정이 쓴 전력(MWh)과 공급원. 철강은 소결광 등 응집 철광석을 생산하는 경우만 해당합니다.",
+     "sheets": [
+      "h"
+     ],
+     "sectors": [
+      "cement",
+      "fertilisers",
+      "steel"
+     ],
+     "manual": [
+      "For iron and steel goods, indirect emissions are only relevant for agglomerated iron ores (CN code 2601 12 00)."
+     ]
+    },
+    {
+     "id": "ppa",
+     "title": "전력 실제값의 증빙",
+     "text": "실제값을 쓰는 경우 발전 사업장의 검증된 배출량 보고서와, 직접 연결 또는 전력구매계약의 증거",
+     "sheets": [
+      "h"
+     ],
+     "sectors": [
+      "cement",
+      "fertilisers",
+      "steel"
+     ],
+     "template": [
+      "Note that for using actual data for the emission factor of electricity used in indirect emissions, a verified emissions report from the installation delivering electricity is required."
+     ]
+    },
+    {
+     "id": "grid",
+     "title": "전력의 실제값 사용 조건",
+     "text": "EU로 수출하는 전력은 배출계수가 1 kWh당 550 g 이하인지, EU 송전망에 직접 연결되었거나 물리적 계통 혼잡이 없었는지 확인합니다.",
+     "sheets": [
+      "a"
+     ],
+     "sectors": [
+      "electricity"
+     ],
+     "template": [
+      "Confirmation has been provided for meeting criterion (c) - i.e. EF <= 550g CO2/kWh",
+      "i.e. the installation is directly connected to the Union transmission system or there was no physical network congestion:"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goods",
+   "title": "제품과 생산량",
+   "items": [
+    {
+     "id": "codes",
+     "title": "제품의 CN 코드와 생산량",
+     "text": "제품마다 CN 코드 8자리와 생산량. 규격 미달품, 부산물, 스크랩은 생산량에서 제외합니다.",
+     "sheets": [
+      "d",
+      "i"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-ii",
+       "contains": [
+        "Off-spec products, by-products, waste, and scrap produced in a production process"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "route",
+     "title": "생산경로와 벤치마크 유형",
+     "text": "제품을 만든 경로(고로·전로, 전기로 등)와 그에 맞는 CBAM 벤치마크 유형",
+     "sheets": [
+      "e",
+      "i"
+     ],
+     "sectors": [
+      "steel",
+      "aluminium",
+      "cement"
+     ],
+     "template": [
+      "Where relevant, please enter here the applicable CBAM benchmark type, in accordance with the Free allocation Adjustment Regulation."
+     ]
+    },
+    {
+     "id": "clinker",
+     "title": "클링커 함량",
+     "text": "시멘트 제품별 평균 클링커 함량. 한 범위의 폭은 10%를 넘을 수 없습니다.",
+     "sheets": [
+      "i"
+     ],
+     "sectors": [
+      "cement"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-iii",
+       "contains": [
+        "The ranges of composition for clinker content and nitrogen content shall not be larger than 10 %"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "alloy",
+     "title": "환원제와 합금 원소",
+     "text": "주로 쓴 환원제, 망간·크롬·니켈과 그 밖의 합금 원소의 비율",
+     "sheets": [
+      "i"
+     ],
+     "sectors": [
+      "steel"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-iv",
+       "contains": [
+        "The main reducing agent used.",
+        "Mass % of Mn, Cr, Ni, total of other alloy elements."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "scrap-steel",
+     "title": "철스크랩 사용량",
+     "text": "조강이나 철강 제품 1 t을 만드는 데 쓴 철스크랩의 양과, 그중 소비 전 스크랩의 비율",
+     "sheets": [
+      "i"
+     ],
+     "sectors": [
+      "steel"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-iv",
+       "contains": [
+        "Tonnes scrap used for producing 1 t crude steel.",
+        "% of scrap that is pre-consumer scrap."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "scrap-al",
+     "title": "알루미늄 스크랩과 성분",
+     "text": "제품 1 t을 만드는 데 쓴 스크랩의 양, 소비 전 스크랩의 비율. 알루미늄 외의 원소가 1%를 넘으면 그 비율",
+     "sheets": [
+      "i"
+     ],
+     "sectors": [
+      "aluminium"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-iv",
+       "contains": [
+        "If the total content of elements other than aluminium exceeds 1 %, the total percentage of such elements."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nitrogen",
+     "title": "질소 함량과 순도",
+     "text": "질산과 암모니아의 농도, 요소의 순도, 복합비료의 질소 형태별 함량(암모늄태, 질산태, 요소태, 그 밖)",
+     "sheets": [
+      "i"
+     ],
+     "sectors": [
+      "fertilisers"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-iv",
+       "contains": [
+        "content of N in other (organic) forms.",
+        "Purity (mass % urea contained, % N contained)."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "precursors",
+   "title": "전구물질",
+   "items": [
+    {
+     "id": "quantity",
+     "title": "구매량, 재고량, 재판매량",
+     "text": "전구물질의 CN 코드마다 보고 연도에 받은 양, 연초 재고, 다시 내보낸 양",
+     "sheets": [
+      "j"
+     ],
+     "sectors": [
+      "steel",
+      "aluminium",
+      "cement",
+      "fertilisers"
+     ],
+     "template": [
+      "Please enter here the quantity in tonnes purchased (or received by other means) in current year or the available amount on stock, for stocks from previous years."
+     ]
+    },
+    {
+     "id": "origin",
+     "title": "원산지와 생산 연도",
+     "text": "기본값은 원산지와 생산 연도에 따라 정해집니다. 보고 연도와 다른 생산 연도를 쓰려면 증거가 필요합니다.",
+     "sheets": [
+      "f",
+      "j"
+     ],
+     "sectors": [
+      "steel",
+      "aluminium",
+      "cement",
+      "fertilisers"
+     ],
+     "template": [
+      "Only where the operator provides sufficient evidence to the verifier, another year may be chosen."
+     ]
+    },
+    {
+     "id": "verified",
+     "title": "공급 사업장의 검증보고서",
+     "text": "실제값을 쓰는 전구물질은 그 전구물질을 생산한 보고기간의 검증보고서가 있어야 합니다.",
+     "sheets": [
+      "j"
+     ],
+     "sectors": [
+      "steel",
+      "aluminium",
+      "cement",
+      "fertilisers"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-ii",
+       "contains": [
+        "the verification report must cover the reporting period during which the precursor was produced."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "use",
+     "title": "공정별 투입량",
+     "text": "생산공정마다 쓴 전구물질의 양",
+     "sheets": [
+      "k"
+     ],
+     "sectors": [
+      "steel",
+      "aluminium",
+      "cement",
+      "fertilisers"
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-iv",
+       "contains": [
+        "The quantity of each type of precursors, produced outside the installation, and used in each production process."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "finish",
+   "title": "마무리와 보관",
+   "items": [
+    {
+     "id": "messages",
+     "title": "오류 표시 확인",
+     "text": "빨간 글자와 빨간 표시가 남아 있는지, 초록색 칸에 결과가 모두 나왔는지 확인합니다.",
+     "sheets": [
+      "i"
+     ],
+     "template": [
+      "If no result appears in a green field, it can be assumed that some data are still missing.",
+      "Red colour indicates data inputs are required but the relevant cells are empty or filled incorrectly."
+     ]
+    },
+    {
+     "id": "balance",
+     "title": "사업장 수지 확인",
+     "text": "C 시트에서 배출량의 차이와 열·전력의 수지를 확인합니다.",
+     "sheets": [
+      "c"
+     ],
+     "template": [
+      "This balance should be a small amount > 0 (i.e. representing heat losses)"
+     ]
+    },
+    {
+     "id": "description",
+     "title": "공정 설명",
+     "text": "생산공정마다 설비, 연료와 원료, 배출량의 배분 방법을 영문으로 설명합니다(4,000자 이내).",
+     "sheets": [
+      "i"
+     ],
+     "template": [
+      "The total length of text should not exceed 4000 characters."
+     ]
+    },
+    {
+     "id": "records",
+     "title": "기록의 보관",
+     "text": "내재배출량을 정하는 데 쓴 모든 자료와 증빙을 보고기간이 끝난 뒤 6년 이상 보관합니다.",
+     "sheets": [],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-ii",
+       "contains": [
+        "Complete and transparent records shall be kept at the installation of all data relevant for determining embedded emissions of the goods produced, including necessary supporting documents, for at least six years after the reporting period."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

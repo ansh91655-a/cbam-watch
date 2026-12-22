@@ -1,0 +1,554 @@
+{
+ "documents": {
+  "template": {
+   "id": "9f3561bf-1ce5-4e76-83be-f6c1e739e1db",
+   "sha": "744194f601be",
+   "name": "사업자 배출량 보고서 양식",
+   "version": "버전 1.0",
+   "date": "2026-12-18",
+   "about": "입력 시트와 자동으로 만들어지는 요약본이 든 엑셀 파일"
+  },
+  "manual": {
+   "id": "ca5f1711-6118-49b4-beaa-a5973e14a76b",
+   "sha": "a672423a84b3",
+   "name": "사용 설명서",
+   "version": "버전 1.0",
+   "date": "2026-12-18",
+   "about": "양식의 사용 방법과 자주 묻는 질문을 설명한 영문 문서"
+  }
+ },
+ "lead": {
+  "text": "EU 집행위원회가 2026년 12월 18일 공개한 사업자 배출량 보고서 양식(엑셀, 버전 1.0)을 시트 순서대로 설명합니다. 실제배출량으로 내재배출량을 계산하는 제3국 사업장이 작성하는 영문 보고서이며, 엑셀 파일을 작성할 때 함께 볼 수 있습니다.",
+  "template": [
+   "This is the published version 1.0 of the CBAM OER template, version of 18 DECEMBER 2026."
+  ],
+  "laws": [
+   {
+    "act": "32025R2547",
+    "part": "art-10",
+    "contains": [
+     "Where the embedded emissions are calculated based on actual emissions, the operators shall prepare an emissions report (‘operator’s emissions report’) and a summary thereof"
+    ]
+   }
+  ]
+ },
+ "numbers": [
+  {
+   "value": "11개",
+   "label": "입력하는 시트(A~K)",
+   "text": "",
+   "manual": [
+    "The overall approach to filling the template is to go “from start to end” through all sheets, in the order displayed (A to K)."
+   ]
+  },
+  {
+   "value": "20개",
+   "label": "생산공정 한도",
+   "text": "",
+   "manual": [
+    "20 production processes (sheet E)"
+   ]
+  },
+  {
+   "value": "500개",
+   "label": "제품 한도",
+   "text": "",
+   "manual": [
+    "500 goods per installation"
+   ]
+  },
+  {
+   "value": "500개",
+   "label": "전구물질 한도(직접 생산 200개, 그 밖 300개)",
+   "text": "",
+   "manual": [
+    "200 precursors produced in the installation (sheet J)",
+    "300 other precursors (purchased precursors and stocks) (sheet J)"
+   ]
+  }
+ ],
+ "routes": {
+  "title": "보고서를 검증받고 전달하는 두 가지 방식",
+  "text": "사업자가 CBAM 등록부에 등록했는지에 따라 검증기관과 신고인에게 자료를 전달하는 방법이 달라집니다.",
+  "manual": [
+   "there are two reporting routes:"
+  ],
+  "laws": [
+   {
+    "act": "32025R2547",
+    "part": "art-10",
+    "contains": [
+     "Where the operators are not registered in the CBAM registry, they shall transmit the operator’s emissions report"
+    ]
+   }
+  ],
+  "sides": [
+   {
+    "title": "CBAM 등록부에 등록한 사업자",
+    "steps": [
+     {
+      "title": "보고서 전송",
+      "text": "작성한 보고서를 등록부에 올리고, 등록부를 통해 검증기관에 보냅니다.",
+      "manual": [
+       "they must then upload the FER in the CBAM Registry, and send it via the CBAM Registry for verification to the verifier"
+      ]
+     },
+     {
+      "title": "검증",
+      "text": "검증기관이 등록부에서 검증을 마치고, 내려받을 수 있는 PDF 검증보고서를 만듭니다.",
+      "manual": [
+       "The verifier then completes the verification via the registry and creates a downloadable PDF version of the verification report."
+      ]
+     },
+     {
+      "title": "신고인에게 공개",
+      "text": "신고인에게 배출량 보고서의 요약본만 공개할 수 있습니다.",
+      "laws": [
+       {
+        "act": "32025R2547",
+        "part": "recitals",
+        "contains": [
+         "the operators should be able to choose to disclose to the authorised CBAM declarant only the summary version of the operator’s emissions report"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "등록하지 않은 사업자",
+    "steps": [
+     {
+      "title": "보고서 전송",
+      "text": "등록부가 아닌 방법으로 보고서와 요약본을 검증기관에 보냅니다.",
+      "laws": [
+       {
+        "act": "32025R2547",
+        "part": "art-10",
+        "contains": [
+         "to the verifier by means other than via the CBAM registry."
+        ]
+       }
+      ]
+     },
+     {
+      "title": "검증",
+      "text": "검증이 끝나면 검증기관이 등록부에서 만든 인증본 검증보고서를 받습니다.",
+      "manual": [
+       "the operator will ask the verifier to provide them with a downloadable authenticated version of the verification report that he has created using the CBAM Registry."
+      ]
+     },
+     {
+      "title": "신고인에게 전달",
+      "text": "검증보고서와 배출량 보고서 전체를 신고인에게 보내고, 신고인이 신고할 때 등록부에 올립니다. 신고인이 배출량 보고서의 모든 자료를 보게 됩니다.",
+      "manual": [
+       "The authorised CBAM declarant will then need to upload both the authenticated verification report and the FER in the CBAM Registry when preparing the CBAM declaration.",
+       "they will have to disclose the complete emissions report data to the authorised CBAM declarant."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "order": {
+  "title": "작성 순서",
+  "text": "A 시트부터 K 시트까지 순서대로 작성합니다. J 시트와 K 시트를 마친 뒤 I 시트에서 결과를 확인하고, C 시트로 돌아가 사업장 전체의 수지를 마무리합니다.",
+  "template": [
+   "It is recommended that you go through the file from start to end.",
+   "In particular, the embedded emissions and free allocations in sheet I_Processes&Products can only be correctly calculated once all data are entered in sheets J_Precursors and K_PrecursorAveraging.",
+   "it is recommended to come back to this sheet after filling all other sheets."
+  ],
+  "figure": {
+   "kind": "flow",
+   "title": "양식을 작성하는 순서",
+   "numbered": true,
+   "steps": [
+    {
+     "title": "사업장 전체",
+     "tag": "A · B · C",
+     "art": "spot-plant",
+     "text": "사업자와 사업장의 정보, 연료와 원료별 직접배출량을 입력"
+    },
+    {
+     "title": "품목과 생산공정",
+     "tag": "D · E",
+     "art": "spot-screws",
+     "text": "생산하거나 쓰는 CN 코드를 표시하고 생산공정으로 묶음"
+    },
+    {
+     "title": "외부와 주고받는 것",
+     "tag": "F · G · H",
+     "art": "spot-power",
+     "text": "연결된 사업장을 등록하고 열과 전력의 공급원과 소비량을 입력"
+    },
+    {
+     "title": "공정과 제품",
+     "tag": "I",
+     "art": "spot-blast",
+     "text": "공정마다 직접 귀속 배출량과 제품별 생산량을 입력"
+    },
+    {
+     "title": "전구물질",
+     "tag": "J · K",
+     "art": "spot-ingot",
+     "text": "전구물질을 공급 사업장별로 입력하고 공정별 소비량을 배분"
+    },
+    {
+     "title": "결과 확인",
+     "tag": "I",
+     "art": "spot-report",
+     "text": "제품별 고유 내재배출량과 고유 내재무상할당량을 확인"
+    },
+    {
+     "title": "수지 마무리",
+     "tag": "C",
+     "art": "spot-scale",
+     "text": "사업장 전체의 배출량과 에너지 수지를 확인"
+    }
+   ]
+  }
+ },
+ "colours": [
+  {
+   "tone": "must",
+   "name": "진한 노란색",
+   "text": "반드시 입력하는 칸",
+   "template": [
+    "Yellow fields indicate mandatory inputs for the calculation of embedded emissions and for other information required."
+   ]
+  },
+  {
+   "tone": "optional",
+   "name": "연한 노란색",
+   "text": "선택해서 입력하는 칸",
+   "template": [
+    "Light yellow fields indicate that an input is optional."
+   ]
+  },
+  {
+   "tone": "auto",
+   "name": "초록색",
+   "text": "자동으로 계산되는 칸",
+   "template": [
+    "Green fields show automatically calculated results."
+   ]
+  },
+  {
+   "tone": "none",
+   "name": "흰색 바탕에 회색 글자",
+   "text": "다른 칸의 답에 따라 입력할 필요가 없는 칸",
+   "template": [
+    "White fields with grey text indicate that an input in another field makes the input here irrelevant."
+   ]
+  },
+  {
+   "tone": "error",
+   "name": "빨간 글자",
+   "text": "오류 안내. 노란 칸이 빨갛게 바뀌면 입력하지 않는 칸이므로 내용을 지움",
+   "template": [
+    "Red text indicates error messages. Where inputs in yellow fields turn red, no input is expected in this field, and the data should be deleted."
+   ]
+  }
+ ],
+ "before": [
+  {
+   "title": "프로그램",
+   "text": "PC에 설치한 엑셀이 필요합니다. 웹 브라우저나 휴대폰에서는 편집할 수 없습니다. 사용 설명서는 엑셀 2021 이후 버전에서 쓸 수 있다고 안내합니다.",
+   "template": [
+    "Due to the size/complexity of the template, it is not possible to edit it in the web browser or on mobile devices. The desktop app must be used."
+   ],
+   "manual": [
+    "The template is compatible with MS Excel 2021 and later."
+   ]
+  },
+  {
+   "title": "계산 설정",
+   "text": "자동 계산을 켜 둡니다. 순환 참조 오류가 나타나면 엑셀 옵션의 '수식'에서 반복 계산을 켜고, 최대 변경 값 0.001과 최대 반복 횟수 100을 입력합니다.",
+   "template": [
+    "Automatic calculation must be turned on (in the menu Formula/Calculation options).",
+    "If this happens, iterative calculation must be activated under \"Options / Formulas / enable iterative calculation\".",
+    "Proposed parameters are “maximum change: 0,001” and “maximum iterations: 100”."
+   ]
+  },
+  {
+   "title": "계산이 멈춘 경우",
+   "text": "새 값을 입력해도 결과가 바뀌지 않으면 Ctrl+Alt+Shift+F9를 눌러 전체를 다시 계산합니다.",
+   "template": [
+    "In such cases, pressing CTRL-ALT-SHIFT-F9 will force Excel to start a complete recalculation of all formulae and cell dependencies."
+   ]
+  },
+  {
+   "title": "0의 입력",
+   "text": "값이 0이면 비워 두지 않고 0을 입력합니다. 빈칸은 0인지, 해당 없음인지, 빠뜨린 것인지 구분할 수 없습니다.",
+   "template": [
+    "Whenever a value of zero is to be reported, it should be entered rather than keeping the cell empty."
+   ]
+  },
+  {
+   "title": "백분율",
+   "text": "백분율은 % 기호 없이 숫자만 입력합니다.",
+   "template": [
+    "Due to the way how Excel handles percentage values, only numbers WITHOUT percentage sign (\"%\") must be entered."
+   ]
+  },
+  {
+   "title": "잘라내기 금지",
+   "text": "잘라내기와 붙여넣기는 사용하지 않습니다. 수식이 깨질 수 있습니다. 자료를 옮길 때에는 복사해 붙여넣은 뒤 이전 칸의 내용을 지웁니다.",
+   "template": [
+    "it is of utmost importance NOT TO USE the CUT & PASTE feature. If you want to move data, first COPY and PASTE them, and thereafter delete the unwanted data in the old (wrong) place."
+   ]
+  },
+  {
+   "title": "작성 언어",
+   "text": "보고서는 영문으로 작성합니다.",
+   "laws": [
+    {
+     "act": "32025R2547",
+     "part": "art-10",
+     "contains": [
+      "The operator’s emissions report shall be submitted in English."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "시트 보호",
+   "text": "시트 보호는 그대로 둡니다. 암호가 없어 수식을 확인할 수 있지만, 확인은 별도의 파일에서 하는 것이 권장됩니다.",
+   "template": [
+    "When using this file for data entry, it is recommended to keep the protection in force."
+   ]
+  },
+  {
+   "title": "저장 위치",
+   "text": "셰어포인트나 팀즈 폴더에서 느리면 자동 저장을 잠시 끄거나 일반 드라이브에서 작업합니다.",
+   "template": [
+    "it is recommended to (temporarily) switch off automatic saving of the file, or to choose a normal (network) drive for working on the emissions report."
+   ]
+  },
+  {
+   "title": "오류 표시",
+   "text": "오류 표시가 없다고 해서 계산이 정확하다는 뜻은 아닙니다. 초록색 칸에 결과가 나타나지 않으면 빠진 입력이 있는 것입니다.",
+   "template": [
+    "However, the non-appearance of error messages is not a guarantee for correct calculations, as a data completeness test is not always possible. If no result appears in a green field, it can be assumed that some data are still missing."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "id": "unregistered",
+   "q": "CBAM 등록부에 등록하지 않아도 보고서를 제출할 수 있습니까?",
+   "a": [
+    {
+     "text": "제출할 수 있습니다. 검증기관에 등록부가 아닌 방법으로 보내고, 검증이 끝나면 인증본 검증보고서와 배출량 보고서 전체를 신고인에게 전달합니다. 신고인이 CBAM 신고서를 작성할 때 두 자료를 등록부에 올립니다.",
+     "manual": [
+      "The authorised CBAM declarant will then need to upload both the authenticated verification report and the FER in the CBAM Registry when preparing the CBAM declaration."
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "art-10",
+       "contains": [
+        "Where the operators are not registered in the CBAM registry, they shall transmit the operator’s emissions report, its summary and, if applicable, the declarant-specific addendum to the verifier by means other than via the CBAM registry."
+       ]
+      }
+     ]
+    }
+   ],
+   "sheets": []
+  },
+  {
+   "id": "summary",
+   "q": "요약본은 따로 작성합니까?",
+   "a": [
+    {
+     "text": "따로 작성하지 않습니다. 입력한 내용으로 요약본 시트가 자동으로 만들어집니다.",
+     "template": [
+      "Besides allowing the operator to fill in data for the FER, this template also automatically generates the SER based on the operator's input in the FER."
+     ]
+    }
+   ],
+   "sheets": [
+    "result"
+   ]
+  },
+  {
+   "id": "clinker",
+   "q": "한 CN 코드의 시멘트에 클링커 함량이 여러 가지이면 어떻게 입력합니까?",
+   "a": [
+    {
+     "text": "I 시트에서 함량 범위마다 제품을 나누어 입력하고, 생산량과 평균 클링커 함량을 함께 적습니다. 클링커 1 t당 값은 같은 생산공정의 시멘트가 모두 같고, 시멘트 1 t당 값은 함량에 따라 달라집니다. 비료도 질소 함량을 기준으로 같은 방법을 적용합니다.",
+     "manual": [
+      "either in tonnes of goods or in tonnes of clinker content, but always accompanied by the average clinker content to be filled in “Content of functional units / t”.",
+      "A similar approach is to be followed for fertilisers, with the relevant functional unit, which is the kg of Nitrogen content in the goods."
+     ]
+    }
+   ],
+   "sheets": [
+    "i"
+   ]
+  },
+  {
+   "id": "bubble",
+   "q": "버블접근법은 어떻게 적용합니까?",
+   "a": [
+    {
+     "text": "같은 사업장에서 만든 전구물질을 외부로 내보내지 않고 모두 제품 생산에 쓰는 경우, 전구물질과 제품의 생산을 한 공정으로 묶는 방법입니다. E 시트에서 사용자 정의 공정을 만들고 전구물질과 제품의 CN 코드를 모두 배정합니다.",
+     "manual": [
+      "If you want to create a bubble approach in your reporting, you need to create a unique production process in sheet E, and attribute both CN codes of precursors produced and used entirely (intermediaries) in the production process, and CN codes of final goods produced."
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "art-4",
+       "contains": [
+        "where the respective precursors are not transferred out for sale or use in other production processes, the production of precursors and complex goods may be covered by a joint production process."
+       ]
+      }
+     ]
+    },
+    {
+     "text": "I 시트에서는 중간 전구물질의 '버블 안에 남는 제품'에 TRUE를 입력하고 생산량을 적습니다.",
+     "manual": [
+      "In sheet I, you will have to select TRUE for “Product kept within bubble?” for the intermediary precursors and report the quantity produced of these intermediaries in “Production level”."
+     ]
+    }
+   ],
+   "sheets": [
+    "e",
+    "i"
+   ]
+  },
+  {
+   "id": "excluded",
+   "q": "CBAM 산정 범위에서 제외되는 배출량도 입력합니까?",
+   "a": [
+    {
+     "text": "B 시트에는 사업장 전체의 배출량으로 입력하고, C 시트 K20에서 조정합니다. 생산공정의 배출량에는 포함하지 않습니다.",
+     "manual": [
+      "Emissions that are excluded from system boundaries under CBAM are still to be reported in sheet B as installation-level emissions, as well as in sheet C as “manual correction” in cell K20.",
+      "For the production process identified, these emissions should be excluded."
+     ]
+    }
+   ],
+   "sheets": [
+    "b",
+    "c"
+   ]
+  },
+  {
+   "id": "eu-precursor",
+   "q": "EU나 면제 국가에서 산 전구물질은 어떻게 입력합니까?",
+   "a": [
+    {
+     "text": "다른 전구물질과 같이 F 시트에 생산한 사업장을 등록합니다. J 시트에서 그 사업장을 선택하면 고유 내재배출량과 고유 내재무상할당량이 자동으로 0이 됩니다.",
+     "manual": [
+      "Then, in sheet J, when the EU/exempted country is selected for that precursor, the SEE and SEFA attributed will automatically be zero."
+     ]
+    }
+   ],
+   "sheets": [
+    "f",
+    "j"
+   ]
+  },
+  {
+   "id": "unknown",
+   "q": "전구물질을 만든 사업장을 모르면 어떻게 합니까?",
+   "a": [
+    {
+     "text": "F 시트에 원산지별로 이름이 'unknown'인 사업장을 등록하고 J 시트에서 선택합니다. 이 경우 기본값만 적용할 수 있습니다.",
+     "template": [
+      "As mentioned for that sheet, if the installation of origin is unknown, a dummy installation with the appropriate country has to be defined, so that in sheet J_Precursors, the correct default values applicable for that country can be determined.",
+      "If the installation is an “unknown”, default values are mandatory."
+     ]
+    }
+   ],
+   "sheets": [
+    "f",
+    "j"
+   ]
+  },
+  {
+   "id": "stock",
+   "q": "2026년 전에 산 전구물질의 재고는 어떻게 입력합니까?",
+   "a": [
+    {
+     "text": "2026년에 만든 제품에 쓴 재고는 모두 2026년에 생산한 것으로 봅니다. 구매한 재고에는 2026년 기본값을 적용하고, 출처를 알 수 없으면 'unknown' 사업장을 사용합니다.",
+     "manual": [
+      "Please note that for goods produced in 2026, all stocks of precursors from previous years have to be treated as if they were produced in 2026:",
+      "If purchased precursors that are present as stocks at the beginning of 2026 are not identifiable, then a dummy “unknown” installation should be used."
+     ]
+    }
+   ],
+   "sheets": [
+    "j"
+   ]
+  },
+  {
+   "id": "electricity",
+   "q": "전력만 생산하는 사업장도 이 양식을 사용합니까?",
+   "a": [
+    {
+     "text": "사용합니다. A 시트의 전력 수출 항목을 작성하고, D 시트에서 전력(CN 2716 00 00)을 선택합니다. E 시트에서는 권장 생산공정을 그대로 쓰고, I 시트에 배출량과 생산한 전력량(MWh)을 입력합니다. J 시트와 K 시트는 작성하지 않습니다.",
+     "manual": [
+      "In sheet D, operators should select the good “Electrical energy” (CN Code 2716 00 00).",
+      "In sheet E, operators should use the default suggested production process by selecting TRUE in cell O45",
+      "Certain sheets can be disregarded, notably sheets J and K, as electricity does not have any precursors under CBAM."
+     ]
+    }
+   ],
+   "sheets": [
+    "a",
+    "d",
+    "e",
+    "i"
+   ]
+  },
+  {
+   "id": "heat-boiler",
+   "q": "보일러의 배출량은 어느 시트에 입력합니까?",
+   "a": [
+    {
+     "text": "B 시트에는 사업장 전체의 배출량으로 입력합니다. 생산공정에는 I 시트의 DirEm*에 포함하거나 G 시트에서 열로 입력하는 방법 중 하나로만 배분합니다.",
+     "template": [
+      "Emissions associated with fuel input into boilers can be either included here as DirEm* or via the 'import of measurable heat' below, but must not be reported twice."
+     ]
+    },
+    {
+     "text": "여러 생산공정이나 다른 사업장에 열을 공급하는 보일러는 G 시트에서 열로 입력합니다. 이행규정은 이 경우 연료의 배출량을 DirEm*에 포함하지 않도록 정하고 있습니다.",
+     "template": [
+      "If a boiler or CHP supplies heat to several production processes or other installations, the approach to report 'imported heat' is preferred."
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-iii",
+       "contains": [
+        "the fuels’ emissions are not included in the directly attributable emissions of the production process, but added under the parameter EmH,import in order to avoid double counting."
+       ]
+      }
+     ]
+    }
+   ],
+   "sheets": [
+    "b",
+    "g",
+    "i"
+   ]
+  },
+  {
+   "id": "contact",
+   "q": "양식에 관한 문의는 어디로 합니까?",
+   "a": [
+    {
+     "text": "사용 설명서와 양식의 안내 시트에서 답을 찾지 못하면 EU 집행위원회 담당 부서(taxud-unit-c5-cbam@ec.europa.eu)에 문의하도록 설명서에 적혀 있습니다.",
+     "manual": [
+      "If you cannot find an answer there, please contact taxud",
+      "unit-c5-cbam@ec.europa.eu with a clear description of your issue."
+     ]
+    }
+   ],
+   "sheets": []
+  }
+ ]
+}

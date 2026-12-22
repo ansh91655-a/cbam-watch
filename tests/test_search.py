@@ -61,8 +61,12 @@ const handbook = { chapters: [
   { id: 'certificates', title: '제출할 인증서 수', sections: [
     { id: 'cscf', title: '부문 간 보정계수', body: ['무상할당을 같은 비율로 줄이는 계수입니다.'], formula: { text: '무상할당 조정 = 벤치마크 × 계수', parts: [['계수', '그해의 값입니다.']] },
       terms: [{ ko: '부문 간 보정계수', en: 'cross-sectoral correction factor', abbr: 'CSCF', text: '2026년부터 2030년까지는 100%입니다.' }] }] }] };
+const report = [{ faq: [{ id: 'when', q: '기본값도 입력하나요?', a: [{ text: '기본값은 양식이 채웁니다.' }] }] },
+  { sheets: [{ id: 'j', sheet: 'J_Precursors', title: '전구물질', lead: { text: '전구물질을 입력하는 시트입니다.' }, prepare: ['공급 사업장의 보고서'], notes: [{ text: '재고는 나눠 적습니다.' }],
+      blocks: [{ title: '표 1', text: '첫 표입니다.', rows: [{ cell: 'Z232', ko: '실제값 또는 기본값', text: '값의 종류를 선택', en: ['uses actual or default values?'] }] }] }],
+    result: { title: '요약본과 도구', lead: { text: '제출하는 시트입니다.' }, sheets: [{ sheet: 'Summary_4_goods', title: '제품별 결과', text: '제품마다의 값입니다.' }], notes: [] } }];
 const book = { news: rows.newsRows(items), rules: rows.ruleRows(rules), terms: rows.termRows(terms), dates: rows.dateRows(events, duties), codes: rows.codeRows(cn),
-  files: rows.fileRows(documents, acts), laws: rows.lawRows(acts), book: rows.bookRows(handbook) };
+  files: rows.fileRows(documents, acts), laws: rows.lawRows(acts), book: rows.bookRows(handbook), report: rows.reportRows(...report) };
 
 const ask = (query) => { const parsed = parse(query, index); return { parsed, found: gather(parsed, book, { today: '2026-11-12' }) }; };
 const names = (hits) => hits.map((hit) => hit.row.p);
@@ -86,6 +90,7 @@ console.log(JSON.stringify({
     news: book.news.map((row) => [row.p, row.y]), sourceLeak: JSON.stringify(book.news.map((row) => [row.t, row.x, row.names])).includes('숨길 출처'),
     rule: book.rules[0].y, termNames: book.terms[2].names, dateForms: book.dates.map((row) => row.form), codeForms: book.codes.map((row) => [row.form, row.ref.shown]),
     fileActs: book.files.map((row) => [row.p, row.act, row.names.includes('가이던스 5d: 철강')]), lawNames: book.laws[0].names,
+    report: book.report.map((row) => [row.p, row.names, row.ref.at, row.ref.from]), reportText: book.report[0].y, reportNone: rows.reportRows(null, null),
     book: book.book.map((row) => [row.p, row.names, row.ref.chapterNo, row.ref.chapterTitle]), bookText: book.book[0].y, bookFormula: book.book[2].y,
   },
   find: {
@@ -97,11 +102,12 @@ console.log(JSON.stringify({
     englishFiles: names(keep(english.found, 1).files), englishTerms: names(keep(english.found, 1).terms),
     empty: tally(ask('무엇인가요').found).total,
     plain: names(rank(book.news, parse('인증서 가격', index))),
+    oneReport: names(keep(one.found, 1).report), englishReport: names(keep(english.found, 1).report),
     oneBook: names(keep(one.found, 1).book), markup: names(keep(ask('마크업').found, 1).book), cscf: names(keep(ask('CSCF').found, 1).book), revise: names(keep(ask('2027년 개정').found, 2).book),
   },
   pages: Object.fromEntries(['가격', '인증서 가격 추이', '탄소가격 차감', 'three months', 'hs', '규제', '규정', '신고 기한', '기본값', '가', '해설서', '비용 추정', '안내서'].map((query) => [query, findPages(query).map((page) => page.href)])),
   codes: {
-    read: ['7208', '7318 15 00', 'CN 7208', 'HS코드 7208.10', '720', 'abc 7208', '2026년'].map(codeIn),
+    read: ['7208', '7318 15 00', 'CN 7208', 'HS코드 7208.10', '7208.10-1000', '2027-01-01', '720', 'abc 7208', '2026년'].map(codeIn),
     verdicts: Object.fromEntries(['7208', '2026', 'cn 9999', '999999', '7202 21 00', '8544 49', '8708 10', '2507 00 80'].map((query) => { const found = codeVerdict(query, cn); return [query, found ? [found.state, found.later, found.council, found.rows.length] : null]; })),
   },
   engine: {
@@ -148,6 +154,10 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(rows["fileActs"], [["abc-123", "guide-5d", True], ["dv", "", False]])  # 번역해 실은 문서는 국문 이름으로도 찾는다
         self.assertEqual(rows["lawNames"], ["가이던스 5d: 철강", "Guidance document 5d", "가이던스 5d"])
         # 해설서는 절 하나가 한 줄이다. 절의 제목과 그 절이 풀이한 용어가 이름이고, 장의 번호와 이름을 함께 싣는다
+        self.assertEqual(rows["report"], [["sheet-j", ["전구물질", "J_Precursors"], ["j", ""], "J 시트"], ["result", ["요약본과 도구"], ["result", ""], "요약본"],
+                                          ["faq-when", ["기본값도 입력하나요?"], ["faq", "when"], "자주 묻는 질문"]])
+        self.assertIn("실제값 또는 기본값: 값의 종류를 선택\nuses actual or default values?", rows["reportText"])   # 칸의 국문과 영문 이름으로 찾는다
+        self.assertEqual(rows["reportNone"], [])                                # 안내를 읽지 못해도 다른 갈래는 찾는다
         self.assertEqual(rows["book"], [["defaults.markup", ["마크업", "마크업", "mark-up"], 1, "기본값과 마크업"], ["defaults.tables", ["기본값을 찾는 표"], 1, "기본값과 마크업"],
                                         ["certificates.cscf", ["부문 간 보정계수", "부문 간 보정계수", "cross-sectoral correction factor", "CSCF"], 2, "제출할 인증서 수"]])
         for piece in ("마크업은 기본값을 쓸 때 더하는 비율입니다.", "비료는 1%입니다.", "철강 10%", "마크업: 평균 배출집약도에 더하는 비율입니다.", "늦어도 2027년에 개정합니다."):
@@ -167,6 +177,8 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(found["twoTerms"], [])                                  # 한 낱말만 나온 용어는 뺀다
         self.assertEqual(found["threeRules"], ["uk-cbam"])
         self.assertEqual(found["plain"], ["price"])
+        self.assertEqual(found["oneReport"], ["faq-when", "sheet-j"])
+        self.assertEqual(found["englishReport"], ["faq-when", "sheet-j"])       # 영문으로 찾아도 국문 표기가 함께 걸린다
         self.assertEqual(found["oneBook"][0], "defaults.tables")                 # 해설서: 제목에 찾는 말이 든 절이 본문에만 든 절보다 앞
         self.assertEqual(found["markup"][0], "defaults.markup")                  # 그 용어를 풀이한 절이 맨 앞
         self.assertEqual(found["cscf"], ["certificates.cscf"])                   # 약어로도 찾는다
@@ -204,7 +216,7 @@ class SearchTest(unittest.TestCase):
 
     def test_a_code_is_read_only_when_it_is_one(self):
         codes = self.seen["codes"]
-        self.assertEqual(codes["read"], ["7208", "73181500", "7208", "720810", "", "", ""])
+        self.assertEqual(codes["read"], ["7208", "73181500", "7208", "720810", "7208101000", "", "", "", ""])   # 줄표는 한국의 10자리 표기에서만 읽는다(날짜는 코드가 아니다)
         verdicts = codes["verdicts"]
         self.assertEqual(verdicts["7208"], ["in", False, False, 1])
         self.assertIsNone(verdicts["2026"])                                      # 목록에 없는 네 자리 숫자는 연도일 수 있다
@@ -259,7 +271,7 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(menu["handbook"], ["#handbook", "#terms", "#about"])
         self.assertEqual(menu["library"], ["#laws", "#docs"])
         self.assertEqual(menu["bare"], 3)                                        # 메뉴 값이 없으면 주제를 모두 싣는다
-        self.assertEqual(menu["tools"], [["#toolkit", "전체 자료", "toolkit"], ["#toolkit-manual", "매뉴얼·해설서", "guide"]])   # 자료가 있는 묶음만 싣는다
+        self.assertEqual(menu["tools"], [["#toolkit", "전체 자료", "toolkit"], ["#toolkit-manual", "매뉴얼·해설서", "guide"], ["#report", "배출량 보고서 안내", "form"]])   # 자료가 있는 묶음과 함께 묶인 화면
 
 
 class MenuDataTest(unittest.TestCase):

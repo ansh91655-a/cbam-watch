@@ -85,6 +85,8 @@ export function plan(site) {
   const lastRole = lists[lists.length - 1];
   const prepare = lists.length ? ["#prepare", ...lists.slice(1).map((role) => `#prepare-${role.key}`),
     lastRole && lastRole.groups[0] ? `#prepare-${lastRole.key}.${lastRole.groups[0].items[0].id}` : null, "#prepare-nobody"] : [];
+  // 배출량 보고서 안내: 개요, 표와 그림이 있는 시트 둘, 요약본, 품목 하나의 입력 항목, 부문을 고른 점검표, 질문, 없는 시트
+  const report = read(site, "report/sheets.json", null) ? ["#report", "#report-b", "#report-i", "#report-result", "#report-goods.72081000", "#report-check.steel", "#report-faq", "#report-none"] : [];
   // 사이트 검색: 빈 화면, 여러 갈래에서 찾는 말, 품목 코드, 찾지 못하는 말
   const search = ["#search", `#search-${encodeURIComponent("기본값")}`, "#search-7208", "#search-zzzzqq"];
   // 없는 주소의 안내 화면: 찾으려던 화면을 어림할 수 있는 주소와 그럴 수 없는 주소
@@ -92,7 +94,7 @@ export function plan(site) {
   return {
     // 가로 넘침과 화면 오류: 모든 화면을 일곱 너비로(폰 둘, 패드, 노트북 둘, 넓은 모니터 둘: 본문 폭이 넓어지는 1,560과 1,800의 단계)
     widths: [360, 390, 768, 1024, 1440, 1920, 2400],
-    views: ["#home", "#news", topics[0] ? `#news-${topics[0].code}` : null, "#news-recent", "#toolkit", "#toolkit-support", "#toolkit-manual", "#toolkit-monthly", item, itemWithRefs, "#rules", ...(rules.groups || []).map((group) => `#rules-${group.code}`),
+    views: ["#home", "#news", topics[0] ? `#news-${topics[0].code}` : null, "#news-recent", "#toolkit", "#toolkit-support", "#toolkit-manual", "#toolkit-monthly", ...report, item, itemWithRefs, "#rules", ...(rules.groups || []).map((group) => `#rules-${group.code}`),
       "#rules-recent", "#rules-recent-90", ...procedure, ...missing,
       "#price", "#calc", good, "#calendar", "#calendar-2027", "#calendar-2027.role-verifier", "#calendar-2028", ...prepare, "#cn", "#cn-7208", ...sheets, "#sector", "#sector-aluminium", "#sector-electricity", "#sector-steel.values", "#sector-cement.values", "#sector-electricity.values", ...handbook, ...drawn, ...scoped, whole, "#docs", ...laws, "#terms", "#about", "#design", ...search].filter(Boolean),
     // 규제 화면: 규제마다 네 너비로
@@ -102,7 +104,7 @@ export function plan(site) {
     axeWidths: [1280, 390],
     themes: ["", "?theme=white", "?theme=midnight"],
     axeViews: [...new Set(["#home", "#news", item, itemWithRefs, "#rules", "#rules-recent", procedure[0], procedure[3], missing[0], rule(withAnalysis), rule(withFigure), rule(withTable), "#price", "#calc", good,
-      "#calendar", "#calendar-2027.role-verifier", prepare[0], prepare[1], "#cn-7208", sheets[0], "#sector", "#sector-electricity", "#sector-cement.values", handbook[0], handbook[1], ...drawn, ...scoped, "#docs", "#laws", law, acts[1] ? `#law-${acts[1].id}.art-1` : null, small ? `#pdf-${small}.p2` : null, actPdf ? `#pdf-${actPdf}.p2` : null, revised ? `#changes-${revised.id}` : null, "#news-recent", "#toolkit", "#toolkit-support", "#terms", "#about", search[1]].filter(Boolean))],
+      "#calendar", "#calendar-2027.role-verifier", prepare[0], prepare[1], "#cn-7208", sheets[0], "#sector", "#sector-electricity", "#sector-cement.values", handbook[0], handbook[1], ...drawn, ...scoped, "#docs", "#laws", law, acts[1] ? `#law-${acts[1].id}.art-1` : null, small ? `#pdf-${small}.p2` : null, actPdf ? `#pdf-${actPdf}.p2` : null, revised ? `#changes-${revised.id}` : null, "#news-recent", "#toolkit", "#toolkit-support", report[0], report[1], report[4], report[5], report[6], "#terms", "#about", search[1]].filter(Boolean))],
     good,
     // 글 속 용어 풀이를 다뤄 보는 화면: 해설서의 장 하나와, 요약에 용어가 나오는 소식 하나(용어의 자료가 있을 때), 범위가 있는 장
     glossViews: (glossBody.terms || []).length ? [handbook[1], glossed ? `#item-${glossed.id}` : null, ...scopedGloss.map((chapter) => `#handbook-${chapter.id}`)].filter(Boolean) : [],

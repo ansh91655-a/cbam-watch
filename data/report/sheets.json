@@ -1,0 +1,3124 @@
+{
+ "sheets": [
+  {
+   "id": "a",
+   "sheet": "A_InstData",
+   "title": "사업자와 사업장 정보",
+   "icon": "spot-profile",
+   "lead": {
+    "text": "보고 연도와 사업자, 사업장, 검증기관의 기본 정보를 입력하는 시트입니다. 전력, 열, 폐가스처럼 뒤의 시트를 작성할 때 필요한 사항도 여기에서 먼저 답합니다. 입력한 내용은 요약본에도 쓰입니다.",
+    "template": [
+     "In this sheet, the operator enters the core identifying information: Reporting year, identifier of operator, installation and verifier, as well as some key indicators regarding electricity etc. which are needed also in the summary emissions report."
+    ],
+    "manual": [
+     "as well as some key indicators regarding heat, zero-rated fuels, CO2 capture and storage, electricity consumed and produced for import, etc."
+    ]
+   },
+   "blocks": [
+    {
+     "title": "보고 연도",
+     "rows": [
+      {
+       "cell": "I9",
+       "en": [
+        "Reporting year"
+       ],
+       "ko": "보고 연도",
+       "text": "배출량이 발생한 달력연도",
+       "unit": "2026년~2050년 중 선택",
+       "need": "must",
+       "template": [
+        "Please enter here above the reporting period (=calendar year) to which the data entered in this emissions report refers to (i.e. the year during which the emissions took place)."
+       ]
+      },
+      {
+       "cell": "M15",
+       "en": [
+        "If your installation is new and has started operation after 1 January of the reporting year, please provide the starting date here:"
+       ],
+       "ko": "신규 사업장의 가동 시작일",
+       "text": "보고 연도 1월 1일이 지나 가동을 시작한 사업장만 입력",
+       "unit": "날짜",
+       "need": "when"
+      },
+      {
+       "cell": "M17",
+       "en": [
+        "If your installation has closed and ended operation before 31 December of the reporting year, please provide the date of last operation here:"
+       ],
+       "ko": "폐쇄한 사업장의 마지막 가동일",
+       "text": "보고 연도 12월 31일 전에 가동을 끝낸 사업장만 입력",
+       "unit": "날짜",
+       "need": "when"
+      },
+      {
+       "cell": "K21",
+       "en": [
+        "Date when this report was finished:"
+       ],
+       "ko": "보고서 작성 완료일",
+       "text": "이 보고서의 작성을 마친 날",
+       "unit": "날짜",
+       "need": "must"
+      }
+     ]
+    },
+    {
+     "title": "사업자",
+     "rows": [
+      {
+       "cell": "I28",
+       "en": [
+        "Operator Name:"
+       ],
+       "ko": "사업자 이름",
+       "text": "사업장을 운영하는 법인의 영문 이름",
+       "unit": "최대 70자",
+       "need": "must",
+       "template": [
+        "Limited to 70 alpha-numerical characters; Mandatory"
+       ]
+      },
+      {
+       "cell": "I29",
+       "en": [
+        "Operator Corporate Register Number:"
+       ],
+       "ko": "사업자 등록번호",
+       "text": "법인 또는 사업 등록번호. 양식에는 선택 항목이지만 법령이 정한 보고서 기재 항목에 포함됨",
+       "need": "optional",
+       "laws": [
+        {
+         "act": "32025R2547",
+         "part": "annex-iv",
+         "contains": [
+          "corporate or activity registration number of the operator"
+         ]
+        }
+       ]
+      },
+      {
+       "cell": "I30",
+       "en": [
+        "Unique Operator ID in the CBAM Registry"
+       ],
+       "ko": "CBAM 등록부의 사업자 식별번호",
+       "text": "국가 코드로 시작하는 등록부의 식별번호",
+       "unit": "최대 25자",
+       "need": "must",
+       "template": [
+        "Up to 25 alpha-num. Char.; Must start with country code; Mandatory"
+       ]
+      },
+      {
+       "cell": "I31, I33, I34, I36, I37",
+       "en": [
+        "Country:",
+        "City:",
+        "Street:",
+        "Street number:",
+        "Postcode:"
+       ],
+       "ko": "사업자의 주소",
+       "text": "국가, 도시, 도로명, 건물 번호, 우편번호를 영문으로 입력",
+       "unit": "도시 35자, 도로명 70자, 건물 번호 35자, 우편번호 17자 이내",
+       "need": "must",
+       "template": [
+        "Limited to 35 alpha-numerical characters; Mandatory",
+        "Limited to 17 alpha-numerical characters; Mandatory"
+       ]
+      },
+      {
+       "cell": "I32, I35, I38",
+       "en": [
+        "Sub-division:",
+        "Street additional line:",
+        "P.O. Box:"
+       ],
+       "ko": "주소의 나머지 항목",
+       "text": "시·도 등 하위 행정구역, 주소 추가 줄, 사서함",
+       "need": "optional"
+      }
+     ]
+    },
+    {
+     "title": "사업장",
+     "rows": [
+      {
+       "cell": "I42",
+       "en": [
+        "Installation ID (in Registry):"
+       ],
+       "ko": "CBAM 등록부의 사업장 식별번호",
+       "text": "등록부에서 사업장마다 부여하는 식별번호",
+       "unit": "최대 28자",
+       "need": "must",
+       "template": [
+        "Limited to 28 alpha-numerical characters; Mandatory"
+       ]
+      },
+      {
+       "cell": "I44",
+       "en": [
+        "Name of the installation (English name):"
+       ],
+       "ko": "사업장의 영문 이름",
+       "text": "제품을 생산하는 사업장의 이름",
+       "unit": "최대 256자",
+       "need": "must",
+       "template": [
+        "Limited to 256 alpha-numerical characters; Mandatory"
+       ]
+      },
+      {
+       "cell": "I43",
+       "en": [
+        "Name of the installation (optional):"
+       ],
+       "ko": "사업장의 다른 이름",
+       "text": "영문 이름 외에 쓰는 이름",
+       "unit": "최대 256자",
+       "need": "optional"
+      },
+      {
+       "cell": "I45, I47, I48, I50, I51",
+       "en": [
+        "Country of establishment:",
+        "City:",
+        "Street:",
+        "Street number:",
+        "Postcode:"
+       ],
+       "ko": "사업장의 주소",
+       "text": "사업장이 있는 곳의 국가, 도시, 도로명, 건물 번호, 우편번호",
+       "unit": "글자 수 한도는 사업자의 주소와 같음",
+       "need": "must"
+      },
+      {
+       "cell": "I53",
+       "en": [
+        "UNLOCODE:"
+       ],
+       "ko": "UN/LOCODE",
+       "text": "유엔 무역·운송 위치코드. 앞의 두 글자는 국가 코드",
+       "unit": "영문 다섯 글자",
+       "need": "must",
+       "template": [
+        "5 Letters, first two letters = Country code; Mandatory"
+       ]
+      },
+      {
+       "cell": "I56, I57",
+       "en": [
+        "Coordinates of the main emission source (latitude):",
+        "Coordinates of the main emission source (longitude):"
+       ],
+       "ko": "주 배출원의 위도와 경도",
+       "text": "사업장에서 배출이 가장 큰 배출원의 좌표",
+       "unit": "소수점 아래 여섯 자리",
+       "need": "must",
+       "template": [
+        "Mandatory; 6 decimal places; -90…+90",
+        "Mandatory; 6 decimal places; -180…+180"
+       ]
+      },
+      {
+       "cell": "I62",
+       "en": [
+        "Reference to Monitoring Plan Version"
+       ],
+       "ko": "모니터링 계획의 버전",
+       "text": "이 보고서에 적용한 모니터링 계획의 버전",
+       "need": "must"
+      },
+      {
+       "cell": "I46, I49, I52, I58~I61",
+       "en": [
+        "Sub-division:",
+        "Street additional line:",
+        "P.O. Box:",
+        "Economic activity:",
+        "Name of authorized representative:",
+        "Email:",
+        "Telephone:"
+       ],
+       "ko": "그 밖의 항목",
+       "text": "하위 행정구역, 주소 추가 줄, 사서함, 업종, 대표 담당자의 이름과 연락처",
+       "need": "optional"
+      }
+     ]
+    },
+    {
+     "title": "검증기관",
+     "text": "양식은 이 절의 항목을 모두 선택 항목으로 두고 있습니다.",
+     "rows": [
+      {
+       "cell": "I67~I71",
+       "en": [
+        "Company Name:",
+        "Street, Number:",
+        "City:",
+        "Postcode/ZIP:",
+        "Country:"
+       ],
+       "ko": "검증기관의 이름과 주소",
+       "text": "이 보고서를 검증하는 기관",
+       "need": "optional"
+      },
+      {
+       "cell": "I75~I78",
+       "en": [
+        "Name:",
+        "Email address:",
+        "Telephone number:",
+        "Fax:"
+       ],
+       "ko": "검증기관의 담당자",
+       "text": "이 보고서를 잘 아는 사람. 검증팀장이 가장 알맞음",
+       "need": "optional",
+       "template": [
+        "The nominated person should be familiar with this report. Ideally it is the lead verifier involved with this report."
+       ]
+      },
+      {
+       "cell": "I81~I83",
+       "en": [
+        "Accreditation Member State:",
+        "Name of the national accreditation body:",
+        "Registration number issued by the Accreditation body:"
+       ],
+       "ko": "인정 정보",
+       "text": "검증기관을 인정한 회원국, 국가인정기구의 이름, 인정기구가 부여한 등록번호",
+       "need": "optional"
+      }
+     ]
+    },
+    {
+     "title": "열, 연료, 폐가스, 이산화탄소",
+     "rows": [
+      {
+       "cell": "I88, I89",
+       "en": [
+        "Measurable heat was imported to installation?",
+        "Measurable heat was exported from installation?"
+       ],
+       "ko": "측정가능열의 반입과 반출",
+       "text": "다른 사업장에서 열을 받았는지, 다른 사업장으로 열을 보냈는지 표시",
+       "unit": "TRUE 또는 FALSE",
+       "need": "must"
+      },
+      {
+       "cell": "I90, I91",
+       "en": [
+        "Have zero rated fuels been used?",
+        "How has eligibility for zero-rating been demonstrated?"
+       ],
+       "ko": "영(0) 처리 연료",
+       "text": "바이오매스처럼 배출량을 영(0)으로 처리하는 연료의 사용 여부와 입증 방법",
+       "unit": "입증 방법은 목록에서 선택",
+       "need": "must"
+      },
+      {
+       "cell": "I93~I96",
+       "en": [
+        "Waste gases are produced within the installation:",
+        "Waste gases are consumed within the installation:",
+        "Waste gases are exported from the installation:",
+        "Waste gases are imported into the installation:"
+       ],
+       "ko": "폐가스",
+       "text": "사업장에서 폐가스가 발생, 소비, 반출, 반입되는지 각각 표시",
+       "unit": "TRUE 또는 FALSE",
+       "need": "must"
+      },
+      {
+       "cell": "I98",
+       "en": [
+        "CO2 capture is used in this installation:"
+       ],
+       "ko": "이산화탄소 포집",
+       "text": "사업장에서 이산화탄소를 포집하는지 표시",
+       "unit": "TRUE 또는 FALSE",
+       "need": "must"
+      },
+      {
+       "cell": "I100~I104",
+       "en": [
+        "Name of the installation",
+        "if available, unique inst. ID in the CBAM Registry",
+        "Operator name:",
+        "Corporate or activity registration number of the operator",
+        "If available, Unique Operator ID in the CBAM Registry"
+       ],
+       "ko": "이산화탄소를 받는 사업장",
+       "text": "포집한 이산화탄소를 보낸 사업장과 그 사업자의 이름, 등록번호, 식별번호",
+       "need": "when"
+      }
+     ]
+    },
+    {
+     "title": "EU로 수출하는 전력",
+     "text": "전력을 CBAM 제품으로 수출하지 않는 사업장은 첫 항목에 FALSE를 입력합니다.",
+     "rows": [
+      {
+       "cell": "M107",
+       "en": [
+        "The installation exports electricity for the purpose of import into the EU:"
+       ],
+       "ko": "EU 수출용 전력의 생산 여부",
+       "text": "전력을 CBAM 제품으로 EU에 보내는 사업장인지 표시",
+       "unit": "TRUE 또는 FALSE",
+       "need": "must"
+      },
+      {
+       "cell": "M108",
+       "en": [
+        "Confirmation has been provided for meeting criterion (b) - i.e. the installation is directly connected to the Union transmission system or there was no physical network congestion:"
+       ],
+       "ko": "기준 (b)의 확인",
+       "text": "EU 송전망에 직접 연결되어 있거나 물리적 계통 혼잡이 없었다는 확인",
+       "unit": "TRUE 또는 FALSE",
+       "need": "when"
+      },
+      {
+       "cell": "M109, M110",
+       "en": [
+        "Emission factor of electricity produced as a CBAM good (t CO2 / MWh):",
+        "Confirmation has been provided for meeting criterion (c) - i.e. EF <= 550g CO2/kWh"
+       ],
+       "ko": "배출계수와 기준 (c)",
+       "text": "1 kWh당 550 g 이하인지를 양식이 판정",
+       "need": "auto",
+       "template": [
+        "This information is automatically taken from sheet H_ElectrEF"
+       ]
+      },
+      {
+       "cell": "M113",
+       "en": [
+        "Confirmation that declarant-specific addendums have been provided for electricity imported into the customs territory of the Union."
+       ],
+       "ko": "신고인별 부록의 제공 확인",
+       "text": "전력을 수입한 신고인마다 따로 작성하는 부록을 제공했다는 확인",
+       "need": "when",
+       "laws": [
+        {
+         "act": "32025R2547",
+         "part": "art-8",
+         "contains": [
+          "in an addendum to the operator’s emissions report created separately for each authorised CBAM declarant who imported electricity"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "prepare": [
+    "사업자의 영문 이름과 주소, 법인 등록번호",
+    "CBAM 등록부에서 받은 사업자와 사업장의 식별번호",
+    "사업장의 UN/LOCODE와 주 배출원의 위도·경도(소수점 아래 여섯 자리)",
+    "적용한 모니터링 계획의 버전",
+    "열, 폐가스, 이산화탄소를 다른 사업장과 주고받은 내역"
+   ],
+   "notes": [
+    {
+     "title": "입력할 수 있는 글자",
+     "text": "영문자와 숫자, 빈칸, 일부 문장부호( . \\ - ' \" & )만 입력할 수 있습니다. 한글이나 언어별 특수문자는 입력할 수 없습니다.",
+     "template": [
+      "Where 'Alphanumerical characters' are required as input, this means only Latin characters without special language-specific characters are allowed, furthermore numbers and some punctuation symbols and blank spaces."
+     ],
+     "manual": [
+      "Please note that the template needs to be filled in English and that only the following characters can be used"
+     ]
+    },
+    {
+     "title": "보고 연도",
+     "text": "이후 모든 시트의 배출량과 제품 자료는 여기에서 선택한 보고 연도의 자료여야 합니다.",
+     "template": [
+      "It is important that all data entered in this template (embedded emissions, product properties, etc.) all relate to that same reporting period entered above."
+     ]
+    },
+    {
+     "title": "수입 연도와 보고기간",
+     "text": "2026년에 수입된 제품의 보고기간은 2026년입니다. 그 뒤에 수입된 제품은 수입한 달력연도를 기본으로 하고, 실제 생산 시점을 확인할 증거가 충분하면 생산한 기간을 적용합니다.",
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "art-7",
+       "contains": [
+        "Where a good was imported during the year 2026, the reporting period shall be the year 2026.",
+        "However, if there is sufficient evidence to identify the actual time of production, the reporting period shall be the period during which the good was produced."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "sheet": "B_EmInst",
+   "title": "사업장의 직접배출량",
+   "icon": "spot-emission",
+   "lead": {
+    "text": "사업장 전체의 직접배출량을 연료·원료(소스스트림)와 배출원별로 입력하는 시트입니다. 전환기간에는 선택이었으나 2026년부터는 필수입니다. 여기에 입력한 자료로 C 시트의 모니터링 계획 요약이 만들어집니다.",
+    "template": [
+     "During the transitional phase of the CBAM, it was optional to fill this sheet.",
+     "The entries here are therefore now mandatory.",
+     "This is automatically compiled in sheet C_Emissions&Energy of this template based on the entries here in sheet B_EmInst."
+    ]
+   },
+   "figure": {
+    "kind": "compare",
+    "title": "계산으로 산정하는 세 가지 방법",
+    "sides": [
+     {
+      "title": "연소배출",
+      "text": "Combustion",
+      "art": "spot-coal"
+     },
+     {
+      "title": "공정배출",
+      "text": "Process emissions",
+      "art": "spot-kiln"
+     },
+     {
+      "title": "물질수지",
+      "text": "Mass balance",
+      "art": "spot-scale"
+     }
+    ],
+    "rows": [
+     {
+      "name": "입력하는 값",
+      "cells": [
+       "활동자료, 순발열량, 배출계수, 산화계수",
+       "활동자료, 배출계수, 전환계수",
+       "활동자료, 탄소함량. 나가는 물질은 음수"
+      ]
+     },
+     {
+      "name": "계산식",
+      "cells": [
+       "활동자료 × 순발열량 × 배출계수 × 산화계수",
+       "활동자료 × 배출계수 × 전환계수",
+       "활동자료 × 탄소함량 × 3.664"
+      ]
+     },
+     {
+      "name": "비워 두면",
+      "cells": [
+       "산화계수를 100%로 계산",
+       "전환계수를 100%로 계산",
+       "해당 없음"
+      ]
+     }
+    ],
+    "note": "3.664는 탄소 1 t을 이산화탄소의 양으로 바꾸는 값입니다. 배출계수의 단위에 따라 순발열량은 계산에 쓰이지 않을 수 있습니다."
+   },
+   "blocks": [
+    {
+     "title": "계산으로 산정하는 배출량",
+     "text": "소스스트림 하나를 한 행에 입력하며, 75개까지 입력할 수 있습니다.",
+     "rows": [
+      {
+       "cell": "D17~D91",
+       "en": [
+        "Method"
+       ],
+       "ko": "산정 방법",
+       "text": "연소배출, 공정배출, 물질수지 중 하나를 선택",
+       "unit": "목록에서 선택",
+       "need": "must",
+       "template": [
+        "Please select from the drop-down list the monitoring method applied for the relevant source stream: \"combustion\", \"process emissions\" or \"mass balance\"."
+       ]
+      },
+      {
+       "cell": "E17~E91",
+       "en": [
+        "Source stream name"
+       ],
+       "ko": "소스스트림 이름",
+       "text": "석탄, 천연가스, 클링커 원료, 석회석, 철광석, 철스크랩처럼 연료나 원료의 이름",
+       "unit": "영문",
+       "need": "must",
+       "template": [
+        "Please enter here the name of the source stream, e.g. coal, natural gas, clinker raw meal, limestone, iron ore, steel, scrap iron, scrap aluminium."
+       ]
+      },
+      {
+       "cell": "F17~G91",
+       "en": [
+        "Activity data (AD)",
+        "AD Unit"
+       ],
+       "ko": "활동자료와 단위",
+       "text": "보고기간에 소비하거나 생산한 연료·원료의 양. 물질수지에서 나가는 물질은 음수로 입력",
+       "unit": "t 또는 1,000 Nm³",
+       "need": "must",
+       "template": [
+        "The activity data is the data on the amount of fuels or materials consumed or produced by a process as relevant for the calculation-based monitoring methodology"
+       ]
+      },
+      {
+       "cell": "H17~H91",
+       "en": [
+        "Net calorific value (NCV)"
+       ],
+       "ko": "순발열량",
+       "text": "연소배출에는 필수. 물질수지나 공정 원료로 쓰는 연료도 입력하는 것이 권장됨",
+       "unit": "활동자료의 단위에 따라 자동 표시",
+       "need": "must",
+       "template": [
+        "The input of NCV is mandatory for combustion emissions in order for the emission calculation to give meaningful results.",
+        "It is highly recommended to enter the NCV for all fuels and materials even if used within a mass balance or if used as process material"
+       ]
+      },
+      {
+       "cell": "J17~K91",
+       "en": [
+        "Emission factor (EF)",
+        "EF Unit"
+       ],
+       "ko": "배출계수와 단위",
+       "text": "표준방법에서 사용. 물질수지에는 사용하지 않음. 바이오매스가 섞인 물질은 바이오매스를 빼기 전의 예비 배출계수를 입력",
+       "unit": "tCO2/TJ, tCO2/t, tCO2/1,000 Nm³",
+       "need": "when",
+       "template": [
+        "The emission factor is used to calculate emissions under the \"standard methodology\" (Methodology Act Annex II section B.3.1), but not for the mass balance approach.",
+        "For biomass and mixed materials, the \"preliminary\" emission factor must be used."
+       ]
+      },
+      {
+       "cell": "L17~L91",
+       "en": [
+        "Carbon content"
+       ],
+       "ko": "탄소함량",
+       "text": "물질수지에만 사용",
+       "unit": "tC/t 또는 tC/1,000 Nm³",
+       "need": "when",
+       "template": [
+        "This parameter is used only for the mass balance approach (Section B.3.2 of Annex II to the Methodology Act)."
+       ]
+      },
+      {
+       "cell": "N17~N91",
+       "en": [
+        "Oxidation factor (OxF)"
+       ],
+       "ko": "산화계수",
+       "text": "연료의 탄소 중 이산화탄소로 산화된 비율. 비워 두면 100%로 계산",
+       "unit": "0~100 (% 기호 없이)",
+       "need": "optional",
+       "template": [
+        "In order for the emission calculation to work properly, a standard value of 100% is used if the field is left empty."
+       ]
+      },
+      {
+       "cell": "P17~P91",
+       "en": [
+        "Conversion factor (ConvF)"
+       ],
+       "ko": "전환계수",
+       "text": "공정에서 원료의 탄소가 이산화탄소로 배출된 비율. 비워 두면 100%로 계산",
+       "unit": "0~100 (% 기호 없이)",
+       "need": "optional",
+       "template": [
+        "Conversion factor: the ratio of carbon emitted as CO2 to the total carbon contained in the source stream before the emitting process takes place"
+       ]
+      },
+      {
+       "cell": "R17~R91",
+       "en": [
+        "Biomass content (BioC)"
+       ],
+       "ko": "바이오매스 비율",
+       "text": "영(0) 처리 기준을 충족하는 바이오매스의 탄소 비율만 입력",
+       "unit": "0~100 (% 기호 없이)",
+       "need": "optional",
+       "template": [
+        "Only \"zero-rated\" biomass must be taken into here, i.e. biomass complying with the \"RED II criteria\""
+       ]
+      },
+      {
+       "cell": "T17~T91",
+       "en": [
+        "non-zero-rated BioC"
+       ],
+       "ko": "영(0) 처리할 수 없는 바이오매스 비율",
+       "text": "기준 충족을 입증하지 못한 바이오매스. 화석 배출량으로 계산되며 검증을 위해 따로 표시",
+       "unit": "0~100 (% 기호 없이)",
+       "need": "optional",
+       "template": [
+        "If biomass is used, but no evidence is available for allowing zero-rating of ist emissions, this biomass fraction counts like fossil fuel or material."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "1차 알루미늄의 과불화탄소 배출량",
+     "text": "1차 알루미늄을 생산하는 사업장만 작성합니다.",
+     "rows": [
+      {
+       "cell": "D100~F109",
+       "en": [
+        "Method",
+        "Technology type",
+        "Activity data (AD)"
+       ],
+       "ko": "산정 방법, 양극 기술, 생산량",
+       "text": "기울기 방법(A) 또는 과전압 방법(B), 전해조의 양극 기술 유형, 1차 알루미늄의 연간 생산량",
+       "unit": "생산량은 t",
+       "need": "when",
+       "template": [
+        "Please select from the drop-down list the monitoring method applied: \"slope\" (Method A) or \"overvoltage\" (Method B).",
+        "Activity data = annual production of primary Aluminium"
+       ]
+      },
+      {
+       "cell": "AG100~AI109",
+       "en": [
+        "A: Frequency",
+        "A: Duration",
+        "A: SEF(CF4)"
+       ],
+       "ko": "기울기 방법의 입력값",
+       "text": "양극효과의 빈도와 지속 시간, 기울기 배출계수",
+       "unit": "회/전해조-일, 분/회, (kg CF4/t Al)/(분/전해조-일)",
+       "need": "when",
+       "template": [
+        "Method A: The frequency of anode effects (number of anode effects/cell-day)",
+        "Method A: The average duration of anode effects (anode effect minutes/occurrence)"
+       ]
+      },
+      {
+       "cell": "AJ100~AL109",
+       "en": [
+        "B: AEO",
+        "B: CE",
+        "B: OVC"
+       ],
+       "ko": "과전압 방법의 입력값",
+       "text": "전해조의 양극효과 과전압, 평균 전류효율, 과전압 계수",
+       "unit": "mV, %, kg CF4/(t Al·mV)",
+       "need": "when",
+       "template": [
+        "Method B: The anode effect overvoltage per cell (mV)",
+        "Method B: The average current efficiency (as % or values between 0 and 1)"
+       ]
+      },
+      {
+       "cell": "AM100~AM109",
+       "en": [
+        "F(C2F6)"
+       ],
+       "ko": "C2F6의 질량 비율",
+       "text": "CF4 1 t당 C2F6의 양. 두 방법에 모두 사용",
+       "unit": "t C2F6/t CF4",
+       "need": "when",
+       "template": [
+        "The weight fraction of C2F6 (t C2F6/t CF4) (both methods A and B)"
+       ]
+      },
+      {
+       "cell": "AT100~AT109",
+       "en": [
+        "Collection efficiency, %"
+       ],
+       "ko": "포집 효율",
+       "text": "비산하는 과불화탄소의 포집 효율",
+       "unit": "%",
+       "need": "optional",
+       "template": [
+        "Efficiency of the collection of the fugitive PFC emissions (%)"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "연속측정으로 산정하는 배출량",
+     "text": "굴뚝자동측정기기(CEMS)를 쓰거나 이산화탄소를 다른 사업장으로 보내는 경우에만 작성합니다.",
+     "rows": [
+      {
+       "cell": "D121~E130",
+       "en": [
+        "Name",
+        "Type of GHG"
+       ],
+       "ko": "배출원 이름과 온실가스",
+       "text": "굴뚝 등 배출 지점의 이름과 측정한 온실가스",
+       "unit": "CO2 또는 N2O",
+       "need": "when",
+       "template": [
+        "Please provide here the type of greenhouse gas (GHG) measured in the flue gas: CO2 or N2O."
+       ]
+      },
+      {
+       "cell": "V121~V130",
+       "en": [
+        "hourly GHG conc. Average"
+       ],
+       "ko": "시간 평균 농도",
+       "text": "측정한 온실가스의 시간별 농도의 가중평균",
+       "unit": "g/Nm³",
+       "need": "when",
+       "template": [
+        "The weighted average hourly concentration of the GHG measured."
+       ]
+      },
+      {
+       "cell": "X121~X130",
+       "en": [
+        "hours operating"
+       ],
+       "ko": "운전 시간",
+       "text": "보고기간에 연속측정을 운영한 총 시간",
+       "unit": "시간",
+       "need": "when",
+       "template": [
+        "The total hours of operation of the continuous emission measurement during the reporting period."
+       ]
+      },
+      {
+       "cell": "Z121~Z130",
+       "en": [
+        "Flue gas flow (average)"
+       ],
+       "ko": "배가스 유량",
+       "text": "배가스의 평균 유량. 다른 사업장으로 보내 배출량에서 빼는 이산화탄소는 음수로 입력",
+       "unit": "1,000 Nm³/h",
+       "need": "when",
+       "template": [
+        "i.e. where the related CO2 should be deducted from the installation's emissions, the flow rate should be entered as a negative value."
+       ]
+      },
+      {
+       "cell": "R121~T130, AX121~AY130",
+       "en": [
+        "Biomass content (BioC)",
+        "non-zero-rated BioC",
+        "Energy content (fossil), TJ",
+        "Energy content (bio), TJ"
+       ],
+       "ko": "바이오매스 비율과 에너지 함량",
+       "text": "연속측정에서는 에너지 함량이 자동으로 계산되지 않아 직접 입력",
+       "unit": "%, TJ",
+       "need": "optional",
+       "template": [
+        "In case of CEMS this cannot be automatically determined but needs to be input by the user."
+       ]
+      }
+     ]
+    }
+   ],
+   "examples": {
+    "title": "양식에 수록된 예시",
+    "rows": [
+     {
+      "name": "연소배출",
+      "what": "중유",
+      "input": "252,000 t, 45 GJ/t, 73 tCO2/TJ, 산화계수 100",
+      "result": "827,820 tCO2e",
+      "cells": {
+       "row": 14,
+       "F": 252000,
+       "H": 45,
+       "J": 73,
+       "N": 100,
+       "AU": 827820
+      }
+     },
+     {
+      "name": "공정배출",
+      "what": "클링커 원료",
+      "input": "121,000 t, 0.08794 tCO2/t, 전환계수 100",
+      "result": "10,640.74 tCO2e",
+      "cells": {
+       "row": 15,
+       "F": 121000,
+       "J": 0.08794,
+       "P": 100,
+       "AU": 10640.74
+      }
+     },
+     {
+      "name": "물질수지",
+      "what": "제품으로 나가는 강",
+      "input": "−1,808,226 t, 0.003878 tC/t",
+      "result": "−25,693.07 tCO2e",
+      "cells": {
+       "row": 16,
+       "F": -1808226,
+       "L": 0.003878,
+       "AU": -25693.07
+      }
+     },
+     {
+      "name": "과불화탄소",
+      "what": "1차 알루미늄, 기울기 방법",
+      "input": "500,000 t, 빈도 2.17, 지속 시간 1.23, 기울기 배출계수 0.146, C2F6 비율 0.122, 포집 효율 98%",
+      "result": "1,587,424.35 tCO2e",
+      "cells": {
+       "row": 99,
+       "F": 500000,
+       "AG": 2.17,
+       "AH": 1.23,
+       "AI": 0.146,
+       "AM": 0.122,
+       "AT": 0.98,
+       "AU": 1587424.35
+      }
+     },
+     {
+      "name": "연속측정",
+      "what": "아산화질소",
+      "input": "64.2925 g/Nm³, 4시간, 시간당 265,000 Nm³",
+      "result": "18,059.76 tCO2e",
+      "cells": {
+       "row": 119,
+       "V": 64.2925,
+       "X": 4,
+       "Z": 265,
+       "AU": 18059.76
+      }
+     }
+    ]
+   },
+   "prepare": [
+    "연료와 원료별 연간 사용량과 측정 기록",
+    "순발열량, 배출계수, 탄소함량의 분석 성적서나 적용한 표준값의 출처",
+    "바이오매스가 영(0) 처리 기준을 충족한다는 증빙(해당하는 경우)",
+    "1차 알루미늄: 양극효과의 빈도와 지속 시간 또는 과전압 기록",
+    "연속측정: 농도, 유량, 운전 시간의 기록"
+   ],
+   "notes": [
+    {
+     "title": "CBAM 대상이 아닌 제품이 있는 경우",
+     "text": "CBAM 대상이 아닌 제품도 함께 생산하면 두 방법 중 하나를 적용합니다. 사업장의 배출량을 모두 입력하고 C 시트에서 CBAM 대상이 아닌 공정의 몫을 구분하거나, 사업장의 경계를 CBAM 관련 공정으로만 정하는 방법입니다. 뒤의 방법은 공정의 물리적 경계와 계측기의 배치가 이를 허용하는 경우로 한정됩니다.",
+     "template": [
+      "List all emissions of the complete installation in sheet B_EmInst, including those related to non-CBAM goods and processes.",
+      "This should be limited, however, to situations where the physical boundaries of processes within the installation and the availability of measuring instruments for the source streams and emission sources allow this approach."
+     ]
+    },
+    {
+     "title": "이 시트의 역할",
+     "text": "이 시트의 값은 제품의 고유 내재배출량 계산에 직접 연결되지 않습니다. 모니터링 계획의 요약을 만들고, 사업자와 검증기관이 배출량의 타당성을 확인하는 데 쓰입니다.",
+     "manual": [
+      "This sheet is not directly linked with formulae to the calculation of specific embedded emissions.",
+      "It is also meant to be used for plausibility checking of emissions by the operator and for consistency checks by the verifier."
+     ]
+    },
+    {
+     "title": "오류 표시",
+     "text": "단위가 서로 맞지 않으면 'Inconsistent!', 입력이 빠지면 'Incomplete!'가 표시됩니다.",
+     "template": [
+      "If the units of activity data and emission factor are inconsistent, the message \"Inconsistent!\" is displayed. If the inputs are incomplete, the message \"Incomplete!\" is shown."
+     ]
+    },
+    {
+     "title": "바이오매스",
+     "text": "영(0) 처리 기준을 충족한다는 증거가 없으면 바이오매스의 배출량도 화석 배출량으로 처리합니다.",
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-ii",
+       "contains": [
+        "all biomass emissions should be treated like fossil emission, unless evidence for meeting the criteria for zero rating in accordance with point B.3.3 of this Annex is provided."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "표준값",
+     "text": "연료별 표준 순발열량과 배출계수는 이행규정 (EU) 2025/2547 부속서 II G호의 표에 있습니다.",
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-ii",
+       "contains": [
+        "STANDARD FACTORS USED IN THE MONITORING OF DIRECT EMISSIONS AT INSTALLATION LEVEL",
+        "Fuel emission factors related to NCV and net calorific values per mass of fuel"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "sheet": "C_Emissions&Energy",
+   "title": "배출량과 에너지의 수지",
+   "icon": "spot-scale",
+   "lead": {
+    "text": "사업장 전체의 배출량과 에너지 흐름을 맞추어 보는 시트입니다. 대부분은 다른 시트에서 자동으로 채워지므로, 다른 시트를 모두 작성한 뒤 돌아와 마무리합니다. 아래쪽에는 모니터링 계획의 요약이 자동으로 만들어집니다.",
+    "template": [
+     "This sheet presents a complete balance of emissions and energy flows at installation level.",
+     "it is recommended to come back to this sheet after filling all other sheets."
+    ]
+   },
+   "figure": {
+    "kind": "equation",
+    "title": "사업장 전체의 배출량을 맞추어 보는 틀",
+    "terms": [
+     {
+      "label": "B 시트의 직접배출량",
+      "text": "수동 조정을 반영한 값",
+      "art": "spot-emission"
+     },
+     {
+      "label": "생산공정의 배출량",
+      "text": "I 시트에서 계산",
+      "art": "spot-blast"
+     },
+     {
+      "label": "열과 전력 생산의 배출량",
+      "text": "특정 공정에 귀속하지 않은 보일러와 발전설비",
+      "art": "spot-power"
+     },
+     {
+      "label": "CBAM 대상이 아닌 공정",
+      "text": "이 시트에서 직접 입력",
+      "art": "spot-plant"
+     },
+     {
+      "label": "차이",
+      "text": "열이나 폐가스를 주고받으면 생길 수 있음",
+      "art": "spot-scale"
+     }
+    ],
+    "ops": [
+     "−",
+     "−",
+     "−",
+     "="
+    ]
+   },
+   "blocks": [
+    {
+     "title": "사업자가 입력하는 항목",
+     "rows": [
+      {
+       "cell": "K20, M20",
+       "en": [
+        "Manual correction, if relevant (e.g. if non-CBAM emissions were not entered in sheet B):"
+       ],
+       "ko": "수동 조정",
+       "text": "B 시트에 입력하지 않은 CBAM 대상 외 배출량이나, CBAM 산정 범위에서 제외되는 배출량의 조정값",
+       "unit": "tCO2e, TJ",
+       "need": "when",
+       "manual": [
+        "Emissions that are excluded from system boundaries under CBAM are still to be reported in sheet B as installation-level emissions, as well as in sheet C as “manual correction” in cell K20."
+       ]
+      },
+      {
+       "cell": "M24~M43",
+       "en": [
+        "Energy input"
+       ],
+       "ko": "공정별 에너지 투입량",
+       "text": "각 생산공정에 투입한 연료의 에너지",
+       "unit": "TJ",
+       "need": "optional"
+      },
+      {
+       "cell": "K47, M47",
+       "en": [
+        "Emissions for the production of measurable heat"
+       ],
+       "ko": "열 생산의 배출량",
+       "text": "특정 생산공정에 직접 귀속하지 않은 보일러 등의 배출량. 에너지(M47)는 선택 입력",
+       "unit": "tCO2e, TJ",
+       "need": "must",
+       "template": [
+        "Emissions of the installation not directly attributed to production processes:"
+       ]
+      },
+      {
+       "cell": "K48, M48",
+       "en": [
+        "Emissions for the production of electricity"
+       ],
+       "ko": "전력 생산의 배출량",
+       "text": "특정 생산공정에 직접 귀속하지 않은 발전설비의 배출량. 에너지(M48)는 선택 입력",
+       "unit": "tCO2e, TJ",
+       "need": "must",
+       "template": [
+        "Please use the CHP calculation tool in sheet L_Tools where relevant for attributing emissions to heat and electricity, if applicable."
+       ]
+      },
+      {
+       "cell": "E53~M62",
+       "en": [
+        "Name of Process",
+        "CN codes of goods produced (optional)",
+        "Emissions",
+        "Energy input"
+       ],
+       "ko": "CBAM 대상이 아닌 생산공정",
+       "text": "공정 이름과 배출량, 에너지 투입량. CBAM 대상이 아닌 제품을 생산하는 사업장은 반드시 작성",
+       "unit": "tCO2e, TJ",
+       "need": "when",
+       "template": [
+        "However, if you produce non-CBAM goods in this installation, filling of the list of non-CBAM production processes (section 1.a.iv) is mandatory."
+       ]
+      },
+      {
+       "cell": "K70, M76, M78",
+       "en": [
+        "Memo-item: total quantity of CO2 received from other installations, if applicable:",
+        "Memo-item: total quantity of waste gases received from other installations, if applicable:",
+        "Memo Item: Total quantity of waste gases exported to other installations, if applicable:"
+       ],
+       "ko": "참고 항목",
+       "text": "다른 사업장에서 받은 이산화탄소, 주고받은 폐가스의 총량",
+       "unit": "tCO2, TJ",
+       "need": "when"
+      },
+      {
+       "cell": "I138, K138",
+       "en": [
+        "Non CBAM processes"
+       ],
+       "ko": "CBAM 대상이 아닌 공정의 열",
+       "text": "CBAM 대상이 아닌 공정 전체가 받은 열과 내보낸 열",
+       "unit": "TJ",
+       "need": "optional",
+       "template": [
+        "For completeness, in the last row of the table, operators should enter total imports and total exports of measurable by the total of all non-CBAM processes."
+       ]
+      },
+      {
+       "cell": "I180, K180",
+       "en": [
+        "Non CBAM processes, and processes without indirect emissions"
+       ],
+       "ko": "그 밖의 공정의 전력",
+       "text": "CBAM 대상이 아닌 공정과 간접배출량을 산정하지 않는 공정이 받은 전력과 내보낸 전력",
+       "unit": "MWh",
+       "need": "optional"
+      }
+     ]
+    },
+    {
+     "title": "자동으로 채워지는 항목",
+     "rows": [
+      {
+       "cell": "19행, 21행, 65~67행",
+       "en": [
+        "Total direct emissions of the installation based on sheet B_EmInst:",
+        "Difference between points i. (sheet B) and v. (emissions per process), if any:"
+       ],
+       "ko": "배출량의 수지",
+       "text": "B 시트의 총배출량과 공정별 배출량 합계의 차이. 열이나 폐가스를 주고받으면 차이가 생길 수 있음",
+       "need": "auto",
+       "template": [
+        "Note: a difference here is not necessarily an 'error', but can be caused e.g. by heat or waste gases imported to or exported from the installation."
+       ]
+      },
+      {
+       "cell": "84~104행",
+       "en": [
+        "Sum of all processes"
+       ],
+       "ko": "공정별 귀속 배출량",
+       "text": "I 시트에서 계산한 공정별 귀속 배출량의 요약",
+       "need": "auto"
+      },
+      {
+       "cell": "111~145행, 153~189행",
+       "en": [
+        "Heat imports from other installations:",
+        "Electricity imports from other installations:"
+       ],
+       "ko": "열과 전력의 수지",
+       "text": "G 시트와 H 시트에서 가져온 흐름의 수지. 0보다 조금 큰 값이 정상이며 손실을 뜻함",
+       "unit": "TJ, MWh",
+       "need": "auto",
+       "template": [
+        "This balance should be a small amount > 0 (i.e. representing heat losses)",
+        "This balance should be a small amount > 0 (i.e. representing electricity losses)"
+       ]
+      },
+      {
+       "cell": "191행 이후",
+       "en": [
+        "Summary of the  Monitoring Plan"
+       ],
+       "ko": "모니터링 계획의 요약",
+       "text": "생산공정과 경로, 많이 생산한 제품 다섯 개, 주요 연료와 원료, 연속측정 대상 등",
+       "need": "auto",
+       "template": [
+        "All data required by point 2 of section 1.1 of Annex IV to the Methodology Act are compiled here automatically from other sheets of the full emissions report."
+       ],
+       "laws": [
+        {
+         "act": "32025R2547",
+         "part": "annex-iv",
+         "contains": [
+          "Summary of the installation’s monitoring plan, containing at least the following information"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "prepare": [
+    "보일러, 열병합발전 등 공용 설비의 연료 사용량과 배출량",
+    "CBAM 대상이 아닌 생산공정의 배출량과 에너지 사용량",
+    "다른 사업장과 주고받은 이산화탄소와 폐가스의 양"
+   ],
+   "notes": [
+    {
+     "title": "산정 범위에서 제외되는 배출량",
+     "text": "CBAM 산정 범위에서 제외되는 배출량도 B 시트에는 입력합니다. 그 양은 이 시트의 K20에서 조정하고, 해당 생산공정의 배출량에는 포함하지 않습니다.",
+     "manual": [
+      "Emissions that are excluded from system boundaries under CBAM are still to be reported in sheet B as installation-level emissions, as well as in sheet C as “manual correction” in cell K20.",
+      "For the production process identified, these emissions should be excluded."
+     ]
+    },
+    {
+     "title": "수지 표를 읽는 법",
+     "text": "수지 표에는 생산공정의 경계를 넘나드는 열과 전력만 표시됩니다. 공정 안에서 연료로 직접 만든 열과 전력은 나타나지 않으므로 전체 소비량과 다를 수 있습니다.",
+     "template": [
+      "Hence this table must be understood as representing only FLOWS of measurable heat ACROSS SYSTEM BOUNDARIES of the production processes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "sheet": "D_CN_selector",
+   "title": "생산·사용·구매 품목 선택",
+   "icon": "spot-screws",
+   "lead": {
+    "text": "사업장에서 생산하거나 전구물질로 쓰는 모든 품목을 CN 코드별로 표시하는 시트입니다. 여기에서 표시한 품목만 뒤의 시트에 나타납니다. 표시한 품목마다 권장 생산공정, 간접배출량 산정 여부, 기능단위가 자동으로 표시됩니다.",
+    "template": [
+     "Before any other information for determining embedded emissions can be entered in this template, operators must select all the goods (identified by their CN / TARIC code) relevant for their installation.",
+     "This sheet tells the operator what default (recommended) production process grouping"
+    ]
+   },
+   "figure": {
+    "kind": "matrix",
+    "title": "품목을 표시하는 세 열",
+    "cols": [
+     "생산하는 품목(L열)",
+     "생산해서 쓰는 품목(M열)",
+     "받아 쓰는 품목(N열)"
+    ],
+    "rows": [
+     {
+      "title": "생산해서 판매만 하는 제품",
+      "cells": [
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "title": "생산해서 전구물질로도 쓰는 제품",
+      "cells": [
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "title": "다른 사업장에서 받은 전구물질",
+      "cells": [
+       false,
+       false,
+       true
+      ]
+     },
+     {
+      "title": "직접 생산하고 다른 곳에서도 받는 전구물질",
+      "cells": [
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    "yes": "TRUE",
+    "no": "비워 둠",
+    "note": "판매하는지, 무상으로 받았는지는 표시에 영향을 주지 않습니다."
+   },
+   "blocks": [
+    {
+     "title": "사업자가 표시하는 항목",
+     "rows": [
+      {
+       "cell": "L19~L652",
+       "en": [
+        "Produced in this installation?"
+       ],
+       "ko": "이 사업장에서 생산하는 품목",
+       "text": "보고 연도에 생산한 모든 CBAM 제품에 TRUE. 칸은 연한 노란색이지만 생산한 품목에는 반드시 입력하고, 생산하지 않은 품목은 비워 둠",
+       "unit": "TRUE",
+       "need": "must",
+       "template": [
+        "Mandatory entry of \"TRUE\" for all goods produced at this installation. If the good is not produced, this entry may be kept empty (which is equivalent to entering \"FALSE\")."
+       ]
+      },
+      {
+       "cell": "M19~M652",
+       "en": [
+        "Produced and used in this installation?"
+       ],
+       "ko": "생산해서 직접 쓰는 품목",
+       "text": "생산한 제품을 같은 사업장에서 전구물질로도 쓰면 TRUE. 일부를 판매하는지는 관계없음",
+       "unit": "TRUE",
+       "need": "when",
+       "template": [
+        "Please enter here \"TRUE\" if the good produced serves also as precursor (this is independent from whether a part of the product is sold or exported from the installation."
+       ]
+      },
+      {
+       "cell": "N19~N652",
+       "en": [
+        "Purchased for use in this installation?"
+       ],
+       "ko": "다른 곳에서 받아 쓰는 품목",
+       "text": "다른 사업장에서 받은 전구물질이면 TRUE. 구매인지 무상 이전인지, 실제값인지 기본값인지는 관계없음",
+       "unit": "TRUE",
+       "need": "when",
+       "template": [
+        "Please enter \"TRUE\" if this type of good is used as precursor from other installations. This is independent from how it is received"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "자동으로 표시되는 항목",
+     "rows": [
+      {
+       "cell": "O열",
+       "en": [
+        "Production process group (suggestion)"
+       ],
+       "ko": "권장 생산공정",
+       "text": "E 시트에서 그대로 쓸 수 있는 생산공정 묶음",
+       "need": "auto",
+       "template": [
+        "This column displays a default (recommended) production process group which can be used in sheet E_ProcessConstruction"
+       ]
+      },
+      {
+       "cell": "R~T열",
+       "en": [
+        "Indirect emissions relevant?",
+        "N2O relevant?",
+        "PFC relevant?"
+       ],
+       "ko": "간접배출량, 아산화질소, 과불화탄소",
+       "text": "그 품목의 생산공정에서 모니터링해야 하는지 표시",
+       "need": "auto",
+       "template": [
+        "This field shows whether indirect emissions are relevant in monitoring of the production process of this good."
+       ]
+      },
+      {
+       "cell": "U열",
+       "en": [
+        "Functional Unit"
+       ],
+       "ko": "기능단위",
+       "text": "제품 1 t 외의 단위를 쓰는 품목에 표시(시멘트의 클링커, 비료의 질소, 전력의 kWh)",
+       "need": "auto",
+       "template": [
+        "This automatically shows which functional unit applies to the good."
+       ],
+       "laws": [
+        {
+         "act": "32025R2547",
+         "part": "art-4",
+         "contains": [
+          "For electricity, the kWh shall constitute the functional unit.",
+          "the tonnes of clinker contained in the goods produced under the respective CN codes shall constitute the functional unit.",
+          "the kilograms of nitrogen contained in the goods produced under the respective CN codes"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "prepare": [
+    "생산한 모든 제품의 CN 코드 8자리(시멘트 일부 품목은 TARIC 코드 10자리)",
+    "구매하거나 이전받은 전구물질의 CN 코드"
+   ],
+   "notes": [
+    {
+     "title": "빠짐없이 표시",
+     "text": "처음에는 가능한 한 빠짐없이 표시합니다. 나중에 품목을 추가하면 생산공정의 정의와 많은 계산이 바뀝니다. 가끔 생산하는 품목은 먼저 표시해 두고 그해 생산량을 0 t으로 입력하는 방법이 권장됩니다.",
+     "template": [
+      "Operators should strive for completeness from the beginning, since selection of CN codes at later stages may have an impact on definitions of production processes, which in turn impacts many other calculations.",
+      "it is easier to select it and just assign a production level of 0 t in one year, than to add a product at a later stage during filling the template."
+     ]
+    },
+    {
+     "title": "전구물질의 간접배출량",
+     "text": "제품에 간접배출량을 산정하지 않더라도, 간접배출량을 산정하는 전구물질을 쓰면 그 간접배출량은 제품에 더해집니다. 이 계산은 양식이 자동으로 처리합니다.",
+     "template": [
+      "indirect emissions of precursors need to be added to the final complex good's embedded emissions, even if for the complex good itself indirect emissions do not have to be monitored.",
+      "The addition of indirect emissions throughout the value chain of complex goods is automatically performed by the template."
+     ]
+    },
+    {
+     "title": "중간 제품",
+     "text": "한 생산공정 안에서 모두 소비되는 중간 제품도 '생산하는 품목'으로 표시해야 합니다.",
+     "template": [
+      "Note that all goods that occur only as intermediates in so-called \"bubble approach\" production processes must be identified as being produced in the installation."
+     ]
+    },
+    {
+     "title": "품목 목록 펼치기",
+     "text": "처음에는 62개 행만 보입니다. 왼쪽의 + 표시를 누르면 숨은 CN 코드가 펼쳐지고, 왼쪽 위의 2를 누르면 635개 행이 모두 보입니다. 목록에 없는 CN 코드는 CBAM 대상이 아닙니다.",
+     "template": [
+      "only 62 lines are visible, if all groups are hidden, while full display of all CN codes shows 635 rows",
+      "CN codes for products that are not listed here do currently not fall under the CBAM."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e",
+   "sheet": "E_ProcessConstruction",
+   "title": "생산공정 구성",
+   "icon": "spot-plant",
+   "lead": {
+    "text": "D 시트에서 표시한 제품을 생산공정으로 묶는 시트입니다. 배출량은 생산공정별로 계산되므로 보고서의 뼈대가 됩니다. 양식이 제안하는 묶음을 그대로 쓰거나 직접 구성할 수 있습니다.",
+    "template": [
+     "For implementing the full flexibility of these rules, but also to allow the operator using a simple default approach with a recommended grouping, this “process construction” is implemented in this sheet."
+    ]
+   },
+   "figure": {
+    "kind": "decide",
+    "title": "O45 칸의 답을 정하는 순서",
+    "steps": [
+     {
+      "ask": "전구물질과 제품을 한 공정으로 묶습니까?",
+      "text": "버블접근법",
+      "out": "예",
+      "end": {
+       "title": "FALSE",
+       "text": "표 2에서 사용자 정의 공정을 만들고, 표 3에서 CN 코드를 배정",
+       "tone": "opt"
+      }
+     },
+     {
+      "ask": "권장 묶음 중 일부만 씁니까?",
+      "out": "예",
+      "end": {
+       "title": "FALSE",
+       "text": "표 2에서 필요한 권장 공정만 선택",
+       "tone": "opt"
+      }
+     },
+     {
+      "ask": "권장 묶음과 다르게 구성합니까?",
+      "out": "예",
+      "end": {
+       "title": "FALSE",
+       "text": "표 2와 표 3을 직접 작성",
+       "tone": "opt"
+      }
+     }
+    ],
+    "last": {
+     "title": "TRUE",
+     "text": "권장 묶음을 그대로 사용. 표 2와 표 3이 자동으로 작성됨",
+     "tone": "go"
+    }
+   },
+   "blocks": [
+    {
+     "title": "표 1. 권장 생산공정",
+     "rows": [
+      {
+       "cell": "G19~H38",
+       "en": [
+        "Production route(s)"
+       ],
+       "ko": "생산경로",
+       "text": "권장 묶음마다 실제로 쓰는 생산경로를 선택. 두 번째 경로(H열)는 필요한 경우에만 입력. 법령에 생산경로가 정해지지 않은 공정은 'Generic Production Route'를 선택",
+       "unit": "목록 선택 또는 직접 입력",
+       "need": "must",
+       "template": [
+        "The template allows entering a second production route, if required.",
+        "In the case that no specific production routes are defined in the Methodology Act for a production process, please select only \"generic production route\" from the drop-down menu."
+       ]
+      },
+      {
+       "cell": "O45",
+       "en": [
+        "Do you accept the use of suggested production processes? (Mandatory entry)"
+       ],
+       "ko": "권장 묶음의 수락 여부",
+       "text": "TRUE이면 표 2와 표 3이 자동으로 채워지고, FALSE이면 두 표를 직접 작성. 권장 묶음의 일부만 쓰려는 경우에도 FALSE",
+       "unit": "TRUE 또는 FALSE",
+       "need": "must",
+       "template": [
+        "If you want to use only some of the production processes in Table 1, you should indicate FALSE in point (a) and then select the individual suggested production processes in Table 2."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "표 2. 생산공정의 정의",
+     "text": "O45에 FALSE를 입력한 경우에만 작성합니다. 생산공정은 20개까지 만들 수 있습니다.",
+     "rows": [
+      {
+       "cell": "D53~D72",
+       "en": [
+        "Predefined production processes or user-defined"
+       ],
+       "ko": "공정의 종류",
+       "text": "표 1의 권장 공정 또는 사용자 정의 공정",
+       "unit": "목록에서 선택",
+       "need": "when",
+       "template": [
+        "Please choose in this column from a drop down menu either \"user-defined production process\" or one of the suggested production processes from Table 1."
+       ]
+      },
+      {
+       "cell": "F53~F72",
+       "en": [
+        "Enter name for custom-defined production process"
+       ],
+       "ko": "사용자 정의 공정의 이름",
+       "text": "사용자 정의 공정을 선택한 경우에만 입력",
+       "unit": "영문",
+       "need": "when"
+      },
+      {
+       "cell": "L53~N72",
+       "en": [
+        "AGC",
+        "Production route(s)"
+       ],
+       "ko": "품목군과 생산경로",
+       "text": "품목군을 먼저 선택해야 생산경로의 목록이 나타남",
+       "unit": "목록에서 선택",
+       "need": "when",
+       "template": [
+        "Because user-defined processes are possible, this requires first a selection of the relevant aggregated goods category (AGC), before the production route(s) can be entered."
+       ]
+      },
+      {
+       "cell": "O53~P72",
+       "en": [
+        "Production process is a 'bubble'",
+        "No precursors are sold?"
+       ],
+       "ko": "버블접근법의 적용",
+       "text": "전구물질과 제품을 한 공정으로 묶는지, 그 전구물질을 외부로 내보내지 않는지 확인",
+       "unit": "TRUE 또는 FALSE",
+       "need": "when",
+       "template": [
+        "A bubble approach is only allowed if the precursors produced and used inside the process do not leave the process."
+       ],
+       "laws": [
+        {
+         "act": "32025R2547",
+         "part": "art-4",
+         "contains": [
+          "Where precursors relevant for complex goods are produced in the same installation as the complex goods, and where the respective precursors are not transferred out for sale or use in other production processes, the production of precursors and complex goods may be covered by a joint production process."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "표 3. 제품의 배정",
+     "text": "O45에 FALSE를 입력한 경우에만 작성합니다.",
+     "rows": [
+      {
+       "cell": "K88~K287",
+       "en": [
+        "Manually selected production process for CN/TARIC code"
+       ],
+       "ko": "제품이 속하는 생산공정",
+       "text": "자동으로 배정되지 않은 CN 코드마다 생산공정을 지정. 자동 배정을 바꿀 때에도 여기에 입력",
+       "unit": "목록에서 선택",
+       "need": "when",
+       "template": [
+        "For all CN/TARIC codes for which the template cannot automatically assign the production process (see previous column), you have to mandatorily assign the relevant production process from the drop-down menu."
+       ]
+      }
+     ]
+    }
+   ],
+   "prepare": [
+    "제품별 생산 공정과 설비의 흐름도",
+    "같은 원료와 비율로 만드는 제품의 묶음(반드시 한 공정으로 묶는 대상)",
+    "생산한 전구물질을 판매하거나 다른 공정에 보내는지 여부"
+   ],
+   "notes": [
+    {
+     "title": "묶음의 원칙",
+     "text": "원칙은 CN 코드 하나에 생산공정 하나이지만, 기능단위가 같은 제품은 한 생산공정으로 묶을 수 있습니다. 같은 기능단위의 제품을 여러 생산경로로 만들더라도 생산공정은 하나로 정합니다.",
+     "template": [
+      "CN codes with the same functional unit can be combined into one production process, which is even mandatory in certain cases (Point A.4 of Annex II to the Methodology Act)."
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "art-4",
+       "contains": [
+        "Where goods to which the same functional unit applies are produced using different production routes within an installation, a single production process shall be used encompassing all production routes."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "반드시 묶어야 하는 경우",
+     "text": "조강, 철강 제품, 미가공 알루미늄, 알루미늄 제품은 같은 전구물질을 같은 종류, 양, 비율로 써서 만들고 크기나 모양만 다르면 반드시 하나의 생산공정으로 묶습니다. 비료도 같은 전구물질로 만들거나 농도만 다르면 묶습니다.",
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-ii",
+       "contains": [
+        "where different functional units that only differ in size or shape are produced with the same precursors in types, quantities and proportions, a single multifunctional production process shall be defined for that group of goods",
+        "or are composed by the same substance, and only differ in concentrations, a single multifunctional production process shall be defined for that group of goods"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "버블접근법",
+     "text": "버블접근법으로 여러 공정을 묶으려면 권장 묶음을 쓸 수 없습니다. O45에 FALSE를 입력하고 표 2에서 사용자 정의 공정을 만듭니다.",
+     "template": [
+      "If you want to use bubble approaches combining multiple production processes, the suggested production processes have to be rejected in point (a) under this Table and own production processes have to be defined in Table 2."
+     ]
+    },
+    {
+     "title": "마지막 확인",
+     "text": "시트 아래쪽의 요약에서 아직 생산공정에 배정되지 않은 CN 코드와 오류를 확인할 수 있습니다.",
+     "template": [
+      "At the bottom of the sheet, the operator finds a summary of inputs and error messages, e.g. specifying if CN codes are not yet assigned to production processes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f",
+   "sheet": "F_ConnectInst",
+   "title": "연결된 다른 사업장",
+   "icon": "spot-ship",
+   "lead": {
+    "text": "전구물질, 열, 전력, 폐가스, 이산화탄소를 주고받는 다른 사업장을 모두 등록하는 시트입니다. 여기에 등록한 사업장만 G, H, J 시트의 목록에 나타납니다.",
+    "template": [
+     "In order to be able in later sheets to define from where precursors, heat, electricity or waste gases have been received, the operator must list here all such installations with their registry ID, country, etc."
+    ]
+   },
+   "figure": {
+    "kind": "lanes",
+    "title": "등록하는 사업장과 이어지는 시트",
+    "lanes": [
+     {
+      "title": "F 시트에 표시한 것",
+      "art": "spot-ship",
+      "items": [
+       "전구물질을 공급하는 사업장",
+       "열을 공급하는 사업장",
+       "전력을 공급하는 사업장"
+      ]
+     },
+     {
+      "title": "목록에 나타나는 시트",
+      "art": "spot-plant",
+      "items": [
+       "J 시트의 '생산한 사업장'",
+       "G 시트의 공급원",
+       "H 시트의 공급원"
+      ]
+     }
+    ],
+    "handover": "공급받는 것에 TRUE를 표시해야 뒤의 시트에서 선택할 수 있음"
+   },
+   "blocks": [
+    {
+     "title": "다른 사업장의 목록",
+     "text": "25개까지 등록할 수 있으며, 자기 사업장은 자동으로 포함됩니다.",
+     "rows": [
+      {
+       "cell": "D18~D42",
+       "en": [
+        "Name of the installation (mandatory, or \"unknown\")"
+       ],
+       "ko": "사업장 이름",
+       "text": "이름을 모르면 'unknown'",
+       "unit": "최대 256자",
+       "need": "must",
+       "template": [
+        "Not more than 256 alpha-numerical characters"
+       ]
+      },
+      {
+       "cell": "F18~F42",
+       "en": [
+        "Registry ID (if already known)"
+       ],
+       "ko": "CBAM 등록부의 식별번호",
+       "text": "아는 경우에 입력. CBAM에서 면제된 국가의 사업장은 비워 둠",
+       "unit": "최대 28자",
+       "need": "when",
+       "template": [
+        "For installations in countries exempted from the CBAM, leave the Registry ID empty."
+       ]
+      },
+      {
+       "cell": "H18~H42",
+       "en": [
+        "Operator Name"
+       ],
+       "ko": "사업자 이름",
+       "text": "그 사업장을 운영하는 사업자",
+       "unit": "최대 70자",
+       "need": "must",
+       "template": [
+        "Not more than 70 alpha-numerical characters"
+       ]
+      },
+      {
+       "cell": "J18~J42",
+       "en": [
+        "Country (mandatory, or \"unknown\")"
+       ],
+       "ko": "국가",
+       "text": "기본값을 적용할 때 기준이 되는 국가. 모르면 'unknown'",
+       "unit": "목록에서 선택",
+       "need": "must"
+      },
+      {
+       "cell": "L18~N42",
+       "en": [
+        "Delivers precursors?",
+        "Delivers electricity (indir.Em.)?",
+        "Delivers heat?"
+       ],
+       "ko": "공급받는 것",
+       "text": "전구물질, 전력, 열을 공급하는 사업장인지 각각 표시",
+       "unit": "TRUE 또는 FALSE",
+       "need": "must",
+       "template": [
+        "The drop-down list contains all installations listed in sheet F_ConnectInst for which \"TRUE\" is selected in the column \"Delivers precursors?\"."
+       ]
+      },
+      {
+       "cell": "O18~R42",
+       "en": [
+        "Delivers Waste gases?",
+        "Receives Waste gases?",
+        "Delivers CO2?",
+        "Receives CO2?"
+       ],
+       "ko": "폐가스와 이산화탄소",
+       "text": "폐가스나 이산화탄소를 보내거나 받는 사업장인지 표시",
+       "unit": "TRUE 또는 FALSE",
+       "need": "optional"
+      },
+      {
+       "cell": "S18~S42",
+       "en": [
+        "Country is subject to the CBAM?"
+       ],
+       "ko": "CBAM 적용 국가 여부",
+       "text": "선택한 국가에 따라 자동으로 표시",
+       "need": "auto"
+      }
+     ]
+    },
+    {
+     "title": "다른 사업장의 위치",
+     "rows": [
+      {
+       "cell": "46~70행",
+       "en": [
+        "Postcode",
+        "City",
+        "UNLOCODE",
+        "Coordinates latitude",
+        "Coordinates longitude"
+       ],
+       "ko": "우편번호, 도시, 위치코드, 좌표",
+       "text": "아는 경우에 입력",
+       "need": "optional"
+      }
+     ]
+    }
+   ],
+   "prepare": [
+    "전구물질 공급업체의 사업장 이름, 사업자 이름, 국가, 등록부 식별번호",
+    "열이나 전력을 공급하는 사업장의 정보",
+    "원산지만 아는 전구물질과 원산지도 모르는 전구물질의 목록"
+   ],
+   "notes": [
+    {
+     "title": "공급 사업장을 모르는 경우",
+     "text": "사업장을 알 수 없는 전구물질은 원산지마다 'unknown' 사업장을 하나씩 등록합니다. 원산지도 모르면 국가를 'unknown'으로 한 사업장을 따로 등록합니다. J 시트는 이 국가를 기준으로 기본값을 찾습니다.",
+     "template": [
+      "the operator must define at least one “unknown” installation (dummy installation) for each relevant country of origin. Operators should also define an unknown installation in an unknown country, for completely unidentified precursors."
+     ]
+    },
+    {
+     "title": "목록에 나타나는 조건",
+     "text": "공급받는 것에 TRUE를 표시한 사업장만 해당 시트의 목록에 나타납니다. 열이나 전력의 공급원을 알 수 없는 경우에도 'unknown' 사업장을 등록합니다.",
+     "template": [
+      "The drop-down list contains all installations listed in sheet F_ConnectInst for which \"TRUE\" is selected in the column \"Delivers precursors?\".",
+      "only installations identified in sheet F_ConnectInst as connected installations that deliver heat can be selected",
+      "Furthermore, 'dummy installations' need to be defined if precursors, heat or electricity are received from unknown sources."
+     ]
+    },
+    {
+     "title": "EU와 면제 국가",
+     "text": "EU나 면제 국가에서 온 전구물질도 사업장을 등록합니다. J 시트에서 그 사업장을 선택하면 고유 내재배출량과 고유 내재무상할당량이 0으로 처리됩니다.",
+     "manual": [
+      "For each precursor originating in the EU and exempted countries, as for other precursors, the installation of origin needs to be created in sheet F. Then, in sheet J, when the EU/exempted country is selected for that precursor, the SEE and SEFA attributed will automatically be zero."
+     ]
+    },
+    {
+     "title": "이름의 일관성",
+     "text": "이름을 나중에 바꾸면 뒤의 시트에서 이미 선택한 이름이 맞지 않게 됩니다. 이름은 처음에 정한 뒤 그대로 둡니다.",
+     "manual": [
+      "Therefore, operators should carefully plan their data entries. If e.g. names of production processes are changed in an earlier sheet, data entries in a later sheet may not refer anymore to a valid process name."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g",
+   "sheet": "G_HeatEF",
+   "title": "열의 수급과 배출계수",
+   "icon": "spot-kiln",
+   "lead": {
+    "text": "증기처럼 측정할 수 있는 열을 생산공정이 어디에서 얼마나 받아 쓰는지 입력하는 시트입니다. 생산공정의 직접 귀속 배출량(DirEm*)에 이미 포함한 열은 입력하지 않습니다. 결과는 I 시트의 계산에 자동으로 쓰입니다.",
+    "template": [
+     "This sheet is a tool for defining the emissions of (measurable) heat used in production processes, if they are not included in the directly attributable emissions from a specific production process",
+     "The resulting heat inputs and emission factors for each production process as displayed under the second table are automatically used in sheet I_Processes&Products."
+    ]
+   },
+   "figure": {
+    "kind": "compare",
+    "title": "보일러와 열병합발전의 배출량을 배분하는 두 가지 방법",
+    "sides": [
+     {
+      "title": "DirEm*에 포함",
+      "text": "I 시트",
+      "art": "spot-blast"
+     },
+     {
+      "title": "열로 입력",
+      "text": "G 시트",
+      "art": "spot-kiln"
+     }
+    ],
+    "rows": [
+     {
+      "name": "입력하는 값",
+      "cells": [
+       "보일러 연료의 배출량을 생산공정의 직접 귀속 배출량에 합산",
+       "공급한 열(TJ)과 배출계수(tCO2/TJ)"
+      ]
+     },
+     {
+      "name": "한 공정에만 공급하는 열",
+      "cells": [
+       "적용할 수 있음",
+       "적용할 수 있음"
+      ]
+     },
+     {
+      "name": "여러 공정이나 다른 사업장에 공급하는 열",
+      "cells": [
+       "적용할 수 없음",
+       "이 방법으로 입력"
+      ]
+     },
+     {
+      "name": "이중 계산 방지",
+      "cells": [
+       "G 시트에 다시 입력하지 않음",
+       "DirEm*에 다시 포함하지 않음"
+      ]
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "title": "표 1. 열의 공급원",
+     "text": "공급원 하나를 한 행에 입력하며, 25개까지 입력할 수 있습니다.",
+     "rows": [
+      {
+       "cell": "D16~D40",
+       "en": [
+        "Source of heat"
+       ],
+       "ko": "공급원의 종류",
+       "text": "자기 사업장, 특정 사업장, 알 수 없는 사업장(기본값) 중 선택",
+       "unit": "목록에서 선택",
+       "need": "when",
+       "template": [
+        "You can select between your own installation, a specific installation that you are connected to or 'unknown installation' when you do not know the source of the heat, like in the case of a district heating network."
+       ]
+      },
+      {
+       "cell": "G16~G40",
+       "en": [
+        "Select installation or production process"
+       ],
+       "ko": "공급하는 사업장이나 공정",
+       "text": "자기 사업장이면 열을 내보내는 생산공정이나 열병합발전·보일러, 다른 사업장이면 F 시트에 등록한 사업장",
+       "unit": "목록에서 선택",
+       "need": "when",
+       "template": [
+        "Alternatively you can also select types of heat production outside CBAM processes.",
+        "only installations identified in sheet F_ConnectInst as connected installations that deliver heat can be selected"
+       ]
+      },
+      {
+       "cell": "P16~Q40",
+       "en": [
+        "Default or actual (input)",
+        "If actual, what value? (tCO2/TJ)"
+       ],
+       "ko": "배출계수",
+       "text": "기본값 또는 실제값 중 선택. 실제값이면 그 값을 입력. 기본값은 천연가스와 효율 90%를 기준으로 한 62.3 tCO2/TJ",
+       "unit": "tCO2/TJ",
+       "need": "when",
+       "template": [
+        "When \"default\" is selected for the emission factor, a standard value based on natural gas with 90% efficiency is applied (62,3 tCO2/TJ)."
+       ]
+      },
+      {
+       "cell": "S16~S40",
+       "en": [
+        "TJ produced or received"
+       ],
+       "ko": "공급된 열",
+       "text": "보일러나 열병합발전은 생산한 열, 생산공정은 내보낸 열, 다른 사업장은 받은 열",
+       "unit": "TJ",
+       "need": "when",
+       "template": [
+        "For heat produced in a separate boiler or CHP unit, this is the amount of heat produced. If it is heat exported from a production process, it is the amount exported from the process. Where heat is received from a different installation, this is the amount of heat received."
+       ]
+      },
+      {
+       "cell": "T16~T40",
+       "en": [
+        "TJ exported from inst."
+       ],
+       "ko": "사업장 밖으로 내보낸 열",
+       "text": "지역난방이나 다른 사업장으로 보낸 열",
+       "unit": "TJ",
+       "need": "when",
+       "template": [
+        "but exports it to other installations, you have to enter the relevant quantity of heat in this column in TJ."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "평균 방식의 선택과 표 2. 공정별 열 소비량",
+     "rows": [
+      {
+       "cell": "P44",
+       "en": [
+        "Do you want to use the weighted average of the emission factors of heat for all production processes?"
+       ],
+       "ko": "가중평균의 적용 여부",
+       "text": "TRUE이면 모든 공정에 같은 가중평균 배출계수를 적용하고, FALSE이면 공정별로 공급원을 구분",
+       "unit": "TRUE 또는 FALSE",
+       "need": "when",
+       "template": [
+        "If you select \"TRUE\", you have to fill only row 0 of Table 2. If you answer \"FALSE\", this means you want to define for each production process separately which heat sources are used."
+       ]
+      },
+      {
+       "cell": "52행",
+       "en": [
+        "Fill this row, if default approach is used"
+       ],
+       "ko": "공정별 소비량(가중평균)",
+       "text": "가중평균을 적용하는 경우 공정마다 쓴 열의 합계만 입력",
+       "unit": "TJ",
+       "need": "when"
+      },
+      {
+       "cell": "53~77행",
+       "en": [
+        "Unique automatic name"
+       ],
+       "ko": "공정별·공급원별 소비량",
+       "text": "가중평균을 적용하지 않는 경우 공급원마다 한 행씩, 공정별로 쓴 열을 입력",
+       "unit": "TJ",
+       "need": "when",
+       "template": [
+        "For each heat source (row), the operator has to define for each production process (column), how much heat (in TJ) is consumed."
+       ]
+      }
+     ]
+    }
+   ],
+   "prepare": [
+    "보일러와 열병합발전의 열 생산량과 연료 사용량",
+    "공정별 증기·온수 유량계의 기록 또는 배분 근거",
+    "다른 사업장에서 받은 열의 양과 그 사업장이 제공한 배출계수"
+   ],
+   "notes": [
+    {
+     "title": "두 번 보고하지 않기",
+     "text": "보일러의 배출량은 I 시트의 DirEm*에 포함하거나 이 시트에서 열로 입력하는 방법 중 하나로만 보고합니다. 열을 여러 생산공정이나 다른 사업장에 공급하면 이 시트에서 열로 입력합니다. 이행규정은 이 경우 연료의 배출량을 DirEm*에 포함하지 않고 들여온 열로 더하도록 정하고 있습니다.",
+     "template": [
+      "Emissions associated with fuel input into boilers can be either included here as DirEm* or via the 'import of measurable heat' below, but must not be reported twice.",
+      "If a boiler or CHP supplies heat to several production processes or other installations, the approach to report 'imported heat' is preferred."
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-iii",
+       "contains": [
+        "or which is used in more than one production process (which includes situations with imports from and exports to other installations), the fuels’ emissions are not included in the directly attributable emissions of the production process, but added under the parameter EmH,import in order to avoid double counting."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "면제 국가에서 받은 열",
+     "text": "CBAM에서 면제된 국가의 사업장에서 받은 열은 배출계수를 0으로 봅니다.",
+     "template": [
+      "If the country does not fall under the CBAM, the emission factor is assumed to be zero, and no entries are required for it."
+     ]
+    },
+    {
+     "title": "검산",
+     "text": "표 2의 'Checksum: heat losses'는 공급한 열과 소비한 열의 차이입니다. 0보다 크면 열손실이고, 0보다 작으면 공급량보다 소비량을 많이 입력한 것입니다. 공급한 열의 90%보다 적게 배분하면 오류가 표시됩니다.",
+     "template": [
+      "If this value is above zero, it represents the heat losses occurred. If this value is below zero, you have entered more heat consumption in this table than production or inputs available according to Table 1.",
+      "Less than 90% of the total available heat has been allocated. Please correct."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h",
+   "sheet": "H_ElectrEF",
+   "title": "전력의 수급과 배출계수",
+   "icon": "spot-power",
+   "lead": {
+    "text": "생산공정이 쓴 전력의 공급원과 양을 입력해 간접배출량을 계산하는 시트입니다. 간접배출량을 산정하는 제품이 있거나, 생산공정에서 전력을 내보내는 경우에만 작성합니다.",
+    "template": [
+     "This sheet only needs to be filled if (a) indirect emissions are relevant at the installation, or (b) if electricity is exported from production processes and therefore reducing the attributed emissions of the process, and the embedded emissions of the produced goods."
+    ]
+   },
+   "figure": {
+    "kind": "decide",
+    "title": "H 시트의 작성이 필요한 경우",
+    "steps": [
+     {
+      "ask": "간접배출량을 산정하는 제품을 생산합니까?",
+      "text": "시멘트, 비료, 소결광",
+      "out": "예",
+      "end": {
+       "title": "작성",
+       "text": "공급원과 공정별 전력 소비량을 입력",
+       "tone": "go"
+      }
+     },
+     {
+      "ask": "생산공정에서 만든 전력을 공정 밖으로 내보냅니까?",
+      "out": "예",
+      "end": {
+       "title": "작성",
+       "text": "내보낸 전력만큼 공정의 귀속 배출량이 줄어듦",
+       "tone": "go"
+      }
+     }
+    ],
+    "last": {
+     "title": "작성하지 않음",
+     "text": "G 시트 다음에 I 시트로 이동",
+     "tone": "stop"
+    }
+   },
+   "blocks": [
+    {
+     "title": "전력 사용과 자가발전",
+     "rows": [
+      {
+       "cell": "I16",
+       "en": [
+        "Electricity from the grid was used:"
+       ],
+       "ko": "전력망의 전력 사용 여부",
+       "text": "공용 전력망에서 전력을 받았는지 표시",
+       "unit": "TRUE 또는 FALSE",
+       "need": "must"
+      },
+      {
+       "cell": "I19~I25",
+       "en": [
+        "using co-generation?",
+        "using fuels, production separate from heat?",
+        "using fossil fuels?",
+        "using zero-rated fuels?",
+        "using other renewable sources?",
+        "produced inside a production process?",
+        "produced by other technologies?"
+       ],
+       "ko": "자가발전의 방식",
+       "text": "열병합발전, 연료에 의한 단독 발전, 화석연료, 영(0) 처리 연료, 그 밖의 재생에너지, 생산공정 안의 발전, 그 밖의 기술인지 각각 표시. 여러 개를 표시할 수 있음",
+       "unit": "TRUE 또는 FALSE",
+       "need": "must",
+       "template": [
+        "Please note that the following questions are NOT mutually exclusive, i.e. several questions can be answered to be true."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "표 1. 전력의 공급원",
+     "text": "첫 행은 CBAM 제품으로 생산한 전력을 위해 비워 둔 자동 항목입니다.",
+     "rows": [
+      {
+       "cell": "D36~D59",
+       "en": [
+        "Source of electricity"
+       ],
+       "ko": "공급원의 종류",
+       "text": "자기 사업장, 특정 사업장, 전력망, 알 수 없는 사업장(기본값) 중 선택",
+       "unit": "목록에서 선택",
+       "need": "when",
+       "template": [
+        "You can select between your own installation, a specific installation that you are connected to, the country's electricity grid or 'unknown installation' when you do not know the source of the electricity"
+       ]
+      },
+      {
+       "cell": "G36~G59",
+       "en": [
+        "Select installation or production process"
+       ],
+       "ko": "공급하는 사업장이나 공정",
+       "text": "자기 사업장이면 전력을 내보내는 생산공정이나 발전설비, 다른 사업장이면 F 시트에 등록한 사업장",
+       "unit": "목록에서 선택",
+       "need": "when"
+      },
+      {
+       "cell": "P36~Q59",
+       "en": [
+        "Default or actual (input)",
+        "If actual, what value? t CO2/MWh"
+       ],
+       "ko": "배출계수",
+       "text": "기본값 또는 실제값 중 선택. 실제값은 전력을 공급한 사업장의 검증된 배출량 보고서가 있어야 사용 가능",
+       "unit": "tCO2/MWh",
+       "need": "when",
+       "template": [
+        "Note that for using actual data for the emission factor of electricity used in indirect emissions, a verified emissions report from the installation delivering electricity is required."
+       ]
+      },
+      {
+       "cell": "S36~T59",
+       "en": [
+        "MWh produced or received",
+        "MWh exported from inst."
+       ],
+       "ko": "공급된 전력과 내보낸 전력",
+       "text": "생산하거나 받은 전력, 다른 사업장으로 보낸 전력",
+       "unit": "MWh",
+       "need": "when"
+      },
+      {
+       "cell": "V36~X59",
+       "en": [
+        "Criterion fulfilled: direct technical link",
+        "Criterion fulfilled: PPA in place"
+       ],
+       "ko": "실제값의 사용 조건",
+       "text": "발전 사업장과 직접 연결되어 있는지, 전력구매계약(PPA)이 있는지 확인. 둘 중 하나 이상이 TRUE여야 실제값 사용 가능",
+       "unit": "TRUE 또는 FALSE",
+       "need": "when",
+       "template": [
+        "Actual values are only allowed if at least one of two criteria is met: (a) the two installations are connected by a direct technical link), or (b) a PPA (power purchase agreement) is formally in place."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "평균 방식의 선택과 표 2. 공정별 전력 소비량",
+     "rows": [
+      {
+       "cell": "P69",
+       "en": [
+        "Do you want to use the weighted average of the emission factors for electricity (value i. above) for all production processes?"
+       ],
+       "ko": "가중평균의 적용 여부",
+       "text": "TRUE이면 모든 공정에 같은 가중평균 배출계수를 적용하고, FALSE이면 공정별로 공급원을 구분",
+       "unit": "TRUE 또는 FALSE",
+       "need": "when",
+       "laws": [
+        {
+         "act": "32025R2547",
+         "part": "art-9",
+         "contains": [
+          "the embedded indirect emissions of the goods shall be determined by default. The default shall be the average of the emission factors of each electricity source, weighted by the share of total electricity consumed in that installation that the electricity received from each source represents."
+         ]
+        }
+       ]
+      },
+      {
+       "cell": "77행",
+       "en": [
+        "Fill this row, if default approach is used"
+       ],
+       "ko": "공정별 소비량(가중평균)",
+       "text": "가중평균을 적용하는 경우 공정마다 쓴 전력의 합계만 입력",
+       "unit": "MWh",
+       "need": "when"
+      },
+      {
+       "cell": "78~102행",
+       "en": [
+        "Unique automatic name"
+       ],
+       "ko": "공정별·공급원별 소비량",
+       "text": "가중평균을 적용하지 않는 경우 공급원마다 한 행씩, 공정별로 쓴 전력을 입력",
+       "unit": "MWh",
+       "need": "when",
+       "template": [
+        "For each electricity source (row), the operator has to define for each production process (column), how much electricity (in MWh) is consumed."
+       ]
+      }
+     ]
+    }
+   ],
+   "prepare": [
+    "간접배출량을 산정하는 공정의 전력 사용량(시멘트, 비료, 소결광)",
+    "전력 공급원별 사용량과 요금 고지서 또는 계량 기록",
+    "실제값을 쓰는 경우: 발전 사업장의 검증된 배출량 보고서, 직접 연결 또는 전력구매계약의 증빙"
+   ],
+   "notes": [
+    {
+     "title": "철강 제품",
+     "text": "철강 제품 중 간접배출량을 산정하는 것은 소결광 등 응집 철광석(CN 2601 12 00)뿐입니다. 일관제철소를 한 공정으로 묶었다면 소결광 생산에 쓴 전력만 입력합니다.",
+     "template": [
+      "only the electricity relevant for the production of these goods with indirect emissions must be entered."
+     ],
+     "manual": [
+      "For iron and steel goods, indirect emissions are only relevant for agglomerated iron ores (CN code 2601 12 00)."
+     ]
+    },
+    {
+     "title": "가중평균을 적용하지 않는 경우",
+     "text": "공정별로 공급원을 구분하려면 특정 공정이 특정 공급원의 전력만 썼다는 충분한 증거를 검증기관에 제시해야 합니다.",
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "art-9",
+       "contains": [
+        "where operators provide the verifier with sufficient evidence demonstrating that the installation producing goods not listed in Annex II to Regulation (EU) 2023/956 used, for a given production process, only electricity from one single source, or from a subset of sources"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "전력이 제품인 경우",
+     "text": "전력을 CBAM 제품으로 EU에 수출하는 사업장은 이 시트에 '내보낸 전력'으로 입력하지 않습니다. D 시트에서 전력(CN 2716 00 00)을 선택하고 I 시트의 제품으로 생산량을 입력합니다.",
+     "template": [
+      "In this case, electricity is not entered as “exported from a production process” in sheet H, but the electricity is the good resulting from a production process."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i",
+   "sheet": "I_Processes&Products",
+   "title": "생산공정과 제품",
+   "icon": "spot-blast",
+   "lead": {
+    "text": "생산공정마다 직접 귀속 배출량과 생산한 제품을 입력하는 핵심 시트입니다. 제품별 고유 내재배출량(SEE)과 고유 내재무상할당량(SEFA)이 여기에서 계산됩니다. 전구물질을 포함한 값은 J 시트와 K 시트를 작성해야 나타납니다.",
+    "template": [
+     "This is one of the most important sheets.",
+     "The operator has to provide information of all products that are outputs from each production process, i.e. to “define” the products.",
+     "The values of SEE and SEFA displayed for each process and product including precursors can only be calculated after filling sheets J_Precursors and K_PrecursorAveraging!"
+    ]
+   },
+   "figure": {
+    "kind": "equation",
+    "title": "생산공정의 귀속 직접배출량",
+    "terms": [
+     {
+      "label": "직접 귀속 배출량(DirEm*)",
+      "text": "사업자가 입력",
+      "art": "spot-emission"
+     },
+     {
+      "label": "들여온 열과 폐가스",
+      "text": "열은 G 시트, 폐가스는 이 시트",
+      "art": "spot-kiln"
+     },
+     {
+      "label": "내보낸 열과 폐가스",
+      "text": "열은 G 시트, 폐가스는 이 시트",
+      "art": "spot-gas"
+     },
+     {
+      "label": "내보낸 전력",
+      "text": "H 시트",
+      "art": "spot-power"
+     },
+     {
+      "label": "귀속 직접배출량",
+      "text": "제품별 고유 내재배출량의 바탕",
+      "art": "spot-plant"
+     }
+    ],
+    "ops": [
+     "+",
+     "−",
+     "−",
+     "="
+    ],
+    "note": "이 값을 생산량으로 나누고 전구물질의 몫을 더하면 제품의 고유 내재배출량이 됩니다. 계산은 양식이 자동으로 처리합니다."
+   },
+   "blocks": [
+    {
+     "title": "귀속 배출량",
+     "text": "아래의 칸 번호는 첫 번째 생산공정의 것입니다. 다음 생산공정은 같은 구성이 172행 아래에 되풀이됩니다.",
+     "rows": [
+      {
+       "cell": "N29",
+       "en": [
+        "Waste gases"
+       ],
+       "ko": "폐가스 해당 여부",
+       "text": "이 생산공정에서 폐가스를 주고받는지 표시. 간접배출량과 측정가능열은 앞 시트에 따라 자동으로 표시",
+       "unit": "TRUE 또는 FALSE",
+       "need": "must",
+       "template": [
+        "Entry from your side is only required to indicate whether waste gases are relevant in the production process."
+       ]
+      },
+      {
+       "cell": "M34",
+       "en": [
+        "Directly attributable emissions (DirEm*)"
+       ],
+       "ko": "직접 귀속 배출량",
+       "text": "보고기간에 이 생산공정에 직접 귀속되는 모든 직접배출량. 0이면 0을 입력",
+       "unit": "tCO2e",
+       "need": "must",
+       "template": [
+        "Include all emissions directly linked to and therefore attributable to the production process taking into consideration the further provisions below.",
+        "This entry is mandatory (if zero, enter the value 0)."
+       ]
+      },
+      {
+       "cell": "M41, N41",
+       "en": [
+        "Amount of waste gas"
+       ],
+       "ko": "폐가스의 양",
+       "text": "들여온 폐가스와 내보낸 폐가스의 양",
+       "unit": "TJ",
+       "need": "when",
+       "template": [
+        "If waste gases are relevant in this production process, you have to mandatorily indicate the imported and exported quantity of waste gases in TJ."
+       ]
+      },
+      {
+       "cell": "M42, N42",
+       "en": [
+        "Emission factor"
+       ],
+       "ko": "폐가스의 배출계수",
+       "text": "들여온 폐가스와 내보낸 폐가스의 배출계수. 타당성을 보이기 위해 입력하는 것이 권장됨",
+       "unit": "tCO2/TJ",
+       "need": "optional",
+       "template": [
+        "it is recommended for demonstrating plausibility that you report the emission factors corresponding to the imported and exported quantity of waste gases in tCO2/TJ."
+       ]
+      },
+      {
+       "cell": "37~38행, 45~55행",
+       "en": [
+        "Amount of net measurable heat",
+        "Electricity consumption",
+        "Attributed emissions (AttrEm) of the process"
+       ],
+       "ko": "열, 전력, 귀속 배출량",
+       "text": "G 시트와 H 시트에서 가져온 열과 전력, 이를 합산한 귀속 배출량",
+       "need": "auto",
+       "template": [
+        "The template calculates automatically the direct, indirect and total emissions that can be attributed to this production process in tCO2e."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "생산공정의 설명",
+     "rows": [
+      {
+       "cell": "F80~F84",
+       "en": [
+        "Please describe here the production process (free text, total max. ca. 4000 characters)"
+       ],
+       "ko": "공정 설명",
+       "text": "생산경로와 주요 설비, 연료와 원료, DirEm*의 산정 방법, 자료 누락과 중복을 막은 방법, 생산량의 결정 방법",
+       "unit": "다섯 칸 합계 4,000자 이내",
+       "need": "must",
+       "template": [
+        "Please describe the production routes used, listing the most relevant technical units (boilers, kilns, reactors, etc.), and the most relevant fuels and materials used.",
+        "Please describe also how the parameter DirEm* above is calculated",
+        "The total length of text should not exceed 4000 characters."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "제품의 정의",
+     "text": "생산공정마다 제품을 100개까지, 사업장 전체로 500개까지 입력할 수 있습니다.",
+     "rows": [
+      {
+       "cell": "F90~F189",
+       "en": [
+        "CN / TARIC Code"
+       ],
+       "ko": "CN 코드",
+       "text": "이 생산공정에서 나온 모든 제품. D 시트에서 선택하고 E 시트에서 이 공정에 배정한 코드만 목록에 나타남",
+       "unit": "목록에서 선택",
+       "need": "must",
+       "template": [
+        "CN codes can only be selected if they (1) have been identified in sheet D_CN_selector as being produced in the installation, and if (2) the CN code has been assigned to this production process by using sheet E_ProcessConstruction."
+       ]
+      },
+      {
+       "cell": "J90~J189",
+       "en": [
+        "Product name given by operator"
+       ],
+       "ko": "제품 이름",
+       "text": "거래에 쓰는 이름과 같게 적으면 신고인이 제품을 찾기 쉬움",
+       "unit": "영문",
+       "need": "optional",
+       "template": [
+        "it may be helpful if you use the same names as commercially used here."
+       ]
+      },
+      {
+       "cell": "L90~L189",
+       "en": [
+        "BM type"
+       ],
+       "ko": "벤치마크 유형",
+       "text": "생산경로에 따라 CBAM 벤치마크가 나뉘는 제품만 선택. 예: 고로·전로, 전기로",
+       "unit": "(A)~(L) 중 선택",
+       "need": "when",
+       "template": [
+        "Where relevant, please enter here the applicable CBAM benchmark type, in accordance with the Free allocation Adjustment Regulation."
+       ]
+      },
+      {
+       "cell": "N90~N189",
+       "en": [
+        "Content of functional units / t"
+       ],
+       "ko": "1 t당 기능단위",
+       "text": "시멘트의 클링커 함량, 비료의 질소 함량처럼 기능단위가 제품 1 t이 아닌 경우 필수",
+       "unit": "t 클링커/t, kg N/t 등",
+       "need": "when",
+       "template": [
+        "The entry of the content of functional unit per tonne as a conversion factor is mandatory."
+       ]
+      },
+      {
+       "cell": "O90~O189",
+       "en": [
+        "Product kept within bubble?"
+       ],
+       "ko": "버블 안에 남는 제품",
+       "text": "버블접근법을 적용한 공정에서 외부로 나가지 않는 중간 제품이면 TRUE",
+       "unit": "TRUE 또는 FALSE",
+       "need": "when",
+       "template": [
+        "Please select \"TRUE\" here, if the product remains within the bubble. Select \"FALSE\" if the product leaves the production process."
+       ]
+      },
+      {
+       "cell": "P90~Q189",
+       "en": [
+        "Production level",
+        "Production in Functional units"
+       ],
+       "ko": "생산량",
+       "text": "제품 t 또는 기능단위 중 하나로만 입력. 둘 다 입력하면 오류",
+       "unit": "t 또는 기능단위",
+       "need": "must",
+       "template": [
+        "Please enter only either tonnes or functional units!"
+       ],
+       "manual": [
+        "If the operator enters both numbers, there will be an error message."
+       ]
+      },
+      {
+       "cell": "X90~AE189",
+       "en": [
+        "SEE dir / FU",
+        "SEE indir / FU",
+        "SEFA incl. Precursors",
+        "SEE dir - Share of DV"
+       ],
+       "ko": "계산 결과",
+       "text": "제품별 고유 내재배출량, 고유 내재무상할당량, 기본값이 차지하는 비율",
+       "need": "auto",
+       "template": [
+        "This automatically calculated field indicates the percentage of the total specific direct embedded emissions being based on default values."
+       ]
+      },
+      {
+       "cell": "AG90~AY189",
+       "en": [
+        "Main reducing agent",
+        "% Mn",
+        "t scrap per t steel",
+        "% N contained (total)"
+       ],
+       "ko": "부문별 추가 정보",
+       "text": "철강의 환원제와 합금 원소, 비료의 질소 성분처럼 법령이 부문별로 정한 정보. 해당하는 칸만 노란색으로 표시됨",
+       "unit": "품목군별로 다름",
+       "need": "when",
+       "template": [
+        "Special parameters for certain aggregated good categories (as required by section 2 of Annex IV to the Methodology Act):"
+       ]
+      }
+     ]
+    }
+   ],
+   "prepare": [
+    "생산공정별 연료 사용량과 공정배출량의 배분 근거",
+    "제품별 생산량과 규격 미달품, 스크랩의 처리 기록",
+    "폐가스의 발생량, 발열량, 사용처",
+    "제품의 성분 분석 자료(합금 원소, 클링커, 질소 등)"
+   ],
+   "notes": [
+    {
+     "title": "전구물질의 배출량",
+     "text": "다른 생산공정으로 정의한 전구물질의 배출량은 DirEm*에 포함하지 않습니다. 포함하면 내재배출량이 두 번 계산됩니다.",
+     "template": [
+      "Values entered here must therefore NOT include any emissions linked to the production of the precursors that are defined under another production process. Otherwise the template would double-count the embedded emissions."
+     ]
+    },
+    {
+     "title": "폐가스",
+     "text": "이 공정에서 나온 폐가스를 다른 곳에서 태우더라도 그 배출량은 DirEm*에 포함하고, 내보낸 폐가스로 따로 뺍니다. 다른 공정에서 받아 쓴 폐가스의 배출량은 DirEm*이 아니라 들여온 폐가스로 입력합니다.",
+     "template": [
+      "Emissions from waste gases produced in the production process, but exported for combustion outside the production process MUST be included here.",
+      "Emissions from waste gases produced in another production process and consumed in this process should NOT be reported under DirEm*, but under 'Waste gas imported' below."
+     ]
+    },
+    {
+     "title": "시멘트와 비료",
+     "text": "같은 CN 코드라도 클링커나 질소의 함량이 다르면 나누어 입력합니다. 함량이 비슷한 제품은 범위로 묶을 수 있으며, 한 범위의 폭은 10%를 넘을 수 없습니다.",
+     "template": [
+      "I.e. cement types of different clinker content must be listed separately, leading to the same CN/TARIC code appearing several times in the list."
+     ],
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-iii",
+       "contains": [
+        "The ranges of composition for clinker content and nitrogen content shall not be larger than 10 %"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "중간 제품",
+     "text": "버블접근법을 적용한 공정에서는 중간 제품도 생산량과 함께 등록합니다. 중간 제품을 빠뜨리면 최종 제품의 고유 내재무상할당량이 실제보다 작게 계산됩니다.",
+     "template": [
+      "if SEFA were not calculated for goods of type (b), the total SEFA values for the final products of the production process would be too low"
+     ]
+    },
+    {
+     "title": "생산량의 범위",
+     "text": "생산량에는 판매하거나 다른 생산공정에서 전구물질로 쓸 수 있는 제품만 포함합니다. 규격 미달품, 부산물, 폐기물, 스크랩은 제외합니다.",
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-ii",
+       "contains": [
+        "Only goods which can be sold or directly used as precursor in another production process shall be taken into account.",
+        "Off-spec products, by-products, waste, and scrap produced in a production process, irrespective of whether they are returned to production processes, delivered to other installations, or disposed of, shall not be included in the determination of the activity level."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "j",
+   "sheet": "J_Precursors",
+   "title": "전구물질",
+   "icon": "spot-ingot",
+   "lead": {
+    "text": "제품을 만드는 데 쓴 전구물질을 공급 사업장과 생산 연도별로 나누어 입력하는 시트입니다. 보고 연도에 직접 생산한 전구물질은 표 1에, 구매한 전구물질과 이전 연도의 재고는 표 2에 입력합니다.",
+    "template": [
+     "In this table, each precursor coming from different installations and/or different production years has to be entered separately.",
+     "There are two tables to be filled, one for precursors produced in the installation during the reporting period to which the report refers, and one table for other precursors."
+    ]
+   },
+   "figure": {
+    "kind": "decide",
+    "title": "전구물질을 입력하는 자리",
+    "steps": [
+     {
+      "ask": "보고 연도에 같은 사업장에서 생산했습니까?",
+      "out": "예",
+      "end": {
+       "title": "표 1",
+       "text": "값은 I 시트에서 자동으로 가져옴",
+       "tone": "good"
+      }
+     },
+     {
+      "ask": "생산한 사업장을 알고 있습니까?",
+      "out": "아니요",
+      "end": {
+       "title": "표 2, 기본값",
+       "text": "사업장을 'unknown'으로 선택",
+       "tone": "opt"
+      }
+     },
+     {
+      "ask": "그 사업장의 유효한 검증보고서가 있습니까?",
+      "text": "전구물질을 생산한 보고기간을 다룬 것",
+      "out": "아니요",
+      "end": {
+       "title": "표 2, 기본값",
+       "text": "원산지와 생산 연도에 맞는 값이 자동으로 표시됨",
+       "tone": "opt"
+      }
+     }
+    ],
+    "last": {
+     "title": "표 2, 실제값",
+     "text": "공급 사업장의 고유 내재배출량과 고유 내재무상할당량을 옮겨 적음",
+     "tone": "go"
+    }
+   },
+   "blocks": [
+    {
+     "title": "표 1. 직접 생산한 전구물질",
+     "rows": [
+      {
+       "cell": "D20~D219",
+       "en": [
+        "Unique Product name of the precursor"
+       ],
+       "ko": "전구물질의 이름",
+       "text": "I 시트에서 정의한 제품 중 다른 생산공정에서 전구물질로 쓰는 것",
+       "unit": "목록에서 선택",
+       "need": "when",
+       "template": [
+        "Enter in this column the name of each of the installation's products that is used as a precursor in another production process, by selecting from the drop-down list."
+       ]
+      },
+      {
+       "cell": "W20~W219",
+       "en": [
+        "t exported from installation this year"
+       ],
+       "ko": "사업장 밖으로 내보낸 양",
+       "text": "보고 연도에 판매하거나 이전한 양. 재고로 남은 양은 포함하지 않음",
+       "unit": "t",
+       "need": "when",
+       "template": [
+        "Note that quantities remaining as stocks should NOT be included in this figure."
+       ]
+      },
+      {
+       "cell": "H20~V219, X20~AC219",
+       "en": [
+        "CN Code",
+        "t produced in current year",
+        "t available in current year"
+       ],
+       "ko": "나머지 항목",
+       "text": "CN 코드, 생산량, 고유 내재배출량을 I 시트에서 자동으로 가져옴",
+       "need": "auto"
+      }
+     ]
+    },
+    {
+     "title": "표 2. 구매한 전구물질과 재고",
+     "text": "표 1은 200개, 표 2는 300개까지 입력할 수 있습니다.",
+     "rows": [
+      {
+       "cell": "H232~H531",
+       "en": [
+        "CN Code"
+       ],
+       "ko": "CN 코드",
+       "text": "보고기간에 소비한 전구물질의 CN 코드. 공급 사업장이나 생산 연도가 다르면 행을 나눔",
+       "unit": "목록에서 선택",
+       "need": "when",
+       "template": [
+        "The same CN code may be listed multiple times, if the corresponding precursor originates from different sources or from different years."
+       ]
+      },
+      {
+       "cell": "K232~K531",
+       "en": [
+        "Precursor name given by operator"
+       ],
+       "ko": "전구물질의 이름",
+       "text": "구매할 때 쓴 이름과 이어지게 적는 것이 권장됨",
+       "unit": "영문",
+       "need": "optional",
+       "template": [
+        "Please enter here a freely chosen product name (ideally linked to the name under which the good was purchased)."
+       ]
+      },
+      {
+       "cell": "M232~M531",
+       "en": [
+        "CBAM benchmark type, if relevant"
+       ],
+       "ko": "벤치마크 유형",
+       "text": "생산경로에 따라 CBAM 벤치마크가 나뉘는 전구물질만 선택",
+       "unit": "목록에서 선택",
+       "need": "when"
+      },
+      {
+       "cell": "O232~O531",
+       "en": [
+        "Installation of origin"
+       ],
+       "ko": "생산한 사업장",
+       "text": "F 시트에 등록한 사업장 또는 'Stocks from previous year'",
+       "unit": "목록에서 선택",
+       "need": "when",
+       "template": [
+        "Please enter here the installation of origin or select \"Stocks from previous year\" for each CN code entered in this table."
+       ]
+      },
+      {
+       "cell": "S232~S531",
+       "en": [
+        "Production year"
+       ],
+       "ko": "생산 연도",
+       "text": "보고 연도를 기본으로 하며, 증거를 검증기관에 제시할 수 있으면 다른 연도도 가능. 섞인 재고는 비워 둠",
+       "unit": "연도",
+       "need": "when",
+       "template": [
+        "The default is to enter the same year as the reporting period. Only where the operator provides sufficient evidence to the verifier, another year may be chosen. In case of (mixed) stocks from the previous year, the entry of the year must be omitted."
+       ],
+       "laws": [
+        {
+         "act": "32025R2547",
+         "part": "art-13",
+         "contains": [
+          "The default reporting period of a precursor shall be the year of production of the complex good."
+         ]
+        }
+       ]
+      },
+      {
+       "cell": "U232~U531",
+       "en": [
+        "Content of functional units / t"
+       ],
+       "ko": "1 t당 기능단위",
+       "text": "기능단위가 제품 1 t이 아닌 전구물질만 입력",
+       "need": "when",
+       "template": [
+        "Mandatory entry where the functional unit is not tonne of good, otherwise to be skipped."
+       ]
+      },
+      {
+       "cell": "V232~V531",
+       "en": [
+        "t purchased or in stock"
+       ],
+       "ko": "구매량 또는 재고량",
+       "text": "보고 연도에 받은 양, 재고는 연초에 남아 있던 양",
+       "unit": "t",
+       "need": "when",
+       "template": [
+        "Please enter here the quantity in tonnes purchased (or received by other means) in current year or the available amount on stock, for stocks from previous years."
+       ]
+      },
+      {
+       "cell": "W232~W531",
+       "en": [
+        "t exported from installation this year"
+       ],
+       "ko": "다시 내보낸 양",
+       "text": "사업장에서 쓰지 않고 판매하거나 이전한 양",
+       "unit": "t",
+       "need": "when"
+      },
+      {
+       "cell": "Z232~Z531",
+       "en": [
+        "uses actual or default values?"
+       ],
+       "ko": "실제값 또는 기본값",
+       "text": "고유 내재배출량과 고유 내재무상할당량에 함께 적용. 사업장이 'unknown'이면 기본값만, 이전 연도의 섞인 재고는 실제값만 가능",
+       "unit": "목록에서 선택",
+       "need": "when",
+       "template": [
+        "This applies to both SEE and SEFA. If the installation is an “unknown”, default values are mandatory. If the precursor refers to mixed stocks from previous years, actual data are mandatory"
+       ]
+      },
+      {
+       "cell": "AA232~AC531",
+       "en": [
+        "SEE dir (t CO2e/t)",
+        "SEE indir, if applicable (t CO2e/t)",
+        "SEFA (t CO2e/t)"
+       ],
+       "ko": "고유 내재배출량과 고유 내재무상할당량",
+       "text": "실제값을 쓰는 경우 공급 사업장의 검증된 배출량 보고서에서 옮겨 적음. 기능단위가 아니라 제품 1 t 기준",
+       "unit": "tCO2e/t",
+       "need": "when",
+       "template": [
+        "The value must be expressed as t CO2e per tonne (never per functional unit)."
+       ]
+      },
+      {
+       "cell": "AD232~AF531",
+       "en": [
+        "Default SEE dir (t CO2eq/t)",
+        "Default SEE indir, if applicable (t CO2eq/t)",
+        "Default SEFA (t CO2eq/t)"
+       ],
+       "ko": "기본값",
+       "text": "CN 코드, 원산지, 생산 연도에 맞는 값이 자동으로 표시됨",
+       "unit": "tCO2e/t",
+       "need": "auto",
+       "template": [
+        "If default values are used, this automatically shows the SEEdir (Specific embedded direct emissions) based on the CN code, the country of origin and the production year."
+       ]
+      }
+     ]
+    }
+   ],
+   "prepare": [
+    "전구물질별 구매량, 재고량, 재판매량",
+    "공급 사업장이 제공한 검증보고서와 요약본(실제값을 쓰는 경우)",
+    "전구물질의 원산지와 생산 연도를 확인할 수 있는 자료"
+   ],
+   "notes": [
+    {
+     "title": "실제값의 조건",
+     "text": "구매한 전구물질에 실제값을 쓰려면 유효한 인정을 받은 검증기관의 검증보고서가 있고, 그 검증보고서가 전구물질을 생산한 보고기간을 다루어야 합니다. 두 조건을 갖추지 못하면 기본값을 적용합니다.",
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "annex-ii",
+       "contains": [
+        "the data must be taken from a verification report that has been issued by a verifier having an accreditation in accordance with Article 18 of Delegated Regulation (EU) 2025/2551 valid at the time of issuing the verification report",
+        "the verification report must cover the reporting period during which the precursor was produced.",
+        "Where the operator does not have a verification report meeting conditions (a) and (b), the relevant default values"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "이전 연도의 재고",
+     "text": "이전 연도의 재고를 'Stocks from previous year'로 묶는 방법은 이전 연도의 배출량 보고서가 검증된 경우에만 쓸 수 있으므로 2027년 보고서부터 가능합니다. 값은 이전 연도 보고서의 K 시트 AI~AM열에서 옮겨 적습니다.",
+     "template": [
+      "Therefore, this approach can be used only for emission reports covering years from 2027 onwards."
+     ],
+     "manual": [
+      "they must be entered based on data displayed in the previous year’s emissions report in sheet K_PrecursorAveraging (columns AI to AM)."
+     ]
+    },
+    {
+     "title": "2026년 보고서의 재고",
+     "text": "2026년에 생산한 제품에 쓴 이전 연도의 전구물질 재고는 모두 2026년에 생산한 것으로 봅니다. 구매한 재고에는 2026년 기본값을 적용합니다.",
+     "manual": [
+      "Please note that for goods produced in 2026, all stocks of precursors from previous years have to be treated as if they were produced in 2026:",
+      "For purchased precursors, the default values of 2026 should be applied, as no verified actual values are available."
+     ]
+    },
+    {
+     "title": "직접 만든 2026년 이전 재고",
+     "text": "2026년 전에 자기 사업장에서 만든 재고는 안내가 서로 다릅니다. 사용 설명서는 O열에서 재고를 선택하고 2026년 실제값을 대신 쓸 수 있다고 설명하고, 양식의 M 시트는 자기 사업장을 선택하고 기본값을 쓰도록 설명합니다.",
+     "template": [
+      "If the precursor comes from a year without a verified emissions report (in particular from pre-2026), the operator selects its own installation, but \"default value\"."
+     ],
+     "manual": [
+      "For precursors produced in your own installation before 2026, the operator can select “stocks” in column O and use the actual 2026 values as a proxy."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k",
+   "sheet": "K_PrecursorAveraging",
+   "title": "전구물질의 가중평균",
+   "icon": "spot-scale",
+   "lead": {
+    "text": "같은 CN 코드의 전구물질을 여러 곳에서 받았거나 생산 연도가 다를 때 값을 하나로 모으고, 생산공정별 소비량을 입력하는 시트입니다. 이 시트까지 작성해야 I 시트에 복합제품의 최종 값이 나타납니다.",
+    "template": [
+     "the default case is to create a weighted average of the specific embedded emissions (and of the specific embedded free allocation) of those precursors.",
+     "Only after filling this sheet completely, operators will see the correct SEE and SEFA values for complex goods in sheet I_Processes&Products."
+    ]
+   },
+   "figure": {
+    "kind": "decide",
+    "title": "소비량을 입력하는 자리",
+    "steps": [
+     {
+      "ask": "그 CN 코드의 공급원이 하나입니까?",
+      "out": "예",
+      "end": {
+       "title": "표 1",
+       "text": "생산공정별 소비량을 입력",
+       "tone": "go"
+      }
+     },
+     {
+      "ask": "모든 공정에 가중평균을 적용합니까?",
+      "text": "J열의 답",
+      "out": "예",
+      "end": {
+       "title": "TRUE: 표 1과 표 2",
+       "text": "표 1에 생산공정별 소비량, 표 2에 공급원별 총소비량을 입력",
+       "tone": "go"
+      }
+     }
+    ],
+    "last": {
+     "title": "FALSE: 표 2",
+     "text": "공급원마다 생산공정별 소비량을 입력. 검증기관에 제시할 증거가 필요",
+     "tone": "opt"
+    }
+   },
+   "blocks": [
+    {
+     "title": "표 1. CN 코드별 평균",
+     "rows": [
+      {
+       "cell": "J18~J217",
+       "en": [
+        "Use default average for all processes?"
+       ],
+       "ko": "가중평균의 적용 여부",
+       "text": "공급원이 둘 이상인 CN 코드에만 입력. TRUE이면 모든 공정에 가중평균을 적용",
+       "unit": "TRUE 또는 FALSE",
+       "need": "when",
+       "template": [
+        "If averaging is required for the precursor, please select \"TRUE\" here to apply the default averaging approach."
+       ]
+      },
+      {
+       "cell": "M18~AF217",
+       "en": [
+        "Process names 1..20"
+       ],
+       "ko": "공정별 소비량",
+       "text": "가중평균을 적용하거나 공급원이 하나인 경우 생산공정마다 쓴 양을 입력",
+       "unit": "t",
+       "need": "when",
+       "template": [
+        "This column has to be mandatorily filled for those CN/TARIC codes, where no averaging is needed or where \"TRUE\" has been selected in column \"Use default average for all processes?\"."
+       ]
+      },
+      {
+       "cell": "AI18~AM217",
+       "en": [
+        "Quantity of remaining stocks (t)",
+        "Remaining stocks - SEEdir (tCO2e/t)",
+        "Remaining stocks - SEEindir (tCO2e/t)",
+        "Remaining stocks - SEFA (tCO2e/t)",
+        "Remaining stocks F.U. / t"
+       ],
+       "ko": "연말 재고",
+       "text": "쓰고 남은 전구물질의 양과 고유 내재배출량. 다음 연도 보고서의 J 시트에 옮겨 적는 값",
+       "need": "auto",
+       "template": [
+        "These values are relevant for entering the properties of these remaining stocks in the emissions report of the following year."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "표 2. 공급원별 소비량",
+     "rows": [
+      {
+       "cell": "L228~L727",
+       "en": [
+        "Total consumption of single precursor"
+       ],
+       "ko": "공급원별 총소비량",
+       "text": "가중평균을 적용하고 공급원이 둘 이상이면 공급원마다 소비한 합계를 입력",
+       "unit": "t",
+       "need": "when",
+       "template": [
+        "This column must be filled if more than one precursor is defined with the same CN/TARIC code, but the default averaging approach is used."
+       ]
+      },
+      {
+       "cell": "M228~AF727",
+       "en": [
+        "Process names 1..20"
+       ],
+       "ko": "공급원별·공정별 소비량",
+       "text": "가중평균을 적용하지 않는 경우 공급원마다 생산공정별로 쓴 양을 입력",
+       "unit": "t",
+       "need": "when",
+       "template": [
+        "In this case you have to enter the consumption of the relevant precursor separately for each relevant production process."
+       ]
+      }
+     ]
+    }
+   ],
+   "prepare": [
+    "생산공정별 전구물질 투입량",
+    "공급원별 재고 수불 기록",
+    "특정 공급원의 전구물질을 특정 공정에만 썼다는 증거(가중평균을 적용하지 않는 경우)"
+   ],
+   "notes": [
+    {
+     "title": "가중평균의 원칙",
+     "text": "여러 사업장에서 받은 같은 CN 코드의 전구물질은 가중평균이 원칙입니다. 특정 공정에 특정 사업장의 전구물질만 썼다는 충분한 증거를 검증기관에 제시하면 그 값을 따로 적용할 수 있습니다.",
+     "laws": [
+      {
+       "act": "32025R2547",
+       "part": "art-14",
+       "contains": [
+        "by default be determined as the weighted average of emissions embedded in the precursors under that CN code received from the different installations.",
+        "the installation producing the complex goods used, for a given production process, only precursors from a single installation, or from a subset of installations"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "선입선출",
+     "text": "먼저 들어온 재고부터 쓴 것으로 입력하는 선입선출 방식이 권장됩니다. 다음 연도에 입력할 재고의 종류가 줄어듭니다.",
+     "template": [
+      "It is recommended to use these inputs to implement the FIFO (First-in-first-out) principle, i.e. that preferably the oldest precursors are entered as consumed first, so that the number of future entries can be minimised."
+     ]
+    },
+    {
+     "title": "입력하는 칸",
+     "text": "소비량의 합계는 사용할 수 있는 양을 넘을 수 없습니다. 입력해야 하는 칸은 진한 노란색으로 바뀌며, 흰색 칸은 비워 둡니다.",
+     "template": [
+      "Please be aware that the total consumption of each precursor cannot be higher than the total available amount of that precursor as displayed in the column \"Total available precursor\"."
+     ]
+    }
+   ]
+  }
+ ],
+ "result": {
+  "id": "result",
+  "title": "요약본과 도구 시트",
+  "icon": "spot-report",
+  "lead": {
+   "text": "A 시트부터 K 시트까지 입력하면 요약본과 탄소가격 계산용 자료가 자동으로 만들어집니다. 이 시트들에는 직접 입력하는 칸이 없습니다.",
+   "template": [
+    "Besides allowing the operator to fill in data for the FER, this template also automatically generates the SER based on the operator's input in the FER. Furthermore, it automatically generates information for the potential deduction of carbon prices paid in third countries."
+   ]
+  },
+  "sheets": [
+   {
+    "sheet": "Summary_1_Instal",
+    "title": "사업장과 생산공정",
+    "text": "보고서, 사업자, 사업장의 식별 정보와 생산공정별 제품 및 귀속 배출량, 전력의 배출계수를 정리합니다.",
+    "template": [
+     "Contains identification of the report, the installation and the operator. The definitions of production processes are given (listing the related CN codes), and information on the emission factors of electricity for indirect emissions as well as for electricity as an imported good."
+    ]
+   },
+   {
+    "sheet": "Summary_2_Precursors",
+    "title": "전구물질의 목록",
+    "text": "사용한 전구물질마다 원산지, 생산 연도, 실제값과 기본값을 표시합니다.",
+    "template": [
+     "This sheet lists all precursors used (before aggregating per CN code), the country of origin and production year, and the actual or default values used for SEEdir, SEEindir, and SEFA, respectively."
+    ]
+   },
+   {
+    "sheet": "Summary_3a, 3b, 3c",
+    "title": "공정별 전구물질의 평균값",
+    "text": "전구물질의 CN 코드와 생산공정마다 고유 직접 내재배출량(3a), 고유 간접 내재배출량(3b), 고유 내재무상할당량(3c)을 표시합니다.",
+    "template": [
+     "This sheet lists for each (aggregated) precursor, i.e. for each CN code used as precursor, and separately for each production process at the installation, the value of the specific embedded direct emissions (SEEdir) in t CO2e / t of precursor.",
+     "Same as sheet Summary_3a, but regarding specific embedded free allocation (SEFA)."
+    ]
+   },
+   {
+    "sheet": "Summary_4_goods",
+    "title": "제품별 결과",
+    "text": "신고인이 CBAM 신고서를 작성할 때 직접 쓰는 시트입니다. 제품마다 고유 내재배출량, 고유 내재무상할당량, 부문별 추가 정보가 한 행에 나옵니다. 이 제품을 전구물질로 쓰는 다른 사업장에도 필요한 자료입니다.",
+    "template": [
+     "This last sheet has direct relevance for CBAM authorised declarants, and for operators using the goods of the reporting installation as precursor for their own complex goods:",
+     "In this sheet, every product defined in sheet I_Processes&Products is listed (one row per product). All parameters that the authorised declarant requires are listed here"
+    ]
+   },
+   {
+    "sheet": "CP_Interface",
+    "title": "지불한 탄소가격의 계산용 자료",
+    "text": "제3국에서 지불한 탄소가격을 계산할 때 필요한 자료를 한곳에 모아 자동으로 계산합니다.",
+    "template": [
+     "This sheet collects in a centralised place data required to calculate the carbon price paid in a third country, if relevant."
+    ],
+    "manual": [
+     "It calculates automatically these data using input data from the rest of the Excel."
+    ]
+   },
+   {
+    "sheet": "L_Tools",
+    "title": "열병합발전 계산 도구",
+    "text": "열병합발전의 연료와 배출량을 열과 전력으로 나누는 도구입니다. 연료 투입량, 열과 전력의 생산량, 배출량을 입력하면 배출계수가 계산되며, 결과는 G 시트와 H 시트에 직접 옮겨 적어야 합니다. 도구 하나는 열병합발전 하나에만 사용합니다.",
+    "template": [
+     "This is a tool for attributing fuels and emissions of CHPs to heat and electricity output.",
+     "This tool exists twofold in this template and each tool should only be used for one CHP."
+    ],
+    "manual": [
+     "the results must be manually transferred to the sheets G_HeatEF and H_Electr.EF."
+    ]
+   },
+   {
+    "sheet": "M_FurtherGuidance",
+    "title": "항목별 상세 설명",
+    "text": "각 시트의 항목을 영문으로 자세히 설명합니다. 입력 시트의 링크를 누르면 해당 설명으로 이동합니다.",
+    "template": [
+     "Throughout the template there are hyperlinks which help you jumping to the appropriate section of that sheet."
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "title": "제품을 찾는 이름",
+    "text": "제품의 이름은 'CN 코드-공정 번호-제품 번호' 순서로 자동으로 정해집니다. I 시트에서 제품 이름을 입력하면 그 뒤에 붙습니다.",
+    "template": [
+     "The syntax of this name is \"CCCCCCCC-P-nn(BM)(xx%) Name\", where CCCCCCCC is the CN code, P the number of the production process, nn the number of product within the production process"
+    ]
+   },
+   {
+    "title": "요약본의 기재 항목",
+    "text": "요약본에는 사업자와 사업장, 생산공정과 제품, 제품별 고유 내재배출량, 전구물질의 자료 등 법령이 정한 항목이 들어갑니다.",
+    "laws": [
+     {
+      "act": "32025R2547",
+      "part": "annex-iv",
+      "contains": [
+       "The following information contained in the operator’s emissions report shall also be contained in the operator’s summary emissions report"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

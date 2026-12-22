@@ -31,6 +31,11 @@ TEXTS = {
     "sources/item-sheet.json": ["basis.*.about"],
     "sources/guides.json": ["documents.*.name", "documents.*.remark"],
     "data/handbook.json": ["lead", "chapters.*.title", "chapters.*.lead", "chapters.*.sections.*.title"],
+    "data/report/guide.json": ["lead.text", "numbers.*.label", "routes.title", "routes.text", "routes.sides.*.title", "routes.sides.*.steps.*.title", "routes.sides.*.steps.*.text",
+                               "order.text", "order.figure.steps.*.title", "order.figure.steps.*.text", "colours.*.name", "colours.*.text", "before.*.title", "before.*.text", "faq.*.q", "faq.*.a.*.text"],
+    "data/report/sheets.json": ["sheets.*.title", "sheets.*.lead.text", "sheets.*.blocks.*.title", "sheets.*.blocks.*.text", "sheets.*.blocks.*.rows.*.ko", "sheets.*.blocks.*.rows.*.text",
+                                "sheets.*.prepare.*", "sheets.*.notes.*.title", "sheets.*.notes.*.text", "result.title", "result.lead.text", "result.sheets.*.title", "result.sheets.*.text", "result.notes.*.text"],
+    "data/report/checklist.json": ["lead", "groups.*.title", "groups.*.items.*.title", "groups.*.items.*.text"],
 }
 
 
