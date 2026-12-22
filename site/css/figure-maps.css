@@ -79,6 +79,9 @@ a.fig-box:hover, a.fig-leaf:hover, a.fig-root:hover, a.fig-end:hover { border-co
 .fig-leaves > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @container (max-width: 270px) { .fig-leaves { grid-template-columns: minmax(0, 1fr); } }
 .fig-leaf { display: grid; gap: 1px; align-content: start; padding: 9px 13px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--pane-2); color: inherit; font-size: var(--fs-s); line-height: 1.42; text-decoration: none; }
+.fig-leaf-links { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+.fig-leaf-links a { padding: 2px 10px; border-radius: var(--radius-pill); background: var(--brand-soft); color: var(--brand); font-size: 0.76rem; font-weight: 650; text-decoration: none; }
+.fig-leaf-links a:hover { background: var(--brand); color: var(--on-brand); }
 @container (min-width: 620px) {
   .fig-tree { gap: 30px; }
   .fig-root { position: relative; justify-self: center; max-width: 560px; }

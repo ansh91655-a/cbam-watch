@@ -25,7 +25,7 @@
             "wires": [{"from", "to", "text"?(번호를 달아 아래 목록에 적는 글), "word"?(선 위의 짧은 말), "dash"?, "out"?, "in"?(나가고 들어가는 쪽: l·r·t·b),
             "outAt"?, "inAt"?(그 변의 어디쯤인지 0~1), "lane"?(나란한 선의 자리), "turn"?(꺾이는 자리 0~1)}],
             "frames"?: [{"id"?(선이 묶음에 닿을 때), "title", "from": [칸, 줄], "to": [칸, 줄]}], "keys"?: [{"tone", "text"}]}
-  tree      갈래. {"root": {"title", "text"?, "href"?, "art"?}, "branches": [{"title", "text"?, "items": [{"title", "text"?, "tag"?, "href"?}]}]}
+  tree      갈래. {"root": {"title", "text"?, "href"?, "art"?}, "branches": [{"title", "text"?, "items": [{"title", "text"?, "tag"?(여럿이면 목록), "href"? 또는 "links"?: [{"text", "href"}]}]}]}
   decide    판단 순서. {"steps": [{"ask", "text"?, "out": "예"|"아니요"(옆으로 나가는 답), "end": {"title", "text"?, "tone"?}}], "last": {"title", "text"?, "tone"?}}
   compare   견주기. {"sides": [{"title", "text"?, "art"?}], "rows": [{"name", "cells": […sides의 수만큼]}]}
   threshold 임계값의 앞과 뒤. {"mark": {"value", "text"}, "below": {"title", "items"}, "above": {"title", "items"}, "except"?: {"title", "text"?}}

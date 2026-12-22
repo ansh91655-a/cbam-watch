@@ -7,7 +7,8 @@ import functools
 import json
 import pathlib
 
-from tools.laws import catalog, check, guide_segment, guides, segment, store, unit_segment
+from tools.laws import catalog, check, guide_segment, guides, outline as layout, segment, store, unit_segment
+from tools.lawshape import side as shapes
 
 GUIDE_KINDS = ("cover", "section", "appendix")
 UNITS = "originals/units"   # PDF의 꼬리표에서 읽어 둔 뜻 단위(tools.pdfko.units가 만든다)
@@ -47,7 +48,7 @@ def marked(act):
 def _parts(path, form, outline, stamp, mode):
     text = pathlib.Path(path).read_text(encoding="utf-8")
     if form != "pdf":
-        return segment.parts(text)
+        return layout.attach(segment.parts(text), path, text)   # 원본 HTML에서 읽어 둔 단계, 표, 수식 그림의 자리를 붙인다
     found = units({"format": form, "path": path, "units": mode}) if mode is not False else []
     if found:   # PDF에 적힌 짜임(제목, 문단, 목록, 표, 각주)을 그대로 쓴다. 제목 꼬리표가 없는 문서는 글에서 찾은 제목을 빌린다
         return unit_segment.parts(found, outline, lambda: guide_segment.parts(text, outline))
@@ -59,9 +60,11 @@ def read(act):
     path = pathlib.Path(act["path"])
     if not path.is_file():
         return []
-    side = units_path(path)
-    mode = act.get("units", True) if side.is_file() else False     # True(꼬리표로 읽은 단위), "layout"(글 상자대로 읽은 단위), False(쓰지 않음)
-    stamp = (path.stat().st_mtime_ns, side.stat().st_mtime_ns if mode is not False else 0)
+    pdf = act.get("format", "act") == "pdf"
+    side = units_path(path) if pdf else shapes.path_of(str(path))      # 곁에 둔 짜임: PDF의 단위 파일이나 법령의 짜임 파일
+    there = bool(side) and pathlib.Path(side).is_file()
+    mode = act.get("units", True) if pdf and there else False      # True(꼬리표로 읽은 단위), "layout"(글 상자대로 읽은 단위), False(쓰지 않음)
+    stamp = (path.stat().st_mtime_ns, pathlib.Path(side).stat().st_mtime_ns if there and (mode is not False or not pdf) else 0)
     return _parts(str(path), act.get("format", "act"), act.get("outline", "auto"), stamp, mode)
 
 

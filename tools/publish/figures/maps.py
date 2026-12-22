@@ -91,8 +91,13 @@ def _tree(figure, found):
                 continue
             text(item.get("title"), LIMITS["label"], f"{name}의 title", found)
             text(item.get("text"), LIMITS["text"], f"{name}의 text", found, needed=False)
-            text(item.get("tag"), LIMITS["tag"], f"{name}의 tag", found, needed=False)
+            tags = item.get("tag")
+            for tag in tags if isinstance(tags, list) else [tags]:
+                text(tag, LIMITS["tag"], f"{name}의 tag", found, needed=False)
             href(item.get("href"), name, found)
+            for link in rows(item.get("links"), f"{name}의 links", 1, 3, found) if "links" in item else []:     # 칸 하나에 문서가 여럿일 때(생산자용, 수입자용)
+                text(link.get("text"), LIMITS["cell"], f"{name}의 links", found)
+                href(link.get("href"), name, found)
 
 
 def _end(value, name, found):

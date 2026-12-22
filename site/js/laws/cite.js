@@ -41,8 +41,14 @@ function pageOf(part, index) {
 }
 
 // 문단 하나를 인용하는 글. index는 조각의 blocks에서의 차례(0부터).
-export function citeBlock(act, part, index, base) {
-  const [en, ko] = part.blocks[index] || ["", ""];
+// line은 화면에서 그 문단에 합쳐 그린 문단들이다(laws/lines.js의 줄): 앞줄에 따로 적힌 번호(terms)와 뒤에 붙는 문장 부호(tails)까지 한 문장으로 잇는다.
+export function citeBlock(act, part, index, base, line = null) {
+  const { terms = [], tails = [] } = line || {};
+  const whole = (side) => {
+    const text = (part.blocks[index] || ["", ""])[side];
+    return text ? [...terms.map((at) => part.blocks[at][side]), text].join(" ") + tails.map((at) => part.blocks[at][side]).join("") : "";
+  };
+  const [en, ko] = [whole(0), whole(1)];
   const translated = Boolean(ko) && ko !== en;
   return [
     `[원문] ${en}`,

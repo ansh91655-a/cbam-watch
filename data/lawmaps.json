@@ -1,0 +1,140 @@
+{
+ "note": "규정 원문의 목록 화면(#laws)에서 문서를 갈래로 보이는 그림의 자료. 꼴은 해설서의 그림과 같다(tools/publish/figures). 다만 주소(href) 대신 문서의 id를 적는다: tools/laws/maps.py가 주소로 바꾸고, 여기에 아직 적지 않은 새 문서를 '그 밖의 문서'에 넣는다. 법령의 구성은 해설서의 그림(overview.laws)을 쓰므로, 여기에는 그 그림에 없는 법령만 적는다. tag는 가이던스에서는 그 문서가 설명하는 규정, 의견수렴 결과에서는 그 뒤에 제정된 규정이다(둘이면 목록으로 적는다).",
+ "maps": [
+  {
+   "group": "act",
+   "figure": {
+    "kind": "tiles",
+    "title": "개정·정정 규정과 그 밖의 법령",
+    "items": [
+     {"id": "32025R2083", "title": "CBAM 규정의 개정", "text": "(EU) 2025/2083. 간소화와 강화"},
+     {"id": "32025R2549", "title": "신고인 지위 이행규정의 개정·정정", "text": "(EU) 2025/2549"},
+     {"id": "32025R2550", "title": "등록부 이행규정의 개정·정정", "text": "(EU) 2025/2550"},
+     {"id": "32026R1740", "title": "기본값 이행규정의 정정", "text": "(EU) 2026/1740"},
+     {"id": "32026D1862", "title": "부문 간 보정계수(2026~2030년)", "text": "이행결정 (EU) 2026/1862"},
+     {"id": "32023R1773", "title": "전환기간의 보고 의무", "text": "(EU) 2023/1773"}
+    ]
+   }
+  },
+  {
+   "group": "guide",
+   "figure": {
+    "kind": "tree",
+    "title": "확정기간 가이던스와 질의응답",
+    "root": {"title": "EU 집행위원회 가이던스", "text": "제3국 사업장 사업자의 요건을 중심으로 설명", "art": "spot-commission"},
+    "branches": [
+     {
+      "title": "개요",
+      "items": [
+       {"id": "guide-1", "title": "CBAM 개념 소개", "text": "가이던스 1. 이행 주기, 역할과 책임, 면제"},
+       {"id": "guide-2", "title": "비EU 사업자를 위한 요약 안내", "text": "가이던스 2. 핵심 개념과 참고할 문서"}
+      ]
+     },
+     {
+      "title": "산정 방법",
+      "items": [
+       {"id": "guide-3", "title": "내재배출량 산정", "text": "가이던스 3", "tag": "(EU) 2025/2547"},
+       {"id": "guide-4", "title": "무상할당 조정 산정", "text": "가이던스 4", "tag": "(EU) 2025/2620"}
+      ]
+     },
+     {
+      "title": "부문별 산정",
+      "items": [
+       {"id": "guide-5a", "title": "시멘트", "text": "가이던스 5a"},
+       {"id": "guide-5b", "title": "수소", "text": "가이던스 5b"},
+       {"id": "guide-5c", "title": "비료", "text": "가이던스 5c"},
+       {"id": "guide-5d", "title": "철강", "text": "가이던스 5d"},
+       {"id": "guide-5e", "title": "알루미늄", "text": "가이던스 5e"},
+       {"id": "guide-5f", "title": "전력", "text": "가이던스 5f"}
+      ]
+     },
+     {"title": "검증", "items": [{"id": "guide-verif", "title": "검증과 인정", "text": "검증기관과 국가인정기구용", "tag": ["(EU) 2025/2546", "(EU) 2025/2551"]}]},
+     {
+      "title": "질의응답",
+      "items": [
+       {"id": "qa", "title": "CBAM 질의응답(Q&A)", "text": "신고, 인증서, 산정, 검증, 세관"},
+       {"id": "faq-electricity", "title": "전력에 관한 질의응답", "text": "전력 수입에 적용되는 규칙"},
+       {"id": "qa-27a", "title": "제27a조 신설안 질의응답", "text": "채택되지 않은 제안"}
+      ]
+     }
+    ],
+    "note": "작은 글자의 규정은 그 문서가 설명하는 이행규정과 위임규정입니다."
+   }
+  },
+  {
+   "group": "manual",
+   "figure": {
+    "kind": "tree",
+    "title": "이용자별 등록부 안내서",
+    "root": {"title": "CBAM 등록부", "text": "신고인 포털, 제3국 사업자와 검증기관의 포털(O3CI)", "art": "spot-registry"},
+    "branches": [
+     {
+      "title": "제3국 사업자",
+      "items": [
+       {"id": "reg-factsheet", "title": "등록 안내(한 장 요약)", "text": "계정 생성, 접근 신청, 승인의 3단계"},
+       {"id": "reg-access-operator", "title": "접근 신청 절차", "text": "업무 안내, 단계별 신청 방법, 보안 요구사항"},
+       {"id": "reg-form-guide", "title": "신청서 작성과 오류 방지", "text": "신청서 항목별 기재 방법"},
+       {"id": "reg-delegation", "title": "직원에게 접근 권한 위임", "text": "위임 권한의 신청, 변경, 철회"},
+       {"id": "reg-portal", "title": "포털 이용 안내서", "text": "사업자의 이용 방법은 제4장"}
+      ]
+     },
+     {
+      "title": "인정받은 검증기관",
+      "items": [
+       {"id": "reg-access-verifier", "title": "접근 신청 절차", "text": "접근 신청과 검증기관 등록 신청"},
+       {"id": "reg-verifier-quick", "title": "접근 신청 빠른 안내", "text": "첫 단계인 기술 사용자 접근 신청"},
+       {"id": "reg-portal", "title": "포털 이용 안내서", "text": "제3국 사업자와 같은 문서. 검증기관의 이용 방법은 제5장"}
+      ]
+     },
+     {"title": "승인된 CBAM 신고인", "items": [{"id": "reg-declarant", "title": "신고인 포털 이용 안내서", "text": "접속 방법, 기본 기능, 업무별 이용 방법"}]},
+     {"title": "모든 이용자", "items": [{"id": "reg-privacy", "title": "개인정보 처리 고지", "text": "처리 목적, 보관 기간, 이용자의 권리"}]}
+    ]
+   }
+  },
+  {
+   "group": "paper",
+   "figure": {
+    "kind": "tree",
+    "title": "안내 자료와 의견수렴 결과",
+    "root": {"title": "EU 집행위원회 안내 자료", "text": "확정기간 자료와 전환기간(2023년 10월~2025년 12월) 자료", "art": "spot-report"},
+    "branches": [
+     {
+      "title": "제도 안내",
+      "items": [
+       {"id": "info-scope", "title": "대상 제품의 수입 여부 확인", "text": "수입자가 차례로 확인할 사항"},
+       {"id": "info-values", "title": "신고서의 실제값과 기본값", "text": "실제값과 기본값의 신고 절차 비교"},
+       {"id": "info-certificates", "title": "CBAM 인증서의 운용 방식", "text": "구매, 제출, 환매, 말소의 순서"}
+      ]
+     },
+     {
+      "title": "의견수렴 결과 요약",
+      "items": [
+       {"id": "report-methodology", "title": "산정 방법", "tag": "(EU) 2025/2547"},
+       {"id": "report-carbon-price", "title": "제3국에서 지불한 탄소가격", "tag": "(EU) 2026/2498"},
+       {"id": "report-free-allocation", "title": "무상할당 조정", "tag": "(EU) 2025/2620"}
+      ]
+     },
+     {
+      "title": "전환기간 자료",
+      "items": [
+       {"id": "guide-importers", "title": "수입자를 위한 이행 가이던스", "text": "전환기간의 보고 의무"},
+       {"id": "paper-ldc", "title": "개발도상국·최빈개도국 안내", "text": "EU의 기술 지원과 녹색 전환 지원"}
+      ]
+     },
+     {
+      "title": "전환기간 부문별 안내",
+      "items": [
+       {"title": "철강", "links": [{"id": "fact-steel", "text": "생산자용"}, {"id": "imp-steel", "text": "수입자용"}]},
+       {"title": "알루미늄", "links": [{"id": "fact-aluminium", "text": "생산자용"}, {"id": "imp-aluminium", "text": "수입자용"}]},
+       {"title": "시멘트", "links": [{"id": "fact-cement", "text": "생산자용"}, {"id": "imp-cement", "text": "수입자용"}]},
+       {"title": "비료", "links": [{"id": "fact-fertilisers", "text": "생산자용"}, {"id": "imp-fertilisers", "text": "수입자용"}]},
+       {"title": "수소", "links": [{"id": "fact-hydrogen", "text": "생산자용"}, {"id": "imp-hydrogen", "text": "수입자용"}]},
+       {"title": "전력", "links": [{"id": "fact-electricity", "text": "생산자용"}, {"id": "imp-electricity", "text": "수입자용"}]}
+      ]
+     }
+    ],
+    "note": "작은 글자의 규정은 의견수렴을 거쳐 제정된 이행규정입니다."
+   }
+  }
+ ]
+}

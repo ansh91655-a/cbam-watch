@@ -1,111 +1,139 @@
-// 조각 하나의 문단들을 그 꼴에 맞게 그린다: 문단, 작은 제목, 목록 항목, 표, 그림과 표의 제목, 각주, 그림 안의 이름표.
-// 꼴은 자료의 shapes에 문단마다 적혀 있다(없으면 모두 문단이다).
-// 표의 칸은 "th:표:줄:칸"이나 "td:표:줄:칸"이고, 칸 안에 든 목록 항목 같은 것은 뒤에 ":li1"처럼 붙는다.
-// 문단의 줄에는 번호를 붙인다(id가 "b-<조각>-<몇 번째>"다). 주소로 문단 하나를 바로 가리키고(#law-…​.<조각>.<몇 번째>), 그 문단을 인용할 때 쓴다.
+// 조각 하나(조, 부속서, 절)의 문단들을 그 꼴에 맞게 그린다: 항·호·목의 들여쓰기와 번호, 작은 제목, 표, 수식, 각주, 개정문의 새 글 상자.
+// 어느 문단이 어떤 줄이 되는지는 lines.js가, 글 한 줄의 첨자와 그림은 text.js가, 표는 table.js가 맡는다.
+// 문단에는 번호를 붙인다(id가 "b-<조각>-<몇 번째>"다). 주소로 문단 하나를 바로 가리키고(#law-….<조각>.<몇 번째>), 그 문단을 인용할 때 쓴다.
 import { h } from "../ui/dom.js";
 import { count } from "../ui/format.js";
-import { split } from "./engine.js";
+import { headingLevel, lines } from "./lines.js";
+import { table } from "./table.js";
+import { drawn, picture } from "./text.js";
 
-const CELL = /^t[hd]:/;
+const WIDE_TERM = 4;                       // 이보다 긴 번호(변수의 이름)는 넓은 번호 칸에 놓는다
+const DOES = { "대체": "change", "정정": "change", "개정": "change", "신설": "new", "추가": "new", "삭제": "gone" };
 
-function marked(text, needles) {
-  return needles.length ? split(text, needles).map(([piece, on]) => (on ? h("mark", { text: piece }) : piece)) : text;
-}
-
-function pair([en, ko], needles) {
-  return [
-    h("p", { class: "law-en", lang: "en" }, marked(en, needles)),
-    ko ? h("p", { class: "law-ko" }, marked(ko, needles)) : h("p", { class: "law-ko law-wait" }, h("span", { class: "pill", text: "번역 준비 중" })),
-  ];
-}
-
-// 꼴의 이름과 깊이: "li2" → ["li", "2"], "caption" → ["caption", null], "p" → [null, null]
-function named(shape) {
-  const hit = /^([a-z]+)(\d*)$/.exec(shape || "p");
-  if (!hit || hit[1] === "p") return [null, null];
-  return [hit[1], hit[1] === "li" && hit[2] ? hit[2] : null];
-}
-
-// where는 { id: 조각의 id, at: 조각 안에서의 차례(0부터), tool: 그 줄에 덧붙일 것을 만드는 함수 }다. 주지 않으면 번호 없는 줄이 된다(표와 그림 안의 줄).
-function row(block, needles, shape, where) {
-  const [name, depth] = named(shape);
-  const extra = where && where.tool ? where.tool(where.at) : null;
-  return h("div", { class: "law-row", id: where ? rowId(where.id, where.at) : null, "data-wait": block[1] ? null : "", "data-shape": name, "data-depth": depth },
-    [...pair(block, needles), extra]);
-}
-
-// 문단의 줄에 붙는 id. at은 0부터 센 차례이고, 주소와 id에는 1부터 센 번호를 쓴다.
+// 문단에 붙는 id. at은 0부터 센 차례이고, 주소와 id에는 1부터 센 번호를 쓴다.
 export function rowId(partId, at) {
   return `b-${partId}-${at + 1}`;
 }
 
-function table(blocks, shapes, needles) {
-  const cells = new Map();  // "줄:칸" → { head, items, cols, rows }
-  const lines = [];
-  let width = 0;
-  let spanned = false;
-  blocks.forEach((block, at) => {
-    const [kind, , line, column, inner, span] = shapes[at].split(":");
-    const key = `${line}:${column}`;
-    if (!cells.has(key)) {
-      const [cols, deep] = span ? span.slice(1).split("x").map(Number) : [1, 1];
-      cells.set(key, { head: kind === "th", items: [], cols, rows: deep });
-      spanned = spanned || Boolean(span);
-      width = Math.max(width, Number(column) + cols - 1);
-      if (!lines.includes(Number(line))) lines.push(Number(line));
-    }
-    const [name, depth] = named(inner);
-    cells.get(key).items.push(h("div", { class: "law-pair", "data-wait": block[1] ? null : "", "data-shape": name, "data-depth": depth }, pair(block, needles)));
-  });
-  const covered = new Set();  // 위나 왼쪽의 합쳐진 칸이 차지한 자리
-  const body = lines.map((line) => {
-    const made = [];
-    let last = 0;
-    for (let column = 1; column <= width; column += 1) if (cells.has(`${line}:${column}`)) last = column;
-    for (let column = 1; column <= width; column += 1) {
-      const key = `${line}:${column}`;
-      if (covered.has(key)) continue;
-      const cell = cells.get(key);
-      if (!cell) {
-        if (spanned || column < last) made.push(h("td", {}));
-        continue;
-      }
-      // 합쳐진 칸의 정보가 없는 표에서 칸이 모자란 줄은 마지막 칸을 표의 끝까지 늘린다
-      const cols = !spanned && column === last && last < width ? width - last + 1 : cell.cols;
-      for (let down = 0; down < cell.rows; down += 1) for (let across = 0; across < cols; across += 1) covered.add(`${line + down}:${column + across}`);
-      made.push(h(cell.head ? "th" : "td", { colspan: cols > 1 ? String(cols) : null, rowspan: cell.rows > 1 ? String(cell.rows) : null }, cell.items));
-    }
-    return h("tr", {}, made);
-  });
-  return h("div", { class: "law-table" }, h("table", {}, h("tbody", {}, body)));
+// 한 조각을 그리는 동안 함께 쓰는 것: 조각, 찾은 낱말, 그림이 든 곳
+class Drawing {
+  constructor(part, needles, folder) {
+    this.part = part;
+    this.needles = needles;
+    this.folder = folder;
+    this.waiting = part.blocks.length > 0 && part.blocks.every(([, ko]) => !ko);   // 실린 번역이 하나도 없는 조각
+  }
+
+  // 문단 at의 그림들: alone이면 혼자 한 줄인 것, 아니면 글 안에 든 것
+  pictures(at, side, alone) {
+    return ((this.part.pictures || {})[at] || []).filter((row) => Boolean(row[5]) === alone).map(([en, ko, ...rest]) => [side === "en" ? en : ko, ...rest.slice(0, 3)]);
+  }
+
+  // 문단 at의 글(한 말)의 자식들. from은 앞에서 떼어 낼 글자 수
+  words(at, side, from = 0) {
+    const [en, ko] = this.part.blocks[at];
+    const text = side === "en" ? en : ko;
+    const styles = ((this.part.styles || {})[at] || {})[en === ko ? "en" : side] || [];     // 두 말이 같은 글(변수의 이름)은 꼴도 같다
+    return drawn(text, { look: { styles, pictures: this.pictures(at, side, false) }, needles: this.needles, from, folder: this.folder, glossed: side === "ko" });
+  }
+
+  // 한 줄(한 말)의 자식들: 번호, 글, 뒤에 붙는 문장 부호
+  line(row, side) {
+    const lead = row.lead ? row.lead.length + 1 : 0;
+    const terms = (row.terms || []).flatMap((at, index) => [index ? " " : null, ...this.words(at, side)]);
+    const mark = terms.length || row.lead ? h("span", { class: "law-mark" }, [...terms, row.lead ? h("span", { text: row.lead }) : null]) : null;
+    const tails = (row.tails || []).flatMap((at) => this.words(at, side));
+    return [mark, mark ? " " : null, ...this.words(row.at, side, lead), ...tails];
+  }
+
+  // 원문과 국문의 짝. 두 말이 같은 줄(수, 기호, 이름)은 한 번만 적는다. end는 글의 끝에 덧붙일 것을 만드는 함수다(없어도 된다)
+  pair(row, end = () => null) {
+    const [en, ko] = this.part.blocks[row.at];
+    if (en === ko) return [h("p", { class: "law-one" }, [...this.line(row, "en"), end()])];
+    return [
+      h("p", { class: "law-en", lang: "en" }, [...this.line(row, "en"), end()]),
+      ko ? h("p", { class: "law-ko" }, [...this.line(row, "ko"), end()]) : (this.waiting ? null : h("p", { class: "law-ko law-wait" }, h("span", { class: "pill", text: "번역 준비 중" }))),
+    ];
+  }
 }
 
-function labels(blocks, needles) {
-  return h("details", { class: "law-figure", open: needles.length ? "" : null }, [
-    h("summary", {}, [h("span", { text: "그림 안의 글자" }), h("span", { class: "count", text: `${count(blocks.length)}개` })]),
-    ...blocks.map((block) => row(block, needles, "figure", null)),
+// 뒤의 문단에 합쳐 그린 문단(따로 적힌 번호, 문장 부호)의 자리. 주소가 그 문단을 가리켜도 찾아가게 한다
+const anchors = (drawing, ats) => (ats || []).map((at) => h("span", { class: "law-anchor", id: rowId(drawing.part.id, at) }));
+
+function boxed(line) {
+  if (!line.box) return {};
+  return { "data-box": [line.box.first ? "first" : "", line.box.last ? "last" : ""].join(" ").trim() || "mid" };
+}
+
+function style(line) {
+  const values = [line.depth ? `--in:${line.depth}` : "", line.box ? `--box:${line.box.depth}` : ""].filter(Boolean);
+  return values.join(";") || null;
+}
+
+// 혼자 한 줄인 수식의 그림. 원문과 국문의 두 칸에 걸쳐 가운데에 놓는다
+function equation(drawing, line, name, number) {
+  const images = drawing.pictures(line.at, "en", true).map(([, ...one]) => picture(one, drawing.folder, name, "law-eq"));
+  return h("div", { class: "law-equation" }, [h("div", { class: "law-eq-box" }, images), number]);
+}
+
+function numbered(drawing, line, tool) {
+  const [en, ko] = drawing.part.blocks[line.at];
+  const name = `${(ko || en).replace(/^\(|\)[;,.]?$/g, "")} (원문 이미지)`;
+  const number = h("p", { class: "law-eq-no" }, [h("span", { class: "law-en", lang: "en" }, drawing.line({ at: line.at, tails: line.tails }, "en")), ko ? h("span", { class: "law-ko" }, drawing.words(line.at, "ko")) : null]);
+  return h("div", { class: "law-row", id: rowId(drawing.part.id, line.at), "data-shape": "formula", style: style(line), ...boxed(line) },
+    [equation(drawing, line, name, number), ...anchors(drawing, line.tails), tool ? tool(line) : null]);
+}
+
+// 개정 지시의 끝에 붙는 것: 하는 일(대체, 신설 …)과, 고치는 조로 가는 링크
+function doing(what, link) {
+  if (!what && !link) return null;
+  return h("span", { class: "law-does", lang: "ko" }, [what ? h("span", { class: "pill", "data-does": DOES[what], text: what }) : null, link ? h("a", { href: link.href, text: link.text }) : null]);
+}
+
+function paragraph(drawing, line, tool, links) {
+  const level = headingLevel(line.shape);
+  const what = (drawing.part.does || {})[line.at];
+  const link = links ? links[line.at] : null;
+  const alone = drawing.pictures(line.at, "en", true).length > 0;
+  const wide = line.terms.length > 0 && line.terms.map((at) => drawing.part.blocks[at][0]).join(" ").length > WIDE_TERM;
+  return h("div", {
+    class: "law-row", id: rowId(drawing.part.id, line.at), style: style(line), ...boxed(line),
+    "data-shape": line.shape === "p" ? null : (level ? "h" : line.shape), "data-level": level || null, "data-mark": line.lead || line.terms.length ? (wide ? "wide" : "") : null, "data-top": line.top ? "" : null,
+    "data-wait": drawing.part.blocks[line.at][1] ? null : "",
+  }, [
+    alone ? equation(drawing, line, "원문의 수식 (이미지)", null) : null,
+    ...drawing.pair(line, () => doing(what, link)), ...anchors(drawing, [...line.terms, ...line.tails]), tool ? tool(line) : null,
   ]);
 }
 
-// 조각의 문단들을 그린 것. needles는 찾은 낱말(그 낱말에 표시를 한다), tool은 문단의 줄마다 덧붙일 것을 만드는 함수(차례를 받는다. 없어도 된다)
-export function rows(part, needles, tool = null) {
-  const shapes = part.shapes || [];
-  const made = [];
-  let at = 0;
-  while (at < part.blocks.length) {
-    const shape = shapes[at] || "p";
-    let end = at + 1;
-    if (CELL.test(shape)) {
-      const same = shape.split(":").slice(0, 2).join(":").replace(/^t[hd]/, "");  // 같은 표의 칸들을 한데 모은다
-      while (end < part.blocks.length && CELL.test(shapes[end] || "") && shapes[end].split(":").slice(0, 2).join(":").replace(/^t[hd]/, "") === same) end += 1;
-      made.push(table(part.blocks.slice(at, end), shapes.slice(at, end), needles));
-    } else if (shape === "figure") {
-      while (end < part.blocks.length && shapes[end] === "figure") end += 1;
-      made.push(labels(part.blocks.slice(at, end), needles));
-    } else {
-      made.push(row(part.blocks[at], needles, shape, { id: part.id, at, tool }));
-    }
-    at = end;
-  }
-  return made;
+function sheet(drawing, line) {
+  const node = table(drawing.part, line, (at, inner, terms) => {
+    const lead = (drawing.part.leads || [])[at] || "";
+    const row = { at, lead, terms, tails: [] };
+    const depth = /^li(\d)$/.exec(inner);
+    return h("div", { class: "law-pair", id: rowId(drawing.part.id, at), "data-shape": inner.replace(/\d$/, "") || null, "data-mark": lead || terms.length ? "" : null, style: depth ? `--in:${depth[1]}` : null,
+      "data-wait": drawing.part.blocks[at][1] ? null : "" }, [...anchors(drawing, terms), ...drawing.pair(row)]);
+  });
+  if (line.alone) node.classList.add("law-callout");
+  for (const [name, value] of Object.entries({ style: style(line), ...boxed(line) })) if (value) node.setAttribute(name, value);
+  return node;
+}
+
+function labels(drawing, line) {
+  const rows = [];
+  for (let at = line.from; at <= line.to; at += 1) rows.push(h("div", { class: "law-row", id: rowId(drawing.part.id, at), "data-shape": "figure" }, drawing.pair({ at })));
+  return h("details", { class: "law-figure", open: drawing.needles.length ? "" : null }, [
+    h("summary", {}, [h("span", { text: "그림 안의 글자" }), h("span", { class: "count", text: `${count(rows.length)}개` })]), ...rows]);
+}
+
+// 조각의 문단들을 그린 것. needles는 찾은 낱말(그 낱말에 표시를 한다), tool은 줄마다 덧붙일 것을 만드는 함수(줄을 받는다. 없어도 된다),
+// folder는 수식 그림이 든 곳, links는 { 문단: { href, text } }(개정 지시가 가리키는 조로 가는 링크)다
+export function rows(part, needles, { tool = null, folder = "", links = null } = {}) {
+  const drawing = new Drawing(part, needles, folder);
+  return lines(part).map((line) => {
+    if (line.type === "table") return sheet(drawing, line);
+    if (line.type === "labels") return labels(drawing, line);
+    if (line.type === "equation") return numbered(drawing, line, tool);
+    return paragraph(drawing, line, tool, links);
+  });
 }

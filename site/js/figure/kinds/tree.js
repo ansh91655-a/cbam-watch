@@ -2,13 +2,17 @@
 import { art } from "../../ui/art.js";
 import { h } from "../../ui/dom.js";
 
+// 꼬리표(tag)는 하나면 글로, 여럿이면 목록으로 적혀 있다
 const inside = (one) => [
   h("strong", { text: one.title }),
   one.text ? h("span", { class: "fig-text", text: one.text }) : null,
-  one.tag ? h("span", { class: "fig-tag", text: one.tag }) : null,
+  ...[one.tag || []].flat().map((text) => h("span", { class: "fig-tag", text })),
 ];
 
-const leaf = (one) => h("li", {}, h(one.href ? "a" : "div", { class: "fig-leaf", href: one.href || null }, inside(one)));
+// 칸 하나에 갈 곳이 여럿이면(links: 생산자용, 수입자용) 칸은 링크가 아니고, 안에 작은 링크들을 단다
+const links = (one) => (one.links ? h("span", { class: "fig-leaf-links" }, one.links.map((link) => h("a", { href: link.href, "aria-label": `${one.title} ${link.text}`, text: link.text }))) : null);
+
+const leaf = (one) => h("li", {}, h(one.href ? "a" : "div", { class: "fig-leaf", href: one.href || null }, [...inside(one), links(one)]));
 
 export function tree(figure) {
   const root = figure.root || {};

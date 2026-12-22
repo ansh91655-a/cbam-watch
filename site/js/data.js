@@ -48,6 +48,8 @@ export const calc = () => load("calc", { goods: [] });
 export const handbook = () => load("handbook", { chapters: [] }).then((body) => ({ chapters: [], terms: [], ...body }));
 // 규정 원문: 법령의 목록과 차례, 법령 하나의 본문과 번역, 전체 규정 검색에 쓰는 글(크므로 찾을 때만 읽는다)
 export const laws = () => load("laws/index", { acts: [] }).then((body) => body.acts || []);
+// 목록 화면에 보이는 문서의 구성: 갈래마다의 그림(tools/laws/maps.py)
+export const lawMaps = () => load("laws/maps", { maps: [] }).then((body) => body.maps || []);
 export const law = (id) => (/^[0-9A-Za-z-]+$/.test(String(id)) ? load(`laws/${id}`, null) : Promise.resolve(null));
 // 문서의 앞선 판과 견줘 달라진 문단(앞선 판을 받아 둔 문서만 있다). 없으면 null
 export const changes = (id) => (/^[0-9A-Za-z-]+$/.test(String(id)) ? load(`laws/changes/${id}`, null) : Promise.resolve(null));

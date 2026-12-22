@@ -36,32 +36,39 @@ def roman(text):
     return total
 
 
-def lines_of(text):
-    """글의 줄에서 머리 줄과 개정 표시를 빼고, 번호만 있는 줄을 다음 줄과 이어 돌려준다.
+def rows_of(text):
+    """글의 줄에서 머리 줄과 개정 표시를 빼고, 번호만 있는 줄을 다음 줄과 이어 [(줄, [받아 둔 글에서의 줄 번호])]로 돌려준다.
 
     번호만 있는 줄 다음이 조나 부속서, 장의 머리이거나 뺀 줄의 표시이면 잇지 않는다
     (부속서를 번호 줄에서 끊어 받아 두면 그 번호가 다음 부속서의 머리에 붙어 부속서가 갈리지 않았다). 뺀 줄의 표시는 그대로 돌려준다(parts가 읽는다).
+    머리 줄([주소] 등)은 글의 맨 앞에만 있다. 본문에도 대괄호로 시작하는 줄이 있으므로(수식의 단위, 뒤에 채울 자리의 알림) 본문이 시작된 뒤에는 빼지 않는다.
     """
-    found, lead = [], ""
-    for raw in str(text).splitlines():
+    found, lead, waiting, begun = [], "", [], False
+    for at, raw in enumerate(str(text).splitlines()):
         line = INLINE_MARK.sub(" ", raw).strip()
         if CUT.match(line):
-            found += [lead, line] if lead else [line]
-            lead = ""
+            found += [(lead, waiting), (line, [at])] if lead else [(line, [at])]
+            lead, waiting = "", []
             continue
-        if not line or META.match(line) or MARK_LINE.match(raw.strip()) or FILE_NAME.match(line):
+        if not line or (not begun and META.match(line)) or MARK_LINE.match(raw.strip()) or FILE_NAME.match(line):
             continue
+        begun = True
         if LEAD.match(line):
-            lead = f"{lead} {line}".strip()
+            lead, waiting = f"{lead} {line}".strip(), waiting + [at]
             continue
         if lead and (ARTICLE.match(line) or DIVISION.match(line) or ANNEX.match(line)):
-            found.append(lead)
-            lead = ""
-        found.append(f"{lead} {line}".strip())
-        lead = ""
+            found.append((lead, waiting))
+            lead, waiting = "", []
+        found.append((f"{lead} {line}".strip(), waiting + [at]))
+        lead, waiting = "", []
     if lead:
-        found.append(lead)
+        found.append((lead, waiting))
     return found
+
+
+def lines_of(text):
+    """rows_of의 줄만."""
+    return [line for line, _ in rows_of(text)]
 
 
 def _is_title(line, following):
@@ -72,15 +79,22 @@ def _is_title(line, following):
 
 
 def _new(kind, key, label):
-    return {"id": key, "kind": kind, "label": label, "title": "", "blocks": []}
+    return {"id": key, "kind": kind, "label": label, "title": "", "blocks": [], "at": []}
+
+
+def _put(part, line, at):
+    part["blocks"].append(line)
+    part["at"].append(at)
 
 
 def parts(text):
-    """글을 조각의 목록으로 나눈다. 조각은 {"id", "kind", "label", "title", "blocks"}다. 받아 둘 때 뒷부분을 뺀 부속서에는 "cut"(뺀 줄 수)이 붙는다.
+    """글을 조각의 목록으로 나눈다. 조각은 {"id", "kind", "label", "title", "blocks", "at"}다. 받아 둘 때 뒷부분을 뺀 부속서에는 "cut"(뺀 줄 수)이 붙는다.
+    at은 문단마다 그 글이 받아 둔 글의 몇 번째 줄에서 왔는지다([번호 줄, 글 줄]). 문단의 단계와 표를 찾는 데 쓴다(tools.laws.outline).
 
     kind: front(제목과 근거), recitals(전문), division(장·절 제목), article(조), closing(맺음), annex(부속서), notes(각주)
     """
-    lines = lines_of(text)
+    rows = rows_of(text)
+    lines = [line for line, _ in rows]
     found = [_new("front", "front", "")]
     notes = _new("notes", "notes", "")
     in_annex, divisions, seen = False, 0, set()
@@ -116,9 +130,9 @@ def parts(text):
             part = _new("recitals", "recitals", "Whereas")
         elif DONE.match(line):
             part = _new("closing", "closing", "")
-            part["blocks"].append(line)
+            _put(part, line, rows[index][1])
         if part is None:
-            found[-1]["blocks"].append(line)
+            _put(found[-1], line, rows[index][1])
             index += 1
             continue
         if part["kind"] in ("article", "annex", "division") and _is_title(following, lines[index + 2:index + 3] or part["kind"] == "division"):
@@ -129,13 +143,15 @@ def parts(text):
     # 각주: 맺음에 섞인 것과 글의 맨 끝에 이어진 것을 한 조각으로 모은다
     for part in found:
         if part["kind"] == "closing":
-            notes["blocks"] += [block for block in part["blocks"] if NOTE.match(block)]
-            part["blocks"] = [block for block in part["blocks"] if not NOTE.match(block)]
+            pairs, part["blocks"], part["at"] = list(zip(part["blocks"], part["at"])), [], []
+            for block, at in pairs:
+                _put(notes if NOTE.match(block) else part, block, at)
     tail = []
     last = found[-1]
     while last["kind"] in ("annex", "article") and last["blocks"] and NOTE.match(last["blocks"][-1]):
-        tail.insert(0, last["blocks"].pop())
-    notes["blocks"] += tail
+        tail.insert(0, (last["blocks"].pop(), last["at"].pop()))
+    for block, at in tail:
+        _put(notes, block, at)
     if notes["blocks"]:
         found.append(notes)
     return [part for part in found if part["blocks"] or part["title"] or part["kind"] == "division"]
