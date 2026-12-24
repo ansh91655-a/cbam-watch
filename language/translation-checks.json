@@ -120,6 +120,16 @@
    "caught": 18,
    "discarded": 0,
    "held": 0
+  },
+  {
+   "day": "2026-12-24",
+   "batches": 4,
+   "checked": 376,
+   "dropped": 0,
+   "canaries": 20,
+   "caught": 20,
+   "discarded": 0,
+   "held": 0
   }
  ],
  "disputed": [],
@@ -286,6 +296,26 @@
   "38b861f34ae4",
   "d36a242eea52",
   "e48a6820352f",
-  "f8192d508755"
+  "f8192d508755",
+  "158a624b0986",
+  "2342ebf0040d",
+  "2c54416164a4",
+  "6971b4523ece",
+  "3e7e3c46b8fc",
+  "4e1e646e9d09",
+  "daeee36196f6",
+  "fa48ac8f3749",
+  "0fbe4b6ab0cb",
+  "153d72790d86",
+  "1c0464272a71",
+  "4ff6cd8097a3",
+  "83d2bd11d990",
+  "a94435b00cf0",
+  "27156fd3b8ae",
+  "2eb2a5a8abc7",
+  "616df43802bd",
+  "6abb2d132d45",
+  "94a09a02397f",
+  "c896babffb40"
  ]
 }
