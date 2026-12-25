@@ -18,12 +18,12 @@
 .quote li.own-mark { padding-left: 4px; }
 .quote li.own-mark::before { display: none; }
 
-.quote-table.table-wrap { border-radius: 12px; background: var(--surface); box-shadow: none; }
 .quote-table table { font-size: var(--fs-s); }
 .quote-table th, .quote-table td { padding: 10px 14px; line-height: 1.5; overflow-wrap: break-word; }
 .quote-table td > a { overflow-wrap: anywhere; }
 .quote-table th { white-space: normal; }
 .quote-table th small { font-weight: 400; }
+.quote-table > table > thead th { vertical-align: top; }   /* 국문 이름끼리 같은 높이에서 시작하게 */
 .quote-table tr:last-child td { border-bottom: 0; }
 .quote-table .quote-key { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .quote-table .quote-key small { font-weight: 400; }
@@ -33,11 +33,11 @@
 
 @media (max-width: 640px) {
   .quote-table.table-stack { border: 0; background: none; }
-  .quote-table.table-stack tr { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 14px; margin-bottom: 8px; border-radius: 12px; background: var(--surface); box-shadow: none; }
+  .quote-table.table-stack tr { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 14px; margin-bottom: 8px; box-shadow: none; }
   .quote-table.table-stack tr:last-child { margin-bottom: 0; }
   .quote-table.table-stack td { padding: 0; overflow-wrap: anywhere; }
   .quote-matrix table { min-width: 560px; }
-  .quote-matrix .quote-key { position: sticky; left: 0; z-index: 1; width: 150px; background: var(--surface); box-shadow: 1px 0 0 var(--line-2); }
+  .quote-matrix .quote-key { position: sticky; left: 0; z-index: 1; width: 150px; background: linear-gradient(var(--pane-2) 0 0), var(--surface-2); box-shadow: 1px 0 0 var(--line-2); }   /* 밀려 온 칸이 비치지 않게 표의 바탕을 불투명하게 깐다 */
 }
 
 /* 소식 카드 안: 펼친 칸이므로 한 단계 작게 */

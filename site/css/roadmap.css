@@ -95,7 +95,7 @@ html[data-theme="midnight"] .rm-row .pill[data-tone="due"] { color: var(--accent
   .rm-remind.field select { flex: 1; max-width: 240px; }
   .rm-ways { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .rm-ways dd + dt { margin-top: 12px; }
-  .rm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .rm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rm-stats .stat { padding: 16px 18px 18px; }
   .rm-stats .stat-hero { grid-column: 1 / -1; }
   .rm-stats .stat:not(.stat-hero) .stat-value { font-size: min(1.45rem, calc((50vw - 66px) / 6)); }   /* 가장 긴 날짜('10월 31일(일)', 글자 크기의 여섯 배)가 반쪽 칸의 한 줄에 드는 크기 */

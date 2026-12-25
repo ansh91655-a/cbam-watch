@@ -1,14 +1,15 @@
 /* 화면마다 따로 쓰는 작은 것: 가격의 수치, 화면으로 가는 칸, 글 위주의 화면, 디자인의 색 변형 고르기 */
 
 /* 수치(가격 화면) */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-.stat { display: grid; align-content: start; gap: 3px; padding: 22px 26px 24px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+/* 한 판에 잇고 가는 선으로 나눈다(부문별 정보의 사실 칸 .sector-facts와 같은 꼴). 첫 칸은 표의 머리줄과 같은 색 */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); overflow: hidden; }
+.stat { display: grid; align-content: start; gap: 3px; padding: 22px 26px 24px; box-shadow: -1px 0 0 var(--line), 0 -1px 0 var(--line); }
 .stat-label { font-size: var(--fs-s); font-weight: 600; color: var(--ink-3); }
 .stat-value { font-size: 2rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
 .stat-value small { margin-left: 5px; font-size: 1rem; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
 .stat-note { font-size: var(--fs-s); color: var(--ink-3); }
-.stat-hero { border: 0; background: var(--feat-bg); color: var(--on-feat); box-shadow: var(--shadow-2); }
-.stat-hero .stat-label, .stat-hero .stat-note, .stat-hero .stat-value small { color: var(--on-feat-2); }
+.stat-hero { background: var(--table-head); color: var(--table-head-ink); }
+.stat-hero .stat-label, .stat-hero .stat-note, .stat-hero .stat-value small { color: color-mix(in srgb, var(--table-head-ink) 80%, transparent); }
 .stat-hero .stat-value { font-size: 3.4rem; line-height: 1.05; color: var(--accent); }
 
 /* 화면으로 가는 칸(없는 주소의 안내, 인증서 가격의 쓰는 법): 누르면 그 화면으로 간다. */

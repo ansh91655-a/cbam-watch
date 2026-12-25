@@ -1,0 +1,63 @@
+/* 표: 사이트의 모든 표(js/ui/dom.js의 table)가 함께 쓰는 꼴. 색과 틀의 값은 tokens.css의 --table-* 다섯 개이고, 그것만 고치면 모든 표가 함께 바뀐다(규정 원문 안의 표 .law-table은 원문의 모양을 따로 따른다).
+   화면마다의 열 너비와 좁은 화면에서 쌓는 자리는 그 화면의 꾸밈 파일에 있다. 칸의 내용에 맞춘 것(막대, 오르내림)은 js/ui/cells.js가 만든다. */
+
+/* 자리를 잡아 둔다: 칸 안의 '화면 낭독기에만 읽히는 글'(.sr)이 옆으로 밀린 칸과 함께 가려지고, 문서의 너비를 늘리지 않는다 */
+.table-wrap { position: relative; overflow-x: auto; border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); }
+/* 옆으로 밀어야 다 보이는 표: 가려진 칸이 남아 있는 동안 오른쪽 끝을 흐리게 해 더 있음을 알린다(ui/dom.js가 data-more를 단다) */
+.table-wrap[data-more] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 13px 18px; line-height: 1.6; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-2); }
+tbody tr:last-child > * { border-bottom: 0; }
+th { font-size: 0.84rem; font-weight: 700; line-height: 1.45; white-space: nowrap; }
+.table-wrap > table > thead th { padding-block: 11px; border-bottom: var(--table-head-line); background: var(--table-head); color: var(--table-head-ink); vertical-align: bottom; }
+.table-wrap > table > thead th small { color: inherit; }   /* 병기한 원문 이름(소식의 표)도 머리줄의 글자색으로 */
+/* 줄의 이름(첫 칸)은 또렷하게, 나머지 글은 한 단계 옅게, 수는 다시 또렷하게 */
+tbody th { font-size: inherit; font-weight: 600; line-height: 1.6; color: var(--ink); }
+.table-wrap tbody td { color: var(--ink-2); }
+.table-wrap tbody td:first-child { font-weight: 600; color: var(--ink); }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.table-wrap tbody td.num { color: var(--ink); }
+td .count { display: block; font-weight: 400; }
+/* 가리킨 줄: 줄이 가진 바탕(지금 적용되는 줄, 합계)을 지우지 않게 그 위에 옅게 얹는다 */
+@media (hover: hover) and (min-width: 641px) { .table-wrap > table > tbody > tr:hover > * { background-image: linear-gradient(color-mix(in srgb, var(--brand-bright) 5%, transparent) 0 0); } }
+/* 지금 적용되는 줄(가격표의 최근 분기) */
+.row-now > * { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+
+/* ── 칸의 내용에 맞춘 것 ── */
+/* 짧은 값만 든 표는 화면 너비를 다 쓰지 않는다(줄의 이름과 값이 멀리 떨어지지 않게). 날짜처럼 짧은 글만 든 열은 줄을 바꾸지 않는다 */
+@media (min-width: 641px) {
+  .table-wrap[data-fit] { width: fit-content; min-width: min(100%, 460px); }
+  .table-wrap[data-fit] th, .table-wrap[data-fit] td { padding-right: 34px; }
+  .cell-line { white-space: nowrap; }
+}
+/* 비율: 값과 막대. 줄의 이름(연도)은 줄을 바꾸지 않고, 남는 너비를 막대가 쓴다 */
+.table-wrap[data-share] tbody th { white-space: nowrap; }
+.cell-share { width: 62%; }
+.cell-share b { display: inline-block; width: 4.2em; font-weight: 700; color: var(--ink); }
+.cell-bar { display: inline-block; vertical-align: middle; width: calc(100% - 4.6em); height: 8px; border-radius: 2px; background: linear-gradient(var(--chart-line), var(--chart-line)) 0 0 / calc(var(--share) * 100%) 100% no-repeat, color-mix(in srgb, var(--brand) 8%, transparent); }
+/* 오르내림: 색과 세모로 함께 알린다 */
+.cell-delta { font-weight: 600; }
+.cell-delta::before { margin-right: 5px; font-size: 0.7em; vertical-align: 0.1em; }
+.cell-delta[data-dir="up"] { color: var(--bad); }
+.cell-delta[data-dir="up"]::before { content: "▲" / ""; }
+.cell-delta[data-dir="down"] { color: var(--link); }
+.cell-delta[data-dir="down"]::before { content: "▼" / ""; }
+
+/* ── 좁은 화면 ── */
+@media (max-width: 640px) {
+  th, td { padding: 10px; }
+  .table-wrap:not(.table-stack) td:first-child > span:first-child { white-space: nowrap; }
+  .cell-share { width: auto; }
+  /* 긴 표(용어집, 출처)는 줄마다 한 칸으로 쌓는다. 칸 앞의 이름은 ui/stack.js가 적어 둔 data-label이다. */
+  .table-stack { border: 0; border-radius: 0; background: none; overflow: visible; }
+  .table-stack table, .table-stack tbody { display: block; }
+  .table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table-stack tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; padding: 16px 18px; margin-bottom: 10px; border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); }
+  .table-stack td, .table-stack td.num, .table-stack tbody th { display: block; padding: 0; border: 0; background: none; text-align: left; white-space: normal; }
+  .table-stack td:empty { display: none; }
+  .table-stack td::before { content: attr(data-label); display: block; font-size: 0.74rem; font-weight: 700; color: var(--ink-3); }
+  .table-stack td:first-child, .table-stack tbody th { grid-column: 1 / -1; font-size: 1.02rem; font-weight: 700; }
+  .table-stack td:first-child::before { display: none; }
+  .table-stack .row-now { background: color-mix(in srgb, var(--accent) 13%, var(--surface)); }
+  .stack-wide-last td:last-child { grid-column: 1 / -1; }
+}

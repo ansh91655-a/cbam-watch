@@ -3,6 +3,7 @@
 import { figureNode } from "../../figure/figure.js";
 import { formulaLine } from "../../figure/kinds/equation.js";
 import { lawHref } from "../../laws/refs.js";
+import { cell, columns, fits, rowName } from "../../ui/cells.js";
 import { h, safeLink, table } from "../../ui/dom.js";
 import { keepWhole } from "../../ui/format.js";
 import { gloss } from "../../ui/gloss.js";
@@ -25,7 +26,11 @@ const LONG_CELL = 22;   // 칸의 글이 이보다 길면 긴 글로 본다
 // 칸이 셋 이상이고 긴 글이 든 표는 좁은 화면에서 줄마다 한 칸으로 쌓는다(칸이 좁아져 낱말이 글자마다 꺾이지 않게). 짧은 값의 표는 그대로 둔다.
 function sheet(one, name) {
   if (!one) return null;
-  const node = table(one.head, one.rows.map((cells) => h("tr", {}, cells.map((cell, at) => (at === 0 ? h("th", { scope: "row", text: keepWhole(cell) }) : h("td", { text: keepWhole(cell) }))))), `${name} 표`);
+  const kinds = columns(one.head, one.rows);
+  const node = table(one.head.map((text, at) => (kinds[at] === "num" ? { text, num: true } : text)),
+    one.rows.map((cells) => h("tr", {}, cells.map((text, at) => (at === 0 ? rowName(text) : cell(text, kinds[at]))))), `${name} 표`);
+  if (fits(one.head, one.rows)) node.dataset.fit = "";
+  if (kinds.includes("share")) node.dataset.share = "";
   const crowded = one.head.length >= 3 && one.rows.some((cells) => cells.slice(1).some((cell) => String(cell).length > LONG_CELL));
   return crowded ? stackable(node) : node;
 }

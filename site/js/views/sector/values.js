@@ -41,10 +41,10 @@ function detail(book, good, row, spans) {
     ]),
     h("div", { class: "sv-block" }, [
       h("p", { class: "sv-label", text: "CBAM 벤치마크" }),
-      table(head, routes.map((one) => h("tr", {}, [
+      stackable(table(head, routes.map((one) => h("tr", {}, [
         h("th", { scope: "row" }, [h("span", { text: one.route ? `(${one.route}) ${one.name}` : "생산경로 구분 없음" }), one.used && routes.length > 1 ? pill("기본값 신고 적용값", "ok") : null]),
         ...cells(one.b), ...cells(one.a),
-      ])), `${spaced(good.code)}의 CBAM 벤치마크`),
+      ])), `${spaced(good.code)}의 CBAM 벤치마크`)),
       used > 1 ? h("p", { class: "count", text: "기본값으로 신고할 때는 표시된 두 생산경로의 B열 값 중 큰 값을 적용합니다." }) : null,
     ]),
     h("p", { class: "sv-links" }, [

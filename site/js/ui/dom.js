@@ -56,7 +56,7 @@ export function focusWhenScrollable(node) {
   const set = () => {
     const wide = node.scrollWidth > node.clientWidth + 1;
     if (wide) node.tabIndex = 0; else node.removeAttribute("tabindex");
-    // 오른쪽에 아직 가려진 칸이 있으면 표시를 달아, 표의 오른쪽 끝이 흐려지게 한다(components.css의 [data-more])
+    // 오른쪽에 아직 가려진 칸이 있으면 표시를 달아, 표의 오른쪽 끝이 흐려지게 한다(table.css의 [data-more])
     node.toggleAttribute("data-more", wide && node.scrollLeft + node.clientWidth < node.scrollWidth - 1);
   };
   node.tabIndex = 0;  // 너비를 재기 전에는 넘친다고 본다(잰 뒤에 바로잡는다)

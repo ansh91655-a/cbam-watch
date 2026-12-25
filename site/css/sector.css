@@ -8,7 +8,7 @@
 .sector-pick a[aria-current="page"] { border-color: var(--brand); background: var(--brand); color: var(--on-brand); font-weight: 700; }
 .sector-pick a[aria-current="page"] .chipicon { background: color-mix(in srgb, var(--on-brand) 16%, transparent); color: var(--on-brand); }
 
-.sector-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin: 0; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); overflow: hidden; }
+.sector-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin: 0; border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); overflow: hidden; }
 .sector-facts > div { display: grid; gap: 4px; align-content: start; padding: 16px 20px; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); margin: 0 -1px -1px 0; }
 .sector-facts dt { font-size: var(--fs-s); color: var(--ink-3); font-weight: 600; }
 .sector-facts dd { margin: 0; font-size: var(--fs-l); font-weight: 750; letter-spacing: -0.015em; line-height: 1.35; }
@@ -84,12 +84,12 @@ html[data-theme="midnight"] .sector-remark { background: var(--surface-2); color
 /* 바깥 표의 칸만 고른다(펼친 줄 안에도 표가 있다). 좁은 화면에서는 줄마다 카드로 쌓이므로 넓은 화면에서만 건다 */
 @media (min-width: 641px) {
   .sv-table > table > tbody > tr > td { vertical-align: middle; padding-inline: 12px; }
-  .sv .sv-table > table > thead > tr > th { padding-inline: 12px; white-space: normal; line-height: 1.35; vertical-align: bottom; }   /* 위의 '줄을 바꾸지 않는다'는 규칙보다 앞선다 */
-  .sv .sv-table > table > thead > tr > th.num { min-width: 7.6em; }
-  .sv .sv-table > table > thead > tr > th:nth-last-child(2) { min-width: 11em; }
+  .sv .sv-table > table > thead > tr > th { padding-inline: 12px; white-space: normal; overflow-wrap: normal; font-size: 0.8rem; line-height: 1.35; vertical-align: bottom; }   /* 위의 '줄을 바꾸지 않는다'는 규칙보다 앞선다 */
+  .sv .sv-table > table > thead > tr > th.num { min-width: 5.2rem; }
+  .sv .sv-table > table > thead > tr > th:nth-last-child(2) { min-width: 8.2rem; }
   .sv .sv-table > table > tbody > tr > td:nth-child(n+3):not(.num) { white-space: normal; }
   .sv-table > table > tbody > tr > td:first-child, .sv-table > table > thead > tr > th:first-child { padding-left: 18px; }
-  .sv-table > table > tbody > tr > td:nth-child(2) { min-width: 200px; }
+  .sv-table > table > tbody > tr > td:nth-child(2) { min-width: 168px; }
   .sv-table > table > thead > tr > th:last-child { width: 1%; color: transparent; user-select: none; }   /* 펼치는 단추의 칸: 이름은 화면 낭독기에만 읽힌다 */
 }
 .sv-table > table > tbody > tr > td:nth-child(2) .pill { margin-left: 8px; }
@@ -102,7 +102,7 @@ html[data-theme="midnight"] .sector-remark { background: var(--surface-2); color
 .sv-more:hover { border-color: var(--brand-bright); color: var(--brand-bright); }
 .sv-more .icon { transform: rotate(90deg); transition: transform 0.15s; }
 .sv-more[aria-expanded="true"] .icon { transform: rotate(-90deg); }
-.sv-extra > td { padding: 0; background: color-mix(in srgb, var(--brand-bright) 4%, transparent); }
+.sv-table > table > tbody > .sv-extra > td { padding: 0; font-weight: 400; background: color-mix(in srgb, var(--brand-bright) 4%, transparent); }
 /* 펼친 줄의 내용은 표의 너비를 넓히지 않는다(안쪽 표가 넓으면 그 안에서 옆으로 민다) */
 .sv-detail { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 16px 28px; box-sizing: border-box; width: 0; min-width: 100%; padding: 18px 20px 20px; }
 .sv-block { display: grid; gap: 8px; align-content: start; min-width: 0; }
@@ -113,10 +113,14 @@ html[data-theme="midnight"] .sector-remark { background: var(--surface-2); color
 .sv-marked > div { display: grid; gap: 2px; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--pane-2); }
 .sv-marked dt { font-size: 0.78rem; color: var(--ink-3); font-weight: 600; }
 .sv-marked dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }
-.sv-detail .table-wrap { box-shadow: none; background: var(--pane-2); }
 .sv-detail th[scope="row"] { background: none; font-size: var(--fs-s); color: var(--ink); white-space: normal; }
 .sv-detail tbody tr:last-child th { border-bottom: 0; }
-.sv-detail th[scope="row"] .pill { margin-left: 8px; }
+/* 안쪽 표의 머리줄은 '기본 / 벤치마크(B열) / 연도'로 줄을 나눠 다섯 칸이 한눈에 들어오게 한다 */
+@media (min-width: 641px) {
+  .sv .sv-detail .table-wrap > table > thead > tr > th { min-width: 112px; padding-inline: 10px; font-size: 0.78rem; white-space: normal; line-height: 1.4; }
+  .sv .sv-detail .table-wrap > table > tbody > tr > * { padding-inline: 10px; }
+}
+.sv-detail th[scope="row"] .pill { display: block; width: fit-content; margin: 4px 0 0; }
 .sv > .fig { max-width: none; }
 .sv-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
 .sv-pager { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -142,7 +146,6 @@ html[data-theme="midnight"] .sector-remark { background: var(--surface-2); color
 .route .fig { max-width: none; }
 .route-lead { max-width: 92ch; line-height: 1.75; }
 .route h3 { margin-top: 6px; font-size: 1.05rem; }
-.route .table-wrap { box-shadow: none; }
 .route tbody th { min-width: 8em; background: none; font-size: inherit; font-weight: 700; color: var(--ink); text-align: left; white-space: normal; }
 .route td[data-col="cn"] { min-width: 8.5em; font-variant-numeric: tabular-nums; }
 .route td[data-col="route"], .route td[data-col="from"] { min-width: 9em; }

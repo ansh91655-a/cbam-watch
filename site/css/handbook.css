@@ -48,9 +48,9 @@ ol.hb-list { list-style: decimal; }
 .hb-formula-parts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 0; font-size: var(--fs-s); color: var(--ink-2); }
 .hb-formula-parts dt { font-weight: 700; }
 .hb-formula-parts dd { margin: 0; }
-.hb-main .table-wrap { max-width: 86ch; box-shadow: none; }
+.hb-main .table-wrap { max-width: 86ch; }
 /* 줄의 머리 칸은 표 머리처럼 칠하지 않고 굵게만 한다(줄을 바꿔도 된다) */
-.hb-main tbody th { min-width: 5.4em; background: none; font-size: inherit; font-weight: 600; color: var(--ink); white-space: normal; }
+.hb-main tbody th { min-width: 6.4em; background: none; font-size: inherit; font-weight: 600; color: var(--ink); white-space: normal; }
 .hb-main tbody tr:last-child th { border-bottom: 0; }
 @media (max-width: 560px) { .hb-main th, .hb-main td { padding: 10px 12px; } }
 /* 좁은 화면에서 줄마다 쌓는 표(칸이 셋 이상이고 글이 긴 표. views/handbook/section.js가 고른다): 줄의 머리 칸이 이름이 되고, 나머지 칸은 열의 이름을 달고 한 줄씩 차지한다 */
@@ -59,6 +59,10 @@ ol.hb-list { list-style: decimal; }
   .hb-main .table-stack tr:last-child { margin-bottom: 0; }
   .hb-main .table-stack tbody th, .hb-main .table-stack td { display: block; min-width: 0; padding: 0; border: 0; }
   .hb-main .table-stack tbody th { font-size: 1.02rem; font-weight: 700; }
+  /* 짧은 값의 표: 머리줄은 줄을 바꾸고, 수는 가운데에서 갈라지지 않게 */
+  .hb-main .table-wrap:not(.table-stack) { overflow-wrap: break-word; }
+  .hb-main .table-wrap:not(.table-stack) thead th { font-size: 0.8rem; white-space: normal; }
+  .hb-main .table-wrap:not(.table-stack) :is(th, td) { padding-inline: 9px; }
 }
 /* 곁들이는 것: 용어 풀이, 알아 둘 점, 근거 조문, 관련 화면 */
 .hb-aside { display: grid; gap: 14px; align-content: start; padding-top: 16px; border-top: 1px solid var(--line-2); }
