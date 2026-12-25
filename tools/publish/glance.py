@@ -9,7 +9,8 @@
  - heads  분석 글의 문단마다의 요지. 문단 글의 열쇠(key_of) → 요지 한 구
 
 문단이나 규제가 바뀌면 짧은 글이 틀린 말이 될 수 있다. 그래서 요지는 문단의 글자에서 만든 열쇠에 붙이고(문단을 고치면 요지가 저절로 떨어진다),
-핵심 수치는 규제의 글에서 더는 찾을 수 없으면 싣지 않는다. 규제의 단계가 적을 때(stage)와 달라졌으면 '채택 전'처럼 단계에 매인 말이 든 것도 싣지 않는다. 떨어진 것이 있어도 화면은 문단을 그대로 보여 주므로 사이트 만들기는 멈추지 않는다.
+핵심 수치는 규제의 글에서 더는 찾을 수 없으면 싣지 않는다. 규제의 단계가 적을 때(stage)와 달라졌으면 '채택 전'처럼 단계에 매인 말이 든 것도 싣지 않는다.
+규제가 바뀐 뒤에도 그대로인 글은 상태 점검(tools/run/rules_health.py)이 적은 날(asOf)과 규제를 고친 날(changedOn)을 견주어 알린다. 다시 보고 고칠 것이 없으면 같은 글을 put으로 다시 넣는다. 떨어진 것이 있어도 화면은 문단을 그대로 보여 주므로 사이트 만들기는 멈추지 않는다.
 
 쓰는 법:
   python -m tools.publish.glance                       전체 검사(문제가 있으면 1로 끝난다)
@@ -24,7 +25,7 @@ import re
 import sys
 
 from tools.check import fact_check, term_check, ui_words
-from tools.common.jsonio import read_json, write_json
+from tools.common.jsonio import read_json, today, write_json
 
 SOURCE = "data/glance.json"
 RULES = "data/regulations.json"
@@ -147,6 +148,11 @@ def book_figures():
     return {f"{chapter['id']}.{section['id']}" for chapter in read_json("data/handbook.json", {}).get("chapters", []) for section in chapter.get("sections", []) if section.get("figure")}
 
 
+def behind(rules, book):
+    """글을 적은 뒤에 규제가 바뀐 것: [(규제, 바뀐 날)]"""
+    return [(rule, rule["changedOn"]) for rule in rules if rule["id"] in book and str(rule.get("changedOn") or "") > str(book[rule["id"]].get("asOf") or "")]
+
+
 def spelled(rule, entry):
     """저장된 것(heads의 열쇠가 문단의 열쇠)을 자리로 적은 꼴로. 문단이 바뀌어 떨어진 요지는 빠진다."""
     kept = entry.get("heads") or {}
@@ -225,7 +231,7 @@ def main(argv):
     if args.do == "put" and not found:
         for name, entry in new.items():
             items = dict(spots(rules[name]))
-            body["rules"][name] = {"stage": rules[name]["stage"], **entry, "heads": {key_of(items[spot]["text"]): head for spot, head in entry["heads"].items()}}
+            body["rules"][name] = {**entry, "asOf": today(), "stage": rules[name]["stage"], "heads": {key_of(items[spot]["text"]): head for spot, head in entry["heads"].items()}}
         body["rules"] = {name: body["rules"][name] for name in rules if name in body["rules"]}
         write_json(SOURCE, body)
         print(f"넣음: {', '.join(new)}")

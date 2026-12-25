@@ -7,7 +7,7 @@ function reveal(nav, on) {
 }
 
 export function showPicked(root) {
-  for (const nav of root.querySelectorAll(".side-nav")) reveal(nav, nav.querySelector('[aria-current="true"]'));
+  for (const nav of root.querySelectorAll(".side-nav, .slide-chips, .tool-chips")) reveal(nav, nav.querySelector('[aria-current="true"]'));
   const menu = document.querySelector(".site-nav");
   if (menu) reveal(menu, menu.querySelector(':scope > [aria-current="page"]'));
 }
