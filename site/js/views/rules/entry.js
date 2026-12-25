@@ -2,10 +2,10 @@
 // 핵심 수치가 없는 규제에는 그 자리에 현재 상황을 적는다.
 import { stageOf } from "../../rules/stages.js";
 import { h } from "../../ui/dom.js";
-import { countdown, day, koreanDate, today } from "../../ui/format.js";
+import { day } from "../../ui/format.js";
 import { stepper } from "../../ui/stepper.js";
 import { factList } from "./glance.js";
-import { documentNumber, gistOf, lastDate, ruleName, stageMark } from "./parts.js";
+import { documentNumber, gistOf, lastDate, nextDay, ruleName, stageMark } from "./parts.js";
 
 const FACTS = 3;
 const SETTLED = new Set(["live", "ended"]);
@@ -14,7 +14,7 @@ function entry(rule) {
   const last = lastDate(rule);
   const facts = ((rule.glance || {}).facts || []).slice(0, FACTS);
   const going = !SETTLED.has(stageOf(rule)) && rule.path && rule.path.length;
-  const next = rule.nextDate && rule.nextDate >= today() ? h("p", { class: "entry-next" }, [h("b", { text: "다음 일정" }), h("time", { datetime: rule.nextDate, text: `${koreanDate(rule.nextDate)}, ${countdown(rule.nextDate)}` })]) : null;
+  const next = rule.nextDate ? h("p", { class: "entry-next" }, [h("b", { text: "다음 일정" }), nextDay(rule), rule.next ? h("span", { text: rule.next }) : null]) : null;
   return h("article", { class: "entry", "data-tone": rule.tone || "progress" }, [
     h("div", { class: "entry-name" }, [
       stageMark(rule),
@@ -25,7 +25,7 @@ function entry(rule) {
     ]),
     h("div", { class: "entry-body" }, [
       facts.length ? factList(facts) : h("p", { class: "rule-status", text: rule.status }),
-      going ? stepper(rule.path, rule.at, false) : null,
+      going ? stepper(rule.path, rule.at) : null,
       next,
     ]),
   ]);

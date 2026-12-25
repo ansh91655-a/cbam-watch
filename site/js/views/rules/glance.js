@@ -30,7 +30,7 @@ export function glancePanel(rule) {
     h("div", { class: "glance-top" }, [
       h("p", { class: "rule-top" }, [stageMark(rule), h("span", { class: "rule-kind", text: rule.kind })]),
       short.gist ? h("p", { class: "glance-gist", text: short.gist }) : null,
-      rule.path && rule.path.length ? stepper(rule.path, rule.at, false) : null,
+      rule.path && rule.path.length ? stepper(rule.path, rule.at) : null,
     ]),
     short.facts.length ? factList(short.facts) : null,
     affected(short.who),

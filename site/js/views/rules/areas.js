@@ -7,10 +7,14 @@ import { gistOf, ruleName } from "./parts.js";
 
 const ICONS = { base: "law", emissions: "emissions", verify: "verify", declare: "declare", cost: "price", fund: "sources", abroad: "abroad", dispute: "limits" };
 
-// [{ code, name, rules }]: 규정이 있는 업무만
+const OTHER = { code: "other", name: "그 밖의 규정" };
+
+// [{ code, name, rules }]: 규정이 있는 업무만. 업무가 적혀 있지 않은 규정(새로 더한 것)은 끝의 '그 밖의 규정'에 놓아 빠뜨리지 않는다
 export function byArea(rules, areas) {
-  const live = rules.filter((rule) => stageOf(rule) === "live" && rule.glance);
-  return areas.map((area) => ({ ...area, rules: live.filter((rule) => rule.glance.area === area.code) })).filter((area) => area.rules.length);
+  const live = rules.filter((rule) => stageOf(rule) === "live" );
+  const known = new Set(areas.map((area) => area.code));
+  const codeOf = (rule) => (known.has((rule.glance || {}).area) ? rule.glance.area : OTHER.code);
+  return [...areas, OTHER].map((area) => ({ ...area, rules: live.filter((rule) => codeOf(rule) === area.code) })).filter((area) => area.rules.length);
 }
 
 export function areaBlock(rules, areas) {

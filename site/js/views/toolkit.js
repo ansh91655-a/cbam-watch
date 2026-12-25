@@ -27,7 +27,7 @@ export async function render(main, arg) {
   const picked = list.find((shelf) => shelf.use.code === arg) || null;
   const head = band(picked ? `기업 활용 자료: ${picked.use.name}` : "기업 활용 자료", picked ? `${picked.use.about}입니다.` : LEAD, groupTabs("toolkit"), TOOLKIT);
   if (picked) {
-    fill(main, head, picker(list, picked), picked.use.code === "support" ? contactDesk(book.contacts) : null, h("div", { class: "stack-l tool-page" }, shelfPage(picked)));
+    fill(main, head, picker(list, picked), picked.use.code === "support" ? contactDesk(book.contacts) : null, h("h2", { class: "sr", text: picked.use.name }), h("div", { class: "stack-l tool-page" }, shelfPage(picked)));
     return picked.use.name;
   }
   fill(main, head,

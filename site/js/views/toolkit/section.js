@@ -20,7 +20,8 @@ const items = (rows) => rows.map((row) => row.item);
 function held(shelf, whole) {
   const year = Number(today().slice(0, 4));
   const all = items([...shelf.now, ...shelf.past]);
-  return (whole ? [year, year - 1] : [year]).map((one) => heldYear(all, one));
+  const found = [year, year - 1].map((one) => heldYear(all, one)).filter(Boolean);
+  return whole ? found : found.slice(0, 1);   // 전체 화면에는 가장 가까운 한 해만(새해 첫머리에는 지난해가 보인다)
 }
 
 // 전체 화면에서 그 묶음을 대신해 보여 줄 것

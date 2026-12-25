@@ -95,7 +95,7 @@ a.who-chip:hover { color: var(--link); text-decoration: underline; }
 .ps-more[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
 .ps-more > summary:hover .ps-name { color: var(--link); }
 .ps-more > .ps-text { padding-top: 4px; }
-@media (min-width: 720px) { .ps-list.numbered .ps-body { grid-template-columns: minmax(0, 1fr) auto; } .ps-list.numbered .who-chips { max-width: 260px; justify-content: flex-end; } }
+@media (min-width: 720px) { .ps-list.numbered .ps-body { grid-template-columns: minmax(0, 1fr) auto; } .ps-list.numbered .who-chips { align-self: start; align-items: center; min-height: 26px; max-width: 260px; justify-content: flex-end; } }
 .ps:focus { outline: none; }
 .ps[data-flash="true"] > .ps-body { border-radius: var(--radius); background: var(--accent-soft); box-shadow: 0 0 0 8px var(--accent-soft); }
 
@@ -110,12 +110,8 @@ a.who-chip:hover { color: var(--link); text-decoration: underline; }
 .ps-fold { padding: 20px 24px; }
 .ps-fold > summary { width: fit-content; color: var(--link); font-weight: 600; cursor: pointer; }
 .ps-fold[open] > summary { margin-bottom: 16px; }
-
-/* 규제 목록의 줄에 적는 글: 따르는 절차와 지금 서 있는 곳 */
-.rule-fine { display: grid; gap: 1px; line-height: 1.55; color: var(--ink-3); }
-.rule-fine b { font-weight: 600; color: var(--ink-2); }
-.rule-fine-now { display: flex; flex-wrap: wrap; gap: 0 6px; color: var(--ink); font-weight: 600; }
-.rule-fine-now em { font-style: normal; font-weight: 700; color: var(--brand); }
+/* 인쇄할 때는 접어 둔 단계의 글과 근거도 모두 찍는다 */
+@media print { :is(.ps-fold, .ps-more, .cite-fold)::details-content { content-visibility: visible; } }
 
 /* 입법 절차 화면 */
 .proc-sec { scroll-margin-top: 92px; }

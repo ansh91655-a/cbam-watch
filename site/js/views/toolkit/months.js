@@ -2,13 +2,15 @@
 import { byHeld, byMonth } from "../../toolkit/issues.js";
 import { toolName } from "../../toolkit/entry.js";
 import { h, safeLink } from "../../ui/dom.js";
-import { day } from "../../ui/format.js";
+import { day, koreanDate } from "../../ui/format.js";
 
 function issue(cell, newest) {
   if (!cell) return h("li", { class: "issue-none", "aria-hidden": "true" });
   const { month, number, item } = cell;
-  const link = safeLink(item.link, "", { "aria-label": `${item.name || item.title}(새 창)`, "data-new": newest ? "" : null }) || h("span", {});
-  link.append(h("b", { text: `${month}월` }), h("span", { text: newest ? "최신호" : `${number}호` }));
+  const seen = `${month}월 ${number}호`;
+  const about = [newest ? "최신호" : "", item.published ? `${day(item.published)} 게시` : ""].filter(Boolean).join(", ");
+  const link = safeLink(item.link, "", { "aria-label": `${[seen, about].filter(Boolean).join(", ")}(새 창)`, title: about || null, "data-new": newest ? "" : null }) || h("span", {});
+  link.append(h("b", { text: `${month}월` }), h("span", { text: `${number}호` }));
   return h("li", {}, link);
 }
 
@@ -16,7 +18,9 @@ function issue(cell, newest) {
 export function issueGrid(rows, few = 0) {
   const { years, others } = byMonth(rows);
   const newest = rows[0];
+  const last = years.length ? years[0].months.filter(Boolean).pop() : null;
   return h("div", { class: "issues" }, [
+    last && last.item === newest && newest.published ? h("p", { class: "issue-last" }, [h("b", { text: `최신호 ${last.number}호` }), h("span", { text: `${years[0].year}년 ${last.month}월분, ${koreanDate(newest.published)} 게시` })]) : null,
     ...(few ? years.slice(0, few) : years).map(({ year, months }) => h("div", { class: "issue-year" }, [
       h("h3", { text: `${year}년` }),
       h("ol", {}, months.map((cell) => issue(cell, Boolean(cell) && cell.item === newest))),

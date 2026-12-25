@@ -19,7 +19,8 @@
 .soon > li + li { border-top: 1px solid var(--line-2); }
 .soon > li[data-near] + li[data-near] { box-shadow: -1px 0 0 color-mix(in srgb, var(--on-feat) 16%, transparent), 0 -1px 0 color-mix(in srgb, var(--on-feat) 16%, transparent); border-color: transparent; }
 @media (min-width: 640px) { .soon { grid-template-columns: repeat(2, minmax(0, 1fr)); } .soon > li:nth-child(2) { border-top: 0; } .soon > li:nth-child(even) { border-left: 1px solid var(--line-2); } }
-@media (min-width: 1024px) { .soon { grid-template-columns: repeat(4, minmax(0, 1fr)); } .soon > li + li { border-top: 0; border-left: 1px solid var(--line-2); } .soon[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .soon { grid-template-columns: repeat(4, minmax(0, 1fr)); } .soon > li + li { border-top: 0; border-left: 1px solid var(--line-2); } .soon[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } .soon[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.soon[data-n="1"] { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 639px) { .soon > li { padding: 15px 18px 16px; } .soon-day b { font-size: 1.6rem; } }
 
 /* 진행 중인 규제: 규제마다 한 줄. 이름과 한 줄 풀이, 절차의 길, 현재 단계와 다음 날짜 */
@@ -59,7 +60,7 @@
 .area li .gist { font-size: 0.84rem; line-height: 1.55; }
 .area-doc { font-size: 0.78rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 @media (min-width: 640px) and (max-width: 1023px) { .area ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .area li + li { border-top: 0; } .area li:nth-child(n + 3) { border-top: 1px solid var(--line-2); } }
-@media (min-width: 1024px) { .areas { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); } .areas[data-n="4"] { --n: 4; } .areas[data-n="3"] { --n: 3; } .area + .area { border-left: 1px solid var(--line); } .area + .area h3 { box-shadow: -1px 0 0 color-mix(in srgb, var(--table-head-ink) 18%, transparent); } }
+@media (min-width: 1024px) { .areas { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); } .areas[data-n="4"] { --n: 4; } .areas[data-n="3"], .areas[data-n="6"] { --n: 3; } .areas:is([data-n="7"], [data-n="8"]) { --n: 4; } .area + .area { border-left: 1px solid var(--line); } .area + .area h3 { box-shadow: -1px 0 0 color-mix(in srgb, var(--table-head-ink) 18%, transparent); } }
 
 /* 분쟁과 종료된 건 */
 .closing { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); list-style: none; }

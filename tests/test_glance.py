@@ -26,7 +26,7 @@ ENTRY = {
 def stored(entry=ENTRY, rule=RULE, **more):
     """넣은 뒤의 꼴: 요지의 열쇠가 문단의 열쇠다"""
     items = dict(glance.spots(rule))
-    return {**entry, "stage": rule["stage"], "asOf": "2026-12-25", "heads": {glance.key_of(items[spot]["text"]): head for spot, head in entry["heads"].items()}, **more}
+    return {**entry, "stage": rule["stage"], "asOf": "2026-12-25", "basis": glance.basis_of(rule), "heads": {glance.key_of(items[spot]["text"]): head for spot, head in entry["heads"].items()}, **more}
 
 
 def row_of(rule):
@@ -51,6 +51,9 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(any("문장으로 끝맺음" in what for what in self.problems(gist="소량 수입자의 의무를 면제합니다")))
         self.assertTrue(any("자로 김" in what for what in self.problems(gist="가" * 60)))
         self.assertIn("비어 있음", self.problems(gist=""))
+
+    def test_the_gist_must_outlive_a_change_of_stage(self):
+        self.assertEqual(self.problems(gist="소량 수입자의 의무를 면제하는 개정안"), ["단계가 바뀌면 틀릴 말이 있음: 개정안"])
 
     def test_the_shape(self):
         self.assertTrue(any(what.startswith("area가") for what in self.problems(area="none")))
@@ -97,7 +100,11 @@ class AttachTest(unittest.TestCase):
 
 class HealthTest(unittest.TestCase):
     def test_words_left_behind_by_a_change_are_reported_after_three_days(self):
-        with mock.patch.object(rules_health.glance, "load", return_value={"r": stored(asOf="2026-12-10")}), mock.patch.object(rules_health.glance, "problems", return_value=[]):
+        old = {**RULE, "status": "2027년 1월 1일부터 판매합니다."}
+        self.assertEqual(glance.behind([RULE], {"r": stored()}), [])
+        self.assertEqual(glance.behind([RULE], {"r": stored(rule=old, asOf="2026-12-20")}), [(RULE, "2026-12-20")])   # 넣은 날에 다시 고친 것도 알아낸다
+        self.assertEqual(glance.behind([{**RULE, "changedOn": ""}], {"r": stored(rule=old)})[0][1], "2026-12-25")
+        with mock.patch.object(rules_health.glance, "load", return_value={"r": stored(rule=old, asOf="2026-12-10")}), mock.patch.object(rules_health.glance, "problems", return_value=[]):
             self.assertEqual(rules_health.glance_problems([RULE], "2026-12-22"), [])
             self.assertEqual(rules_health.glance_problems([RULE], "2026-12-23"), ["규제를 한눈에 보는 글 1건이 규제가 바뀐 뒤 3일 넘게 그대로임(가 규정)"])
         with mock.patch.object(rules_health.glance, "load", return_value={"r": stored()}), mock.patch.object(rules_health.glance, "problems", return_value=[("r content.1", "요지가 없음")]):
@@ -113,7 +120,7 @@ class PublishedTest(unittest.TestCase):
         for name, entry in book.items():
             with self.subTest(name):
                 self.assertIn(entry["area"], glance.AREAS)
-                self.assertTrue(entry["gist"] and entry["stage"] and entry["asOf"])
+                self.assertTrue(entry["gist"] and entry["stage"] and entry["asOf"] and entry["basis"])
                 self.assertTrue(glance.FACTS[0] <= len(entry["facts"]) <= glance.FACTS[1])
 
 

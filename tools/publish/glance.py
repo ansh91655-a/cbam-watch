@@ -1,7 +1,7 @@
 """규제를 한눈에 보이게 하는 짧은 글(data/glance.json)을 검사하고, 규제 자료에 붙인다.
 
 규제 하나의 자리(rules.<규제 id>)에 적는 것:
- - gist   무엇을 정하는 규제인지 한 줄(끝맺지 않은 구). 단계나 날짜가 바뀌어도 그대로인 말로 적는다
+ - gist   무엇을 정하는 규제인지 한 줄(끝맺지 않은 구). 단계나 날짜가 바뀌어도 그대로인 말로 적는다('제안', '개정안'처럼 단계에 매인 말은 검사가 막는다)
  - area   어느 업무의 규정인지(AREAS). 규제 화면의 '업무별 규정'이 이 값으로 나눈다
  - facts  핵심 수치와 날짜 둘에서 넷: {value, label, note}. 수와 날짜는 그 규제의 글(현재 상황, 개요, 분석, 연혁)에 있어야 한다
  - who    누구에게 무엇이 달라지는지: {role(ROLES), text}
@@ -10,7 +10,7 @@
 
 문단이나 규제가 바뀌면 짧은 글이 틀린 말이 될 수 있다. 그래서 요지는 문단의 글자에서 만든 열쇠에 붙이고(문단을 고치면 요지가 저절로 떨어진다),
 핵심 수치는 규제의 글에서 더는 찾을 수 없으면 싣지 않는다. 규제의 단계가 적을 때(stage)와 달라졌으면 '채택 전'처럼 단계에 매인 말이 든 것도 싣지 않는다.
-규제가 바뀐 뒤에도 그대로인 글은 상태 점검(tools/run/rules_health.py)이 적은 날(asOf)과 규제를 고친 날(changedOn)을 견주어 알린다. 다시 보고 고칠 것이 없으면 같은 글을 put으로 다시 넣는다. 떨어진 것이 있어도 화면은 문단을 그대로 보여 주므로 사이트 만들기는 멈추지 않는다.
+규제가 바뀐 뒤에도 그대로인 글은 상태 점검(tools/run/rules_health.py)이 알린다. 넣을 때 그 규제의 단계, 설명, 연혁에서 만든 열쇠(basis)를 함께 적어 두고 지금 것과 견준다. 다시 보고 고칠 것이 없으면 같은 글을 put으로 다시 넣는다. 떨어진 것이 있어도 화면은 문단을 그대로 보여 주므로 사이트 만들기는 멈추지 않는다.
 
 쓰는 법:
   python -m tools.publish.glance                       전체 검사(문제가 있으면 1로 끝난다)
@@ -51,6 +51,12 @@ def spots(rule):
     """분석 글의 문단: [(자리("content.1"), 문단)]"""
     sections = (rule.get("analysis") or {}).get("sections") or []
     return [(f"{section.get('key')}.{at}", item) for section in sections for at, item in enumerate(section.get("items") or [], 1)]
+
+
+def basis_of(rule):
+    """짧은 글이 기댄 규제의 모습(단계, 설명, 다음 일정, 연혁)의 열쇠. 분석 글의 문단은 요지의 열쇠가 따로 지킨다."""
+    parts = [str(rule.get(name) or "") for name in ("name", "official", "stage", "summary", "status", "next", "nextDate")]
+    return key_of("\n".join(parts + [f"{event.get('date', '')} {event.get('text', '')}" for event in rule.get("timeline") or []]))
 
 
 def words_of(rule):
@@ -94,6 +100,9 @@ def entry_problems(rule, entry, look, figures=None):
     """규제 하나에 적은 것의 문제. heads의 열쇠는 자리("content.1")다."""
     name, found = rule["id"], []
     found += _phrase(f"{name} gist", entry.get("gist"), LONG["gist"], look)
+    bound = PENDING.search(str(entry.get("gist") or ""))
+    if bound:
+        found.append((f"{name} gist", f"단계가 바뀌면 틀릴 말이 있음: {bound.group(0)}"))
     if entry.get("area") not in AREAS:
         found.append((name, f"area가 {list(AREAS)} 가운데 하나가 아님"))
     if entry.get("figure") and figures is not None and entry["figure"] not in figures:
@@ -149,8 +158,9 @@ def book_figures():
 
 
 def behind(rules, book):
-    """글을 적은 뒤에 규제가 바뀐 것: [(규제, 바뀐 날)]"""
-    return [(rule, rule["changedOn"]) for rule in rules if rule["id"] in book and str(rule.get("changedOn") or "") > str(book[rule["id"]].get("asOf") or "")]
+    """글을 적은 뒤에 규제가 바뀐 것: [(규제, 바뀐 날)]. 고친 날(changedOn)이 적히지 않는 고침이면 글을 적은 날을 돌려준다."""
+    moved = [rule for rule in rules if rule["id"] in book and book[rule["id"]].get("basis") != basis_of(rule)]
+    return [(rule, max(str(rule.get("changedOn") or ""), str(book[rule["id"]].get("asOf") or ""))) for rule in moved]
 
 
 def spelled(rule, entry):
@@ -231,7 +241,7 @@ def main(argv):
     if args.do == "put" and not found:
         for name, entry in new.items():
             items = dict(spots(rules[name]))
-            body["rules"][name] = {**entry, "asOf": today(), "stage": rules[name]["stage"], "heads": {key_of(items[spot]["text"]): head for spot, head in entry["heads"].items()}}
+            body["rules"][name] = {**entry, "asOf": today(), "basis": basis_of(rules[name]), "stage": rules[name]["stage"], "heads": {key_of(items[spot]["text"]): head for spot, head in entry["heads"].items()}}
         body["rules"] = {name: body["rules"][name] for name in rules if name in body["rules"]}
         write_json(SOURCE, body)
         print(f"넣음: {', '.join(new)}")

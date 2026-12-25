@@ -6,10 +6,14 @@ import { ruleName } from "./parts.js";
 const FEW = 4;
 const dday = (date) => (daysUntil(date) === 0 ? "오늘" : `D-${daysUntil(date)}`);
 
-export function soonBlock(rules) {
+// 날짜 칸에 놓는 규제: 날짜가 정해진 것 가운데 가까운 몇 건
+export function soonest(rules) {
   const now = today();
-  const rows = rules.filter((rule) => rule.nextDate && rule.nextDate >= now)
-    .sort((a, b) => a.nextDate.localeCompare(b.nextDate)).slice(0, FEW);
+  return rules.filter((rule) => rule.nextDate && rule.nextDate >= now).sort((a, b) => a.nextDate.localeCompare(b.nextDate)).slice(0, FEW);
+}
+
+export function soonBlock(rules) {
+  const rows = soonest(rules);
   if (!rows.length) return null;
   return h("section", { class: "stack", "aria-labelledby": "h-soon" }, [
     h("div", { class: "sec-head" }, [h("h2", { id: "h-soon", text: "다가오는 규제 일정" }), h("a", { href: "#calendar", text: "일정 모두 보기" })]),

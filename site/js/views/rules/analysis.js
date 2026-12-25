@@ -51,14 +51,14 @@ function section(part, numbers, root) {
 
 // 요지로 접힌 문단을 한꺼번에 펼치고 접는다
 function foldAll(root) {
-  const button = h("button", { type: "button", class: "an-all", text: "모두 펼치기", "aria-pressed": "false" });
+  const folds = () => [...root().querySelectorAll("details.an-item")];
+  const closed = () => folds().some((fold) => !fold.open);
+  const button = h("button", { type: "button", class: "an-all", text: "모두 펼치기" });
   button.addEventListener("click", () => {
-    const open = button.getAttribute("aria-pressed") !== "true";
-    for (const fold of root().querySelectorAll("details.an-item")) fold.open = open;
-    button.setAttribute("aria-pressed", String(open));
-    button.textContent = open ? "모두 접기" : "모두 펼치기";
+    const open = closed();
+    for (const fold of folds()) fold.open = open;
   });
-  return button;
+  return { button, tell: () => { button.textContent = closed() ? "모두 펼치기" : "모두 접기"; } };   // 하나씩 펼치거나 접어도 단추의 말이 맞게
 }
 
 function sources(list) {
@@ -103,15 +103,17 @@ export function analysis(rule) {
   const numbers = new Map((book.sources || []).map((source, index) => [source.key, { number: index + 1, name: source.text }]));
   let holder = null;
   const root = () => holder;
+  const all = book.sections.some((part) => part.items.some((item) => item.head)) ? foldAll(root) : null;
   holder = h("div", { class: "rule-analysis" }, [
     book.stale ? h("p", { class: "an-stale" }, [icon("clock", 16), h("span", { text: "이 분석을 작성한 뒤 규제의 단계나 연혁이 변경되었습니다. 최신 내용은 위의 '현재 상황'과 아래의 연혁에서 확인해 주세요." })]) : null,
     moreHint(h("div", { class: "an-nav", role: "group", "aria-label": "분석 항목" }, book.sections.map((part) => h("button", {
       type: "button", text: part.title, "data-to": part.key, onclick: () => goTo(holder.querySelector(`[data-part="${part.key}"] h3`), "start"),
-    })).concat(book.sections.some((part) => part.items.some((item) => item.head)) ? foldAll(root) : []))),
+    })).concat(all ? all.button : []))),
     ...book.sections.map((part) => section(part, numbers, root)),
     (book.sources || []).length ? sources(book.sources) : null,
     h("p", { class: "an-foot", text: `${koreanDate(book.asOf)} 기준으로 작성한 분석입니다. 원문을 바탕으로 정리한 참고 자료이므로, 정확한 내용은 근거 자료의 원문에서 확인해 주세요.` }),
   ]);
+  if (all) holder.addEventListener("toggle", all.tell, true);   // toggle은 위로 올라오지 않으므로 내려가는 길에서 듣는다
   follow(holder);
   return holder;
 }

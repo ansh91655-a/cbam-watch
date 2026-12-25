@@ -16,7 +16,7 @@
 .fig-card { display: grid; gap: 4px; align-content: start; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--pane-2); font-size: var(--fs-s); line-height: 1.45; }
 .fig-step-art { --art: 64px; margin: -4px 0 2px -4px; }
 .fig-no { display: grid; place-items: center; width: 24px; height: 24px; margin-bottom: 2px; border-radius: 8px; background: var(--feat-bg); color: var(--accent); font-size: 0.8rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.fig-tag { justify-self: start; margin-top: 2px; padding: 1px 9px; border-radius: 10px; background: var(--brand-soft); color: var(--brand-strong); font-size: 0.76rem; font-weight: 600; line-height: 1.7; }
+.fig-tag { justify-self: start; margin-top: 2px; padding: 1px 6px; border-radius: 10px; background: var(--brand-soft); color: var(--brand-strong); font-size: 0.76rem; font-weight: 600; line-height: 1.7; overflow-wrap: normal; }
 html[data-theme="midnight"] .fig-tag { background: color-mix(in srgb, var(--brand-bright) 24%, transparent); }
 /* 화살표: 세로로 놓일 때는 아래로, 가로로 놓일 때는 오른쪽으로 */
 .fig-join { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 26px; color: var(--ink-3); font-size: 0.78rem; font-weight: 700; }
