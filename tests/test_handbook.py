@@ -311,7 +311,13 @@ class StoredBookTest(unittest.TestCase):
         self.assertEqual(self.book["sources"][cover]["path"], "collected/archive/pages/uk-values/cover-notice.txt")
         self.assertEqual({one["id"] for one in chapter["sections"] if any(basis.get("source") == cover for basis in one["basis"])},
                          {one["id"] for one in chapter["sections"] if "고시 초안" in self.text(f"uk.{one['id']}") or "고시는 아직 초안" in self.text(f"uk.{one['id']}")})
-        for name in used - {guidance, cover} - notices:
+        # 아직 제정되지 않은 면제 법안: 영국 정부가 초안을 게시한 화면에 대고, 그 절의 글이 초안이라고 밝힌다
+        bill = "uk-exemption-draft"
+        self.assertTrue(self.book["sources"][bill]["url"].startswith("https://www.gov.uk/") and "초안" in self.book["sources"][bill]["text"])
+        for one in chapter["sections"]:
+            if any(basis.get("source") == bill for basis in one["basis"]):
+                self.assertIn("초안", self.text(f"uk.{one['id']}"), one["id"])
+        for name in used - {guidance, cover, bill} - notices:
             source = self.book["sources"][name]
             self.assertTrue(source["path"].startswith("collected/archive/pages/uk-legislation/") and source["url"].startswith("https://www.legislation.gov.uk/"), name)
             self.assertTrue(source.get("short"), name)

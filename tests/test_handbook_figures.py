@@ -4,6 +4,7 @@
   overview.laws    규정의 구성도. 규정의 번호와 위임 조항은 글에 다 적지 않고, 받아 둔 원문(originals)의 첫머리에 댄다.
   uk.eu-compare    영국과 EU의 비교. 영국 칸은 영국 CBAM의 장에, EU 칸은 나머지 장들에 적힌 것이어야 한다.
 """
+import pathlib
 import re
 import unittest
 
@@ -166,7 +167,9 @@ class LawTreeTest(StoredFigures):
 
     def test_the_articles_on_a_leaf_are_the_ones_the_law_cites(self):
         for leaf in self.leaves:
-            articles = enabling_articles(self.fronts[leaf["href"].removeprefix("#law-")])
+            name = leaf["href"].removeprefix("#law-")
+            earlier = pathlib.Path(f"collected/archive/pages/eu-earlier/{name}.txt")   # 통합본에는 근거 조항을 밝힌 첫머리가 없다. 처음 관보에 실린 글에서 읽는다
+            articles = enabling_articles(self.fronts[name]) or enabling_articles(earlier.read_text(encoding="utf-8") if earlier.is_file() else "")
             self.assertTrue(articles, leaf["title"])
             self.assertEqual(korean_articles(leaf["tag"]), articles, leaf["title"])
 
