@@ -10,6 +10,7 @@ import { icon } from "../../ui/icons.js";
 import { saveCsv } from "../../ui/save.js";
 import { splitBar } from "../../ui/splitbar.js";
 import { compare } from "./compare.js";
+import { flags } from "./flags.js";
 import { steps } from "./steps.js";
 import { yearly } from "./yearly.js";
 
@@ -62,14 +63,6 @@ function small(state) {
     h("span", { text: `입력한 물량이 ${THRESHOLD}톤 이하입니다. 수입자가 한 해 동안 수입한 대상 품목(전력과 수소 제외)의 순중량 합계도 ${THRESHOLD}톤을 넘지 않으면 CBAM 의무가 면제됩니다. ` }),
     h("a", { href: "#handbook-scope", text: "면제 기준 보기" }),
   ]);
-}
-
-// 그해의 값 가운데 법령으로 정해지지 않아 가정한 것이 있으면 알린다.
-function flags(now) {
-  const found = [];
-  if (now.assumed.benchmark || now.assumed.cscf) found.push("2031년 이후의 CBAM 벤치마크와 부문 간 보정계수는 아직 정해지지 않아 2028~2030년 벤치마크와 보정계수 100%를 적용했습니다.");
-  else if (now.assumed.updated) found.push("2027년 수입분부터는 개정된 CBAM 벤치마크가 적용될 예정입니다. 현행 값으로 계산한 참고용 추정입니다.");
-  return found.map((text) => h("p", { class: "calc-flag", text }));
 }
 
 // 아직 추정할 수 없을 때의 안내

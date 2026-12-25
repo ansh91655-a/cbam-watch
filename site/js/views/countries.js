@@ -1,8 +1,11 @@
 // 국가별 기본값 비교. 품목을 고르면 원산지 국가마다 적용되는 기본값과, 그 값으로 신고할 때의 인증서 수(제품 1톤당)를 비교한다.
 // 셈은 js/countries/compare.js가 하고, 값은 법령의 나라별 표(data/countries.json)와 인증서 비용 추정의 자료(data/calc.json, data/factor.json)에서 온다.
 // 비교할 국가의 칸은 countries/pick.js, 막대는 bars.js, 분포는 spread.js, 전체 표는 list.js가 짓는다.
-// 주소: #countries, #countries-<품목 코드>, #countries-<품목 코드>.<나라의 부호들을 -로 이은 것>(처음 화면의 나라들과 다를 때)
+// 품목을 고르기 전에는 예시 품목 하나의 값을 보인다(state.sample). 품목을 찾는 칸은 그대로 두고, 품목을 고르면 예시가 걷힌다.
+// 주소: #countries, #countries-<품목 코드>, #countries-<품목 코드>.<나라의 부호들을 -로 이은 것>(처음 화면의 나라들과 다를 때).
+// 예시 품목을 보면서 나라만 바꾸면 품목 코드 없이 #countries-.<나라들>로 적는다(고르지 않은 품목이 고른 것으로 되살아나지 않게).
 import { unpack as unpackEu } from "../calc/compute.js";
+import { examplesIn } from "../calc/examples.js";
 import { chosen, HOME, rows, unpack } from "../countries/compare.js";
 import * as data from "../data.js";
 import { bookFigure } from "../figure/book.js";
@@ -12,7 +15,7 @@ import { koreanDate } from "../ui/format.js";
 import { groupTabs } from "../ui/tabs.js";
 import { row, seg } from "./calc/fields.js";
 import { notesPanel } from "./calc/notes.js";
-import { picker } from "./calc/picker.js";
+import { picker, spaced } from "./calc/picker.js";
 import { barsPanel } from "./countries/bars.js";
 import { listPanel } from "./countries/list.js";
 import { countryFields } from "./countries/pick.js";
@@ -56,14 +59,20 @@ export async function render(main, arg) {
     picked: chosen(book, askedCountries ? askedCountries.toUpperCase().split("-") : book.compare),
   };
   let typed = state.good ? "" : code;
+  // 고른 품목이 없으면 예시 품목을 놓는다. 주소에 품목이 정해지지 않는 코드가 적혀 있으면 찾는 칸에 그 코드가 남으므로 예시를 두지 않는다
+  const sampleOf = () => (state.good || typed ? null : examplesIn(eu.goods)[0] || null);
+  state.sample = sampleOf();
+  if (state.sample) state.good = state.sample.good;
   const first = chosen(book, book.compare).join("-");
   const box = h("section", { class: "cn-box calc-box", "aria-label": "비교 조건" });
+  box.addEventListener("input", (event) => { if (event.target.id === "countries-q") typed = event.target.value; });   // 조건을 바꿔 칸을 다시 그려도 찾던 말이 남게
   const out = h("div", { class: "stack-l calc-out ct-out" });
   const said = h("p", { class: "sr", role: "status" });
 
   function address() {
     const picked = state.picked.join("-");
-    history.replaceState(null, "", state.good ? `#countries-${state.good.code}${picked === first ? "" : `.${picked}`}` : "#countries");
+    const at = `${state.good && !state.sample ? state.good.code : ""}${picked === first ? "" : `.${picked}`}`;
+    history.replaceState(null, "", at ? `#countries-${at}` : "#countries");
   }
 
   function show() {
@@ -105,12 +114,15 @@ export async function render(main, arg) {
   function draw(focus) {
     fill(box,
       h("h2", { class: "calc-step", text: "품목과 조건" }),
-      picker(eu.goods, state.good, (good) => {
+      picker(eu.goods, state.sample ? null : state.good, (good) => {
         typed = "";
-        Object.assign(state, { good, choice: 0 });
+        Object.assign(state, { good, choice: 0, sample: null });
+        state.sample = sampleOf();
+        if (state.sample) state.good = state.sample.good;
         address();
         draw(good ? `[data-seg="ct-metric:${state.metric}"]` : "#countries-q");
       }, typed, { id: "countries-q" }),
+      state.sample ? h("p", { class: "ct-sample" }, [h("span", { class: "pill", text: "예시 품목" }), h("b", { text: state.sample.name }), h("span", { class: "cn-code", text: spaced(state.good.code) }), h("span", { text: "품목을 선택하면 해당 품목의 값으로 바뀝니다." })]) : null,
       ...(state.good ? conditions() : []));
     show();
     const target = focus ? box.querySelector(focus) || out.querySelector(focus) : null;

@@ -5,6 +5,7 @@
 .calc-search .field { display: grid; }
 .calc-search input { width: 100%; font-size: 1.05rem; font-weight: 600; }
 .calc-hits { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.calc-hits:empty { display: none; }
 .calc-hit { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; width: 100%; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--pane-2); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .calc-hit:hover { border-color: var(--brand-bright); background: var(--brand-soft); }
 .calc-good-text { min-width: 0; font-size: var(--fs-s); color: var(--ink-2); overflow-wrap: anywhere; }
@@ -75,6 +76,17 @@ tr.calc-now td:first-child { box-shadow: inset 3px 0 0 var(--brand-bright); font
    (칸 전체의 몫으로 그리고 길이에 한도를 두면, 한도를 넘는 해의 막대가 모두 같은 길이가 된다.) */
 .calc-mini { position: absolute; left: 18px; top: 50%; width: calc((100% - 118px) * var(--share, 0)); height: 6px; margin-top: -3px; border-radius: 0 3px 3px 0; background: var(--chart-line); opacity: 0.85; }
 .calc-cost b { position: relative; }
+
+/* 품목을 고르기 전의 예시 품목 표(views/calc/samples.js): 이름 옆에 코드 */
+.calc-samples > .calc-sub { max-width: 78em; }
+.calc-samples td { vertical-align: middle; }
+.calc-samples td:nth-child(2) { white-space: nowrap; }
+.calc-sample .linklike { font-weight: 700; text-align: left; color: var(--link); }
+.calc-sample .cn-code { margin-left: 10px; font-size: var(--fs-s); font-weight: 500; color: var(--ink-3); }
+@media (max-width: 940px) { .calc-sample .cn-code { display: block; margin-left: 0; } }
+/* 좁은 화면에서는 품목과 결과만 남긴다. 칸이 많은 EU의 표는 태블릿부터 줄인다 */
+@media (max-width: 860px) { .calc-samples[aria-labelledby="h-calc-samples"] :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4)) { display: none; } }
+@media (max-width: 640px) { .calc-samples :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4)) { display: none; } }
 
 /* 근거와 가정 */
 /* 용어 풀이: 왼쪽에 용어(국문과 영문), 오른쪽에 풀이와 근거 */

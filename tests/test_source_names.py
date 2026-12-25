@@ -88,12 +88,18 @@ class RepositoryTest(unittest.TestCase):
         body, _ = derive.documents()
         with_name = [row for row in body["documents"] if row.get("ko")]
         self.assertGreaterEqual(len(with_name), 20)
+        named = json.loads(pathlib.Path("sources/doc-names.json").read_text(encoding="utf-8"))["names"]   # 번역해 싣지 않은 문서의 국문 이름
+        self.assertFalse(set(named) & set(korean))   # 번역해 실은 문서의 이름은 규정 원문의 것을 쓴다
+        self.assertEqual(len(set(named.values())), len(named))
         for row in with_name:
-            self.assertEqual((row["ko"], row["law"]), (korean[row["id"]]["name"], korean[row["id"]]["id"]))
+            if row["id"] in korean:
+                self.assertEqual((row["ko"], row["law"]), (korean[row["id"]]["name"], korean[row["id"]]["id"]))
+            else:
+                self.assertEqual((row["ko"], "law" in row), (named[row["id"]], False))
         for page in body["pages"].values():                                            # 문서가 걸린 화면의 이름도 국문으로 적는다
             self.assertTrue(HANGUL.search(page["name"]), page["name"])
         view = pathlib.Path("site/js/views/docs/row.js").read_text(encoding="utf-8")   # 원문 대장은 표이고, 한 줄은 이 파일이 만든다
-        self.assertIn('doc.ko ? h("span", { class: "doc-ko", text: doc.ko })', view)
+        self.assertIn("const nameOf = (doc) => doc.ko || doc.title;", view)
         self.assertIn('doc.law ? h("a", { href: `#law-${doc.law}`, "aria-label": `${doc.ko || doc.title}: 원문과 국문 번역 보기`, text: "번역 보기" })', view)
 
 

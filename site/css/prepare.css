@@ -43,20 +43,40 @@
 .prep-box { display: block; width: 20px; height: 20px; margin: 0; accent-color: var(--brand); cursor: pointer; }
 .prep-body { display: grid; gap: 7px; min-width: 0; }
 .prep-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+/* 두 단(준비 목록, 보고서 점검 목록): 왼쪽에 제목과 글, 오른쪽에 날짜와 이어지는 곳 */
+.prep-split { grid-template-columns: minmax(0, 1fr) minmax(280px, 27%); grid-template-rows: auto 1fr; gap: 7px 40px; }
+.prep-side { grid-column: 2; grid-row: 1 / span 2; display: grid; align-content: start; gap: 9px; min-width: 0; padding-left: 22px; border-left: 1px solid var(--line-2); }
+.prep-when { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; }
 .prep-head strong { font-size: 1.04rem; font-weight: 700; letter-spacing: -0.015em; }
 .prep-date { display: inline-flex; align-items: baseline; gap: 8px; padding: 0 10px; border-radius: var(--radius-pill); background: var(--brand-soft); color: var(--brand); font-size: 0.82rem; line-height: 1.75; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .prep-date[data-tone="due"] { background: var(--accent-soft); color: var(--on-accent); }
 .prep-left { font-weight: 700; }
 .prep-text { max-width: 62em; color: var(--ink-2); }
-.prep-noted { display: grid; gap: 2px; }
+.prep-noted { display: grid; align-content: start; gap: 2px; }
 .prep-noted b { font-size: var(--fs-s); font-weight: 700; color: var(--brand); }
 .prep-ways { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; }
+.prep-side > .prep-ways { display: grid; gap: 6px; }
+/* 오른쪽 칸의 링크: 이름과 링크의 두 단. 링크가 여럿이면 한 줄에 하나씩 세운다 */
+.prep-side .ref-links { display: grid; grid-template-columns: 82px minmax(0, 1fr); align-items: baseline; gap: 4px 10px; }
+.prep-side .rep-to > span:first-child { flex: 0 0 80px; white-space: nowrap; }   /* 시트의 줄도 같은 자리에서 링크가 시작하게 */
+.prep-side .ref-links > .ref-name { grid-column: 1; white-space: nowrap; }
+.prep-side .ref-links > :not(.ref-name) { grid-column: 2; justify-self: start; }
+.prep-side .prep-read .ref-list { flex-direction: column; }
 .prep-ways > p { margin: 0; }
 .prep-more { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: var(--fs-s); }
 .prep-more a, .prep-links a { display: inline-flex; align-items: center; gap: 5px; font-weight: 550; }
 /* 확인한 항목과 날짜가 지난 항목: 흐리게 하지 않고(대비가 떨어진다) 색을 가라앉힌다 */
 .prep-item[data-done="true"] .prep-head strong, .prep-item[data-done="true"] .prep-text { color: var(--ink-3); }
 .prep-item[data-past="true"] .prep-date { background: var(--surface-2); color: var(--ink-2); }
+/* 좁은 화면과 인쇄: 한 단으로 세우고, 날짜를 제목 바로 아래로 올린다 */
+@media (max-width: 960px), print {
+  .prep-split { display: flex; flex-direction: column; gap: 7px; }
+  .prep-side { display: contents; }
+  .prep-when { order: 1; }
+  .prep-split > .prep-text { order: 2; }   /* 연간 일정(roadmap)도 .prep-text를 쓰므로 두 단에만 */
+  .prep-side > .prep-ways { gap: 5px; order: 3; }
+  .prep-side .prep-read .ref-list { flex-direction: row; }
+}
 .prep-note { max-width: 62em; font-size: var(--fs-s); color: var(--ink-3); }
 .prep-links { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: var(--fs-s); }
 

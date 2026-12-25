@@ -11,7 +11,8 @@ import unittest
 SCRIPT = r"""
 import { atPurchase, byQuarter, latestPrice, periodsOf, pricedYears, priceOf, suggest, yearMean } from './site/js/calc/prices.js';
 import { referencePrice } from './site/js/calc/carbon.js';
-import { CUSTOM, priceHint, startPrice } from './site/js/views/calc/price.js';
+import { CUSTOM, priceHint, priceName, startPrice } from './site/js/views/calc/price.js';
+import { flagText } from './site/js/views/calc/flags.js';
 
 // 2026년 11월의 자료: 분기 가격 셋과 게시 예정인 4분기
 const now = {
@@ -44,6 +45,11 @@ console.log(JSON.stringify({
   sameAsReference: [yearMean(now, 2026).value === referencePrice(now, 2026).value, yearMean(later, 2027).value === referencePrice(later, 2027).value],
   years: [pricedYears(now), pricedYears(later), pricedYears(null)],
   start: [startPrice(now, 2026), startPrice(now, 2027), startPrice(later, 2027)],
+  names: [
+    priceName(now, { year: 2026, period: '2026-Q3', price: 82.32 }), priceName(now, { year: 2026, period: '2026-Q4', price: 82.32 }),
+    priceName(now, { year: 2026, period: CUSTOM, price: 90 }), priceName(now, { year: 2027, period: '', price: 82.32 }), priceName(later, { year: 2027, period: '', price: 81.5 }),
+  ],
+  flags: [flagText({}), flagText({ updated: true }), flagText({ updated: true, benchmark: true }), flagText({ cscf: true })],
   hints: {
     quarter: priceHint(now, { year: 2026, period: '2026-Q3' }),
     unpublished: priceHint(now, { year: 2026, period: '2026-Q4' }),
@@ -113,6 +119,17 @@ class PricePickingTest(unittest.TestCase):
         self.assertIn("2027년 2주(1월 11일~1월 17일) 가격 81.50유로", hints["weekly"])
         self.assertIn("직접 입력한 값", hints["customWeekly"])
         self.assertIn("가격을 직접 입력해 주세요", hints["nothing"])
+
+    def test_the_example_table_names_the_price_it_used(self):
+        self.assertEqual(self.got["names"], ["2026년 3분기 인증서 가격 82.32유로", "인증서 가격 82.32유로", "직접 입력한 인증서 가격 90.00유로",
+                                             "가장 최근에 게시된 2026년 3분기 인증서 가격 82.32유로", "2027년 2주(1월 11일~1월 17일) 인증서 가격 81.50유로"])
+
+    def test_the_assumed_values_are_told(self):
+        none, updated, later, factor = self.got["flags"]
+        self.assertEqual(none, "")
+        self.assertIn("2027년 수입분부터는", updated)
+        self.assertIn("2031년 이후", later)
+        self.assertEqual(later, factor)
 
 
 if __name__ == "__main__":

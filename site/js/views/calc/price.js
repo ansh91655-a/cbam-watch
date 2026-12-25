@@ -17,6 +17,17 @@ export function startPrice(prices, year) {
   return { price: found.value, period: byQuarter(prices, year) ? found.period : "" };
 }
 
+// 적용한 가격을 글 속에서 부르는 이름: "2026년 3분기 인증서 가격 82.32유로". 그해의 가격이 아직 없으면 가장 최근의 것임을 밝힌다
+export function priceName(prices, state) {
+  const price = `인증서 가격 ${fixed(state.price, 2)}유로`;
+  if (state.period === CUSTOM) return `직접 입력한 ${price}`;
+  const mine = priceOf(prices, state.year, state.period);
+  if (mine) return `${mine.label} ${price}`;
+  const found = state.period ? null : suggest(prices, state.year);   // 가격이 게시되지 않은 분기를 골랐으면 기간을 적지 않는다
+  if (!found || found.from === "none") return price;
+  return `${found.from === "latest" ? "가장 최근에 게시된 " : ""}${found.label} ${price}`;
+}
+
 // 가격 칸 아래의 도움말: 어느 가격을 넣어 두었고, 그해에는 어떤 가격이 적용되는지
 export function priceHint(prices, state) {
   const year = state.year;

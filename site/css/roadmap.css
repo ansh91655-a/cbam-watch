@@ -79,9 +79,10 @@
 
 /* 날짜가 정해지지 않은 준비 사항 */
 .rm-sub { max-width: 62em; font-size: var(--fs-s); color: var(--ink-3); }
-.rm-undated { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 32px; margin: 0; padding: 6px 24px; list-style: none; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+.rm-undated { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 32px; margin: 0; padding: 0 24px; overflow: hidden; list-style: none; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
 .rm-undated li { box-shadow: 0 -1px 0 var(--line-2); }
 .rm-undated a { display: flex; align-items: center; gap: 10px; height: 100%; padding: 12px 0; color: var(--ink); font-weight: 600; text-decoration: none; }
+.rm-undated a:focus-visible { outline-offset: -3px; }
 .rm-undated a .icon { flex: none; color: var(--brand-bright); }
 .rm-undated a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 

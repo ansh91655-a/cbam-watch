@@ -53,10 +53,10 @@ export function checkPage(book, asked) {
     const box = h("input", { type: "checkbox", class: "prep-box", "aria-label": `확인함: ${item.title}` });
     const node = h("li", { class: "prep-item" }, [
       h("label", { class: "prep-check" }, box),
-      h("div", { class: "prep-body" }, [
+      h("div", { class: "prep-body prep-split" }, [
         h("p", { class: "prep-head" }, [h("strong", { text: item.title }), !sector && item.sectors ? h("span", { class: "pill", text: item.sectors.map((key) => names.get(key)).join(", ") }) : null]),
         h("p", { class: "prep-text", text: item.text }),
-        h("div", { class: "prep-ways" }, [sheetLinks(item.sheets, "입력하는 시트"), basis(item)]),
+        h("div", { class: "prep-side" }, h("div", { class: "prep-ways" }, [sheetLinks(item.sheets, "입력하는 시트"), basis(item)])),
       ]),
     ]);
     boxes.set(item.id, { box, node });

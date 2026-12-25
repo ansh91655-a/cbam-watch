@@ -21,6 +21,10 @@
 @media (max-width: 640px) { .item-body { padding: 20px 18px; } .item-impact { grid-template-columns: minmax(0, 1fr); } }
 
 .item-facts { gap: 0; padding-block: 12px 14px; }
+/* 정보 칸의 머리: 목록에서 보인 그림. 칸의 테두리까지 채운다 */
+.item-facts > img { display: block; width: calc(100% + 52px); max-width: none; height: auto; aspect-ratio: 16 / 10; margin: -12px -26px 8px; object-fit: cover; border-radius: var(--radius-l) var(--radius-l) 0 0; border-bottom: 1px solid var(--line); }
+.item-facts > .item-shot { object-position: 50% 0; background: #fff; }
+@media (max-width: 959px) { .item-facts > img { display: none; } }   /* 한 단으로 서면 정보 칸이 글 아래로 가므로 그림을 두지 않는다 */
 .item-facts dl { display: grid; grid-template-columns: auto minmax(0, 1fr); font-size: var(--fs-s); }
 .item-facts dt, .item-facts dd { padding: 9px 0; border-top: 1px solid var(--line); }
 .item-facts dt { padding-right: 20px; color: var(--ink-3); white-space: nowrap; }
