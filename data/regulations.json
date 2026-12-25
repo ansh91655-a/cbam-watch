@@ -3451,6 +3451,21 @@
      "step": "feedback"
     },
     {
+     "date": "2026-08-06",
+     "text": "위임규정 초안의 의견수렴이 마감되었습니다.",
+     "source": "EU 집행위원회 의견수렴 목록",
+     "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14132_en",
+     "basis": "stored",
+     "evidence": {
+      "path": "collected/archive/pages/ec-hys/initiatives.txt",
+      "contains": [
+       "번호: 14132",
+       "마감: 2026/08/06"
+      ]
+     },
+     "step": "feedback"
+    },
+    {
      "date": "2026-11-25",
      "text": "EU 집행위원회가 CBAM 인증서 판매·환매 위임규정을 채택했습니다.",
      "source": "EU 집행위원회 의견수렴 목록",
@@ -7928,6 +7943,21 @@
      "step": "consult"
     },
     {
+     "date": "2026-05-21",
+     "text": "배출량·검증 규정 초안에 대한 협의가 마감되었습니다.",
+     "source": "영국 정부(GOV.UK)",
+     "link": "https://www.gov.uk/government/consultations/draft-regulations-carbon-border-adjustment-mechanism-cbam-emissions-and-verification",
+     "basis": "stored",
+     "evidence": {
+      "index": "uk-govuk",
+      "where": {
+       "opens": "2026-04-09",
+       "closes": "2026-05-21"
+      }
+     },
+     "step": "consult"
+    },
+    {
      "date": "2026-07-13",
      "text": "행정 규정(SI 2026/802)이 제정되었습니다. 시행일은 2027년 1월 1일입니다.",
      "source": "영국 법령 누리집",
@@ -8386,12 +8416,12 @@
    "procedure": "uk-law",
    "stepNotes": {
     "laid": {
-     "text": "행정 규정(SI 2026/802)은 제정한 다음 날인 2026년 7월 14일에 하원에 제출되었습니다.",
+     "text": "행정 규정(SI 2026/802)은 제정한 다음 날인 2026년 7월 14일에 하원에 제출되었습니다. 탄소가격 경감 및 기타 개정 규정(SI 2026/1330)은 제정한 날인 2026년 12월 14일에 제출되었고, 이날부터 28일 안에 하원의 승인을 받아야 효력이 이어집니다. 의회의 휴회 기간 등은 28일에 넣지 않습니다.",
      "evidence": {
-      "path": "collected/archive/pages/uk-legislation/uksi-2026-802-full.txt",
+      "path": "collected/archive/pages/uk-legislation/uksi-2026-1330-full.txt",
       "contains": [
-       "Laid before the House of Commons",
-       "14th July 2026"
+       "at 4.30 p.m. on 14th December 2026",
+       "for approval by resolution of the House of Commons within twenty-eight days"
       ]
      }
     }

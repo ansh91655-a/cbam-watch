@@ -4,12 +4,13 @@
           공식 기록의 변화가 며칠째 자료에 반영되지 않음, 공식 기록 갱신이 오늘 돌지 않음,
           규제가 바뀐 뒤 며칠째 분석 글이 그대로임,
           한눈에 보는 글(data/glance.json)의 꼴이 깨지거나, 문단이나 규제의 글과 맞지 않거나, 규제가 바뀐 뒤 며칠째 그대로임,
+          규제가 구성도(data/rulemap.json)에 놓이지 않았거나 두 번 놓였거나, 시행된 규제의 짧은 이름에 '(안)'이 남아 있음,
           입법 절차 안내(data/procedures.json)의 꼴이 깨지거나 그 근거가 받아 둔 글과 달라짐.
 """
 import datetime
 
 from tools.common.jsonio import KST, read_json
-from tools.publish import analysis, glance, procedures, regulations, rule_steps
+from tools.publish import analysis, glance, procedures, regulations, rule_steps, rulemap
 from tools.run import rules_watch
 
 STALE_DAYS = 3      # 다음 일정이 이만큼 지나도록 그대로면 알린다
@@ -46,6 +47,9 @@ def problems(day, workday):
         found.append(f"규제 분석 {len(late)}건이 규제가 바뀐 뒤 {ANALYSIS_DAYS}일 넘게 그대로임({late[0].get('name', '')})"[:160])
     short = glance_problems(body.get("regulations", []), day)
     found += short
+    unplaced = rulemap.problems(rulemap.load(), body.get("regulations", []))   # 놓이지 않은 규제는 사이트가 '그 밖의 규제'에 놓으므로, 알맞은 갈래로 옮기라는 알림이다
+    if unplaced:
+        found.append(f"규제 구성도: 고칠 것 {len(unplaced)}건({unplaced[0]})"[:160])
     for rule in body.get("regulations", []):
         date = str(rule.get("nextDate", ""))
         if len(date) == 10 and _days_between(date, day) >= STALE_DAYS:
@@ -69,7 +73,7 @@ def problems(day, workday):
         found.append(f"규제 기록 갱신이 오늘 돌지 않음({', '.join(stale)})")
     return found, {"regulations": len(body.get("regulations", [])), "regulationDrift": len(drift), "regulationPending": len(pending),
                    "analyses": sum(1 for rule in body.get("regulations", []) if rule.get("analysis")), "analysesBehind": len(behind),
-                   "procedureProblems": len(guide), "glanceProblems": len(short)}
+                   "procedureProblems": len(guide), "glanceProblems": len(short), "mapProblems": len(unplaced)}
 
 
 def glance_problems(rules, day):

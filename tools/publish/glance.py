@@ -2,7 +2,7 @@
 
 규제 하나의 자리(rules.<규제 id>)에 적는 것:
  - gist   무엇을 정하는 규제인지 한 줄(끝맺지 않은 구). 단계나 날짜가 바뀌어도 그대로인 말로 적는다('제안', '개정안'처럼 단계에 매인 말은 검사가 막는다)
- - area   어느 업무의 규정인지(AREAS). 규제 화면의 '업무별 규정'이 이 값으로 나눈다
+ - area   어느 업무의 규정인지(AREAS). 공개 자료에 실어 자료를 가져다 쓰는 쪽이 나눌 수 있게 한다(규제 화면의 갈래는 data/rulemap.json이 정한다)
  - facts  핵심 수치와 날짜 둘에서 넷: {value, label, note}. 수와 날짜는 그 규제의 글(현재 상황, 개요, 분석, 연혁)에 있어야 한다
  - who    누구에게 무엇이 달라지는지: {role(ROLES), text}
  - figure 그 규제를 설명하는 해설서의 그림("장.절"). 없으면 적지 않는다
@@ -202,7 +202,7 @@ def attach(row, rule, book):
 
 
 def areas(book):
-    """화면이 업무의 차례와 이름으로 쓰는 목록"""
+    """공개용 자료에 싣는 업무의 차례와 이름. 이 사이트의 화면은 쓰지 않고, 자료를 읽어 가는 곳을 위해 남긴다"""
     used = {entry.get("area") for entry in book.values()}
     return [{"code": code, "name": name} for code, name in AREAS.items() if code in used]
 

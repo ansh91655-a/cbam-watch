@@ -1,4 +1,4 @@
-"""기업 활용 자료 화면의 셈: 표지 그림의 종류(site/js/toolkit/kinds.js), 달력 꼴(issues.js). 규제 화면의 업무별 나누기(site/js/views/rules/areas.js)는 화면 점검이 본다."""
+"""기업 활용 자료 화면의 셈: 표지 그림의 종류(site/js/toolkit/kinds.js), 달력 꼴(issues.js)."""
 import json
 import pathlib
 import shutil

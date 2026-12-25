@@ -11,7 +11,7 @@ SCRIPT = r"""
 import { readFileSync } from 'node:fs';
 import { badge, head, path, route, sides } from './site/js/figure/wires.js';
 import { angle, ringWhen, spreadOut } from './site/js/figure/kinds/ring.js';
-import { stageOf, STAGES, underName } from './site/js/rules/stages.js';
+import { stageOf, STAGES } from './site/js/rules/stages.js';
 import { bandYear, whenText } from './site/js/figure/kinds/timeline.js';
 import { keepWhole } from './site/js/ui/format.js';
 
@@ -31,7 +31,6 @@ console.log(JSON.stringify({
   marks: [whenText({ date: '2027-02-01', edge: '부터' }), whenText({ date: '2027-02-01', edge: '부터' }, '2027년 '), whenText({ date: '2028-05-31' }, '2027년 '), whenText({ when: '2026년 7월부터 12월까지' }, '2026년 '), whenText({ when: '늦어도 2027년' }, '2027년 '), whenText({ when: '2026년' }, '2026년 ')],
   stages: STAGES, counted: rules.map((rule) => [rule.id, stageOf(rule)]),
   odd: [stageOf({ tone: 'unknown' }), stageOf({})],
-  names: [underName({ tone: 'live', kind: '이행규정', official: 'Implementing Regulation (EU) 2025/2547', stage: '시행 중' }), underName({ tone: 'progress', stage: '유럽의회 심의', kind: '규정' })],
 }));
 """
 
@@ -89,9 +88,6 @@ class GeometryTest(unittest.TestCase):
         for rule, key in self.seen["counted"]:
             self.assertIn(key, self.seen["stages"])
             self.assertIn(rules[rule]["tone"], ("progress", "adopted") if key == "adopted" else (key,), rule)
-
-    def test_the_line_under_a_name_is_the_number_or_the_stage(self):
-        self.assertEqual(self.seen["names"], ["이행규정 (EU) 2025/2547", "유럽의회 심의"])
 
 
 if __name__ == "__main__":

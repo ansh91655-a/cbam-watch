@@ -1,0 +1,18 @@
+{
+ "note": "규제 화면의 구성도(site/js/views/rules/map.js). 맨 위의 기본법(root)에서 갈래(branches)로 나뉘고, 갈래마다 규제가 달린다. rules의 줄은 [규제 id, 그림에 적는 짧은 이름]이다. 규제는 빠짐없이 한 번만 놓는다(검사와 공개용 사본: tools/publish/rulemap.py). 여기에 없는 새 규제는 '그 밖의 규제' 갈래에 저절로 놓인다.",
+ "root": { "rule": "cbam-regulation", "name": "CBAM 규정 (EU) 2023/956", "also": [["cbam-simplification", "간소화·강화 개정 (EU) 2025/2083"]] },
+ "rows": [
+  { "name": "CBAM 규정의 세부 규정", "branches": [
+   { "name": "신고인과 등록부", "rules": [["ir-declarant", "승인된 CBAM 신고인 지위"], ["ir-registry", "CBAM 등록부"], ["ir-declarations", "CBAM 신고서(안)"], ["ir-transitional", "전환기간 보고 의무"]] },
+   { "name": "산정과 검증", "rules": [["ir-methodology", "내재배출량 산정 방법"], ["ir-default-values", "기본값"], ["ir-verification", "검증 원칙"], ["dr-accreditation", "검증기관 인정 조건"]] },
+   { "name": "인증서와 가격", "rules": [["ir-price", "인증서 가격 산정·공개"], ["ir-free-allocation", "무상할당 조정"], ["ir-carbon-price", "제3국 탄소가격 차감"], ["dr-sale-repurchase", "인증서 판매·환매"]] },
+   { "name": "수입과 세관", "rules": [["ir-customs", "세관당국의 정보 전달"], ["ir-offshore", "대륙붕·배타적 경제수역 반입 제품"]] }
+  ] },
+  { "name": "함께 확인할 입법과 규제", "branches": [
+   { "name": "진행 중인 EU 입법", "rules": [["cbam-downstream", "하류제품 확대·우회방지"], ["ets-review", "EU 배출권거래제 개정"], ["tdf", "임시 탈탄소화 기금"], ["own-resources", "EU 자체 재원 결정"]] },
+   { "name": "제3국과의 연계", "rules": [["eea", "노르웨이·아이슬란드 편입"], ["eu-uk-link", "EU·영국 배출권거래제 연계"]] },
+   { "name": "영국 CBAM", "rules": [["uk-cbam", "영국 CBAM"]] },
+   { "name": "분쟁과 제3국 대응", "rules": [["wto-ds639", "WTO 분쟁 DS639"], ["ustr-comments", "미국 무역대표부 의견 요청"], ["cjeu-c-512-23", "EU 사법재판소 C-512/23"]] }
+  ] }
+ ]
+}
