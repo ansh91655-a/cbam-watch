@@ -380,13 +380,13 @@ class PositionsTest(unittest.TestCase):
 
     def test_the_council_counts_in_the_table_match_the_code_list(self):
         import json
-        with open("data/cn.json", encoding="utf-8") as handle:
-            council = json.load(handle)["council"]
+        from tools.cn import build
+        added, removed = build.council_lists(build.read_lines("downstream-council.txt"))
         with open("data/regulations.json", encoding="utf-8") as handle:
             rule = next(rule for rule in json.load(handle)["regulations"] if rule["id"] == "cbam-downstream")
         cell = rule["positions"]["rows"][0]["council"]["text"]
-        self.assertIn(f"{len(council['added'])}개를 더하고", cell)
-        self.assertIn(f"{len(council['removed'])}개를 뺌", cell)
+        self.assertIn(f"{len(added)}개를 더하고", cell)
+        self.assertIn(f"{len(removed)}개를 뺌", cell)
 
 
 class ReviseTest(unittest.TestCase):

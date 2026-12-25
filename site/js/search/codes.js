@@ -23,9 +23,8 @@ const NAMED = /^(?:cn|hs|taric|코드|code)/i;
 
 // 코드의 판정. 목록에 있는 코드이거나, 코드라고 밝혀 적었거나(CN 9999), 6자리 이상이면 판정을 돌려준다.
 // 네 자리 숫자만 적은 말은 연도일 수도 있으므로(2026), 어느 목록에도 없는 것이면 코드로 보지 않는다(null).
-// 돌려주는 값: { code, state, rows, later, council }
-//   later: 지금의 목록으로는 대상이 아니지만 EU 집행위원회의 확대 개정안이 더한 품목인가.
-//   council: 지금의 목록으로는 대상이 아니지만 EU 이사회의 안이 더한 코드인가.
+// 돌려주는 값: { code, state, rows, later }
+//   later: 지금의 목록으로는 대상이 아니지만 확대 개정안의 합의 문안이 더하는 품목인가.
 // 견주는 법은 품목 코드 조회(views/cn.js)와 같다.
 export function codeVerdict(query, book) {
   const code = codeIn(query);
@@ -35,8 +34,7 @@ export function codeVerdict(query, book) {
   const next = verdict(code, book.proposed || []);
   const fresh = next.rows.filter((row) => !now.rows.some((mine) => mine.entry.shown === row.entry.shown && mine.entry.sector === row.entry.sector));
   const later = open && LIVE.includes(next.state) && fresh.length > 0;
-  const council = open && LIVE.includes(verdict(code, (book.council && book.council.added) || []).state);
-  const known = LIVE.includes(now.state) || now.state === "excluded" || later || council;
+  const known = LIVE.includes(now.state) || now.state === "excluded" || later;
   if (!known && code.length < 6 && !NAMED.test(String(query).trim())) return null;
-  return { code, state: now.state, rows: now.rows, later, council };
+  return { code, state: now.state, rows: now.rows, later };
 }

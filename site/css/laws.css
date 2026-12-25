@@ -73,6 +73,9 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .law-official { font-size: var(--fs-s); color: var(--ink-3); }
 .law-remark { font-size: var(--fs-s); color: var(--ink-2); font-weight: 600; }
 .law-item .law-remark { font-weight: 400; }
+.law-item-state .pill { margin-top: 3px; background: var(--pane-2); }
+.law-state { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; color: var(--ink); }
+.law-state .pill { background: var(--surface); font-weight: 650; }
 .law-item-size { display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 0; font-size: var(--fs-s); color: var(--ink-2); }
 .law-item-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 14px; margin: 0; font-size: var(--fs-s); }
 @media (max-width: 860px) { .law-item { grid-template-columns: minmax(0, 1fr); } .law-item-links { justify-content: flex-start; } }
@@ -104,6 +107,7 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .law-cite-tip { color: var(--ink-3); }
 .law-head-en { flex-basis: 100%; font-size: var(--fs-s); font-weight: 500; color: var(--ink-3); }
 .law-wait-note { margin-bottom: 8px; font-size: var(--fs-s); color: var(--ink-3); }
+.law-fixed-note { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-bottom: 10px; padding: 9px 14px; border-left: 3px solid var(--warn); background: var(--surface-2); font-size: var(--fs-s); color: var(--ink); }
 .law-fold-tools { display: flex; justify-content: flex-end; padding: 4px 0 8px; }
 /* 조각에 이어진 것(의무 일정, 소식, 용어). 접어 두고, 펼치면 갈래마다 한 줄씩 보인다 */
 .law-linked { margin-top: 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface-2); font-size: var(--fs-s); }

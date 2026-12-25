@@ -49,7 +49,7 @@ const duties = [{ id: 'eu-first', date: '2027-09-30', title: '첫 CBAM 신고서
 const cn = { current: [{ sector: 'steel', codes: ['72'], shown: '72', text: 'Iron and steel', except: [{ codes: ['72022'], shown: '7202 2', text: 'Ferro-silicon' }] },
     { sector: 'cement', codes: ['25070080'], shown: 'ex 2507 00 80', ex: true, text: 'Other kaolinic clays' }],
   proposed: [{ sector: 'steel', codes: ['72'], shown: '72', text: 'Iron and steel' }, { sector: 'combined', codes: ['854449'], shown: '8544 49', text: 'Electric conductors' }],
-  council: { added: [{ codes: ['870810'], shown: '8708 10', text: 'Bumpers' }], removed: [] } };
+  dropped: [{ codes: ['870810'], shown: '8708 10', text: 'Bumpers', from: ['council'] }] };
 const acts = [{ id: 'guide-5d', group: 'guide', name: '가이던스 5d: 철강', short: '가이던스 5d', official: 'Guidance document 5d', url: 'https://x.example/download/abc-123_en?filename=g.pdf', remark: '' },
   { id: '32025R2621', group: 'act', name: '기본값 이행규정', short: '기본값 이행규정', official: 'Implementing Regulation (EU) 2025/2621', url: 'https://eur-lex.example/2621' }];
 const documents = [{ id: 'abc-123', title: 'Guidance No. 5d - iron and steel', filename: 'g.pdf', format: 'PDF' }, { id: 'dv', title: 'Default values for the definitive period', filename: 'dv.pdf', format: 'PDF' }];
@@ -108,7 +108,7 @@ console.log(JSON.stringify({
   pages: Object.fromEntries(['가격', '인증서 가격 추이', '탄소가격 차감', 'three months', 'hs', '규제', '규정', '신고 기한', '기본값', '마크업', '가', '해설서', '비용 추정', '안내서'].map((query) => [query, findPages(query).map((page) => page.href)])),
   codes: {
     read: ['7208', '7318 15 00', 'CN 7208', 'HS코드 7208.10', '7208.10-1000', '2027-01-01', '720', 'abc 7208', '2026년'].map(codeIn),
-    verdicts: Object.fromEntries(['7208', '2026', 'cn 9999', '999999', '7202 21 00', '8544 49', '8708 10', '2507 00 80'].map((query) => { const found = codeVerdict(query, cn); return [query, found ? [found.state, found.later, found.council, found.rows.length] : null]; })),
+    verdicts: Object.fromEntries(['7208', '2026', 'cn 9999', '999999', '7202 21 00', '8544 49', '8708 10', '2507 00 80'].map((query) => { const found = codeVerdict(query, cn); return [query, found ? [found.state, found.later, found.rows.length] : null]; })),
   },
   engine: {
     ets: find(text, parse('ETS', index), { limit: 9 }).map((hit) => hit.row.p), cem: find(text, parse('CEM', index), { limit: 9 }).map((hit) => hit.row.p),
@@ -219,13 +219,13 @@ class SearchTest(unittest.TestCase):
         codes = self.seen["codes"]
         self.assertEqual(codes["read"], ["7208", "73181500", "7208", "720810", "7208101000", "", "", "", ""])   # 줄표는 한국의 10자리 표기에서만 읽는다(날짜는 코드가 아니다)
         verdicts = codes["verdicts"]
-        self.assertEqual(verdicts["7208"], ["in", False, False, 1])
+        self.assertEqual(verdicts["7208"], ["in", False, 1])
         self.assertIsNone(verdicts["2026"])                                      # 목록에 없는 네 자리 숫자는 연도일 수 있다
         self.assertEqual(verdicts["cn 9999"][0], "out")                          # 코드라고 밝혀 적었으면 판정을 준다
         self.assertEqual(verdicts["999999"][0], "out")
         self.assertEqual(verdicts["7202 21 00"][0], "excluded")
-        self.assertEqual(verdicts["8544 49"], ["out", True, False, 0])           # 확대 개정안이 더한 품목
-        self.assertEqual(verdicts["8708 10"], ["out", False, True, 0])           # 이사회 안이 더한 코드
+        self.assertEqual(verdicts["8544 49"], ["out", True, 0])                  # 확대 개정안의 합의 문안이 더하는 품목
+        self.assertEqual(verdicts["8708 10"], ["out", False, 0])                 # 협상에서 빠진 코드는 더하는 품목이 아니다
         self.assertEqual(verdicts["2507 00 80"][0], "part")
 
     def test_short_abbreviations_match_whole_words_only(self):

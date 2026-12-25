@@ -7,6 +7,7 @@ import { h, safeLink } from "../../ui/dom.js";
 import { count } from "../../ui/format.js";
 import { icon } from "../../ui/icons.js";
 import { outMark } from "../../ui/outmark.js";
+import { stateMark } from "../law/state.js";
 
 // 문서의 갈래: 법령과, EU 집행위원회가 낸 문서 세 갈래(가이던스와 질의응답, 등록부 이용 안내서, 보고서와 안내 자료)
 export const GROUPS = [
@@ -42,6 +43,7 @@ function row(act, pdfs) {
       h("a", { href: `#law-${act.id}`, text: act.name }),
       h("span", { class: "law-official", lang: "en", text: `${act.official}${act.consolidated ? ` (consolidated ${act.consolidated})` : ""}` }),
       act.remark ? h("span", { class: "law-remark", text: firstSentence(act.remark) }) : null,
+      act.state ? h("span", { class: "law-item-state" }, stateMark(act.state)) : null,
     ]),
     h("p", { class: "law-item-size" }, [h("span", { text: size(act) }), waiting ? h("span", { class: "pill", text: waiting }) : null]),
     h("p", { class: "law-item-links" }, [

@@ -7,13 +7,14 @@
 - laws/search.json: 법령 검색에 쓰는 글(조각마다 원문과 번역을 이은 것). 안내 문서(가이던스, 등록부 안내서, 보고서)의 것은 laws/search-guides.json에 따로 둔다(화면이 필요할 때만 받게)
 - laws/changes/<문서 id>.json: 앞선 판과 견줘 달라진 문단(tools.laws.revisions). 앞선 판이 있는 문서만 만든다. 목록과 문서의 자료에는 한 줄(changes)을 싣는다
 원문은 저장소에 받아 둔 EU 법령의 글(collected/archive/pages/)과 집행위원회 문서의 글(originals/text/)이고, 번역은 data/laws-ko/에 있다.
+법령마다의 현행 여부(통합본인지, 반영되지 않은 정정이 있는지)는 tools.laws.currency가 가려 state에 싣는다.
 번역 자료의 검수 표시(checked)와 일부러 바꾼 번역(tools.laws.spoil)은 사이트에 싣지 않는다.
 """
 import json
 import pathlib
 import shutil
 
-from tools.laws import catalog, corpus, gloss, look, maps, outline, revisions
+from tools.laws import catalog, corpus, currency, gloss, look, maps, outline, revisions
 
 SEARCHED = ("recitals", "article", "annex", "section", "appendix")           # 검색에 넣는 조각
 LISTED = ("recitals", "division", "article", "annex", "section", "appendix")  # 차례에 보이는 조각
@@ -63,7 +64,7 @@ def _part(part, memory, units=(), homes=None, number=""):
 def listing(act_body):
     """목록에 싣는 한 줄: 본문을 뺀 값과 차례."""
     parts = act_body["parts"]
-    return {**{name: act_body[name] for name in ("id", "group", "name", "short", "official", "url", "consolidated", "received", "pages", "rule", "remark", "progress", "changes") if name in act_body},
+    return {**{name: act_body[name] for name in ("id", "group", "name", "short", "official", "url", "consolidated", "received", "pages", "rule", "remark", "state", "progress", "changes") if name in act_body},
             "articles": sum(part["kind"] == "article" for part in parts), "annexes": sum(part["kind"] in ("annex", "appendix") and bool(part["blocks"]) for part in parts),
             "sections": sum(part["kind"] == "section" for part in parts),
             "toc": [{"id": part["id"], "kind": part["kind"], "level": part["level"], "ko": part["ko"], "title": part["title"], "titleKo": part["titleKo"]}
@@ -109,7 +110,10 @@ def write(data_out):
     bodies = [body(act, found, memory, homes) for act, found in documents]
     _pictures(folder, documents)
     changed = revisions.write(folder, documents, memory)   # 앞선 판과 달라진 곳(문서마다의 파일)과, 목록에 실을 한 줄
+    states = currency.states([act for act, _ in documents], {number: home["holds"] for number, home in homes.items()})   # 법령마다의 현행 여부
     for act_body in bodies:
+        if act_body["id"] in states:
+            act_body["state"] = states[act_body["id"]]
         if act_body["id"] in changed:
             act_body["changes"] = changed[act_body["id"]]
         _dump(folder / f"{act_body['id']}.json", act_body)

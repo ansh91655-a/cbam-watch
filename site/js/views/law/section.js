@@ -43,6 +43,12 @@ function formulaNote(part, source) {
     h("span", { text: `이 ${part.kind === "annex" ? "부속서" : "부분"}의 수식 ${count(part.formulas)}개는 원문에 이미지로 포함되어 있어 수식 번호(예: (Equation 4))만 표시됩니다. 수식은 ` }), outside(source), h("span", { text: "에서 확인해 주세요." })]);
 }
 
+// 정정되었는데 싣고 있는 글에는 반영되지 않은 부속서의 머리에 그 사실을 적는다. fixed는 { by: 정정 규정의 이름, href }다.
+function fixedNote(fixed) {
+  if (!fixed) return null;
+  return h("p", { class: "law-fixed-note" }, [h("span", { text: `이 부속서는 ${fixed.by}으로 정정되었습니다. 아래는 정정 전의 내용입니다.` }), h("a", { href: fixed.href, text: "정정된 내용 보기" })]);
+}
+
 // 접어 두는 조각에는 머리가 없다. 펼친 안쪽에 조각을 통째로 인용하는 단추를 둔다(문단의 단추는 자판의 차례에 없다)
 function folded(part, body, open) {
   return h("details", { class: "law-part law-fold", id: `p-${part.id}`, open: open || null }, [
@@ -50,8 +56,8 @@ function folded(part, body, open) {
     part.blocks.length ? h("div", { class: "law-head-tools law-fold-tools" }, partButton(part)) : null, ...body]);
 }
 
-// here는 주소가 이 조각을 가리키는지, piece는 조각을 부르는 말(조문, 부분), links는 개정 지시가 가리키는 조로 가는 링크({ 문단: { href, text } })다
-export function section(part, { here, needles, piece, paged, source, folder, linked, changed, links }) {
+// here는 주소가 이 조각을 가리키는지, piece는 조각을 부르는 말(조문, 부분), links는 개정 지시가 가리키는 조로 가는 링크({ 문단: { href, text } }), fixed는 이 조각을 고친 정정 규정(없으면 null)이다
+export function section(part, { here, needles, piece, paged, source, folder, linked, changed, links, fixed }) {
   if (part.kind === "division" || !part.blocks.length) return h("div", { class: "law-division", id: `p-${part.id}` }, heading(part, { paged }));   // 장의 이름이나, 글 없이 아래의 절이나 새 부속서를 담은 조각의 이름
   const rows = blockRows(part, here ? needles : [], { tool: rowButton(part), folder, links });
   if (FOLDED[part.kind]) return folded(part, rows, here);
@@ -59,6 +65,7 @@ export function section(part, { here, needles, piece, paged, source, folder, lin
   const waiting = part.blocks.length > 0 && missing === part.blocks.length;
   return h("section", { class: "law-part", id: `p-${part.id}`, "data-here": here ? "" : null, "data-waiting": waiting ? "" : null }, [
     heading(part, { paged, changed }),
+    fixedNote(fixed),
     waiting ? h("p", { class: "law-wait-note", text: `이 ${piece}의 국문 번역은 준비 중이며, 현재 원문만 제공합니다.` }) : null,
     missing > 0 && !waiting ? h("p", { class: "law-wait-note", text: `이 ${piece}의 일부 문단은 번역 준비 중으로, 원문만 표시됩니다.` }) : null,
     formulaNote(part, source), h("div", { class: "law-text" }, rows),

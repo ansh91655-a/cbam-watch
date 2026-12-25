@@ -76,6 +76,19 @@ def tables(lines):
     return entries
 
 
+# 부속서를 고치는 글은 표를 통째로 바꾼다고 적고 새 표를 싣는다. 새 표에 부문의 이름이 없으면 이 말의 이름을 쓴다.
+REPLACED = re.compile(r"\bthe table ‘([^’]+)’ is replaced\b")
+
+
+def replaced_tables(lines):
+    """고치는 글(합의 문안의 부속서 I)에서 새 표의 품목들을 읽는다. 표마다 그 표가 바꾸는 표의 이름을 부문으로 삼는다."""
+    named = []
+    for line in lines:
+        found = REPLACED.search(line)
+        named += [found.group(1)] if found else [line]
+    return tables(named)
+
+
 def between(lines, start, end):
     """start로 시작하는 줄 다음부터 end로 시작하는 줄 앞까지를 돌려준다(개정 표시는 떼고 견준다). 없으면 빈 목록."""
     begin = next((index for index, line in enumerate(lines) if clean(line) == start), None)

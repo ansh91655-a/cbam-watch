@@ -3,6 +3,7 @@
 // 조각(조, 부속서, 절)을 덧붙이면 그 조각의 달라진 곳으로 간다: #changes-<문서 id>.<조각>, #changes-<문서 id>.<몇 번째>.<조각>.
 // 규정 원문 화면의 조각 머리에 있는 '달라진 곳' 링크가 이 주소로 보낸다.
 // 달라진 낱말에는 표시를 한다: 옛 글에서 빠진 말은 지운 줄로, 새 글에 들어온 말은 밑줄로(js/laws/worddiff.js).
+// 원문은 조금만 바뀌었는데 국문의 표현이 크게 다른 문단(loose)은 원문에만 표시한다: 바뀌지 않은 내용이 개정된 것처럼 보이지 않게.
 // 자료는 사이트를 만들 때 받아 둔 두 판의 글을 문단마다 견줘 만든 것이다(tools/laws/revisions.py).
 import * as data from "../data.js";
 import { wordDiff } from "../laws/worddiff.js";
@@ -44,7 +45,7 @@ function cell(side, label, pair, other, row) {
     name,
     text(en, other ? other[0] : "", side, "en"),
     untranslated ? h("p", { class: "chg-ko chg-wait", text: side === "old" ? "이전 판의 이 문단은 번역 준비 중입니다." : "이 문단은 번역 준비 중입니다." })
-      : (ko === en ? null : text(ko, other && other[1] && other[1] !== other[0] ? other[1] : "", side, "ko")),
+      : (ko === en ? null : text(ko, !row.loose && other && other[1] && other[1] !== other[0] ? other[1] : "", side, "ko")),
   ]);
 }
 

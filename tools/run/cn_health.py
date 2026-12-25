@@ -7,6 +7,7 @@
 """
 import datetime
 
+from tools.cn.agreed import RULE as PROPOSAL_RULE
 from tools.cn.versions import newer_consolidated
 from tools.common.jsonio import KST, now_kst, read_json
 
@@ -14,7 +15,6 @@ CN = "data/cn.json"
 RELATED = "collected/archive/eur-lex-related.json"
 REFRESH = "collected/cn/refresh.json"
 RULES = "data/regulations.json"
-PROPOSAL_RULE = "cbam-downstream"
 ADOPTED = "채택"  # 단계 이름에 이 말이 들면 채택 단계다
 TELL_DAYS = 2    # 목록을 다시 만든 뒤 이만큼의 날 동안 알린다
 
@@ -59,8 +59,8 @@ def problems(cn=None, entries=None, rules=None, refresh=None, now=None):
     found = refresh_notes(refresh, newer_consolidated(str((cn.get("law") or {}).get("celex", "")), entries), now)
     rule = next((row for row in rules if row.get("id") == PROPOSAL_RULE), None)
     if rule and adopted(rule):
-        if cn.get("proposed") or (cn.get("council") or {}).get("added"):
-            found.append("품목 코드 조회: 하류제품 확대 개정안이 채택 단계에 들어감. 화면에는 '협상 전의 목록'이라는 안내가 붙었고, 최종 목록은 새 통합본이 나오면 스스로 바뀜")
+        if cn.get("proposed"):
+            found.append("품목 코드 조회: 하류제품 확대 개정안이 채택 단계에 들어감. 화면에는 '합의 문안의 목록'이라는 안내가 붙었고, 최종 목록은 새 통합본이 나오면 스스로 바뀜")
         if rule.get("positions"):
             found.append("기관별 입장 비교표: 하류제품 확대 개정안이 채택 단계에 들어감. 화면에는 '협상 전의 기록'이라는 안내가 붙었고, 합의된 내용은 표에 손으로 더해야 함")
     return found

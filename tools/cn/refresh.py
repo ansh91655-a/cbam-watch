@@ -71,7 +71,7 @@ def refresh(fetch_parts=None):
         return _note({"state": "failed", "celex": newer, "from": used, "problems": [f"새 통합본의 본문을 받지 못함: {why}"]})
     address = parts[0][1]
     law = [f"[주소] {address}", ""] + lines
-    data, found = build.assemble(law, build.read_lines("downstream-commission-DOC_2.txt"), build.read_lines("downstream-council.txt"), newer)
+    data, found = build.assemble(law, build.read_drafts(), newer)
     if found:
         return _note({"state": "failed", "celex": newer, "from": used, "problems": found})
     _keep_current(used)

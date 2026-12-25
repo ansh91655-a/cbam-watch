@@ -1,0 +1,14 @@
+{
+ "act": "reg-declarant-was-20261110",
+ "updated": "2026-12-25",
+ "blocks": {
+  "602b91c46c4e": "• Details 탭: 부문, 제품 코드, 원산지, 수입 제품 수량, 제품 단위 및 추정 배출량(tCO2)과 같은 더 세분된 조회 선택지를 제공한다.",
+  "adac92586af6": "o General: 수입 제품 수량(Tons와 MWh)과 추정 배출량(tCO2)을 세로 막대 그래프로 표시한다.",
+  "bc2f1f8e1ebe": "o Imported goods quantity: 부문별 수입 제품을 원그래프로 표시한다."
+ },
+ "checked": [
+  "602b91c46c4e",
+  "adac92586af6",
+  "bc2f1f8e1ebe"
+ ]
+}

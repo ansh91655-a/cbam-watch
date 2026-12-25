@@ -169,6 +169,27 @@ class ChainTest(unittest.TestCase):
             with unittest.mock.patch.object(revisions, "read_json", return_value={"docs": {}}):
                 self.assertEqual(revisions.chain(act), [])
 
+    def test_a_translation_that_differs_far_more_than_the_source_is_not_marked_word_by_word(self):
+        # 원문은 날짜 하나만 바뀌었는데 두 판의 국문이 통째로 다르면, 국문에는 달라진 낱말을 표시하지 않는다
+        source = "1. By {} of each year each declarant shall submit a declaration through the registry for the preceding calendar year."
+        old = [source.format("31 May"), "1. 신고인은 매년 5월 31일까지 등록부를 통하여 직전 역년에 관한 신고서를 제출하여야 한다."]
+        near = [source.format("30 September"), "1. 신고인은 매년 9월 30일까지 등록부를 통하여 직전 역년에 관한 신고서를 제출하여야 한다."]
+        far = [source.format("30 September"), "1. 각 신고인이 전년도분 신고서를 등록부로 내는 기한은 해마다 9월 30일로 한다."]
+        self.assertFalse(revisions._loose(old, near))
+        self.assertTrue(revisions._loose(old, far))
+        self.assertFalse(revisions._loose(old, [far[0], ""]))   # 아직 옮기지 않은 문단
+        view = pathlib.Path("site/js/views/changes.js").read_text(encoding="utf-8")
+        self.assertIn("!row.loose && other", view)
+
+    def test_the_published_comparisons_keep_the_same_words_where_the_source_is_the_same(self):
+        # 앞선 판의 국문은 지금 판의 국문에 맞춰 둔다. 원문이 조금만 바뀐 문단에서 국문이 통째로 달라 보이는 것이 다시 쌓이면 알아챈다
+        documents, memory = corpus.published()
+        rows = [row for act, parts in documents if parts for body in [revisions.public(act, parts, memory)] if body
+                for revision in body["revisions"] for part in revision["parts"] for row in part["rows"] if row["op"] == "changed"]
+        loose = [row["old"][0][:60] for row in rows if row.get("loose")]
+        self.assertGreater(len(rows), 100)
+        self.assertLess(len(loose), len(rows) / 20, loose[:5])
+
 
 class ViewTest(unittest.TestCase):
     """규정 원문의 조각 머리에서 그 조각의 달라진 곳으로, 달라진 곳에서 지금의 글로 오간다."""
