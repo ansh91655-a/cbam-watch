@@ -8,6 +8,7 @@
 //   [주소] https://…/#law-32023R0956.art-6.2
 //   ※ 국문은 CBAM 규제동향이 옮긴 비공식 번역입니다.
 // 아직 옮기지 않은 문단은 [국문] 줄과 마지막 줄이 없다.
+import { dated } from "../docs/dated.js";
 
 const SITE = "CBAM 규제동향";
 const NOTE = `※ 국문은 ${SITE}의 비공식 번역입니다.`;
@@ -26,7 +27,7 @@ export function partName(part) {
 export function source(act, part, page) {
   const where = [act.name, partName(part)].filter(Boolean).join(" ");
   const sheet = !isAct(act) && page ? `, PDF ${page}쪽` : "";
-  const edition = isAct(act) ? (act.consolidated ? `${act.consolidated} 통합본` : "") : ["EU 집행위원회", act.received ? `${act.received} 기준` : ""].filter(Boolean).join(", ");
+  const edition = isAct(act) ? (act.consolidated ? `${act.consolidated} 통합본` : "") : ["EU 집행위원회", dated(act)].filter(Boolean).join(", ");
   const detail = [act.official, edition].filter(Boolean).join(", ");
   return `${where}${sheet}${detail ? ` (${detail})` : ""}`;
 }

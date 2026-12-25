@@ -1,11 +1,12 @@
 // 부문별 모아 보기의 '안내 문서': 그 부문만 다루는 EU 집행위원회 문서와 그 큰 절, 그리고 모든 부문에 적용되는 문서.
+import { dated } from "../../docs/dated.js";
 import { count } from "../../ui/format.js";
 import { h } from "../../ui/dom.js";
 import { icon } from "../../ui/icons.js";
 
 // 문서 하나: 왼쪽에 이름과 가는 길, 오른쪽에 유의할 점과 그 문서의 큰 절
 function docCard(doc) {
-  const meta = [doc.pages ? `PDF ${count(doc.pages)}쪽` : "", doc.received ? `${doc.received} 기준` : ""].filter(Boolean).join(", ");
+  const meta = [doc.pages ? `PDF ${count(doc.pages)}쪽` : "", dated(doc)].filter(Boolean).join(", ");
   const toc = doc.sections.length > 1;
   return h("article", { class: "panel sector-doc" }, [
     h("div", { class: "sector-doc-name" }, [

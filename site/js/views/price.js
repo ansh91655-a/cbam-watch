@@ -45,7 +45,8 @@ function stats(book) {
     h("div", { class: "stat stat-hero" }, [
       h("span", { class: "stat-label", text: `${latest.label} 가격` }),
       h("span", { class: "stat-value" }, [h("span", { text: price(latest.value), "data-count": "", "data-count-from": before ? before.value : null }), h("small", { text: unit })]),
-      h("span", { class: "stat-note", text: latest.published ? `${koreanDate(latest.published)} 게시` : "" }),
+      h("span", { class: "stat-note", text: "인증서 1개(내재배출량 1tCO2e) 기준" }),
+      latest.published ? h("span", { class: "stat-note", text: `${koreanDate(latest.published)} 게시` }) : null,
     ]),
     change === null ? null : h("div", { class: "stat" }, [
       h("span", { class: "stat-label", text: `${before.label} 대비` }),

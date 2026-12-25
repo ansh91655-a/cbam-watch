@@ -47,18 +47,19 @@ const VIEWS = { home, news, toolkit, report, item, rules, procedure, price, calc
 // 브라우저 탭에 적는 화면 이름. 화면이 이름을 돌려주면(소식 하나의 제목 등) 그것을 쓴다.
 const NAMES = { news: "소식", toolkit: "기업 활용 자료", report: "사업자 배출량 보고서 작성 안내", item: "소식", rules: "규제", procedure: "입법 절차", price: "인증서 가격", calc: "EU CBAM 인증서 비용 추정", ukcalc: "영국 CBAM 비용 추정", countries: "국가별 기본값 비교", calendar: "일정", roadmap: "첫 CBAM 신고까지의 일정", prepare: "역할별 준비 목록", docs: "문서 자료실", laws: "규정 원문", qa: "EU 공식 질의응답", pdf: "PDF 나란히 보기", law: "규정 원문", changes: "개정 비교", terms: "용어집", cn: "품목 코드 조회", sector: "부문별 정보", handbook: "CBAM 해설서", about: "이용 안내", feedback: "의견 보내기", design: "색 변형", search: "검색" };
 const SITE_NAME = "CBAM 규제동향";
-const fresh = { text: "데이터를 불러오는 중", state: "ok" };
+const fresh = { site: null };   // 다 받은 site.json. 받기 전에는 불러오는 중이라고 적는다
 
 // 글을 날짜의 가운데에서 줄이 나뉘지 않는 조각들로.
 function unbroken(text) {
   return text.split(/(\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?)/).filter(Boolean).map((piece) => (/^\d{4}-/.test(piece) ? h("span", { class: "nb", text: piece }) : piece));
 }
 
-// 화면마다 있는 '출처 확인'과 '내용 변경' 자리를 채운다.
+// 화면마다 있는 '출처 확인'과 날짜의 자리를 채운다. 메뉴의 머리에는 그 메뉴의 날짜를, 바닥글에는 사이트 전체의 날짜를 적는다(ui/fresh.js).
 function stamp() {
   for (const node of document.querySelectorAll("[data-fresh], #freshness")) {
-    node.replaceChildren(h("span", {}, unbroken(fresh.text)));
-    node.dataset.state = fresh.state;
+    const now = fresh.site ? freshness(fresh.site, node.id === "freshness" ? "" : fresh.view) : { text: "데이터를 불러오는 중", state: "ok" };
+    node.replaceChildren(h("span", {}, unbroken(now.text)));
+    node.dataset.state = now.state;
   }
 }
 
@@ -69,7 +70,7 @@ async function fillChrome() {
     stage.textContent = site.stage;
     stage.hidden = false;
   }
-  Object.assign(fresh, freshness(site));  // 출처를 확인한 시각과 내용이 바뀐 날(ui/fresh.js)
+  fresh.site = site;
   stamp();
   document.getElementById("notice").textContent = site.notice || "";
   document.getElementById("independent").textContent = site.independent || "";
@@ -161,6 +162,7 @@ async function show(route) {
     note(route.name, name, hash);
     showReport(route.name);
   }
+  fresh.view = route.name;
   stamp();
   showPicked(main);  // 좁은 화면에서 가로로 넘겨 보는 고르기 줄에서 고른 것이 보이게 한다(ui/sidenav.js)
   watch(main);  // 새로 그린 것들이 화면에 들어올 때 차례로 나타나게 한다(ui/motion.js)

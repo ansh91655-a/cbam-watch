@@ -14,6 +14,10 @@ export function roleTarget(key) {
   return key ? `${PREFIX}${key}` : "";
 }
 
+// 고르는 줄에 적는 역할의 이름. 법령의 이름만으로는 한국의 제조기업이 자기 역할을 찾기 어려우므로 함께 적는다(duties.json과 prepare.json의 역할 설명과 같은 뜻).
+const ALSO = { operator: "한국 생산기업" };
+export const roleName = (role) => (ALSO[role.key] ? `${role.name}(${ALSO[role.key]})` : role.name);
+
 // 그 역할의 의무만. 역할을 주지 않으면 모두.
 export function forRole(duties, key) {
   return key ? (duties || []).filter((duty) => (duty.roles || []).includes(key)) : [...(duties || [])];

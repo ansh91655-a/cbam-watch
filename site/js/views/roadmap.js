@@ -2,6 +2,7 @@
 // 날짜와 글은 의무 일정(duties.json)과 게시된 일정(events.json)에서, 기간의 띠와 역할의 목표는 첫 신고 일정의 자료(roadmap.json)에서 온다. 나누는 셈은 js/roadmap/이 한다.
 // 수치 칸은 roadmap/stats.js, 띠와 설명은 bars.js, 날짜별 목록은 row.js, 달력 파일은 saver.js가 짓는다.
 // 주소: #roadmap(첫 역할), #roadmap-<역할>
+import { roleName } from "../calendar/roles.js";
 import * as data from "../data.js";
 import { itemsOf } from "../prepare/plan.js";
 import { lanesOf } from "../roadmap/bars.js";
@@ -79,7 +80,7 @@ export async function render(main, arg) {
   fill(main,
     head,
     h("nav", { class: "chips prep-roles", "aria-label": "역할 선택" }, roles.map((one) =>
-      h("a", { class: "chip", href: roleHref(roles, one.key), "aria-current": one.key === role.key ? "true" : null, text: one.name }))),
+      h("a", { class: "chip", href: roleHref(roles, one.key), "aria-current": one.key === role.key ? "true" : null, text: roleName(one) }))),
     role.about ? h("p", { class: "prep-about", text: role.about }) : null,
     stats(goal, rows, name),
     h("section", { class: "stack rm-chart", "aria-labelledby": "h-rm-chart" }, [
@@ -102,7 +103,7 @@ export async function render(main, arg) {
       dayList(rows.past, known, now),
     ]) : null,
     undated(role, plan),
-    h("p", { class: "prep-note", text: `${book.note || ""} 자료 기준일 ${koreanDate(book.asOf)}.` }),
+    h("p", { class: "prep-note", text: book.note || "" }),
     h("p", { class: "prep-links" }, [
       h("a", { href: role.key === roles[0].key ? "#prepare" : `#prepare-${role.key}` }, [icon("checklist", 15), h("span", { text: `${role.name}의 준비 목록` })]),
       h("a", { href: `#calendar-${(ahead[0] || goal.duty).date.slice(0, 4)}.role-${role.key}` }, [icon("calendar", 15), h("span", { text: `${role.name}의 의무 일정` })]),

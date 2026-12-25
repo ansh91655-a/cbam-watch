@@ -4,6 +4,7 @@ import re
 import urllib.parse
 
 from tools.common.jsonio import read_json, stamp
+from tools.originals import dates
 from tools.publish import changed, source_names
 
 # 문서 사본은 사이트 안의 files/ 아래에 싣는다(빌드가 originals/files/에서 복사한다). 원문 대장이 이 주소로 문서를 보여 주고 내려받게 한다.
@@ -84,10 +85,11 @@ def documents():
         if diff_path:
             diffs.append(diff_path)
         filename = doc["filename"]
+        # issued는 문서가 스스로 적은 날짜, date는 이 사이트가 그 판을 처음 받은 날
         rows.append({
             "id": doc["id"], "title": _title(doc), "filename": filename, "page": doc.get("page", ""),
             "format": filename.rsplit(".", 1)[-1].upper() if "." in filename else "",
-            "date": latest.get("date", ""), "bytes": latest.get("bytes", 0), "pages": latest.get("pages", 0),
+            "issued": dates.issued(doc), "date": latest.get("date", ""), "bytes": latest.get("bytes", 0), "pages": latest.get("pages", 0),
             "download": _download(latest, doc), "stored": bool(latest.get("file")),
             "versions": len(versions),
             "earlier": [{"date": version["date"], "download": _download(version, doc)} for version in versions[:-1] if version.get("file")],
@@ -169,5 +171,5 @@ def menu(rules, listed, items=None, topics=None, handbook=None, uses=None):
 def site(counts, rules=None, listed=None, items=None, topics=None, handbook=None, uses=None):
     config = read_json("site/site.config.json", {})
     status = read_json("collected/status.json", {})
-    config.update({"builtAt": stamp(), "lastCollected": status.get("checkedAt", ""), "changedOn": changed.last(), "priceChecked": ((status.get("sources") or {}).get("ec-price") or {}).get("lastOk", ""), "counts": counts, "menu": menu(rules, listed, items, topics, handbook, uses)})
+    config.update({"builtAt": stamp(), "lastCollected": status.get("checkedAt", ""), "changedOn": changed.last(), "dates": changed.by_view(), "priceChecked": ((status.get("sources") or {}).get("ec-price") or {}).get("lastOk", ""), "counts": counts, "menu": menu(rules, listed, items, topics, handbook, uses)})
     return config

@@ -1,13 +1,14 @@
 /* 원문 대장(views/docs.js, views/docs/row.js): 문서마다 한 줄인 표. 표가 여럿이라 열의 너비를 정해 두어 서로 맞춘다 */
 @media (min-width: 641px) {   /* 휴대폰에서는 줄마다 쌓으므로 너비를 두지 않는다 */
   .doc-table table { table-layout: fixed; }
-  .doc-table th:nth-child(2) { width: 82px; }
-  .doc-table th:nth-child(3) { width: 142px; }
-  .doc-table th:nth-child(4) { width: 122px; }
-  .doc-table th:nth-child(5) { width: 112px; }
-  .doc-table th:nth-child(6) { width: 98px; }
+  .doc-table th:nth-child(2) { width: 78px; }
+  .doc-table th:nth-child(3) { width: 138px; }
+  .doc-table th:nth-child(4), .doc-table th:nth-child(5) { width: 118px; }
+  .doc-table th:nth-child(6) { width: 104px; }
+  .doc-table th:nth-child(7) { width: 94px; }
 }
 .doc-table td:nth-child(n+2) { font-size: var(--fs-s); white-space: nowrap; }
+.doc-table td:nth-child(5) { color: var(--ink-3); }   /* 수집일은 문서 날짜보다 옅게 */
 .doc-title { display: block; width: fit-content; color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 a.doc-title:is(:hover, :focus-visible) { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .doc-en { display: block; font-size: var(--fs-s); font-weight: 400; color: var(--ink-2); overflow-wrap: anywhere; }
@@ -17,25 +18,26 @@ a.doc-title:is(:hover, :focus-visible) { color: var(--link); text-decoration: un
 .doc-extra { margin-top: 6px; color: var(--ink-3); font-weight: 400; }
 .doc-extra .btn { padding: 2px 12px; font-size: 0.8rem; }
 /* 태블릿: 짧은 칸을 좁혀 문서 이름이 낱말 가운데에서 끊기지 않게 한다 */
-@media (max-width: 900px) and (min-width: 641px) {
+@media (max-width: 1023px) and (min-width: 641px) {
   .doc-table th, .doc-table td { padding-inline: 10px; }
-  .doc-table th:nth-child(2) { width: 62px; }
-  .doc-table th:nth-child(3) { width: 76px; }
-  .doc-table th:nth-child(4) { width: 102px; }
-  .doc-table th:nth-child(5) { width: 82px; }
-  .doc-table th:nth-child(6) { width: 76px; }
+  .doc-table th:nth-child(2) { width: 60px; }
+  .doc-table th:nth-child(3) { width: 74px; }
+  .doc-table th:nth-child(4), .doc-table th:nth-child(5) { width: 98px; }
+  .doc-table th:nth-child(6) { width: 74px; }
+  .doc-table th:nth-child(7) { width: 70px; }
   .doc-table td:nth-child(3) { white-space: normal; }
 }
 @media (max-width: 640px) {
-  /* 이름과 받기 단추를 첫 줄에, 형식·분량·기준일을 한 줄에 이어 적는다 */
+  /* 이름과 받기 단추를 첫 줄에, 형식·분량·문서 날짜를 한 줄에, 수집일은 그 아래에 적는다 */
   .doc-table.table-stack tr { grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 5px 14px; padding: 14px 16px; }
   .doc-table.table-stack tr[hidden] { display: none; }
   .doc-table.table-stack td::before { display: none; }
-  .doc-table.table-stack td:nth-child(4):not(:empty)::after { content: " 기준"; }   /* 열 이름이 보이지 않으므로 무슨 날짜인지 적는다 */
+  .doc-table.table-stack td:is(:nth-child(4), :nth-child(5)):not(:empty)::before { display: inline; content: attr(data-label) " "; font-weight: 400; }   /* 열 이름이 보이지 않으므로 무슨 날짜인지 적는다 */
   .doc-table.table-stack td:first-child { grid-column: 1 / 4; }
   .doc-table.table-stack td:last-child { grid-area: 1 / 4; }
-  .doc-table.table-stack td:nth-child(5) { grid-column: 1 / -1; }
+  .doc-table.table-stack td:is(:nth-child(5), :nth-child(6)) { grid-column: 1 / -1; }
 }
+@media (max-width: 340px) { .doc-table.table-stack td:nth-child(4):not(:empty) { grid-column: 1 / -1; } }
 /* 문서를 화면에서 바로 보는 창 */
 .viewer { width: min(1120px, 96vw); height: 92vh; max-width: none; max-height: none; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; background: #525659; box-shadow: 0 40px 120px -20px rgb(12 22 38 / 0.6); }
 .viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }

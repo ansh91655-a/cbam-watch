@@ -1,6 +1,8 @@
 // 원문 대장의 표와 그 한 줄. PDF는 문서 이름을 누르면 화면에서 바로 보고, 그 밖의 파일은 내려받는다.
+// 날짜는 둘로 나눠 적는다: 문서가 스스로 적은 날짜(없으면 비워 둔다)와 이 사이트가 그 판을 처음 받은 날.
 // 문서가 바뀌어 판이 둘 이상이면 이름 아래에서 바뀐 곳과 이전 판을 볼 수 있다.
 import * as data from "../../data.js";
+import { dated } from "../../docs/dated.js";
 import { empty, fill, h, pill, safeLink, table } from "../../ui/dom.js";
 import { bytes, count } from "../../ui/format.js";
 import { icon } from "../../ui/icons.js";
@@ -13,7 +15,7 @@ function diffView(result) {
   if (!result) return empty("비교 결과를 불러오지 못했습니다.");
   const stats = result.stats || {};
   return h("div", { class: "diff" }, [
-    h("p", { class: "count", text: `${result.fromDate} 판과 ${result.toDate} 판 비교: 변경 ${stats.changed || 0}, 추가 ${stats.added || 0}, 삭제 ${stats.removed || 0}${result.truncated ? " (앞부분만 표시)" : ""}` }),
+    h("p", { class: "count", text: `${result.fromDate} 수집본과 ${result.toDate} 수집본 비교: 변경 ${stats.changed || 0}, 추가 ${stats.added || 0}, 삭제 ${stats.removed || 0}${result.truncated ? " (앞부분만 표시)" : ""}` }),
     ...(result.blocks || []).map((block) => h("div", { class: "diff-block", "data-op": block.op }, [
       h("span", { class: "diff-label", text: LABEL[block.op] || block.op }),
       block.old ? h("p", { class: "diff-old", text: block.old }) : null,
@@ -44,7 +46,7 @@ function nameLink(doc) {
     link.addEventListener("click", (event) => {
       if (!canView() || event.metaKey || event.ctrlKey || event.shiftKey) return; // 새 탭으로 열려는 누름은 그대로 둔다
       event.preventDefault();
-      const meta = [filename(doc), size(doc), doc.date ? `${doc.date} 기준` : ""].filter(Boolean).join(", ");
+      const meta = [filename(doc), size(doc), dated(doc)].filter(Boolean).join(", ");
       openViewer({ title: nameOf(doc), meta, url: link.href, filename: doc.filename });
     });
   }
@@ -69,7 +71,7 @@ function versions(doc) {
   const extra = [
     doc.versions > 1 ? h("span", { text: `${doc.versions}번째 판` }) : null,
     changed,
-    ...(doc.earlier || []).map((version) => safeLink(version.download, `${version.date} 판 내려받기`, { target: null })),
+    ...(doc.earlier || []).map((version) => safeLink(version.download, `${version.date} 수집본 내려받기`, { target: null })),
     doc.linked === false ? pill("게시 페이지에서 링크 삭제됨", "warn") : null,
   ].filter(Boolean);
   return extra.length ? [h("div", { class: "doc-extra ref-links" }, extra), detail] : [];
@@ -89,6 +91,7 @@ function row(doc) {
     ]),
     h("td", { text: doc.format || "파일" }),
     h("td", { text: size(doc) }),
+    h("td", { text: doc.issued || "" }),
     h("td", { text: doc.date || "" }),
     h("td", {}, doc.law ? h("a", { href: `#law-${doc.law}`, "aria-label": `${doc.ko || doc.title}: 원문과 국문 번역 보기`, text: "번역 보기" }) : null),   // 규정 원문 화면에 번역해 실은 문서
     h("td", {}, save),
@@ -96,7 +99,7 @@ function row(doc) {
 }
 
 export function docTable(documents, name) {
-  const list = stackable(table(["문서", "형식", "분량", "기준일", "국문 번역", "내려받기"], documents.map(row), name));
+  const list = stackable(table(["문서", "형식", "분량", "문서 날짜", "수집일", "국문 번역", "내려받기"], documents.map(row), name));
   list.classList.add("doc-table");
   return list;
 }

@@ -63,6 +63,8 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .tabs, body[d
 .law-list { border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); }
 .law-list > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 13px 20px; font-weight: 650; cursor: pointer; }
 .law-list > summary svg { color: var(--brand); }
+.fold-about { font-size: var(--fs-s); font-weight: 400; color: var(--ink-3); }
+.law-list > summary:hover, .law-linked > summary:hover { color: var(--link); }
 .law-list[open] > summary { border-bottom: 1px solid var(--line-2); }
 .law-list ul { margin: 0; padding: 4px 20px 10px; list-style: none; }
 .law-item { display: grid; grid-template-columns: minmax(0, 1fr) 11.5rem 21rem; gap: 4px 24px; align-items: baseline; padding: 12px 0; }
@@ -111,7 +113,7 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .tabs, body[d
 .law-fold-tools { display: flex; justify-content: flex-end; padding: 4px 0 8px; }
 /* 조각에 이어진 것(의무 일정, 소식, 용어). 접어 두고, 펼치면 갈래마다 한 줄씩 보인다 */
 .law-linked { margin-top: 12px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface-2); font-size: var(--fs-s); }
-.law-linked > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 9px 14px; cursor: pointer; font-weight: 650; color: var(--ink-2); }
+.law-linked > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 9px 14px; cursor: pointer; font-weight: 650; color: var(--ink-2); }
 .law-linked > summary .count { font-weight: 500; }
 .law-linked[open] > summary { border-bottom: 1px solid var(--line-2); }
 .law-linked-row { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 4px 12px; padding: 9px 14px; }
@@ -125,8 +127,8 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .tabs, body[d
 @media (max-width: 640px) { .law-linked-row { grid-template-columns: minmax(0, 1fr); } }
 /* 받아 둘 때 뒷부분을 뺀 부속서의 끝: 싣지 않은 부분이 있다고 알린다 */
 .law-cut-note { margin: 12px 0; padding: 10px 14px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--surface-2); font-size: var(--fs-s); color: var(--ink-2); }
-.law-fold summary { display: flex; align-items: baseline; gap: 10px; padding: 2px 0 8px; font-weight: 700; cursor: pointer; }
-.law-fold:not([open]) summary { padding-bottom: 6px; }
+.law-fold > summary { display: flex; align-items: center; gap: 10px; padding: 2px 0 8px; font-weight: 700; cursor: pointer; }
+.law-fold:not([open]) > summary { padding-bottom: 6px; }
 .law-source { font-size: var(--fs-s); color: var(--ink-3); }
 .find-jump:empty { display: none; }
 .find-jump .chip { display: inline-flex; align-items: center; gap: 6px; }

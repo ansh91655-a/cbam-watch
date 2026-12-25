@@ -57,6 +57,9 @@ class AgendaTest(unittest.TestCase):
         self.assertEqual(run("(({ past, ahead }) => [past.length, ahead.length])(a.split(all.slice(0, 2), 2026, '2026-12-25'))"), [1, 1])
         self.assertEqual(run("(({ past, ahead }) => [past.length, ahead.length])(a.split(all.slice(2), 2027, '2026-12-25'))"), [0, 4])
 
+    def test_the_first_year_shown_has_something_ahead(self):
+        self.assertEqual(run("['2026-12-10', '2026-12-18', '2026-12-25', '2027-07-01'].map((now) => a.landingYear(all, now))"), [2026, 2027, 2027, 2027])   # 남은 것이 날짜 없는 일정뿐이어도 다음 해, 남은 일정이 없으면 올해
+
     def test_nearest_skips_events_without_a_day(self):
         self.assertEqual(run("[a.nearest(all, '2026-12-25').entry.date, a.nearest(all, '2026-12-25', '기한').entry.date]"), ["2027-01-01", "2027-03-31"])
         self.assertIsNone(run("a.nearest(all, '2030-01-01')"))

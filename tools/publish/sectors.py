@@ -80,7 +80,7 @@ def _doc(act, pdfs):
     sections = [{"id": part["id"], "ko": part.get("ko", ""), "titleKo": part.get("titleKo", ""), "title": part.get("title", "")}
                 for part in act.get("toc", []) if part.get("kind") == "section" and part.get("level", 0) <= 1 and (part.get("titleKo") or part.get("title"))]
     return {"id": act["id"], "name": act.get("name", act["id"]), "group": act.get("group", "act"), "official": act.get("official", ""), "pages": act.get("pages", 0),
-            "received": act.get("received", ""), "remark": act.get("remark", ""), "pdf": act["id"] in pdfs, "sections": sections[:SECTIONS], "more": max(0, len(sections) - SECTIONS)}
+            "issued": act.get("issued", ""), "received": act.get("received", ""), "remark": act.get("remark", ""), "pdf": act["id"] in pdfs, "sections": sections[:SECTIONS], "more": max(0, len(sections) - SECTIONS)}
 
 
 def _calc(sector, calc):

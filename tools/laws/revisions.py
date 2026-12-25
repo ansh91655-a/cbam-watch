@@ -54,7 +54,7 @@ def _document_chain(act):
         while tag in tags:   # 같은 날에 판이 둘이면 뒤의 것에 표시를 붙인다
             tag += "b"
         tags.add(tag)
-        found.append({"tag": tag, "date": version.get("date", ""), "label": f"{version.get('date', '')} 기준", "path": path, "url": doc.get("url", "")})
+        found.append({"tag": tag, "date": version.get("date", ""), "label": f"{version.get('date', '')} 수집본", "path": path, "url": doc.get("url", "")})
     return found
 
 
@@ -69,7 +69,7 @@ def current(act):
         day = act.get("consolidated", "")
         return {"tag": "", "date": day, "label": f"{day} 통합본" if day else "현행본"}
     day = act.get("received", "")
-    return {"tag": "", "date": day, "label": f"{day} 기준" if day else "현행본"}
+    return {"tag": "", "date": day, "label": f"{day} 수집본" if day else "현행본"}
 
 
 def steps(act, parts):

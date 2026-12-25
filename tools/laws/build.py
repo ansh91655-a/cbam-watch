@@ -36,7 +36,7 @@ def body(act, found, memory, homes=None):
     return {
         "id": act["id"], "group": act.get("group", "act"), "name": act["name"], "short": act.get("short", act["name"]),
         "official": act.get("official") or catalog.official(act["celex"], front), "url": act["url"],
-        "consolidated": act["consolidated"], "received": act.get("received", ""), "pages": act.get("pages", 0), "rule": act["rule"], "remark": act.get("remark", ""),
+        "consolidated": act["consolidated"], "issued": act.get("issued", ""), "received": act.get("received", ""), "pages": act.get("pages", 0), "rule": act["rule"], "remark": act.get("remark", ""),
         "notice": next((line for line in front if line.startswith((NOTICE, DISCLAIMER))), ""),
         "progress": corpus.progress(found, memory),
         "parts": [_part(part, memory, units, homes, catalog.number_of(act["celex"]) if act.get("celex") else "") for part in found],
@@ -64,7 +64,7 @@ def _part(part, memory, units=(), homes=None, number=""):
 def listing(act_body):
     """목록에 싣는 한 줄: 본문을 뺀 값과 차례."""
     parts = act_body["parts"]
-    return {**{name: act_body[name] for name in ("id", "group", "name", "short", "official", "url", "consolidated", "received", "pages", "rule", "remark", "state", "progress", "changes") if name in act_body},
+    return {**{name: act_body[name] for name in ("id", "group", "name", "short", "official", "url", "consolidated", "issued", "received", "pages", "rule", "remark", "state", "progress", "changes") if name in act_body},
             "articles": sum(part["kind"] == "article" for part in parts), "annexes": sum(part["kind"] in ("annex", "appendix") and bool(part["blocks"]) for part in parts),
             "sections": sum(part["kind"] == "section" for part in parts),
             "toc": [{"id": part["id"], "kind": part["kind"], "level": part["level"], "ko": part["ko"], "title": part["title"], "titleKo": part["titleKo"]}

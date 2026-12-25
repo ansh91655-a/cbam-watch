@@ -1,9 +1,16 @@
 // 사이트의 화면 목록. 찾는 말이 화면의 이름이나 그 화면을 부르는 말이면 그 화면으로 바로 가는 길을 보여 준다.
 // 화면 요소를 다루지 않으므로 node로 시험한다(tests/test_search.py).
 // 화면의 이름과 설명, 그 화면을 찾을 때 쓸 만한 말(words)은 화면의 묶음을 적은 표(js/nav/map.js)에서 온다. 이름은 길게 부르는 이름(title)을 쓴다.
+// 부문별 정보는 화면 하나이지만 부문마다 주소가 있으므로 부문의 이름으로도 찾게 한다(부문의 목록은 sources/sectors.json과 같아야 한다: tests/test_nav.py).
 import { allScreens } from "../nav/map.js";
 
-export const PAGES = allScreens().map((one) => ({ href: one.href, name: one.title, about: one.about, words: [...(one.title === one.name ? [] : [one.name]), ...one.words] }));
+const SECTORS = [["steel", "철강", ["steel", "강재"]], ["aluminium", "알루미늄", ["aluminium", "aluminum"]], ["cement", "시멘트", ["cement", "클링커"]],
+  ["fertilisers", "비료", ["fertilisers", "fertilizer"]], ["hydrogen", "수소", ["hydrogen"]], ["electricity", "전력", ["electricity", "전기"]]];
+
+export const PAGES = [
+  ...allScreens().map((one) => ({ href: one.href, name: one.title, about: one.about, words: [...(one.title === one.name ? [] : [one.name]), ...one.words] })),
+  ...SECTORS.map(([id, name, words]) => ({ href: `#sector-${id}`, name: `${name} 부문 정보`, about: "대상 품목, 안내 문서, 기본값, 의무 일정, 소식", words: [name, `${name} 부문`, ...words] })),
+];
 
 const fold = (text) => String(text || "").toLowerCase();
 const squeeze = (text) => fold(text).replace(/\s+/g, "");

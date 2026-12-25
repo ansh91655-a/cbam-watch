@@ -25,7 +25,7 @@
 }
 @media (max-width: 999px) {
   .law-toc { border: 1px solid var(--pane-line); border-radius: var(--radius); background: var(--pane); }
-  .law-toc summary { display: flex; align-items: baseline; gap: 10px; padding: 11px 16px; font-weight: 650; cursor: pointer; }
+  .law-toc summary { display: flex; align-items: center; gap: 10px; padding: 11px 16px; font-weight: 650; cursor: pointer; }
   .law-toc details[open] > summary { border-bottom: 1px solid var(--line-2); }
   .law-toc details > ul { max-height: 52vh; padding: 8px; overflow-y: auto; }
 }

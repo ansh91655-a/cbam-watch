@@ -25,7 +25,7 @@ export function when(rule) {
   if (rule.nextDate) return { date: rule.nextDate, tail: (rule.nextTitle || rule.next || "").includes("잠정") ? "다음 일정(잠정)" : "다음 일정" };
   if (stage === "ended" && rule.dates) return null;
   const date = movedOn(rule);
-  return date ? { date, tail: stage === "ended" ? "" : "최근 변경" } : null;
+  return date ? { date, tail: stage === "ended" ? "" : "단계 변경" } : null;
 }
 
 // 칸에 적는 현재 단계. 날짜는 옆에 따로 적으므로 단계의 이름에 든 날짜("2027년 1월 1일 시행 예정")는 뺀다
@@ -64,11 +64,12 @@ export function mapBlock(rules, map) {
   const base = byId.get(map.root.id);
   return h("section", { class: "stack", "aria-labelledby": "h-map" }, [
     h("div", { class: "sec-head" }, [h("h2", { id: "h-map", text: "규제 구성도" }), h("span", { class: "count", text: `${rules.length}건` })]),
+    h("p", { class: "sec-lead", text: "시행 중인 규정에는 적용일을, 절차가 진행 중인 규제에는 다음 일정을 표시합니다. 다음 일정이 정해지지 않은 규제에는 마지막으로 진행된 단계의 날짜를 표시합니다." }),
     h("div", { class: "rmap" }, [
       h("div", { class: "rmap-root" }, [
         h("div", { class: "rmap-root-text" }, [
           h("a", { class: "rmap-root-name", href: `#rules-${map.root.id}`, text: keepWhole(map.root.name) }),
-          h("p", { class: "rmap-root-now" }, [h("b", { text: base.stage }), base.dates ? h("span", { text: `${day(base.dates.published)} 관보 게재` }) : null, base.nextDate ? h("span", { text: `${day(base.nextDate) || base.nextDate} 다음 일정` }) : null]),
+          h("p", { class: "rmap-root-now" }, [h("b", { text: base.stage }), base.dates ? h("span", { text: `${day(base.dates.applies)} 적용` }) : null, base.nextDate ? h("span", { text: `${day(base.nextDate) || base.nextDate} 다음 일정` }) : null]),
           ...map.root.also.map((one) => h("a", { class: "rmap-root-also", href: `#rules-${one.id}`, text: keepWhole(one.name) })),
         ]),
       ]),

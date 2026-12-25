@@ -11,6 +11,7 @@
 .prep-soon { display: grid; gap: 10px; }
 .prep-soon h2 { font-size: var(--fs-m); color: var(--ink-2); }
 .prep-soon-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(214px, 1fr)); margin: 0; padding: 0; overflow: hidden; list-style: none; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+@media (min-width: 641px) and (max-width: 1000px) { .prep-soon-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .prep-soon-list > li { box-shadow: -1px 0 0 var(--line-2), 0 -1px 0 var(--line-2); }
 .prep-soon-card { display: grid; align-content: start; gap: 5px; height: 100%; padding: 16px 20px 17px; color: var(--ink); text-decoration: none; }
 .prep-soon-card:hover .prep-soon-title { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }

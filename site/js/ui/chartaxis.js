@@ -23,6 +23,11 @@ export function valueAxis(values) {
   return { min, max, ticks };
 }
 
+// 세로축이 0에서 시작하지 않을 때 그림 아래에 적는 말. 높이의 차이가 값의 차이보다 커 보이기 때문이다. 0에서 시작하면 빈 글.
+export function cutNote(axis, unit) {
+  return axis.min > 0 ? `세로축은 ${axis.min}${unit}부터 표시합니다.` : "";
+}
+
 // 달의 첫날에 눈금을 둔다: [{ at, month: "4월", year: "2027년" 또는 "" }]. 해는 처음 눈금과 1월에만 적는다.
 // 기간이 길어지거나 그림의 너비(wide)가 좁아 이름이 겹치면 석 달, 여섯 달, 한 해, 두 해 간격으로 넓힌다.
 export function timeTicks(from, to, wide, stacked = false) {

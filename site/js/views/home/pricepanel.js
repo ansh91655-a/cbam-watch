@@ -32,6 +32,7 @@ export function pricePanel(book) {
       h("div", { class: "price-now" }, [
         h("p", { class: "price-label", text: `${latest.label} CBAM 인증서 가격` }),
         h("p", { class: "price-fig" }, [h("b", { text: price(latest.value) }), h("span", { text: unit })]),
+        h("p", { class: "price-per", text: "인증서 1개(내재배출량 1tCO2e) 기준" }),
         h("p", { class: "price-change", "data-dir": change > 0 ? "up" : change < 0 ? "down" : null, text: `직전 기간 대비 ${signed(change)}` }),
         recentRows(rows, unit),
         nextNote(book),
