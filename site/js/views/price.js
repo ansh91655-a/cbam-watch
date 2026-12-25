@@ -6,6 +6,7 @@ import { bookFigure } from "../figure/book.js";
 import { figureSection } from "../figure/section.js";
 import { priceChart } from "../ui/chart.js";
 import { band } from "../ui/band.js";
+import { delta } from "../ui/cells.js";
 import { empty, fill, h, safeLink, table } from "../ui/dom.js";
 import { countdown, koreanDate, price, signed, today } from "../ui/format.js";
 import { lawRefs } from "../ui/lawrefs.js";
@@ -79,11 +80,11 @@ function priceRows(rows, shown, unit) {
   const newest = [...rows].reverse();
   return stackable(table(["적용 기간", { text: "게시일", num: true }, { text: `가격(${unit})`, num: true }, { text: "직전 대비", num: true }], newest.slice(0, shown).map((row, index) => {
     const before = newest[index + 1];
-    return h("tr", {}, [
+    return h("tr", { class: index === 0 ? "row-now" : null }, [
       h("td", {}, [h("span", { text: row.label }), row.assumed ? h("span", { class: "count", text: "적용 기간은 게시일을 기준으로 추정했습니다." }) : null]),
       h("td", { class: "num", text: row.published || "" }),
       h("td", { class: "num" }, h("strong", { text: price(row.value) })),
-      h("td", { class: "num", text: before ? signed(row.value - before.value) : "" }),
+      h("td", { class: "num" }, before ? delta(row.value - before.value, signed(row.value - before.value)) : null),
     ]);
   }), "기간별 CBAM 인증서 가격"));
 }

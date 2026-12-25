@@ -55,6 +55,12 @@
   --head-rest: #060c28;   /* 화면 맨 위에 있을 때의 머리글(비치지 않는다) */
   --head-line: rgba(255, 255, 255, 0.09);
   --hero-bg: #070e2c;   /* 공유 미리보기 그림의 바탕(tools/art): 빛 번짐 없는 남색 단색(2026-12-17) */
+  /* 표의 모양(table.css). 표의 색과 틀을 바꾸려면 여기만 고친다: 머리줄의 바탕, 글자, 그 아래의 선, 바깥 선, 모서리 */
+  --table-head: #0a1540;
+  --table-head-ink: #ffffff;
+  --table-head-line: 2px solid var(--accent);
+  --table-edge: 1px solid var(--line);
+  --table-radius: 10px;
   --photo-deep: #081031;   /* 사진이 잠기는 바탕: 첫 화면의 큰 머리와 사진이 있는 머리 띠 */
   --photo-veil: 8 16 49;   /* 사진 위에 덮는 면. --photo-deep과 같은 색을 rgb()에 넣을 수로 적은 것 */
   --band-bg: radial-gradient(640px 260px at 88% 120%, rgba(43, 89, 224, 0.55), transparent 65%), linear-gradient(120deg, #050b24, #0a1540 60%, #0f1f5c);

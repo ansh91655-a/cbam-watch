@@ -51,7 +51,6 @@
 .calc-compare { display: grid; gap: 10px; padding: 16px 18px 18px; border-radius: 14px; background: var(--brand-soft); }
 .calc-compare h3 { font-size: var(--fs-m); }
 .calc-compare > p:not(.count) { font-weight: 600; color: var(--ink); }
-.calc-compare .table-wrap { border-radius: 12px; box-shadow: none; background: var(--surface); }
 .calc-compare th, .calc-compare td { padding: 9px 16px; }
 .calc-compare tbody th { background: none; font-size: var(--fs-s); font-weight: 600; color: var(--ink-2); white-space: normal; }
 .calc-compare tbody tr:last-child th, .calc-compare tbody tr:last-child td { border-bottom: 0; font-weight: 700; color: var(--ink); }
@@ -60,7 +59,6 @@
 .calc-out .sec-head { align-items: center; }
 .calc-out .sec-head .btn { padding: 7px 16px; }
 /* 여러 품목 모아 보기: 담아 둔 추정의 표와 합계 */
-.calc-basket .table-wrap { box-shadow: none; }
 .calc-basket-good { display: grid; gap: 2px; min-width: 150px; max-width: 30em; }
 .calc-basket-good .calc-good-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .calc-basket-acts { display: flex; gap: 6px; justify-content: flex-end; }

@@ -75,7 +75,7 @@ html[data-theme="midnight"] .ct-picked .ct-home { color: var(--accent); }   /* �
   .ct-add select { width: 100%; min-width: 0; }
   .ct-add .btn { flex: none; }
   /* 수치 칸: 대한민국과 순서는 한 줄씩, 가장 낮은 국가와 가장 높은 국가는 나란히 */
-  .ct-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ct-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ct-stats .stat { padding: 16px 18px 18px; }
   .ct-stats .stat:nth-child(-n+2) { grid-column: 1 / -1; }
   .ct-stats .stat:nth-child(n+3) .stat-value { font-size: 1.5rem; }

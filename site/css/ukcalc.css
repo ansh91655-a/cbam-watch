@@ -2,7 +2,6 @@
 .calc-field .field input[readonly] { background: var(--surface-2); color: var(--ink-2); }   /* 공표된 요율: 고칠 수 없는 값 */
 .calc-stats .stat-note + .stat-note { margin-top: -2px; }
 /* EU CBAM과 비교: 첫 열은 항목, 뒤의 두 열은 같은 너비 */
-.ukcalc-eu .table-wrap { box-shadow: none; }
 .ukcalc-eu th[scope="row"] { width: 22%; background: none; font-size: var(--fs-s); font-weight: 600; color: var(--ink-2); white-space: normal; text-align: left; }
 .ukcalc-eu td { width: 39%; }
 .ukcalc-eu tbody tr:nth-last-child(-n+2) td { font-weight: 700; }

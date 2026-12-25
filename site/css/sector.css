@@ -8,7 +8,7 @@
 .sector-pick a[aria-current="page"] { border-color: var(--brand); background: var(--brand); color: var(--on-brand); font-weight: 700; }
 .sector-pick a[aria-current="page"] .chipicon { background: color-mix(in srgb, var(--on-brand) 16%, transparent); color: var(--on-brand); }
 
-.sector-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin: 0; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); overflow: hidden; }
+.sector-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin: 0; border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); overflow: hidden; }
 .sector-facts > div { display: grid; gap: 4px; align-content: start; padding: 16px 20px; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); margin: 0 -1px -1px 0; }
 .sector-facts dt { font-size: var(--fs-s); color: var(--ink-3); font-weight: 600; }
 .sector-facts dd { margin: 0; font-size: var(--fs-l); font-weight: 750; letter-spacing: -0.015em; line-height: 1.35; }
@@ -102,7 +102,7 @@ html[data-theme="midnight"] .sector-remark { background: var(--surface-2); color
 .sv-more:hover { border-color: var(--brand-bright); color: var(--brand-bright); }
 .sv-more .icon { transform: rotate(90deg); transition: transform 0.15s; }
 .sv-more[aria-expanded="true"] .icon { transform: rotate(-90deg); }
-.sv-extra > td { padding: 0; background: color-mix(in srgb, var(--brand-bright) 4%, transparent); }
+.sv-table > table > tbody > .sv-extra > td { padding: 0; font-weight: 400; background: color-mix(in srgb, var(--brand-bright) 4%, transparent); }
 /* 펼친 줄의 내용은 표의 너비를 넓히지 않는다(안쪽 표가 넓으면 그 안에서 옆으로 민다) */
 .sv-detail { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 16px 28px; box-sizing: border-box; width: 0; min-width: 100%; padding: 18px 20px 20px; }
 .sv-block { display: grid; gap: 8px; align-content: start; min-width: 0; }
@@ -113,7 +113,6 @@ html[data-theme="midnight"] .sector-remark { background: var(--surface-2); color
 .sv-marked > div { display: grid; gap: 2px; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--pane-2); }
 .sv-marked dt { font-size: 0.78rem; color: var(--ink-3); font-weight: 600; }
 .sv-marked dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }
-.sv-detail .table-wrap { box-shadow: none; background: var(--pane-2); }
 .sv-detail th[scope="row"] { background: none; font-size: var(--fs-s); color: var(--ink); white-space: normal; }
 .sv-detail tbody tr:last-child th { border-bottom: 0; }
 .sv-detail th[scope="row"] .pill { margin-left: 8px; }
@@ -142,7 +141,6 @@ html[data-theme="midnight"] .sector-remark { background: var(--surface-2); color
 .route .fig { max-width: none; }
 .route-lead { max-width: 92ch; line-height: 1.75; }
 .route h3 { margin-top: 6px; font-size: 1.05rem; }
-.route .table-wrap { box-shadow: none; }
 .route tbody th { min-width: 8em; background: none; font-size: inherit; font-weight: 700; color: var(--ink); text-align: left; white-space: normal; }
 .route td[data-col="cn"] { min-width: 8.5em; font-variant-numeric: tabular-nums; }
 .route td[data-col="route"], .route td[data-col="from"] { min-width: 9em; }

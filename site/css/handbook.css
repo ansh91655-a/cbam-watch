@@ -48,7 +48,7 @@ ol.hb-list { list-style: decimal; }
 .hb-formula-parts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 0; font-size: var(--fs-s); color: var(--ink-2); }
 .hb-formula-parts dt { font-weight: 700; }
 .hb-formula-parts dd { margin: 0; }
-.hb-main .table-wrap { max-width: 86ch; box-shadow: none; }
+.hb-main .table-wrap { max-width: 86ch; }
 /* 줄의 머리 칸은 표 머리처럼 칠하지 않고 굵게만 한다(줄을 바꿔도 된다) */
 .hb-main tbody th { min-width: 5.4em; background: none; font-size: inherit; font-weight: 600; color: var(--ink); white-space: normal; }
 .hb-main tbody tr:last-child th { border-bottom: 0; }

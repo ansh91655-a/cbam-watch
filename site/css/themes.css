@@ -71,6 +71,7 @@ html[data-theme="midnight"] {
   --foot-bg: #040817;
   --feat-bg: linear-gradient(135deg, #15215c, #1d3190);
   --tip-bg: #1d3190;
+  --table-head: #1b2a6b;
   --t-law: #7c9bff;
   --t-legis: #a595ff;
   --t-declare: #5cc3f2;

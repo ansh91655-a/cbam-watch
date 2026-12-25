@@ -76,10 +76,11 @@ a.fig-tile:hover { border-color: color-mix(in srgb, var(--brand-bright) 45%, var
 
 /* ── 넣는지 아닌지의 표 ── */
 .fig-matrix { display: grid; gap: 10px; }
-.fig-matrix table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line-2); border-radius: 12px; background: var(--pane-2); font-size: var(--fs-s); overflow: hidden; }
+.fig-matrix table { width: 100%; border-collapse: separate; border-spacing: 0; border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); font-size: var(--fs-s); overflow: hidden; }
 .fig-matrix th, .fig-matrix td { padding: 9px 9px; border-bottom: 1px solid var(--line-2); text-align: center; vertical-align: middle; }
 .fig-matrix tbody tr:last-child > * { border-bottom: 0; }
-.fig-matrix thead th { background: none; font-size: 0.8rem; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+.fig-matrix thead th { background: none; font-size: 0.8rem; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.fig-matrix thead tr > * { border-bottom: var(--table-head-line); }
 .fig-matrix tbody th { display: grid; gap: 1px; padding-left: 13px; background: none; font-size: inherit; font-weight: 700; color: var(--ink); text-align: left; white-space: normal; }
 .fig-matrix tbody th small { font-size: 0.78rem; font-weight: 400; color: var(--ink-3); }
 .fig-dot { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--ink-3); border-radius: 50%; vertical-align: -2px; opacity: 0.55; }

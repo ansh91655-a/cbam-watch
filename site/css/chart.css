@@ -1,5 +1,5 @@
 /* 가격 그림. 선 2px, 끝점은 바탕색 고리를 두른 점, 눈금선은 가는 실선. 글은 모두 글자색 이름을 쓴다. */
-.chart-card { display: grid; gap: 10px; padding: 26px 28px 20px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+.chart-card { display: grid; gap: 10px; padding: 26px 28px 20px; border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); }
 .chart-card h2 { font-size: var(--fs-l); }
 .chart-card .sub { font-size: var(--fs-s); color: var(--ink-3); }
 .chart { position: relative; }
@@ -41,7 +41,6 @@
 .chart-unit { font-size: 0.8rem; color: var(--ink-3); }
 .chart-table summary { width: fit-content; cursor: pointer; font-size: var(--fs-s); font-weight: 700; color: var(--brand); }
 .chart-table[open] summary { margin-bottom: 10px; }
-.chart-table .table-wrap { box-shadow: none; }
 .chart-sources { display: grid; gap: 4px; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--line-2); list-style: none; font-size: var(--fs-s); }
 .chart-sources li { display: flex; flex-wrap: wrap; gap: 4px 10px; }
 .chart-sources strong { color: var(--ink-2); font-weight: 700; }

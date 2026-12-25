@@ -15,23 +15,24 @@
 .sheet-two { display: grid; gap: 22px; }
 @container (min-width: 780px) { .sheet-two { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; } }
 
-/* 표: 한 장 안에서는 그림자를 빼고 칸을 조금 좁힌다. 머리의 글은 좁은 자리에서 줄을 바꾼다 */
-.cn-sheet .table-wrap { border-radius: 12px; box-shadow: none; }
+/* 표: 한 장 안에서는 칸을 조금 좁힌다. 머리의 글은 좁은 자리에서 줄을 바꾼다 */
 .cn-sheet th, .cn-sheet td { padding: 9px 14px; font-size: var(--fs-s); }
 .cn-sheet thead th { white-space: normal; word-break: keep-all; }
 @container (max-width: 520px) { .cn-sheet th, .cn-sheet td { padding: 8px 10px; } }
 .cn-sheet tbody th { background: none; font-size: var(--fs-s); font-weight: 600; color: var(--ink); white-space: normal; }
-.cn-sheet tbody tr:last-child > * { border-bottom: 0; }
 .cn-sheet tbody th .pill { margin-left: 8px; font-size: 0.72rem; }
 
 /* 기본값: 표의 줄마다 한 묶음. 값은 칸으로 놓는다(좁은 자리에서도 넘치지 않는다) */
-.sheet-default { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 12px; }
-.sheet-rowhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.sheet-default { display: grid; border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); overflow: hidden; }
+.sheet-default > :not(.sheet-cells) { margin: 0; padding-inline: 14px; }
+.sheet-rowhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding-top: 12px; }
 .sheet-origin { font-size: 0.8rem; color: var(--ink-3); }
-.sheet-rowtext { font-size: 0.8rem; line-height: 1.5; color: var(--ink-3); }
-.sheet-sublabel { margin-top: 4px; font-size: 0.8rem; font-weight: 700; color: var(--ink-2); }
-.sheet-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
-.sheet-cells > div { display: grid; gap: 1px; align-content: start; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); }
+.sheet-rowtext { padding-block: 4px 10px; font-size: 0.8rem; line-height: 1.5; color: var(--ink-3); }
+.sheet-sublabel { padding-block: 10px 8px; font-size: 0.8rem; font-weight: 700; color: var(--ink-2); }
+.sheet-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-block: 1px solid var(--line-2); }
+.sheet-cells:last-child { border-bottom: 0; }
+.sheet-cells > div { display: grid; gap: 1px; align-content: start; padding: 9px 14px; }
+.sheet-cells > div + div { border-left: 1px solid var(--line-2); }
 .sheet-cells dt { font-size: 0.76rem; line-height: 1.4; color: var(--ink-3); }
 .sheet-cells dd { margin: 0; font-size: 1.02rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-2); }
 .sheet-cells .sheet-cell-strong dd { font-weight: 800; color: var(--ink); }
