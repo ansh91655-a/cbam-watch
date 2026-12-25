@@ -162,6 +162,7 @@ async function show(route) {
     note(route.name, name, hash);
     showReport(route.name);
   }
+  delete document.documentElement.dataset.opening;  // 여는 동안의 빈 틀에만 쓰는 표시(js/early.js)
   fresh.view = route.name;
   stamp();
   showPicked(main);  // 좁은 화면에서 가로로 넘겨 보는 고르기 줄에서 고른 것이 보이게 한다(ui/sidenav.js)

@@ -1,21 +1,21 @@
 """사진 파일 만들기: sources/photos.json의 사진을 받아 쓰임새마다 잘라 site/assets/photos에 넣는다.
 
-쓰는 법: python3 -m tools.photos.make [사진 id…]   (id를 적지 않으면 모두)
+쓰는 법: python3 -m tools.photos.make [사진 id…] [--shape 쓰임새]   (id를 적지 않으면 모든 사진, 쓰임새를 적지 않으면 모든 쓰임새)
 만든 파일은 표(sources/photos-made.json, made.py)에 적고, 더는 쓰지 않는 파일은 지운다.
 
 사진은 자르고 줄이기만 한다. 색을 바꾸거나 무엇을 더하고 지우지 않고, 좌우를 뒤집지도 않는다(실제 사진임을 지키기 위해서다).
 짙은 남색으로 가라앉히는 일은 화면의 꾸밈(site/css/photo.css)이 사진 위에 면을 덮어서 한다.
 """
+import argparse
 import io
 import json
-import sys
 import urllib.request
 from pathlib import Path
 
 from PIL import Image
 
 from tools.photos import made
-from tools.photos.shapes import QUALITY, SHAPES, WIDTH
+from tools.photos.shapes import DERIVED, QUALITY, SHAPES, WIDTH, wanted
 
 ROOT = Path(__file__).resolve().parents[2]
 BOOK = ROOT / "sources" / "photos.json"
@@ -33,6 +33,18 @@ def cut(picture, size, focus, zoom=1.0):
     return picture.crop((round(left), round(top), round(left + w), round(top + h))).resize(size, Image.LANCZOS)
 
 
+def made_of(picture, one, shape, source):
+    """사진 한 장을 그 쓰임새의 꼴로. 자리를 빌리는 쓰임새(DERIVED)는 빌린 꼴로 자른 다음 그 가운데만 남긴다."""
+    spot = one["cuts"][source]
+    zoom = spot[2] if len(spot) > 2 else 1.0
+    if shape not in DERIVED:
+        return cut(picture, SHAPES[shape], spot[:2], zoom)
+    whole = cut(picture, SHAPES[source], spot[:2], zoom)
+    width, height = SHAPES[shape]
+    left = (whole.width - width) // 2
+    return whole.crop((left, 0, left + width, height))
+
+
 def wanted_width(one):
     """받아 올 너비. 가장 좁게 자르는 쓰임새에서도 흐려지지 않게 한다."""
     return round(WIDTH * max([1.0, *(spot[2] for spot in one["cuts"].values() if len(spot) > 2)]))
@@ -44,20 +56,21 @@ def fetch(url, width):
         return Image.open(io.BytesIO(answer.read())).convert("RGB")
 
 
-def main(wanted):
+def main(ids, only=None):
     book = json.loads(BOOK.read_text(encoding="utf-8"))["photos"]
     OUT.mkdir(parents=True, exist_ok=True)
     table = made.read()
     for one in book:
-        if wanted and one["id"] not in wanted:
+        shapes = [pair for pair in wanted(one) if not only or pair[0] == only]
+        if (ids and one["id"] not in ids) or not shapes:
             continue
         picture = fetch(one["file"], wanted_width(one))
-        for shape, spot in one["cuts"].items():
+        for shape, source in shapes:
             target = OUT / f"{one['id']}-{shape}.webp"
-            cut(picture, SHAPES[shape], spot[:2], spot[2] if len(spot) > 2 else 1.0).save(target, "WEBP", quality=QUALITY[shape], method=6)
+            made_of(picture, one, shape, source).save(target, "WEBP", quality=QUALITY[shape], method=6)
             table[target.name] = {"from": made.recipe(one, shape), "sha256": made.digest(target)}
             print(target.name, target.stat().st_size // 1024, "KB")
-    wanted_names = {f"{one['id']}-{shape}.webp" for one in book for shape in one["cuts"]}
+    wanted_names = {f"{one['id']}-{shape}.webp" for one in book for shape, _ in wanted(one)}
     for path in OUT.glob("*.webp"):
         if path.name not in wanted_names:
             path.unlink()
@@ -66,4 +79,8 @@ def main(wanted):
 
 
 if __name__ == "__main__":
-    main(set(sys.argv[1:]))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("ids", nargs="*")
+    parser.add_argument("--shape", choices=sorted(SHAPES))
+    told = parser.parse_args()
+    main(set(told.ids), told.shape)

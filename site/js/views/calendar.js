@@ -35,7 +35,7 @@ function flash(id) {
 
 export async function render(main, arg) {
   const [asked, target = ""] = String(arg || "").split(".");
-  const [events, duties, refs, roads] = await Promise.all([data.events(), data.duties(), data.refs(), data.roadmap()]);
+  const [events, duties, refs, roads] = await Promise.all([data.events(), data.duties(), data.refs(), data.roadmap(), data.figures()]);
   const role = roleIn(target, duties.roles);
   const now = today();
   const thisYear = Number(now.slice(0, 4));

@@ -20,7 +20,7 @@ function jumps(acts) {
 }
 
 export async function render(main, arg) {
-  const [acts, pdfs, maps] = await Promise.all([data.laws(), data.pdfs(), data.lawMaps()]);
+  const [acts, pdfs, maps] = await Promise.all([data.laws(), data.pdfs(), data.lawMaps(), data.figures()]);
   let query = "";
   try { query = decodeURIComponent(arg || ""); } catch (error) { query = arg || ""; }
   const input = h("input", { id: "law-q", type: "search", value: query, placeholder: "검색어나 질문을 입력하세요. 예: 인증서는 언제까지 제출하나요", autocomplete: "off" });

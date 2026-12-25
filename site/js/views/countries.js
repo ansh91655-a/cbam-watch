@@ -41,7 +41,7 @@ function remember({ metric, year }) {
 }
 
 export async function render(main, arg) {
-  const [raw, rawEu, factorBook] = await Promise.all([data.countries(), data.calc(), data.factor()]);
+  const [raw, rawEu, factorBook] = await Promise.all([data.countries(), data.calc(), data.factor(), data.figures()]);
   const head = band("국가별 기본값 비교", "품목을 선택하면 원산지 국가별 내재배출량 기본값과 제품 1톤당 제출할 인증서 수를 비교할 수 있습니다.", groupTabs("countries"), "countries");
   if (!raw || !(raw.countries || []).length || !(rawEu.goods || []).length || !factorBook.paths.length) {
     fill(main, head, empty("비교에 필요한 자료를 준비하고 있습니다."));

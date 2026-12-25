@@ -7,14 +7,14 @@ import hashlib
 import json
 from pathlib import Path
 
-from tools.photos.shapes import QUALITY, SHAPES, WIDTH
+from tools.photos.shapes import DERIVED, QUALITY, SHAPES, WIDTH
 
 TABLE = Path("sources/photos-made.json")
 
 
 def recipe(one, shape):
     """그 파일을 만드는 데 쓰는 값들. 하나라도 바뀌면 다시 만들어야 한다."""
-    return {"file": one["file"], "cut": one["cuts"][shape], "size": list(SHAPES[shape]), "quality": QUALITY[shape], "width": WIDTH}
+    return {"file": one["file"], "cut": one["cuts"][DERIVED.get(shape, shape)], "size": list(SHAPES[shape]), "quality": QUALITY[shape], "width": WIDTH}
 
 
 def digest(path):

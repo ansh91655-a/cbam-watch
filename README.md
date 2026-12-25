@@ -76,11 +76,15 @@ EU 탄소국경조정제도(CBAM)의 규제 동향을 원문과 함께 정리해
 
 ### 화면 파일 묶기
 
-화면 파일은 기능마다 나누어 둔다(모듈 220여 개, 꾸밈 파일 50개). 그대로 실으면 처음 여는 사람이 그만큼 주고받아야 하므로, 사이트를 만들 때 하나씩으로 묶는다(`tools/publish/bundle`). 휴대폰 회선을 본떠 재면 본문이 뜨기까지 6.4초이던 것이 4.0초가 된다(2026-12-23). 묶은 파일의 주소에는 내용에서 만든 번호가 붙어, 배포 직후에 옛 모듈과 새 모듈이 섞여 열리지 않는다.
+화면 파일은 기능마다 나누어 둔다(모듈 320여 개, 꾸밈 파일 70개쯤). 그대로 실으면 처음 여는 사람이 그만큼 주고받아야 하므로, 사이트를 만들 때 하나씩으로 묶는다(`tools/publish/bundle`). 휴대폰 회선을 본떠 재면 본문이 뜨기까지 6.4초이던 것이 4.0초가 된다(2026-12-23). 묶은 파일의 주소에는 내용에서 만든 번호가 붙어, 배포 직후에 옛 모듈과 새 모듈이 섞여 열리지 않는다.
 
 - 묶는 도구는 esbuild 하나이고 `tools/publish/bundle/package.json`에 판을 못 박아 두었다. 설치: `npm ci --prefix tools/publish/bundle --ignore-scripts`.
 - 도구가 없거나 묶다가 오류가 나면 나뉜 파일을 그대로 싣고, 모듈을 한꺼번에 받게 하는 줄만 넣는다(`tools/publish/preload.py`). 사이트는 전과 같이 돈다.
 - 모듈의 자리로 주소를 셈하는 `import.meta`는 화면 모듈에 쓰지 않는다(묶으면 자리가 바뀐다). 페이지의 주소(`document.baseURI`)에서 셈한다.
+- 먼저 받기(`site/js/early.js`): 화면 모듈을 받는 동안, 주소에 적힌 화면이 쓸 자료와 머리 사진을 함께 받기 시작한다. 화면이 읽는 자료나 머리 사진을 바꾸면 이 파일의 표(`NEEDS`)도 고친다. 적은 것을 화면이 쓰지 않으면 화면 점검의 `early`가 알린다. `index.html`에서는 꾸밈 파일의 줄 뒤에 둔다(앞에 두면 자료가 꾸밈 파일과 회선을 다투어 첫 화면이 1초쯤 늦게 뜬다). 이 파일과 `theme.js`는 배포할 때 페이지 안에 적힌다(`tools/publish/bundle/inline.py`).
+- 해설서의 그림을 빌려 쓰는 메뉴는 그림만 모은 `data/figures.json`을 받는다(`tools/publish/figures/shelf.py`). 그 메뉴는 본문을 그리기 전에 이 파일을 기다린다. 기다리지 않으면 그림이 뒤늦게 끼어들어 아래 글을 밀어낸다.
+- 여는 동안의 빈 틀(`site/css/opening.css`): 화면이 그려지기 전까지 화면 하나만큼 자리를 잡아, 바닥글이 올라왔다가 밀려 내려가지 않게 한다. 자바스크립트를 끈 브라우저에는 여기에 안내가 나온다.
+- 2026-12-26에 느린 휴대폰(1.6Mbps, 지연 150ms, 연산 1/4)을 본떠 잰 결과: 화면마다 두 번 재어 평균하면, 머리 사진이 뜨기까지 규제 5.6초에서 4.7초, 소식 4.8초에서 4.1초, 비용 추정 5.3초에서 3.8초(첫 화면은 5초 안팎으로 거의 같다). 여는 동안 화면이 밀린 정도(layout shift)는 0.3에서 0.001로 줄었다.
 
 ## 규제별 진행 상황
 
@@ -404,6 +408,7 @@ EU 집행위원회가 낸 질의응답 문서(규정 원문의 `qa`)의 질문�
 - `layout`: 모든 화면을 일곱 너비(360~2400. 넓은 모니터의 두 단계인 1920과 2400도 본다)로, 규제 화면을 규제마다 네 너비로 열어 가로 넘침, 화면 밖으로 나간 글, 그려지지 않은 화면, 본문에 찍힌 깨진 값(undefined, NaN), 화면 오류와 받지 못한 파일을 본다.
 - `axe`: 주요 화면에 접근성 자동 검사(axe-core)를 색 변형 셋, 너비 둘로 돌린다. 이 사이트에서는 위반이 아닌 것 하나를 가려낸다(`checks/axe_rules.mjs`): 좁은 화면에서 가로로 넘겨 보는 고르기 줄(`.side-nav`)은 고른 것이 보이도록 옮겨 두는데(`site/js/ui/sidenav.js`), axe가 화면 왼쪽 밖에 놓인 그 줄의 링크를 건너뛰기 링크로 본다. 그 줄 안의 것만 세지 않고, 진짜 건너뛰기 링크는 그대로 검사한다. 그 줄 안의 요소인지는 화면에서 요소의 윗자리로 가린다(axe가 적어 주는 고르는 말에는 윗자리가 빠질 수 있어 글자로 가리지 않는다).
 - `calc`: 인증서 비용 추정 화면을 실제로 다뤄 본다(품목 찾기와 고르기, 신고 방법과 연도 바꾸기, 전구물질과 탄소가격 넣기, 초점이 제자리로 가는지, 결과에 깨진 값이 없는지, 다른 화면에 다녀와도 넣은 값이 남는지, '처음부터 다시'). 폰과 노트북, 넣는 칸이 따로 밀리는 넓은 화면(1920px)에서 본다.
+- `early`: 화면마다 주소로 바로 열어, 먼저 받기 시작한 자료와 머리 사진(`site/js/early.js`)을 그 화면이 다 쓰는지, 여는 동안 화면이 밀리지 않는지(밀린 정도의 합 0.05 이하) 본다. 폰과 노트북 너비에서 본다.
 - 화면의 목록은 만든 사이트의 데이터에서 뽑으므로(`plan.mjs`) 규제나 주제가 늘어도 따라간다.
 - 손으로 돌리기: `python3 -m tools.publish.build_site /tmp/_site && npm ci --prefix tools/sitecheck && node tools/sitecheck/run.mjs /tmp/_site` (일부만 돌리려면 `--only layout,axe,calc`, 결과 파일은 `--report <파일>`). 크롬이 다른 곳에 있으면 `CHROME_PATH`에 적는다.
 - 고친 화면을 눈으로 볼 때는 `node tools/dev/shot.mjs <사이트 폴더> "<#화면>@<너비>[:<높이>]=<그림 파일>[!<누를 요소>]"`로 그림을 찍는다(가로 넘침과 화면 오류도 함께 알려 준다).
@@ -482,7 +487,7 @@ EU 공식 자료를 요약한 소식에는 원문의 해당 부분을 함께 싣
   - 앞으로 12개월 일정(`ahead`): 이번 달부터 열두 달을 한 줄로 긋고 일정이 있는 날을 점으로 찍은 다음, 기한부터 여섯 날을 골라 이름과 남은 날 수를 적습니다. 기한이 아니어도 곧 다가오는 세 날은 아래의 '그 밖의 가까운 일정'에 따로 적습니다(고르는 셈은 `site/js/home/deadlines.js`, 시험은 `tests/test_deadlines.py`. 기간의 셈은 `site/js/calendar/span.js`).
   - 업무별 바로가기(`ways`), 주요 소식(`stories`. 큰 자리에는 내용과 맞는 사진이 있는 소식을 놓습니다: `site/js/home/stories.js`, 시험은 `tests/test_stories.py`), 가장 최근의 요약(`digest`. 기간에 따라 '이번 주 요약', '지난주 요약', '주간 요약'으로 부르고, 여러 주를 묶은 요약은 '최근 동향 요약'이라고 부릅니다), 인증서 가격(`pricepanel`), 규제 진행 상황(`rulespanel`. 단계의 막대는 `site/js/ui/track.js`), 기업 활용 자료(`toolkit`), 부문별 정보(`sectors`)가 차례로 이어집니다.
 - 화면 머리 띠(`site/js/ui/band.js`): 띠 전체에 메뉴마다의 사진을 깔고, 제목과 설명, 갱신 시각을 놓습니다. 같은 묶음의 화면을 고르는 탭은 띠의 맨 아래에 밑줄 꼴로 붙입니다(`site/js/ui/tabs.js`).
-- 실제 사진: 첫 화면의 큰 머리(`site/js/home/scenes.js`), 화면 머리 띠와 첫 화면의 바로가기·부문별 정보와 해설서 목차의 칸(`site/js/photo/where.js`. 왼쪽은 화면이 부르는 이름, 문서 하나의 화면은 `site/js/photo/laws.js`가 고른다), 기업 활용 자료의 묶음(`site/js/toolkit/pictures.js`)과 업무 순서(`data/toolkit.json`)에 놓습니다. 사진의 목록은 `sources/photos.json`, 쓰임새마다의 크기는 `tools/photos/shapes.py`, 그리는 일은 `site/js/ui/photo.js`, 모양은 `site/css/photo.css`에 있습니다. 표에 없는 화면(이용 안내, 의견, 없는 주소 안내 등)은 점 지도를 씁니다.
+- 실제 사진: 첫 화면의 큰 머리(`site/js/home/scenes.js`), 화면 머리 띠와 첫 화면의 바로가기·부문별 정보와 해설서 목차의 칸(`site/js/photo/where.js`. 왼쪽은 화면이 부르는 이름, 문서 하나의 화면은 `site/js/photo/laws.js`가 고른다), 기업 활용 자료의 묶음(`site/js/toolkit/pictures.js`)과 업무 순서(`data/toolkit.json`)에 놓습니다. 사진의 목록은 `sources/photos.json`, 쓰임새마다의 크기는 `tools/photos/shapes.py`, 그리는 일은 `site/js/ui/photo.js`, 모양은 `site/css/photo.css`에 있습니다. 화면 너비를 다 채우는 사진은 너비 700px 이하에서 작게 자른 것을 줍니다(첫 화면 `tall`, 머리 띠 `narrow`. `narrow`는 머리 띠 사진의 가운데를 잘라 만듭니다). 표에 없는 화면(이용 안내, 의견, 없는 주소 안내 등)은 점 지도를 씁니다.
   - 사진은 그 자리의 글이 다루는 것이 바로 보이는 것만 놓습니다(2026-12-26 결정): 인증서 가격에는 유로 지폐, 입법 진행에는 유럽의회 본회의장처럼, 설명을 듣지 않아도 관련이 보여야 합니다. 맞는 사진이 없으면 다른 사진으로 채우지 않습니다.
   - 사진은 자르고 줄이기만 합니다. 색을 바꾸거나 무엇을 더하고 지우지 않습니다. 글씨가 읽히게 하는 일은 화면의 꾸밈이 사진 위에 남색 면(`--photo-veil`)을 덮어서 합니다. 사진 위의 글씨는 색 변형이 무엇이든 흰색입니다.
   - 사이트에는 사진의 장소, 작가, 출처를 적지 않습니다(2026-12-25 결정. Unsplash의 이용 조건은 출처 표시를 의무로 두지 않습니다). 사진마다의 작가, 게시 페이지, 이용 조건은 `sources/photos.json`에만 남겨 둡니다. 거기에 무엇을 찍은 것인지는 사진을 직접 보고 적습니다.
@@ -496,7 +501,7 @@ EU 공식 자료를 요약한 소식에는 원문의 해당 부분을 함께 싣
 - 의견 보내기(`#feedback`, 주 메뉴의 '의견'. `site/js/views/feedback.js`, `site/js/feedback/`): 이 사이트에는 글을 받아 두는 서버가 없으므로 방문자의 메일로 받습니다. 종류, 관련 화면(방금 보던 화면이 골라져 있음), 내용을 적으면 메일 앱이나 Gmail의 쓰기 화면을 채워 열고, 글이 길어 링크에 담기지 않으면 복사해 두고 붙여넣도록 알립니다(`message.js`). 받는 주소는 `site/site.config.json`의 `maker`입니다. 메일 제목은 `[CBAM 규제동향 의견]`으로 시작하므로 받은 편지함에서 `subject:"CBAM 규제동향 의견"`으로 모아 볼 수 있습니다. 내용을 싣는 화면의 끝에는 이 화면으로 가는 한 줄이 있습니다(`line.js`).
 - 닫아 둔 기능: 새 소식 받아 보기(구독 피드와 안내 창, `site/js/ui/subscribe.js`, `tools/publish/feed.py`)는 만들어 두었지만 지금은 닫혀 있습니다. `site/site.config.json`의 `features.subscribe`를 `true`로 바꾸면 다시 열립니다. 닫혀 있는 동안에는 화면에 단추가 없고 구독 피드 파일(`feed.xml`, `rules.xml`)도 만들지 않습니다.
 - 색 변형은 세 가지입니다: 네이비(기본), 화이트, 미드나잇. 주소에 `?theme=white`처럼 붙이면 바꿔 볼 수 있고, 기본값은 `site/js/theme.js`의 `DEFAULT`입니다. 변형마다 달라지는 값은 `site/css/themes.css`에만 있습니다.
-- CSS는 쓰임새로 나눴습니다: 값(`tokens`), 바탕(`base`), 틀과 화면 머리 띠(`layout`), 지도 그림(`map`), 유리 면의 바탕과 흐린 면(`glass`), 여러 화면이 함께 쓰는 부품(`components`, 소식 줄 `card`, 접는 칸 `fold`, 일정선 `yearline`), 첫 화면(큰 머리 `hero`, 단락들 `home`과 `home-panels`, 12개월 일정 `deadlines`), 소식 요약 화면(`item`), 뜨는 창과 여백의 탭(`overlay`), 여러 화면의 작은 것(`views`), 문서 자료실(`docs`), 이용 안내(`about`), 용어집(`terms`), 가격 그림(`chart`), 일정(`calendar`, 월별 일정 `agenda`), 규제(`rules`, 여러 곳이 함께 쓰는 것 `rule-overview`, 구성도 `rule-map`, 날짜 표 `rule-dates`, 한눈에 보기와 핵심 수치 `rule-glance`, 분석 글 `rule-analysis`, 최근 변경 사항과 묶음 화면의 줄·표 `rulelist`), 입법 절차(`procedure`, 기관과 법령의 종류 `procedure-lists`), 근거와 출처의 링크(`refs`), 기업 활용 자료(`toolkit`, 업무 순서 `toolkit-path`, 자료의 칸 `toolkit-tiles`, 묶음의 줄과 달력 꼴 `toolkit-shelf`), 배출량 보고서 안내(`report`), 품목 코드 조회(`cn`), 설명 그림(`figures`, 관계와 구조 `figure-maps`, 값 `figure-charts`), 실제 사진(`photo`), 해설서 첫 화면(`handbook-front`), 움직임(`motion`), 색 변형(`themes`). 화면 하나의 꾸밈이 길어지면 그 화면의 파일로 떼어 냅니다.
+- CSS는 쓰임새로 나눴습니다: 값(`tokens`), 바탕(`base`), 틀과 화면 머리 띠(`layout`), 여는 동안의 빈 틀(`opening`), 지도 그림(`map`), 유리 면의 바탕과 흐린 면(`glass`), 여러 화면이 함께 쓰는 부품(`components`, 소식 줄 `card`, 접는 칸 `fold`, 일정선 `yearline`), 첫 화면(큰 머리 `hero`, 단락들 `home`과 `home-panels`, 12개월 일정 `deadlines`), 소식 요약 화면(`item`), 뜨는 창과 여백의 탭(`overlay`), 여러 화면의 작은 것(`views`), 문서 자료실(`docs`), 이용 안내(`about`), 용어집(`terms`), 가격 그림(`chart`), 일정(`calendar`, 월별 일정 `agenda`), 규제(`rules`, 여러 곳이 함께 쓰는 것 `rule-overview`, 구성도 `rule-map`, 날짜 표 `rule-dates`, 한눈에 보기와 핵심 수치 `rule-glance`, 분석 글 `rule-analysis`, 최근 변경 사항과 묶음 화면의 줄·표 `rulelist`), 입법 절차(`procedure`, 기관과 법령의 종류 `procedure-lists`), 근거와 출처의 링크(`refs`), 기업 활용 자료(`toolkit`, 업무 순서 `toolkit-path`, 자료의 칸 `toolkit-tiles`, 묶음의 줄과 달력 꼴 `toolkit-shelf`), 배출량 보고서 안내(`report`), 품목 코드 조회(`cn`), 설명 그림(`figures`, 관계와 구조 `figure-maps`, 값 `figure-charts`), 실제 사진(`photo`), 해설서 첫 화면(`handbook-front`), 움직임(`motion`), 색 변형(`themes`). 화면 하나의 꾸밈이 길어지면 그 화면의 파일로 떼어 냅니다.
 - 그림은 직접 만든 것과 이용 조건을 확인한 것만 씁니다. AI로 만든 그림은 쓰지 않습니다.
 
 | 그림 | 어디서 왔나 | 만드는 법 |

@@ -100,7 +100,7 @@ function typed(arg) {
 }
 
 export async function render(main, arg) {
-  const [book, rules] = await Promise.all([data.cn(), data.regulations()]);
+  const [book, rules] = await Promise.all([data.cn(), data.regulations(), data.figures()]);
   const rule = proposalRule(rules);
   const head = band("품목 코드 조회", "CN 코드나 품목명을 입력하면 CBAM 대상 여부와 법령 근거를 확인할 수 있습니다.", groupTabs("cn"), "cn");
   if (!book || !Array.isArray(book.current) || !book.current.length) {

@@ -58,7 +58,7 @@ class PhotoBookTest(unittest.TestCase):
                 self.assertGreaterEqual(one["checked"], one["published"])
 
     def test_the_files_match_the_book(self):
-        wanted = {f"{one['id']}-{shape}.webp": shapes.SHAPES[shape] for one in BOOK for shape in one["cuts"]}
+        wanted = {f"{one['id']}-{shape}.webp": shapes.SHAPES[shape] for one in BOOK for shape, _ in shapes.wanted(one)}
         self.assertEqual({path.name for path in FILES.iterdir()}, set(wanted))
         for name, shape in wanted.items():
             self.assertEqual(size(FILES / name), shape, name)
@@ -67,7 +67,7 @@ class PhotoBookTest(unittest.TestCase):
     def test_the_files_were_made_from_what_the_book_says_now(self):
         """목록의 주소나 자르는 자리만 고치고 다시 만들지 않으면(python3 -m tools.photos.make <id>) 화면에는 예전 사진이 남는다."""
         table = made.read()
-        self.assertEqual({name: row["from"] for name, row in table.items()}, {f"{one['id']}-{shape}.webp": made.recipe(one, shape) for one in BOOK for shape in one["cuts"]})
+        self.assertEqual({name: row["from"] for name, row in table.items()}, {f"{one['id']}-{shape}.webp": made.recipe(one, shape) for one in BOOK for shape, _ in shapes.wanted(one)})
         for name, row in table.items():
             self.assertEqual(made.digest(FILES / name), row["sha256"], name)
 

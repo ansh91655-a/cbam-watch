@@ -16,7 +16,7 @@ import { termRow } from "./terms/row.js";
 const PAGE = 60;
 
 export async function render(main, arg) {
-  const [terms, refs] = await Promise.all([data.terms(), data.refs()]);
+  const [terms, refs] = await Promise.all([data.terms(), data.refs(), data.figures()]);
   const state = { text: decode(arg).trim(), category: "", shown: PAGE };
   const holder = h("div", {});
   const count = h("p", { class: "count", role: "status" });

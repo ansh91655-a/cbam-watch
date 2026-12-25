@@ -91,7 +91,7 @@ function priceRows(rows, shown, unit) {
 }
 
 export async function render(main) {
-  const [book, site] = await Promise.all([data.prices(), data.site()]);
+  const [book, site] = await Promise.all([data.prices(), data.site(), data.figures()]);
   const rows = book.prices || [];
   const source = book.source || {};
   const head = band("CBAM 인증서 가격", "EU 집행위원회가 게시한 CBAM 인증서 가격과 추세입니다.", groupTabs("price"), "hb-price");

@@ -26,6 +26,7 @@ export async function render(main, arg) {
   }
   const at = book.chapters.findIndex((chapter) => chapter.id === chapterId);
   if (at < 0) {
+    await data.figures();
     fill(main, band(TITLE, book.lead, groupTabs("handbook"), "handbook"), contents(book, Boolean(chapterId)));
     return TITLE;
   }
