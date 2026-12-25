@@ -7,23 +7,14 @@ import { h } from "./dom.js";
 import { icon } from "./icons.js";
 
 const PANEL_LIMIT = 5;
-let loaded = null;
 
 // 검색에 쓰는 글과 용어집, 법령의 이름. 크므로 처음 찾을 때 한 번만 읽는다.
-export function corpus() {
-  if (!loaded) {
-    loaded = Promise.all([data.lawRows(), data.terms(), data.laws()]).then(([rows, terms, acts]) =>
-      ({ rows, index: makeIndex(terms), names: Object.fromEntries(acts.map((act) => [act.id, act.name])) }));
-  }
-  return loaded;
-}
+const CORPUS = ["laws/search", "terms", "laws/index"];
+export const corpus = data.once(CORPUS, () => Promise.all([data.lawRows(), data.terms(), data.laws()]).then(([rows, terms, acts]) =>
+  ({ rows, index: makeIndex(terms), names: Object.fromEntries(acts.map((act) => [act.id, act.name])) })));
 
 // 안내 문서(가이던스, 질의응답)에서 찾을 때 쓰는 글. 법령의 것보다 크므로 따로 두고, 규정 원문 화면에서 찾을 때만 읽는다.
-let guides = null;
-export function guideCorpus() {
-  if (!guides) guides = Promise.all([data.guideRows(), corpus()]).then(([rows, base]) => ({ ...base, rows }));
-  return guides;
-}
+export const guideCorpus = data.once(["laws/search-guides", ...CORPUS], () => Promise.all([data.guideRows(), corpus()]).then(([rows, base]) => ({ ...base, rows })));
 
 // 조각의 이름: "제22조 CBAM 인증서의 제출". 국문 이름이 아직 없으면 영문 이름을 쓴다.
 export function partName(row) {
@@ -49,7 +40,7 @@ export function understood(parsed) {
 
 // 오른쪽 칸: 질문을 적는 자리와 답(관련 조문 몇 개).
 export function findPanel({ examples = [], lead = "" } = {}) {
-  const input = h("input", { type: "search", id: "find-q", placeholder: "예: 인증서는 언제까지 제출하나요", autocomplete: "off" });
+  const input = h("input", { type: "search", id: "find-q", placeholder: "예: 인증서 제출 기한", autocomplete: "off" });
   const out = h("div", { class: "find-out", role: "status", "aria-live": "polite" });
 
   async function ask(query) {

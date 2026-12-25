@@ -2,6 +2,7 @@
 // 데이터는 이 사이트의 data/ 폴더에 있는 JSON 파일이다. 한 번 읽은 파일은 다시 읽지 않는다.
 
 const cache = new Map();
+const failed = new Set();   // 받지 못한 자료의 이름
 // 받아 둔 것이 있어도 바뀌었는지 서버에 묻고 쓴다. 새 소식은 바로 보이고, 바뀌지 않은 파일은 다시 내려받지 않는다.
 const FRESH = { cache: "no-cache" };
 
@@ -13,13 +14,33 @@ function asked(name) {
   return sent || fetch(`data/${name}.json`, FRESH);
 }
 
+// 받지 못하면 빈 자료를 돌려주되 받아 둔 것으로 치지 않는다: 화면을 다시 열면 다시 받는다.
 async function load(name, fallback) {
   if (!cache.has(name)) {
     cache.set(name, asked(name)
-      .then((response) => (response.ok ? response.json() : fallback))
-      .catch(() => fallback));
+      .then((response) => {
+        if (!response.ok) throw new Error(`${name}: ${response.status}`);
+        return response.json();
+      })
+      .then((body) => { failed.delete(name); return body; })
+      .catch(() => { cache.delete(name); failed.add(name); return fallback; }));
   }
   return cache.get(name);
+}
+
+// 그 자료를 받지 못했는지. 화면이 '없다'와 '받지 못했다'를 가려 말할 때 쓴다(ui/unloaded.js).
+export const missed = (name) => failed.has(name);
+
+// 여러 자료로 만든 것을 한 번만 만들어 두고 쓴다. 그 가운데 받지 못한 자료(names)가 있으면 담아 두지 않아, 다음에 부를 때 다시 받는다.
+export function once(names, make) {
+  let held = null;
+  return () => {
+    if (!held) {
+      held = make();
+      held.then(() => { if (names.some(missed)) held = null; });
+    }
+    return held;
+  };
 }
 
 export const site = () => load("site", {});

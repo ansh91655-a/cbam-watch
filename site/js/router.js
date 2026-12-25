@@ -2,6 +2,7 @@
 // 화면의 이름이 아닌 주소(#rule, #glossary처럼 잘못 적었거나 없어진 주소)는 없는 주소를 안내하는 화면(views/missing.js)으로 보낸다.
 // 이름 뒤에 -값을 붙여 화면에 값을 넘긴다(예: #news-price, #rules-uk, #calendar-2027, #roadmap-operator, #prepare-operator, #prepare-operator.o-kets, #calc-72081000, #ukcalc-72081000, #countries-72081000.KR-CN, #item-20261110-ec-news-1a22d2, #law-32023R0956.art-7, #law-32023R0956.art-7.2, #qa-operator.s4, #qa-q4-12, #changes-32023R0956, #pdf-guide-3.p12, #sector-steel, #report-b, #report-goods.72081000, #handbook-defaults, #handbook-defaults.markup, #search-기본값).
 // 스크롤 자리도 여기에서 맡는다. 링크를 눌러 옮겨 가면 맨 위에서 시작하고, 뒤로·앞으로 가기로 돌아오면 보던 자리로 돌려놓는다.
+// 지금 보고 있는 화면의 링크를 다시 누르면 그 화면을 처음 모습으로 다시 그린다.
 // 조각을 적은 주소(#law-….art-7, #handbook-….<절>, #changes-….art-7)는 돌아왔을 때에도 화면이 그 조각으로 옮겨 간다(주소가 가리키는 곳이 보던 자리보다 앞선다).
 // 그 화면들은 차례에서 조각을 고르면 주소를 그 조각의 것으로 바꿔 두므로, 돌아오면 마지막에 고른 조각에서 시작한다.
 
@@ -10,6 +11,7 @@ import { groupOf } from "./nav/map.js";
 const VIEWS = ["home", "news", "toolkit", "report", "item", "rules", "procedure", "price", "calc", "ukcalc", "countries", "calendar", "roadmap", "prepare", "docs", "laws", "qa", "law", "changes", "pdf", "terms", "cn", "sector", "handbook", "about", "feedback", "design", "search"];
 export const MISSING = "missing";  // 없는 주소로 왔을 때 보여 주는 화면의 이름(주소로는 쓰지 않는다)
 const CLICK_MS = 800; // 링크를 누른 뒤 이 시간 안에 주소가 바뀌면 그 누름 때문에 바뀐 것으로 본다
+const OWN_PLACE = /^#(law|handbook|changes)-[^.]*[.]|^#qa-q|[.]role-/; // 화면이 스스로 그 자리로 옮겨 가는 주소
 let clickedAt = -Infinity;
 let here = location.hash; // 지금 보고 있는 화면의 주소
 
@@ -64,18 +66,36 @@ function reopen(open) {
   if (now.length === open.length) now.forEach((fold, at) => { if (fold.open !== open[at]) fold.open = open[at]; });
 }
 
+// 화면이 두 번 그려질 때까지 기다린다. 그림과 품목 정보는 화면이 놓인 다음 차례에 채워지고, 그때 위쪽이 길어지면 자리가 밀린다.
+const settled = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+
+// 지금 주소와 같은 링크를 그냥 눌렀는지(새 창으로 여는 누름, 화면이 이미 처리한 누름은 뺀다)
+function samePlace(event) {
+  if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
+  const link = event.target instanceof Element ? event.target.closest("a[href^='#']") : null;
+  return Boolean(link && !link.target && link.hash && link.hash === location.hash);
+}
+
 export function onRoute(handler) {
   const left = new Map(); // 주소 → 그 화면을 떠날 때의 스크롤 자리와 접는 칸들의 모습: { y, open }
   let lastY = 0;
+  let turn = 0;        // 몇 번째 옮김인지. 기다리는 사이에 다시 옮겨 갔는지 이 수로 안다
   let drawing = false; // 화면을 바꿔 그리는 동안의 스크롤은 사람이 한 것이 아니다
   window.addEventListener("scroll", () => { if (!drawing) lastY = window.scrollY; }, { passive: true });
   document.addEventListener("click", (event) => {
     const link = event.target instanceof Element ? event.target.closest("a[href^='#']") : null;
     if (link) clickedAt = performance.now();
   }, true);
+  document.addEventListener("click", (event) => {
+    if (!samePlace(event)) return;
+    event.preventDefault();
+    history.replaceState(null, "", location.hash);   // 방문 기록에 남긴 조건(소식, 질의응답)을 지워 처음 모습으로 연다
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  });
   window.addEventListener("hashchange", async () => {
     left.set(here, { y: lastY, open: folds().map((fold) => fold.open) });
     here = location.hash;
+    const mine = ++turn;
     const byLink = performance.now() - clickedAt < CLICK_MS;
     clickedAt = -Infinity;
     const back = byLink ? null : left.get(here);
@@ -84,6 +104,11 @@ export function onRoute(handler) {
     await handler(current());
     if (back) reopen(back.open);
     window.scrollTo(0, top);
+    if (back && !OWN_PLACE.test(here)) {
+      await settled();
+      if (turn !== mine) return;   // 기다리는 사이에 다른 화면으로 옮겨 갔다
+      window.scrollTo(0, top);
+    }
     lastY = top;
     drawing = false;
   });

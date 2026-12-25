@@ -21,7 +21,7 @@ function duties(list, todayIso) {
   if (!next.length) return null;
   return block("h-sheet-duties", "다가오는 의무 일정", h("a", { class: "more", href: "#calendar", text: "일정 모두 보기" }), [
     h("ul", { class: "sheet-links sheet-dates" }, next.map((duty) => h("li", {}, [
-      h("time", { datetime: duty.date, text: koreanDate(duty.date) }), h("a", { href: dutyHref(duty), text: duty.title }),
+      h("time", { datetime: duty.date, text: koreanDate(duty.date) }), h("a", { href: dutyHref(duty), text: duty.title }), h("span", { class: "count", text: duty.who }),
     ]))),
     h("p", { class: "count", text: "의무 일정은 모든 품목에 동일합니다." }),
   ]);

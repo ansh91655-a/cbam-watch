@@ -29,7 +29,7 @@ export function barsPanel(ctx) {
   const least = metric === "certificates" ? list.find((row) => row.total < home.total && row.certificates > home.certificates) : null;
   return h("section", { class: "panel ct-panel", "aria-labelledby": "h-ct-bars" }, [
     h("h2", { id: "h-ct-bars", text: "선택한 국가 비교" }),
-    h("p", { class: "sub calc-sub", text: `${METRIC_NAME[metric]}(${UNIT[metric]})를 낮은 순서로 표시합니다. 비율은 대한민국과의 차이입니다.` }),
+    h("p", { class: "sub calc-sub", text: `${METRIC_NAME[metric]}(${UNIT[metric]})${metric === "value" ? "을" : "를"} 낮은 순서로 표시합니다. 비율은 대한민국과의 차이입니다.` }),
     h("ul", { class: "ct-legend" }, [
       h("li", {}, [h("span", { class: "ct-key", "aria-hidden": "true" }), h("span", { text: dark })]),
       h("li", {}, [h("span", { class: "ct-key ct-key-light", "aria-hidden": "true" }), h("span", { text: `${light}(${year}년)` })]),

@@ -3,7 +3,7 @@
 - 무엇을 모을지는 sources/sectors.json이 정한다. 수와 글은 모두 사이트의 자료에서 만든다(손으로 적은 사실이 없다):
   대상 품목과 온실가스, 산정 범위는 품목 코드 조회의 목록(cn.json: CBAM 규정 부속서 I·II에서 만든 것),
   기본값·벤치마크가 정해진 품목 수와 마크업은 인증서 비용 추정의 자료(calc.json), 문서의 이름과 차례는 규정 원문의 목록(laws/index.json),
-  소식은 게시한 소식 가운데 제목·요약·다룬 내용에 그 부문의 낱말이 나온 것이다(그 낱말이 든 다른 말은 except에 적어 세지 않는다: 수소의 '탄화수소').
+  소식은 게시한 소식 가운데 제목·요약·실무 영향·다룬 내용에 그 부문의 낱말이 나온 것이다(그 낱말이 든 다른 말은 except에 적어 세지 않는다: 수소의 '탄화수소').
 - 만드는 것: data/sectors.json
   {"sectors": [{"key", "name", "cn": [품목 목록의 부문 이름], "goods": {"rows", "gases", "directOnly", "both"}, "proposed": {"own", "combined", "name", "stage"} 또는 없음,
                 "docs": [{"id", "name", "group", "pages", "pdf", "sections"}], "calc": {"goods", "first", "markups"} 또는 없음,
@@ -21,7 +21,7 @@ from tools.common.jsonio import read_json, write_json
 SOURCE = "sources/sectors.json"
 ITEMS = 6          # 부문마다 싣는 소식의 수(새 것부터)
 SECTIONS = 8       # 문서마다 싣는 큰 절의 수
-ITEM_FIELDS = ("title", "summary")
+ITEM_FIELDS = ("title", "summary", "impact")
 
 
 def problems(book, data_out):

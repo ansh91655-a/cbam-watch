@@ -54,6 +54,13 @@ export function empty(text) {
   return h("p", { class: "empty", text });
 }
 
+// 너비가 바뀌는지 볼 때에는 안의 것도 함께 본다: 글꼴이 늦게 오면 감싼 칸은 그대로인데 안의 표만 넓이가 달라진다.
+const watchSize = (node, set) => {
+  if (typeof ResizeObserver !== "function") return;
+  const watch = new ResizeObserver(set);
+  [node, ...node.children].forEach((one) => watch.observe(one));
+};
+
 // 좁은 화면에서는 표가 옆으로 넘어가 감싼 칸을 옆으로 밀어 본다. 자판으로도 밀 수 있게, 넘칠 때에는 그 칸에 초점이 가도록 한다.
 // 넘치지 않을 때에는 초점이 멈출 까닭이 없으므로 뺀다.
 export function focusWhenScrollable(node) {
@@ -64,17 +71,15 @@ export function focusWhenScrollable(node) {
     node.toggleAttribute("data-more", wide && node.scrollLeft + node.clientWidth < node.scrollWidth - 1);
   };
   node.tabIndex = 0;  // 너비를 재기 전에는 넘친다고 본다(잰 뒤에 바로잡는다)
-  if (typeof ResizeObserver === "function") {
-    new ResizeObserver(set).observe(node);
-    node.addEventListener("scroll", set, { passive: true });
-  }
+  watchSize(node, set);
+  node.addEventListener("scroll", set, { passive: true });
 }
 
 // 옆으로 밀어 보는 줄(일정선, 분석 글의 절 이름 줄): 오른쪽에 아직 가려진 것이 있는 동안 data-more를 단다.
 // 그 표시가 있으면 CSS가 오른쪽 끝을 흐리게 해 더 있음을 알린다(표는 위의 focusWhenScrollable이 같은 표시를 단다).
 export function moreHint(node) {
   const set = () => node.toggleAttribute("data-more", node.scrollLeft + node.clientWidth < node.scrollWidth - 1);
-  if (typeof ResizeObserver === "function") new ResizeObserver(set).observe(node);
+  watchSize(node, set);
   node.addEventListener("scroll", set, { passive: true });
   return node;
 }

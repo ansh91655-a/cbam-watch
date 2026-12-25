@@ -1,7 +1,7 @@
 // 규제 화면의 '기관별 입장 비교'(입장 자료가 있는 규제만).
 import { adopted } from "../../cn/stage.js";
 import { h, safeLink, table } from "../../ui/dom.js";
-import { day } from "../../ui/format.js";
+import { day, keepWhole } from "../../ui/format.js";
 import { outMark } from "../../ui/outmark.js";
 import { stackable } from "../../ui/stack.js";
 
@@ -16,7 +16,7 @@ export function positions(rule) {
     h("th", { scope: "row", text: row.topic }),
     ...book.parties.map((party) => {
       const text = (row[party.key] || {}).text || "";
-      return h("td", { class: text ? (party.agreed ? "agreed" : null) : "blank", text: text || "확인된 내용 없음" });
+      return h("td", { class: text ? (party.agreed ? "agreed" : null) : "blank", text: keepWhole(text) || "확인된 내용 없음" });
     }),
   ]));
   const wrap = stackable(table(["쟁점", ...book.parties.map((party) => party.name)], rows, title));

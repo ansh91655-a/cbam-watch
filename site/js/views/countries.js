@@ -9,6 +9,7 @@ import { examplesIn } from "../calc/examples.js";
 import { chosen, HOME, rows, unpack } from "../countries/compare.js";
 import * as data from "../data.js";
 import { bookFigure } from "../figure/book.js";
+import { rename } from "../router.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h } from "../ui/dom.js";
 import { koreanDate } from "../ui/format.js";
@@ -72,7 +73,7 @@ export async function render(main, arg) {
   function address() {
     const picked = state.picked.join("-");
     const at = `${state.good && !state.sample ? state.good.code : ""}${picked === first ? "" : `.${picked}`}`;
-    history.replaceState(null, "", at ? `#countries-${at}` : "#countries");
+    rename(at ? `#countries-${at}` : "#countries");
   }
 
   function show() {

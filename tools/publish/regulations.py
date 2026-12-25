@@ -9,6 +9,7 @@
  - basis "press":  공식 발표가 없어 언론 보도로만 아는 것. 글에 '보도'라는 말이 있어야 하고, 사이트에서도 따로 표시한다.
 규제가 어느 절차를 따르고 지금 그 절차의 어느 단계인지(procedure, 연혁의 step, stepNow, stepNotes, procedureNote)는 tools/publish/rule_steps.py가 검사하고,
 사이트에 실을 때 단계마다의 상태를 셈해 붙인다(progress). 절차의 단계는 data/procedures.json에 있다.
+여러 기관이 함께 맡는 단계(자문 의견)의 사건에는 그 일을 한 기관을 by에 적는다(advisory, auditors). 기관별 최근 활동을 이것으로 가른다.
 """
 import pathlib
 import re
@@ -230,7 +231,8 @@ def public(body, items, short=None):
     for rule in body.get("regulations", []):
         row = {key: value for key, value in rule.items() if key not in ("related", "timeline", "analysis", "changedOn") + rule_steps.FIELDS}
         row["timeline"] = [{"date": event["date"], "text": event["text"], "source": event["source"], "link": event["link"],
-                            **({"press": True} if event.get("basis") == "press" else {})} for event in rule.get("timeline", [])]
+                            **({"press": True} if event.get("basis") == "press" else {}),
+                            **({"by": event["by"]} if event.get("by") else {})} for event in rule.get("timeline", [])]
         if rule.get("procedure") in procedures:  # 세부 절차: 단계마다의 상태와 그 단계의 사건(연혁에서의 차례 번호)
             row["progress"] = rule_steps.progress(rule, procedures[rule["procedure"]])
         else:

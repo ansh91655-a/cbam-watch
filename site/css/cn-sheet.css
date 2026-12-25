@@ -83,6 +83,7 @@
 .sheet-links a:is(:hover, :focus-visible) { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .sheet-about, .sheet-links time { font-size: 0.8rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .sheet-dates li { grid-template-columns: 8.8em minmax(0, 1fr); }
+.sheet-dates .count { grid-column: -2; }   /* 누구의 의무인지: 제목 아래 */
 .sheet-news li { grid-template-columns: 5.8em minmax(0, 1fr); }
 @container (max-width: 420px) { .sheet-links li { grid-template-columns: minmax(0, 1fr); gap: 1px; } }
 .sheet-proposed { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: var(--fs-s); color: var(--ink-3); }
