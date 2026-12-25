@@ -1,5 +1,5 @@
-"""소식의 자료 사진 고르기(site/js/news/photo.js): 있는 사진만 고르는지, 같은 소식에는 같은 사진이 놓이는지,
-이웃한 줄에 같은 사진이 놓이지 않는지, 그림이 이미 있거나 제목뿐인 소식은 빼는지."""
+"""소식의 자료 사진 고르기(site/js/news/photo.js): 내용과 맞는 사진만 고르고 맞는 것이 없으면 비워 두는지,
+가까운 줄에 같은 사진이 놓이지 않는지, 그림이 이미 있거나 제목뿐인 소식은 빼는지."""
 import json
 import pathlib
 import shutil
@@ -40,10 +40,12 @@ class NewsPhotoTest(unittest.TestCase):
         self.assertIn("card", shapes.SHAPES)
 
     def test_the_same_photo_does_not_come_back_within_a_few_rows(self):
-        self.assertGreater(len(self.whole), 20)
-        names = [name for _, name in self.whole]
+        picked = dict(self.whole)
+        self.assertGreater(len(picked), 20)
+        names = [picked.get(item["id"]) for item in self.rows]
         for at, name in enumerate(names):
-            self.assertNotIn(name, names[max(0, at - 5):at], self.whole[at][0])
+            if name:
+                self.assertNotIn(name, names[max(0, at - 5):at], self.rows[at]["title"])
 
     def test_showing_more_does_not_change_what_is_already_there(self):
         """'더 보기'를 눌러 목록이 길어져도 앞에 있던 소식의 사진은 그대로다."""
@@ -56,8 +58,15 @@ class NewsPhotoTest(unittest.TestCase):
 
     def test_the_photo_follows_what_the_news_is_about(self):
         """영국 소식에 유럽의회, 알루미늄 소식에 제철소처럼 틀린 인상을 주는 사진이 놓이지 않는다."""
-        _, picked = pick(*[[{"id": f"x{n}", "title": title}] for n, title in enumerate(["영국 CBAM 시행 준비", "재생 알루미늄의 배출량", "시멘트 업계의 대응", "비료 수입업자의 신고"])])
-        self.assertEqual([one[0][1] for one in picked], ["westminster", "extrusion", "cement", "granules"])
+        wanted = {"영국 CBAM 시행 준비": "westminster", "재생 알루미늄의 배출량": "extrusion", "시멘트 업계의 대응": "cement", "비료 수입업자의 신고": "granules", "업계 간담회 개최": "boardroom"}
+        _, picked = pick(*[[{"id": f"x{n}", "title": title}] for n, title in enumerate(wanted)])
+        self.assertEqual([one[0][1] for one in picked], list(wanted.values()))
+
+    def test_news_without_a_matching_photo_gets_none(self):
+        """맞는 사진이 없으면 아무 사진이나 놓지 않는다(2026-12-25 결정). 비슷해 보여도 다른 기관인 EU 이사회에 유럽의회 사진을 놓지 않는다."""
+        titles = ["국가 관할당국 목록 새 판: 아이슬란드 추가", "EU 이사회, 확대 제안에 대한 입장 합의", "정부 지원사업 안내"]
+        _, picked = pick(*[[{"id": f"y{n}", "title": title}] for n, title in enumerate(titles)])
+        self.assertEqual(picked, [[], [], []])
 
 
 if __name__ == "__main__":

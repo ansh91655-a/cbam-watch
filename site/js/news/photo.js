@@ -1,45 +1,46 @@
 // 소식의 자료 사진 고르기. 원문 화면을 줄인 그림(item.thumb)이 없는 소식의 왼쪽에 놓는다.
-// 제목과 낱말(topics)에 처음 걸리는 줄의 사진 가운데 하나를 소식의 번호로 고르므로 같은 소식에는 되도록 같은 사진이 놓인다.
-// 한 목록 안에서 바로 앞의 몇 줄에 놓인 사진은 피한다. 화면 요소를 다루지 않으므로 node로 시험한다(tests/test_news_photo.py).
+// 내용과 맞는 사진이 있을 때만 놓는다(2026-12-25 결정): 아래 표의 낱말이 제목이나 다룬 내용(topics)에 있으면 그 줄의 사진만 쓰고,
+// 어느 줄에도 걸리지 않으면 사진 없이 둔다(국내 동향의 소식에는 '국내'를 덧붙여 본다). 줄은 위에서부터 보므로 뜻이 좁은 것을 위에 적는다. 새 줄을 더할 때는 낱말이 가리키는 것이 사진에 보이는지 확인한다.
+// 화면 요소를 다루지 않으므로 node로 시험한다(tests/test_news_photo.py).
 const SUBJECTS = [
+  [/설명회|교육|세미나|웨비나/, ["lecture", "auditorium", "notes"]],
+  [/영국/, ["westminster"]],
+  [/간담회/, ["boardroom"]],
+  [/컨설팅/, ["consult"]],
+  [/해설서|핸드북|매뉴얼|가이드북|사례집/, ["handbooks"]],
   [/알루미늄/, ["extrusion"]],
-  [/하류|품목 ?확대|전구물질/, ["extrusion", "scrap", "yard"]],
-  [/철강|열연|강관/, ["scrap", "ijmuiden", "dunes"]],
+  [/철강|열연|강관|강판/, ["molten", "pipes", "scrap", "ijmuiden", "dunes"]],
   [/시멘트/, ["cement"]],
   [/비료/, ["granules"]],
-  [/전력|전기|배출권/, ["substation", "refinery", "dunes"]],
-  [/영국/, ["westminster"]],
-  [/의회|이사회|의장국|판결/, ["parliament", "chamber", "library"]],
-  [/설명회|교육|행사|웨비나|세미나/, ["notes", "review"]],
-  [/매뉴얼|해설서|가이드|초안|문서|서식|월간|특집/, ["files", "library", "calculator"]],
-  [/가격|비용|인증서/, ["euro", "calculator"]],
-  [/수출|무역|통상/, ["busan", "yard", "hamburg", "barcelona"]],
-  [/간담회|논의|협의|인터뷰/, ["review", "notes"]],
-  [/검증|인정|산정/, ["refinery", "cement", "files", "calculator"]],
-  [/지원|컨설팅/, ["refinery", "ijmuiden", "review"]],
+  [/유럽의회/, ["parliament", "chamber"]],
+  [/인증서|환율|유로/, ["euro"]],
+  [/재판소|법원|판결|이행규정|위임규정/, ["library"]],
+  [/배출량|MRV|배출권거래제|온실가스/, ["refinery"]],
+  [/수출.*국내/, ["busan"]],
+  [/수출|무역/, ["yard"]],
 ];
-const REST = ["busan", "refinery", "files", "yard", "cement", "library", "hamburg", "dunes", "barcelona"];
 const APART = 5;   // 같은 사진 사이에 둘 줄의 수
 
-export const PHOTOS = [...new Set([...SUBJECTS.flatMap(([, ids]) => ids), ...REST])];
+export const PHOTOS = [...new Set(SUBJECTS.flatMap(([, ids]) => ids))];
 
 const seed = (text) => [...String(text)].reduce((sum, letter) => (sum * 31 + letter.codePointAt(0)) % 9973, 7);
 
+// 맞는 줄의 사진 가운데 바로 앞의 몇 줄에 놓이지 않은 것을 소식의 번호로 고른다. 모두 놓였으면 되풀이하지 않고 비워 둔다.
 function pick(item, recent) {
-  const words = `${item.title || ""} ${(item.topics || []).join(" ")}`;
-  for (const ids of [...SUBJECTS.filter(([word]) => word.test(words)).map(([, list]) => list), REST]) {
-    const fresh = ids.filter((id) => !recent.includes(id));
-    if (fresh.length) return fresh[seed(item.id) % fresh.length];
-  }
-  return REST[0];
+  const words = `${item.title || ""} ${(item.topics || []).join(" ")}${item.topic === "korea" ? " 국내" : ""}`;
+  const [, ids] = SUBJECTS.find(([word]) => word.test(words)) || [null, []];
+  const fresh = ids.filter((id) => !recent.includes(id));
+  return fresh.length ? fresh[seed(item.id) % fresh.length] : "";
 }
 
 // 목록의 소식마다 놓을 사진: Map(소식의 번호 → 사진의 이름). 그림이 있는 소식, 제목이 곧 내용인 한 줄 소식, 요약을 내린 소식은 뺀다.
 export function photosFor(items) {
   const found = new Map();
+  const recent = [];   // 지난 줄에 놓은 사진의 이름(놓지 않은 줄은 빈 글)
   for (const item of items) {
-    if (item.thumb || item.brief || item.withdrawn) continue;
-    found.set(item.id, pick(item, [...found.values()].slice(-APART)));
+    const photo = item.thumb || item.brief || item.withdrawn ? "" : pick(item, recent.slice(-APART));
+    recent.push(photo);
+    if (photo) found.set(item.id, photo);
   }
   return found;
 }

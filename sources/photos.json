@@ -58,8 +58,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [0.5, 0.72],
-    "card": [0.5, 0.62]
+    "band": [0.5, 0.72]
    }
   },
   {
@@ -73,8 +72,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [0.5, 0.45],
-    "card": [0.5, 0.5]
+    "band": [0.5, 0.45]
    }
   },
   {
@@ -358,6 +356,104 @@
    "checked": "2026-12-25",
    "cuts": {
     "band": [0.5, 0.72]
+   }
+  },
+  {
+   "id": "consult",
+   "place": "",
+   "shows": "탁자에서 함께 서류를 보며 메모하는 두 사람의 손",
+   "author": "Gabrielle Henderson",
+   "published": "2019-07-08",
+   "page": "https://unsplash.com/photos/woman-signing-on-white-printer-paper-beside-woman-about-to-touch-the-documents-HJckKnwCXxQ",
+   "file": "https://images.unsplash.com/photo-1562564055-71e051d33c19",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "card": [0.505, 0.36, 1.35]
+   }
+  },
+  {
+   "id": "boardroom",
+   "place": "",
+   "shows": "긴 탁자와 의자가 놓인 빈 회의실",
+   "author": "Benjamin Child",
+   "published": "2015-05-13",
+   "page": "https://unsplash.com/photos/oval-brown-wooden-conference-table-and-chairs-inside-conference-room-GWe0dlVD9e0",
+   "file": "https://images.unsplash.com/photo-1431540015161-0bf868a2d407",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "card": [0.5, 0.56, 1.15]
+   }
+  },
+  {
+   "id": "lecture",
+   "place": "서울(서울시립대학교)",
+   "shows": "책상과 의자가 줄지어 놓인 빈 대학 강의실",
+   "author": "Changbok Ko",
+   "published": "2018-11-10",
+   "page": "https://unsplash.com/photos/empty-university-lecture-hall-desks-F8t2VGnI47I",
+   "file": "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "card": [0.64, 0.415, 2.2]
+   }
+  },
+  {
+   "id": "auditorium",
+   "place": "",
+   "shows": "좌석이 줄지어 놓인 빈 공연장 객석",
+   "author": "ASIA CULTURECENTER",
+   "published": "2020-08-04",
+   "page": "https://unsplash.com/photos/black-chairs-on-white-floor-COWf-5ZtZ6w",
+   "file": "https://images.unsplash.com/photo-1596522354195-e84ae3c98731",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "card": [0.68, 0.62, 1.5]
+   }
+  },
+  {
+   "id": "handbooks",
+   "place": "",
+   "shows": "여러 색 표지의 책을 가지런히 쌓아 올린 더미",
+   "author": "Kimberly Farmer",
+   "published": "2017-06-16",
+   "page": "https://unsplash.com/photos/shallow-focus-photography-of-books-lUaaKCUANVI",
+   "file": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "card": [0.25, 0.5, 1.35]
+   }
+  },
+  {
+   "id": "molten",
+   "place": "졸파(JOLFA)",
+   "shows": "큰 쇳물통으로 쏟아지는 쇳물",
+   "author": "yasin hemmati",
+   "published": "2021-02-22",
+   "page": "https://unsplash.com/photos/molten-metal-pouring-into-ladle-zHK__gTTTds",
+   "file": "https://images.unsplash.com/photo-1613970351372-9804e380bd09",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "card": [0.5, 0.45, 1.15]
+   }
+  },
+  {
+   "id": "pipes",
+   "place": "",
+   "shows": "묶어서 쌓아 둔 금속관의 단면",
+   "author": "the blowup",
+   "published": "2020-11-17",
+   "page": "https://unsplash.com/photos/gray-plastic-cups-on-wooden-table-lqx_D7xIZ2o",
+   "file": "https://images.unsplash.com/photo-1605600659873-d808a13e4d2a",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "card": [0.6, 0.4, 1.1]
    }
   }
  ]

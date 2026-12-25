@@ -1,4 +1,5 @@
 // 소식 한 건의 줄과 그 줄을 모은 판. 어느 화면에서나 같은 짜임으로 쓴다: 왼쪽에 그림(ui/thumb.js), 오른쪽에 날짜와 출처, 제목, 요약, 실무 영향, 링크.
+// 그림이 없는 소식은 그 자리에 날짜와 출처를 놓아 제목의 왼쪽 끝을 맞춘다.
 import { h, safeLink } from "./dom.js";
 import { day } from "./format.js";
 import { icon } from "./icons.js";
@@ -19,7 +20,7 @@ function excerpt(item) {
   ]);
 }
 
-// 제목 위의 한 줄: 날짜, 주제, 종류, 출처
+// 제목 위의 한 줄(그림이 없으면 왼쪽 칸): 날짜, 주제, 종류, 출처
 function meta(item, topic, named) {
   const kind = kindLabel(item.kind, topicName(topic));
   return h("p", { class: "card-meta" }, [
@@ -41,16 +42,18 @@ function original(item) {
 // 제목이 곧 내용인 한 줄 소식(brief)은 그림 없이 날짜, 출처, 제목만 적는다.
 // topic: 주제의 이름을 적을지(한 주제의 소식만 놓는 자리에서는 적지 않는다)
 // short: 첫 화면처럼 좁은 자리의 짧은 꼴. 그림을 줄이고 요약은 두 줄까지만 보이며 실무 영향과 발췌는 뺀다
-// photo: 원문 화면의 그림이 없을 때 놓을 자료 사진의 이름
+// photo: 원문 화면의 그림이 없을 때 놓을 자료 사진의 이름(내용과 맞는 사진이 없으면 비어 있다)
 export function card(item, { topic: named = true, short = false, photo = "" } = {}) {
   const topic = topicOf(item);
   const link = original(item);
   const shown = !item.withdrawn;
   const quote = shown && !item.brief && !short && item.quote ? excerpt(item) : null;
-  return h("article", { class: item.brief ? "card card-brief" : "card", "data-topic": topic }, [
-    item.brief ? null : thumb(item, photo),
+  const picture = item.brief ? null : thumb(item, photo);
+  const about = meta(item, topic, named);
+  return h("article", { class: `card${picture ? "" : " card-plain"}${item.brief ? " card-brief" : ""}`, "data-topic": topic }, [
+    picture || about,
     h("div", { class: "card-body" }, [
-      meta(item, topic, named),
+      picture ? about : null,
       // 제목을 누르면 국문 요약 화면으로 간다. 제목이 곧 내용인 한 줄 소식은 원문으로 바로 간다.
       h("h3", { class: "card-title" }, [isHigh(item) ? h("span", { class: "m-imp", text: HIGH_NAME }) : null, titleLink(item)]),
       shown ? null : h("p", { class: "card-summary withdrawn", text: "요약 제공을 중단한 소식입니다. 원문에서 확인해 주세요." }),
