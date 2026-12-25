@@ -161,48 +161,40 @@
   "figure": {
    "kind": "flow",
    "title": "양식을 작성하는 순서",
-   "numbered": true,
    "steps": [
     {
      "title": "사업장 전체",
      "tag": "A · B · C",
-     "art": "spot-plant",
      "text": "사업자와 사업장의 정보, 연료와 원료별 직접배출량을 입력"
     },
     {
      "title": "품목과 생산공정",
      "tag": "D · E",
-     "art": "spot-screws",
      "text": "생산하거나 쓰는 CN 코드를 표시하고 생산공정으로 묶음"
     },
     {
      "title": "외부와 주고받는 것",
      "tag": "F · G · H",
-     "art": "spot-power",
      "text": "연결된 사업장을 등록하고 열과 전력의 공급원과 소비량을 입력"
     },
     {
      "title": "공정과 제품",
      "tag": "I",
-     "art": "spot-blast",
      "text": "공정마다 직접 귀속 배출량과 제품별 생산량을 입력"
     },
     {
      "title": "전구물질",
      "tag": "J · K",
-     "art": "spot-ingot",
      "text": "전구물질을 공급 사업장별로 입력하고 공정별 소비량을 배분"
     },
     {
      "title": "결과 확인",
      "tag": "I",
-     "art": "spot-report",
      "text": "제품별 고유 내재배출량과 고유 내재무상할당량을 확인"
     },
     {
      "title": "수지 마무리",
      "tag": "C",
-     "art": "spot-scale",
      "text": "사업장 전체의 배출량과 에너지 수지를 확인"
     }
    ]

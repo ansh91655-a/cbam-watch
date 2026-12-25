@@ -35,7 +35,6 @@
        1,
        2
       ],
-      "art": "spot-sinter",
       "tone": "good",
       "title": "소결광",
       "text": "2601 12 00"
@@ -46,7 +45,6 @@
        1,
        0
       ],
-      "art": "spot-blast",
       "tone": "good",
       "title": "선철",
       "text": "7201. 고로 또는 용융환원"
@@ -57,7 +55,6 @@
        1,
        1
       ],
-      "art": "spot-dri",
       "tone": "good",
       "title": "직접환원철",
       "text": "7203"
@@ -68,7 +65,6 @@
        1,
        2
       ],
-      "art": "spot-alloy",
       "tone": "good",
       "title": "합금철",
       "text": "7202 1, 7202 4, 7202 6"
@@ -79,7 +75,6 @@
        2,
        2
       ],
-      "art": "spot-scrap",
       "tone": "raw",
       "title": "철스크랩"
      },
@@ -89,7 +84,6 @@
        2,
        0
       ],
-      "art": "spot-furnace",
       "tone": "good",
       "title": "전로 제강"
      },
@@ -99,7 +93,6 @@
        2,
        1
       ],
-      "art": "spot-arc",
       "tone": "good",
       "title": "전기로"
      },
@@ -113,7 +106,6 @@
        1,
        2
       ],
-      "art": "spot-coil",
       "tone": "key",
       "title": "철 또는 강 제품",
       "text": "7208, 7304, 7318 등"
@@ -264,7 +256,6 @@
        0,
        0
       ],
-      "art": "spot-stone",
       "tone": "raw",
       "title": "석회석 등 원료"
      },
@@ -274,7 +265,6 @@
        1,
        0
       ],
-      "art": "spot-kiln",
       "tone": "good",
       "title": "시멘트 클링커",
       "text": "2523 10 00"
@@ -285,7 +275,6 @@
        0,
        1
       ],
-      "art": "spot-clay",
       "tone": "raw",
       "title": "고령토질 점토"
      },
@@ -295,7 +284,6 @@
        1,
        1
       ],
-      "art": "spot-mill",
       "tone": "good",
       "title": "소성점토",
       "text": "2507 00 80 가운데 소성한 것"
@@ -310,7 +298,6 @@
        1,
        2
       ],
-      "art": "spot-cement",
       "tone": "key",
       "title": "시멘트",
       "text": "2523 21 00, 2523 29 00, 2523 90 00"
@@ -321,7 +308,6 @@
        0,
        2
       ],
-      "art": "spot-alumina",
       "tone": "raw",
       "title": "알루미나 등 원료"
      },
@@ -335,7 +321,6 @@
        2,
        1
       ],
-      "art": "spot-clinker",
       "tone": "key",
       "title": "알루미나 시멘트",
       "text": "2523 30 00. 클링커 생산부터 분쇄까지 이어진 한 공정"
@@ -455,7 +440,6 @@
        0,
        0
       ],
-      "art": "spot-alumina",
       "tone": "raw",
       "title": "알루미나, 탄소 양극"
      },
@@ -465,7 +449,6 @@
        1,
        0
       ],
-      "art": "spot-smelter",
       "tone": "good",
       "title": "1차(전해) 제련"
      },
@@ -475,7 +458,6 @@
        0,
        1
       ],
-      "art": "spot-scrap",
       "tone": "raw",
       "title": "알루미늄 스크랩"
      },
@@ -485,7 +467,6 @@
        1,
        1
       ],
-      "art": "spot-melter",
       "tone": "good",
       "title": "2차 용해(재활용)"
      },
@@ -499,7 +480,6 @@
        1,
        2
       ],
-      "art": "spot-profile",
       "tone": "key",
       "title": "알루미늄 제품",
       "text": "7603~7614, 7616"
@@ -622,7 +602,6 @@
        0,
        0
       ],
-      "art": "spot-gas",
       "tone": "raw",
       "title": "천연가스, 석탄 등"
      },
@@ -632,7 +611,6 @@
        0,
        2
       ],
-      "art": "spot-hydrogen",
       "tone": "opt",
       "title": "수소",
       "text": "따로 생산한 것을 쓸 때"
@@ -647,7 +625,6 @@
        1,
        3
       ],
-      "art": "spot-ammonia",
       "tone": "good",
       "title": "암모니아",
       "text": "2814. 수증기 개질이나 가스화로 얻은 수소와 공기의 질소를 합성"
@@ -658,7 +635,6 @@
        2,
        0
       ],
-      "art": "spot-nitric",
       "tone": "good",
       "title": "질산",
       "text": "2808 00 00"
@@ -669,7 +645,6 @@
        2,
        2
       ],
-      "art": "spot-urea",
       "tone": "good",
       "title": "요소",
       "text": "3102 10"
@@ -684,7 +659,6 @@
        1,
        3
       ],
-      "art": "spot-fertiliser",
       "tone": "key",
       "title": "복합비료",
       "text": "2834 21 00, 3102(요소 제외), 3105(3105 60 00 제외)"
@@ -819,7 +793,6 @@
        0,
        0
       ],
-      "art": "spot-gas",
       "tone": "raw",
       "title": "천연가스 등"
      },
@@ -829,7 +802,6 @@
        1,
        0
       ],
-      "art": "spot-reformer",
       "title": "수증기 개질과 부분산화",
       "text": "이산화탄소를 분리하고 정제"
      },
@@ -839,7 +811,6 @@
        0,
        1
       ],
-      "art": "spot-water",
       "tone": "raw",
       "title": "나프타 등 탄화수소"
      },
@@ -849,7 +820,6 @@
        1,
        1
       ],
-      "art": "spot-cracker",
       "title": "스팀 크래킹",
       "text": "에틸렌 등을 만들 때 함께 나옴"
      },
@@ -859,7 +829,6 @@
        0,
        2
       ],
-      "art": "spot-power",
       "tone": "raw",
       "title": "물이나 염수, 전력"
      },
@@ -869,7 +838,6 @@
        1,
        2
       ],
-      "art": "spot-electrolyser",
       "title": "수전해, 염소·알칼리 전기분해",
       "text": "직접배출량이 매우 적음"
      },
@@ -883,7 +851,6 @@
        1,
        3
       ],
-      "art": "spot-hydrogen",
       "tone": "key",
       "title": "수소",
       "text": "2804 10 00. 순수한 수소와, 암모니아 생산에 쓸 수 있는 수소·질소 혼합물"
@@ -999,7 +966,6 @@
        0,
        0
       ],
-      "art": "spot-plant",
       "title": "제3국의 발전",
       "text": "연소배출과 배가스 처리의 공정배출을 산정"
      },
@@ -1009,7 +975,6 @@
        1,
        0
       ],
-      "art": "spot-power",
       "title": "송전",
       "text": "제3국에서 EU로 이어지는 전력망"
      },
@@ -1019,7 +984,6 @@
        2,
        0
       ],
-      "art": "spot-consumer",
       "tone": "key",
       "title": "EU로 수입되는 전력",
       "text": "2716 00 00. 기능단위는 kWh"

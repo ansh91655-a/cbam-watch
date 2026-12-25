@@ -2,7 +2,7 @@
 꼴의 설명은 figures/__init__.py에 있다."""
 import re
 
-from tools.publish.figures.check import ID, LIMITS, art, href, number, rows, text, tone
+from tools.publish.figures.check import ID, LIMITS, href, number, rows, text, tone
 
 MONTH_DAY = re.compile(r"(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$")
 SIDES = ("l", "r", "t", "b")
@@ -37,7 +37,6 @@ def _graph(figure, found):
             taken |= cells
         text(node.get("title"), LIMITS["label"], f"{name}의 title", found)
         text(node.get("text"), LIMITS["text"], f"{name}의 text", found, needed=False)
-        art(node.get("art"), name, found)
         href(node.get("href"), name, found)
         tone(node.get("tone"), name, found)
     for at, frame in enumerate(figure.get("frames") or [], 1):
@@ -77,7 +76,6 @@ def _tree(figure, found):
     text(root.get("title"), LIMITS["label"], "root의 title", found)
     text(root.get("text"), LIMITS["text"], "root의 text", found, needed=False)
     href(root.get("href"), "root", found)
-    art(root.get("art"), "root", found)
     for at, branch in enumerate(rows(figure.get("branches"), "branches", 2, 5, found), 1):
         if not isinstance(branch, dict):
             found.append(f"branches {at}의 꼴이 다름")
@@ -132,7 +130,6 @@ def _compare(figure, found):
             continue
         text(side.get("title"), LIMITS["label"], f"sides {at}의 title", found)
         text(side.get("text"), LIMITS["text"], f"sides {at}의 text", found, needed=False)
-        art(side.get("art"), f"sides {at}", found)
     for at, row in enumerate(rows(figure.get("rows"), "rows", 2, 10, found), 1):
         if not isinstance(row, dict) or not isinstance(row.get("cells"), list) or len(row["cells"]) != len(sides):
             found.append(f"rows {at}의 cells는 sides와 같은 수여야 함")

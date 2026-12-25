@@ -8,7 +8,7 @@ import { rowId } from "../laws/blocks.js";
 import { translation } from "../laws/ready.js";
 import { recent } from "../laws/recent.js";
 import { linkedTo } from "../laws/refs.js";
-import { lawArt } from "../ui/art.js";
+import { pictureOf } from "../photo/laws.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h, safeLink } from "../ui/dom.js";
 import { count } from "../ui/format.js";
@@ -87,7 +87,7 @@ export async function render(main, arg) {
   wireCopy(body, act, said);
   const nav = contents(act, words.toc);
   fill(main,
-    band(act.name, about(act), groupTabs("laws"), lawArt(act.id)),
+    band(act.name, about(act), groupTabs("laws"), pictureOf(act.id)),
     h("div", { class: "law-bar" }, [
       h("p", { class: "crumbs" }, [h("a", { href: "#laws", text: "규정 원문" }), h("span", { text: "›" }), h("span", { text: act.name })]),
       h("div", { class: "law-tools" }, [picker(act, acts), state === "none" ? null : modeButtons(body, mode)]),

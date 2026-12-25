@@ -38,14 +38,13 @@
 .rep-numbers b { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .rep-numbers span { font-size: 0.84rem; color: var(--ink-2); text-wrap: pretty; }
 
-/* 작성 순서와 시트 구성: 단계마다 삽화, 하는 일, 그 단계의 시트 */
-.rep-steps { margin: 0; padding: 0; list-style: none; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
-.rep-steps > li { display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 300px); align-items: center; gap: 8px 20px; padding: 14px 18px 14px 20px; }
-.rep-steps > li + li { border-top: 1px solid var(--line-2); }
-.rep-step-art { width: 96px; height: 82px; }
+/* 작성 순서와 시트 구성: 단계마다 번호, 하는 일, 그 단계의 시트 */
+.rep-steps { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--table-head); border-bottom: 1px solid var(--line); }
+.rep-steps > li { display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(0, 320px); align-items: start; gap: 8px 20px; padding: 18px 4px; }
+.rep-steps > li + li { border-top: 1px solid var(--line); }
 .rep-step-body { display: grid; gap: 4px; }
-.rep-step-body h3 { display: flex; align-items: center; gap: 9px; }
-.rep-step-no { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--deep-2); color: var(--on-feat); font-size: 0.82rem; font-weight: 700; }
+.rep-step-no { color: var(--brand); font-size: 1.6rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.rep-steps > li[data-auto] .rep-step-no { padding-top: 3px; color: var(--ink-2); font-size: 0.95rem; letter-spacing: 0; line-height: 1.5; }
 .rep-step-body p { font-size: var(--fs-s); color: var(--ink-2); text-wrap: pretty; }
 .rep-step-sheets { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .rep-sheet { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 11px; padding: 6px 8px; border-radius: var(--radius); color: var(--ink); text-decoration: none; }
@@ -55,7 +54,6 @@
 .rep-sheet strong { font-weight: 700; letter-spacing: -0.012em; line-height: 1.4; }
 .rep-sheet small { overflow: hidden; color: var(--ink-3); font-size: 0.78rem; text-overflow: ellipsis; white-space: nowrap; }
 .rep-steps > li[data-back] .rep-letter { background: none; color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
-.rep-steps > li[data-auto] { background: color-mix(in srgb, var(--ok) 6%, transparent); border-radius: 0 0 var(--radius-l) var(--radius-l); }
 .rep-steps > li[data-auto] .rep-letter { background: color-mix(in srgb, var(--ok) 82%, #000); }
 
 /* 전달하는 두 가지 방식 */
@@ -179,8 +177,7 @@
   .rep-numbers li + li { border-left: 0; }
   .rep-numbers li:nth-child(even) { border-left: 1px solid var(--line-2); }
   .rep-numbers li:nth-child(n + 3) { border-top: 1px solid var(--line-2); }
-  .rep-steps > li { grid-template-columns: 64px minmax(0, 1fr); align-items: start; padding: 14px 16px; }
-  .rep-step-art { width: 64px; height: 52px; }
+  .rep-steps > li { grid-template-columns: 38px minmax(0, 1fr); gap: 8px 10px; padding: 15px 0; }
   .rep-step-sheets { grid-column: 1 / -1; }
   .rep-notes { padding: 2px 16px; }
   .rep-notes > div, .rep-facts > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
@@ -200,7 +197,7 @@
 @media print {
   .rep-side, .rep .hb-pager, .rep .cn-form, .rep .cn-examples, .rep-file-ways, .rep-good-links { display: none !important; }
   .rep.with-side { display: block; }
-  .rep-notes, .rep-files > li, .rep-steps, .rep-way, .rep-results li, .rep-faq { border: 1px solid #bbb; background: none; box-shadow: none; }
-  .rep-block tr, .rep-notes > div, .rep-faq li, .rep-results li { break-inside: avoid; }
+  .rep-notes, .rep-files > li, .rep-way, .rep-results li, .rep-faq { border: 1px solid #bbb; background: none; box-shadow: none; }
+  .rep-steps > li, .rep-block tr, .rep-notes > div, .rep-faq li, .rep-results li { break-inside: avoid; }
   .rep-cell { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

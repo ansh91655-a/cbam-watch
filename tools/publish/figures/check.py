@@ -1,12 +1,12 @@
-"""그림의 꼴을 볼 때 함께 쓰는 도구: 글의 길이, 줄의 수, 수, 주소, 삽화의 이름."""
+"""그림의 꼴을 볼 때 함께 쓰는 도구: 글의 길이, 줄의 수, 수, 주소, 사진의 이름."""
 import functools
 import pathlib
 import re
 
-LIMITS = {"title": 40, "note": 200, "label": 44, "text": 110, "tag": 30, "cell": 30, "link": 6, "value": 14}
+LIMITS = {"title": 40, "note": 200, "label": 44, "text": 110, "tag": 30, "cell": 30, "value": 14}
 ID = re.compile(r"[a-z][a-z0-9-]{0,29}$")
 HREF = re.compile(r"#[a-z][A-Za-z0-9.\-]*$")
-ART_FOLDER = "site/assets/art"
+PLACES = "site/js/photo/where.js"   # 사진의 이름을 정해 둔 곳
 TONES = ("key", "good", "raw", "opt", "stop", "go")   # key 눈여겨볼 것, good CBAM 제품, raw 내재배출량이 0인 것, opt 쓸 때만, stop 적용되지 않음, go 적용됨
 
 
@@ -43,14 +43,14 @@ def tone(value, name, found):
 
 
 @functools.lru_cache(maxsize=1)
-def art_names():
-    """그려 둔 삽화의 이름들(site/assets/art). 폴더가 없으면 빈 묶음이고, 그때는 이름의 꼴만 본다."""
-    folder = pathlib.Path(ART_FOLDER)
-    return frozenset(file.stem for file in folder.glob("*.svg")) if folder.is_dir() else frozenset()
+def photo_names():
+    """화면에서 부를 수 있는 사진의 이름들(site/js/photo/where.js의 WHERE). 파일이 없으면 빈 묶음이고, 그때는 이름의 꼴만 본다."""
+    path = pathlib.Path(PLACES)
+    return frozenset(re.findall(r'^  "?([a-z][a-z-]*)"?: "', path.read_text(encoding="utf-8"), re.M)) if path.is_file() else frozenset()
 
 
-def art(value, name, found):
+def photo(value, name, found):
     if value is None:
         return
-    if not isinstance(value, str) or not re.match(r"[a-z][a-z-]{1,40}$", value) or (art_names() and value not in art_names()):
-        found.append(f"{name}의 삽화가 없음: {value!r}(tools/art/iso)")
+    if not isinstance(value, str) or not re.match(r"[a-z][a-z-]{1,40}$", value) or (photo_names() and value not in photo_names()):
+        found.append(f"{name}의 사진이 없음: {value!r}({PLACES})")

@@ -1,12 +1,13 @@
 /* 해설서의 첫 화면(js/views/handbook/contents.js)과 장의 맨 앞(핵심 정리, points.js) */
 
-/* ── 목차 ── 장마다 카드 하나. 위에 사진, 아래에 글 */
+/* ── 목차 ── 장마다 카드 하나. 위에 실제 사진, 아래에 글 */
 .hb-chapters { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin: 0; padding: 0; list-style: none; }
 .hb-card { display: grid; grid-template-rows: auto 1fr; height: 100%; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); color: inherit; overflow: hidden; text-decoration: none; transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
 .hb-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--brand-bright) 40%, var(--line-2)); box-shadow: var(--shadow-2); }
-.hb-card-pic { position: relative; display: grid; place-items: center; height: 148px; border-bottom: 1px solid var(--line-2); background: linear-gradient(180deg, color-mix(in srgb, var(--brand-bright) 9%, var(--surface)), color-mix(in srgb, var(--brand-bright) 3%, var(--surface))); }
-.hb-card-pic .art { width: 210px; height: 140px; transition: transform 0.35s; }
-.hb-card:hover .hb-card-pic .art { transform: translateY(-3px) scale(1.03); }
+.hb-card-pic { position: relative; display: block; height: 164px; background: var(--feat-bg); overflow: hidden; }
+.hb-photo { position: absolute; inset: 0; }
+.hb-photo img { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hb-card:hover .hb-photo img { transform: scale(1.04); }
 .hb-no { position: absolute; left: 14px; top: 14px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius); background: var(--feat-bg); color: var(--on-feat); font-size: 0.95rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .hb-card-text { display: grid; gap: 4px; align-content: start; padding: 16px 20px 20px; }
 .hb-card h3 { font-size: 1.1rem; }
@@ -16,59 +17,48 @@
 .hb-chapters > [data-apart] { grid-column: 1 / -1; }
 @media (min-width: 700px) {
   .hb-chapters > [data-apart] .hb-card { grid-template-columns: 280px minmax(0, 1fr); grid-template-rows: auto; }
-  .hb-chapters > [data-apart] .hb-card-pic { height: 100%; min-height: 148px; border-bottom: 0; border-right: 1px solid var(--line-2); }
+  .hb-chapters > [data-apart] .hb-card-pic { height: 100%; min-height: 148px; }
   .hb-chapters > [data-apart] .hb-card-text { align-content: center; padding: 20px 26px; }
 }
 /* 휴대폰: 사진을 왼쪽에 작게 두어 장의 목록이 길어지지 않게 한다 */
 @media (max-width: 640px) {
   .hb-chapters { gap: 10px; }
   .hb-card { grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto; }
-  .hb-card-pic { height: 100%; min-height: 112px; border-bottom: 0; border-right: 1px solid var(--line-2); }
-  .hb-card-pic .art { width: 100px; height: 72px; margin-top: 22px; }
+  .hb-card-pic { height: 100%; min-height: 112px; }
   .hb-no { left: 10px; top: 10px; width: 26px; height: 26px; border-radius: var(--radius); font-size: 0.84rem; }
   .hb-card-text { padding: 13px 15px 14px; }
   .hb-card h3 { font-size: 1.03rem; }
 }
 
 /* ── 숫자로 보는 CBAM ── */
-.hb-numbers { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-.hb-number { position: relative; display: grid; gap: 2px; align-content: start; height: 100%; min-height: 128px; padding: 18px 20px 18px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); color: inherit; text-decoration: none; transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
-.hb-number:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--brand-bright) 40%, var(--line-2)); box-shadow: var(--shadow-2); }
-.hb-number strong { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; color: var(--brand-strong); font-variant-numeric: tabular-nums; }
+.hb-numbers { display: grid; gap: 0 32px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 2px solid var(--table-head); border-bottom: 1px solid var(--line); list-style: none; }
+.hb-numbers > li:nth-child(n+5) { border-top: 1px solid var(--line); }
+.hb-number { display: grid; gap: 4px; align-content: start; height: 100%; padding: 20px 0 22px; color: inherit; text-decoration: none; }
+.hb-number strong { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; color: var(--brand-strong); font-variant-numeric: tabular-nums; }
 .hb-number > span { max-width: 20em; font-size: var(--fs-s); line-height: 1.5; color: var(--ink-2); }
-.hb-number-art { width: 58px; height: 62px; margin: -6px 0 2px -6px; }
-@media (max-width: 1000px) { .hb-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hb-number:hover > span { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1000px) {
+  .hb-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hb-numbers > li:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
 @media (max-width: 560px) {
-  .hb-numbers { gap: 10px; }
-  .hb-number { min-height: 0; padding: 14px 15px 15px; }
-  .hb-number strong { font-size: 1.22rem; }
-  .hb-number-art { width: 48px; height: 51px; }
+  .hb-numbers { gap: 0 20px; }
+  .hb-number { padding: 14px 0 16px; }
+  .hb-number strong { font-size: 1.3rem; }
 }
 
 /* ── 다른 메뉴와 첫 화면에 놓는 해설서의 그림(js/figure/book.js) ── */
 .book-fig { min-width: 0; }
-.book-fig[data-wide] .fig { max-width: none; background: var(--pane); border: 1px solid var(--pane-line); box-shadow: var(--shadow-1); }
-.book-fig[data-wide] .fig-cap-mark { background: var(--surface-2); }   /* 흰 판 위에서는 이름표의 흰 바탕이 보이지 않는다 */
+.book-fig[data-wide] .fig { max-width: none; }
 .book-fig-more { margin-top: 8px; font-size: var(--fs-s); }
 
 /* ── 핵심 정리 ── 장의 맨 앞 */
-.hb-points { position: relative; display: grid; gap: 10px; padding: 20px 24px 22px; border: 1px solid color-mix(in srgb, var(--brand-bright) 22%, var(--line-2)); border-radius: var(--radius-l); background: color-mix(in srgb, var(--brand-bright) 7%, var(--surface)); }
+.hb-points { display: grid; gap: 12px; padding: 20px 24px 22px; border-top: 2px solid var(--table-head); background: var(--surface-2); }
 .hb-points h2, .hb-points h3 { font-size: 1.12rem; }
 .hb-points ul { display: grid; gap: 8px 28px; margin: 0; padding: 0; list-style: none; }
 .hb-points li { position: relative; padding-left: 18px; line-height: 1.6; }
-.hb-points li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 7px; height: 7px; border-radius: 2px; background: var(--brand-bright); }
+.hb-points li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 6px; height: 6px; background: var(--brand); }
 .hb-points a { color: var(--ink); text-decoration: none; }
 .hb-points a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
-/* 넓은 화면에서는 머리 띠의 사진이 그 장을 나타내므로 뺀다. 인쇄할 화면(전체 보기)에서는 그대로 둔다 */
-.hb-points-art { position: absolute; right: 16px; top: 10px; width: 84px; height: 60px; }
-@media (min-width: 1024px) { .hb-points:not([data-whole]) .hb-points-art { display: none; } }
 @media (min-width: 900px) { .hb-points ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.hb-points[data-whole] { padding-right: 210px; min-height: 136px; }
-.hb-points[data-whole] ul { grid-template-columns: minmax(0, 1fr); }
-.hb-points[data-whole] .hb-points-art { right: 20px; top: 50%; width: 168px; height: 118px; transform: translateY(-50%); }
-@media (max-width: 700px) {
-  .hb-points { padding: 16px 16px 18px; }
-  .hb-points h2, .hb-points h3 { padding-right: 90px; min-height: 44px; }
-  .hb-points[data-whole] { padding-right: 16px; }
-  .hb-points[data-whole] .hb-points-art { right: 12px; top: 8px; width: 84px; height: 60px; transform: none; }
-}
+@media (max-width: 700px) { .hb-points { padding: 16px 16px 18px; } }

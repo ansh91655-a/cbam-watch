@@ -59,7 +59,7 @@ html:not([data-scrolled]) .site-head::before { background: var(--head-rest, var(
 }
 
 /* 본문 */
-main { display: grid; gap: var(--gap-6); padding-block: 0 var(--gap-7); min-height: 60vh; align-content: start; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-6); padding-block: 0 var(--gap-7); min-height: 60vh; align-content: start; }
 main:focus { outline: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 /* 화면 너비 끝까지 가는 면. 본문 폭 안에 있어도 양옆으로 뻗는다. */
@@ -70,11 +70,11 @@ main:focus { outline: none; }
 .view-head { position: relative; background: var(--band-bg); color: var(--on-deep); overflow: clip; }
 .band-inner { position: relative; display: grid; gap: 12px; padding-block: 60px 34px; }
 .band-inner > :not(.band-map) { position: relative; z-index: 1; }
-/* 점 지도에서 유럽 언저리만 크게 깐다. 뱃길과 한국의 점은 감춘다(머리 띠는 조용해야 한다) */
+/* 점 지도에서 유럽 언저리만 크게 깐다. 한국의 점은 감춘다(머리 띠는 조용해야 한다) */
 .band-map { position: absolute; top: -58px; right: -500px; width: 900px; aspect-ratio: 1120 / 605; opacity: 0.8; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 30%, transparent 62%); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 30%, transparent 62%); }
-.band-map .map-over, .band-map .map-kr { display: none; }
-@media (max-width: 1023px) { .band-map { display: none; } }   /* 삽화를 빼는 폭(art.css)과 같다: 지도만 남기면 설명 글과 탭이 점 위에 놓인다 */
+.band-map .map-kr { display: none; }
+@media (max-width: 1023px) { .band-map { display: none; } }   /* 좁은 화면에서 지도를 남기면 설명 글과 탭이 점 위에 놓인다 */
 @media (max-width: 900px) { .band-inner { gap: 8px; padding-block: 32px 22px; } }
 /* 주 메뉴 하나에 묶인 화면들을 고르는 탭: 띠의 아래 끝에 붙은 한 줄. 고른 화면에 금색 밑줄을 긋는다. 좁은 화면에서는 옆으로 민다 */
 .band-tabs { position: relative; z-index: 2; border-top: 1px solid rgba(255, 255, 255, 0.18); background: rgb(12 22 38 / 0.64); }

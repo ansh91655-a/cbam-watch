@@ -268,7 +268,7 @@ class SameValuesTest(StoredFigures):
         sectors = read_json("sources/sectors.json", {})["sectors"]
         tiles = self.figures["overview.sectors"]["items"]
         self.assertEqual(len(tiles), 6)
-        self.assertEqual({tile["href"]: tile["art"] for tile in tiles}, {f"#sector-{sector['key']}": f"sector-{sector['key']}" for sector in sectors})
+        self.assertEqual({tile["href"]: tile["photo"] for tile in tiles}, {f"#sector-{sector['key']}": f"sector-{sector['key']}" for sector in sectors})
 
     def test_the_matrix_agrees_with_the_item_list_on_indirect_emissions(self):
         # 품목 목록(data/cn.json)이 '직접배출량만'이라고 적은 품목과 그림이 같아야 한다. 철강 부문에서는 소결광(2601 12 00)만 간접배출량도 포함한다

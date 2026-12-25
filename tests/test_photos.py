@@ -1,5 +1,5 @@
 """실제 사진(sources/photos.json, tools/photos): 사진마다 출처와 이용 조건이 적혀 있는지, 파일이 그것과 맞는지,
-화면에 놓는 자리(site/js/photo/where.js)가 있는 사진과 있는 화면의 그림만 가리키는지."""
+화면에 놓는 자리(site/js/photo/where.js)가 있는 사진만 가리키고 있는 화면이 부르는지."""
 import json
 import pathlib
 import re
@@ -12,7 +12,6 @@ from tools.photos import made, shapes
 
 BOOK = json.loads(pathlib.Path("sources/photos.json").read_text(encoding="utf-8"))["photos"]
 FILES = pathlib.Path("site/assets/photos")
-ART = pathlib.Path("site/assets/art")
 LAST = "2022-06-30"   # AI로 만든 그림이 사진 사이트에 흔해지기 전까지
 SCRIPT = """
 const { WHERE } = await import('./site/js/photo/where.js');
@@ -40,7 +39,7 @@ def named_by_screens():
     names = {name for line in calls for name in re.findall(r'(?:groupTabs\("[a-z]+"\)|null), "([a-z-]+)"\)', line)}
     names |= set(re.findall(r'export const TOOLKIT = "([a-z]+)"', read("toolkit/shelf.js")))
     names |= set(re.findall(r'"([a-z-]+)"', re.search(r"const picture = .*\? (.*)\);", read("views/rules.js")).group(1)))
-    names |= set(re.findall(r': "([a-z]+)";', re.search(r"function lawArt\(.*?\n\}", read("ui/art.js"), re.S).group(0)))
+    names |= set(re.findall(r': "([a-z]+)";', re.search(r"export function pictureOf\(.*?\n\}", read("photo/laws.js"), re.S).group(0)))
     return names
 
 
@@ -83,7 +82,7 @@ class PlaceTest(unittest.TestCase):
         cls.seen = json.loads(done.stdout)
         # 머리 띠 말고 칸으로도 나오는 그림: 첫 화면의 바로가기와 부문별 정보(세로로 긴 칸), 해설서의 장(카드)
         read = lambda name: pathlib.Path(f"site/js/views/home/{name}.js").read_text(encoding="utf-8")
-        cls.ways = re.findall(r'art: "([a-z-]+)"', read("ways"))
+        cls.ways = re.findall(r'photo: "([a-z-]+)"', read("ways"))
         cls.sectors = re.findall(r'\["([a-z]+)", "[가-힣]+", "5[a-f]"\]', read("sectors"))
         cls.chapters = [one["id"] for one in json.loads(pathlib.Path("data/handbook.json").read_text(encoding="utf-8"))["chapters"]]
         cls.columns = {*cls.ways, *(f"sector-{one}" for one in cls.sectors)}
@@ -98,18 +97,19 @@ class PlaceTest(unittest.TestCase):
             needed.setdefault(photo, set()).update({"hero", "tall"})
         path = [step["photo"] for step in json.loads(pathlib.Path("data/toolkit.json").read_text(encoding="utf-8"))["path"]]
         named = [name for file in pathlib.Path("site/js").rglob("*.js") for name in re.findall(r'cardPhoto\("([a-z-]+)"', file.read_text(encoding="utf-8"))]
-        for photo in [*self.seen["news"], *self.seen["tools"], *path, *named]:
+        # 설명 그림의 칸에 놓는 사진(부문)도 카드의 꼴을 쓴다(figure/kinds/tiles.js)
+        drawn = [self.seen["where"][name] for file in pathlib.Path("data").rglob("*.json") for name in re.findall(r'"photo": "(sector-[a-z]+)"', file.read_text(encoding="utf-8"))]
+        self.assertGreaterEqual(len(drawn), 6)
+        for photo in [*self.seen["news"], *self.seen["tools"], *path, *named, *drawn]:
             needed.setdefault(photo, set()).add("card")
         self.assertEqual({one["id"]: set(one["cuts"]) for one in BOOK}, needed)
 
     def test_every_place_is_the_name_of_a_picture(self):
-        """왼쪽의 이름은 화면이 부르는 삽화의 이름이다. 화면이 부르지 않는 이름이 있으면, 이름이 바뀌어 사진이 조용히 사라진 것이다."""
+        """왼쪽의 이름은 화면이 부르는 이름이다. 화면이 부르지 않는 이름이 있으면, 이름이 바뀌어 사진이 조용히 사라진 것이다."""
         self.assertEqual(sorted(set(self.seen["where"]) - self.cards - self.columns - named_by_screens()), [])
-        for name in self.seen["where"]:
-            self.assertTrue((ART / f"{name}.svg").is_file(), name)
 
     def test_every_card_has_a_photo(self):
-        """한 줄에 사진과 삽화가 섞이지 않는다."""
+        """한 줄에 사진이 있는 칸과 없는 칸이 섞이지 않는다."""
         self.assertEqual((len(self.ways), len(self.sectors), len(set(self.seen["scenes"]))), (4, 6, 4))
         self.assertEqual(sorted((self.cards | self.columns) - set(self.seen["where"])), [])
 

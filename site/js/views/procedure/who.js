@@ -1,7 +1,6 @@
-// 입법 절차 화면의 '기관'. 기관마다 한 칸: 그림과 이름, 한 줄 정의. 하는 일과 근거, CBAM 관련 최근 활동은 접어 둔다(기관이 아홉 곳이라 모두 펼치면 화면이 아주 길어진다).
+// 입법 절차 화면의 '기관'. 기관마다 한 줄: 이름과 한 줄 정의. 하는 일과 근거, CBAM 관련 최근 활동은 접어 둔다(기관이 아홉 곳이라 모두 펼치면 화면이 아주 길어진다).
 import { activity, alsoCalled } from "../../procedure/model.js";
 import { cites } from "../../procedure/parts.js";
-import { art } from "../../ui/art.js";
 import { h } from "../../ui/dom.js";
 import { day, koreanDate } from "../../ui/format.js";
 import { ruleName } from "../rules/parts.js";
@@ -22,12 +21,9 @@ function seen(book, rules, one) {
 function row(book, rules, one) {
   return h("article", { class: "who-row", id: `pr-who-${one.key}`, tabindex: "-1" }, [
     h("header", { class: "who-head" }, [
-      art(`spot-${one.key}`, { className: "who-art" }),
-      h("div", {}, [
-        h("h3", { text: one.name }),
-        h("p", { class: "who-en", lang: "en", text: one.en }),
-        one.aka ? h("p", { class: "who-en", text: alsoCalled(one.aka) }) : null,
-      ]),
+      h("h3", { text: one.name }),
+      h("p", { class: "who-en", lang: "en", text: one.en }),
+      one.aka ? h("p", { class: "who-en", text: alsoCalled(one.aka) }) : null,
     ]),
     h("div", { class: "who-main" }, [
       h("p", { class: "who-role", text: one.role }),

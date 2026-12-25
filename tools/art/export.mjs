@@ -5,7 +5,7 @@ import { launch } from "../sitecheck/browser.mjs";
 import { serve } from "../sitecheck/serve.mjs";
 
 const OUT = "site/assets/icon";
-export const SHARE = "share-3.jpg";  // 그림을 고치면 번호를 올리고 site/index.html의 og:image도 함께 고친다
+export const SHARE = "share-4.jpg";  // 그림을 고치면 번호를 올리고 site/index.html의 og:image도 함께 고친다
 const ICONS = [
   ["favicon.svg", 32, "icon-32.png"],
   ["bleed.svg", 180, "icon-180.png"],
@@ -29,8 +29,8 @@ try {
   const page = await browser.newPage();
   await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
   await page.goto(`${site.url}tools/art/social.html`, { waitUntil: "load", timeout: 20000 });
-  await page.evaluate(() => document.fonts.ready);
-  await new Promise((done) => setTimeout(done, 600));
+  await page.waitForSelector("body[data-ready]", { timeout: 15000 });
+  await new Promise((done) => setTimeout(done, 120));
   await writeFile(`${OUT}/${SHARE}`, await page.screenshot({ type: "jpeg", quality: 88 }));
   console.log(SHARE);
 } finally {

@@ -1,6 +1,5 @@
 // 셈의 틀: 값의 칸을 셈 기호로 잇는다. = 뒤의 칸이 결과다.
 // 식 한 줄(절의 formula)도 같은 모양으로 그린다(tokens): 풀이에 이름이 있는 말은 칸으로, 기호는 기호로.
-import { art } from "../../ui/art.js";
 import { h } from "../../ui/dom.js";
 
 const SIGNS = /(\s[=−×÷+]\s|[()])/;
@@ -9,8 +8,8 @@ export function equation(figure) {
   const terms = figure.terms || [];
   const ops = figure.ops || [];
   const result = ops.indexOf("=") + 1;
-  return h("div", { class: "fig-eq", "data-art": terms.some((term) => term.art) ? "" : null }, terms.flatMap((term, at) => [
-    h("span", { class: "fig-term", "data-result": at === result && result ? "" : null }, [art(term.art, { className: "fig-term-art" }), h("strong", { text: term.label }), term.text ? h("span", { class: "fig-text", text: term.text }) : null]),
+  return h("div", { class: "fig-eq", "data-even": terms.length > 1 ? "" : null }, terms.flatMap((term, at) => [
+    h("span", { class: "fig-term", "data-result": at === result && result ? "" : null }, [h("strong", { text: term.label }), term.text ? h("span", { class: "fig-text", text: term.text }) : null]),
     at < ops.length ? h("span", { class: "fig-op", text: ops[at] }) : null,
   ]));
 }

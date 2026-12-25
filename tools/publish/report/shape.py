@@ -2,7 +2,6 @@
 import re
 
 from tools.publish import figures, handbook
-from tools.publish.figures.check import art_names
 
 SHEETS = "abcdefghijk"
 NEEDS = ("must", "when", "optional", "auto")
@@ -49,10 +48,6 @@ class Sheet:
         for text in figures.texts(value):
             self.found += [(where, what) for _, what in handbook.wording("그림", text, 10 ** 6, self.terms, False)]
 
-    def icon(self, where, name):
-        if art_names() and name not in art_names():
-            self.tell(where, f"삽화가 없음: {name!r}")
-
 
 def _guide(see, guide):
     for name in ("template", "manual"):
@@ -97,7 +92,6 @@ def _sheets(see, body):
     for one in listed:
         where = f"시트 {str(one.get('id')).upper()}"
         see.phrase(where, one.get("title"), "title")
-        see.icon(where, one.get("icon"))
         see.note(where, one.get("lead"), "lead")
         see.figure(f"{where}의 그림", one.get("figure"))
         if not one.get("blocks"):
