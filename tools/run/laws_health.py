@@ -6,13 +6,14 @@
   한 번도 옮기지 않은 갈래는 알리지 않는다(아직 시작하지 않은 것).
 - 검사에 거듭 걸려 끝내 싣지 못한 문단이 있으면 알린다(검사 프로그램이 잘못 막고 있거나 원문이 깨진 것이다. 사람이 봐야 한다).
 - 검수(tools.laws.verify)가 여러 날 늘지 않거나, 일부러 바꿔 섞은 번역을 놓치거나, 묶음을 반영하지 못했거나, 번역과 검수가 맞선 문단이 생기면 알린다.
+- 하위 법령의 새 통합본이 나왔는데 처음 글이나 지난 통합본을 싣고 있으면 알린다(이미 바뀐 조문이 지금의 조문으로 읽힌다).
 - 싣는 법령 가운데 관보 PDF를 받아 두지 못한 것이 있으면 알린다(그 법령은 PDF 나란히 보기가 열리지 않는다).
 """
 import datetime
 import os
 import pathlib
 
-from tools.archive import actpdf
+from tools.archive import actpdf, consolidated
 from tools.common.jsonio import read_json, today as today_kst
 from tools.laws import corpus, guide_segment, guides, pdf_pages, plan, status, store, verify
 
@@ -23,6 +24,7 @@ UNCHECKED = 3    # 검수할 문단이 남아 있는데 이만큼의 날 동안 
 CAUGHT = 0.6     # 일부러 바꾼 번역을 잡아낸 비율(최근 기록)이 이보다 낮으면 알린다
 REPORTS = "reports/daily"   # 일일 보고 파일(<날짜>.json). 지난 보고의 날을 여기서 안다
 CANARIES_MIN = 10  # 바꾼 번역이 이만큼은 쌓여야 비율을 본다
+ACT_TEXTS = "collected/archive/eu-acts.json"   # 받아 둔 하위 법령의 글과 그 번호
 ACT_PDF_REPORT = "collected/archive/report/eu-pdfs.json"   # 법령의 관보 PDF를 받은 기록(받지 못한 사유가 적힌다)
 
 
@@ -37,6 +39,13 @@ def _outline_problems():
         if listed and len(listed & cut) < COVERAGE * len(listed):
             found.append(f"안내 문서의 절 나누기가 차례와 맞지 않음: {document['short']}(차례의 {len(listed)}개 가운데 {len(listed & cut)}개)")
     return found
+
+
+def _consolidated_problems(stored=None, related=None):
+    """새 통합본이 나온 하위 법령. 글을 새로 받고 바뀐 문단을 옮겨야 한다."""
+    stored = (read_json(ACT_TEXTS, {}) or {}).get("entries", []) if stored is None else stored
+    return [f"하위 법령의 새 통합본이 나왔는데 이전 글을 싣고 있음: {celex}(실린 글 {code}, 새 통합본 {new}). 소급 수집의 eu-acts를 돌리고 바뀐 문단을 옮겨야 함"
+            for celex, code, new in consolidated.behind(stored, related)]
 
 
 def _units_problems():
@@ -116,4 +125,4 @@ def _act_pdf_problems():
 
 def problems(today=None):
     day = today or today_kst()
-    return _outline_problems() + _units_problems() + _act_pdf_problems() + _stalled_problems(day) + _held_problems() + _check_problems(day)
+    return _consolidated_problems() + _outline_problems() + _units_problems() + _act_pdf_problems() + _stalled_problems(day) + _held_problems() + _check_problems(day)

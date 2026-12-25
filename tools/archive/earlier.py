@@ -34,8 +34,11 @@ def _add(row):
     _save(found + [row])
 
 
-def keep(act, code, text_path):
-    """받아 둔 판(code)의 글을 앞선 판으로 남긴다. 이미 남긴 판이면 그대로 둔다. 남긴 글의 경로를 돌려준다(남길 글이 없으면 빈 글)."""
+def keep(act, code, text_path, day=""):
+    """받아 둔 판(code)의 글을 앞선 판으로 남긴다. 이미 남긴 판이면 그대로 둔다. 남긴 글의 경로를 돌려준다(남길 글이 없으면 빈 글).
+
+    기준일은 통합본이면 번호에서 읽고, 관보에 실린 글이면 day(관보에 실린 날)를 쓴다.
+    """
     known = next((entry for entry in entries() if entry.get("code") == code), None)
     if known and pathlib.Path(known.get("textPath", "")).is_file():
         return known["textPath"]
@@ -44,7 +47,7 @@ def keep(act, code, text_path):
         return ""
     lines = source.read_text(encoding="utf-8").splitlines()
     path = save_text(f"eu-earlier/{code}.txt", lines)
-    _add({"act": act, "code": code, "kind": "consolidated" if "-" in code else "adopted", "date": versions.day_of(code),
+    _add({"act": act, "code": code, "kind": "consolidated" if "-" in code else "adopted", "date": versions.day_of(code) or day,
           "url": EURLEX.format(code=code), "lines": len(lines), "textPath": path})
     return path
 

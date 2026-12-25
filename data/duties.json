@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-23",
+ "asOf": "2026-12-25",
  "note": "법령에 날짜가 명시된 의무 일정입니다. 공식 안내에만 있는 날짜는 별도로 표시했으며, 심의 중인 개정안의 일정은 제외했습니다. 매년, 매 분기 반복되는 의무는 이듬해와 그다음 해까지 표시합니다.",
  "schemes": [
   {
@@ -201,7 +201,7 @@
    "kind": "시행",
    "title": "영국 CBAM 적용 시작",
    "who": "영국 수입자",
-   "text": "이날 이후 영국으로 수입되는 CBAM 대상 제품(알루미늄, 시멘트, 비료, 수소, 철강)의 내재배출량에 영국 CBAM이 부과됩니다. 사업 과정이 아닌 수입, 수입 때 등록 대상자도 등록자도 아닌 수입자의 수입, 원산지가 영국인 제품에는 부과하지 않습니다.",
+   "text": "이날 이후 영국으로 수입되는 CBAM 대상 제품(알루미늄, 시멘트, 비료, 수소, 철강)의 내재배출량에 영국 CBAM이 부과됩니다. 사업 과정이 아닌 수입, 수입 때 등록 대상자도 등록자도 아닌 수입자의 수입, 원산지가 영국인 제품에는 부과하지 않습니다. EU, 유럽경제지역(EEA), 스위스 원산지 제품을 이날 수입분부터 면제하는 법안 초안도 게시되어 있으나, 아직 제정되지 않았습니다.",
    "supplier": "2027년 1월 1일 이후 영국으로 수입되는 제품부터 내재배출량 자료가 필요합니다. 내재배출량은 기본값이나 실제 자료로 정하며, 기본값으로 신고한 값은 나중에 실제 자료로 바꿔 신고할 수 없습니다.",
    "basis": "Finance Act 2026 제143조, 제147조, 제158조, 부칙 17 제8항",
    "link": "https://www.legislation.gov.uk/ukpga/2026/11/part/5",
@@ -221,6 +221,13 @@
       "path": "collected/archive/pages/uk-legislation/ukpga-2026-11-schedule-17.txt",
       "contains": [
        "No amendment may be made to replace information on the emissions embodied in CBAM goods determined using default values"
+      ]
+     },
+     {
+      "path": "collected/archive/pages/uk-govuk/changes.txt",
+      "contains": [
+       "Information about goods originating in the European Union (EU), European Economic Area (EEA) and Switzerland being exempt from the Carbon Border Adjustment Mechanism (CBAM) has been added.",
+       "Draft legislation: exemption for EU, EEA and Swiss-origin goods from CBAM | First published."
       ]
      }
     ]
@@ -310,7 +317,7 @@
    "kind": "기한",
    "title": "2027년에 등록 요건에 해당한 영국 수입자의 등록",
    "who": "영국 수입자",
-   "text": "2027년에 등록 의무가 발생한 수입자는 이날까지 영국 국세청에 등록하면 됩니다. 등록 의무는 매월 1일에 직전 12개월 동안 사업 과정에서 수입한 CBAM 대상 제품의 가액이 5만 파운드 이상이거나, 앞으로 30일 안에 5만 파운드 이상을 수입할 것으로 예상될 때 발생합니다. 원산지가 영국인 제품과 재수입 물품 등은 셈에서 뺍니다.",
+   "text": "2027년에 등록 의무가 발생한 수입자는 이날까지 영국 국세청에 등록하면 됩니다. 등록 의무는 매월 1일에 직전 12개월 동안 사업 과정에서 수입한 CBAM 대상 제품의 가액이 5만 파운드 이상이거나, 앞으로 30일 안에 5만 파운드 이상을 수입할 것으로 예상될 때 발생합니다. 원산지가 영국인 제품과 재수입 물품 등은 셈에서 뺍니다. 영국 국세청은 2027년 1월 1일부터 EU, 유럽경제지역(EEA), 스위스 원산지 제품도 셈에서 빠진다고 안내하지만, 근거가 되는 면제 법안은 아직 제정되지 않았습니다.",
    "basis": "경과 규정(SI 2026/830) 제2조, Finance Act 2026 부칙 17 제2항",
    "link": "https://www.legislation.gov.uk/uksi/2026/830/made",
    "evidence": {
@@ -325,6 +332,12 @@
       "contains": [
        "it is the first day of the month and, during the preceding 12 months, the person imported into the United Kingdom CBAM goods with an aggregate value of £50,000 or more in the course of a business",
        "in respect of which section 147(2) applies (goods originating in the United Kingdom and returned goods)"
+      ]
+     },
+     {
+      "path": "collected/archive/pages/uk-govuk/changes.txt",
+      "contains": [
+       "Information has been added to confirm that from 1 January 2027, goods originating in the European Union (EU), European Economic Area (EEA) and Switzerland and being imported to the UK do not count towards your £50,000 Carbon Border Adjustment Mechanism (CBAM) threshold."
       ]
      }
     ]

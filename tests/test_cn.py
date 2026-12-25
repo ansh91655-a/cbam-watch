@@ -136,8 +136,28 @@ class MatchTest(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which("node"), "node가 없으면 화면의 셈은 시험하지 않는다")
+class LaterTest(unittest.TestCase):
+    """개정안의 목록으로 낸 판정(match.js의 laterVerdict)."""
+    ROWS = [{"codes": ["85013310"], "shown": "8501 33 10", "ex": False, "text": "", "except": []},
+            {"codes": ["85013390"], "shown": "8501 33 90", "ex": False, "text": "", "except": []},
+            {"codes": ["870421"], "shown": "ex 8704 21", "ex": True, "text": "", "except": [{"codes": ["87042139"], "shown": "8704 21 39", "ex": False, "text": ""}]}]
+
+    def test_a_code_the_proposal_splits_and_a_code_it_excludes(self):
+        queries = ["8501 33 00", "8501 34 00", "8501 33 20", "8704 21 39", "8704 21 31"]
+        script = ("import('./site/js/cn/match.js').then((m) => { const e = JSON.parse(process.argv[1]); const q = JSON.parse(process.argv[2]);"
+                  " console.log(JSON.stringify(q.map((text) => { const v = m.laterVerdict(text, e); return [v.state, v.split || []]; }))); });")
+        done = subprocess.run(["node", "-e", script, json.dumps(self.ROWS), json.dumps(queries)], capture_output=True, text=True, check=True)
+        got = dict(zip(queries, json.loads(done.stdout)))
+        self.assertEqual(got["8501 33 00"], ["mixed", ["8501 33 10", "8501 33 90"]])   # 지금의 코드를 더 나눈 코드로만 적혀 있다
+        self.assertEqual(got["8501 34 00"], ["out", []])
+        self.assertEqual(got["8501 33 20"], ["out", []])                               # 끝이 00이 아니면 나누기 전의 코드가 아니다
+        self.assertEqual(got["8704 21 39"], ["excluded", []])
+        self.assertEqual(got["8704 21 31"], ["part", []])
+
+
+@unittest.skipUnless(shutil.which("node"), "node가 없으면 화면의 셈은 시험하지 않는다")
 class StageTest(unittest.TestCase):
-    PATH = ["집행위 제안", "의회·이사회 입장", "3자 협상", "채택·공포", "시행"]
+    PATH = ["집행위 제안", "의회·이사회 입장", "3자 협상·합의", "채택·공포", "시행"]
 
     def test_the_screen_and_the_health_check_agree_on_when_a_proposal_is_adopted(self):
         from tools.run import cn_health
@@ -157,11 +177,73 @@ class CnDataTest(unittest.TestCase):
             book = json.load(handle)
         self.assertEqual([(entry["sector"], entry["codes"], entry["text"]) for entry in book["current"]],
                          [(entry["sector"], entry["codes"], entry["text"]) for entry in current])
-        self.assertEqual(build.problems(book["current"], [entry for entry in book["current"] if entry["directOnly"]], book["proposed"]), [])
+        if not book["proposalEnacted"]:
+            self.assertEqual(build.problems(book["current"], [entry for entry in book["current"] if entry["directOnly"]], book["proposed"]), [])
+
+
+class AgreedTest(unittest.TestCase):
+    """하류제품 확대 개정안의 합의 문안: 더해지는 품목과 협상에서 빠진 품목."""
+    LINES = """ANNEX I
+Annex I is amended as follows:
+(1) in point 2, the table ‘Iron and Steel’ is replaced by the following:
+‘[Iron and steel’
+CN code
+Greenhouse gas
+72 – Iron and steel
+Except:
+7202 21 00, 7202 29 – Ferro-silicon
+Carbon dioxide
+16912/26 60
+[쪽 61]
+7318 – Screws, bolts, nuts
+Carbon dioxide
+7312 90 00 - Plaited bands, slings and the like, of iron or steel
+Carbon dioxide
+(2) in point 2, the table ‘Aluminium’ is replaced by the
+following:
+7601 – Unwrought aluminium
+Carbon dioxide and perfluorocarbons
+(3) in point 2, the following table is added:
+‘[Combined metal products’
+ex 8704 23 – Motor vehicles, excluding 8704 23 99
+Carbon dioxide and perfluorocarbons
+ANNEX II
+Annex IV is amended as follows:""".split("\n")
+
+    def test_each_replaced_table_gives_its_name_to_its_goods(self):
+        from tools.cn import agreed
+        rows = agreed.rows(self.LINES)
+        self.assertEqual([(row["sector"], row["shown"], row["gases"]) for row in rows], [
+            ("steel", "72", ["co2"]), ("steel", "7318", ["co2"]), ("steel", "7312 90 00", ["co2"]), ("aluminium", "7601", ["co2", "pfc"]), ("combined", "ex 8704 23", ["co2", "pfc"])])
+        self.assertEqual([item["shown"] for item in rows[0]["except"]], ["7202 21 00, 7202 29"])
+        self.assertEqual([item["shown"] for item in rows[-1]["except"]], ["8704 23 99"])   # 이름 안에 적은 제외('excluding …')도 예외로 읽는다
+        current = [{"sector": "steel", "codes": ["72"]}, {"sector": "steel", "codes": ["7318"]}, {"sector": "aluminium", "codes": ["7601"]}]
+        self.assertEqual([row["shown"] for row in agreed.added(rows, current)], ["7312 90 00", "ex 8704 23"])
+
+    def test_only_goods_that_left_the_list_count_as_dropped(self):
+        from tools.cn import agreed
+        rows = agreed.rows(self.LINES)
+        draft = lambda *codes: [{"codes": [code], "shown": code, "ex": False, "text": "x"} for code in codes]
+        found = agreed.dropped(rows, [{"codes": ["72"]}], [("commission", draft("87042310", "90183210")), ("council", draft("90183210", "84119100", "72081000"))])
+        # 8704 23 10은 6자리(ex 8704 23)로 묶였고 7208은 이미 대상이다. 두 안에 함께 있던 코드는 한 줄로 적는다
+        self.assertEqual([(row["shown"], row["from"]) for row in found], [("84119100", ["council"]), ("90183210", ["commission", "council"])])
+
+    def test_the_stored_compromise_reads_well(self):
+        from tools.cn import agreed, build
+        rows = agreed.rows(build.read_drafts()["compromise"])
+        current = annex.tables(annex.between(build.read_lines("cbam-consolidated.txt"), "ANNEX I", "ANNEX II"))
+        if not build.enacted(current, rows):
+            self.assertEqual(agreed.problems(rows, current), [])
+        by_code = {row["codes"][0]: row for row in rows}
+        # 지운 말을 뺀 글이어야 한다: 9018 품목은 지워졌고, 그 자리에 넣은 9027, 9401 품목은 남아 있다
+        self.assertNotIn("90183210", by_code)
+        self.assertEqual(by_code["90271090"]["text"], "Other gas or smoke analysis apparatus, containing steel or aluminium")
+        self.assertEqual(by_code["94017900"]["text"], "Seats, with metal frames, containing steel or aluminium")
+        self.assertEqual([item["shown"] for item in by_code["870421"]["except"]], ["8704 21 39", "8704 21 99"])
 
 
 class CnHealthTest(unittest.TestCase):
-    CN = {"law": {"celex": "02023R0956-20251020"}, "proposed": [{"codes": ["7318"]}], "council": {"added": ["73181100"]}}
+    CN = {"law": {"celex": "02023R0956-20251020"}, "proposed": [{"codes": ["7318"]}]}
     RULE = {"id": "cbam-downstream", "path": ["집행위 제안", "의회·이사회 입장", "3자 협상", "채택·공포", "시행"], "at": 2, "positions": {"rows": []}}
     NOW = datetime.datetime(2027, 3, 10, 8, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=9)))
 
@@ -232,7 +314,8 @@ class RefreshTest(unittest.TestCase):
     """새 통합본이 나오면 목록을 다시 만든다. 저장소의 실제 원문을 임시 폴더에 옮겨 놓고 시험한다."""
     NEWER = "02023R0956-20270301"
     FILES = ["data/cn.json", "collected/archive/eu-fulltext.json", "collected/archive/pages/eu-fulltext/cbam-consolidated.txt",
-             "collected/archive/pages/eu-fulltext/downstream-commission-DOC_2.txt", "collected/archive/pages/eu-fulltext/downstream-council.txt"]
+             "collected/archive/pages/eu-fulltext/downstream-commission-DOC_2.txt", "collected/archive/pages/eu-fulltext/downstream-council.txt",
+             "collected/archive/pages/eu-fulltext/downstream-compromise.txt"]
 
     def setUp(self):
         self.previous = os.getcwd()

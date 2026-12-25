@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-14",
+ "asOf": "2026-12-25",
  "law": {
   "name": "규정 (EU) 2023/956 부속서 I·II(2025년 10월 20일 통합본)",
   "celex": "02023R0956-20251020",
@@ -7,1642 +7,8 @@
   "fetched": "http://publications.europa.eu/resource/celex/02023R0956-20251020"
  },
  "proposal": {
-  "name": "하류제품 확대 개정안의 부속서(집행위 제안 COM(2025) 989)",
-  "celex": "52025PC0989",
-  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0989",
-  "fetched": "http://publications.europa.eu/resource/cellar/a837cf93-db4d-11f0-8da2-01aa75ed71a1.0001.03/DOC_2"
- },
- "council": {
-  "name": "EU 이사회 일반적 접근의 부속서(이사회 문서 10423/26, 2026년 6월 12일)",
-  "url": "https://data.consilium.europa.eu/doc/document/ST-10423-2026-INIT/en/pdf",
-  "added": [
-   {
-    "codes": [
-     "73129000"
-    ],
-    "shown": "7312 90 00",
-    "ex": false,
-    "text": "Plaited bands, slings and the like, of iron or steel (excl. electrically insulated products)"
-   },
-   {
-    "codes": [
-     "73141200"
-    ],
-    "shown": "7314 12 00",
-    "ex": false,
-    "text": "Endless bands of stainless steel wire, for machinery"
-   },
-   {
-    "codes": [
-     "73142010"
-    ],
-    "shown": "7314 20 10",
-    "ex": false,
-    "text": "Grill, netting and fencing, welded at the intersection, having a mesh size of >= 100 cm², of ribbed iron or steel wire of a maximum cross-sectional dimension of >= 3 mm"
-   },
-   {
-    "codes": [
-     "73142090"
-    ],
-    "shown": "7314 20 90",
-    "ex": false,
-    "text": "Grill, netting and fencing, welded at the intersection, having a mesh size of >= 100 cm², of iron or steel wire, the constituent material of which having a maximum cross-sectional dimension of >= 3 mm (other than of ribbed wire)"
-   },
-   {
-    "codes": [
-     "73144200"
-    ],
-    "shown": "7314 42 00",
-    "ex": false,
-    "text": "Grill, netting and fencing, of iron or steel wire, not welded at the intersection, coated with plastics"
-   },
-   {
-    "codes": [
-     "73145000"
-    ],
-    "shown": "7314 50 00",
-    "ex": false,
-    "text": "Expanded metal, of iron or steel"
-   },
-   {
-    "codes": [
-     "73201011"
-    ],
-    "shown": "7320 10 11",
-    "ex": false,
-    "text": "Laminated leaf-springs and leaves therefor, of iron or steel"
-   },
-   {
-    "codes": [
-     "73201019"
-    ],
-    "shown": "7320 10 19",
-    "ex": false,
-    "text": "Leaf-springs and leaves therefor, of iron or steel, hot-worked (excl. laminated)"
-   },
-   {
-    "codes": [
-     "73201090"
-    ],
-    "shown": "7320 10 90",
-    "ex": false,
-    "text": "Leaf-springs and leaves therefor, of iron or steel (excl. hot-worked)"
-   },
-   {
-    "codes": [
-     "73202020"
-    ],
-    "shown": "7320 20 20",
-    "ex": false,
-    "text": "Helical springs, of iron or steel, hot-worked (excl. flat spiral springs, clock and watch springs, springs for sticks and handles of umbrellas or parasols, and shock absorbers of Section 17)"
-   },
-   {
-    "codes": [
-     "73202081"
-    ],
-    "shown": "7320 20 81",
-    "ex": false,
-    "text": "Coil compression springs, of iron or steel"
-   },
-   {
-    "codes": [
-     "73202085"
-    ],
-    "shown": "7320 20 85",
-    "ex": false,
-    "text": "Coil tension springs, of iron or steel"
-   },
-   {
-    "codes": [
-     "73209010"
-    ],
-    "shown": "7320 90 10",
-    "ex": false,
-    "text": "Flat spiral springs, of iron or steel"
-   },
-   {
-    "codes": [
-     "73209030"
-    ],
-    "shown": "7320 90 30",
-    "ex": false,
-    "text": "Discs springs, of iron or steel"
-   },
-   {
-    "codes": [
-     "73239300"
-    ],
-    "shown": "7323 93 00",
-    "ex": false,
-    "text": "Table, kitchen or other household articles, and parts thereof, of stainless steel (excl. cans, boxes and similar containers of heading 7310; waste baskets; shovels, corkscrews and other articles of the nature of a work implement; articles of cutlery, spoons, ladles, forks etc. of heading 8211 to 8215; ornamental articles; sanitary ware)"
-   },
-   {
-    "codes": [
-     "83021000"
-    ],
-    "shown": "8302 10 00",
-    "ex": false,
-    "text": "Hinges of all kinds, of base metal"
-   },
-   {
-    "codes": [
-     "83023000"
-    ],
-    "shown": "8302 30 00",
-    "ex": false,
-    "text": "Base metal mountings, fittings and similar articles suitable for motor vehicles (excl. hinges and castors)"
-   },
-   {
-    "codes": [
-     "83024110"
-    ],
-    "shown": "8302 41 10",
-    "ex": false,
-    "text": "Base metal mountings and fittings suitable for doors (excl. locks with keys and hinges)"
-   },
-   {
-    "codes": [
-     "83024150"
-    ],
-    "shown": "8302 41 50",
-    "ex": false,
-    "text": "Base metal mountings and fittings suitable for windows and French windows (excl. locks with keys and hinges)"
-   },
-   {
-    "codes": [
-     "83024190"
-    ],
-    "shown": "8302 41 90",
-    "ex": false,
-    "text": "Base metal mountings and fittings suitable for buildings (excl. for doors, windows and French windows and locks with keys and hinges)"
-   },
-   {
-    "codes": [
-     "83026000"
-    ],
-    "shown": "8302 60 00",
-    "ex": false,
-    "text": "Automatic door closers of base metal"
-   },
-   {
-    "codes": [
-     "83091000"
-    ],
-    "shown": "8309 10 00",
-    "ex": false,
-    "text": "Crown corks of base metal"
-   },
-   {
-    "codes": [
-     "83099010"
-    ],
-    "shown": "8309 90 10",
-    "ex": false,
-    "text": "Capsules of lead, for bottles; capsules of aluminium of a diameter > 21 mm, for bottles (excl. crown corks)"
-   },
-   {
-    "codes": [
-     "84073410"
-    ],
-    "shown": "8407 34 10",
-    "ex": false,
-    "text": "Spark ignition reciprocating piston engine of a cylinder capacity > 1.000 cm³, for the industrial assembly of : pedestrian-controlled tractors of subheading 8701.10, motor vehicles of heading 8703, motor vehicles of heading 8704 with engines of a cylinder capacity < 2.800 cm³ and motor vehicles of heading 8705"
-   },
-   {
-    "codes": [
-     "84073491"
-    ],
-    "shown": "8407 34 91",
-    "ex": false,
-    "text": "Spark-ignition reciprocating piston engine, of a kind used for vehicles of chapter 87, new, of a cylinder capacity <= 1.500 cm³ but > 1.000 cm³ (excl. engines of subheading 8407.34.10)"
-   },
-   {
-    "codes": [
-     "84073499"
-    ],
-    "shown": "8407 34 99",
-    "ex": false,
-    "text": "Spark-ignition reciprocating piston engine, of a kind used for vehicles of chapter 87, new, of a cylinder capacity > 1.500 cm³ (excl. those used for the industrial assembly of pedestrian-controlled tractors of subheading 8701.10, motor vehicles of heading 8703, motor vehicles of heading 8704 with engines of a cylinder capacity < 2.800 cm³ and motor vehicles of heading 8705)"
-   },
-   {
-    "codes": [
-     "84082031"
-    ],
-    "shown": "8408 20 31",
-    "ex": false,
-    "text": "Compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" for wheeled agricultural or forestry tractors, of a power <= 50 kW"
-   },
-   {
-    "codes": [
-     "84082035"
-    ],
-    "shown": "8408 20 35",
-    "ex": false,
-    "text": "Compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" for wheeled agricultural or forestry tractors, of a power > 50 kW but <= 100 kW"
-   },
-   {
-    "codes": [
-     "84082037"
-    ],
-    "shown": "8408 20 37",
-    "ex": false,
-    "text": "Compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" for wheeled agricultural or forestry tractors, of a power > 100 kW"
-   },
-   {
-    "codes": [
-     "84182110"
-    ],
-    "shown": "8418 21 10",
-    "ex": false,
-    "text": "Household refrigerators, compression-type, of a capacity > 340 l"
-   },
-   {
-    "codes": [
-     "84182151"
-    ],
-    "shown": "8418 21 51",
-    "ex": false,
-    "text": "Household refrigerators, compression-type, table model"
-   },
-   {
-    "codes": [
-     "84182159"
-    ],
-    "shown": "8418 21 59",
-    "ex": false,
-    "text": "Household refrigerators, compression-type, building-in type"
-   },
-   {
-    "codes": [
-     "84182191"
-    ],
-    "shown": "8418 21 91",
-    "ex": false,
-    "text": "Household refrigerators compression-type, of a capacity <= 250 l (excl. table models and building-in types)"
-   },
-   {
-    "codes": [
-     "84182199"
-    ],
-    "shown": "8418 21 99",
-    "ex": false,
-    "text": "Household refrigerators, compression-type, of a capacity > 250 l but <= 340 l (excl. table models and building-in types)"
-   },
-   {
-    "codes": [
-     "84182900"
-    ],
-    "shown": "8418 29 00",
-    "ex": false,
-    "text": "Household refrigerators, absorption-type"
-   },
-   {
-    "codes": [
-     "84185090"
-    ],
-    "shown": "8418 50 90",
-    "ex": false,
-    "text": "Refrigerating furniture with a refrigerating unit or evaporator (excl. combined refrigerator-freezers with separate external doors or drawers or combinations thereof, household refrigerators, refrigerated show-cases and counters)"
-   },
-   {
-    "codes": [
-     "84189910"
-    ],
-    "shown": "8418 99 10",
-    "ex": false,
-    "text": "Evaporators and condensers for refrigerating equipment (excl. for household refrigerators)"
-   },
-   {
-    "codes": [
-     "84191100"
-    ],
-    "shown": "8419 11 00",
-    "ex": false,
-    "text": "Instantaneous gas water heaters (excl. boilers or water heaters for central heating)"
-   },
-   {
-    "codes": [
-     "84191200"
-    ],
-    "shown": "8419 12 00",
-    "ex": false,
-    "text": "Solar water heaters"
-   },
-   {
-    "codes": [
-     "84191900"
-    ],
-    "shown": "8419 19 00",
-    "ex": false,
-    "text": "Instantaneous or storage water heaters, non-electric (excl. instantaneous gas water heaters, solar water heaters and boilers or water heaters for central heating)"
-   },
-   {
-    "codes": [
-     "84198180"
-    ],
-    "shown": "8419 81 80",
-    "ex": false,
-    "text": "Machinery, plant and equipment for cooking or heating food (excl. percolators and other appliances for making hot drinks and domestic appliances)"
-   },
-   {
-    "codes": [
-     "84213925"
-    ],
-    "shown": "8421 39 25",
-    "ex": false,
-    "text": "Machinery and apparatus for filtering or purifying air (excl. intake air filters for internal combustion engines, and those with stainless steel housing and with inlet and outlet tube bores with inside diameters <= 1,3 cm)"
-   },
-   {
-    "codes": [
-     "84213935"
-    ],
-    "shown": "8421 39 35",
-    "ex": false,
-    "text": "Machinery and apparatus for filtering or purifying gases other than air by a catalytic process (excl. those with stainless steel housing and with inlet and outlet tube bores with inside diameters <= 1,3 cm, and catalytic converters for exhaust gases from internal combustion engines)"
-   },
-   {
-    "codes": [
-     "84219910"
-    ],
-    "shown": "8421 99 10",
-    "ex": false,
-    "text": "Parts of machinery and apparatus of subheadings 84212920 or 84213915, n.e.s."
-   },
-   {
-    "codes": [
-     "84219990"
-    ],
-    "shown": "8421 99 90",
-    "ex": false,
-    "text": "Parts of machinery and apparatus for filtering or purifying liquids or gases, n.e.s."
-   },
-   {
-    "codes": [
-     "84241000"
-    ],
-    "shown": "8424 10 00",
-    "ex": false,
-    "text": "Fire extinguishers, whether or not charged"
-   },
-   {
-    "codes": [
-     "84244100"
-    ],
-    "shown": "8424 41 00",
-    "ex": false,
-    "text": "Agricultural or horticultural sprayers, portable"
-   },
-   {
-    "codes": [
-     "84248290"
-    ],
-    "shown": "8424 82 90",
-    "ex": false,
-    "text": "Agricultural or horticultural mechanical appliances, whether or not hand-operated, for projecting or dispersing liquids or powders (excl. sprayers and watering appliances)"
-   },
-   {
-    "codes": [
-     "84261100"
-    ],
-    "shown": "8426 11 00",
-    "ex": false,
-    "text": "Overhead travelling cranes on fixed support"
-   },
-   {
-    "codes": [
-     "84262000"
-    ],
-    "shown": "8426 20 00",
-    "ex": false,
-    "text": "Tower cranes"
-   },
-   {
-    "codes": [
-     "84263000"
-    ],
-    "shown": "8426 30 00",
-    "ex": false,
-    "text": "Portal or pedestal jib cranes"
-   },
-   {
-    "codes": [
-     "84264100"
-    ],
-    "shown": "8426 41 00",
-    "ex": false,
-    "text": "Mobile cranes and works trucks fitted with a crane, self-propelled, on tyres (excl. wheel-mounted cranes, mobile lifting frames on tyres and straddle carriers)"
-   },
-   {
-    "codes": [
-     "84264900"
-    ],
-    "shown": "8426 49 00",
-    "ex": false,
-    "text": "Mobile cranes and works trucks fitted with a crane, self-propelled (excl. those on tyres and straddle carriers)"
-   },
-   {
-    "codes": [
-     "84269110"
-    ],
-    "shown": "8426 91 10",
-    "ex": false,
-    "text": "Hydraulic cranes designed for the loading and unloading of the vehicle"
-   },
-   {
-    "codes": [
-     "84269190"
-    ],
-    "shown": "8426 91 90",
-    "ex": false,
-    "text": "Cranes designed for mounting on road vehicles (excl. hydraulic cranes designed for the loading and unloading of vehicles)"
-   },
-   {
-    "codes": [
-     "84271010"
-    ],
-    "shown": "8427 10 10",
-    "ex": false,
-    "text": "Self-propelled works trucks powered by an electric motor, with a lifting height >= 1 m"
-   },
-   {
-    "codes": [
-     "84271090"
-    ],
-    "shown": "8427 10 90",
-    "ex": false,
-    "text": "Self-propelled works trucks powered by an electric motor, with a lifting height < 1 m"
-   },
-   {
-    "codes": [
-     "84272011"
-    ],
-    "shown": "8427 20 11",
-    "ex": false,
-    "text": "Rough terrain fork-lift and other stacking trucks, self-propelled, with a lifting height >= 1 m"
-   },
-   {
-    "codes": [
-     "84272019"
-    ],
-    "shown": "8427 20 19",
-    "ex": false,
-    "text": "Works trucks, self-propelled, with a lifting height >= 1 m, non- powered with an electric motor (excl. rough terrain fork-lift trucks and other stacking trucks)"
-   },
-   {
-    "codes": [
-     "84272090"
-    ],
-    "shown": "8427 20 90",
-    "ex": false,
-    "text": "Works trucks, self-propelled, with a lifting height < 1 m, non-powered with an electric motor"
-   },
-   {
-    "codes": [
-     "84281020"
-    ],
-    "shown": "8428 10 20",
-    "ex": false,
-    "text": "Lifts and skip hoists, electrically operated"
-   },
-   {
-    "codes": [
-     "84281080"
-    ],
-    "shown": "8428 10 80",
-    "ex": false,
-    "text": "Lifts and skip hoists, non-electrically operated"
-   },
-   {
-    "codes": [
-     "84283200"
-    ],
-    "shown": "8428 32 00",
-    "ex": false,
-    "text": "Continuous-action elevators and conveyors for goods or materials, bucket type (excl. for underground use)"
-   },
-   {
-    "codes": [
-     "84283920"
-    ],
-    "shown": "8428 39 20",
-    "ex": false,
-    "text": "Roller conveyors"
-   },
-   {
-    "codes": [
-     "84314100"
-    ],
-    "shown": "8431 41 00",
-    "ex": false,
-    "text": "Buckets, shovels, grabs and grips for machinery of heading 8426, 8429 and 8430"
-   },
-   {
-    "codes": [
-     "84314300"
-    ],
-    "shown": "8431 43 00",
-    "ex": false,
-    "text": "Parts for boring or sinking machinery of subheading 8430.41 or 8430.49, n.e.s."
-   },
-   {
-    "codes": [
-     "84509000"
-    ],
-    "shown": "8450 90 00",
-    "ex": false,
-    "text": "Parts of household or laundry-type washing machines, n.e.s."
-   },
-   {
-    "codes": [
-     "84549000"
-    ],
-    "shown": "8454 90 00",
-    "ex": false,
-    "text": "Parts of converters, ladles, ingot moulds and casting machines of a kind used in metallurgy or in metal foundries, n.e.s."
-   },
-   {
-    "codes": [
-     "84749010"
-    ],
-    "shown": "8474 90 10",
-    "ex": false,
-    "text": "Parts of machinery of heading 8474, of cast iron or cast steel"
-   },
-   {
-    "codes": [
-     "84749090"
-    ],
-    "shown": "8474 90 90",
-    "ex": false,
-    "text": "Parts of machinery of heading 8474 (excl. of cast iron or cast steel)"
-   },
-   {
-    "codes": [
-     "84799015"
-    ],
-    "shown": "8479 90 15",
-    "ex": false,
-    "text": "Parts of automated electronic component placement machines of a kind used solely or principally for the manufacture of printed circuit assemblies"
-   },
-   {
-    "codes": [
-     "84799020"
-    ],
-    "shown": "8479 90 20",
-    "ex": false,
-    "text": "Parts of machines and mechanical appliances having individual functions, of cast iron or cast steel, n.e.s."
-   },
-   {
-    "codes": [
-     "84799070"
-    ],
-    "shown": "8479 90 70",
-    "ex": false,
-    "text": "Parts of machines and mechanical appliances having individual functions, n.e.s. (excl. of cast iron or cast steel)"
-   },
-   {
-    "codes": [
-     "84804900"
-    ],
-    "shown": "8480 49 00",
-    "ex": false,
-    "text": "Moulds for metal or metal carbides (excl. moulds of graphite or other carbons, ceramic or glass moulds, linotype moulds or matrices, injection or compression-type moulds and ingot moulds)"
-   },
-   {
-    "codes": [
-     "84807100"
-    ],
-    "shown": "8480 71 00",
-    "ex": false,
-    "text": "Injection or compression-type moulds for rubber or plastics"
-   },
-   {
-    "codes": [
-     "85011010"
-    ],
-    "shown": "8501 10 10",
-    "ex": false,
-    "text": "Synchronous motors of an output <= 18 W"
-   },
-   {
-    "codes": [
-     "85011091"
-    ],
-    "shown": "8501 10 91",
-    "ex": false,
-    "text": "Universal AC-DC motors of an output <= 37,5 W"
-   },
-   {
-    "codes": [
-     "85011093"
-    ],
-    "shown": "8501 10 93",
-    "ex": false,
-    "text": "AC motors of an output <= 37,5 W (excl. synchronous motors of an output <= 18 W)"
-   },
-   {
-    "codes": [
-     "85011099"
-    ],
-    "shown": "8501 10 99",
-    "ex": false,
-    "text": "DC motors of an output <= 37,5 W"
-   },
-   {
-    "codes": [
-     "85013100"
-    ],
-    "shown": "8501 31 00",
-    "ex": false,
-    "text": "DC motors of an output > 37,5 W but <= 750 W and DC generators of an output <= 750 W (excl. photovoltaic generators)"
-   },
-   {
-    "codes": [
-     "85014020"
-    ],
-    "shown": "8501 40 20",
-    "ex": false,
-    "text": "AC motors, single phase, of an output of > 37,5 W but <= 750 W"
-   },
-   {
-    "codes": [
-     "85015220"
-    ],
-    "shown": "8501 52 20",
-    "ex": false,
-    "text": "AC motors, multi-phase, of an output > 750 W but <= 7,5 kW"
-   },
-   {
-    "codes": [
-     "85015290"
-    ],
-    "shown": "8501 52 90",
-    "ex": false,
-    "text": "AC motors, multi-phase, of an output > 37 kW but <= 75 kW"
-   },
-   {
-    "codes": [
-     "85015350"
-    ],
-    "shown": "8501 53 50",
-    "ex": false,
-    "text": "AC traction motors, multi-phase, of an output > 75 kW"
-   },
-   {
-    "codes": [
-     "85015394"
-    ],
-    "shown": "8501 53 94",
-    "ex": false,
-    "text": "AC motors, multi-phase, of an output of > 375 kW but <= 750 kW (excl. traction motors)"
-   },
-   {
-    "codes": [
-     "85015399"
-    ],
-    "shown": "8501 53 99",
-    "ex": false,
-    "text": "AC motors, multi-phase, of an output > 750 kW (excl. traction motors)"
-   },
-   {
-    "codes": [
-     "85016120"
-    ],
-    "shown": "8501 61 20",
-    "ex": false,
-    "text": "AC generators \"alternators\", of an output <= 7,5 kVA (excl. photovoltaic generators)"
-   },
-   {
-    "codes": [
-     "85016180"
-    ],
-    "shown": "8501 61 80",
-    "ex": false,
-    "text": "AC generators \"alternators\", of an output > 7,5 kVA but <= 75 kVA (excl. photovoltaic generators)"
-   },
-   {
-    "codes": [
-     "85041020"
-    ],
-    "shown": "8504 10 20",
-    "ex": false,
-    "text": "Inductors, whether or not connected with a capacitor"
-   },
-   {
-    "codes": [
-     "85042100"
-    ],
-    "shown": "8504 21 00",
-    "ex": false,
-    "text": "Liquid dielectric transformers, having a power handling capacity <= 650 kVA"
-   },
-   {
-    "codes": [
-     "85042210"
-    ],
-    "shown": "8504 22 10",
-    "ex": false,
-    "text": "Liquid dielectric transformers, having a power handling capacity > 650 kVA but <= 1.600 kVA"
-   },
-   {
-    "codes": [
-     "85042290"
-    ],
-    "shown": "8504 22 90",
-    "ex": false,
-    "text": "Liquid dielectric transformers, having a power handling capacity > 1.600 kVA but <= 10.000 kVA"
-   },
-   {
-    "codes": [
-     "85043121"
-    ],
-    "shown": "8504 31 21",
-    "ex": false,
-    "text": "Measuring transformers for voltage measurement, having a power handling capacity <= 1 kVA"
-   },
-   {
-    "codes": [
-     "85043129"
-    ],
-    "shown": "8504 31 29",
-    "ex": false,
-    "text": "Measuring transformers having a power handling capacity <= 1 kVA (other than for voltage measurement)"
-   },
-   {
-    "codes": [
-     "85043200"
-    ],
-    "shown": "8504 32 00",
-    "ex": false,
-    "text": "Transformers, having a power handling capacity > 1 kVA but <= 16 kVA (excl. liquid dielectric transformers)"
-   },
-   {
-    "codes": [
-     "85043400"
-    ],
-    "shown": "8504 34 00",
-    "ex": false,
-    "text": "Transformers having a power handling capacity > 500 kVA (excl. liquid dielectric transformers)"
-   },
-   {
-    "codes": [
-     "85044083"
-    ],
-    "shown": "8504 40 83",
-    "ex": false,
-    "text": "Rectifiers"
-   },
-   {
-    "codes": [
-     "85049011"
-    ],
-    "shown": "8504 90 11",
-    "ex": false,
-    "text": "Ferrite cores for transformers and inductors"
-   },
-   {
-    "codes": [
-     "85049013"
-    ],
-    "shown": "8504 90 13",
-    "ex": false,
-    "text": "Steel laminations and cores, whether or not stacked or wound, for transformers and inductors"
-   },
-   {
-    "codes": [
-     "85049017"
-    ],
-    "shown": "8504 90 17",
-    "ex": false,
-    "text": "Parts of transformers and inductors, n.e.s. (excl. ferrite cores and steel laminations and cores)"
-   },
-   {
-    "codes": [
-     "87081010"
-    ],
-    "shown": "8708 10 10",
-    "ex": false,
-    "text": "Bumpers and parts thereof, for the industrial assembly of motor cars and other motor vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" of a cylinder capacity <= 2.500 cm³ or with spark-ignition internal piston engine of a cylinder capacity <= 2.800 cm³ and special purpose motor vehicles of heading 8705, n.e.s."
-   },
-   {
-    "codes": [
-     "87081090"
-    ],
-    "shown": "8708 10 90",
-    "ex": false,
-    "text": "Bumpers and parts thereof for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.10.10)"
-   },
-   {
-    "codes": [
-     "87082210"
-    ],
-    "shown": "8708 22 10",
-    "ex": false,
-    "text": "Front windscreens \"windshields\", rear windows and other windows for motor vehicles of headings 8701 to 8705, for the industrial assembly of: Pedestrian-controlled tractors of subheading 870110;Vehicles of heading 8703; Vehicles of heading 8704 with either a compression-ignition internal combustion piston engine \"diesel or semi-diesel\" of a cylinder capacity <= 2500 cm3 or with a spark-ignition internal combustion piston engine of a cylinder capacity <= 2800 cm3; Vehicles of heading 8705"
-   },
-   {
-    "codes": [
-     "87082290"
-    ],
-    "shown": "8708 22 90",
-    "ex": false,
-    "text": "Front windscreens \"windshields\", rear windows and other windows for motor vehicles of headings 8701 to 8705 (excl. for the industrial assembly of: Pedestrian-controlled tractors of subheading 870110;Vehicles of heading 8703; Vehicles of heading 8704 with either a compression-ignition internal combustion piston engine \"diesel or semi-diesel\" of a cylinder capacity <= 2500 cm3 or with a spark-ignition internal combustion piston engine of a cylinder capacity <= 2800 cm3; Vehicles of heading 8705)"
-   },
-   {
-    "codes": [
-     "87082910"
-    ],
-    "shown": "8708 29 10",
-    "ex": false,
-    "text": "Parts and accessories for the industrial assembly of bodies of: pedestrian-controlled tractors, motor cars and vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" <= 2500 cm³ or spark-ignition internal piston engine <= 2800 cm³; special purpose motor vehicles of No 8705 (excl. bumpers, safety seat belts and front windscreens \"windshields\", rear windows and other windows)"
-   },
-   {
-    "codes": [
-     "87082990"
-    ],
-    "shown": "8708 29 90",
-    "ex": false,
-    "text": "Parts and accessories for the industrial assembly of bodies of: tractors, motor vehicles for the transport of >= 10 persons, motor cars and vehicles principally designed for the transport of persons, motor vehicles for the transport of goods, special purpose motor vehicles (excl. bumpers and parts thereof, safety seat belts, front windscreens \"windshields\", rear windows and other windows and parts and accessories for the industrial assembly of motor vehicles of subheading 8708.29.10)"
-   },
-   {
-    "codes": [
-     "87083010"
-    ],
-    "shown": "8708 30 10",
-    "ex": false,
-    "text": "Brakes and servo-brakes and their parts, for the industrial assembly of: pedestrian-controlled tractors, motor cars and vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" <= 2500 cm³ or with spark-ignition internal piston engine <= 2800 cm³, special purpose motor vehicles of heading 8705, n.e.s."
-   },
-   {
-    "codes": [
-     "87083091"
-    ],
-    "shown": "8708 30 91",
-    "ex": false,
-    "text": "Parts for disc brakes, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.30.10)"
-   },
-   {
-    "codes": [
-     "87083099"
-    ],
-    "shown": "8708 30 99",
-    "ex": false,
-    "text": "Brakes and servo-brakes and their parts, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.30.10 and for disc brakes)"
-   },
-   {
-    "codes": [
-     "87085020"
-    ],
-    "shown": "8708 50 20",
-    "ex": false,
-    "text": "Drive-axles with differential, whether or not provided with other transmission components, and non-driving axles, and parts thereof, for the industrial assembly of: pedestrian-controlled tractors, motor cars and vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" <= 2500 cm³ or with spark-ignition internal piston engine <= 2800 cm³, special purpose motor vehicles of heading 8705, n.e.s"
-   },
-   {
-    "codes": [
-     "87085035"
-    ],
-    "shown": "8708 50 35",
-    "ex": false,
-    "text": "Drive-axles with differential, whether or not provided with other transmission components, and non-driving axles, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.50.20)"
-   },
-   {
-    "codes": [
-     "87085055"
-    ],
-    "shown": "8708 50 55",
-    "ex": false,
-    "text": "Parts for drive-axles with differential, whether or not provided with other transmission components, and for non-driving axles, of closed-die forged steel, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.50.20)"
-   },
-   {
-    "codes": [
-     "87085091"
-    ],
-    "shown": "8708 50 91",
-    "ex": false,
-    "text": "Parts for non-driving axles, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.50.20 and of closed-die forged steel)"
-   },
-   {
-    "codes": [
-     "87085099"
-    ],
-    "shown": "8708 50 99",
-    "ex": false,
-    "text": "Parts for drive-axles with differential, whether or not provided with other transmission components, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.50.20, for non-driving axles and of closed-die forged steel)"
-   },
-   {
-    "codes": [
-     "87089220"
-    ],
-    "shown": "8708 92 20",
-    "ex": false,
-    "text": "Silencers \"mufflers\" and exhaust pipes, and parts thereof, for the industrial assembly of: pedestrian-controlled tractors, motor cars and vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" <= 2500 cm³ or with spark-ignition internal piston engine <= 2800 cm³, special purpose motor vehicles of heading 8705, n.e.s"
-   },
-   {
-    "codes": [
-     "87089235"
-    ],
-    "shown": "8708 92 35",
-    "ex": false,
-    "text": "Silencers \"mufflers\" and exhaust pipes, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.92.20)"
-   },
-   {
-    "codes": [
-     "87089291"
-    ],
-    "shown": "8708 92 91",
-    "ex": false,
-    "text": "Parts for silencers \"mufflers\" and exhaust pipes, of closed-die forged steel, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.92.20)"
-   },
-   {
-    "codes": [
-     "87089299"
-    ],
-    "shown": "8708 92 99",
-    "ex": false,
-    "text": "Parts for silencers \"mufflers\" and exhaust pipes, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.92.20 and of closed-die forged steel)"
-   },
-   {
-    "codes": [
-     "87089310"
-    ],
-    "shown": "8708 93 10",
-    "ex": false,
-    "text": "Clutches and parts thereof, for the industrial assembly of: pedestrian-controlled tractors, motor cars and vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" <= 2500 cm³ or with spark-ignition internal piston engine <= 2800 cm³, special purpose motor vehicles of heading 8705, n.e.s."
-   },
-   {
-    "codes": [
-     "87089390"
-    ],
-    "shown": "8708 93 90",
-    "ex": false,
-    "text": "Clutches and parts thereof, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.93.10)"
-   },
-   {
-    "codes": [
-     "87089420"
-    ],
-    "shown": "8708 94 20",
-    "ex": false,
-    "text": "Steering wheels, steering columns and steering boxes, and parts thereof, for the industrial assembly of: motor cars and vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" <= 2500 cm³ or with spark-ignition internal piston engine <= 2800 cm³, special purpose motor vehicles of heading 8705, n.e.s"
-   },
-   {
-    "codes": [
-     "87089435"
-    ],
-    "shown": "8708 94 35",
-    "ex": false,
-    "text": "Steering wheels, columns and boxes, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.94.20)"
-   },
-   {
-    "codes": [
-     "87089491"
-    ],
-    "shown": "8708 94 91",
-    "ex": false,
-    "text": "Parts for steering wheels, steering columns and steering boxes, of closed-die forged steel, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.94.20)"
-   },
-   {
-    "codes": [
-     "87089499"
-    ],
-    "shown": "8708 94 99",
-    "ex": false,
-    "text": "Parts for steering wheels, steering columns and steering boxes, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.94.20 and of closed-die forged steel)"
-   },
-   {
-    "codes": [
-     "87089910"
-    ],
-    "shown": "8708 99 10",
-    "ex": false,
-    "text": "Parts and accessories for the industrial assembly of: pedestrian-controlled tractors, motor cars and vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" <= 2500 cm³ or with spark-ignition internal piston engine <= 2800 cm³, special purpose motor vehicles of heading 8705, n.e.s."
-   },
-   {
-    "codes": [
-     "87089993"
-    ],
-    "shown": "8708 99 93",
-    "ex": false,
-    "text": "Parts and accessories of closed-die forged steel, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s."
-   },
-   {
-    "codes": [
-     "87089997"
-    ],
-    "shown": "8708 99 97",
-    "ex": false,
-    "text": "Parts and accessories for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. of closed-die forged steel)"
-   },
-   {
-    "codes": [
-     "87161092"
-    ],
-    "shown": "8716 10 92",
-    "ex": false,
-    "text": "Trailers and semi-trailers of the caravan type, for housing or camping, of a weight <= 1600 kg"
-   },
-   {
-    "codes": [
-     "87161098"
-    ],
-    "shown": "8716 10 98",
-    "ex": false,
-    "text": "Trailers and semi-trailers of the caravan type, for housing or camping, of a weight > 1600 kg"
-   },
-   {
-    "codes": [
-     "87163100"
-    ],
-    "shown": "8716 31 00",
-    "ex": false,
-    "text": "Tanker trailers and tanker semi-trailers, not designed for running on rails"
-   },
-   {
-    "codes": [
-     "87163910"
-    ],
-    "shown": "8716 39 10",
-    "ex": false,
-    "text": "Trailers and semi-trailers, not designed for running on rails, for the transport of highly radioactive materials [Euratom"
-   },
-   {
-    "codes": [
-     "87163930"
-    ],
-    "shown": "8716 39 30",
-    "ex": false,
-    "text": "Semi-trailers for the transport of goods, new (excl. self-loading or self-unloading semi-trailers for agricultural purposes, tanker semi-trailers, and semi-trailers not designed for running on rails for the transport of highly radioactive materials [Euratom])"
-   },
-   {
-    "codes": [
-     "87163950"
-    ],
-    "shown": "8716 39 50",
-    "ex": false,
-    "text": "Trailers for the transport of goods, new (excl. self-loading or self-unloading trailers for agricultural purposes, tanker trailers, and trailers designed for the transport of highly radioactive materials)"
-   },
-   {
-    "codes": [
-     "87164000"
-    ],
-    "shown": "8716 40 00",
-    "ex": false,
-    "text": "Trailers and semi-trailers, not designed for running on rails (excl. trailers and semi-trailers for the transport of goods and those of the caravan type for housing or camping)"
-   },
-   {
-    "codes": [
-     "87169010"
-    ],
-    "shown": "8716 90 10",
-    "ex": false,
-    "text": "Chassis of trailers, semi-trailers and other vehicles not mechanically propelled, n.e.s."
-   },
-   {
-    "codes": [
-     "87169030"
-    ],
-    "shown": "8716 90 30",
-    "ex": false,
-    "text": "Bodies of trailers, semi-trailers and other vehicles not mechanically propelled, n.e.s."
-   },
-   {
-    "codes": [
-     "87169050"
-    ],
-    "shown": "8716 90 50",
-    "ex": false,
-    "text": "Axles of trailers, semi-trailers and other vehicles not mechanically propelled, n.e.s."
-   },
-   {
-    "codes": [
-     "94012000"
-    ],
-    "shown": "9401 20 00",
-    "ex": false,
-    "text": "Seats for motor vehicles"
-   },
-   {
-    "codes": [
-     "94039910"
-    ],
-    "shown": "9403 99 10",
-    "ex": false,
-    "text": "Parts of furniture, of metal, n.e.s. (excl. of seats or medical, surgical, dental or veterinary furniture)"
-   },
-   {
-    "codes": [
-     "94062000"
-    ],
-    "shown": "9406 20 00",
-    "ex": false,
-    "text": "Modular building units, of steel"
-   },
-   {
-    "codes": [
-     "94069010"
-    ],
-    "shown": "9406 90 10",
-    "ex": false,
-    "text": "Mobile homes"
-   },
-   {
-    "codes": [
-     "94069031"
-    ],
-    "shown": "9406 90 31",
-    "ex": false,
-    "text": "Greenhouses, prefabricated, whether or not complete or already assembled, made entirely or mainly of iron or steel"
-   },
-   {
-    "codes": [
-     "94069038"
-    ],
-    "shown": "9406 90 38",
-    "ex": false,
-    "text": "Buildings, prefabricated, whether or not complete or already assembled, made entirely or mainly of iron or steel (excl. mobile homes, greenhouses and modular building units)"
-   },
-   {
-    "codes": [
-     "82021000"
-    ],
-    "shown": "8202 10 00",
-    "ex": false,
-    "text": "Handsaws, with working parts of base metal (excl. power-operated saws)"
-   },
-   {
-    "codes": [
-     "82023100"
-    ],
-    "shown": "8202 31 00",
-    "ex": false,
-    "text": "Circular saw blades, incl. slitting or slotting saw blades, of base metal, with working parts of steel"
-   },
-   {
-    "codes": [
-     "82024000"
-    ],
-    "shown": "8202 40 00",
-    "ex": false,
-    "text": "Chainsaw blades of base metal"
-   },
-   {
-    "codes": [
-     "82029920"
-    ],
-    "shown": "8202 99 20",
-    "ex": false,
-    "text": "Saw blades, incl. toothless saw blades, of base metal, for working metal (excl. bandsaw and chainsaw blades, and circular or straight saw blades)"
-   },
-   {
-    "codes": [
-     "82029980"
-    ],
-    "shown": "8202 99 80",
-    "ex": false,
-    "text": "Saw blades, incl. toothless saw blades, of base metal, for working materials other than metal (excl. bandsaw and chainsaw blades, circular saw blades)"
-   },
-   {
-    "codes": [
-     "84021910"
-    ],
-    "shown": "8402 19 10",
-    "ex": false,
-    "text": "Firetube boilers (excl. central heating hot water boilers capable also of producing low pressure steam)"
-   },
-   {
-    "codes": [
-     "84021990"
-    ],
-    "shown": "8402 19 90",
-    "ex": false,
-    "text": "Vapour generating boilers, incl. hybrid boilers (excl. watertube boilers, firetube boilers and central heating hot water boilers capable also of producing low pressure steam)"
-   },
-   {
-    "codes": [
-     "84022000"
-    ],
-    "shown": "8402 20 00",
-    "ex": false,
-    "text": "Superheated water boilers"
-   },
-   {
-    "codes": [
-     "84029000"
-    ],
-    "shown": "8402 90 00",
-    "ex": false,
-    "text": "Parts of vapour generating boilers and superheated water boilers, n.e.s."
-   },
-   {
-    "codes": [
-     "84031010"
-    ],
-    "shown": "8403 10 10",
-    "ex": false,
-    "text": "Central heating boilers, non-electric, of cast iron (excl. vapour generating boilers and superheated water boilers of heading 8402)"
-   },
-   {
-    "codes": [
-     "84031090"
-    ],
-    "shown": "8403 10 90",
-    "ex": false,
-    "text": "Central heating boilers, non-electric (excl. of cast iron, and vapour generating boilers and superheated water boilers of heading 8402)"
-   },
-   {
-    "codes": [
-     "84039010"
-    ],
-    "shown": "8403 90 10",
-    "ex": false,
-    "text": "Parts of central heating boilers of cast iron, n.e.s."
-   },
-   {
-    "codes": [
-     "84039090"
-    ],
-    "shown": "8403 90 90",
-    "ex": false,
-    "text": "Parts of central heating boilers, n.e.s."
-   },
-   {
-    "codes": [
-     "84061000"
-    ],
-    "shown": "8406 10 00",
-    "ex": false,
-    "text": "Steam and other vapour turbines for marine propulsion"
-   },
-   {
-    "codes": [
-     "84068100"
-    ],
-    "shown": "8406 81 00",
-    "ex": false,
-    "text": "Steam and other vapour turbines, of an output > 40 MW (excl. those for marine propulsion)"
-   },
-   {
-    "codes": [
-     "84068200"
-    ],
-    "shown": "8406 82 00",
-    "ex": false,
-    "text": "Steam and other vapour turbines, of an output <= 40 MW (excl. those for marine propulsion)"
-   },
-   {
-    "codes": [
-     "84069010"
-    ],
-    "shown": "8406 90 10",
-    "ex": false,
-    "text": "Stator blades, rotors and their blades, of turbines"
-   },
-   {
-    "codes": [
-     "84069090"
-    ],
-    "shown": "8406 90 90",
-    "ex": false,
-    "text": "Parts of steam turbines and other vapour turbines, n.e.s. (excl. stator blades, rotors and their blades)"
-   },
-   {
-    "codes": [
-     "84109000"
-    ],
-    "shown": "8410 90 00",
-    "ex": false,
-    "text": "Parts of hydraulic turbines and water wheels incl. regulators"
-   },
-   {
-    "codes": [
-     "84118100"
-    ],
-    "shown": "8411 81 00",
-    "ex": false,
-    "text": "Gas turbines of a power <= 5.000 kW (excl. turbojets and turbopropellers)"
-   },
-   {
-    "codes": [
-     "84118220"
-    ],
-    "shown": "8411 82 20",
-    "ex": false,
-    "text": "Gas turbines of a power > 5.000 kW but <= 20.000 kW (excl. turbojets and turbopropellers)"
-   },
-   {
-    "codes": [
-     "84118260"
-    ],
-    "shown": "8411 82 60",
-    "ex": false,
-    "text": "Gas turbines of a power > 20.000 kW but <= 50.000 kW (excl. turbojets and turbopropellers)"
-   },
-   {
-    "codes": [
-     "84118280"
-    ],
-    "shown": "8411 82 80",
-    "ex": false,
-    "text": "Gas turbines of a power > 50.000 kW (excl. turbojets and turbopropellers)"
-   },
-   {
-    "codes": [
-     "84119100"
-    ],
-    "shown": "8411 91 00",
-    "ex": false,
-    "text": "Parts of turbojets or turbopropellers, n.e.s."
-   },
-   {
-    "codes": [
-     "84119900"
-    ],
-    "shown": "8411 99 00",
-    "ex": false,
-    "text": "Parts of gas turbines, n.e.s."
-   },
-   {
-    "codes": [
-     "84178030"
-    ],
-    "shown": "8417 80 30",
-    "ex": false,
-    "text": "Ovens and furnaces for firing ceramic products"
-   },
-   {
-    "codes": [
-     "84178050"
-    ],
-    "shown": "8417 80 50",
-    "ex": false,
-    "text": "Ovens and furnaces for firing cement, glass or chemical products"
-   },
-   {
-    "codes": [
-     "84178070"
-    ],
-    "shown": "8417 80 70",
-    "ex": false,
-    "text": "Industrial or laboratory furnaces, incl. incinerators, non-electric (excl. for the roasting, melting or other heat treatment of ores, pyrites or metals, bakery ovens, ovens and furnaces for firing ceramic products, ovens and furnaces for firing cement, glass or chemical products, drying ovens and ovens for cracking operations)"
-   },
-   {
-    "codes": [
-     "84179000"
-    ],
-    "shown": "8417 90 00",
-    "ex": false,
-    "text": "Parts of industrial or laboratory furnaces, non-electric, incl. incinerators, n.e.s."
-   },
-   {
-    "codes": [
-     "84183020"
-    ],
-    "shown": "8418 30 20",
-    "ex": false,
-    "text": "Freezers of the chest type, of a capacity <= 400 l"
-   },
-   {
-    "codes": [
-     "84183080"
-    ],
-    "shown": "8418 30 80",
-    "ex": false,
-    "text": "Freezers of the chest type, of a capacity > 400 l but <= 800 l"
-   },
-   {
-    "codes": [
-     "84184020"
-    ],
-    "shown": "8418 40 20",
-    "ex": false,
-    "text": "Freezers of the upright type, of a capacity <= 250 l"
-   },
-   {
-    "codes": [
-     "84184080"
-    ],
-    "shown": "8418 40 80",
-    "ex": false,
-    "text": "Freezers of the upright type, of a capacity > 250 l but <= 900 l"
-   },
-   {
-    "codes": [
-     "84185019"
-    ],
-    "shown": "8418 50 19",
-    "ex": false,
-    "text": "Refrigerated show-cases and counters, with a refrigerating unit or evaporator (excl. for frozen food storage)"
-   },
-   {
-    "codes": [
-     "84186100"
-    ],
-    "shown": "8418 61 00",
-    "ex": false,
-    "text": "Heat pumps (excl. air conditioning machines of heading 8415)"
-   },
-   {
-    "codes": [
-     "84186900"
-    ],
-    "shown": "8418 69 00",
-    "ex": false,
-    "text": "Refrigerating or freezing equipment (excl. refrigerating and freezing furniture)"
-   },
-   {
-    "codes": [
-     "84871010"
-    ],
-    "shown": "8487 10 10",
-    "ex": false,
-    "text": "Ships' or boats' propellers and blades therefor, of bronze"
-   },
-   {
-    "codes": [
-     "84871090"
-    ],
-    "shown": "8487 10 90",
-    "ex": false,
-    "text": "Ships' or boats' propellers and blades therefor (excl. those of bronze)"
-   },
-   {
-    "codes": [
-     "84879040"
-    ],
-    "shown": "8487 90 40",
-    "ex": false,
-    "text": "Parts of machinery of chapter 84, not intended for a specific purpose, of cast iron, n.e.s."
-   },
-   {
-    "codes": [
-     "84879051"
-    ],
-    "shown": "8487 90 51",
-    "ex": false,
-    "text": "Parts of machinery of chapter 84, not intended for a specific purpose, of cast steel, n.e.s."
-   },
-   {
-    "codes": [
-     "84879057"
-    ],
-    "shown": "8487 90 57",
-    "ex": false,
-    "text": "Parts of machinery of chapter 84, not intended for a specific purpose, of open-die forged or closed-die forged iron or steel, n.e.s."
-   },
-   {
-    "codes": [
-     "84879059"
-    ],
-    "shown": "8487 90 59",
-    "ex": false,
-    "text": "Parts of machinery of chapter 84, not intended for a specific purpose, of iron or steel, n.e.s. (other than cast, open-die or closed-die forged)"
-   },
-   {
-    "codes": [
-     "84879090"
-    ],
-    "shown": "8487 90 90",
-    "ex": false,
-    "text": "Machinery parts of chapter 84, not intended for a specific purpose, n.e.s."
-   },
-   {
-    "codes": [
-     "85012000"
-    ],
-    "shown": "8501 20 00",
-    "ex": false,
-    "text": "Universal AC-DC motors of an output > 37,5 W"
-   },
-   {
-    "codes": [
-     "85013300"
-    ],
-    "shown": "8501 33 00",
-    "ex": false,
-    "text": "DC motors and DC generators of an output > 75 kW but <= 375 kW (excl. photovoltaic generators)"
-   },
-   {
-    "codes": [
-     "85013400"
-    ],
-    "shown": "8501 34 00",
-    "ex": false,
-    "text": "DC motors and DC generators of an output > 375 kW (excl. photovoltaic generators)"
-   },
-   {
-    "codes": [
-     "85014080"
-    ],
-    "shown": "8501 40 80",
-    "ex": false,
-    "text": "AC motors, single phase, of an output of > 750 W"
-   },
-   {
-    "codes": [
-     "85015100"
-    ],
-    "shown": "8501 51 00",
-    "ex": false,
-    "text": "AC motors, multi-phase, of an output > 37,5 W but <= 750 W"
-   },
-   {
-    "codes": [
-     "85015230"
-    ],
-    "shown": "8501 52 30",
-    "ex": false,
-    "text": "AC motors, multi-phase, of an output > 7,5 kW but <= 37 kW"
-   },
-   {
-    "codes": [
-     "85016200"
-    ],
-    "shown": "8501 62 00",
-    "ex": false,
-    "text": "AC generators \"alternators\", of an output > 75 kVA but <= 375 kVA (excl. photovoltaic generators)"
-   },
-   {
-    "codes": [
-     "85016300"
-    ],
-    "shown": "8501 63 00",
-    "ex": false,
-    "text": "AC generators \"alternators\", of an output > 375 kVA but <= 750 kVA (excl. photovoltaic generators)"
-   },
-   {
-    "codes": [
-     "85016400"
-    ],
-    "shown": "8501 64 00",
-    "ex": false,
-    "text": "AC generators \"alternators\", of an output > 750 kVA (excl. photovoltaic generators)"
-   },
-   {
-    "codes": [
-     "85018000"
-    ],
-    "shown": "8501 80 00",
-    "ex": false,
-    "text": "Photovoltaic AC generators"
-   },
-   {
-    "codes": [
-     "85030010"
-    ],
-    "shown": "8503 00 10",
-    "ex": false,
-    "text": "Non-magnetic retaining rings for electric motors and electric generating sets"
-   },
-   {
-    "codes": [
-     "85030020"
-    ],
-    "shown": "8503 00 20",
-    "ex": false,
-    "text": "Steel laminations and stator and rotor cores, whether or not stacked, for electric motors and electric generating sets"
-   },
-   {
-    "codes": [
-     "85030091"
-    ],
-    "shown": "8503 00 91",
-    "ex": false,
-    "text": "Parts suitable for use solely or principally with electric motors and generators, electric generating sets and rotary converters, n.e.s., of cast iron or cast steel"
-   },
-   {
-    "codes": [
-     "85030098"
-    ],
-    "shown": "8503 00 98",
-    "ex": false,
-    "text": "Parts suitable for use solely or principally with electric motors and generators, electric generating sets and rotary converters, n.e.s. (excl. non-magnetic retaining rings, steel laminations and stator and rotor cores and of cast iron or cast steel)"
-   }
-  ],
-  "removed": [
-   {
-    "codes": [
-     "90183210"
-    ],
-    "shown": "9018 32 10",
-    "ex": false,
-    "text": "Tubular metal needles"
-   },
-   {
-    "codes": [
-     "90189075"
-    ],
-    "shown": "ex 9018 90 75",
-    "ex": true,
-    "text": "Apparatus for nerve stimulation, containing steel or aluminium"
-   },
-   {
-    "codes": [
-     "90189084"
-    ],
-    "shown": "ex 9018 90 84",
-    "ex": true,
-    "text": "Other instruments and appliances, containing steel or aluminium"
-   }
-  ]
+  "name": "하류제품 확대 개정안의 합의 문안 부속서 I(EU 이사회 문서 16912/26, 2026년 12월 9일)",
+  "url": "https://data.consilium.europa.eu/doc/document/ST-16912-2026-INIT/en/pdf"
  },
  "proposalEnacted": false,
  "current": [
@@ -2371,281 +737,6 @@
   {
    "sector": "steel",
    "codes": [
-    "72"
-   ],
-   "shown": "72",
-   "ex": false,
-   "text": "Iron and steel",
-   "gases": [
-    "co2"
-   ],
-   "except": [
-    {
-     "codes": [
-      "72022100",
-      "720229"
-     ],
-     "shown": "7202 21 00, 7202 29",
-     "ex": false,
-     "text": "Ferro-silicon"
-    },
-    {
-     "codes": [
-      "72023000"
-     ],
-     "shown": "7202 30 00",
-     "ex": false,
-     "text": "Ferro-silico-manganese"
-    },
-    {
-     "codes": [
-      "72025000"
-     ],
-     "shown": "7202 50 00",
-     "ex": false,
-     "text": "Ferro-silico-chromium"
-    },
-    {
-     "codes": [
-      "72027000"
-     ],
-     "shown": "7202 70 00",
-     "ex": false,
-     "text": "Ferro-molybdenum"
-    },
-    {
-     "codes": [
-      "72028000"
-     ],
-     "shown": "7202 80 00",
-     "ex": false,
-     "text": "Ferro-tungsten and ferro-silico-tungsten"
-    },
-    {
-     "codes": [
-      "72029100"
-     ],
-     "shown": "7202 91 00",
-     "ex": false,
-     "text": "Ferro-titanium and ferro-silico-titanium"
-    },
-    {
-     "codes": [
-      "72029200"
-     ],
-     "shown": "7202 92 00",
-     "ex": false,
-     "text": "Ferro-vanadium"
-    },
-    {
-     "codes": [
-      "72029300"
-     ],
-     "shown": "7202 93 00",
-     "ex": false,
-     "text": "Ferro-niobium"
-    },
-    {
-     "codes": [
-      "720299"
-     ],
-     "shown": "7202 99",
-     "ex": false,
-     "text": "Other:"
-    },
-    {
-     "codes": [
-      "72029910"
-     ],
-     "shown": "7202 99 10",
-     "ex": false,
-     "text": "Ferro-phosphorus"
-    },
-    {
-     "codes": [
-      "72029930"
-     ],
-     "shown": "7202 99 30",
-     "ex": false,
-     "text": "Ferro-silico-magnesium"
-    },
-    {
-     "codes": [
-      "72029980"
-     ],
-     "shown": "7202 99 80",
-     "ex": false,
-     "text": "Other"
-    },
-    {
-     "codes": [
-      "7204"
-     ],
-     "shown": "7204",
-     "ex": false,
-     "text": "Ferrous waste and scrap; remelting scrap ingots of iron or and steel"
-    }
-   ]
-  },
-  {
-   "sector": "steel",
-   "codes": [
-    "26011200"
-   ],
-   "shown": "2601 12 00",
-   "ex": false,
-   "text": "Agglomerated iron ores and concentrates, other than roasted iron pyrites",
-   "gases": [
-    "co2"
-   ],
-   "except": []
-  },
-  {
-   "sector": "steel",
-   "codes": [
-    "7301"
-   ],
-   "shown": "7301",
-   "ex": false,
-   "text": "Sheet piling of iron or steel, whether or not drilled, punched or made from assembled elements; welded angles, shapes and sections, of iron or steel",
-   "gases": [
-    "co2"
-   ],
-   "except": []
-  },
-  {
-   "sector": "steel",
-   "codes": [
-    "7302"
-   ],
-   "shown": "7302",
-   "ex": false,
-   "text": "Railway or tramway track construction material of iron or steel, the following: rails, check-rails and rack rails, switch blades, crossing frogs, point rods and other crossing pieces, sleepers (cross-ties), fish- plates, chairs, chair wedges, sole plates (base plates), rail clips, bedplates, ties and other material specialised for jointing or fixing rails",
-   "gases": [
-    "co2"
-   ],
-   "except": []
-  },
-  {
-   "sector": "steel",
-   "codes": [
-    "730300"
-   ],
-   "shown": "7303 00",
-   "ex": false,
-   "text": "Tubes, pipes and hollow profiles, of cast iron",
-   "gases": [
-    "co2"
-   ],
-   "except": []
-  },
-  {
-   "sector": "steel",
-   "codes": [
-    "7304"
-   ],
-   "shown": "7304",
-   "ex": false,
-   "text": "Tubes, pipes and hollow profiles, seamless, of iron (other than cast iron) or steel",
-   "gases": [
-    "co2"
-   ],
-   "except": []
-  },
-  {
-   "sector": "steel",
-   "codes": [
-    "7305"
-   ],
-   "shown": "7305",
-   "ex": false,
-   "text": "Other tubes and pipes (for example, welded, riveted or similarly closed), having circular cross-sections, the external diameter of which exceeds 406,4 mm, of iron or steel",
-   "gases": [
-    "co2"
-   ],
-   "except": []
-  },
-  {
-   "sector": "steel",
-   "codes": [
-    "7306"
-   ],
-   "shown": "7306",
-   "ex": false,
-   "text": "Other tubes, pipes and hollow profiles (for example, open seam or welded, riveted or similarly closed), of iron or steel",
-   "gases": [
-    "co2"
-   ],
-   "except": []
-  },
-  {
-   "sector": "steel",
-   "codes": [
-    "7307"
-   ],
-   "shown": "7307",
-   "ex": false,
-   "text": "Tube or pipe fittings (for example, couplings, elbows, sleeves), of iron or steel",
-   "gases": [
-    "co2"
-   ],
-   "except": []
-  },
-  {
-   "sector": "steel",
-   "codes": [
-    "7308"
-   ],
-   "shown": "7308",
-   "ex": false,
-   "text": "Structures (excluding prefabricated buildings of heading 9406) and parts of structures (for example, bridges and bridge-sections, lock- gates, towers, lattice masts, roofs, roofing frameworks, doors and windows and their frames and thresholds for doors, shutters, balustrades, pillars and columns), of iron or steel; plates, rods, angles, shapes, sections, tubes and the like, prepared for use in structures, of iron or steel",
-   "gases": [
-    "co2"
-   ],
-   "except": []
-  },
-  {
-   "sector": "steel",
-   "codes": [
-    "730900"
-   ],
-   "shown": "7309 00",
-   "ex": false,
-   "text": "Reservoirs, tanks, vats and similar containers for any material (other than compressed or liquefied gas), of iron or steel, of a capacity exceeding 300 l, whether or not lined or heat-insulated, but not fitted with mechanical or thermal equipment",
-   "gases": [
-    "co2"
-   ],
-   "except": []
-  },
-  {
-   "sector": "steel",
-   "codes": [
-    "7310"
-   ],
-   "shown": "7310",
-   "ex": false,
-   "text": "Tanks, casks, drums, cans, boxes and similar containers, for any material (other than compressed or liquefied gas), of iron or steel, of a capacity not exceeding 300 l, whether or not lined or heat-insulated, but not fitted with mechanical or thermal equipment",
-   "gases": [
-    "co2"
-   ],
-   "except": []
-  },
-  {
-   "sector": "steel",
-   "codes": [
-    "731100"
-   ],
-   "shown": "7311 00",
-   "ex": false,
-   "text": "Containers for compressed or liquefied gas, of iron or steel",
-   "gases": [
-    "co2"
-   ],
-   "except": []
-  },
-  {
-   "sector": "steel",
-   "codes": [
     "731210"
    ],
    "shown": "7312 10",
@@ -2664,19 +755,6 @@
    "shown": "7314 39 00",
    "ex": false,
    "text": "Other grill, netting and fencing, of iron or steel wire, welded at the intersection",
-   "gases": [
-    "co2"
-   ],
-   "except": []
-  },
-  {
-   "sector": "steel",
-   "codes": [
-    "7318"
-   ],
-   "shown": "7318",
-   "ex": false,
-   "text": "Screws, bolts, nuts, coach screws, screw hooks, rivets, cotters, cotter pins, washers (including spring washers) and similar articles, of iron or steel",
    "gases": [
     "co2"
    ],
@@ -2750,13 +828,498 @@
   {
    "sector": "steel",
    "codes": [
-    "7326"
+    "73129000"
    ],
-   "shown": "7326",
+   "shown": "7312 90 00",
    "ex": false,
-   "text": "Other articles of iron or steel",
+   "text": "Plaited bands, slings and the like, of iron or steel (excl. electrically insulated products)",
    "gases": [
     "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "73141200"
+   ],
+   "shown": "7314 12 00",
+   "ex": false,
+   "text": "Endless bands of stainless steel wire, for machinery",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "73142010"
+   ],
+   "shown": "7314 20 10",
+   "ex": false,
+   "text": "Grill, netting and fencing, welded at the intersection, having a mesh size of >= 100 cm², of ribbed iron or steel wire of a maximum cross-sectional dimension of >= 3 mm",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "73142090"
+   ],
+   "shown": "7314 20 90",
+   "ex": false,
+   "text": "Grill, netting and fencing, welded at the intersection, having a mesh size of >= 100 cm², of iron or steel wire, the constituent material of which having a maximum cross-sectional dimension of >= 3 mm (other than of ribbed wire)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "73144200"
+   ],
+   "shown": "7314 42 00",
+   "ex": false,
+   "text": "Grill, netting and fencing, of iron or steel wire, not welded at the intersection, coated with plastics",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "73145000"
+   ],
+   "shown": "7314 50 00",
+   "ex": false,
+   "text": "Expanded metal, of iron or steel",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "73201011"
+   ],
+   "shown": "7320 10 11",
+   "ex": false,
+   "text": "Laminated leaf-springs and leaves therefor, of iron or steel",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "73201019"
+   ],
+   "shown": "7320 10 19",
+   "ex": false,
+   "text": "Leaf-springs and leaves therefor, of iron or steel, hot-worked (excl. laminated)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "73201090"
+   ],
+   "shown": "7320 10 90",
+   "ex": false,
+   "text": "Leaf-springs and leaves therefor, of iron or steel (excl. hot-worked)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "73202020"
+   ],
+   "shown": "7320 20 20",
+   "ex": false,
+   "text": "Helical springs, of iron or steel, hot-worked (excl. flat spiral springs, clock and watch springs, springs for sticks and handles of umbrellas or parasols, and shock absorbers of Section 17)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "73202081"
+   ],
+   "shown": "7320 20 81",
+   "ex": false,
+   "text": "Coil compression springs, of iron or steel",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "73202085"
+   ],
+   "shown": "7320 20 85",
+   "ex": false,
+   "text": "Coil tension springs, of iron or steel",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "73209010"
+   ],
+   "shown": "7320 90 10",
+   "ex": false,
+   "text": "Flat spiral springs, of iron or steel",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "73209030"
+   ],
+   "shown": "7320 90 30",
+   "ex": false,
+   "text": "Discs springs, of iron or steel",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "73239300"
+   ],
+   "shown": "7323 93 00",
+   "ex": false,
+   "text": "Table, kitchen or other household articles, and parts thereof, of stainless steel (excl. cans, boxes and similar containers of heading 7310; waste baskets; shovels, corkscrews and other articles of the nature of a work implement; articles of cutlery, spoons, ladles, forks etc. of heading 8211 to 8215; ornamental articles; sanitary ware)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "82021000"
+   ],
+   "shown": "ex 8202 10 00",
+   "ex": true,
+   "text": "Handsaws, with working parts of base metal (excl. power-operated saws)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "82023100"
+   ],
+   "shown": "ex 8202 31 00",
+   "ex": true,
+   "text": "Circular saw blades, incl. slitting or slotting saw blades, of base metal, with working parts of steel",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "82024000"
+   ],
+   "shown": "ex 8202 40 00",
+   "ex": true,
+   "text": "Chainsaw blades of base metal",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "82029920"
+   ],
+   "shown": "ex 8202 99 20",
+   "ex": true,
+   "text": "Saw blades, incl. toothless saw blades, of base metal, for working metal (excl. bandsaw and chainsaw blades, and circular or straight saw blades)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "82029980"
+   ],
+   "shown": "ex 8202 99 80",
+   "ex": true,
+   "text": "Saw blades, incl. toothless saw blades, of base metal, for working materials other than metal (excl. bandsaw and chainsaw blades, circular saw blades)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "83021000"
+   ],
+   "shown": "ex 8302 10 00",
+   "ex": true,
+   "text": "Hinges of all kinds, of base metal",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "83023000"
+   ],
+   "shown": "ex 8302 30 00",
+   "ex": true,
+   "text": "Base metal mountings, fittings and similar articles suitable for motor vehicles (excl. hinges and castors)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "83024110"
+   ],
+   "shown": "ex 8302 41 10",
+   "ex": true,
+   "text": "Base metal mountings and fittings suitable for doors (excl. locks with keys and hinges)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "83024150"
+   ],
+   "shown": "ex 8302 41 50",
+   "ex": true,
+   "text": "Base metal mountings and fittings suitable for windows and French windows (excl. locks with keys and hinges)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "83024190"
+   ],
+   "shown": "ex 8302 41 90",
+   "ex": true,
+   "text": "Base metal mountings and fittings suitable for buildings (excl. for doors, windows and French windows and locks with keys and hinges)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "83026000"
+   ],
+   "shown": "ex 8302 60 00",
+   "ex": true,
+   "text": "Automatic door closers of base metal",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "83091000"
+   ],
+   "shown": "8309 10 00",
+   "ex": false,
+   "text": "Crown corks of base metal",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "84804900"
+   ],
+   "shown": "8480 49 00",
+   "ex": false,
+   "text": "Moulds for metal or metal carbides (excl. moulds of graphite or other carbons, ceramic or glass moulds, linotype moulds or matrices, injection or compression-type moulds and ingot moulds)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "84871010"
+   ],
+   "shown": "8487 10 10",
+   "ex": false,
+   "text": "Ships' or boats' propellers and blades therefor, of bronze",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "84871090"
+   ],
+   "shown": "8487 10 90",
+   "ex": false,
+   "text": "Ships' or boats' propellers and blades therefor (excl. those of bronze)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "94062000"
+   ],
+   "shown": "9406 20 00",
+   "ex": false,
+   "text": "Modular building units, of steel",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "94069010"
+   ],
+   "shown": "ex 9406 90 10",
+   "ex": true,
+   "text": "Mobile homes",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "94069031"
+   ],
+   "shown": "9406 90 31",
+   "ex": false,
+   "text": "Greenhouses, prefabricated, whether or not complete or already assembled, made entirely or mainly of iron or steel",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "steel",
+   "codes": [
+    "94069038"
+   ],
+   "shown": "9406 90 38",
+   "ex": false,
+   "text": "Buildings, prefabricated, whether or not complete or already assembled, made entirely or mainly of iron or steel (excl. mobile homes, greenhouses and modular building units)",
+   "gases": [
+    "co2"
+   ],
+   "except": []
+  },
+  {
+   "sector": "aluminium",
+   "codes": [
+    "76151010"
+   ],
+   "shown": "7615 10 10",
+   "ex": false,
+   "text": "Table, kitchen or other household articles and parts thereof, and pot scourers and scouring or polishing pads, gloves and the like, of cast aluminium (excl. cans, boxes and similar containers of heading 7612, articles of the nature of a work implement, spoons, ladles, forks and other articles of heading 8211 to 8215, ornamental articles, fittings and sanitary ware)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "aluminium",
+   "codes": [
+    "76151030"
+   ],
+   "shown": "7615 10 30",
+   "ex": false,
+   "text": "Table, kitchen or other household articles and parts thereof, of aluminium, manufactured from foil of a thickness <= 0,2 mm (excl. cans, boxes and similar containers of heading 7612)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "aluminium",
+   "codes": [
+    "76151080"
+   ],
+   "shown": "7615 10 80",
+   "ex": false,
+   "text": "Table, kitchen or other household articles and parts thereof, and pot scourers and scouring or polishing pads, gloves and the like, of uncast aluminium (excl. cans, boxes and similar containers of heading 7612, articles manufactured from foil of a thickness <= 0,2 mm, articles of the nature of a work implement, spoons, ladles, forks and other articles of heading 8211 to 8215, ornamental articles, fittings and sanitary ware)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "aluminium",
+   "codes": [
+    "83099010"
+   ],
+   "shown": "ex 8309 90 10",
+   "ex": true,
+   "text": "Capsules of lead, for bottles; capsules of aluminium of a diameter > 21 mm, for bottles (excl. crown corks)",
+   "gases": [
+    "co2",
+    "pfc"
    ],
    "except": []
   },
@@ -2819,7 +1382,7 @@
    ],
    "shown": "ex 7415 10 00",
    "ex": true,
-   "text": "Nails, tacks, drawing pins, staples and similar articles, of copper or of iron or steel with heads of copper, containing steel or aluminium",
+   "text": "Nails, tacks, drawing pins, staples and similar articles, of copper or of iron or steel with heads of copper, containing iron or steel",
    "gases": [
     "co2"
    ],
@@ -3252,7 +1815,7 @@
    ],
    "shown": "8426 99 00",
    "ex": false,
-   "text": "Other Ships' derricks; cranes, including cable cranes; mobile lifting frames, straddle carriers and works trucks fitted with a crane:",
+   "text": "Other ships' derricks; cranes, including cable cranes; mobile lifting frames, straddle carriers and works trucks fitted with a crane",
    "gases": [
     "co2",
     "pfc"
@@ -3308,7 +1871,7 @@
    ],
    "shown": "8428 39 90",
    "ex": false,
-   "text": "Other Continuous-action elevators and conveyors for goods or materials elevators",
+   "text": "Other continuous-action elevators and conveyors for goods or materials elevators",
    "gases": [
     "co2",
     "pfc"
@@ -3432,9 +1995,9 @@
    "codes": [
     "843149"
    ],
-   "shown": "8431 49",
-   "ex": false,
-   "text": "Other parts of machinery of heading 8426, 8429 or 8430",
+   "shown": "ex 8431 49",
+   "ex": true,
+   "text": "Other parts of machinery of heading 8426, 8429 or 8430, containing steel or aluminium",
    "gases": [
     "co2",
     "pfc"
@@ -3460,9 +2023,9 @@
    "codes": [
     "84329000"
    ],
-   "shown": "8432 90 00",
-   "ex": false,
-   "text": "Parts of agricultural, horticultural or forestry machinery for soil preparation or cultivation or of lawn or sports-ground rollers",
+   "shown": "ex 8432 90 00",
+   "ex": true,
+   "text": "Parts of agricultural, horticultural or forestry machinery for soil preparation or cultivation or of lawn or sports-ground rollers, containing steel or aluminium",
    "gases": [
     "co2",
     "pfc"
@@ -3586,9 +2149,9 @@
    "codes": [
     "84649000"
    ],
-   "shown": "8464 90 00",
-   "ex": false,
-   "text": "Other machine tools for working stones, ceramics, concrete, asbestos cement or like mineral materials or for cold-working glass",
+   "shown": "ex 8464 90 00",
+   "ex": true,
+   "text": "Other machine tools for working stones, ceramics, concrete, asbestos cement or like mineral materials or for cold-working glass, containing steel or aluminium",
    "gases": [
     "co2",
     "pfc"
@@ -3660,8 +2223,7 @@
    "ex": true,
    "text": "Moulds for glass, containing iron",
    "gases": [
-    "co2",
-    "pfc"
+    "co2"
    ],
    "except": []
   },
@@ -3740,9 +2302,9 @@
    "codes": [
     "85153990"
    ],
-   "shown": "8515 39 90",
-   "ex": false,
-   "text": "Other machines and apparatus for arc welding of metals, incl. plasma arc (including plasma arc) welding of metals",
+   "shown": "ex 8515 39 90",
+   "ex": true,
+   "text": "Other machines and apparatus for arc welding of metals, incl. plasma arc (including plasma arc) welding of metals, containing steel or aluminum",
    "gases": [
     "co2",
     "pfc"
@@ -3901,7 +2463,24 @@
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87042139"
+     ],
+     "shown": "8704 21 39",
+     "ex": false,
+     "text": ""
+    },
+    {
+     "codes": [
+      "87042199"
+     ],
+     "shown": "8704 21 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
@@ -3915,21 +2494,39 @@
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87042299"
+     ],
+     "shown": "8704 22 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
    "codes": [
-    "87042310"
+    "870423"
    ],
-   "shown": "ex 8704 23 10",
+   "shown": "ex 8704 23",
    "ex": true,
    "text": "Motor vehicles of a gross vehicle weight exceeding 20 tonnes, excluding 8704 23 99",
    "gases": [
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87042399"
+     ],
+     "shown": "8704 23 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
@@ -3938,26 +2535,52 @@
    ],
    "shown": "ex 8704 31",
    "ex": true,
-   "text": "Motor vehicles, with only spark-ignition internal combustion piston engine, of a gross vehicle weight not exceeding <= 5 tonnes, excluding 8704 31 39 and 8704 31 99",
+   "text": "Motor vehicles, with only spark-ignition internal combustion piston engine, of a gross vehicle weight not exceeding not exceeding 5 tonnes, excluding 8704 31 39 and 8704 31 99",
    "gases": [
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87043139"
+     ],
+     "shown": "8704 31 39",
+     "ex": false,
+     "text": ""
+    },
+    {
+     "codes": [
+      "87043199"
+     ],
+     "shown": "8704 31 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
    "codes": [
-    "87043210"
+    "870432"
    ],
-   "shown": "ex 8704 32 10",
+   "shown": "ex 8704 32",
    "ex": true,
    "text": "Motor vehicles, with only spark-ignition internal combustion piston engine, of a gross vehicle weight exceeding 5 tonnes, excluding 8704 32 99",
    "gases": [
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87043299"
+     ],
+     "shown": "8704 32 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
@@ -3971,7 +2594,24 @@
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87044139"
+     ],
+     "shown": "8704 41 39",
+     "ex": false,
+     "text": ""
+    },
+    {
+     "codes": [
+      "87044199"
+     ],
+     "shown": "8704 41 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
@@ -3985,7 +2625,16 @@
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87044299"
+     ],
+     "shown": "8704 42 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
@@ -3999,7 +2648,16 @@
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87044399"
+     ],
+     "shown": "8704 43 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
@@ -4048,9 +2706,9 @@
    "codes": [
     "870710"
    ],
-   "shown": "8707 10",
-   "ex": false,
-   "text": "Bodies for the vehicles of heading 8703",
+   "shown": "ex 8707 10",
+   "ex": true,
+   "text": "Bodies for the vehicles of heading 8703, containing steel or aluminium",
    "gases": [
     "co2",
     "pfc"
@@ -4062,9 +2720,9 @@
    "codes": [
     "870840"
    ],
-   "shown": "8708 40",
-   "ex": false,
-   "text": "Gear boxes and parts thereof, of the motor vehicles of headings 8701 to 8705",
+   "shown": "ex 8708 40",
+   "ex": true,
+   "text": "Gear boxes and parts thereof, of the motor vehicles of headings 8701 to 8705, containing steel or aluminium",
    "gases": [
     "co2",
     "pfc"
@@ -4076,9 +2734,9 @@
    "codes": [
     "870870"
    ],
-   "shown": "8708 70",
-   "ex": false,
-   "text": "Road wheels and parts and accessories thereof, of the motor vehicles of headings 8701 to 8705",
+   "shown": "ex 8708 70",
+   "ex": true,
+   "text": "Road wheels and parts and accessories thereof, of the motor vehicles of headings 8701 to 8705, containing steel or aluminium",
    "gases": [
     "co2",
     "pfc"
@@ -4090,9 +2748,9 @@
    "codes": [
     "870880"
    ],
-   "shown": "8708 80",
-   "ex": false,
-   "text": "Suspension systems and parts thereof, including. shock-absorbers, of the motor vehicles of headings 8701 to 8705",
+   "shown": "ex 8708 80",
+   "ex": true,
+   "text": "Suspension systems and parts thereof, including shock-absorbers, of the motor vehicles of headings 8701 to 8705, containing steel or aluminium",
    "gases": [
     "co2",
     "pfc"
@@ -4120,7 +2778,7 @@
    ],
    "shown": "ex 8716 80 00",
    "ex": true,
-   "text": "Other vehicles pushed or drawn by hand",
+   "text": "Other vehicles pushed or drawn by hand, containing steel or aluminium",
    "gases": [
     "co2",
     "pfc"
@@ -4132,51 +2790,9 @@
    "codes": [
     "87169090"
    ],
-   "shown": "8716 90 90",
-   "ex": false,
-   "text": "Other parts of trailers, semi-trailers and other vehicles",
-   "gases": [
-    "co2",
-    "pfc"
-   ],
-   "except": []
-  },
-  {
-   "sector": "combined",
-   "codes": [
-    "90183210"
-   ],
-   "shown": "9018 32 10",
-   "ex": false,
-   "text": "Tubular metal needles",
-   "gases": [
-    "co2",
-    "pfc"
-   ],
-   "except": []
-  },
-  {
-   "sector": "combined",
-   "codes": [
-    "90189075"
-   ],
-   "shown": "ex 9018 90 75",
+   "shown": "ex 8716 90 90",
    "ex": true,
-   "text": "Apparatus for nerve stimulation, containing steel or aluminium",
-   "gases": [
-    "co2",
-    "pfc"
-   ],
-   "except": []
-  },
-  {
-   "sector": "combined",
-   "codes": [
-    "90189084"
-   ],
-   "shown": "ex 9018 90 84",
-   "ex": true,
-   "text": "Other instruments and appliances , containing steel or aluminium",
+   "text": "Other parts of trailers, semi-trailers and other vehicles, containing steel or aluminium",
    "gases": [
     "co2",
     "pfc"
@@ -4202,9 +2818,9 @@
    "codes": [
     "94017900"
    ],
-   "shown": "9401 79 00",
-   "ex": false,
-   "text": "Seats, with metal frames",
+   "shown": "ex 9401 79 00",
+   "ex": true,
+   "text": "Seats, with metal frames, containing steel or aluminium",
    "gases": [
     "co2",
     "pfc"
@@ -4218,7 +2834,7 @@
    ],
    "shown": "9403 10",
    "ex": false,
-   "text": "Metal furniture of a kind used in offices",
+   "text": "Metal furniture of a kind used in offices, containing steel or aluminium",
    "gases": [
     "co2",
     "pfc"
@@ -4252,6 +2868,2913 @@
     "pfc"
    ],
    "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "73211110"
+   ],
+   "shown": "7321 11 10",
+   "ex": false,
+   "text": "Appliances for baking, frying, grilling and cooking with oven, incl. separate ovens, for domestic use, of iron or steel, for gas fuel or for both gas and other fuels (excl. large cooking appliances)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "73211190"
+   ],
+   "shown": "7321 11 90",
+   "ex": false,
+   "text": "Appliances for baking, frying, grilling and cooking and plate warmers, for domestic use, of iron or steel, for gas fuel or for both gas and other fuels (excl. cooking appliances with oven, separate ovens and large cooking appliances)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "73211200"
+   ],
+   "shown": "7321 12 00",
+   "ex": false,
+   "text": "Appliances for baking, frying, grilling and cooking and plate warmers, for domestic use, of iron or steel, for liquid fuel (excl. large cooking appliances)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "73211900"
+   ],
+   "shown": "7321 19 00",
+   "ex": false,
+   "text": "Appliances for baking, frying, grilling and cooking and plate warmers, for domestic use, of iron or steel, for solid fuel or other non-electric source of energy (excl. liquid or gaseous fuel, and large cooking appliances)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "73219000"
+   ],
+   "shown": "7321 90 00",
+   "ex": false,
+   "text": "Parts of domestic appliances non-electrically heated of heading 7321, n.e.s.",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84021910"
+   ],
+   "shown": "8402 19 10",
+   "ex": false,
+   "text": "Firetube boilers (excl. central heating hot water boilers capable also of producing low pressure steam)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84021990"
+   ],
+   "shown": "8402 19 90",
+   "ex": false,
+   "text": "Vapour generating boilers, incl. hybrid boilers (excl. watertube boilers, firetube boilers and central heating hot water boilers capable also of producing low pressure steam)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84022000"
+   ],
+   "shown": "8402 20 00",
+   "ex": false,
+   "text": "Superheated water boilers",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84029000"
+   ],
+   "shown": "ex 8402 90 00",
+   "ex": true,
+   "text": "Parts of vapour generating boilers and superheated water boilers, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84031010"
+   ],
+   "shown": "8403 10 10",
+   "ex": false,
+   "text": "Central heating boilers, non-electric, of cast iron (excl. vapour generating boilers and superheated water boilers of heading 8402)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84031090"
+   ],
+   "shown": "ex 8403 10 90",
+   "ex": true,
+   "text": "Central heating boilers, non-electric (excl. of cast iron, and vapour generating boilers and superheated water boilers of heading 8402), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84039010"
+   ],
+   "shown": "8403 90 10",
+   "ex": false,
+   "text": "Parts of central heating boilers of cast iron, n.e.s.",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84039090"
+   ],
+   "shown": "ex 8403 90 90",
+   "ex": true,
+   "text": "Parts of central heating boilers, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84061000"
+   ],
+   "shown": "8406 10 00",
+   "ex": false,
+   "text": "Steam and other vapour turbines for marine propulsion",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84068100"
+   ],
+   "shown": "8406 81 00",
+   "ex": false,
+   "text": "Steam and other vapour turbines, of an output > 40 MW (excl. those for marine propulsion)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84068200"
+   ],
+   "shown": "8406 82 00",
+   "ex": false,
+   "text": "Steam and other vapour turbines, of an output <= 40 MW (excl. those for marine propulsion)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84069010"
+   ],
+   "shown": "8406 90 10",
+   "ex": false,
+   "text": "Stator blades, rotors and their blades, of turbines",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84069090"
+   ],
+   "shown": "ex 8406 90 90",
+   "ex": true,
+   "text": "Parts of steam turbines and other vapour turbines, n.e.s. (excl. stator blades, rotors and their blades), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84073410"
+   ],
+   "shown": "8407 34 10",
+   "ex": false,
+   "text": "Spark ignition reciprocating piston engine of a cylinder capacity > 1.000 cm³, for the industrial assembly of : pedestrian-controlled tractors of subheading 8701.10, motor vehicles of heading 8703, motor vehicles of heading 8704 with engines of a cylinder capacity < 2.800 cm³ and motor vehicles of heading 8705",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84073491"
+   ],
+   "shown": "8407 34 91",
+   "ex": false,
+   "text": "Spark-ignition reciprocating piston engine, of a kind used for vehicles of chapter 87, new, of a cylinder capacity <= 1.500 cm³ but > 1.000 cm³ (excl. engines of subheading 8407.34.10)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84073499"
+   ],
+   "shown": "8407 34 99",
+   "ex": false,
+   "text": "Spark-ignition reciprocating piston engine, of a kind used for vehicles of chapter 87, new, of a cylinder capacity > 1.500 cm³ (excl. those used for the industrial assembly of pedestrian-controlled tractors of subheading 8701.10, motor vehicles of heading 8703, motor vehicles of heading 8704 with engines of a cylinder capacity < 2.800 cm³ and motor vehicles of heading 8705)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84082031"
+   ],
+   "shown": "8408 20 31",
+   "ex": false,
+   "text": "Compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" for wheeled agricultural or forestry tractors, of a power <= 50 kW",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84082035"
+   ],
+   "shown": "8408 20 35",
+   "ex": false,
+   "text": "Compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" for wheeled agricultural or forestry tractors, of a power > 50 kW but <= 100 kW",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84082037"
+   ],
+   "shown": "8408 20 37",
+   "ex": false,
+   "text": "Compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" for wheeled agricultural or forestry tractors, of a power > 100 kW",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84109010"
+   ],
+   "shown": "8410 90 10",
+   "ex": false,
+   "text": "Rotors of hydraulic turbines and water wheels",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84118100"
+   ],
+   "shown": "8411 81 00",
+   "ex": false,
+   "text": "Gas turbines of a power <= 5.000 kW (excl. turbojets and turbopropellers)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84118220"
+   ],
+   "shown": "8411 82 20",
+   "ex": false,
+   "text": "Gas turbines of a power > 5.000 kW but <= 20.000 kW (excl. turbojets and turbopropellers)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84118260"
+   ],
+   "shown": "8411 82 60",
+   "ex": false,
+   "text": "Gas turbines of a power > 20.000 kW but <= 50.000 kW (excl. turbojets and turbopropellers)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84118280"
+   ],
+   "shown": "8411 82 80",
+   "ex": false,
+   "text": "Gas turbines of a power > 50.000 kW (excl. turbojets and turbopropellers)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84137030"
+   ],
+   "shown": "8413 70 30",
+   "ex": false,
+   "text": "Glandless impeller pumps for heating systems and warm water supply",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84146000"
+   ],
+   "shown": "8414 60 00",
+   "ex": false,
+   "text": "Hoods incorporating a fan, whether or not fitted with filters, having a maximum horizontal side <= 120 cm",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84151010"
+   ],
+   "shown": "8415 10 10",
+   "ex": false,
+   "text": "Air conditioning machines designed to be fixed to a window, wall, ceiling or floor, self-contained",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84158100"
+   ],
+   "shown": "8415 81 00",
+   "ex": false,
+   "text": "Air conditioning machines incorporating a refrigerating unit and a valve for reversal of the cooling-heat cycle \"reversible heat pumps\" (excl. of a kind used for persons in motor vehicles and self-contained or \"split-system\" window or wall air conditioning machines)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84158300"
+   ],
+   "shown": "8415 83 00",
+   "ex": false,
+   "text": "Air conditioning machines comprising a motor-driven fan, not incorporating a refrigerating unit but incorporating elements for changing the temperature and humidity (excl. of a kind used for persons in motor vehicles, and self-contained or \"split-system\" window or wall air conditioning machines)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84159000"
+   ],
+   "shown": "ex 8415 90 00",
+   "ex": true,
+   "text": "Parts of air conditioning machines, comprising a motor-driven fan and elements for changing the temperature and humidity, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84178030"
+   ],
+   "shown": "8417 80 30",
+   "ex": false,
+   "text": "Ovens and furnaces for firing ceramic products",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84178050"
+   ],
+   "shown": "8417 80 50",
+   "ex": false,
+   "text": "Ovens and furnaces for firing cement, glass or chemical products",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84178070"
+   ],
+   "shown": "8417 80 70",
+   "ex": false,
+   "text": "Industrial or laboratory furnaces, incl. incinerators, non-electric (excl. for the roasting, melting or other heat treatment of ores, pyrites or metals, bakery ovens, ovens and furnaces for firing ceramic products, ovens and furnaces for firing cement, glass or chemical products, drying ovens and ovens for cracking operations)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84179000"
+   ],
+   "shown": "ex 8417 90 00",
+   "ex": true,
+   "text": "Parts of industrial or laboratory furnaces, non-electric, incl. incinerators, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84182110"
+   ],
+   "shown": "8418 21 10",
+   "ex": false,
+   "text": "Household refrigerators, compression-type, of a capacity > 340 l",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84182151"
+   ],
+   "shown": "8418 21 51",
+   "ex": false,
+   "text": "Household refrigerators, compression-type, table model",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84182159"
+   ],
+   "shown": "8418 21 59",
+   "ex": false,
+   "text": "Household refrigerators, compression-type, building-in type",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84182191"
+   ],
+   "shown": "8418 21 91",
+   "ex": false,
+   "text": "Household refrigerators compression-type, of a capacity <= 250 l (excl. table models and building-in types)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84182199"
+   ],
+   "shown": "8418 21 99",
+   "ex": false,
+   "text": "Household refrigerators, compression-type, of a capacity > 250 l but <= 340 l (excl. table models and building-in types)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84182900"
+   ],
+   "shown": "8418 29 00",
+   "ex": false,
+   "text": "Household refrigerators, absorption-type",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84183020"
+   ],
+   "shown": "8418 30 20",
+   "ex": false,
+   "text": "Freezers of the chest type, of a capacity <= 400 l",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84183080"
+   ],
+   "shown": "8418 30 80",
+   "ex": false,
+   "text": "Freezers of the chest type, of a capacity > 400 l but <= 800 l",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84184020"
+   ],
+   "shown": "8418 40 20",
+   "ex": false,
+   "text": "Freezers of the upright type, of a capacity <= 250 l",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84184080"
+   ],
+   "shown": "8418 40 80",
+   "ex": false,
+   "text": "Freezers of the upright type, of a capacity > 250 l but <= 900 l",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84185019"
+   ],
+   "shown": "8418 50 19",
+   "ex": false,
+   "text": "Refrigerated show-cases and counters, with a refrigerating unit or evaporator (excl. for frozen food storage)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84185090"
+   ],
+   "shown": "8418 50 90",
+   "ex": false,
+   "text": "Refrigerating furniture with a refrigerating unit or evaporator (excl. combined refrigerator-freezers with separate external doors or drawers or combinations thereof, household refrigerators, refrigerated show-cases and counters)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84186100"
+   ],
+   "shown": "8418 61 00",
+   "ex": false,
+   "text": "Heat pumps (excl. air conditioning machines of heading 8415)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84186900"
+   ],
+   "shown": "8418 69 00",
+   "ex": false,
+   "text": "Refrigerating or freezing equipment (excl. refrigerating and freezing furniture)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84189910"
+   ],
+   "shown": "8418 99 10",
+   "ex": false,
+   "text": "Evaporators and condensers for refrigerating equipment (excl. for household refrigerators)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84191100"
+   ],
+   "shown": "8419 11 00",
+   "ex": false,
+   "text": "Instantaneous gas water heaters (excl. boilers or water heaters for central heating)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84191200"
+   ],
+   "shown": "8419 12 00",
+   "ex": false,
+   "text": "Solar water heaters",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84191900"
+   ],
+   "shown": "8419 19 00",
+   "ex": false,
+   "text": "Instantaneous or storage water heaters, non-electric (excl. instantaneous gas water heaters, solar water heaters and boilers or water heaters for central heating)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84195020"
+   ],
+   "shown": "ex 8419 50 20",
+   "ex": true,
+   "text": "Heat exchange units made of fluoropolymers and with inlet and outlet tube bores with inside diameters measuring <=3 cm, containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84195080"
+   ],
+   "shown": "8419 50 80",
+   "ex": false,
+   "text": "Heat-exchange units (excl. those used with boilers and those made of fluoropolymers with inlet and outlet tube bores with inside diameters measuring <=3 cm)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84198180"
+   ],
+   "shown": "8419 81 80",
+   "ex": false,
+   "text": "Machinery, plant and equipment for cooking or heating food (excl. percolators and other appliances for making hot drinks and domestic appliances)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84213925"
+   ],
+   "shown": "8421 39 25",
+   "ex": false,
+   "text": "Machinery and apparatus for filtering or purifying air (excl. intake air filters for internal combustion engines, and those with stainless steel housing and with inlet and outlet tube bores with inside diameters <= 1,3 cm)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84213935"
+   ],
+   "shown": "8421 39 35",
+   "ex": false,
+   "text": "Machinery and apparatus for filtering or purifying gases other than air by a catalytic process (excl. those with stainless steel housing and with inlet and outlet tube bores with inside diameters <= 1,3 cm, and catalytic converters for exhaust gases from internal combustion engines)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84219910"
+   ],
+   "shown": "ex 8421 99 10",
+   "ex": true,
+   "text": "Parts of machinery and apparatus of subheadings 84212920 or 84213915, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84219990"
+   ],
+   "shown": "ex 8421 99 90",
+   "ex": true,
+   "text": "Parts of machinery and apparatus for filtering or purifying liquids or gases, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84221100"
+   ],
+   "shown": "8422 11 00",
+   "ex": false,
+   "text": "Dishwashing machines of the household type",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84241000"
+   ],
+   "shown": "8424 10 00",
+   "ex": false,
+   "text": "Fire extinguishers, whether or not charged",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84244100"
+   ],
+   "shown": "8424 41 00",
+   "ex": false,
+   "text": "Agricultural or horticultural sprayers, portable",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84248290"
+   ],
+   "shown": "8424 82 90",
+   "ex": false,
+   "text": "Agricultural or horticultural mechanical appliances, whether or not hand-operated, for projecting or dispersing liquids or powders (excl. sprayers and watering appliances)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84261100"
+   ],
+   "shown": "8426 11 00",
+   "ex": false,
+   "text": "Overhead travelling cranes on fixed support",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84262000"
+   ],
+   "shown": "8426 20 00",
+   "ex": false,
+   "text": "Tower cranes",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84263000"
+   ],
+   "shown": "8426 30 00",
+   "ex": false,
+   "text": "Portal or pedestal jib cranes",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84264100"
+   ],
+   "shown": "8426 41 00",
+   "ex": false,
+   "text": "Mobile cranes and works trucks fitted with a crane, self-propelled, on tyres (excl. wheel-mounted cranes, mobile lifting frames on tyres and straddle carriers)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84264900"
+   ],
+   "shown": "8426 49 00",
+   "ex": false,
+   "text": "Mobile cranes and works trucks fitted with a crane, self-propelled (excl. those on tyres and straddle carriers)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84269110"
+   ],
+   "shown": "8426 91 10",
+   "ex": false,
+   "text": "Hydraulic cranes designed for the loading and unloading of the vehicle",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84269190"
+   ],
+   "shown": "8426 91 90",
+   "ex": false,
+   "text": "Cranes designed for mounting on road vehicles (excl. hydraulic cranes designed for the loading and unloading of vehicles)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84271010"
+   ],
+   "shown": "8427 10 10",
+   "ex": false,
+   "text": "Self-propelled works trucks powered by an electric motor, with a lifting height >= 1 m",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84271090"
+   ],
+   "shown": "8427 10 90",
+   "ex": false,
+   "text": "Self-propelled works trucks powered by an electric motor, with a lifting height < 1 m",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84272011"
+   ],
+   "shown": "8427 20 11",
+   "ex": false,
+   "text": "Rough terrain fork-lift and other stacking trucks, self-propelled, with a lifting height >= 1 m",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84272019"
+   ],
+   "shown": "8427 20 19",
+   "ex": false,
+   "text": "Works trucks, self-propelled, with a lifting height >= 1 m, non- powered with an electric motor (excl. rough terrain fork-lift trucks and other stacking trucks)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84272090"
+   ],
+   "shown": "8427 20 90",
+   "ex": false,
+   "text": "Works trucks, self-propelled, with a lifting height < 1 m, non-powered with an electric motor",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84281020"
+   ],
+   "shown": "8428 10 20",
+   "ex": false,
+   "text": "Lifts and skip hoists, electrically operated",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84281080"
+   ],
+   "shown": "8428 10 80",
+   "ex": false,
+   "text": "Lifts and skip hoists, non-electrically operated",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84283200"
+   ],
+   "shown": "8428 32 00",
+   "ex": false,
+   "text": "Continuous-action elevators and conveyors for goods or materials, bucket type (excl. for underground use)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84283920"
+   ],
+   "shown": "8428 39 20",
+   "ex": false,
+   "text": "Roller conveyors",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84314100"
+   ],
+   "shown": "8431 41 00",
+   "ex": false,
+   "text": "Buckets, shovels, grabs and grips for machinery of heading 8426, 8429 and 8430",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84314300"
+   ],
+   "shown": "ex 8431 43 00",
+   "ex": true,
+   "text": "Parts for boring or sinking machinery of subheading 8430.41 or 8430.49, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84502000"
+   ],
+   "shown": "8450 20 00",
+   "ex": false,
+   "text": "Laundry-type washing machines, of a dry linen capacity > 10 kg",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84509000"
+   ],
+   "shown": "ex 8450 90 00",
+   "ex": true,
+   "text": "Parts of household or laundry-type washing machines, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84512900"
+   ],
+   "shown": "8451 29 00",
+   "ex": false,
+   "text": "Drying machines for textile yarns, fabrics or made-up textile articles (excl. machines of a dry linen capacity <= 10 kg and centrifugal driers)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84549000"
+   ],
+   "shown": "ex 8454 90 00",
+   "ex": true,
+   "text": "Parts of converters, ladles, ingot moulds and casting machines of a kind used in metallurgy or in metal foundries, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84749010"
+   ],
+   "shown": "8474 90 10",
+   "ex": false,
+   "text": "Parts of machinery of heading 8474, of cast iron or cast steel",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84749090"
+   ],
+   "shown": "ex 8474 90 90",
+   "ex": true,
+   "text": "Parts of machinery of heading 8474 (excl. of cast iron or cast steel), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84799015"
+   ],
+   "shown": "ex 8479 90 15",
+   "ex": true,
+   "text": "Parts of automated electronic component placement machines of a kind used solely or principally for the manufacture of printed circuit assemblies, containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84799020"
+   ],
+   "shown": "8479 90 20",
+   "ex": false,
+   "text": "Parts of machines and mechanical appliances having individual functions, of cast iron or cast steel, n.e.s.",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84799070"
+   ],
+   "shown": "ex 8479 90 70",
+   "ex": true,
+   "text": "Parts of machines and mechanical appliances having individual functions, n.e.s. (excl. of cast iron or cast steel)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84807100"
+   ],
+   "shown": "8480 71 00",
+   "ex": false,
+   "text": "Injection or compression-type moulds for rubber or plastics",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84831095"
+   ],
+   "shown": "8483 10 95",
+   "ex": false,
+   "text": "Main shafts or driving shafts, counter shafts, cam shafts, eccentric shafts and other transmission shafts (excl. cranks, crank shafts and articulated shafts)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84834090"
+   ],
+   "shown": "8483 40 90",
+   "ex": false,
+   "text": "Gears and gearing, for machinery (excl. ball or roller screws and gears and gearing in general, and toothed wheels, chain sprockets and other transmission elements presented separately)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84835020"
+   ],
+   "shown": "8483 50 20",
+   "ex": false,
+   "text": "Flywheels and pulleys, incl. pulley blocks, of cast iron or cast steel",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84835080"
+   ],
+   "shown": "8483 50 80",
+   "ex": false,
+   "text": "Flywheels and pulleys, incl. pulley blocks (excl. of cast iron or cast steel)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84879040"
+   ],
+   "shown": "8487 90 40",
+   "ex": false,
+   "text": "Parts of machinery of chapter 84, not intended for a specific purpose, of cast iron, n.e.s.",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84879051"
+   ],
+   "shown": "8487 90 51",
+   "ex": false,
+   "text": "Parts of machinery of chapter 84, not intended for a specific purpose, of cast steel, n.e.s.",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84879057"
+   ],
+   "shown": "8487 90 57",
+   "ex": false,
+   "text": "Parts of machinery of chapter 84, not intended for a specific purpose, of open-die forged or closed-die forged iron or steel, n.e.s.",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84879059"
+   ],
+   "shown": "8487 90 59",
+   "ex": false,
+   "text": "Parts of machinery of chapter 84, not intended for a specific purpose, of iron or steel, n.e.s. (other than cast, open-die or closed-die forged)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "84879090"
+   ],
+   "shown": "ex 8487 90 90",
+   "ex": true,
+   "text": "Machinery parts of chapter 84, not intended for a specific purpose, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85011010"
+   ],
+   "shown": "8501 10 10",
+   "ex": false,
+   "text": "Synchronous motors of an output <= 18 W",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85011091"
+   ],
+   "shown": "8501 10 91",
+   "ex": false,
+   "text": "Universal AC-DC motors of an output <= 37,5 W",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85011093"
+   ],
+   "shown": "8501 10 93",
+   "ex": false,
+   "text": "AC motors of an output <= 37,5 W (excl. synchronous motors of an output <= 18 W)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85011099"
+   ],
+   "shown": "8501 10 99",
+   "ex": false,
+   "text": "DC motors of an output <= 37,5 W",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85012000"
+   ],
+   "shown": "8501 20 00",
+   "ex": false,
+   "text": "Universal AC-DC motors of an output > 37,5 W",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85013100"
+   ],
+   "shown": "8501 31 00",
+   "ex": false,
+   "text": "DC motors of an output > 37,5 W but <= 750 W and DC generators of an output <= 750 W (excl. photovoltaic generators)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85013310"
+   ],
+   "shown": "8501 33 10",
+   "ex": false,
+   "text": "Hydrogen fuel cell DC generators of an output > 75 kW but <= 375 kW",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85013390"
+   ],
+   "shown": "8501 33 90",
+   "ex": false,
+   "text": "DC motors and DC generators of an output > 75 kW but <= 375 kW (excl. photovoltaic and hydrogen fuel cell generators)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85013400"
+   ],
+   "shown": "8501 34 00",
+   "ex": false,
+   "text": "DC motors and DC generators of an output > 375 kW (excl. photovoltaic generators)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85014020"
+   ],
+   "shown": "8501 40 20",
+   "ex": false,
+   "text": "AC motors, single phase, of an output of > 37,5 W but <= 750 W",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85014080"
+   ],
+   "shown": "8501 40 80",
+   "ex": false,
+   "text": "AC motors, single phase, of an output of > 750 W",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85015100"
+   ],
+   "shown": "8501 51 00",
+   "ex": false,
+   "text": "AC motors, multi-phase, of an output > 37,5 W but <= 750 W",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85015220"
+   ],
+   "shown": "8501 52 20",
+   "ex": false,
+   "text": "AC motors, multi-phase, of an output > 750 W but <= 7,5 kW",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85015230"
+   ],
+   "shown": "8501 52 30",
+   "ex": false,
+   "text": "AC motors, multi-phase, of an output > 7,5 kW but <= 37 kW",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85015290"
+   ],
+   "shown": "8501 52 90",
+   "ex": false,
+   "text": "AC motors, multi-phase, of an output > 37 kW but <= 75 kW",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85015350"
+   ],
+   "shown": "8501 53 50",
+   "ex": false,
+   "text": "AC traction motors, multi-phase, of an output > 75 kW",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85015394"
+   ],
+   "shown": "8501 53 94",
+   "ex": false,
+   "text": "AC motors, multi-phase, of an output of > 375 kW but <= 750 kW (excl. traction motors)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85015399"
+   ],
+   "shown": "8501 53 99",
+   "ex": false,
+   "text": "AC motors, multi-phase, of an output > 750 kW (excl. traction motors)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85016120"
+   ],
+   "shown": "8501 61 20",
+   "ex": false,
+   "text": "AC generators \"alternators\", of an output <= 7,5 kVA (excl. photovoltaic generators)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85016180"
+   ],
+   "shown": "8501 61 80",
+   "ex": false,
+   "text": "AC generators \"alternators\", of an output > 7,5 kVA but <= 75 kVA (excl. photovoltaic generators)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85016200"
+   ],
+   "shown": "8501 62 00",
+   "ex": false,
+   "text": "AC generators \"alternators\", of an output > 75 kVA but <= 375 kVA (excl. photovoltaic generators)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85016300"
+   ],
+   "shown": "8501 63 00",
+   "ex": false,
+   "text": "AC generators \"alternators\", of an output > 375 kVA but <= 750 kVA (excl. photovoltaic generators)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85016400"
+   ],
+   "shown": "8501 64 00",
+   "ex": false,
+   "text": "AC generators \"alternators\", of an output > 750 kVA (excl. photovoltaic generators)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85017100"
+   ],
+   "shown": "8501 71 00",
+   "ex": false,
+   "text": "Photovoltaic DC generators, of an output <= 50 W",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85017200"
+   ],
+   "shown": "8501 72 00",
+   "ex": false,
+   "text": "Photovoltaic DC generators, of an output > 50 W",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85018000"
+   ],
+   "shown": "8501 80 00",
+   "ex": false,
+   "text": "Photovoltaic AC generators",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85023100"
+   ],
+   "shown": "8502 31 00",
+   "ex": false,
+   "text": "Generating sets, wind-powered",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85030010"
+   ],
+   "shown": "8503 00 10",
+   "ex": false,
+   "text": "Non-magnetic retaining rings for electric motors and electric generating sets",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85030020"
+   ],
+   "shown": "8503 00 20",
+   "ex": false,
+   "text": "Steel laminations and stator and rotor cores, whether or not stacked, for electric motors and electric generating sets",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85030091"
+   ],
+   "shown": "8503 00 91",
+   "ex": false,
+   "text": "Parts suitable for use solely or principally with electric motors and generators, electric generating sets and rotary converters, n.e.s., of cast iron or cast steel",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85030098"
+   ],
+   "shown": "ex 8503 00 98",
+   "ex": true,
+   "text": "Parts suitable for use solely or principally with electric motors and generators, electric generating sets and rotary converters, n.e.s. (excl. non-magnetic retaining rings, steel laminations and stator and rotor cores and of cast iron or cast steel), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85041020"
+   ],
+   "shown": "8504 10 20",
+   "ex": false,
+   "text": "Inductors, whether or not connected with a capacitor",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85042100"
+   ],
+   "shown": "8504 21 00",
+   "ex": false,
+   "text": "Liquid dielectric transformers, having a power handling capacity <= 650 kVA",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85042210"
+   ],
+   "shown": "8504 22 10",
+   "ex": false,
+   "text": "Liquid dielectric transformers, having a power handling capacity > 650 kVA but <= 1.600 kVA",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85042290"
+   ],
+   "shown": "8504 22 90",
+   "ex": false,
+   "text": "Liquid dielectric transformers, having a power handling capacity > 1.600 kVA but <= 10.000 kVA",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85042300"
+   ],
+   "shown": "8504 23 00",
+   "ex": false,
+   "text": "Liquid dielectric transformers, having a power handling capacity > 10.000 kVA",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85043121"
+   ],
+   "shown": "8504 31 21",
+   "ex": false,
+   "text": "Measuring transformers for voltage measurement, having a power handling capacity <= 1 kVA",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85043129"
+   ],
+   "shown": "8504 31 29",
+   "ex": false,
+   "text": "Measuring transformers having a power handling capacity <= 1 kVA (other than for voltage measurement)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85043200"
+   ],
+   "shown": "8504 32 00",
+   "ex": false,
+   "text": "Transformers, having a power handling capacity > 1 kVA but <= 16 kVA (excl. liquid dielectric transformers)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85043400"
+   ],
+   "shown": "8504 34 00",
+   "ex": false,
+   "text": "Transformers having a power handling capacity > 500 kVA (excl. liquid dielectric transformers)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85044060"
+   ],
+   "shown": "8504 40 60",
+   "ex": false,
+   "text": "Accumulator chargers (excl. polycrystalline semiconductor rectifiers)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85044083"
+   ],
+   "shown": "8504 40 83",
+   "ex": false,
+   "text": "Rectifiers",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85044084"
+   ],
+   "shown": "8504 40 84",
+   "ex": false,
+   "text": "Inverters with maximum power point tracking functionality",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85044087"
+   ],
+   "shown": "8504 40 87",
+   "ex": false,
+   "text": "Inverters without maximum power point tracking functionality",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85044095"
+   ],
+   "shown": "8504 40 95",
+   "ex": false,
+   "text": "Static converters (excl. accumulator chargers, rectifiers, and inverters)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85049011"
+   ],
+   "shown": "8504 90 11",
+   "ex": false,
+   "text": "Ferrite cores for transformers and inductors",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85049013"
+   ],
+   "shown": "8504 90 13",
+   "ex": false,
+   "text": "Steel laminations and cores, whether or not stacked or wound, for transformers and inductors",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85049017"
+   ],
+   "shown": "ex 8504 90 17",
+   "ex": true,
+   "text": "Parts of transformers and inductors, n.e.s. (excl. ferrite cores and steel laminations and cores)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85049090"
+   ],
+   "shown": "ex 8504 90 90",
+   "ex": true,
+   "text": "Parts of static converters, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85081100"
+   ],
+   "shown": "8508 11 00",
+   "ex": false,
+   "text": "Vacuum cleaners, incl. dry cleaners and wet vacuum cleaners, with self-contained electric motor, power <= 1 500 W and having a dust bag or other receptacle capacity <= 20 l",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85161011"
+   ],
+   "shown": "8516 10 11",
+   "ex": false,
+   "text": "Electric instantaneous water heaters",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85161080"
+   ],
+   "shown": "8516 10 80",
+   "ex": false,
+   "text": "Electric water heaters and immersion heaters (excl. instantaneous water heaters)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85162910"
+   ],
+   "shown": "8516 29 10",
+   "ex": false,
+   "text": "Liquid filled electric radiators, for space-heating and soil-heating",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85162950"
+   ],
+   "shown": "8516 29 50",
+   "ex": false,
+   "text": "Electric convection heaters, for space-heating and soil-heating",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85166010"
+   ],
+   "shown": "8516 60 10",
+   "ex": false,
+   "text": "Electric cookers incorporating at least an oven and a hob, for domestic use",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85166050"
+   ],
+   "shown": "8516 60 50",
+   "ex": false,
+   "text": "Electric cooking plates, boiling rings and hobs, for domestic use",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "85166080"
+   ],
+   "shown": "8516 60 80",
+   "ex": false,
+   "text": "Electric ovens for building in, for domestic use",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "86071910"
+   ],
+   "shown": "ex 8607 19 10",
+   "ex": true,
+   "text": "Axles, wheels and wheel parts, of railway or tramway locomotives or rolling stock, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87081010"
+   ],
+   "shown": "ex 8708 10 10",
+   "ex": true,
+   "text": "Bumpers and parts thereof, for the industrial assembly of motor cars and other motor vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" of a cylinder capacity <= 2.500 cm³ or with spark-ignition internal piston engine of a cylinder capacity <= 2.800 cm³ and special purpose motor vehicles of heading 8705, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87081090"
+   ],
+   "shown": "ex 8708 10 90",
+   "ex": true,
+   "text": "Bumpers and parts thereof for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.10.10), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87082210"
+   ],
+   "shown": "ex 8708 22 10",
+   "ex": true,
+   "text": "Front windscreens \"windshields\", rear windows and other windows for motor vehicles of headings 8701 to 8705, for the industrial assembly of: Pedestrian-controlled tractors of subheading 870110;Vehicles of heading 8703; Vehicles of heading 8704 with either a compression-ignition internal combustion piston engine \"diesel or semi-diesel\" of a cylinder capacity <= 2500 cm3 or with a spark-ignition internal combustion piston engine of a cylinder capacity <= 2800 cm3; Vehicles of heading 8705, containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87082290"
+   ],
+   "shown": "ex 8708 22 90",
+   "ex": true,
+   "text": "Front windscreens \"windshields\", rear windows and other windows for motor vehicles of headings 8701 to 8705 (excl. for the industrial assembly of: Pedestrian-controlled tractors of subheading 870110;Vehicles of heading 8703; Vehicles of heading 8704 with either a compression-ignition internal combustion piston engine \"diesel or semi-diesel\" of a cylinder capacity <= 2500 cm3 or with a spark-ignition internal combustion piston engine of a cylinder capacity <= 2800 cm3; Vehicles of heading 8705), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87082910"
+   ],
+   "shown": "ex 8708 29 10",
+   "ex": true,
+   "text": "Parts and accessories for the industrial assembly of bodies of: pedestrian-controlled tractors, motor cars and vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" <= 2500 cm³ or spark-ignition internal piston engine <= 2800 cm³; special purpose motor vehicles of No 8705 (excl. bumpers, safety seat belts and front windscreens \"windshields\", rear windows and other windows), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87082990"
+   ],
+   "shown": "ex 8708 29 90",
+   "ex": true,
+   "text": "Parts and accessories for the industrial assembly of bodies of: tractors, motor vehicles for the transport of >= 10 persons, motor cars and vehicles principally designed for the transport of persons, motor vehicles for the transport of goods, special purpose motor vehicles (excl. bumpers and parts thereof, safety seat belts, front windscreens \"windshields\", rear windows and other windows and parts and accessories for the industrial assembly of motor vehicles of subheading 8708.29.10), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87083010"
+   ],
+   "shown": "ex 8708 30 10",
+   "ex": true,
+   "text": "Brakes and servo-brakes and their parts, for the industrial assembly of: pedestrian-controlled tractors, motor cars and vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" <= 2500 cm³ or with spark-ignition internal piston engine <= 2800 cm³, special purpose motor vehicles of heading 8705, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87083091"
+   ],
+   "shown": "ex 8708 30 91",
+   "ex": true,
+   "text": "Parts for disc brakes, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.30.10), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87083099"
+   ],
+   "shown": "ex 8708 30 99",
+   "ex": true,
+   "text": "Brakes and servo-brakes and their parts, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.30.10 and for disc brakes), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87085020"
+   ],
+   "shown": "ex 8708 50 20",
+   "ex": true,
+   "text": "Drive-axles with differential, whether or not provided with other transmission components, and non-driving axles, and parts thereof, for the industrial assembly of: pedestrian-controlled tractors, motor cars and vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" <= 2500 cm³ or with spark-ignition internal piston engine <= 2800 cm³, special purpose motor vehicles of heading 8705, n.e.s, containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87085035"
+   ],
+   "shown": "ex 8708 50 35",
+   "ex": true,
+   "text": "Drive-axles with differential, whether or not provided with other transmission components, and non-driving axles, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.50.20), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87085055"
+   ],
+   "shown": "8708 50 55",
+   "ex": false,
+   "text": "Parts for drive-axles with differential, whether or not provided with other transmission components, and for non-driving axles, of closed-die forged steel, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.50.20)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87085091"
+   ],
+   "shown": "ex 8708 50 91",
+   "ex": true,
+   "text": "Parts for non-driving axles, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.50.20 and of closed-die forged steel), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87085099"
+   ],
+   "shown": "ex 8708 50 99",
+   "ex": true,
+   "text": "Parts for drive-axles with differential, whether or not provided with other transmission components, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.50.20, for non-driving axles and of closed-die forged steel), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87089220"
+   ],
+   "shown": "ex 8708 92 20",
+   "ex": true,
+   "text": "Silencers \"mufflers\" and exhaust pipes, and parts thereof, for the industrial assembly of: pedestrian-controlled tractors, motor cars and vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" <= 2500 cm³ or with spark-ignition internal piston engine <= 2800 cm³, special purpose motor vehicles of heading 8705, n.e.s, containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87089235"
+   ],
+   "shown": "ex 8708 92 35",
+   "ex": true,
+   "text": "Silencers \"mufflers\" and exhaust pipes, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.92.20), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87089291"
+   ],
+   "shown": "8708 92 91",
+   "ex": false,
+   "text": "Parts for silencers \"mufflers\" and exhaust pipes, of closed-die forged steel, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.92.20)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87089299"
+   ],
+   "shown": "ex 8708 92 99",
+   "ex": true,
+   "text": "Parts for silencers \"mufflers\" and exhaust pipes, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.92.20 and of closed-die forged steel), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87089310"
+   ],
+   "shown": "ex 8708 93 10",
+   "ex": true,
+   "text": "Clutches and parts thereof, for the industrial assembly of: pedestrian-controlled tractors, motor cars and vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" <= 2500 cm³ or with spark-ignition internal piston engine <= 2800 cm³, special purpose motor vehicles of heading 8705, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87089390"
+   ],
+   "shown": "ex 8708 93 90",
+   "ex": true,
+   "text": "Clutches and parts thereof, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.93.10), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87089420"
+   ],
+   "shown": "ex 8708 94 20",
+   "ex": true,
+   "text": "Steering wheels, steering columns and steering boxes, and parts thereof, for the industrial assembly of: motor cars and vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" <= 2500 cm³ or with spark-ignition internal piston engine <= 2800 cm³, special purpose motor vehicles of heading 8705, n.e.s, containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87089435"
+   ],
+   "shown": "ex 8708 94 35",
+   "ex": true,
+   "text": "Steering wheels, columns and boxes, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.94.20), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87089491"
+   ],
+   "shown": "8708 94 91",
+   "ex": false,
+   "text": "Parts for steering wheels, steering columns and steering boxes, of closed-die forged steel, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.94.20)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87089499"
+   ],
+   "shown": "ex 8708 94 99",
+   "ex": true,
+   "text": "Parts for steering wheels, steering columns and steering boxes, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. those for the industrial assembly of certain motor vehicles of subheading 8708.94.20 and of closed-die forged steel), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87089910"
+   ],
+   "shown": "ex 8708 99 10",
+   "ex": true,
+   "text": "Parts and accessories for the industrial assembly of: pedestrian-controlled tractors, motor cars and vehicles principally designed for the transport of persons, vehicles for the transport of goods with compression-ignition internal combustion piston engine \"diesel or semi-diesel engine\" <= 2500 cm³ or with spark-ignition internal piston engine <= 2800 cm³, special purpose motor vehicles of heading 8705, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87089993"
+   ],
+   "shown": "8708 99 93",
+   "ex": false,
+   "text": "Parts and accessories of closed-die forged steel, for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s.",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87089997"
+   ],
+   "shown": "ex 8708 99 97",
+   "ex": true,
+   "text": "Parts and accessories for tractors, motor vehicles for the transport of ten or more persons, motor cars and other motor vehicles principally designed for the transport of persons, motor vehicles for the transport of goods and special purpose motor vehicles, n.e.s. (excl. of closed-die forged steel), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87161092"
+   ],
+   "shown": "8716 10 92",
+   "ex": false,
+   "text": "Trailers and semi-trailers of the caravan type, for housing or camping, of a weight <= 1600 kg",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87161098"
+   ],
+   "shown": "8716 10 98",
+   "ex": false,
+   "text": "Trailers and semi-trailers of the caravan type, for housing or camping, of a weight > 1600 kg",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87163100"
+   ],
+   "shown": "8716 31 00",
+   "ex": false,
+   "text": "Tanker trailers and tanker semi-trailers, not designed for running on rails",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87163910"
+   ],
+   "shown": "8716 39 10",
+   "ex": false,
+   "text": "Trailers and semi-trailers, not designed for running on rails, for the transport of highly radioactive materials [Euratom",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87163930"
+   ],
+   "shown": "8716 39 30",
+   "ex": false,
+   "text": "Semi-trailers for the transport of goods, new (excl. self-loading or self-unloading semi-trailers for agricultural purposes, tanker semi-trailers, and semi-trailers not designed for running on rails for the transport of highly radioactive materials [Euratom])",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87163950"
+   ],
+   "shown": "8716 39 50",
+   "ex": false,
+   "text": "Trailers for the transport of goods, new (excl. self-loading or self-unloading trailers for agricultural purposes, tanker trailers, and trailers designed for the transport of highly radioactive materials)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87164000"
+   ],
+   "shown": "8716 40 00",
+   "ex": false,
+   "text": "Trailers and semi-trailers, not designed for running on rails (excl. trailers and semi-trailers for the transport of goods and those of the caravan type for housing or camping)",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87169010"
+   ],
+   "shown": "ex 8716 90 10",
+   "ex": true,
+   "text": "Chassis of trailers, semi-trailers and other vehicles not mechanically propelled, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87169030"
+   ],
+   "shown": "ex 8716 90 30",
+   "ex": true,
+   "text": "Bodies of trailers, semi-trailers and other vehicles not mechanically propelled, n.e.s., containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "87169050"
+   ],
+   "shown": "8716 90 50",
+   "ex": false,
+   "text": "Axles of trailers, semi-trailers and other vehicles not mechanically propelled, n.e.s.",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "94012000"
+   ],
+   "shown": "9401 20 00",
+   "ex": false,
+   "text": "Seats for motor vehicles",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
+  },
+  {
+   "sector": "combined",
+   "codes": [
+    "94039910"
+   ],
+   "shown": "ex 9403 99 10",
+   "ex": true,
+   "text": "Parts of furniture, of metal, n.e.s. (excl. of seats or medical, surgical, dental or veterinary furniture), containing steel or aluminium",
+   "gases": [
+    "co2",
+    "pfc"
+   ],
+   "except": []
   }
- ]
+ ],
+ "dropped": [
+  {
+   "codes": [
+    "84119100"
+   ],
+   "shown": "8411 91 00",
+   "ex": false,
+   "text": "Parts of turbojets or turbopropellers, n.e.s.",
+   "from": [
+    "council"
+   ]
+  },
+  {
+   "codes": [
+    "84119900"
+   ],
+   "shown": "8411 99 00",
+   "ex": false,
+   "text": "Parts of gas turbines, n.e.s.",
+   "from": [
+    "council"
+   ]
+  },
+  {
+   "codes": [
+    "90183210"
+   ],
+   "shown": "9018 32 10",
+   "ex": false,
+   "text": "Tubular metal needles",
+   "from": [
+    "commission"
+   ]
+  },
+  {
+   "codes": [
+    "90189075"
+   ],
+   "shown": "ex 9018 90 75",
+   "ex": true,
+   "text": "Apparatus for nerve stimulation, containing steel or aluminium",
+   "from": [
+    "commission"
+   ]
+  },
+  {
+   "codes": [
+    "90189084"
+   ],
+   "shown": "ex 9018 90 84",
+   "ex": true,
+   "text": "Other instruments and appliances , containing steel or aluminium",
+   "from": [
+    "commission"
+   ]
+  }
+ ],
+ "proposedCounts": {
+  "all": 351,
+  "short": 32,
+  "sectors": {
+   "steel": 41,
+   "aluminium": 4,
+   "combined": 306
+  },
+  "chapters": {
+   "73": 31,
+   "74": 1,
+   "76": 3,
+   "82": 5,
+   "83": 11,
+   "84": 160,
+   "85": 73,
+   "86": 1,
+   "87": 55,
+   "90": 1,
+   "94": 10
+  }
+ }
 }

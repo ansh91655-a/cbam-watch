@@ -17,6 +17,7 @@ import { groupTabs } from "../ui/tabs.js";
 import { wireCopy } from "./law/copy.js";
 import { linkedBlock } from "./law/linked.js";
 import { section } from "./law/section.js";
+import { fixedBy, stateLine } from "./law/state.js";
 import { contents, follow } from "./law/toc.js";
 import { about, note, wordsOf } from "./law/words.js";
 
@@ -80,7 +81,7 @@ export async function render(main, arg) {
   const changedParts = (act.changes && act.changes.parts) || {};
   const body = h("div", { class: "law-body", "data-mode": mode }, act.parts.map((part) => section(part, {
     here: part.id === target, needles: target ? recent.needles : [], piece: words.piece, paged: pdfs[act.id] ? act.id : "", source: act.url, folder: `data/laws/pictures/${act.id}`,
-    linked: linkedTo(refs, act.id, part.id), changed: changedParts[part.id] ? { href: `#changes-${act.id}.${part.id}`, rows: changedParts[part.id] } : null, links: amended(part, acts),
+    linked: linkedTo(refs, act.id, part.id), changed: changedParts[part.id] ? { href: `#changes-${act.id}.${part.id}`, rows: changedParts[part.id] } : null, links: amended(part, acts), fixed: fixedBy(act.state, part.id),
   })));
   const said = h("p", { class: "sr", role: "status", "aria-live": "polite" });  // 복사했는지를 화면 낭독기에 알린다
   wireCopy(body, act, said);
@@ -93,6 +94,7 @@ export async function render(main, arg) {
     ]),
     h("div", { class: "law-note" }, [
       act.remark ? h("p", { class: "law-remark", text: act.remark }) : null,
+      stateLine(act.state, acts),
       h("p", { text: note(act, state) }),
       h("p", { class: "law-note-links" }, [
         pdfs[act.id] ? h("a", { href: `#pdf-${act.id}`, text: "PDF로 나란히 보기" }) : null,

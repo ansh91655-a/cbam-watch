@@ -3,7 +3,7 @@
  "common": ["32023R0956", "32025R2547", "32025R2621", "32025R2620", "guide-2", "guide-3", "guide-4", "info-scope", "info-values", "info-certificates"],
  "sectors": [
   {"key": "steel", "name": "철강", "cn": ["steel"], "calc": "steel", "docs": ["guide-5d", "fact-steel", "imp-steel"], "words": ["철강"], "proposed": ["steel", "combined"], "except": []},
-  {"key": "aluminium", "name": "알루미늄", "cn": ["aluminium"], "calc": "aluminium", "docs": ["guide-5e", "fact-aluminium", "imp-aluminium"], "words": ["알루미늄"], "proposed": ["combined"], "except": []},
+  {"key": "aluminium", "name": "알루미늄", "cn": ["aluminium"], "calc": "aluminium", "docs": ["guide-5e", "fact-aluminium", "imp-aluminium"], "words": ["알루미늄"], "proposed": ["aluminium", "combined"], "except": []},
   {"key": "cement", "name": "시멘트", "cn": ["cement"], "calc": "cement", "docs": ["guide-5a", "fact-cement", "imp-cement"], "words": ["시멘트", "클링커"], "proposed": [], "except": []},
   {"key": "fertilisers", "name": "비료", "cn": ["fertilisers"], "calc": "fertilisers", "docs": ["guide-5c", "fact-fertilisers", "imp-fertilisers"], "words": ["비료"], "proposed": [], "except": []},
   {"key": "hydrogen", "name": "수소", "cn": ["chemicals"], "calc": "hydrogen", "docs": ["guide-5b", "fact-hydrogen", "imp-hydrogen"], "words": ["수소"], "proposed": [], "except": ["탄화수소", "수소불화탄소", "염화수소", "과산화수소", "황화수소", "수소이온"]},

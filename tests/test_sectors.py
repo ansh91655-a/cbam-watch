@@ -33,6 +33,7 @@ CN = {"asOf": "2026-11-11", "law": {"name": "규정 (EU) 2023/956 부속서 I·I
       "proposed": [{"sector": "steel", "codes": ["7315"]}, {"sector": "steel", "codes": ["7316"]}, {"sector": "combined", "codes": ["8544"]}]}
 CALC = {"markups": [{"sectors": ["cement", "steel"], "values": {"2026": 10, "2027": 20, "2028": 30}}],
         "goods": [["25231000", "Cement clinkers", "cement", [], [], []], ["26011200", "Agglomerated iron ores", "steel", [], [], []], ["72081000", "Flat-rolled", "steel", [], [], []]]}
+RULES = {"regulations": [{"id": "cbam-downstream", "stage": "잠정 합의"}]}   # 개정안의 단계는 규제 자료의 것을 그대로 적는다
 PDFS = {"docs": {"guide-5d": {"pages": 65}}}
 ITEMS = [
     {"id": "a", "published": "2026-10-01", "title": "철강 세이프가드 개편", "summary": "", "topics": []},
@@ -47,7 +48,7 @@ ITEMS = [
 def site(folder):
     root = pathlib.Path(folder)
     (root / "laws").mkdir()
-    for name, body in (("laws/index.json", INDEX), ("laws/pdf.json", PDFS), ("cn.json", CN), ("calc.json", CALC)):
+    for name, body in (("laws/index.json", INDEX), ("laws/pdf.json", PDFS), ("cn.json", CN), ("calc.json", CALC), ("regulations.json", RULES)):
         (root / name).write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
     return root
 
@@ -82,7 +83,7 @@ class BuildTest(unittest.TestCase):
         self.assertIsNone(self.power["calc"])     # 비용 추정에 싣지 않는 부문
 
     def test_proposed_goods_are_counted_until_the_proposal_becomes_law(self):
-        self.assertEqual(self.steel["proposed"], {"own": 2, "combined": 1, "name": "하류제품 확대 개정안의 부속서"})
+        self.assertEqual(self.steel["proposed"], {"own": 2, "combined": 1, "name": "하류제품 확대 개정안의 부속서", "stage": "잠정 합의"})
         self.assertIsNone(self.power["proposed"])
         (self.root / "cn.json").write_text(json.dumps({**CN, "proposalEnacted": True}, ensure_ascii=False), encoding="utf-8")
         self.assertIsNone(sectors.build(BOOK, self.root, ITEMS)["sectors"][0]["proposed"])
@@ -107,6 +108,10 @@ class ProblemsTest(unittest.TestCase):
 
     def test_a_good_book_has_no_problems(self):
         self.assertEqual(sectors.problems(BOOK, self.root), [])
+
+    def test_nothing_is_reported_once_the_proposal_is_law_and_its_list_is_empty(self):
+        (self.root / "cn.json").write_text(json.dumps({**CN, "proposalEnacted": True, "proposed": []}, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(sectors.problems(BOOK, self.root), [])   # 날마다의 수집이 이렇게 바꿔 놓아도 게시가 멈추지 않는다
 
     def test_names_that_point_nowhere_are_reported(self):
         broken = {"common": ["nothing"], "sectors": [

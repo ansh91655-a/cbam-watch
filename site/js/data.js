@@ -36,8 +36,8 @@ export const digests = () => load("digests", { digests: [] }).then((body) => bod
 export const regulations = () => load("regulations", { groups: [], regulations: [] });
 // 입법 절차: EU 기관의 역할, 법령의 종류, 절차마다의 단계와 근거 자료(tools/publish/procedures.py). 없으면 빈 것으로 본다(세부 절차만 보이지 않는다)
 export const procedures = () => load("procedures", {}).then((body) => ({ institutions: [], acts: [], codes: [], kinds: [], sources: {}, ...body }));
-// 품목 코드 조회에 쓰는 목록: 현행 부속서(current)와 확대 개정안의 부속서(proposed)
-export const cn = () => load("cn", { current: [], proposed: [], council: { added: [], removed: [] } });
+// 품목 코드 조회에 쓰는 목록: 현행 부속서(current)와 확대 개정안의 합의 문안이 더하는 품목(proposed)
+export const cn = () => load("cn", { current: [], proposed: [], dropped: [] });
 export const events = () => load("events", { events: [] }).then((body) => body.events || []);
 // 실무 달력: 법령에 날짜가 적힌 의무 일정
 export const duties = () => load("duties", { duties: [] }).then((body) => ({ duties: [], ...body }));

@@ -106,7 +106,7 @@ console.log(JSON.stringify({
     markups: [markupText({ 2026: 10, 2027: 20, 2028: 30 }), markupText({ 2026: 1 }), markupText(null)],
     next: upcoming([{ id: 'late', date: '2027-09-30', scheme: 'eu' }, { id: 'past', date: '2026-03-31', scheme: 'eu' }, { id: 'uk', date: '2027-01-01', scheme: 'uk' },
       { id: 'soon', date: '2026-11-15', scheme: 'eu' }, { id: 'today', date: '2026-11-13', scheme: 'eu' }, { id: 'far', date: '2028-01-01', scheme: 'eu' }], '2026-11-13', 3, 'eu').map((duty) => duty.id),
-    proposed: [proposedText('철강', { own: 22, combined: 107 }), proposedText('알루미늄', { own: 0, combined: 107 }), proposedText('시멘트', null), proposedText('시멘트', { own: 0, combined: 0 })],
+    proposed: [proposedText('철강', { own: 22, combined: 107, stage: '잠정 합의' }), proposedText('알루미늄', { own: 0, combined: 107 }), proposedText('시멘트', null), proposedText('시멘트', { own: 0, combined: 0 })],
   },
   refs: {
     hrefs: [lawHref({ act: '32023R0956', part: 'art-6' }), lawHref({ act: '32025R2621', part: '' }), dutyHref({ id: 'eu-first-declaration', date: '2027-09-30' }), termHref({ en: 'CBAM declaration', ko: 'CBAM 신고서' })],
@@ -271,10 +271,10 @@ class SiteModulesTest(unittest.TestCase):
     def test_sector_facts_are_worded_from_the_data(self):
         sector = self.seen["sector"]
         self.assertEqual(sector["gases"], ["이산화탄소, 과불화탄소", "이산화탄소, xx", ""])
-        self.assertEqual(sector["scope"], ["직접배출만 14개, 직접배출과 간접배출 1개", "직접배출만(부속서 II)", "직접배출과 간접배출", "", "직접배출만", "직접배출과 간접배출"])
+        self.assertEqual(sector["scope"], ["직접배출만 14개, 직접배출과 간접배출 1개", "직접배출만(부속서\u00a0II)", "직접배출과 간접배출", "", "직접배출만", "직접배출과 간접배출"])
         self.assertEqual(sector["markups"], ["2026년 10%, 2027년 20%, 2028년부터 30%", "2026년부터 1%", ""])   # 마지막 값은 그 뒤의 해에도 쓴다
         self.assertEqual(sector["next"], ["today", "soon", "late"])                                          # 오늘부터, 그 제도의 것만, 날짜 차례로
-        self.assertTrue(sector["proposed"][0].startswith("철강 품목 22개와 복합 금속 제품 107개를 추가하는 개정안이 심의 중입니다."))
+        self.assertTrue(sector["proposed"][0].startswith("철강 품목 22개와 복합 금속 제품 107개를 추가하는 하류제품 확대 개정안이 있습니다(잠정 합의)."))
         self.assertTrue(sector["proposed"][1].startswith("복합 금속 제품 107개를 추가하는"))
         self.assertEqual(sector["proposed"][2:], ["", ""])
 

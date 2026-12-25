@@ -43,3 +43,12 @@ export function verdict(text, entries) {
   if (inside.length) return { state: "excluded", query, rows: inside };
   return { state: "out", query, rows: [] };
 }
+
+// 앞으로의 목록(개정안)으로 낸 판정. 지금의 8자리 코드(8501 33 00)를 그 목록이 더 나눈 코드(8501 33 10, 8501 33 90)로만 적고 있으면
+// 앞 6자리로 다시 견주고 split에 나눈 코드들을 적는다. 나눈 코드가 그 품목의 전부인지는 코드만으로 알 수 없다.
+export function laterVerdict(text, entries) {
+  const found = verdict(text, entries);
+  if (found.state !== "out" || found.query.length < 8 || found.query.slice(6, 8) !== "00") return found;
+  const wider = verdict(found.query.slice(0, 6), entries);
+  return wider.state === "mixed" ? { ...wider, query: found.query, split: wider.rows.map((row) => row.entry.shown) } : found;
+}

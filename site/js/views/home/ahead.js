@@ -24,6 +24,6 @@ export function ahead(events) {
       h("h2", {}, [icon("calendar", 16), h("span", { text: "앞으로 12개월 일정" })]),
       h("a", { href: `#calendar-${now.slice(0, 4)}`, text: "일정 모두 보기" }),
     ]),
-    timeLine(shown, span, now, open, { plain: "입법", most: LABELS }),
+    timeLine(shown, span, now, open, { plain: "입법, 예정", most: LABELS }),
   ]);
 }

@@ -1,0 +1,98 @@
+"""규정 원문이 지금 적용되는 글인지 알리는 말(tools.laws.currency)과, 하위 법령의 통합본을 찾는 일(tools.archive.consolidated)."""
+import json
+import subprocess
+import unittest
+
+from tools.archive import consolidated
+from tools.laws import currency
+from tools.run import laws_health
+
+RELATED = [
+    {"celex": "32025R0486", "title": "Commission Implementing Regulation (EU) 2025/486 of 17 March 2025 laying down rules"},
+    {"celex": "02025R0486-20251225", "title": "Consolidated text"},
+    {"celex": "32025R2621", "title": "Commission Implementing Regulation (EU) 2025/2621 on default values"},
+]
+
+
+class ConsolidatedTest(unittest.TestCase):
+    def test_the_newest_consolidated_text_is_the_one_to_read(self):
+        rows = RELATED + [{"celex": "02025R0486-20270101"}, {"celex": "02024R3210-20260101"}]
+        self.assertEqual(consolidated.code_of("32025R0486", RELATED), "02025R0486-20251225")
+        self.assertEqual(consolidated.code_of("32025R0486", rows), "02025R0486-20270101")
+        self.assertEqual(consolidated.code_of("32025R2621", rows), "32025R2621")   # 통합본이 없으면 관보에 실린 글
+
+    def test_an_act_that_is_still_shown_in_an_older_text_is_reported(self):
+        stored = [{"celex": "32025R0486", "code": "32025R0486"}, {"celex": "32025R2621", "code": "32025R2621"}]
+        self.assertEqual(consolidated.behind(stored, RELATED), [("32025R0486", "32025R0486", "02025R0486-20251225")])
+        self.assertEqual(consolidated.behind([{"celex": "32025R0486", "code": "02025R0486-20251225"}], RELATED), [])
+        found = laws_health._consolidated_problems(stored, RELATED)
+        self.assertEqual(len(found), 1)
+        self.assertIn("02025R0486-20251225", found[0])
+
+    def test_the_day_is_read_from_the_head_of_the_published_text(self):
+        self.assertEqual(consolidated.published_on(["Official Journal", "18.3.2025", "L series"]), "2025-03-18")
+        self.assertEqual(consolidated.published_on(["02025R0486 — EN — 25.12.2025"]), "")
+
+
+class CurrencyTest(unittest.TestCase):
+    ENTRIES = [
+        {"celex": "32025R2549", "date": "2025-12-10", "title": "Commission Implementing Regulation (EU) 2025/2549 of 10 December 2025 amending Implementing\u00a0Regulation (EU)\u00a02025/486 as regards the status"},
+        {"celex": "32026R1740", "date": "2026-07-20", "title": "Commission Implementing Regulation (EU) 2026/1740 of 20 July 2026 correcting Implementing Regulation (EU) 2025/2621 as regards Annexes I and IV thereto"},
+        {"celex": "32025R2621", "date": "2025-12-16", "title": "Commission Implementing Regulation (EU) 2025/2621 as regards default values"},
+        {"celex": "02025R0486-20251225", "date": "2025-12-25", "title": ""},
+    ]
+
+    def states(self):
+        rows = currency.changes(self.ENTRIES)
+        self.assertEqual([(row["target"], row["by"], row["verb"], row["annexes"]) for row in rows], [("2025/486", "2025/2549", "개정", []), ("2025/2621", "2026/1740", "정정", ["I", "IV"])])
+        acts = {"base": {"celex": "32025R0486", "consolidated": "2025-12-25"}, "values": {"celex": "32025R2621"}, "fix": {"celex": "32026R1740"}, "plain": {"celex": "32025R2620"}}
+        homes = {"2025/2621": {"id": "values", "name": "기본값 이행규정", "holds": frozenset()}}
+        holds = {"base": frozenset(["2025/2549"])}
+        return {name: currency.state(act, rows, holds.get(name, frozenset()), "2026-12-24", homes) for name, act in acts.items()}
+
+    def test_each_act_says_whether_its_text_is_current(self):
+        found = self.states()
+        self.assertEqual({name: row["key"] for name, row in found.items()}, {"base": "consolidated", "values": "behind", "fix": "changer", "plain": "asis"})
+        # 정정이 본문에 반영되지 않은 법령은, 어느 법령이 어느 부속서를 고쳤는지 알린다
+        fix = {"by": "이행규정 (EU) 2026/1740", "verb": "정정", "celex": "32026R1740"}
+        self.assertEqual(found["values"]["parts"], {"annex-i": fix, "annex-iv": fix})
+        self.assertIn("부속서 I과 IV가 이행규정 (EU) 2026/1740(2026년 7월 20일)으로 정정되었으나, 아래 본문에는", found["values"]["text"])
+        self.assertIn("2026년 7월 20일", found["values"]["text"])
+        self.assertIn("2026년 12월 24일 기준", found["plain"]["text"])
+
+    def test_each_change_that_is_not_in_the_text_gets_its_own_clause(self):
+        later = {"celex": "32027R0100", "date": "2027-01-10", "title": "Commission Implementing Regulation (EU) 2027/100 of 10 January 2027 amending Implementing Regulation (EU) 2025/2621 as regards Annex II thereto"}
+        found = currency.state({"celex": "32025R2621"}, currency.changes(self.ENTRIES + [later]))
+        self.assertIn("부속서 I과 IV가 이행규정 (EU) 2026/1740(2026년 7월 20일)으로 정정되었고, 부속서 II가 이행규정 (EU) 2027/100(2027년 1월 10일)으로 개정되었으나", found["text"])
+        self.assertEqual((found["parts"]["annex-i"]["celex"], found["parts"]["annex-ii"]["celex"], found["parts"]["annex-ii"]["verb"]), ("32026R1740", "32027R0100", "개정"))
+        # 통합본을 싣고 있으면 어느 날의 통합본인지 적는다
+        newer = {"celex": "32027R0500", "date": "2027-03-01", "title": "Commission Implementing Regulation (EU) 2027/500 amending Implementing Regulation (EU) 2025/486"}
+        found = currency.state({"celex": "32025R0486", "consolidated": "2025-12-25"}, currency.changes(self.ENTRIES + [newer]), frozenset(["2025/2549"]))
+        self.assertEqual(found["key"], "behind")
+        self.assertIn("이 법령이 이행규정 (EU) 2027/500(2027년 3월 1일)으로 개정되었으나, 아래에 실은 2025년 12월 25일 기준 통합본에는", found["text"])
+
+    def test_a_correction_missing_from_the_body_of_the_consolidated_text_is_told(self):
+        found = self.states()["base"]
+        self.assertIn("제22조(3)", found["text"])      # 통합본의 머리에는 적혀 있으나 본문에는 없는 정정(GAPS)
+
+    def test_corrigenda_after_the_consolidated_text_are_named_with_the_act_they_correct(self):
+        entries = self.ENTRIES + [{"celex": "32025R2549R(01)", "date": "2026-03-02", "title": ""}, {"celex": "32025R0486R(02)", "date": "2026-05-04", "title": ""},
+                                  {"celex": "32025R0486R(01)", "date": "2025-04-01", "title": ""}, {"celex": "32025R2621R(01)", "date": "2026-06-01", "title": ""}]
+        found = currency.state({"celex": "32025R0486", "consolidated": "2025-12-25"}, currency.changes(entries), frozenset(["2025/2549"]), entries=entries)
+        self.assertIn("통합본의 기준일 뒤에 이 법령의 정오표(2026년 5월 4일), 이행규정 (EU) 2025/2549의 정오표(2026년 3월 2일)가 관보에 게재되었습니다.", found["text"])
+        self.assertNotIn("2025년 4월 1일", found["text"])
+
+    def test_the_screen_links_each_annex_to_the_act_that_changed_it(self):
+        state = {"key": "behind", "acts": ["32026R1740", "32027R0100"], "parts": {"annex-i": {"by": "가", "verb": "정정", "celex": "32026R1740"}, "annex-ii": {"by": "나", "verb": "개정", "celex": ""}}}
+        script = "import('./site/js/views/law/state.js').then((m) => { const s = JSON.parse(process.argv[1]); console.log(JSON.stringify(['annex-i', 'annex-ii', 'art-1'].map((part) => m.fixedBy(s, part)))); });"
+        done = subprocess.run(["node", "-e", script, json.dumps(state)], capture_output=True, text=True, check=True)
+        one, two, none = json.loads(done.stdout)
+        self.assertEqual((one["href"], one["verb"], two["href"], none), ("#law-32026R1740.annex-i", "정정", "#laws", None))
+
+    def test_an_act_outside_the_record_is_left_without_a_word(self):
+        self.assertIsNone(currency.state({"celex": "32026R1862"}, [], frozenset(), ""))   # 기록이 다루지 않는 법령은 개정이 없다고 말할 수 없다
+        self.assertIsNone(currency.state({"celex": ""}, []))
+
+
+if __name__ == "__main__":
+    unittest.main()

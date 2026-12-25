@@ -10,6 +10,7 @@ SECTORS = {"cement": "cement", "electricity": "electricity", "fertilisers": "fer
 GASES = {"carbon dioxide": "co2", "nitrous oxide": "n2o", "perfluorocarbons": "pfc"}
 MARKS = re.compile(r"[►▼◄]\S*|^[‘’'\[\]\s]+|[‘’'\[\]\s]+$")
 ENTRY = re.compile(r"^(?P<ex>ex\s*-?\s*)?(?P<codes>\d[\d ]*(?:,\s*\d[\d ]*)*?)\s*(?:–|-)\s*(?P<text>\D.*)$")
+OUTSIDE = re.compile(r"\bexcluding (?P<codes>\d{4}(?: \d{2}){1,3}(?:(?:, | and )\d{4}(?: \d{2}){1,3})*)")  # 이름 안에 적힌 제외 코드('…, excluding 8704 21 39 and 8704 21 99')
 LOOSE = re.compile(r"^(?P<ex>ex\s*-?\s*)(?P<codes>\d{4}(?: \d{2}){0,2})\s+(?P<text>[A-Z].*)$")  # 줄표 없이 적힌 줄('ex 7204 Ferrous waste …')
 
 
@@ -31,6 +32,13 @@ def entry_of(line):
     if not all(2 <= len(code) <= 10 for code in codes):
         return None
     return {"codes": codes, "shown": ("ex " if match.group("ex") else "") + shown, "ex": bool(match.group("ex")), "text": match.group("text").strip()}
+
+
+def outside(text):
+    """품목 이름 안에 적힌 제외 코드들. 'Except:' 아래의 제외 품목과 같은 꼴로 돌려준다."""
+    hit = OUTSIDE.search(text)
+    names = re.split(r", | and ", hit.group("codes")) if hit else []
+    return [{"codes": [name.replace(" ", "")], "shown": name, "ex": False, "text": ""} for name in names]
 
 
 def gases_of(line):
@@ -70,10 +78,23 @@ def tables(lines):
         if excepting and current is not None:
             current["except"].append(found)
         else:
-            current = {"sector": sector, **found, "gases": [], "except": []}
+            current = {"sector": sector, **found, "gases": [], "except": outside(found["text"])}
             entries.append(current)
             excepting = False
     return entries
+
+
+# 부속서를 고치는 글은 표를 통째로 바꾼다고 적고 새 표를 싣는다. 새 표에 부문의 이름이 없으면 이 말의 이름을 쓴다.
+REPLACED = re.compile(r"\bthe table ‘([^’]+)’ is replaced\b")
+
+
+def replaced_tables(lines):
+    """고치는 글(합의 문안의 부속서 I)에서 새 표의 품목들을 읽는다. 표마다 그 표가 바꾸는 표의 이름을 부문으로 삼는다."""
+    named = []
+    for line in lines:
+        found = REPLACED.search(line)
+        named += [found.group(1)] if found else [line]
+    return tables(named)
 
 
 def between(lines, start, end):

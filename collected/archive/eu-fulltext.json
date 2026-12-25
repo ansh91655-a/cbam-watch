@@ -1,9 +1,9 @@
 {
  "source": "eu-fulltext",
- "fetchedAt": "2026-12-07T09:15:27+09:00",
+ "fetchedAt": "2026-12-25T22:36:52+09:00",
  "since": "2025-01-01",
  "report": {
-  "targets": 14,
+  "targets": 15,
   "failures": [
    "downstream-parliament TA-10-2026-0276: 응답 202"
   ]
@@ -36,6 +36,13 @@
    "url": "https://data.consilium.europa.eu/doc/document/ST-10423-2026-INIT/en/pdf",
    "lines": 3215,
    "textPath": "collected/archive/pages/eu-fulltext/downstream-council.txt"
+  },
+  {
+   "name": "downstream-compromise",
+   "code": "ST-16912-2026-INIT",
+   "url": "https://data.consilium.europa.eu/doc/document/ST-16912-2026-INIT/en/pdf",
+   "lines": 2815,
+   "textPath": "collected/archive/pages/eu-fulltext/downstream-compromise.txt"
   },
   {
    "name": "downstream-fourcolumn",

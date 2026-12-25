@@ -11,7 +11,7 @@ import { koreanDate, today } from "../ui/format.js";
 import { groupTabs } from "../ui/tabs.js";
 import { areaBlock } from "./rules/areas.js";
 import { detail } from "./rules/detail.js";
-import { closing } from "./rules/entry.js";
+import { closing } from "./rules/closing.js";
 import { figure } from "./rules/figure.js";
 import { groupSection } from "./rules/group.js";
 import { movingBlock } from "./rules/moving.js";
@@ -53,7 +53,7 @@ export async function render(main, arg) {
   const picked = groups.find((group) => group.code === arg);
   if (picked) {
     fill(main, band(`규제: ${picked.name}`, picked.about, groupTabs("rules"), picture(picked.code)),
-      picker(rules, groups, picked.code, recent, sideDays), groupSection(picked, rules.filter((rule) => rule.group === picked.code)), note());
+      picker(rules, groups, picked.code, recent, sideDays), groupSection(picked, rules.filter((rule) => rule.group === picked.code), book), note());
     return "";
   }
   fill(main, band("규제", `규제별 현재 단계와 다음 절차를 정리했습니다. ${koreanDate(body.asOf)} 기준입니다.`, groupTabs("rules"), picture("")),

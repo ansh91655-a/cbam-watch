@@ -22,6 +22,7 @@ from tools.common.net import fetch, header
 # 자료 창구는 PDF의 꼴(type)까지 맞아야 내준다. 관보의 꼴은 해마다 달랐으므로 차례대로 청해 본다.
 KINDS = ("application/pdf;type=pdfa2a", "application/pdf;type=pdfa1a", "application/pdf;type=pdfa1b", "application/pdf;type=pdfx", "application/pdf")
 FOLDER = ROOT / "pdfs"
+ACTS_STORED = ROOT / "eu-acts.json"
 LIMIT = 45 * 1024 * 1024   # 파일 하나의 크기 한도. 넘으면 받지 않고 알린다
 MOST = 12                  # 한 법령에서 받는 파일 수의 한도
 PAUSE = 1.5
@@ -43,7 +44,8 @@ ABOUT = {
 def targets():
     """받을 법령: 사이트가 싣는 CBAM 규정 통합본과 하위 법령들. [(CELEX 번호, 무엇인지)]"""
     used = next((entry.get("code") for entry in read_json(STORED, {}).get("entries", []) if entry.get("name") == "cbam-consolidated"), None)
-    return [(used or versions.FIRST, "CBAM 규정 통합본")] + list(acts.ACTS)
+    codes = {row.get("celex"): row.get("code") for row in (read_json(ACTS_STORED, {}) or {}).get("entries", [])}   # 받아 둔 글과 같은 판(통합본이면 통합본)
+    return [(used or versions.FIRST, "CBAM 규정 통합본")] + [(codes.get(celex) or celex, what) for celex, what in acts.ACTS]
 
 
 def _pdf(address, kinds=KINDS):
@@ -56,6 +58,11 @@ def _pdf(address, kinds=KINDS):
         if (status == 200 and body.startswith(b"%PDF")) or status == 300:
             return answer + (kind,)
     return answer + ("",)
+
+
+def first_of(celex):
+    """통합본(02025R2621-20270101)의 번호를 처음 관보에 실린 글의 번호(32025R2621)로."""
+    return f"3{celex[1:10]}" if celex.startswith("0") else celex
 
 
 def files(celex):
@@ -133,6 +140,8 @@ def crawl():
             entries.append(kept)
             continue
         try:
+            if first_of(celex) != celex and first_of(celex) in KEEP and celex not in KEEP:   # 쪽 번호는 판마다 다르다. 적지 않고 받으면 수천 쪽을 모두 싣게 된다
+                raise ValueError("남길 쪽(KEEP)을 새 통합본에 맞춰 적어야 함")
             parts, why = files(celex)
             data, line = entry(celex, what, parts) if parts else (b"", None)
         except Exception as problem:
@@ -141,11 +150,12 @@ def crawl():
             why = f"파일이 너무 큼({len(data) // (1024 * 1024)}MB)"
         if why:
             failures.append(f"{celex}: {why}")
+            entries += [row for number, row in before.items() if first_of(number) == first_of(celex) and (FOLDER / f"{number}.pdf").exists()]   # 새 판을 받을 때까지 앞의 판을 둔다
             continue
         (FOLDER / f"{celex}.pdf").write_bytes(data)
         entries.append(line)
         fetched += 1
-    names = {celex for celex, _ in wanted}
+    names = {celex for celex, _ in wanted} | {row["celex"] for row in entries}
     stale = [path for path in FOLDER.glob("*.pdf") if path.stem not in names]
     for path in stale:
         path.unlink()

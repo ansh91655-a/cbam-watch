@@ -10,7 +10,7 @@ import io
 import re
 import time
 
-from tools.archive import fourcolumn
+from tools.archive import fourcolumn, marked
 from tools.archive.store import save_index, save_text
 from tools.cn import versions
 from tools.common.htmltext import decode, parse, squeeze
@@ -28,6 +28,9 @@ TARGETS = [
     ("cbam-consolidated", "celex", versions.FIRST, "ANNEX I"),
     ("downstream-commission", "celex", "52025PC0989", "2023/956"),
     ("downstream-council", "council", "ST-10423-2026-INIT", "2023/956"),
+    # 기관 간 협상에서 합의한 최종 타협안(2026년 12월 9일 상주대표회의가 승인한 글). 공식 채택 전의 글이므로 법률·언어 검토에서 글자가 바뀔 수 있다.
+    # 지운 말에 가운데 줄을 그어 둔 글이라 지운 글자를 빼고 읽는다(tools/archive/marked.py).
+    ("downstream-compromise", "marked", "ST-16912-2026-INIT", "2023/956"),
     ("downstream-parliament", "parliament", "TA-10-2026-0276", "2023/956"),
     # 기관 간 협상에 쓰는 대조 문서(집행위 제안, 유럽의회 수정안, 이사회 안을 나란히 실은 것). 이사회 문서 등록부에 공개되어 있다.
     # 유럽의회 누리집은 자동 실행에 문서를 내주지 않아, 유럽의회가 채택한 수정안의 문안은 이 문서에서 확인한다.
@@ -107,6 +110,26 @@ def council_parts(code):
     return [("", address, lines)], ""
 
 
+def marked_lines(code, body):
+    """고친 곳을 표시해 둔 이사회 문서의 줄들. 지운 말은 빠져 있다. 지운 글자를 하나도 찾지 못하면 빈 목록(읽는 법이 맞지 않는 문서다)."""
+    pages, dropped = marked.read_pdf(body)
+    if not dropped:
+        return []
+    lines = [f"[문서] {code}", "[읽는 법] 가운데 줄을 그어 지운 말은 빼고 적었다. 넣은 말(원문의 굵은 기울임)은 구별하지 않았다.", ""]
+    for number, found in enumerate(pages, start=1):
+        lines += [f"[쪽 {number}]"] + found
+    return lines
+
+
+def marked_parts(code):
+    address = COUNCIL.format(code=code)
+    status, _, body, error = fetch(address, timeout=180, retries=1)
+    if status != 200 or not body.startswith(b"%PDF"):
+        return [], f"응답 {status} {error[:60]}".strip()
+    lines = marked_lines(code, body)
+    return ([("", address, lines)], "") if lines else ([], "지운 글자를 찾지 못함")
+
+
 def fourcolumn_parts(code):
     address = COUNCIL.format(code=code)
     status, _, body, error = fetch(address, timeout=180, retries=1)
@@ -161,7 +184,7 @@ def _keep_before(name, code):
         earlier.keep(versions.ACT, stored["code"], stored.get("textPath", ""))
 
 
-READERS = {"celex": celex_parts, "council": council_parts, "fourcolumn": fourcolumn_parts, "parliament": parliament_parts, "oeil": oeil_parts}
+READERS = {"celex": celex_parts, "council": council_parts, "marked": marked_parts, "fourcolumn": fourcolumn_parts, "parliament": parliament_parts, "oeil": oeil_parts}
 
 
 def crawl():

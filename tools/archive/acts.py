@@ -4,13 +4,16 @@
 부속서는 값의 표가 수천 줄에 이르는 것이 있어(나라별 기본값), 부속서마다 앞부분만 남기고 몇 줄을 뺐는지 적는다.
 다만 부속서가 규칙의 글인 법령(WHOLE: 산정 방법, 검증 원칙, 인정 조건, 대륙붕·배타적 경제수역, 제3국 탄소가격 차감)은 부속서도 온전히 남긴다.
 사이트의 규정 원문 화면이 이 글을 그대로 싣기 때문이다(뺀 부속서에는 화면이 싣지 않은 부분이 있다고 알린다).
+법령에 통합본이 나와 있으면 처음 관보에 실린 글이 아니라 가장 새 통합본을 받는다(tools/archive/consolidated.py). 그때까지 쓰던 글은 앞선 판으로 남겨 '개정 비교'가 쓴다(earlier.keep).
 받는 곳은 EU 출판국 자료 창구이고, EU 법령은 출처를 밝히고 다시 쓸 수 있다.
 손으로 돌린다: 워크플로 '소급 수집'에서 mode = crawl, steps = eu-acts.
 """
+import pathlib
 import re
 
-from tools.archive import fulltext
-from tools.archive.store import save_index, save_text
+from tools.archive import consolidated, earlier, fulltext
+from tools.archive.store import ROOT, save_index, save_text
+from tools.common.jsonio import read_json
 
 # (CELEX 번호, 무엇인지). 규제 화면(data/regulations.json)의 규제가 근거로 삼는 법령들이다.
 ACTS = [
@@ -64,22 +67,39 @@ def trim(lines, keep=ANNEX_LINES):
     return out
 
 
+def _keep_before(celex, code, stored):
+    """받아 둔 글이 이번에 받는 판과 다른 판이면 앞선 판으로 남긴다."""
+    before = stored.get(celex, {})
+    path = pathlib.Path(before.get("textPath", ""))
+    used = before.get("code") or celex
+    if before and used != code and path.is_file():
+        earlier.keep(celex, used, str(path), consolidated.published_on(path.read_text(encoding="utf-8").splitlines()))
+
+
 def crawl():
-    entries, failures = [], []
+    entries, failures, carried = [], [], 0
+    stored = {row.get("celex"): row for row in (read_json(ROOT / "eu-acts.json", {}) or {}).get("entries", [])}
+    related = consolidated.related()
     for celex, what in ACTS:
+        code = consolidated.code_of(celex, related)
         try:
-            parts, why = fulltext.celex_parts(celex)
+            parts, why = fulltext.celex_parts(code)
         except Exception as problem:
             parts, why = [], f"{type(problem).__name__}: {problem}"[:160]
         lines = [line for _, _, part in parts for line in part]
         if not why and not any(MUST in line for line in lines):
             why = f"받은 글에 '{MUST}'이 없음(법령 본문이 아닐 수 있음)"
         if why:
-            failures.append(f"{celex}: {why}")
+            failures.append(f"{code}: {why}")
+            if celex in stored:   # 받지 못한 법령은 앞의 목록의 줄을 제자리에 그대로 둔다
+                entries.append(stored[celex])
+                carried += 1
             continue
+        _keep_before(celex, code, stored)
         kept = lines if celex in WHOLE else trim(lines)
-        address = f"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{celex}"
+        address = f"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{code}"
         path = save_text(f"eu-acts/{celex}.txt", [f"[주소] {address}", f"[받은 곳] {parts[0][1]}", f"[무엇] {what}", ""] + kept)
-        entries.append({"celex": celex, "title": what, "url": address, "lines": len(kept), "fullLines": len(lines), "textPath": path})
-    save_index("eu-acts", entries, {"targets": len(ACTS), "failures": failures})
-    return {"stored": len(entries), "failures": failures}
+        entries.append({"celex": celex, "code": code, "title": what, "url": address, "lines": len(kept), "fullLines": len(lines), "textPath": path})
+    # 판이 바뀌면 주소(url)도 달라지므로, 앞의 목록과 주소로 견주어 합치는 일(incomplete)은 맡기지 않는다. 맡기면 한 법령이 두 줄이 된다
+    save_index("eu-acts", entries, {"targets": len(ACTS), "failures": failures, **({"keptFromBefore": carried} if carried else {})}, incomplete=False)
+    return {"stored": len(entries) - carried, "failures": failures}

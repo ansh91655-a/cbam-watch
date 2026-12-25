@@ -28,6 +28,6 @@ export function goodsSection(sector, book) {
     h("p", { class: "sector-lead" }, [h("span", { text: `부속서 I의 ${sector.name} 품목은 CN 코드 ${goods.rows.length}개 항목입니다. 품목명은 법령의 영문 표기를 그대로 사용합니다. 근거: ` }), basis || h("span", { text: "CBAM 규정 부속서 I" })]),
     list,
     goods.rows.some((good) => good.ex) ? h("p", { class: "count", text: "코드 앞의 ex는 해당 코드의 품목 중 품목명에 해당하는 것만 대상이라는 의미입니다." }) : null,
-    proposed ? h("p", { class: "sector-proposed" }, [h("span", { text: proposed }), h("a", { href: "#cn", text: "개정안의 품목 보기" })]) : null,
+    proposed ? h("p", { class: "sector-proposed" }, [h("span", { text: proposed }), h("a", { href: "#cn", text: "개정안에 포함된 코드인지 조회" })]) : null,
   ]);
 }

@@ -5,16 +5,16 @@ import * as data from "../data.js";
 import { bookFigure } from "../figure/book.js";
 import { digits, verdict } from "../cn/match.js";
 import { GAS, SECTOR, spaced, STATE } from "../cn/names.js";
-import { adopted, proposalRule } from "../cn/stage.js";
+import { proposalRule } from "../cn/stage.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h, pill, safeLink } from "../ui/dom.js";
 import { icon } from "../ui/icons.js";
 import { outMark } from "../ui/outmark.js";
 import { groupTabs } from "../ui/tabs.js";
 import { annex } from "./cn/annex.js";
+import { expansion } from "./cn/expansion.js";
 import { sheet } from "./cn/sheet.js";
 
-const LIMIT = 10; // 개정안의 품목을 한 번에 보여 주는 줄 수
 const EXAMPLES = ["7208", "7318 15", "7606", "2523 29 00", "3102", "7202 21 00", "8544 49", "8708 10"];
 
 function goods(item) {
@@ -52,61 +52,13 @@ function basis(source, lead) {
   return h("p", { class: "cn-basis cite-line" }, [h("span", { text: lead }), link || h("span", { text: source.name })]);
 }
 
-// 개정안의 품목을 알릴 때 붙이는 말. 개정안이 채택 단계에 들어가면 '협상 전의 목록'이라고 스스로 바꿔 말한다.
-function proposalWords(rule) {
-  const stage = rule && rule.stage ? rule.stage : "";
-  if (adopted(rule)) {
-    return {
-      stage,
-      commission: `이 개정안은 현재 '${stage}' 단계입니다. 아래는 협상 전 집행위원회가 제안한 목록으로, 최종 법령의 목록과 다를 수 있습니다. 최종 목록은 유럽연합 관보에 게재된 원문에서 확인해 주세요.`,
-      council: `이 개정안은 현재 '${stage}' 단계입니다. 아래는 협상 전 이사회 안으로, 최종 법령의 목록과 다를 수 있습니다.`,
-    };
-  }
-  return {
-    stage,
-    commission: "아직 확정된 법령이 아니며, 최종 목록은 유럽의회와 EU 이사회의 협상 결과에 따라 달라집니다.",
-    council: "집행위원회의 제안에는 없던 코드로, 최종 목록에 포함될지는 협상 결과에 따라 결정됩니다.",
-  };
-}
-
 function result(text, book, rule) {
   const now = verdict(text, book.current);
   if (now.state === "short") {
     return h("p", { class: "cn-hint", text: digits(text) ? "코드를 4자리 이상 입력해 주세요." : "CN 코드 또는 HS 코드의 앞 4~8자리를 입력해 주세요." });
   }
   const [name, tone, about] = STATE[now.state];
-  const open = !["in", "part"].includes(now.state); // 지금의 목록으로 대상이 아닐 때만 개정안을 알린다
-  const live = (found) => ["in", "part", "mixed"].includes(found.state);
-  // 집행위 제안: 지금의 목록에 없는 품목을 더할 때만 알린다(같은 줄이 개정안에도 있는 것은 새 소식이 아니다)
-  const later = verdict(text, book.proposed || []);
-  const added = later.rows.filter((row) => !now.rows.some((mine) => mine.entry.shown === row.entry.shown && mine.entry.sector === row.entry.sector));
-  // 이사회 안: 집행위 목록에 더한 코드와 뺀 코드
-  const council = book.council || { added: [], removed: [] };
-  const more = verdict(text, council.added || []);
-  const cut = verdict(text, council.removed || []);
-  const words = proposalWords(rule);
-  const blocks = [];
-  if (open && live(later) && added.length) {
-    blocks.push(h("section", { class: "cn-later" }, [
-      h("h3", {}, [h("span", { text: "대상 확대 개정안에 포함된 코드" }), pill(words.stage || "제안 단계", "warn")]),
-      h("p", { text: `EU 집행위원회가 2025년 12월에 제안한 하류제품 확대 개정안의 부속서에 이 코드${later.state === "mixed" ? "의 일부 하위 코드" : ""}가 포함되어 있습니다. ${words.commission}` }),
-      h("div", { class: "cn-entries" }, added.slice(0, LIMIT).map((hit) => entryCard(hit, true))),
-      exNote(added.slice(0, LIMIT)),
-      added.length > LIMIT ? h("p", { class: "count", text: `이 밖에 ${added.length - LIMIT}개가 더 있습니다. 코드를 더 입력하면 범위가 좁혀집니다.` }) : null,
-      live(cut) ? h("div", { class: "cn-except" }, [h("p", { text: "EU 이사회 안에서 제외된 코드" }), h("ul", {}, cut.rows.map((hit) => goods(hit.entry)))]) : null,
-      basis(book.proposal, "근거: "),
-    ]));
-  }
-  if (open && live(more)) {
-    blocks.push(h("section", { class: "cn-later" }, [
-      h("h3", {}, [h("span", { text: "EU 이사회 안에 포함된 코드" }), pill(words.stage || "협상 단계", "warn")]),
-      h("p", { text: `EU 이사회는 2026년 6월 12일에 정한 일반적 접근에서 집행위원회의 목록에 이 코드${more.state === "mixed" ? "의 일부 하위 코드" : ""}를 추가했습니다. ${words.council}` }),
-      h("div", { class: "cn-except" }, h("ul", {}, more.rows.slice(0, LIMIT).map((hit) => goods(hit.entry)))),
-      more.rows.length > LIMIT ? h("p", { class: "count", text: `이 밖에 ${more.rows.length - LIMIT}개가 더 있습니다. 코드를 더 입력하면 범위가 좁혀집니다.` }) : null,
-      basis(council, "근거: "),
-    ]));
-  }
-  if (blocks.length) blocks.push(h("p", { class: "cn-basis" }, h("a", { href: "#rules-cbam-downstream", text: "이 개정안의 진행 상황과 기관별 입장 보기" })));
+  const live = ["in", "part", "mixed"].includes(now.state);
   return h("div", { class: "cn-result", "data-state": now.state }, [
     // 판정과 그 판정을 낸 품목의 줄을 한 판에 잇는다
     h("div", { class: "cn-entries" }, [
@@ -120,8 +72,8 @@ function result(text, book, rule) {
     exNote(now.rows),
     basis(book.law, "근거: "),
     // 대상이거나 일부가 대상이면 그 품목의 한 장 보기를 놓는다: 기본값과 CBAM 벤치마크, 비용의 어림, 일정, 근거 조문, 해설서, 그 부문의 소식
-    live(now) ? sheet(now) : null,
-    ...blocks,
+    live ? sheet(now) : null,
+    ...expansion(text, book, rule, now, { card: entryCard, exNote, basis, goods }),
   ]);
 }
 

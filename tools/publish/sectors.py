@@ -5,7 +5,7 @@
   기본값·벤치마크가 정해진 품목 수와 마크업은 인증서 비용 추정의 자료(calc.json), 문서의 이름과 차례는 규정 원문의 목록(laws/index.json),
   소식은 게시한 소식 가운데 제목·요약·다룬 내용에 그 부문의 낱말이 나온 것이다(그 낱말이 든 다른 말은 except에 적어 세지 않는다: 수소의 '탄화수소').
 - 만드는 것: data/sectors.json
-  {"sectors": [{"key", "name", "cn": [품목 목록의 부문 이름], "goods": {"rows", "gases", "directOnly", "both"}, "proposed": {"own", "combined", "name"} 또는 없음,
+  {"sectors": [{"key", "name", "cn": [품목 목록의 부문 이름], "goods": {"rows", "gases", "directOnly", "both"}, "proposed": {"own", "combined", "name", "stage"} 또는 없음,
                 "docs": [{"id", "name", "group", "pages", "pdf", "sections"}], "calc": {"goods", "first", "markups"} 또는 없음,
                 "items": [{"id", "title", "date"}], "itemCount"}],
    "common": [{"id", "name", "group"}], "law": 품목 목록의 근거, "asOf": 품목 목록을 만든 날}
@@ -15,6 +15,7 @@
 import pathlib
 import sys
 
+from tools.cn.agreed import RULE as PROPOSAL_RULE
 from tools.common.jsonio import read_json, write_json
 
 SOURCE = "sources/sectors.json"
@@ -47,7 +48,8 @@ def problems(book, data_out):
         if sector.get("calc") and sector["calc"] not in calc_sectors:
             found.append((where, f"인증서 비용 추정의 자료에 없는 부문: {sector['calc']}"))
         found += [(where, f"규정 원문에 없는 문서: {doc}") for doc in sector.get("docs", []) if doc not in acts]
-        found += [(where, f"개정안의 품목 목록에 없는 부문: {name}") for name in sector.get("proposed", []) if name not in proposed_sectors]
+        if not cn.get("proposalEnacted"):   # 개정안이 법이 되면 개정안의 품목 목록이 빈다
+            found += [(where, f"개정안의 품목 목록에 없는 부문: {name}") for name in sector.get("proposed", []) if name not in proposed_sectors]
     found += [("부문별 모아 보기", f"규정 원문에 없는 문서(common): {doc}") for doc in book.get("common", []) if doc not in acts]
     return found
 
@@ -65,13 +67,13 @@ def _goods(sector, cn, calc_codes):
             "gases": gases, "directOnly": sum(1 for row in rows if row.get("directOnly")), "both": sum(1 for row in rows if not row.get("directOnly"))}
 
 
-def _proposed(sector, cn):
+def _proposed(sector, cn, stage=""):
     rows = cn.get("proposed", [])
     own = sum(1 for row in rows if row.get("sector") in sector.get("proposed", []) and row.get("sector") != "combined")
     combined = sum(1 for row in rows if row.get("sector") == "combined") if "combined" in sector.get("proposed", []) else 0
     if not own + combined or cn.get("proposalEnacted"):
         return None
-    return {"own": own, "combined": combined, "name": (cn.get("proposal") or {}).get("name", "")}
+    return {"own": own, "combined": combined, "name": (cn.get("proposal") or {}).get("name", ""), "stage": stage}
 
 
 def _doc(act, pdfs):
@@ -119,10 +121,11 @@ def build(book, data_out, items):
     cn = read_json(data_out / "cn.json", {})
     calc = read_json(data_out / "calc.json", {})
     calc_codes = [good[0] for good in calc.get("goods", [])]
+    stage = next((rule.get("stage", "") for rule in read_json(data_out / "regulations.json", {}).get("regulations", []) if rule.get("id") == PROPOSAL_RULE), "")
     sectors = []
     for sector in book["sectors"]:
         found, total = _items(sector, items)
-        sectors.append({"key": sector["key"], "name": sector["name"], "cn": sector["cn"], "words": sector.get("words", []), "goods": _goods(sector, cn, calc_codes), "proposed": _proposed(sector, cn),
+        sectors.append({"key": sector["key"], "name": sector["name"], "cn": sector["cn"], "words": sector.get("words", []), "goods": _goods(sector, cn, calc_codes), "proposed": _proposed(sector, cn, stage),
                         "docs": [_doc(acts[doc], pdfs) for doc in sector.get("docs", []) if doc in acts], "calc": _calc(sector, calc),
                         "items": found, "itemCount": total})
     common = [{"id": doc, "name": acts[doc].get("name", doc), "group": acts[doc].get("group", "act")} for doc in book.get("common", []) if doc in acts]

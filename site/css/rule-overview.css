@@ -1,4 +1,4 @@
-/* 규제 전체 화면(js/views/rules/의 soon, moving, areas, entry의 closing): 날짜 칸, 진행 중인 규제의 길, 업무별 시행 규정, 분쟁과 종료된 건 */
+/* 규제 전체 화면(js/views/rules/의 soon, moving, areas, closing): 날짜 칸, 진행 중인 규제의 길, 업무별 시행 규정, 분쟁과 종료된 건 */
 
 /* 한 줄 풀이: 규제의 이름 아래 어디에서나 같은 꼴 */
 .gist { font-size: var(--fs-s); line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
@@ -35,11 +35,11 @@
 .track-next time { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; text-wrap: pretty; }
 .track .stepper { margin: 0; }
 /* 길을 굵게: 지나온 구간은 채우고, 현재 단계는 큰 점으로 */
-.track .stepper li, .glance .stepper li, .entry .stepper li { gap: 9px; }
-.track .stepper li::before, .track .stepper li::after, .glance .stepper li::before, .glance .stepper li::after, .entry .stepper li::before, .entry .stepper li::after { top: 7px; height: 5px; border-radius: 3px; }
-.track .stepper .dot, .glance .stepper .dot, .entry .stepper .dot { width: 19px; height: 19px; border-width: 3px; }
-.track .stepper li[data-state="now"] .dot, .glance .stepper li[data-state="now"] .dot, .entry .stepper li[data-state="now"] .dot { background: var(--surface); box-shadow: 0 0 0 5px color-mix(in srgb, var(--rule-tone, var(--brand-bright)) 20%, transparent); }
-.track .stepper .name, .glance .stepper .name, .entry .stepper .name { line-height: 1.4; text-wrap: balance; word-break: keep-all; }
+.track .stepper li, .glance .stepper li { gap: 9px; }
+.track .stepper li::before, .track .stepper li::after, .glance .stepper li::before, .glance .stepper li::after { top: 7px; height: 5px; border-radius: 3px; }
+.track .stepper .dot, .glance .stepper .dot { width: 19px; height: 19px; border-width: 3px; }
+.track .stepper li[data-state="now"] .dot, .glance .stepper li[data-state="now"] .dot { background: var(--surface); box-shadow: 0 0 0 5px color-mix(in srgb, var(--rule-tone, var(--brand-bright)) 20%, transparent); }
+.track .stepper .name, .glance .stepper .name { line-height: 1.4; text-wrap: balance; word-break: keep-all; }
 @media (min-width: 760px) { .track { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } .track-next { grid-column: 1; } .track-way { grid-column: 2; grid-row: 1 / span 2; } }
 @media (min-width: 1100px) { .track { grid-template-columns: 330px minmax(0, 1fr) 176px; } .track-next { grid-column: 3; } .track-way { grid-row: 1; } }
 @media (min-width: 1500px) { .track { grid-template-columns: 420px minmax(0, 1fr) 220px; gap: 14px 48px; } }

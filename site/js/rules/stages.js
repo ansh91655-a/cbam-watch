@@ -1,4 +1,4 @@
-// 규제를 현재 단계로 나누는 기준. 화면 요소를 다루지 않는다(규제 화면의 목록들이 쓴다: views/rules/의 moving, areas, entry).
+// 규제를 현재 단계로 나누는 기준. 화면 요소를 다루지 않는다(규제 화면의 목록들이 쓴다: views/rules/의 moving, areas, closing).
 // 자료의 tone(단계의 갈래)을 따르되, 채택은 되었고 시행 전인 것은 '채택 전'이 아니라 '채택, 시행 대기'에 넣는다.
 import { adopted } from "../cn/stage.js";
 

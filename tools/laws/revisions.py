@@ -10,6 +10,7 @@
 지금의 글이 새 판으로 바뀌어 떨어져 나간 번역은 번역 자료에 남아 있으므로, 그런 문단은 다시 옮기지 않고 그대로 쓰인다.
 그래서 번역 자료의 '쓰이지 않는 번역'을 지울 때에는 숨은 문서가 쓰는 것을 남겨야 한다(tools.laws.status의 unused가 숨은 문서의 것은 세지 않는다).
 """
+import difflib
 import json
 import pathlib
 
@@ -20,6 +21,8 @@ from tools.laws import compare, corpus
 STATE = "originals/state.json"
 MARK = "-was-"   # 숨은 문서의 id에 드는 말
 TURN = 900       # 숨은 문서는 같은 갈래의 문서를 모두 옮긴 뒤에 옮긴다
+LOOSE = 0.25     # 국문이 원문보다 이만큼 더 많이 달라졌으면 원문이 바뀐 것이 아니라 두 판의 번역 표현이 다른 것으로 본다(_loose)
+LOOSE_TIMES = 3  # 그리고 원문이 달라진 정도의 이 배를 넘어야 한다
 
 
 def _act_chain(act):
@@ -98,12 +101,30 @@ def history(documents):
     return found
 
 
+def _changed_share(old, new):
+    """두 글에서 달라진 낱말의 비율(0이면 같은 글)."""
+    return 1 - difflib.SequenceMatcher(None, old.split(), new.split(), autojunk=False).ratio()
+
+
+def _loose(old, new):
+    """국문이 원문에 견줘 지나치게 많이 달라졌는가. 두 판을 따로 옮기면 뜻이 같은 곳의 표현까지 달라질 수 있다.
+
+    그런 문단의 국문에 달라진 낱말을 표시하면 바뀌지 않은 내용이 개정된 것처럼 보이므로, 화면은 원문에만 표시한다. old와 new는 [원문, 국문]이다.
+    """
+    if not old[1] or not new[1]:
+        return False
+    source, korean = _changed_share(old[0], new[0]), _changed_share(old[1], new[1])
+    return korean - source > LOOSE and korean > source * LOOSE_TIMES
+
+
 def _row(row, memory):
-    """달라진 문단 하나의 공개용 자료: 옛 글과 새 글의 [원문, 국문]. 국문이 아직 없으면 빈 글이다."""
+    """달라진 문단 하나의 공개용 자료: 옛 글과 새 글의 [원문, 국문]. 국문이 아직 없으면 빈 글이다. loose는 국문에 달라진 낱말을 표시하지 않을 문단이다(_loose)."""
     made = {"op": row["op"]}
     for side in ("old", "new"):
         if row[side]:
             made[side] = [row[side]["text"], corpus.korean(row[side]["text"], memory)]
+    if row["old"] and row["new"] and _loose(made["old"], made["new"]):
+        made["loose"] = True
     if row["new"]:
         made["at"] = row["new"]["at"] + 1   # 지금의 글에서 조각 안의 몇 번째 문단인가(이름은 0). 화면이 그 문단으로 가는 링크를 단다
     elif row["old"]["at"] < 0:

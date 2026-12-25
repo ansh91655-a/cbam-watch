@@ -56,7 +56,8 @@ def evidence_problem(evidence, date):
                 isinstance(group, list) and group and all(isinstance(phrase, str) and phrase for phrase in group) for group in evidence["lines"])):
             return "근거의 lines는 글 묶음의 목록이어야 함"
         text = path.read_text(encoding="utf-8")
-        missing = [phrase for phrase in evidence.get("contains", []) if phrase not in text]
+        flat = " ".join(text.split())   # PDF에서 뽑은 글은 문장 가운데서 줄이 바뀐다
+        missing = [phrase for phrase in evidence.get("contains", []) if phrase not in text and " ".join(phrase.split()) not in flat]
         present = [phrase for phrase in evidence.get("lacks", []) if phrase.lower() in text.lower()]  # '그런 조항이 없음'의 근거
         # lines: 묶음마다 그 글들이 한 줄에 함께 있어야 한다(칸별로 한 줄씩 적은 대조 문서에서 "의회 칸에 이 말이 있다"를 확인할 때 쓴다)
         rows = text.split("\n")
@@ -208,9 +209,11 @@ def problems(body, term_index=None, kinds=("format", "evidence")):
 def related_items(rule, items):
     """이 규제와 이어진 소식의 id. 출처 코드가 같거나 제목·요약에 정해 둔 낱말이 든 소식을 새 것부터 고른다."""
     related = rule.get("related", {})
-    sources, words, fixed = set(related.get("sources", [])), related.get("words", []), related.get("items", [])
+    sources, words, fixed, skip = set(related.get("sources", [])), related.get("words", []), related.get("items", []), related.get("skip", [])
     picked = []
     for item in items:
+        if item.get("id") in skip:   # 출처는 같으나 다른 규제를 다룬 소식
+            continue
         text = f"{item.get('title', '')} {item.get('summary', '')}"
         if item.get("id") in fixed or item.get("sourceCode") in sources or any(word in text for word in words):
             picked.append(item)

@@ -3,7 +3,7 @@ import * as data from "./data.js";
 import { reportLine } from "./feedback/line.js";
 import { note } from "./feedback/origin.js";
 import { markNav, onRoute } from "./router.js";
-import { daysSince, minute } from "./ui/format.js";
+import { freshness } from "./ui/fresh.js";
 import { empty, h, moreHint } from "./ui/dom.js";
 import { allMenu } from "./ui/allmenu.js";
 import { watch } from "./ui/motion.js";
@@ -46,13 +46,17 @@ const VIEWS = { home, news, toolkit, report, item, rules, procedure, price, calc
 // 브라우저 탭에 적는 화면 이름. 화면이 이름을 돌려주면(소식 하나의 제목 등) 그것을 쓴다.
 const NAMES = { news: "소식", toolkit: "기업 활용 자료", report: "사업자 배출량 보고서 작성 안내", item: "소식", rules: "규제", procedure: "입법 절차", price: "인증서 가격", calc: "EU CBAM 인증서 비용 추정", ukcalc: "영국 CBAM 비용 추정", countries: "국가별 기본값 비교", calendar: "일정", roadmap: "첫 CBAM 신고까지의 일정", prepare: "역할별 준비 목록", docs: "문서 자료실", laws: "규정 원문", pdf: "PDF 나란히 보기", law: "규정 원문", changes: "개정 비교", terms: "용어집", cn: "품목 코드 조회", sector: "부문별 정보", handbook: "CBAM 해설서", about: "이용 안내", feedback: "의견 보내기", design: "색 변형", search: "검색" };
 const SITE_NAME = "CBAM 규제동향";
-const STALE_DAYS = 5; // 이보다 오래 갱신되지 않으면 알린다.
 const fresh = { text: "데이터를 불러오는 중", state: "ok" };
 
-// 화면마다 있는 '마지막 갱신' 자리를 채운다.
+// 글을 날짜의 가운데에서 줄이 나뉘지 않는 조각들로.
+function unbroken(text) {
+  return text.split(/(\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?)/).filter(Boolean).map((piece) => (/^\d{4}-/.test(piece) ? h("span", { class: "nb", text: piece }) : piece));
+}
+
+// 화면마다 있는 '출처 확인'과 '내용 변경' 자리를 채운다.
 function stamp() {
   for (const node of document.querySelectorAll("[data-fresh], #freshness")) {
-    node.textContent = fresh.text;
+    node.replaceChildren(h("span", {}, unbroken(fresh.text)));
     node.dataset.state = fresh.state;
   }
 }
@@ -64,17 +68,7 @@ async function fillChrome() {
     stage.textContent = site.stage;
     stage.hidden = false;
   }
-  if (site.builtAt) {
-    const age = daysSince(site.builtAt);
-    const stale = age !== null && age > STALE_DAYS;
-    fresh.state = stale ? "stale" : "ok";
-    fresh.text = stale
-      ? `최종 업데이트 ${minute(site.builtAt)}. ${age}일 동안 업데이트되지 않았습니다. 최신 내용은 원문에서 확인해 주세요.`
-      : `최종 업데이트 ${minute(site.builtAt)}`;
-  } else {
-    fresh.state = "bad";
-    fresh.text = "게시 데이터를 불러오지 못했습니다.";
-  }
+  Object.assign(fresh, freshness(site));  // 출처를 확인한 시각과 내용이 바뀐 날(ui/fresh.js)
   stamp();
   document.getElementById("notice").textContent = site.notice || "";
   document.getElementById("independent").textContent = site.independent || "";

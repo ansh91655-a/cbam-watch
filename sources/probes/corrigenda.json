@@ -1,0 +1,9 @@
+{
+ "note": "CBAM 규정과 간소화 개정 규정의 정정(Corrigendum)과 하류제품 타협안의 딸린 문서. 무엇을 바로잡았는지 읽어 보고, 규정 원문 화면에 알릴 것이 있는지 정한다.",
+ "targets": [
+  {"code": "corrigenda-956", "headers": {"Accept": "application/xhtml+xml, text/html;q=0.9", "Accept-Language": "eng"}, "urls": ["http://publications.europa.eu/resource/celex/32023R0956R%2805%29", "http://publications.europa.eu/resource/celex/32023R0956R%2804%29", "http://publications.europa.eu/resource/celex/32023R0956R%2803%29", "http://publications.europa.eu/resource/celex/32023R0956R%2802%29", "http://publications.europa.eu/resource/celex/32023R0956R%2801%29"]},
+  {"code": "corrigenda-2083", "headers": {"Accept": "application/xhtml+xml, text/html;q=0.9", "Accept-Language": "eng"}, "urls": ["http://publications.europa.eu/resource/celex/32025R2083R%2802%29", "http://publications.europa.eu/resource/celex/32025R2083R%2801%29"]},
+  {"code": "corrigenda-956-languages", "headers": {"Accept": "application/rdf+xml;notice=branch"}, "urls": ["http://publications.europa.eu/resource/celex/32023R0956R%2805%29", "http://publications.europa.eu/resource/celex/32025R2083R%2802%29"]},
+  {"code": "compromise-more", "urls": ["https://data.consilium.europa.eu/doc/document/ST-16912-2026-ADD-1/en/pdf", "https://data.consilium.europa.eu/doc/document/ST-16912-2026-REV-1/en/pdf", "https://data.consilium.europa.eu/doc/document/ST-16912-2026-COR-1/en/pdf", "https://data.consilium.europa.eu/doc/document/ST-16912-2026-INIT/en/pdf"]}
+ ]
+}

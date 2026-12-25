@@ -90,7 +90,7 @@ function priceRows(rows, shown, unit) {
 }
 
 export async function render(main) {
-  const book = await data.prices();
+  const [book, site] = await Promise.all([data.prices(), data.site()]);
   const rows = book.prices || [];
   const source = book.source || {};
   const head = band("CBAM 인증서 가격", "EU 집행위원회가 게시한 CBAM 인증서 가격과 추세입니다.", groupTabs("price"), "hb-price");
@@ -133,7 +133,7 @@ export async function render(main) {
         h("li", { text: "2027년부터의 주간 가격은 경매가 있었던 주의 다음 주 첫 근무일에 게시되고, 게시된 다음 근무일부터 그다음 주의 첫 근무일까지 적용됩니다. 그 기간에 판매되는 CBAM 인증서의 가격입니다." }),
         h("li", { text: "2027년 2월부터 모든 CBAM 인증서는 공통 중앙 플랫폼에서 구매합니다." }),
       ]),
-      h("p", { class: "count" }, [h("span", { text: "2026년 11월 10일에 확인한 원문을 정리한 내용입니다. 이후 변경되었을 수 있으니 원문에서 확인해 주세요. " }), safeLink(source.url, source.name || "가격 원문")]),
+      h("p", { class: "count" }, [h("span", { text: `${site.priceChecked ? `원문을 마지막으로 확인한 날은 ${koreanDate(site.priceChecked.slice(0, 10))}입니다. ` : ""}정확한 내용은 원문에서 확인해 주세요. ` }), safeLink(source.url, source.name || "가격 원문")]),
       lawRefs(METHOD_REFS, "근거 조문"),
       h("p", { class: "count", text: METHOD_NOTE }),
     ]),
