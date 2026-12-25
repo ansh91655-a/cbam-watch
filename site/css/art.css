@@ -3,20 +3,20 @@
 .art { display: block; }
 .art svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .art {
-  --a-k1: #eaf0ff; --a-k2: #d5e0fa; --a-k3: #c4d2f4;
-  --a-j1: rgba(43, 89, 224, 0.08); --a-j2: rgba(43, 89, 224, 0.1); --a-j3: rgba(43, 89, 224, 0.13);
-  --a-w1: #ffffff; --a-w2: #e9eefb; --a-w3: #cdd8f1;
-  --a-b1: #6f93f7; --a-b2: #2b59e0; --a-b3: #1b3fae;
-  --a-n1: #32479a; --a-n2: #14225e; --a-n3: #0b1542;
-  --a-y1: #ffe07a; --a-y2: #ffcc00; --a-y3: #dba300;
-  --a-g1: #e3e9f6; --a-g2: #b3bfdb; --a-g3: #8896bb;
-  --a-s1: #d8ecff; --a-s2: #9cc6f7; --a-s3: #6fa2e2;
-  --a-t1: #a9d2fb; --a-t2: #7fb6ee; --a-t3: #5a98d8;
-  --a-e1: #63cdb0; --a-e2: #2ea889; --a-e3: #16806a;
-  --a-o1: #b98a58; --a-o2: #94683c; --a-o3: #74502c;
-  --a-r1: #ffb072; --a-r2: #f3813a; --a-r3: #cb5b1c;
-  --a-p1: #ffe9d2; --a-p2: #f6cda6; --a-p3: #dda878;
-  --a-sh: rgba(17, 37, 111, 0.13); --a-sm: #c9d5ef; --a-line: rgba(11, 21, 66, 0.32);
+  --a-k1: #eef2f6; --a-k2: #dde4ec; --a-k3: #ccd6e1;
+  --a-j1: rgba(45, 91, 147, 0.08); --a-j2: rgba(45, 91, 147, 0.1); --a-j3: rgba(45, 91, 147, 0.13);
+  --a-w1: #ffffff; --a-w2: #eaeef3; --a-w3: #d0d8e2;
+  --a-b1: #7c9cc4; --a-b2: #3d6a9f; --a-b3: #284c78;
+  --a-n1: #415878; --a-n2: #1f3350; --a-n3: #14233a;
+  --a-y1: #e6cf95; --a-y2: #cfa544; --a-y3: #a9822d;
+  --a-g1: #e5e9ee; --a-g2: #b8c1cd; --a-g3: #8d99a9;
+  --a-s1: #dfe9f3; --a-s2: #adc4db; --a-s3: #84a2c1;
+  --a-t1: #b8cee3; --a-t2: #90afce; --a-t3: #6c90b5;
+  --a-e1: #8dbba9; --a-e2: #5b9480; --a-e3: #3e6f5e;
+  --a-o1: #ab8863; --a-o2: #876747; --a-o3: #694f36;
+  --a-r1: #dfae86; --a-r2: #c47d4f; --a-r3: #9a5a33;
+  --a-p1: #f6e8d8; --a-p2: #e6caac; --a-p3: #cba884;
+  --a-sh: rgba(20, 37, 62, 0.12); --a-sm: #cbd4df; --a-line: rgba(20, 35, 58, 0.32);
 }
 .art .k1 { fill: var(--a-k1); } .art .k2 { fill: var(--a-k2); } .art .k3 { fill: var(--a-k3); }
 .art .j1 { fill: var(--a-j1); } .art .j2 { fill: var(--a-j2); } .art .j3 { fill: var(--a-j3); }
@@ -33,12 +33,12 @@
 .art .p1 { fill: var(--a-p1); } .art .p2 { fill: var(--a-p2); } .art .p3 { fill: var(--a-p3); }
 .art .sh { fill: var(--a-sh); } .art .sm { fill: var(--a-sm); } .art .none { fill: none; }
 .art .wake { fill: rgba(255, 255, 255, 0.45); }
-.art .lens { fill: rgba(190, 222, 255, 0.6); }
-.art .area { fill: rgba(255, 204, 0, 0.2); }
+.art .lens { fill: rgba(205, 220, 236, 0.6); }
+.art .area { fill: rgba(207, 165, 68, 0.2); }
 /* 선: 굵기와 끝의 모양 */
 .art .rib, .art .cable, .art .hand, .art .rim, .art .hi, .art .pp, .art .gl, .art .path, .art .leg, .art .steel, .art .brace, .art .wire, .art .grid,
 .art .tick, .art .needle, .art .hour, .art .faint, .art .gold, .art .wave { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.art .rib { stroke: rgba(11, 21, 66, 0.2); stroke-width: 0.8; }
+.art .rib { stroke: rgba(20, 35, 58, 0.2); stroke-width: 0.8; }
 .art .cable { stroke: var(--a-n2); stroke-width: 0.9; }
 .art .hi { stroke: rgba(255, 255, 255, 0.55); }
 .art .pp { stroke-width: 5; } .art .pq { stroke-width: 1.4; }
@@ -60,12 +60,12 @@
 .art .wave { stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.2; }
 
 /* 어두운 면 위: 받침을 비치는 푸른 판으로 */
-.art[data-on="dark"] { --a-k1: #1a2c74; --a-k2: #14225e; --a-k3: #0f1b4f; --a-j1: rgba(124, 155, 255, 0.12); --a-j2: rgba(124, 155, 255, 0.14); --a-j3: rgba(124, 155, 255, 0.1);
-  --a-n1: #5068c4; --a-n2: #2a3f92; --a-n3: #1d2f78; --a-sh: rgba(2, 6, 28, 0.4); --a-sm: rgba(201, 215, 255, 0.72); --a-t1: #2c56b8; }
-html[data-theme="white"] .art[data-on="dark"] { --a-k1: #eaf0ff; --a-k2: #d5e0fa; --a-k3: #c4d2f4; --a-n1: #32479a; --a-n2: #14225e; --a-n3: #0b1542; --a-sh: rgba(17, 37, 111, 0.13); --a-sm: #c9d5ef; --a-t1: #a9d2fb;
-  --a-j1: rgba(43, 89, 224, 0.08); --a-j2: rgba(43, 89, 224, 0.1); --a-j3: rgba(43, 89, 224, 0.13); }
-html[data-theme="midnight"] .art { --a-k1: #1a2c74; --a-k2: #14225e; --a-k3: #0f1b4f; --a-j1: rgba(124, 155, 255, 0.12); --a-j2: rgba(124, 155, 255, 0.14); --a-j3: rgba(124, 155, 255, 0.1);
-  --a-w1: #eef2ff; --a-w2: #cdd7f3; --a-w3: #aab8e0; --a-n1: #5068c4; --a-n2: #2a3f92; --a-n3: #1d2f78; --a-sh: rgba(2, 6, 28, 0.4); --a-sm: rgba(201, 215, 255, 0.72); --a-t1: #2c56b8; }
+.art[data-on="dark"] { --a-k1: #2a4263; --a-k2: #20354f; --a-k3: #182a41; --a-j1: rgba(150, 176, 210, 0.12); --a-j2: rgba(150, 176, 210, 0.14); --a-j3: rgba(150, 176, 210, 0.1);
+  --a-n1: #5f7ba0; --a-n2: #3a5375; --a-n3: #293f5c; --a-sh: rgba(4, 9, 18, 0.4); --a-sm: rgba(206, 217, 230, 0.72); --a-t1: #3f6490; }
+html[data-theme="white"] .art[data-on="dark"] { --a-k1: #eef2f6; --a-k2: #dde4ec; --a-k3: #ccd6e1; --a-n1: #415878; --a-n2: #1f3350; --a-n3: #14233a; --a-t1: #b8cee3; --a-sh: rgba(20, 37, 62, 0.12); --a-sm: #cbd4df;
+  --a-j1: rgba(45, 91, 147, 0.08); --a-j2: rgba(45, 91, 147, 0.1); --a-j3: rgba(45, 91, 147, 0.13); }
+html[data-theme="midnight"] .art { --a-k1: #2a4263; --a-k2: #20354f; --a-k3: #182a41; --a-j1: rgba(150, 176, 210, 0.12); --a-j2: rgba(150, 176, 210, 0.14); --a-j3: rgba(150, 176, 210, 0.1);
+  --a-w1: #eef2f7; --a-w2: #cdd6e2; --a-w3: #abb7c7; --a-n1: #5f7ba0; --a-n2: #3a5375; --a-n3: #293f5c; --a-sh: rgba(4, 9, 18, 0.4); --a-sm: rgba(206, 217, 230, 0.72); --a-t1: #3f6490; }
 
 /* 화면 머리 띠의 삽화: 오른쪽 아래에 놓고, 좁은 화면에서는 뺀다(제목과 설명이 먼저다) */
 .band-inner > .band-art { position: absolute; right: 20px; bottom: 10px; z-index: 0; width: 280px; height: 196px; pointer-events: none; }

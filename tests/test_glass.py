@@ -6,7 +6,9 @@ import unittest
 from tools.art import glass
 
 FLOOR = 4.5   # 본문 글자의 대비 기준(WCAG AA)
-DARKEST, WHITE, GOLD = "#050b24", "#ffffff", "#ffcc00"   # 흐린 면 뒤로 지나갈 수 있는 것들: 짙은 남색 면, 흰 종이, 노란 단추
+WHITE = "#ffffff"
+_NAVY = glass.tokens("navy")
+DARKEST, FEATURE, GOLD = _NAVY["--deep-1"], _NAVY["--feat-bg"], _NAVY["--accent"]   # 흐린 면 뒤로 지나갈 수 있는 것들: 짙은 남색 면, 흰 종이, 금색 표시
 
 
 class MathTest(unittest.TestCase):
@@ -47,7 +49,7 @@ class ReadableTest(unittest.TestCase):
 
     def test_text_on_frosted_surfaces_whatever_passes_behind(self):
         for variant in glass.VARIANTS:
-            found = glass.frosted(glass.tokens(variant), ("--ink", "--ink-2", "--ink-3", "--link"), (WHITE, DARKEST, "#11256f", GOLD))
+            found = glass.frosted(glass.tokens(variant), ("--ink", "--ink-2", "--ink-3", "--link"), (WHITE, DARKEST, FEATURE, GOLD))
             for name, value in found.items():
                 self.assertGreaterEqual(value, FLOOR, f"{variant} {name}: 흐린 면 위 대비 {value:.2f}")
 
@@ -82,7 +84,7 @@ class SheetsTest(unittest.TestCase):
             values = glass.tokens(variant)
             for name in ("--pane", "--pane-2", "--pane-line", "--frost-bg", "--frost", "--field", "--head-bg", "--head-rest", "--glass-shine"):
                 self.assertTrue(values.get(name), f"{variant}: {name}")
-            self.assertEqual(len(glass.lights(values["--field"])), 4, variant)
+            self.assertEqual(glass.lights(values["--field"]), [], variant)       # 색이 번지는 바탕을 쓰지 않는다(2026-12-25)
         dark = glass.tokens("midnight")
         self.assertNotEqual(dark["--pane"], glass.tokens("navy")["--pane"])     # 어두운 변형은 어두운 유리를 쓴다
 

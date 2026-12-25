@@ -24,7 +24,7 @@
 
 /* ── 첫 화면의 큰 머리 ── 오른쪽 위에 사진. 아래의 12개월 일정으로 내려가며 바탕에 잠긴다 */
 .hero-photo { position: absolute; inset: 0 0 auto auto; width: min(80%, 1720px); height: 480px; -webkit-mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) 18%, #000 40%); mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) 18%, #000 40%); }
-.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--photo-veil) / 0.18), transparent 26%, transparent 66%, var(--photo-deep)); }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--photo-veil) / 0.18), transparent 26%, transparent 56%, var(--photo-deep)); }
 .hero .hero-copy { min-height: 250px; }
 @media (min-width: 901px) and (max-width: 1320px) { .hero-photo { width: 66%; } }
 @media (max-width: 900px) {

@@ -1,7 +1,7 @@
 /* 화면 위에 뜨는 작은 창: 구독 안내, 전체 메뉴 */
 .sheet { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 0; border-radius: var(--radius-l); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-2); overflow: auto; }
 .sheet:focus { outline: none; }
-.sheet::backdrop { background: rgb(5 11 36 / 0.55); }
+.sheet::backdrop { background: rgb(12 22 38 / 0.55); }
 .sheet-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 16px 14px 24px; border-bottom: 1px solid var(--line-2); background: var(--surface); }
 .sheet-head h2 { font-size: 1.15rem; }
 .sheet-close { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--radius); background: none; color: var(--ink-3); }

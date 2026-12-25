@@ -12,7 +12,7 @@ html:has(.an-nav) { scroll-padding-top: calc(var(--head-h, 64px) + 66px); }
 .an-sec { display: grid; gap: 12px; padding: 22px 0; border-top: 1px solid var(--line-2); }
 .an-nav + .an-sec { border-top: 0; padding-top: 20px; }
 .an-sec h3 { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; scroll-margin-top: calc(var(--head-h, 64px) + 70px); }
-.an-sec h3::before { content: ""; width: 4px; height: 1.05em; border-radius: 2px; background: var(--accent); }
+.an-sec h3::before { content: ""; width: 4px; height: 1.05em; border-radius: 2px; background: var(--brand-bright); }
 .an-sec h3[data-flash="true"] { color: var(--brand-bright); }
 /* 문단: 접힌 채로는 이름과 요지 한 줄만 보이고, 누르면 글 전체가 펼쳐진다. 요지가 없는 문단(.an-plain)은 글이 바로 보인다 */
 .an-items { display: grid; }

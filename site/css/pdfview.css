@@ -19,15 +19,15 @@
 .pdf-text > :not(.markedContent), .pdf-text .markedContent span:not(.markedContent) { z-index: 1; --font-height: 0; --scale-x: 1; --rotate: 0deg; font-size: calc(var(--text-scale-factor) * var(--font-height)); transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); }
 .pdf-text .markedContent { display: contents; }
 .pdf-text span[role="img"] { -webkit-user-select: none; user-select: none; cursor: default; }
-.pdf-text ::selection { background: rgba(43, 89, 224, 0.3); color: transparent; }
+.pdf-text ::selection { background: rgba(45, 91, 147, 0.3); color: transparent; }
 .pdf-text br::selection { background: transparent; }
 .pdf-text .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: 0; cursor: default; -webkit-user-select: none; user-select: none; }
 .pdf-text.selecting .endOfContent { top: 0; }
 /* 찾은 곳: 모두는 노랑, 지금 가리키는 곳은 주황 */
-::highlight(pdf-find) { background-color: rgba(255, 204, 0, 0.45); color: transparent; }
-::highlight(pdf-find-now) { background-color: rgba(255, 122, 0, 0.62); color: transparent; }
-.pdf-hit { border-radius: 2px; background: rgba(255, 204, 0, 0.45); }
-.pdf-hit-now { background: rgba(255, 122, 0, 0.62); }
+::highlight(pdf-find) { background-color: rgba(210, 166, 64, 0.45); color: transparent; }
+::highlight(pdf-find-now) { background-color: rgba(181, 97, 58, 0.6); color: transparent; }
+.pdf-hit { border-radius: 2px; background: rgba(210, 166, 64, 0.45); }
+.pdf-hit-now { background: rgba(181, 97, 58, 0.6); }
 /* 도구 줄의 찾기 칸 */
 .pdf-find { flex: 1 1 260px; min-width: 0; max-width: 460px; margin-left: auto; }
 .pdf-find-box { display: flex; align-items: center; gap: 6px; height: 44px; }

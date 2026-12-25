@@ -43,7 +43,7 @@
 }
 
 .tool-state { padding: 0 9px; border-radius: 999px; background: var(--surface-2); color: var(--ink-3); font-size: 0.76rem; font-weight: 700; line-height: 1.75; white-space: nowrap; }
-.tool-state[data-open] { background: var(--accent); color: var(--on-accent); }
+.tool-state[data-open] { background: var(--accent-soft); color: var(--warn); }
 .tool-origin { display: flex; align-items: baseline; gap: 8px; font-size: 1.1rem; letter-spacing: -0.015em; }
 .tool-none { padding: 14px 22px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); color: var(--ink-2); font-size: var(--fs-s); }
 
