@@ -1,7 +1,7 @@
 // 검색 결과의 한 줄. 갈래마다 무엇을 보여 주고 어디로 보낼지를 여기에서 정한다.
 // 줄의 꼴은 모두 같다: 위에 작은 글(날짜, 갈래), 이름, 낱말이 나온 문장. 찾은 낱말은 칠해 보인다.
 // 소식의 출처 이름은 보여 주지 않는다.
-import { SECTOR } from "../../cn/names.js";
+import { SECTOR, STATE } from "../../cn/names.js";
 import { dateOf } from "../../data.js";
 import { split } from "../../laws/engine.js";
 import { waitLabel } from "../../laws/ready.js";
@@ -87,9 +87,12 @@ function dateHit(hit, { needles }) {
 
 function codeHit(hit, { needles }) {
   const entry = hit.row.ref;
+  const has = (value) => split(value || "", needles).some(([, on]) => on);
+  const called = [entry.ko, entry.text, entry.shown].some(has) ? [] : (hit.row.called || []).filter(has).slice(0, 3);   // 품목명에 찾은 낱말이 없으면 그 낱말이 든 다른 이름을 함께 보인다
   return inside(`#cn-${entry.codes[0]}`, [
-    facts([SECTOR[entry.sector] || entry.sector, hit.row.form === "proposed" ? "확대 개정안의 품목" : "부속서 I의 품목"]),
-    name([h("span", { class: "hit-code", text: entry.shown }), h("span", { lang: "en" }, marked(entry.text, needles))]),
+    facts(hit.row.form === "head" ? ["4자리 코드", entry.later ? "확대 개정안의 품목" : STATE[entry.state][0]] : [SECTOR[entry.sector] || entry.sector, hit.row.form === "proposed" ? "확대 개정안의 품목" : "부속서 I의 품목"]),
+    name([h("span", { class: "hit-code", text: entry.shown }), ...(entry.ko ? marked(entry.ko, needles) : []), entry.text ? h("span", { class: entry.ko ? "hit-alt" : null, lang: "en" }, marked(entry.text, needles)) : null]),
+    called.length ? text(`다른 이름: ${called.join(", ")}`, needles) : null,
   ]);
 }
 
@@ -110,6 +113,12 @@ function bookHit(hit, { needles }) {
     name(marked(section.title, needles)),
     passage(hit, needles, (section.body || [])[0]),
   ]);
+}
+
+// EU 공식 질의응답의 질문 하나. 누르면 그 질문을 펼친 화면으로 간다.
+function qaHit(hit, { needles }) {
+  const { id, no, q, short, section } = hit.row.ref;
+  return inside(`#qa-q${id}`, [facts(["EU 공식 질의응답", `${section} ${no}`]), name(marked(q, needles)), passage(hit, needles, short)]);
 }
 
 // 배출량 보고서 안내의 시트나 질문 하나
@@ -139,7 +148,7 @@ function partHit(hit, { needles, actNames }) {
   ], { onclick: () => remember(needles) });
 }
 
-const DRAW = { news: newsHit, rules: ruleHit, terms: termHit, book: bookHit, report: reportHit, dates: dateHit, codes: codeHit, files: fileHit, laws: lawHit, acts: partHit, guides: partHit };
+const DRAW = { news: newsHit, rules: ruleHit, terms: termHit, book: bookHit, qa: qaHit, report: reportHit, dates: dateHit, codes: codeHit, files: fileHit, laws: lawHit, acts: partHit, guides: partHit };
 
 // 찾은 것 하나를 그린다. kind는 갈래(js/search/find.js의 KINDS와 조문의 acts, guides).
 export function hitNode(kind, hit, context) {

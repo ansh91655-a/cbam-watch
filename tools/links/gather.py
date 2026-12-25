@@ -14,7 +14,7 @@ QUOTED = re.compile(r"https?://(?:[^\s()<>‘’“”\"'가-힣]|\([^\s()<>‘�
 MENUS = {
     "items": "소식", "regulations": "규제", "handbook": "해설서", "procedures": "입법 절차", "duties": "의무 일정", "toolkit": "기업 활용 자료",
     "events": "일정", "calc": "비용 추정", "cn": "품목 코드", "factor": "CBAM 계수", "sectors": "부문별 정보", "refs": "관련 법령",
-    "documents": "문서 자료실", "laws": "규정 원문", "prices": "인증서 가격",
+    "documents": "문서 자료실", "laws": "규정 원문", "qa": "공식 질의응답", "prices": "인증서 가격",
     "digests": "주간 요약", "topics": "주제", "terms": "용어집", "prepare": "역할별 준비", "roadmap": "첫 신고 일정", "routes": "생산공정", "site": "사이트 정보",
 }
 UNSHOWN = {"fetched"}        # 화면에 나오지 않는 값(자료를 받아 온 주소)

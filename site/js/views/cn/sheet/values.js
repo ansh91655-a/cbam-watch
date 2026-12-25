@@ -3,6 +3,7 @@ import { euros, percent, tonnes } from "../../../calc/numbers.js";
 import { benchmarks, LIST_LIMIT, markedUp, splitByPeriod } from "../../../cn/sheet.js";
 import { spaced } from "../../../cn/names.js";
 import { h, pill, table } from "../../../ui/dom.js";
+import { goodName } from "../../../ui/goodname.js";
 
 const ORIGIN = { kr: "대한민국", other: "그 밖의 나라와 영역" };
 const num = (value) => (value === null || value === undefined ? h("td", { class: "num" }, [h("span", { "aria-hidden": "true", text: "–" }), h("span", { class: "sr", text: "값 없음" })]) : h("td", { class: "num", text: tonnes(value) }));
@@ -52,7 +53,7 @@ export function valuesSection(book, good, now) {
     : "기본값으로 신고할 때는 기본값 표에 표시된 생산경로의 B열 값을 적용합니다.";
   return h("section", { class: "sheet-sec sheet-values", "aria-labelledby": "h-sheet-values" }, [
     h("h3", { id: "h-sheet-values", text: "기본값과 CBAM 벤치마크" }),
-    h("p", { class: "sheet-name", lang: "en", text: good.text }),
+    goodName(good, "p", "sheet-name"),
     h("div", { class: "sheet-two" }, [
       h("div", { class: "sheet-block" }, [
         h("p", { class: "sheet-label" }, [h("span", { text: "내재배출량의 기본값" }), h("small", { text: "제품 1톤당 tCO2e" })]),
@@ -82,7 +83,7 @@ export function goodsSection(query, lines, total, year, priceText) {
     ]),
     h("ul", { class: "sheet-goods" }, lines.slice(0, LIST_LIMIT).map((one) => h("li", {}, [
       h("a", { class: "cn-code", href: `#cn-${one.code}`, text: spaced(one.code) }),
-      h("span", { class: "sheet-good-text", lang: "en", text: one.text }),
+      goodName(one, "span", "sheet-good-text"),
       h("dl", { class: "sheet-good-nums" }, [
         h("div", {}, [h("dt", { text: "기본값" }), h("dd", { text: tonnes(one.value) })]),
         h("div", {}, [h("dt", { text: "인증서" }), h("dd", { text: `${tonnes(one.perTonne)}개` })]),

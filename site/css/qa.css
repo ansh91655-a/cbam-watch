@@ -1,0 +1,84 @@
+/* EU 공식 질의응답(views/qa.js): 역할과 주제의 표, 찾는 칸, 질문의 목록 */
+
+/* 찾는 곳: 왼쪽에 표, 오른쪽에 단어와 부문, 역할의 설명 */
+.qa-finder { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr); gap: 20px 40px; align-items: start; }
+.qa-pick { display: grid; gap: 10px; min-width: 0; }
+.qa-hint { margin: -4px 0 4px; font-size: var(--fs-s); color: var(--ink-2); }
+.qa-side { display: grid; gap: 14px; padding-top: 4px; }
+.qa-side .field { display: grid; }
+.qa-side :is(input, select) { width: 100%; }
+.qa-roles { margin: 6px 0 0; border-top: 2px solid var(--brand); }
+.qa-roles summary { display: none; padding: 11px 0; border-bottom: 1px solid var(--line-2); font-weight: 700; cursor: pointer; }
+.qa-roles:not([open]) summary { display: list-item; }   /* 접힌 채로 화면이 넓어지면(태블릿을 돌릴 때) 다시 펼 수 있게 */
+.qa-roles dl { display: grid; margin: 0; }
+.qa-roles dl > div { padding: 10px 0; border-bottom: 1px solid var(--line-2); }
+.qa-roles dt { font-weight: 700; }
+.qa-roles dd { margin: 2px 0 0; font-size: var(--fs-s); line-height: 1.6; color: var(--ink-2); }
+
+/* 표의 칸: 누르는 단추가 칸을 가득 채운다. 바탕의 짙기는 질문의 수를 따른다 */
+.qa-table th { white-space: normal; word-break: keep-all; }
+.qa-table .table-wrap tbody td.num { padding: 3px; vertical-align: middle; text-align: center; }
+.qa-table thead th.num { text-align: center; }
+.qa-table tbody th { padding-block: 10px; vertical-align: middle; font-weight: 600; }
+.qa-table tr[data-whole] > * { border-bottom: 1px solid var(--line); }
+.qa-table tr[data-whole] .qa-cell { font-weight: 700; }
+.qa-cell { display: block; width: 100%; min-height: 38px; padding: 4px; border: 0; border-radius: 0; background: color-mix(in srgb, var(--brand) calc(var(--w) * 26%), var(--pane-2)); color: var(--ink); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; transition: box-shadow 0.15s; }
+.qa-cell:hover { box-shadow: inset 0 0 0 2px var(--brand-bright); }
+.qa-cell[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); font-weight: 700; }
+.qa-cell:disabled { color: var(--ink-3); cursor: default; box-shadow: none; }
+
+/* 질문의 목록 */
+.qa-results { display: grid; gap: 16px; }
+.qa-results .sec-head h2:focus { outline: none; }
+.qa-results .sec-head .linklike { font-size: var(--fs-s); color: var(--link); }
+.qa-list { display: grid; gap: 34px; }
+.qa-part { display: grid; gap: 0; }
+.qa-part-name:not([hidden]) { display: flex; align-items: baseline; gap: 10px; padding-bottom: 10px; font-size: 1.12rem; }
+.qa-part-no { font-variant-numeric: tabular-nums; color: var(--brand-bright); }
+.qa-rows { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--brand); }
+.qa-rows > li { border-bottom: 1px solid var(--line-2); }
+.qa-item > summary { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 10px; padding: 16px 40px 16px 4px; list-style: none; cursor: pointer; }
+.qa-item > summary::-webkit-details-marker { display: none; }
+.qa-item > summary::after { content: ""; position: absolute; top: 24px; right: 12px; width: 8px; height: 8px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(45deg); transition: transform 0.2s; }
+.qa-item[open] > summary::after { top: 29px; transform: rotate(-135deg); }
+.qa-item > summary:hover .qa-q { color: var(--link); }
+.qa-no { padding-top: 2px; font-size: 0.92rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--brand-bright); }
+.qa-main { display: grid; gap: 5px; min-width: 0; }
+.qa-q { font-size: 1.04rem; font-weight: 700; line-height: 1.5; letter-spacing: -0.012em; }
+.qa-sector { margin-right: 10px; padding: 1px 8px; border: 1px solid var(--line); font-size: 0.78rem; font-weight: 600; letter-spacing: 0; color: var(--ink-2); white-space: nowrap; }
+.qa-short { text-wrap: pretty; line-height: 1.65; color: var(--ink-2); }
+.qa-later { display: block; text-wrap: pretty; margin-top: 3px; padding: 6px 12px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); font-size: var(--fs-s); line-height: 1.6; }
+.qa-later b { margin-right: 8px; }
+
+/* 펼친 답 */
+.qa-body { display: grid; gap: 12px; margin: 0 0 22px 66px; padding: 18px 22px 20px; background: var(--surface-2); }
+.qa-body:empty { min-height: 60px; }
+.qa-body p { margin: 0; }
+.qa-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.qa-en { font-size: var(--fs-s); color: var(--ink-2); }
+.qa-body .law-body { min-width: 0; }
+.qa-body .law-row:hover > p { background: none; }
+.qa-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: var(--fs-s); font-weight: 600; }
+.qa-rule a { font-weight: 600; }
+.qa-source { max-width: 74em; font-size: var(--fs-s); color: var(--ink-3); }
+
+@media (max-width: 900px) {
+  .qa-finder { grid-template-columns: minmax(0, 1fr); }
+  .qa-roles summary { display: list-item; }
+}
+@media (min-width: 641px) and (max-width: 900px) { .qa-roles dl { grid-template-columns: 1fr 1fr; column-gap: 28px; } }
+@media (max-width: 640px) {
+  .qa-table th, .qa-table .table-wrap tbody td.num { padding-inline: 3px; font-size: 0.8rem; line-height: 1.35; }
+  .qa-table :is(thead, tbody) th:first-child { padding-left: 10px; }
+  .qa-table table { table-layout: fixed; }
+  .qa-table th:first-child { width: 27%; }
+  .qa-table thead th.num { font-size: 0.74rem; letter-spacing: -0.04em; }
+  .qa-cell { min-height: 42px; font-size: 0.94rem; }
+  .qa-item > summary { grid-template-columns: minmax(0, 1fr); padding: 14px 34px 14px 0; }
+  .qa-no { padding: 0; font-size: 0.84rem; }
+  .qa-body { margin: 0 0 18px; padding: 16px 16px 18px; }
+}
+@media print {
+  .qa-finder, .qa-tools, .qa-more, .qa-item > summary::after { display: none; }
+  .qa-body { margin-left: 0; background: none; }
+}

@@ -1,12 +1,19 @@
 // 인증서 비용 추정의 자료(data/calc.json)에서 값을 고르는 일. 화면과 떨어져 있어 시험할 수 있다(tests/test_calc.py가 node로 돌린다).
 // 자료는 법령의 표에서 만든 것이다: 품목마다의 기본값과 CBAM 벤치마크(A열·B열), 마크업, 부문 간 보정계수, 벤치마크의 연도 구간.
+import { nearest, shorter, wordsOf } from "../cn/words.js";
+
+// 4자리 코드마다의 이름과 업계에서 부르는 말: { "7318": ["스크루·볼트·너트 등", "볼트", "너트", …] }. 품목명으로 찾을 때 쓴다(영국 비용 추정의 자료도 같은 꼴이다)
+export function headWords(heads) {
+  return Object.fromEntries((heads || []).map(([code, ...names]) => [code, names]));
+}
 
 // 사이트에 실린 짧은 꼴(자리로 읽는 배열)을 이름이 붙은 꼴로 편다.
 export function unpack(book) {
   const rows = (book.rows || []).map(([shown, text, origin, direct, indirect, total]) => ({ shown, text, origin, direct, indirect, total }));
   const variant = ([value, route, period]) => ({ value, route, period });
-  const goods = (book.goods || []).map(([code, text, sector, a, b, defaults]) => ({
-    code, text, sector, a: a.map(variant), b: b.map(variant),
+  const heads = headWords(book.heads);
+  const goods = (book.goods || []).map(([code, text, sector, a, b, defaults, ko]) => ({
+    code, text, ko: ko || "", also: heads[code.slice(0, 4)] || [], remark: (book.remarks || {})[code] || "", sector, a: a.map(variant), b: b.map(variant),
     defaults: defaults.map(([row, route, ...benchmark]) => ({ row: rows[row], route, benchmark })),
   }));
   return { ...book, rows, goods };
@@ -94,7 +101,8 @@ export function defaultBenchmarkAt(good, pair, span, route = "") {
   return { value: high === null ? value : Math.max(value, high), route: picked, routeAlt: high === null ? "" : ALLOY_HIGH };
 }
 
-// 품목 찾기: 코드의 앞자리나 이름의 낱말로 찾는다. 숫자만 넣으면 코드로 본다.
+// 품목 찾기: 코드의 앞자리나 이름의 낱말(국문과 영문)로 찾는다. 숫자만 넣으면 코드로 본다.
+// 이름이 맞는 품목을 앞에, 그 품목이 드는 4자리 코드의 이름과 업계에서 부르는 말("열연강판")이 맞는 품목을 뒤에 둔다. 견주는 규칙은 cn/words.js에 있다.
 export function search(goods, text, limit = 8) {
   const query = String(text || "").trim().toLowerCase();
   if (!query) return [];
@@ -103,6 +111,8 @@ export function search(goods, text, limit = 8) {
     const asked = code.slice(0, 8);
     return goods.filter((good) => good.code.startsWith(asked) || asked.startsWith(good.code)).slice(0, limit);   // 표가 4자리나 6자리로 적은 품목은 더 긴 코드로도 찾는다
   }
-  const words = query.split(/\s+/);
-  return goods.filter((good) => words.every((word) => good.text.toLowerCase().includes(word))).slice(0, limit);
+  return nearest(goods, wordsOf(query), (good) => ({ name: `${good.ko || ""}|${good.text}`, trade: good.also })).slice(0, limit);
 }
+
+// 이름이 맞는 품목이 없을 때 대신 찾을 말("육각볼트" → "볼트"). 없으면 ""
+export const instead = (goods, text) => shorter(text, [...new Set(goods.flatMap((good) => good.also || []))]);

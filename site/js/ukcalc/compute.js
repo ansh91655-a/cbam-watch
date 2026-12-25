@@ -6,6 +6,7 @@
 //   낼 금액           = 세액 − 탄소가격 경감(세액을 넘지 못한다)
 // 탄소가격 경감의 셈은 relief.js가 한다. 물량과 배출량은 톤 단위로 반올림하지 않는다(화면의 '계산 근거와 가정'에 적었다).
 import { amount } from "../calc/numbers.js";
+import { headWords } from "../calc/tables.js";
 import { relief } from "./relief.js";
 
 export const CUSTOM = "custom";          // 요율을 손으로 넣은 것
@@ -13,7 +14,8 @@ const INTENSITY_DIGITS = 5;              // 배출집약도를 반올림하는 �
 
 // 사이트에 실린 짧은 꼴(자리로 읽는 배열)을 이름이 붙은 꼴로 편다.
 export function unpack(book) {
-  return { ...book, goods: (book.goods || []).map(([code, text, sector, value, note]) => ({ code, text, sector, value, note: note || "" })) };
+  const heads = headWords(book.heads);
+  return { ...book, goods: (book.goods || []).map(([code, text, sector, value, note, ko]) => ({ code, text, ko: ko || "", also: heads[code.slice(0, 4)] || [], sector, value, note: note || "" })) };
 }
 
 export const roundIntensity = (value) => Number(Number(value).toFixed(INTENSITY_DIGITS));

@@ -16,6 +16,7 @@
 .calc-change { white-space: nowrap; }
 .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 18px; align-items: start; }
 .calc-field { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.calc-field .linklike { color: var(--link); }
 .calc-field .field input, .calc-field .field select { width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
 .calc-row { display: grid; gap: 6px; justify-items: start; }
 .calc-label { font-size: 0.8rem; font-weight: 600; color: var(--ink-3); }

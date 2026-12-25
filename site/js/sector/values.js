@@ -3,6 +3,7 @@
 // 화면 요소를 다루지 않으므로 node로 시험한다(tests/test_sitejs.py).
 import { defaultRoutes } from "../calc/compute.js";
 import { benchmarks, markedUp } from "../cn/sheet.js";
+import { nearest, wordsOf } from "../cn/words.js";
 import { csvText } from "../ui/csv.js";
 
 export const PAGE = 40;   // 표에 한 번에 보여 주는 줄 수
@@ -19,7 +20,7 @@ export function valueRows(book, sector) {
     const routes = benchmarks(book, good).filter((one) => one.route).length;
     for (const pair of good.defaults) {
       rows.push({
-        code: good.code, text: good.text, shown: String(pair.row.shown).replace(/\s/g, ""), rowText: pair.row.text, origin: pair.row.origin,
+        code: good.code, text: good.text, ko: good.ko, also: good.also, shown: String(pair.row.shown).replace(/\s/g, ""), rowText: pair.row.text, origin: pair.row.origin,
         direct: pair.row.direct, indirect: pair.row.indirect, total: pair.row.total, route: pair.route, routeName: routeName(book, pair.route),
         benchmark: pair.benchmark, routes, split: good.defaults.length > 1,
       });
@@ -28,7 +29,8 @@ export function valueRows(book, sector) {
   return rows;
 }
 
-// 찾는 말로 줄을 고른다. 숫자만 넣으면 코드의 앞자리로, 글자를 넣으면 품목 이름(법령의 영문)과 생산경로 이름의 낱말로 본다.
+// 찾는 말로 줄을 고른다. 숫자만 넣으면 코드의 앞자리로, 글자를 넣으면 품목 이름(국문과 영문)과 생산경로 이름의 낱말로 본다.
+// 그 품목이 드는 4자리 코드의 이름과 업계에서 부르는 말로도 찾고, 이름이 잘 맞는 줄을 앞에 둔다(비용 추정의 품목 찾기와 같은 규칙이다).
 export function filterRows(rows, text) {
   const query = String(text || "").trim().toLowerCase();
   if (!query) return rows;
@@ -38,8 +40,8 @@ export function filterRows(rows, text) {
     const exact = code.length > 8 ? rows.filter((row) => row.shown.startsWith(code)) : [];
     return exact.length ? exact : rows.filter((row) => row.code.startsWith(code.slice(0, 8)) || row.shown.startsWith(code));
   }
-  const words = query.split(/\s+/);
-  return rows.filter((row) => words.every((word) => `${row.text} ${row.rowText} ${row.routeName}`.toLowerCase().includes(word)));
+  const words = wordsOf(query);
+  return words.length ? nearest(rows, words, (row) => ({ name: `${row.ko || ""}|${row.text}|${row.rowText}|${row.routeName}`, trade: row.also })) : rows;
 }
 
 // 품목 하나의 생산경로마다의 벤치마크(펼친 줄에 싣는다): [{ route, name, a: [...], b: [...], used(기본값으로 신고할 때 쓰는 경로인지) }]

@@ -29,6 +29,7 @@ import { render as roadmap } from "./views/roadmap.js";
 import { render as prepare } from "./views/prepare.js";
 import { render as docs } from "./views/docs.js";
 import { render as laws } from "./views/laws.js";
+import { render as qa } from "./views/qa.js";
 import { render as law } from "./views/law.js";
 import { render as changes } from "./views/changes.js";
 import { render as pdf } from "./views/pdf.js";
@@ -42,9 +43,9 @@ import { render as design } from "./views/design.js";
 import { render as search } from "./views/search.js";
 import { render as missing } from "./views/missing.js";
 
-const VIEWS = { home, news, toolkit, report, item, rules, procedure, price, calc, ukcalc, countries, calendar, roadmap, prepare, docs, laws, law, changes, pdf, terms, cn, sector, handbook, about, feedback, design, search, missing };
+const VIEWS = { home, news, toolkit, report, item, rules, procedure, price, calc, ukcalc, countries, calendar, roadmap, prepare, docs, laws, qa, law, changes, pdf, terms, cn, sector, handbook, about, feedback, design, search, missing };
 // 브라우저 탭에 적는 화면 이름. 화면이 이름을 돌려주면(소식 하나의 제목 등) 그것을 쓴다.
-const NAMES = { news: "소식", toolkit: "기업 활용 자료", report: "사업자 배출량 보고서 작성 안내", item: "소식", rules: "규제", procedure: "입법 절차", price: "인증서 가격", calc: "EU CBAM 인증서 비용 추정", ukcalc: "영국 CBAM 비용 추정", countries: "국가별 기본값 비교", calendar: "일정", roadmap: "첫 CBAM 신고까지의 일정", prepare: "역할별 준비 목록", docs: "문서 자료실", laws: "규정 원문", pdf: "PDF 나란히 보기", law: "규정 원문", changes: "개정 비교", terms: "용어집", cn: "품목 코드 조회", sector: "부문별 정보", handbook: "CBAM 해설서", about: "이용 안내", feedback: "의견 보내기", design: "색 변형", search: "검색" };
+const NAMES = { news: "소식", toolkit: "기업 활용 자료", report: "사업자 배출량 보고서 작성 안내", item: "소식", rules: "규제", procedure: "입법 절차", price: "인증서 가격", calc: "EU CBAM 인증서 비용 추정", ukcalc: "영국 CBAM 비용 추정", countries: "국가별 기본값 비교", calendar: "일정", roadmap: "첫 CBAM 신고까지의 일정", prepare: "역할별 준비 목록", docs: "문서 자료실", laws: "규정 원문", qa: "EU 공식 질의응답", pdf: "PDF 나란히 보기", law: "규정 원문", changes: "개정 비교", terms: "용어집", cn: "품목 코드 조회", sector: "부문별 정보", handbook: "CBAM 해설서", about: "이용 안내", feedback: "의견 보내기", design: "색 변형", search: "검색" };
 const SITE_NAME = "CBAM 규제동향";
 const fresh = { text: "데이터를 불러오는 중", state: "ok" };
 

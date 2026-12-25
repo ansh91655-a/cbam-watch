@@ -75,7 +75,7 @@ class OnePlaceTest(unittest.TestCase):
             self.assertRegex(tokens, rf"{name}: ")
             self.assertIn(f"var({name})", table)
         for sheet in sorted(CSS.glob("*.css")):
-            if sheet.name not in ("table.css", "handbook-print.css"):
+            if sheet.name not in ("table.css", "handbook-print.css", "calc-paper.css"):   # 뒤의 둘은 종이에 찍을 때의 꼴이다
                 for rule in re.findall(r"[^{}]*\.table-wrap(?!\.table-stack)[^{}]*\{[^}]*\}", sheet.read_text(encoding="utf-8")):
                     self.assertNotRegex(rule, r"(?:background|border|box-shadow|border-radius):", f"{sheet.name}: 표의 색과 테두리는 table.css에서 정한다")
 

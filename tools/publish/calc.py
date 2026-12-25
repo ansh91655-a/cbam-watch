@@ -168,11 +168,12 @@ def blocking(found):
     return [row for row in found if not row[1].startswith(DRIFT)]
 
 
-def public(terms, goods):
+def public(terms, goods, exchange=()):
     """사이트에 실을 모양. 저장소 안의 파일 경로와 대조용 대목은 빼고, 품목은 자리로 읽는 짧은 꼴로 줄인다.
 
     rows: [코드, 이름, 출처 표(kr 또는 other), 직접, 간접(없으면 null), 합계]
     goods: [코드, 이름, 부문, A열 값들, B열 값들, 기본값 짝들]  값은 [수, 경로, 연도 구간], 짝은 [행 자리, 경로, 2026~27년 벤치마크, 2028~30년 벤치마크]
+    exchange: 원화 환산 칸에 넣어 줄 참고 환율. 영국 정부가 분기마다 고시하는 값(tools/publish/ukcalc.py)의 가장 최근 분기만 싣는다: { average(환율을 낸 분기), won, euro(1파운드당 금액) }
     """
     sources = {source["key"]: {"text": source["text"], "url": source["url"]} for source in terms["sources"]}
     return {
@@ -187,6 +188,7 @@ def public(terms, goods):
         "glossary": [{"key": term["key"], "ko": term["ko"], "en": term["en"], "abbr": term.get("abbr", ""), "text": term["text"],
                       "sources": [sources[key] for key in keys_of(term)]} for term in terms["glossary"]],
         "sources": list(sources.values()),
+        "exchange": [{key: row[key] for key in ("average", "won", "euro")} for row in list(exchange)[-1:]],
         "korea": goods["builtFrom"]["defaults"]["korea"]["caption"],
         "rows": [[row["shown"], row["text"], row["origin"], row["direct"], row["indirect"], row["total"]] for row in goods["rows"]],
         "goods": [[good["code"], good["text"], good["sector"], good["a"], good["b"],

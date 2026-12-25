@@ -92,6 +92,10 @@ export function plan(site) {
   // 첫 신고 일정: 첫 역할, 다른 역할들, 없는 역할(첫 역할을 보여 준다)
   const roads = read(site, "roadmap.json", { roles: [] }).roles || [];
   const roadmap = roads.length ? ["#roadmap", ...roads.slice(1).map((role) => `#roadmap-${role.key}`), "#roadmap-nobody"] : [];
+  // EU 공식 질의응답: 처음 화면, 역할과 주제를 고른 화면, 질문 하나를 펼친 주소, 없는 것을 적은 주소
+  const asked = read(site, "qa.json", { sections: [] }).sections.flatMap((section) => section.items);
+  const later = asked.find((one) => one.later);
+  const qa = asked.length ? ["#qa", "#qa-operator.s4", "#qa-steel", later ? `#qa-q${later.id}` : null, "#qa-none"] : [];
   // 배출량 보고서 안내: 개요, 표와 그림이 있는 시트 둘, 요약본, 품목 하나의 입력 항목, 부문을 고른 점검표, 질문, 없는 시트
   const report = read(site, "report/sheets.json", null) ? ["#report", "#report-b", "#report-i", "#report-result", "#report-goods.72081000", "#report-check.steel", "#report-faq", "#report-none"] : [];
   // 사이트 검색: 빈 화면, 여러 갈래에서 찾는 말, 품목 코드, 찾지 못하는 말
@@ -103,7 +107,7 @@ export function plan(site) {
     widths: [360, 390, 768, 1024, 1440, 1920, 2400],
     views: ["#home", "#news", topics[0] ? `#news-${topics[0].code}` : null, "#news-recent", "#toolkit", "#toolkit-support", "#toolkit-manual", "#toolkit-monthly", ...report, item, itemWithRefs, "#rules", ...(rules.groups || []).map((group) => `#rules-${group.code}`),
       "#rules-recent", "#rules-recent-90", ...procedure, ...missing,
-      "#price", "#calc", good, ...british, ...nations, "#calendar", "#calendar-2027", "#calendar-2027.role-verifier", "#calendar-2028", ...roadmap, ...prepare, "#cn", "#cn-7208", ...sheets, "#sector", "#sector-aluminium", "#sector-electricity", "#sector-steel.values", "#sector-cement.values", "#sector-electricity.values", ...handbook, ...drawn, ...scoped, whole, "#docs", ...laws, "#terms", "#about", "#design", ...search].filter(Boolean),
+      "#price", "#calc", good, ...british, ...nations, "#calendar", "#calendar-2027", "#calendar-2027.role-verifier", "#calendar-2028", ...roadmap, ...prepare, "#cn", "#cn-7208", "#cn-볼트", ...sheets, "#sector", "#sector-aluminium", "#sector-electricity", "#sector-steel.values", "#sector-cement.values", "#sector-electricity.values", ...handbook, ...drawn, ...scoped, whole, "#docs", ...qa, ...laws, "#terms", "#about", "#design", ...search].filter(Boolean),
     // 규제 화면: 규제마다 네 너비로
     ruleWidths: [360, 768, 1440, 1920],
     rules: (rules.regulations || []).map(rule),
@@ -111,7 +115,7 @@ export function plan(site) {
     axeWidths: [1280, 390],
     themes: ["", "?theme=white", "?theme=midnight"],
     axeViews: [...new Set(["#home", "#news", item, itemWithRefs, "#rules", "#rules-recent", procedure[0], procedure[3], missing[0], rule(withAnalysis), rule(withFigure), rule(withTable), "#price", "#calc", good, british[1], nations[1],
-      "#calendar", "#calendar-2027.role-verifier", roadmap[0], roadmap[3], prepare[0], prepare[1], "#cn-7208", sheets[0], "#sector", "#sector-electricity", "#sector-cement.values", handbook[0], handbook[1], ...drawn, ...scoped, "#docs", "#laws", law, acts[1] ? `#law-${acts[1].id}.art-1` : null, small ? `#pdf-${small}.p2` : null, actPdf ? `#pdf-${actPdf}.p2` : null, revised ? `#changes-${revised.id}` : null, "#news-recent", "#toolkit", "#toolkit-support", report[0], report[1], report[4], report[5], report[6], "#terms", "#about", search[1]].filter(Boolean))],
+      "#calendar", "#calendar-2027.role-verifier", roadmap[0], roadmap[3], prepare[0], prepare[1], "#cn-7208", "#cn-볼트", sheets[0], "#sector", "#sector-electricity", "#sector-cement.values", handbook[0], handbook[1], ...drawn, ...scoped, "#docs", qa[0], qa[1], qa[3], "#laws", law, acts[1] ? `#law-${acts[1].id}.art-1` : null, small ? `#pdf-${small}.p2` : null, actPdf ? `#pdf-${actPdf}.p2` : null, revised ? `#changes-${revised.id}` : null, "#news-recent", "#toolkit", "#toolkit-support", report[0], report[1], report[4], report[5], report[6], "#terms", "#about", search[1]].filter(Boolean))],
     good,
     // 글 속 용어 풀이를 다뤄 보는 화면: 해설서의 장 하나와, 요약에 용어가 나오는 소식 하나(용어의 자료가 있을 때), 범위가 있는 장
     glossViews: (glossBody.terms || []).length ? [handbook[1], glossed ? `#item-${glossed.id}` : null, ...scopedGloss.map((chapter) => `#handbook-${chapter.id}`)].filter(Boolean) : [],

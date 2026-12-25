@@ -119,7 +119,7 @@ export async function render(main, arg) {
         state.relief.covered = "";
         history.replaceState(null, "", good ? `#ukcalc-${good.code}` : "#ukcalc");
         draw(good ? "#ukcalc-tonnes" : "#ukcalc-q");
-      }, typed, { id: "ukcalc-q", label: "품목(영국 품목 코드 8자리 또는 영문 품목명)",
+      }, typed, { id: "ukcalc-q", label: "품목(영국 품목 코드 8자리 또는 품목명)",
         more: (good) => (inEurope.has(good.code) ? { href: `#cn-${good.code}`, text: "EU CBAM의 품목 종합 정보 보기" } : null) }),
       ...(state.good ? conditions() : []));
     show();
@@ -128,6 +128,6 @@ export async function render(main, arg) {
   }
 
   fill(main, head, box, said, out, notesPanel("h-ukcalc-notes", { formula: book.formula, items: book.notes,
-    foot: `기본값은 ${koreanDate(book.goodsUpdated)}, 요율은 ${koreanDate(book.ratesUpdated)} 기준 자료입니다. 품목 ${book.goods.length}개의 품목명은 영국 정부의 영문 표기를 그대로 사용합니다.` }));
+    foot: `기본값은 ${koreanDate(book.goodsUpdated)}, 요율은 ${koreanDate(book.ratesUpdated)} 기준 자료입니다. 품목 ${book.goods.length}개의 국문 품목명은 참고 번역입니다. 품목의 정확한 범위는 영국 정부의 영문 표기를 기준으로 확인해 주세요.` }));
   draw();
 }

@@ -62,7 +62,7 @@ def _goods(sector, cn, calc_codes):
         """이 줄의 코드로 시작하는 품목 가운데 기본값·벤치마크가 정해진 첫 품목의 코드(비용 추정으로 잇는다)."""
         return next((code for code in calc_codes if any(code.startswith(prefix) for prefix in row.get("codes", []))), "")
 
-    return {"rows": [{"shown": row["shown"], "text": row["text"], "ex": bool(row.get("ex")), "gases": row.get("gases", []), "directOnly": bool(row.get("directOnly")),
+    return {"rows": [{"shown": row["shown"], "text": row["text"], "ko": row.get("ko", ""), "ex": bool(row.get("ex")), "gases": row.get("gases", []), "directOnly": bool(row.get("directOnly")),
                       "codes": row.get("codes", []), "calc": priced(row)} for row in rows],
             "gases": gases, "directOnly": sum(1 for row in rows if row.get("directOnly")), "both": sum(1 for row in rows if not row.get("directOnly"))}
 

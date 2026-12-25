@@ -6,6 +6,8 @@
 //   본문은 줄바꿈으로 나눠 넣는다. 엔진이 낱말이 나온 줄 하나를 골라 보여 주기 때문이다.
 //   names는 그 기록을 부르는 이름들이다. 찾는 말이 이름과 똑같으면 맨 앞에 둔다(js/search/find.js).
 
+import { standing } from "../cn/find.js";
+
 const lines = (...parts) => parts.flat(3).map((part) => String(part || "").trim()).filter(Boolean).join("\n");
 
 function row(kind, id, names, body, ref, extra = {}) {
@@ -44,15 +46,23 @@ export function dateRows(events, duties) {
   ];
 }
 
-// 품목 코드: 부속서 I의 품목 이름(영문). 현행 목록(current)과 확대 개정안의 목록(proposed)을 함께 싣는다.
+// 품목 코드: 부속서 I의 품목 이름(국문 참고 번역과 영문). 현행 목록(current)과 확대 개정안의 목록(proposed)을 함께 싣는다.
 // 같은 줄이 두 목록에 다 있으면 현행 목록의 것만 남긴다.
+// 4자리 코드(heads)는 업계에서 부르는 말("열연강판")로도 찾는다. 목록에 같은 코드의 줄이 있으면 그 줄에 말을 보태고, 없으면 따로 한 줄로 싣는다.
 export function codeRows(book) {
   const current = (book && book.current) || [];
   const same = new Set(current.map((entry) => `${entry.shown}|${entry.sector}`));
   const fresh = ((book && book.proposed) || []).filter((entry) => !same.has(`${entry.shown}|${entry.sector}`));
-  return [...current.map((entry) => [entry, "current"]), ...fresh.map((entry) => [entry, "proposed"])]
+  const heads = new Map(((book && book.heads) || []).map((head) => [head.code, head]));
+  const listed = [...current.map((entry) => [entry, "current"]), ...fresh.map((entry) => [entry, "proposed"])]
     .filter(([entry]) => entry && Array.isArray(entry.codes) && entry.codes.length)
-    .map(([entry, form]) => row("codes", `${form}-${entry.codes[0]}-${entry.sector}`, [entry.text], lines(entry.shown, entry.codes.join(" ")), entry, { form }));
+    .map(([entry, form]) => {
+      const head = heads.get(entry.shown);
+      if (head) heads.delete(entry.shown);
+      return row("codes", `${form}-${entry.codes[0]}-${entry.sector}`, [entry.ko, entry.text, ...(head ? [head.name, ...head.words] : [])], lines(entry.shown, entry.codes.join(" ")), entry, { form, called: head ? [head.name, ...head.words] : [] });
+    });
+  const wide = [...heads.values()].map((head) => row("codes", `head-${head.code}`, [head.name, ...head.words], lines(head.code), { codes: [head.code], shown: head.code, ko: head.name, text: "", ...standing(head.code, book) }, { form: "head", called: head.words }));
+  return [...listed, ...wide];
 }
 
 // 원문 대장: 문서 이름과 파일 이름. 규정 원문에 번역해 실은 문서(acts)이면 그 국문 이름으로도 찾는다.
@@ -92,6 +102,13 @@ export function reportRows(guide, book) {
       { at: ["result", ""], from: "요약본", title: result.title, lead: (result.lead || {}).text })] : []),
     ...((guide && guide.faq) || []).map((one) => row("report", `faq-${one.id}`, [one.q], lines(noted(one.a)), { at: ["faq", one.id], from: "자주 묻는 질문", title: one.q, lead: noted(one.a)[0] })),
   ];
+}
+
+// EU 공식 질의응답: 질문 하나가 한 줄이다. 국문과 영문의 질문이 이름이고, 한 줄 답과 이후 바뀐 내용이 본문이다. ref에는 그 질문이 든 장의 이름(section)을 더한다.
+// 답의 전문은 규정 원문의 글(가이던스와 안내 자료)에서 찾는다.
+export function qaRows(book) {
+  return ((book && book.sections) || []).flatMap((section) => section.items.map((item) =>
+    row("qa", item.id, [item.q, item.en], lines(item.short, (item.later || {}).text), { ...item, section: section.name })));
 }
 
 // 규정 원문의 문서: 법령과 안내 문서의 이름(국문 이름, 공식 이름, 짧은 이름). 본문은 따로 찾는다(js/ui/lawfind.js의 corpus).

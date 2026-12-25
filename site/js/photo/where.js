@@ -18,6 +18,7 @@ export const WHERE = {
   handbook: "ijmuiden",
   terms: "library",
   laws: "library",
+  qa: "consult",
   docs: "files",
   "sector-steel": "scrap",
   "sector-aluminium": "extrusion",
