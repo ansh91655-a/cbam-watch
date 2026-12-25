@@ -14,7 +14,7 @@
 .soon h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .soon-what { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: var(--fs-s); line-height: 1.6; color: var(--ink-2); }
 .soon > li[data-near] { background: var(--feat-bg); color: var(--on-feat); }
-.soon > li[data-near] .soon-day b { color: var(--on-feat-link); }
+.soon > li[data-near] .soon-day b { color: var(--accent); }
 .soon > li[data-near] :is(.soon-day time, .soon-what) { color: var(--on-feat-2); }
 .soon > li + li { border-top: 1px solid var(--line-2); }
 .soon > li[data-near] + li[data-near] { box-shadow: -1px 0 0 color-mix(in srgb, var(--on-feat) 16%, transparent), 0 -1px 0 color-mix(in srgb, var(--on-feat) 16%, transparent); border-color: transparent; }
@@ -70,7 +70,7 @@
 .closing h3 a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 
 /* 고르는 줄: 좁으면 한 줄로 두고 옆으로 민다(기업 활용 자료와 같다) */
-.slide-chips .n { font-size: 0.8rem; font-variant-numeric: tabular-nums; opacity: 0.8; }
+.slide-chips .n { font-size: 0.8rem; font-variant-numeric: tabular-nums; opacity: 0.9; }
 @media (max-width: 760px) {
   .slide-chips { flex-wrap: nowrap; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; }
   .slide-chips::-webkit-scrollbar { display: none; }

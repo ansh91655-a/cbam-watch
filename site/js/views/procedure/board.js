@@ -1,6 +1,7 @@
 // 입법 절차 화면의 '진행 중인 규제의 현재 단계'. 절차가 끝나지 않은 규제마다 따르는 절차와 지나온 단계, 지금 서 있는 단계, 다음 일정을 표 한 줄에 놓는다.
 import { current, dots, kindOf, ongoing } from "../../procedure/model.js";
 import { dotTrack } from "../../procedure/parts.js";
+import { toneOf } from "../../rules/stages.js";
 import { h, table } from "../../ui/dom.js";
 import { countdown, koreanDate } from "../../ui/format.js";
 import { stackable } from "../../ui/stack.js";
@@ -11,7 +12,7 @@ function row(book, rule) {
   if (!kind) return null;
   const where = current(kind, rule);
   const label = `주요 단계 ${rule.progress.total}개 중 ${rule.progress.passed}개 완료`;
-  return h("tr", { "data-tone": rule.tone || "progress" }, [
+  return h("tr", { "data-tone": toneOf(rule) }, [
     h("th", { scope: "row" }, h("a", { href: `#rules-${rule.id}` }, ruleName(rule))),
     h("td", { class: "board-way" }, [
       h("a", { class: "board-kind", href: `#procedure-${kind.key}`, text: kind.name }),

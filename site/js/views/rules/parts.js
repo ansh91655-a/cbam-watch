@@ -1,4 +1,5 @@
 // 규제 화면들이 함께 쓰는 작은 조각: 현재 단계의 표시와 다음 단계의 줄. 모양은 css/rules.css에 있다.
+import { toneOf } from "../../rules/stages.js";
 import { h, safeLink, unsplit } from "../../ui/dom.js";
 import { countdown, keepWhole, koreanDate } from "../../ui/format.js";
 
@@ -11,7 +12,7 @@ export function ruleName(rule) {
 
 // 현재 단계: 점과 글. 바탕을 칠하지 않아 목록에 여럿 놓여도 규제명보다 앞서 보이지 않는다.
 export function stageMark(rule) {
-  return h("span", { class: "stage-mark", "data-tone": rule.tone || "progress", text: rule.stage });
+  return h("span", { class: "stage-mark", "data-tone": toneOf(rule), text: rule.stage });
 }
 
 // 다음 일정의 날과 남은 날수. 그 날이 지났으면 지난 날수가 나온다(자료를 고치기 전까지 날짜를 감추거나 '미정'으로 적지 않는다).

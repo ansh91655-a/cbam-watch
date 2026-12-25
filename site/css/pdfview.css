@@ -23,7 +23,7 @@
 .pdf-text br::selection { background: transparent; }
 .pdf-text .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: 0; cursor: default; -webkit-user-select: none; user-select: none; }
 .pdf-text.selecting .endOfContent { top: 0; }
-/* 찾은 곳: 모두는 노랑, 지금 가리키는 곳은 주황 */
+/* 찾은 곳: 모두는 금색, 지금 가리키는 곳은 적갈색 */
 ::highlight(pdf-find) { background-color: rgba(210, 166, 64, 0.45); color: transparent; }
 ::highlight(pdf-find-now) { background-color: rgba(181, 97, 58, 0.6); color: transparent; }
 .pdf-hit { border-radius: 2px; background: rgba(210, 166, 64, 0.45); }

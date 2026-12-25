@@ -36,14 +36,14 @@
 }
 
 /* 묶음을 고르는 줄: 좁으면 한 줄로 두고 옆으로 민다 */
-.tool-chips .n { font-size: 0.8rem; font-variant-numeric: tabular-nums; opacity: 0.8; }
+.tool-chips .n { font-size: 0.8rem; font-variant-numeric: tabular-nums; opacity: 0.9; }
 @media (max-width: 760px) {
   .tool-chips { flex-wrap: nowrap; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; }
   .tool-chips::-webkit-scrollbar { display: none; }
 }
 
 .tool-state { padding: 0 9px; border-radius: 999px; background: var(--surface-2); color: var(--ink-3); font-size: 0.76rem; font-weight: 700; line-height: 1.75; white-space: nowrap; }
-.tool-state[data-open] { background: var(--accent-soft); color: var(--warn); }
+.tool-state[data-open] { background: var(--accent); color: var(--on-accent); }
 .tool-origin { display: flex; align-items: baseline; gap: 8px; font-size: 1.1rem; letter-spacing: -0.015em; }
 .tool-none { padding: 14px 22px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); color: var(--ink-2); font-size: var(--fs-s); }
 

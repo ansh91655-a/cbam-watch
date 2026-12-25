@@ -1,5 +1,6 @@
 // 첫 화면의 '규제 진행 상황': 아직 끝나지 않은 규제를, 다음 일정이 가까운 것부터 그다음은 최근에 달라진 것부터 몇 건 표에 놓는다(rules/latest.js).
 import { byInterest, latest } from "../../rules/latest.js";
+import { toneOf } from "../../rules/stages.js";
 import { h, table, unsplit } from "../../ui/dom.js";
 import { koreanDate, today } from "../../ui/format.js";
 import { stackable } from "../../ui/stack.js";
@@ -12,7 +13,7 @@ function row(rule, now) {
   const last = latest(rule, now);
   return h("tr", {}, [
     h("td", {}, h("a", { href: `#rules-${rule.id}` }, unsplit(rule.name))),
-    h("td", {}, h("span", { class: "stage-chip", "data-tone": rule.tone, text: rule.stage })),
+    h("td", {}, h("span", { class: "stage-chip", "data-tone": toneOf(rule), text: rule.stage })),
     h("td", { class: "cell-line" }, last ? [h("span", { class: "hr-kind", text: `${last.label} ` }), h("time", { datetime: last.date, text: koreanDate(last.date) })] : []),
     h("td", { text: last ? last.text : "" }),
   ]);

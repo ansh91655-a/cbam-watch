@@ -48,6 +48,7 @@
 /* ── 다른 메뉴와 첫 화면에 놓는 해설서의 그림(js/figure/book.js) ── */
 .book-fig { min-width: 0; }
 .book-fig[data-wide] .fig { max-width: none; background: var(--pane); border: 1px solid var(--pane-line); box-shadow: var(--shadow-1); }
+.book-fig[data-wide] .fig-cap-mark { background: var(--surface-2); }   /* 흰 판 위에서는 이름표의 흰 바탕이 보이지 않는다 */
 .book-fig-more { margin-top: 8px; font-size: var(--fs-s); }
 
 /* ── 핵심 정리 ── 장의 맨 앞 */

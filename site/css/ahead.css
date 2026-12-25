@@ -37,6 +37,6 @@
 .ahead .yl-months span:has(small) { border-left-color: var(--on-deep-3); }
 .ahead .yl-months b { color: var(--on-deep-2); }
 .ahead .yl-months small { color: var(--on-deep-3); }
-/* 큰 머리의 주 단추: 빛과 알약 모양 없이 모서리 8px(다른 곳의 주 단추는 그대로) */
-.hero .btn-main { padding: 12px 20px; border-radius: 8px; box-shadow: none; }
+/* 큰 머리의 주 단추: 빛과 알약 모양 없이 모서리 8px(다른 곳의 주 단추는 알약 모양) */
+.hero .btn-main { padding: 12px 20px; border-radius: 8px; }
 .hero .btn-main:hover { transform: none; }

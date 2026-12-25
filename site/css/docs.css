@@ -37,7 +37,7 @@ a.doc-title:is(:hover, :focus-visible) { color: var(--link); text-decoration: un
   .doc-table.table-stack td:nth-child(5) { grid-column: 1 / -1; }
 }
 /* 문서를 화면에서 바로 보는 창 */
-.viewer { width: min(1120px, 96vw); height: 92vh; max-width: none; max-height: none; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #525659; box-shadow: 0 40px 120px -20px rgb(2 6 23 / 0.6); }
+.viewer { width: min(1120px, 96vw); height: 92vh; max-width: none; max-height: none; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #525659; box-shadow: 0 40px 120px -20px rgb(12 22 38 / 0.6); }
 .viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .viewer::backdrop { background: rgb(12 22 38 / 0.66); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .viewer-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 11px 12px 11px 20px; background: #14253e; color: #fff; }
@@ -48,7 +48,7 @@ a.doc-title:is(:hover, :focus-visible) { color: var(--link); text-decoration: un
 .viewer-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid rgb(255 255 255 / 0.22); border-radius: 10px; background: rgb(255 255 255 / 0.06); color: #fff; font: inherit; font-size: 0.84rem; font-weight: 600; text-decoration: none; cursor: pointer; }
 .viewer-btn:hover { background: rgb(255 255 255 / 0.16); }
 .viewer-close { background: #fff; color: #14253e; border-color: #fff; }
-.viewer-close:hover { background: #e7ecfb; }
+.viewer-close:hover { background: #dfe6ef; }
 .viewer-frame { width: 100%; height: 100%; border: 0; background: #525659; }
 /* 이전 판과 달라진 곳 */
 .diff { display: grid; gap: 8px; margin-top: 10px; padding: 14px 16px; border-radius: 10px; font-weight: 400; background: var(--surface-2); font-size: var(--fs-s); }

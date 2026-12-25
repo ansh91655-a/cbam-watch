@@ -16,7 +16,7 @@
   --a-o1: #ab8863; --a-o2: #876747; --a-o3: #694f36;
   --a-r1: #dfae86; --a-r2: #c47d4f; --a-r3: #9a5a33;
   --a-p1: #f6e8d8; --a-p2: #e6caac; --a-p3: #cba884;
-  --a-sh: rgba(20, 37, 62, 0.12); --a-sm: #cbd4df; --a-line: rgba(20, 35, 58, 0.32);
+  --a-sh: rgba(20, 37, 62, 0.12); --a-sm: #cbd4df;
 }
 .art .k1 { fill: var(--a-k1); } .art .k2 { fill: var(--a-k2); } .art .k3 { fill: var(--a-k3); }
 .art .j1 { fill: var(--a-j1); } .art .j2 { fill: var(--a-j2); } .art .j3 { fill: var(--a-j3); }

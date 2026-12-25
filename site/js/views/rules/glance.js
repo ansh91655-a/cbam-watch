@@ -1,4 +1,5 @@
 // 규제 화면의 맨 위 '한눈에 보기': 한 줄 풀이, 절차의 길, 핵심 수치, 다음 일정, 누구에게 무엇이 달라지는지. 글은 data/glance.json에서 온다.
+import { toneOf } from "../../rules/stages.js";
 import { h } from "../../ui/dom.js";
 import { keepWhole } from "../../ui/format.js";
 import { icon } from "../../ui/icons.js";
@@ -25,7 +26,7 @@ function affected(who) {
 
 export function glancePanel(rule) {
   const short = rule.glance || { facts: [], who: [] };
-  return h("section", { class: "glance", "data-tone": rule.tone || "progress", "aria-labelledby": "h-glance" }, [
+  return h("section", { class: "glance", "data-tone": toneOf(rule), "aria-labelledby": "h-glance" }, [
     h("h2", { id: "h-glance", class: "sr", text: "한눈에 보기" }),
     h("div", { class: "glance-top" }, [
       h("p", { class: "rule-top" }, [stageMark(rule), h("span", { class: "rule-kind", text: rule.kind })]),

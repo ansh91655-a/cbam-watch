@@ -97,7 +97,7 @@ html[data-theme="white"] .nav-ink { background: var(--brand-bright); }
 
 /* 머리글: 조금이라도 내려오면 그림자가 생기고, 긴 글 화면에서는 읽은 만큼 아래 선이 찬다(js/ui/scrollcue.js) */
 .site-head { transition: box-shadow 0.25s; }
-html[data-scrolled] .site-head { box-shadow: 0 14px 34px -22px rgb(2 6 23 / 0.75); }
+html[data-scrolled] .site-head { box-shadow: 0 14px 34px -22px rgb(12 22 38 / 0.75); }
 .read-bar { position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
 html[data-theme="white"] .read-bar { background: var(--brand); }
 /* 맨 위로 가는 단추: 한참 내려왔을 때만 보인다 */

@@ -4,7 +4,7 @@ import { band } from "../ui/band.js";
 import { fill, h } from "../ui/dom.js";
 
 const VARIANTS = [
-  { key: "navy", name: "네이비", line: "짙은 남색 머리에 밝은 본문", about: "머리글과 첫 화면의 큰 머리, 화면 머리 띠를 짙은 남색으로 두고 본문은 밝게 둡니다. 금색은 기한과 최신 값에만 씁니다.", colors: ["#0c1626", "#14253e", "#1f3f6b", "#d2a640", "#f5f6f8", "#ffffff"] },
+  { key: "navy", name: "네이비", line: "짙은 남색 머리에 밝은 본문", about: "머리글과 첫 화면의 큰 머리, 화면 머리 띠를 짙은 남색으로 두고 본문은 밝게 둡니다. 금색은 기한과 최신 값처럼 먼저 보아야 할 곳에 씁니다.", colors: ["#0c1626", "#14253e", "#1f3f6b", "#d2a640", "#f5f6f8", "#ffffff"] },
   { key: "white", name: "화이트", line: "전체를 밝게", about: "머리 쪽까지 흰 바탕으로 두고, 지도와 강조만 파랑으로 둡니다. 가볍고 깔끔합니다.", colors: ["#ffffff", "#f4f6f8", "#2d5b93", "#1f3f6b", "#d2a640", "#17202c"] },
   { key: "midnight", name: "미드나잇", line: "전체를 어둡게", about: "본문까지 짙은 남색으로 둡니다. 어두운 곳에서 보기 편하고 숫자와 그림이 도드라집니다.", colors: ["#0c131d", "#141e2c", "#1d304b", "#86a8d2", "#d2a640", "#e9edf3"] },
 ];

@@ -6,8 +6,8 @@
   --bg: #f5f6f8;
   --surface: #ffffff;
   --surface-2: #eef1f5;
-  /* 유리 면(글래스모피즘). 본문 뒤에는 빛의 바탕(--field)을 깔고, 판과 카드는 반투명한 면에 밝은 테두리를 둔다.
-     --pane은 판과 카드, --pane-2는 그 안의 작은 칸과 단추·입력 칸(더 불투명하다), --pane-line은 유리의 밝은 테두리.
+  /* 유리 면(글래스모피즘). 본문은 옅은 회색 한 가지이고, 판과 카드는 거의 흰 면에 가는 테두리를 둔다.
+     --pane은 판과 카드, --pane-2는 그 안의 작은 칸과 단추·입력 칸(더 불투명하다), --pane-line은 그 테두리.
      뒤로 내용이 지나가는 면(붙어 있는 도구 줄, 펼침 목록, 작은 창)은 --frost-bg에 --frost로 뒤를 흐리게 한다(glass.css).
      불투명해야 하는 것(선을 가리는 점, 빛깔을 섞는 바탕)은 그대로 --surface를 쓴다. */
   --pane: rgba(255, 255, 255, 0.92);
@@ -30,8 +30,9 @@
   --on-brand: #ffffff;
   --accent: #d2a640;
   --accent-strong: #b4861f;
-  --accent-soft: #f6eedb;
+  --accent-soft: #f7e8bd;
   --on-accent: #17202c;
+  --focus: #a87c18;   /* 키보드 초점의 테두리. 옅은 회색과 하늘색 면 위에서도 3:1을 넘는다 */
   --link: #23528c;
   --ok: #2a6b4c;
   --warn: #7d5310;
@@ -40,14 +41,12 @@
   /* 어두운 면: 머리글, 첫 화면의 큰 머리, 화면 머리 띠, 바닥글 */
   --deep-1: #0c1626;
   --deep-2: #14253e;
-  --deep-3: #1f3a5e;
   --on-deep: #ffffff;
   --on-deep-2: #ccd5e1;
   --on-deep-3: #9eacbf;
   --tab-bg: #1d2e48;   /* 머리 띠의 탭: 어두운 면에 흰색을 조금 섞은 색 */
   --glass: rgba(255, 255, 255, 0.075);
   --glass-line: rgba(255, 255, 255, 0.17);
-  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 18px 40px -26px rgba(0, 0, 0, 0.7);   /* 어두운 면 위의 유리판: 위쪽 가장자리의 빛과 그림자 */
   --head-bg: rgba(14, 25, 43, 0.9);
   --head-rest: #0f1b2e;   /* 화면 맨 위에 있을 때의 머리글(비치지 않는다) */
   --head-line: rgba(255, 255, 255, 0.09);
@@ -68,12 +67,8 @@
   --feat-bg: #14253e;
   --on-feat: #ffffff;
   --on-feat-2: #ccd5e1;
-  --on-feat-3: #9eacbf;
-  --on-feat-link: #cfdcec;
   --tip-bg: #0c1626;
   --on-deep-link: #cfdcec;
-  --hl-from: #ffffff;
-  --hl-to: #ffffff;
   --map-land: rgba(170, 186, 208, 0.34);
   --map-eu: #b9c8dc;
   --map-kr: #d2a640;
@@ -115,7 +110,7 @@
   --radius-l: 18px;
   --radius-pill: 999px;
   --card-pad: 22px 24px;
-  /* 그림자에는 유리의 위쪽 가장자리에 맺히는 빛(안쪽의 밝은 선)이 함께 든다 */
+  /* 유리의 위쪽 가장자리에 맺히는 빛(안쪽의 밝은 선)은 미드나잇에만 있다(themes.css) */
   --shadow-1: 0 1px 2px rgba(20, 37, 62, 0.05), 0 10px 24px -20px rgba(20, 37, 62, 0.3);
   --shadow-2: 0 2px 6px rgba(20, 37, 62, 0.08), 0 22px 44px -26px rgba(20, 37, 62, 0.4);
 

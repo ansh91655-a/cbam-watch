@@ -85,7 +85,7 @@
 .sector-pages a[aria-current="page"] { background: var(--pane-2); color: var(--ink); font-weight: 700; box-shadow: var(--shadow-1); }
 .sector-facts dd a { color: inherit; text-decoration-color: color-mix(in srgb, var(--brand-bright) 60%, transparent); }
 .sector-side-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.sector-side-links .btn { padding: 7px 15px; font-size: 0.84rem; box-shadow: none; }
+.sector-side-links .btn { padding: 7px 15px; font-size: 0.84rem; }
 
 /* 기본값과 벤치마크의 표(#sector-<부문>.values) */
 .sv-facts { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }

@@ -82,7 +82,7 @@ class SheetsTest(unittest.TestCase):
     def test_every_variant_has_its_own_glass_values(self):
         for variant in glass.VARIANTS:
             values = glass.tokens(variant)
-            for name in ("--pane", "--pane-2", "--pane-line", "--frost-bg", "--frost", "--field", "--head-bg", "--head-rest", "--glass-shine"):
+            for name in ("--pane", "--pane-2", "--pane-line", "--frost-bg", "--frost", "--field", "--head-bg", "--head-rest"):
                 self.assertTrue(values.get(name), f"{variant}: {name}")
             self.assertEqual(glass.lights(values["--field"]), [], variant)       # 색이 번지는 바탕을 쓰지 않는다(2026-12-25)
         dark = glass.tokens("midnight")

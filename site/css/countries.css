@@ -1,6 +1,6 @@
 /* 국가별 기본값 비교. 조건을 넣는 칸과 수치 칸의 모양은 비용 추정(calc.css)과 같고, 여기에는 이 화면에만 있는 것을 둔다.
-   색: 대한민국은 노랑(--accent-strong), 비교하는 나라는 그림의 파랑(--chart-line), 나머지는 회색. 색만으로 가리지 않고 이름과 수를 늘 함께 적는다. */
-.ct-out { --ct-one: var(--chart-line); --ct-home: var(--accent-strong); --ct-rest: color-mix(in srgb, var(--ink-3) 42%, var(--surface)); }
+   색: 대한민국은 금색(--accent), 비교하는 나라는 그림의 파랑(--chart-line), 나머지는 회색. 색만으로 가리지 않고 이름과 수를 늘 함께 적는다. */
+.ct-out { --ct-one: var(--chart-line); --ct-home: var(--accent); --ct-rest: color-mix(in srgb, var(--ink-3) 42%, var(--surface)); }
 
 /* 비교할 국가: 고른 나라들과 나라를 더하는 칸 */
 .ct-picked { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }

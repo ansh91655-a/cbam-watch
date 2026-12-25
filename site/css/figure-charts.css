@@ -75,13 +75,13 @@ html[data-theme="midnight"] .fig-fall [data-way="total"] { --fall: var(--accent)
 .fig-month[data-quarter="even"] path { stroke: color-mix(in srgb, var(--chart-line) 40%, var(--surface)); }
 .fig-month text { fill: var(--ink-3); font-size: 11.5px; font-weight: 600; }
 .fig-ring-mark { --mark: var(--brand); }
-.fig-ring-mark[data-tone="key"] { --mark: var(--accent-strong); }
+.fig-ring-mark[data-tone="key"] { --mark: var(--accent); }
 .fig-ring-mark line { stroke: var(--mark); stroke-width: 1.6; }
 .fig-ring-dot { fill: var(--surface); stroke: var(--mark); stroke-width: 3; }
 .fig-ring-no { fill: var(--mark); stroke: var(--surface-2); stroke-width: 2; }
 .fig-ring-mark text { fill: var(--on-brand); font-size: 13px; font-weight: 800; }
 .fig-ring-mark[data-tone="key"] text, .fig-ring-list [data-tone="key"] .fig-rel-no { fill: var(--on-accent); color: var(--on-accent); }
-.fig-ring-list [data-tone="key"] .fig-rel-no { background: var(--accent-strong); }
+.fig-ring-list [data-tone="key"] .fig-rel-no { background: var(--accent); }
 .fig-ring-center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2px; padding: 0 32%; text-align: center; font-size: 0.8rem; line-height: 1.4; color: var(--ink-2); pointer-events: none; }
 .fig-ring-center strong { font-size: 1.15rem; }
 .fig-ring-list { display: grid; gap: 12px; margin: 0; padding: 0; width: 100%; list-style: none; font-size: var(--fs-s); line-height: 1.45; }
