@@ -6,6 +6,7 @@ import { band } from "../ui/band.js";
 import { fill, h } from "../ui/dom.js";
 import { icon } from "../ui/icons.js";
 import { groupTabs } from "../ui/tabs.js";
+import { credits } from "./about/credits.js";
 
 // 메뉴의 묶음과 그 화면들. 이름과 설명(detail)은 화면의 묶음을 적은 표(js/nav/map.js)에 있고, 설명이 있는 화면만 싣는다.
 const MENU = GROUPS.map((group) => ({ ...group, screens: screensOf(group).filter((one) => one.detail) })).filter((group) => group.screens.length);
@@ -63,5 +64,6 @@ export async function render(main) {
     band("이용 안내", "사이트 구성과 이용 시 유의 사항입니다.", groupTabs("about"), "about"),
     screens(),
     h("div", { class: "about-grid" }, sections.map(section)),
+    credits(),
   );
 }

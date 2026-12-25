@@ -8,6 +8,8 @@ html[data-theme="white"] {
   --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 32px -18px rgba(13, 27, 84, 0.24);
   --head-line: #e4e9f5;
   --hero-bg: linear-gradient(180deg, #ffffff, #f4f7ff);
+  --photo-deep: #f3f7ff;
+  --photo-veil: 243 247 255;
   --band-bg: radial-gradient(640px 260px at 88% 130%, rgba(43, 89, 224, 0.14), transparent 65%), linear-gradient(120deg, #ffffff, #f0f4ff);
   --foot-bg: #ffffff;
   --on-deep: #0b1230;

@@ -25,3 +25,7 @@
 .about-card h2 { font-size: 1.2rem; margin-bottom: 4px; }
 .about-card .chipicon { width: 38px; height: 38px; border-radius: 11px; }
 .about-card p { color: var(--ink-2); }
+
+/* 사진 출처: 사진마다 한 줄. 왼쪽에 무엇을 찍은 것인지, 오른쪽에 찍은 사람(게시 페이지로 가는 링크) */
+.credits { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-s); }
+.credits li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 9px 0; border-top: 1px solid var(--line-2); color: var(--ink-2); }

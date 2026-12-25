@@ -35,6 +35,8 @@ ICONS = {
     "pound": "pound-sterling", "countries": "earth",
     # 화면의 주소 보내기, 달력에 일정 담기
     "share": "share-2", "addday": "calendar-plus",
+    # 이용 안내의 사진 출처
+    "photo": "camera",
     # 비교할 것 더하기
     "plus": "plus",
 }

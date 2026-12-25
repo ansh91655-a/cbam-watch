@@ -1,11 +1,8 @@
-/* 실제 사진(js/ui/photo.js). 사진 파일은 고치지 않고, 짙은 면과 이어지게 하는 일은 여기에서 면을 덮어서 한다. */
+/* 실제 사진(js/ui/photo.js). 사진 파일은 고치지 않고, 바탕과 이어지게 하는 일은 여기에서 면을 덮어서 한다.
+   사진이 잠기는 바탕의 색은 --photo-deep, 덮는 면의 색은 --photo-veil이다(tokens.css, themes.css). 글씨가 놓이는 쪽은 늘 이 색이라 색 변형이 바뀌어도 읽힌다. */
 .photo { display: block; overflow: hidden; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .photo-line { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 10px; margin: 0; font-size: 0.72rem; line-height: 1.5; color: rgb(255 255 255 / 0.86); text-shadow: 0 1px 3px rgb(2 6 23 / 0.8); }
-
-/* 사진이 잠기는 바탕의 색. 글씨가 놓이는 쪽이 늘 이 색이라 테마가 바뀌어도 읽힌다 */
-:root { --photo-deep: #081031; --photo-veil: 8 16 49; }
-html[data-theme="white"] { --photo-deep: #f3f7ff; --photo-veil: 243 247 255; }
 
 /* ── 화면 머리 띠 ── 오른쪽에 사진, 왼쪽(제목)으로 갈수록 바탕에 잠긴다 */
 .view-head[data-photo] { background: var(--photo-deep); }
@@ -24,16 +21,15 @@ html[data-theme="white"] { --photo-deep: #f3f7ff; --photo-veil: 243 247 255; }
   .view-head[data-photo] > .photo-line { display: none; }
 }
 
-/* ── 첫 화면의 큰 머리 ── data-photo가 있으면 점 지도 대신 사진 */
-.hero[data-photo] { background: var(--photo-deep); }
+/* ── 첫 화면의 큰 머리 ── 오른쪽 위에 사진. 아래의 12개월 일정으로 내려가며 바탕에 잠긴다 */
 .hero-photo { position: absolute; inset: 0 0 auto auto; width: min(80%, 1720px); height: 480px; -webkit-mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) 18%, #000 40%); mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) 18%, #000 40%); }
 .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--photo-veil) / 0.18), transparent 26%, transparent 66%, var(--photo-deep)); }
-.hero[data-photo] .hero-copy { min-height: 250px; }
-.hero[data-photo] .hero-inner > .photo-line { position: absolute; right: 20px; top: 350px; z-index: 2; }
+.hero .hero-copy { min-height: 250px; }
+.hero .hero-inner > .photo-line { position: absolute; right: 20px; top: 350px; z-index: 2; }
 @media (max-width: 900px) {
   .hero-photo { width: 100%; height: 430px; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
   .hero-photo::after { background: linear-gradient(180deg, rgb(var(--photo-veil) / 0.6), rgb(var(--photo-veil) / 0.55) 40%, rgb(var(--photo-veil) / 0.74) 70%, rgb(var(--photo-veil) / 0.82)); }
-  .hero[data-photo] .hero-inner > .photo-line { display: none; }
+  .hero .hero-inner > .photo-line { display: none; }
 }
 
 /* ── 카드의 사진 ── */

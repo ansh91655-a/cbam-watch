@@ -13,11 +13,11 @@ from pathlib import Path
 
 from PIL import Image
 
+from tools.photos.shapes import SHAPES
+
 ROOT = Path(__file__).resolve().parents[2]
 BOOK = ROOT / "sources" / "photos.json"
 OUT = ROOT / "site" / "assets" / "photos"
-# 쓰임새: 이름 → (너비, 높이). hero는 첫 화면의 큰 머리, band는 화면 머리 띠, card는 부문·장·길잡이의 칸
-SHAPES = {"hero": (2000, 840), "tall": (900, 760), "band": (1500, 480), "card": (720, 450)}
 QUALITY = 74
 WIDTH = 3000   # 원본에서 받아 오는 너비
 

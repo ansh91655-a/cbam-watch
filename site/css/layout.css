@@ -75,8 +75,8 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 /* 화면 너비 끝까지 가는 면. 본문 폭 안에 있어도 양옆으로 뻗는다. */
 .bleed { margin-inline: calc(50% - 50vw); }
 
-/* 첫 화면의 큰 머리 */
-.hero { position: relative; background: var(--hero-bg); color: var(--on-deep); overflow: clip; }
+/* 첫 화면의 큰 머리. 오른쪽 위의 사진은 photo.css */
+.hero { position: relative; background: var(--photo-deep); color: var(--on-deep); overflow: clip; }
 .hero-inner { position: relative; display: grid; gap: 28px; padding-block: 56px 44px; }
 .hero-copy { position: relative; z-index: 2; display: grid; gap: 18px; max-width: 560px; }
 .hero-fresh { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 0; font-size: 0.8rem; color: var(--on-deep-3); font-variant-numeric: tabular-nums; }
@@ -85,27 +85,20 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 .hero h1 { font-size: var(--fs-hero); font-weight: 700; letter-spacing: -0.03em; line-height: 1.16; }
 .hero h1 .hl { color: var(--hl-from); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
-/* 지도는 오른쪽에 놓고 화면 끝으로 조금 내보낸다. 가장자리는 사방으로 흐리게 지운다(네모난 그림으로 보이지 않게). 그림 안의 것은 map.css */
-.hero-map { position: absolute; z-index: 1; top: 8px; right: -64px; width: min(66%, 708px); aspect-ratio: 1120 / 605; pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 91%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 93%, transparent); -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 91%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 93%, transparent); mask-composite: intersect; }
 /* 일정 그림 위의 한 줄: 새 소식 한 줄(home.css의 ticker). 일정 그림(.ahead)은 ahead.css */
 .hero-strip { position: relative; z-index: 2; display: flex; margin-top: -4px; }
 @media (max-width: 900px) {
   .hero-inner { padding-block: 36px 32px; }
   .hero-copy { order: 1; }
-  .hero-map { order: 2; position: relative; top: auto; right: auto; width: auto; max-width: 640px; margin: -10px -20px -14px; justify-self: center; inline-size: calc(100% + 40px);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent); }
   .hero-strip { order: 3; margin-top: 0; }
   .ahead { order: 4; }
 }
 
-/* 화면 머리 띠(첫 화면이 아닌 화면). 오른쪽에 점 지도를 옅게 깐다. */
+/* 화면 머리 띠(첫 화면이 아닌 화면). 사진이 있는 화면은 photo.css, 없는 화면은 오른쪽에 점 지도를 옅게 깐다. */
 .view-head { position: relative; background: var(--band-bg); color: var(--on-deep); overflow: clip; }
 .band-inner { position: relative; display: grid; gap: 8px; padding-block: 46px 42px; }
 .band-inner > :not(.band-map) { position: relative; z-index: 1; }
-/* 첫 화면의 지도에서 유럽 언저리만 크게 깐다. 뱃길과 한국의 점은 감춘다(머리 띠는 조용해야 한다) */
+/* 점 지도에서 유럽 언저리만 크게 깐다. 뱃길과 한국의 점은 감춘다(머리 띠는 조용해야 한다) */
 .band-map { position: absolute; top: -58px; right: -500px; width: 900px; aspect-ratio: 1120 / 605; opacity: 0.8; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 30%, transparent 62%); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 30%, transparent 62%); }
 .band-map .map-over, .band-map .map-kr { display: none; }

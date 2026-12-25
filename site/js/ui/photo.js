@@ -1,10 +1,9 @@
 // 실제 사진(assets/photos/<id>-<쓰임새>.webp). 파일은 tools/photos가 만들고, 어디에 놓을지는 photo/where.js가 정한다.
 // 사진은 꾸밈이므로 화면 낭독기에는 읽히지 않는다(alt=""). 큰 사진에는 장소와 찍은 사람을 작게 적는다.
 import { PHOTOS } from "../photo/book.js";
+import { SIZE } from "../photo/size.js";
 import { WHERE } from "../photo/where.js";
 import { h } from "./dom.js";
-
-const SIZE = { hero: [2000, 840], tall: [900, 760], band: [1500, 480], card: [720, 450] };
 
 export const photoFor = (name) => (Object.hasOwn(WHERE, name) ? WHERE[name] : null);
 
