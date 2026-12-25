@@ -9,7 +9,8 @@ import { gistOf, ruleName, stageMark } from "./parts.js";
 const time = (value) => (value ? h("time", { datetime: value, text: day(value) || value }) : h("span", { class: "ph-none", text: "-" }));
 
 // 이후에 고친 것: 개정·정정 규정은 하나씩, 관보의 정오표는 건수와 가장 새 날짜로
-function changed({ after, corrigenda }) {
+function changed({ after, corrigenda: known }) {
+  const corrigenda = known || [];   // null이면 정오표를 확인하지 않은 법령이다(표 아래의 글이 밝힌다)
   if (!after) return h("span", { class: "ph-none", text: "-" });   // 개정 기록을 받지 않는 법령(영국의 법률 등)
   if (!after.length && !corrigenda.length) return h("span", { class: "ph-none", text: "없음" });
   return [
@@ -27,7 +28,7 @@ function row(rule) {
     h("td", {}, time(dates.adopted)),
     h("td", {}, time(dates.published)),
     h("td", { class: "rd-start" }, [time(start), dates.later.length ? h("span", { class: "rd-later" }, ["일부 조문은 이후 적용: ", ...dates.later.flatMap((one, index) => [index ? ", " : "", time(one)])]) : null]),
-    h("td", { class: "rd-changed", "data-none": (dates.after || []).length || dates.corrigenda.length ? null : "" }, changed(dates)),
+    h("td", { class: "rd-changed", "data-none": (dates.after || []).length || (dates.corrigenda || []).length ? null : "" }, changed(dates)),
   ]);
 }
 
