@@ -5,6 +5,7 @@
 import { unpack as unpackEu } from "../calc/compute.js";
 import * as data from "../data.js";
 import { bookFigure } from "../figure/book.js";
+import { rename } from "../router.js";
 import { exchangeOf, startQuarter, unpack } from "../ukcalc/compute.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h } from "../ui/dom.js";
@@ -45,7 +46,7 @@ export async function render(main, arg) {
   const kept = recall(book);
   const basket = kept.basket;
   const state = kept.state && (!asked || kept.state.good === wanted) ? { ...fresh(), ...kept.state } : { ...fresh(), good: wanted };
-  if (state.good && !asked) history.replaceState(null, "", `#ukcalc-${state.good.code}`);
+  if (state.good && !asked) rename(`#ukcalc-${state.good.code}`);
   let typed = state.good ? "" : asked;
   const box = h("section", { class: "cn-box calc-box", "aria-label": "추정 조건" });
   const out = h("div", { class: "stack-l calc-out" });
@@ -61,7 +62,7 @@ export async function render(main, arg) {
       onLoad: (index) => {
         Object.assign(state, fresh(), restore(basket[index], book));
         typed = "";
-        history.replaceState(null, "", `#ukcalc-${state.good.code}`);
+        rename(`#ukcalc-${state.good.code}`);
         draw("#ukcalc-tonnes");
       },
     });
@@ -103,7 +104,7 @@ export async function render(main, arg) {
         h("button", { type: "button", class: "btn calc-reset", text: "초기화", onclick: () => {
           Object.assign(state, fresh());
           typed = "";
-          history.replaceState(null, "", "#ukcalc");
+          rename("#ukcalc");
           draw("#ukcalc-q");
         } }),
       ]),
@@ -114,7 +115,7 @@ export async function render(main, arg) {
     typed = "";
     Object.assign(state, { good, intensity: "" });     // 품목이 바뀌면 그 품목에 딸린 값은 비운다. 물량, 시기, 탄소가격은 그대로 둔다
     state.relief.covered = "";
-    history.replaceState(null, "", good ? `#ukcalc-${good.code}` : "#ukcalc");
+    rename(good ? `#ukcalc-${good.code}` : "#ukcalc");
     draw(good ? "#ukcalc-tonnes" : "#ukcalc-q");
   }
 

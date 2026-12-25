@@ -13,6 +13,7 @@ import { empty, fill, h, safeLink } from "../ui/dom.js";
 import { count } from "../ui/format.js";
 import { outMark } from "../ui/outmark.js";
 import { groupTabs } from "../ui/tabs.js";
+import { unloaded } from "../ui/unloaded.js";
 
 const OPS = [["", "전체"], ["changed", "변경"], ["added", "추가"], ["removed", "삭제"]];
 const OP_NAME = { changed: "변경", added: "추가", removed: "삭제" };
@@ -127,7 +128,7 @@ export async function render(main, arg) {
   const body = act && act.changes ? await data.changes(actId) : null;   // 달라진 곳이 있는 문서만 자료를 받는다(없는 파일을 청하지 않는다)
   if (!body || !body.revisions || !body.revisions.length) {
     fill(main, band("개정 비교", "", groupTabs("laws")),
-      empty(act ? "비교할 이전 판이 없습니다. 문서가 개정되면 변경 사항을 제공합니다." : "이 문서를 찾지 못했습니다."),
+      data.missed("laws/index") || (act && act.changes && !body) ? unloaded("비교 자료를") : empty(act ? "비교할 이전 판이 없습니다. 문서가 개정되면 변경 사항을 제공합니다." : "이 문서를 찾지 못했습니다."),
       h("p", {}, h("a", { href: act ? `#law-${actId}` : "#laws", text: act ? "이 문서의 원문과 번역 보기" : "규정 원문 목록으로" })));
     return "개정 비교";
   }

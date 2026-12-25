@@ -45,7 +45,7 @@ html[data-theme="white"] .hero { margin-top: 0; min-height: clamp(560px, calc(10
 .scene-tab:hover .st-line { background: rgba(255, 255, 255, 0.6); }
 .hero:is([data-paused], [data-held]) .scene-tab[aria-pressed="true"] .st-line { background: rgba(255, 255, 255, 0.75); }   /* 멈춘 동안에도 고른 장면이 보이게 */
 .st-name { font-size: 0.86rem; font-weight: 600; }
-.st-fact { overflow: hidden; font-size: 0.98rem; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.st-fact { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 0.98rem; font-weight: 600; text-wrap: balance; font-variant-numeric: tabular-nums; }
 .scene-tab[aria-pressed="true"], .scene-tab:hover { color: var(--on-deep); }
 .scene-pause { position: relative; flex: none; width: 40px; height: 40px; margin-top: 10px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 50%; background: none; transition: border-color 0.2s, background 0.2s; }
 .scene-pause::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 12px; transform: translate(-50%, -50%); background: linear-gradient(90deg, #ffffff 3px, transparent 3px 7px, #ffffff 7px); }

@@ -4,6 +4,7 @@
 import * as data from "../data.js";
 import { figureSection } from "../figure/section.js";
 import { readTerm } from "../laws/refs.js";
+import { rename } from "../router.js";
 import { categories, find } from "../terms/find.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h, table } from "../ui/dom.js";
@@ -22,6 +23,8 @@ export async function render(main, arg) {
   const count = h("p", { class: "count", role: "status" });
   const more = h("button", { class: "btn", type: "button", onclick: () => { state.shown += PAGE; draw(); } });
   const map = figureSection("h-term-map", "주요 용어의 관계", "certificates.sum", { lead: "제출할 인증서 수를 정하는 값들이 서로 어떻게 이어지는지를 나타냅니다." });
+  // 다른 화면으로 옮겨 가기 전에 찾던 말을 주소에 남긴다(뒤로 가기로 돌아오면 그 말로 걸러 보인다)
+  holder.addEventListener("click", (event) => { if (event.target.closest("a[href^='#']")) rename(state.text.trim() ? `#terms-${encodeURIComponent(state.text.trim())}` : "#terms"); });
   const change = (key) => (event) => { state[key] = event.target.value; state.shown = PAGE; draw(); };
 
   function draw() {

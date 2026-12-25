@@ -69,6 +69,8 @@ def add_event(body, args):
         event["checkedOn"] = today()
     if getattr(args, "step", ""):   # 절차의 어느 단계에서 일어난 일인지
         event["step"] = args.step
+    if getattr(args, "by", ""):     # 여러 기관이 함께 맡는 단계에서 그 일을 한 기관
+        event["by"] = args.by
     if any(old["date"] == event["date"] and old["text"] == event["text"] for old in rule["timeline"]):
         raise SystemExit("같은 줄이 이미 있음")
     rule["timeline"] = sorted(rule["timeline"] + [event], key=lambda row: row["date"])
@@ -217,6 +219,7 @@ def main(argv):
     event.add_argument("--path", default="")
     event.add_argument("--contains", action="append", default=[])
     event.add_argument("--step", default="")   # 절차의 단계(data/procedures.json의 kinds). 절차의 단계가 아닌 사건에는 주지 않는다
+    event.add_argument("--by", default="")     # 자문 의견을 낸 기관(advisory: 유럽경제사회위원회 등, auditors: 유럽회계감사원)
     tagging = commands.add_parser("step")
     for name in ("--id", "--date", "--starts", "--step"):
         tagging.add_argument(name, required=True)

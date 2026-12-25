@@ -1599,7 +1599,9 @@
    "listed": "2026-11-10",
    "checkedAt": "2026-11-10T21:03:30+09:00",
    "authoring": "자동",
-   "backfill": true
+   "backfill": true,
+   "use": "training",
+   "until": "2026-09-02"
   },
   {
    "id": "20260623-motir-599d8a",
@@ -2449,7 +2451,8 @@
    "checkedAt": "2026-11-10T21:03:30+09:00",
    "authoring": "자동",
    "backfill": true,
-   "brief": true
+   "brief": true,
+   "until": "2025-12-11"
   },
   {
    "id": "20251106-keco-cbam-f8f8ad",
@@ -6089,7 +6092,8 @@
    "brief": true,
    "listed": "2026-11-25",
    "checkedAt": "2026-11-25T08:21:24+09:00",
-   "authoring": "자동"
+   "authoring": "자동",
+   "until": "2026-12-07"
   },
   {
    "id": "20261125-carbon-pulse-464467",

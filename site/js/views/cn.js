@@ -117,7 +117,7 @@ export async function render(main, arg) {
     fill(holder, named ? byName(input.value, book) : result(input.value, book, rule));
   }
   input.addEventListener("input", show);
-  holder.addEventListener("click", (event) => { if (event.target.closest(".cn-named-list a")) rename(hrefFor(input.value)); });   // 이름으로 찾은 목록에서 옮겨 가기 전에, 뒤로 가기로 이 목록에 돌아오도록 주소를 맞춰 둔다
+  holder.addEventListener("click", (event) => { if (event.target.closest("a[href^='#']")) rename(hrefFor(input.value)); });   // 결과에서 다른 화면으로 옮겨 가기 전에, 뒤로 가기로 이 결과에 돌아오도록 주소를 맞춰 둔다
   const form = h("form", { class: "cn-form", role: "search", onsubmit: (event) => {
     event.preventDefault();
     rename(hrefFor(input.value));
@@ -127,7 +127,7 @@ export async function render(main, arg) {
     h("button", { class: "btn btn-primary", type: "submit" }, [icon("search", 16), h("span", { text: "조회" })]),
   ]);
   const examples = h("p", { class: "cn-examples" }, [h("span", { text: "예시" }), ...EXAMPLES.map((code) => h("button", {
-    type: "button", class: "pill", text: code, onclick: () => { input.value = code; rename(address()); show(); },
+    type: "button", class: "pill", text: code, onclick: () => { input.value = code; rename(hrefFor(code)); show(); },
   }))]);
   // 유의 사항은 조회 칸 바로 뒤에 둔다: 넓은 화면(wide.css)에서 둘이 나란히 놓인다
   fill(main, head, h("section", { class: "cn-box" }, [form, examples, holder]), notes(), hint, annex(book));

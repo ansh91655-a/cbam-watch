@@ -33,6 +33,8 @@ console.log(JSON.stringify({
   ongoing: ongoing(rules).map((one) => one.id),
   council: activity(book, rules, 'council', 5).map((one) => [one.rule.id, one.step.key]),
   parliament: activity(book, rules, 'parliament', 2).map((one) => one.event.date),
+  opinions: Object.fromEntries(['advisory', 'auditors'].map((who) => [who, activity(book, [{ timeline: [{ date: '2026-03-19', by: 'advisory' }, { date: '2026-03-25', by: 'auditors' }, { date: '2026-04-01' }],
+    progress: { kind: 'cod', steps: [{ key: 'advisory', events: [0, 1, 2] }] } }], who).map((one) => one.event.date)])),
   press: activity(book, rules, 'parliament', 50).some((one) => one.event.press) || activity(book, rules, 'commission', 50).some((one) => one.event.press),
   lanes: plan.lanes, rows: plan.rows, count: cod.steps.length,
   cells: Object.fromEntries(['proposal', 'advisory', 'ep-referral', 'ep-mandate', 'council-position', 'trilogue', 'provisional', 'publication'].map((key) => [key, cell(key)])),
@@ -113,6 +115,14 @@ class ProcedureViewTest(unittest.TestCase):
         self.assertEqual(seen["council"], [["talks", "council-position"], ["done", "council-adoption"]])   # 새 것부터
         self.assertEqual(seen["parliament"], ["2026-08-01", "2026-05-10"])
         self.assertFalse(seen["press"])                                                                  # 기관이 한 일에는 언론 보도로만 아는 일을 싣지 않는다
+
+    def test_an_opinion_belongs_to_the_institution_that_gave_it(self):
+        # 자문 의견의 단계는 두 기관이 함께 맡는다. 낸 기관(by)이 적힌 의견은 그 기관에만, 적히지 않은 것은 두 곳에 다 싣는다
+        self.assertEqual(self.seen["opinions"], {"advisory": ["2026-04-01", "2026-03-19"], "auditors": ["2026-04-01", "2026-03-25"]})
+        rules = regulations.public(read_json(regulations.SOURCE), [])["regulations"]
+        by = {event["by"] for rule in rules for event in rule["timeline"] if "by" in event}
+        known = {who for kind in read_json(procedures.SOURCE)["kinds"] for step in kind["steps"] for who in step.get("who", [])}
+        self.assertTrue(by and by <= known, by)
 
     def test_the_lane_figure_puts_parallel_tracks_side_by_side(self):
         seen = self.seen

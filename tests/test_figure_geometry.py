@@ -26,7 +26,7 @@ console.log(JSON.stringify({
   path: path([[0, 0], [50, 0], [50, 40], [100, 40]]), line: path([[0, 0], [100, 0]]), badge: badge([[0, 0], [10, 0], [10, 80], [40, 80]]), head: head([[0, 0], [100, 0]]),
   angles: [angle('01-01'), angle('07-02'), angle('12-31')], spread: gaps(spreadOut([100, 101, 102, 300])), kept: spreadOut([10, 50, 90]), order: spreadOut([10, 10, 10, 10]),
   when: [ringWhen({ dates: ['09-30'], edge: '까지' }), ringWhen({ dates: ['03-31', '06-30'], when: '각 분기 말' }), ringWhen({ dates: ['11-01'] })],
-  codes: [keepWhole('2523 29 00'), keepWhole('7208 등 3개'), keepWhole('정정 (EU) 2026/1740'), keepWhole('2027년 9월 30일까지 3건'), keepWhole(null)],
+  codes: [keepWhole('2523 29 00'), keepWhole('7208 등 3개'), keepWhole('정정 (EU) 2026/1740'), keepWhole('2027년 9월 30일까지 3건'), keepWhole('부속서 III의 표'), keepWhole(null)],
   years: ['2027년', '2026년 7월~8월', '2026년 12월', '2026년분', '2027년부터', '2028년 1월 1일~2028년 3월 31일', '전환기간', null].map(bandYear),
   marks: [whenText({ date: '2027-02-01', edge: '부터' }), whenText({ date: '2027-02-01', edge: '부터' }, '2027년 '), whenText({ date: '2028-05-31' }, '2027년 '), whenText({ when: '2026년 7월부터 12월까지' }, '2026년 '), whenText({ when: '늦어도 2027년' }, '2027년 '), whenText({ when: '2026년' }, '2026년 ')],
   stages: STAGES, counted: rules.map((rule) => [rule.id, stageOf(rule)]),
@@ -76,7 +76,7 @@ class GeometryTest(unittest.TestCase):
         self.assertEqual(self.seen["order"], sorted(self.seen["order"]))
 
     def test_codes_and_dates_do_not_break_across_lines(self):
-        self.assertEqual(self.seen["codes"], ["2523\u00a029\u00a000", "7208 등 3개", "정정 (EU)\u00a02026/1740", "2027년 9월\u00a030일까지 3건", ""])
+        self.assertEqual(self.seen["codes"], ["2523\u00a029\u00a000", "7208 등 3개", "정정 (EU)\u00a02026/1740", "2027년 9월\u00a030일까지 3건", "부속서\u00a0III의 표", ""])
 
     def test_a_date_does_not_repeat_the_year_of_its_band(self):
         self.assertEqual(self.seen["years"], ["2027년 ", "2026년 ", "2026년 ", "", "", "", "", ""])

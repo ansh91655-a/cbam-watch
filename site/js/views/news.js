@@ -13,11 +13,13 @@ import { newsList } from "../ui/card.js";
 import { empty, fill, h } from "../ui/dom.js";
 import { today } from "../ui/format.js";
 import { select } from "../ui/select.js";
-import { topicAbout, topicList, topicName, topicOf } from "../ui/topics.js";
+import { loadTopics, topicAbout, topicList, topicName, topicOf } from "../ui/topics.js";
+import { unloaded } from "../ui/unloaded.js";
 
 const PAGE = 20;
 const PER_TOPIC = 3;
 const PREVIEW_FROM = 8;     // 주제마다 앞에 보일 소식을 이만큼의 새 소식 가운데에서 고른다
+const KEEP_MS = 180;        // 글자를 넣는 동안에는 이만큼 쉬었을 때 조건을 남긴다
 const NOTICES = "notices";  // 없앤 화면(국내 공지·자료)의 주소에 쓰던 값
 
 // 주제마다 앞에 보일 소식: 새 소식 몇 건 가운데 요약이 있는 것을 먼저 고르고(제목이 곧 내용인 한 줄 소식은 그다음), 날짜 차례로 놓는다
@@ -33,6 +35,7 @@ export async function render(main, arg) {
   const news = all.filter((item) => !isAside(item));   // 이 화면이 다루는 소식
   const tools = all.filter(isTool);
   const photos = photosFor(all);
+  if (data.missed("topics")) await loadTopics();   // 시작할 때 주제 목록을 받지 못했으면 다시 받는다
   const topics = topicList();
   const onRecent = arg === RECENT;
   const picked = topics.some((topic) => topic.code === arg) ? arg : "";
@@ -40,10 +43,18 @@ export async function render(main, arg) {
   const years = [...new Set(news.map((item) => data.dateOf(item).slice(0, 4)).filter(Boolean))].sort().reverse();
   const now = today();
   // when: 기간 조건. "d30"처럼 d로 시작하면 최근 며칠, "2026"처럼 네 자리이면 그해, ""이면 전체
-  const state = { text: "", kind: "", importance: "", when: onRecent ? `d${RECENT_DAYS}` : "", latest: false, shown: PAGE };
+  // 고른 조건과 펼친 줄 수는 방문 기록에 남겨, 소식을 읽고 뒤로 가면 보던 목록에서 이어서 본다
+  const state = { text: "", kind: "", importance: "", when: onRecent ? `d${RECENT_DAYS}` : "", latest: false, shown: PAGE, ...(window.history.state || {}).news };
   const body = h("div", { class: "stack-l" });
   const count = h("p", { class: "count", role: "status" });
-  const more = h("button", { class: "btn", type: "button", text: "더 보기", onclick: () => { state.shown += PAGE; draw(); } });
+  const more = h("button", { class: "btn", type: "button", text: "더 보기", onclick: () => { state.shown += PAGE; keep(); draw(); } });
+
+  const keep = () => window.history.replaceState({ news: { ...state } }, "");
+  let timer = null;
+  function keepSoon() {   // 글자마다 남기면 브라우저가 막을 수 있다. 그 사이에 다른 화면으로 갔으면 그 화면의 기록을 건드리지 않는다
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (body.isConnected) keep(); }, KEEP_MS);
+  }
 
   function matches(item) {
     if (picked && topicOf(item) !== picked) return false;
@@ -126,24 +137,28 @@ export async function render(main, arg) {
       [h("span", { text: "기업 활용 자료" }), h("span", { class: "n", text: tools.length })]) : null,
   ]);
 
-  const reset = (key) => (event) => { state[key] = event.target.value; state.shown = PAGE; draw(); };
+  const reset = (key, save = keep) => (event) => { state[key] = event.target.value; state.shown = PAGE; save(); draw(); };
   const byTopic = h("button", { type: "button", text: "주제별", "aria-pressed": "true" });
   const byDate = h("button", { type: "button", text: "최신순", "aria-pressed": "false" });
-  const setMode = (latest) => () => { state.latest = latest; state.shown = PAGE; draw(); };
+  const setMode = (latest) => () => { state.latest = latest; state.shown = PAGE; keep(); draw(); };
   byTopic.addEventListener("click", setMode(false));
   byDate.addEventListener("click", setMode(true));
   const filters = h("div", { class: "filters" }, [
     picked ? null : h("div", { class: "seg", role: "group", "aria-label": "보기 방식" }, [byTopic, byDate]),
-    h("label", { class: "field field-grow", for: "news-q" }, [h("span", { text: "검색" }), h("input", { id: "news-q", type: "search", placeholder: "제목, 요약, 출처", oninput: reset("text") })]),
+    h("label", { class: "field field-grow", for: "news-q" }, [h("span", { text: "검색" }), h("input", { id: "news-q", type: "search", placeholder: "제목, 요약, 출처", value: state.text, oninput: reset("text", keepSoon) })]),
     select("news-when", "기간", [...PERIODS.map((days) => ({ value: `d${days}`, text: `최근 ${days}일` })), ...years.map((year) => ({ value: year, text: `${year}년` }))], reset("when"), state.when),
-    kinds.length > 1 ? select("news-kind", "종류", kinds, reset("kind")) : null,
-    select("news-importance", "중요도", IMPORTANCE, reset("importance")),
+    kinds.length > 1 ? select("news-kind", "종류", kinds, reset("kind"), state.kind) : null,
+    select("news-importance", "중요도", IMPORTANCE, reset("importance"), state.importance),
     count,
   ]);
   const recentName = `최근 ${RECENT_DAYS}일`;
   const title = onRecent ? `소식: ${recentName}` : (picked ? `소식: ${topicName(picked)}` : "소식");
   const about = onRecent ? `최근 ${RECENT_DAYS}일 동안의 소식을 최신순으로 표시합니다. 기간을 '전체'로 변경하면 2025년 1월 이후 소식을 모두 확인할 수 있습니다.`
     : (picked ? topicAbout(picked) : "2025년 1월 이후의 CBAM 소식을 주제별로 정리했습니다. 제목을 선택하면 국문 요약과 원문 링크를 확인할 수 있습니다.");
+  if (data.missed("items") || data.missed("topics")) {
+    fill(main, band(title, about, null, "news"), unloaded("소식을"));
+    return onRecent ? `${recentName} 소식` : "";
+  }
   fill(main,
     band(title, about, null, "news"),
     h("div", { class: "with-side" }, [h("aside", { class: "side" }, side), h("div", { class: "news-main" }, [filters, elsewhere(), body, more])]),

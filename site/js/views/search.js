@@ -25,24 +25,23 @@ const WAIT_MS = 300;   // 규정의 글을 이만큼 기다렸다가, 아직이�
 const pause = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 // 게시 데이터를 읽어 찾기 좋은 줄로 바꿔 둔다. 한 번만 한다.
-let loaded = null;
-function book() {
-  if (!loaded) {
-    loaded = Promise.all([data.items(), data.regulations(), data.terms(), data.events(), data.duties(), data.cn(), data.documents(), data.laws(), data.handbook(), data.reportGuide(), data.reportSheets(), data.qa()])
-      .then(([items, rules, terms, events, duties, cn, documents, acts, handbook, guide, sheets, answers]) => ({
-        index: makeIndex(terms),
-        cn,
-        ruleGroups: new Map((rules.groups || []).map((group) => [group.code, group.name])),
-        actNames: Object.fromEntries(acts.map((act) => [act.id, act.name])),
-        rows: {
-          news: rows.newsRows(items), rules: rows.ruleRows(rules), terms: rows.termRows(terms), dates: rows.dateRows(events, duties.duties),
-          codes: rows.codeRows(cn), files: rows.fileRows(documents, acts), laws: rows.lawRows(acts), book: rows.bookRows(handbook),
-          report: rows.reportRows(guide, sheets), qa: rows.qaRows(answers),
-        },
-      }));
-  }
-  return loaded;
-}
+const BOOK = ["items", "regulations", "terms", "events", "duties", "cn", "documents", "laws/index", "handbook", "report/guide", "report/sheets", "qa"];
+const book = data.once(BOOK, () => Promise.all([data.items(), data.regulations(), data.terms(), data.events(), data.duties(), data.cn(), data.documents(), data.laws(), data.handbook(), data.reportGuide(), data.reportSheets(), data.qa()])
+  .then(([items, rules, terms, events, duties, cn, documents, acts, handbook, guide, sheets, answers]) => ({
+    index: makeIndex(terms),
+    cn,
+    ruleGroups: new Map((rules.groups || []).map((group) => [group.code, group.name])),
+    actNames: Object.fromEntries(acts.map((act) => [act.id, act.name])),
+    rows: {
+      news: rows.newsRows(items), rules: rows.ruleRows(rules), terms: rows.termRows(terms), dates: rows.dateRows(events, duties.duties),
+      codes: rows.codeRows(cn), files: rows.fileRows(documents, acts), laws: rows.lawRows(acts), book: rows.bookRows(handbook),
+      report: rows.reportRows(guide, sheets), qa: rows.qaRows(answers),
+    },
+  })));
+
+// 받지 못한 자료가 있으면 찾은 것이 다가 아닐 수 있음을 알린다.
+const partial = () => ([...BOOK, "laws/search", "laws/search-guides"].some(data.missed)
+  ? h("span", {}, ["일부 자료를 불러오지 못해 빠진 결과가 있을 수 있습니다. ", h("a", { href: window.location.hash, text: "다시 불러오기" })]) : null);
 
 // 규정 원문의 글(법령, 안내 문서)에서 찾는다. 글이 크므로 다른 갈래를 먼저 보여 주고 나서 더한다.
 async function parts(parsed) {
@@ -129,6 +128,7 @@ async function results(out, query) {
       waiting ? h("span", { text: "규정 원문을 검색하고 있습니다." }) : null,
       loosened ? h("span", { text: "모든 검색어가 포함된 결과가 없어 일부 검색어가 포함된 결과를 표시합니다." }) : null,
       gone.length && total ? h("span", { text: `검색 결과가 없는 단어: ${gone.join(", ")}` }) : null,
+      partial(),
     );
 
     // 갈래 고르기: 찾은 것이 있는 갈래만 보인다. 고쳐 그려도 초점이 있던 단추는 초점을 지킨다.

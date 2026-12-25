@@ -67,6 +67,7 @@ export function ongoing(rules) {
 }
 
 // 그 기관이 맡은 단계에서 일어난 일을 새 것부터: [{ rule, step, event }]. 규제 화면으로 이어 주는 '최근에 한 일'에 쓴다.
+// 여러 기관이 함께 맡는 단계(자문 의견)에서는 연혁에 적은 기관(by)의 일만 넣는다.
 export function activity(book, rules, who, limit = 4) {
   const found = [];
   for (const rule of rules || []) {
@@ -77,7 +78,7 @@ export function activity(book, rules, who, limit = 4) {
       if (!step || !(step.who || []).includes(who)) continue;
       for (const index of row.events || []) {
         const event = rule.timeline[index];
-        if (event && !event.press) found.push({ rule, step, event });
+        if (event && !event.press && (!event.by || event.by === who)) found.push({ rule, step, event });
       }
     }
   }

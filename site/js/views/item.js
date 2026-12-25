@@ -16,6 +16,7 @@ import { newsList } from "../ui/card.js";
 import { lawRefs } from "../ui/lawrefs.js";
 import { shareButton } from "../ui/share.js";
 import { topicName, topicOf } from "../ui/topics.js";
+import { unloaded } from "../ui/unloaded.js";
 
 const RELATED = 4;
 
@@ -105,9 +106,10 @@ export async function render(main, id) {
       window.location.replace(`#item-${target}`);
       return "소식";
     }
+    const lost = data.missed("items");   // 자료를 받지 못한 것이면 소식이 없다고 말하지 않는다
     fill(main,
-      h("div", { class: "view-head bleed" }, h("div", { class: "band-inner" }, [h("h1", { text: "소식을 찾지 못했습니다" })])),
-      empty("주소가 변경되었거나 제공이 중단된 소식일 수 있습니다."),
+      h("div", { class: "view-head bleed" }, h("div", { class: "band-inner" }, [h("h1", { text: lost ? "소식을 불러오지 못했습니다" : "소식을 찾지 못했습니다" })])),
+      lost ? unloaded("소식을") : empty("주소가 변경되었거나 제공이 중단된 소식일 수 있습니다."),
       h("p", {}, h("a", { class: "btn", href: "#news", text: "소식 목록으로 이동" })),
     );
     return "소식";

@@ -16,7 +16,7 @@
 .qa-roles dd { margin: 2px 0 0; font-size: var(--fs-s); line-height: 1.6; color: var(--ink-2); }
 
 /* 표의 칸: 누르는 단추가 칸을 가득 채운다. 바탕의 짙기는 질문의 수를 따른다 */
-.qa-table th { white-space: normal; word-break: keep-all; }
+.qa-table th { white-space: normal; word-break: keep-all; overflow-wrap: break-word; }
 .qa-table .table-wrap tbody td.num { padding: 3px; vertical-align: middle; text-align: center; }
 .qa-table thead th.num { text-align: center; }
 .qa-table tbody th { padding-block: 10px; vertical-align: middle; font-weight: 600; }

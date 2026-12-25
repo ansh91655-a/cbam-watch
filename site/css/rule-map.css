@@ -35,7 +35,7 @@
   .rmap-leaves > li + li { border-top: 1px solid var(--line-2); }
   .rmap-leaf strong { flex: 1 0 100%; }
   .rmap-doc { white-space: nowrap; }
-  .rmap-state { flex-wrap: nowrap; margin: 0 0 0 auto; white-space: nowrap; }
+  .rmap-state { justify-content: flex-end; margin: 0 0 0 auto; white-space: nowrap; }   /* 단계와 날짜가 한 줄에 들지 않으면 두 줄로 나눈다 */
 }
 @media (min-width: 560px) and (max-width: 959px) { .rmap-leaves { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 960px) {

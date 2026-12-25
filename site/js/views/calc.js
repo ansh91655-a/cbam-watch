@@ -7,6 +7,7 @@ import * as data from "../data.js";
 import { bookFigure } from "../figure/book.js";
 import { estimate, unpack } from "../calc/compute.js";
 import { periodsOf } from "../calc/prices.js";
+import { rename } from "../router.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h } from "../ui/dom.js";
 import { today } from "../ui/format.js";
@@ -52,7 +53,7 @@ export async function render(main, arg) {
   const saved = kept.state;
   const basket = kept.basket;  // 담아 둔 추정들(남길 수 있게 줄인 꼴)
   const state = saved && (!asked || saved.good === wanted) ? { ...fresh(), ...saved } : { ...fresh(), good: wanted };
-  if (state.good && !asked) history.replaceState(null, "", `#calc-${state.good.code}`);
+  if (state.good && !asked) rename(`#calc-${state.good.code}`);
   let typed = state.good ? "" : asked;
   const box = h("section", { class: "cn-box calc-box", "aria-label": "추정 조건" });
   const out = h("div", { class: "stack-l calc-out" });
@@ -84,7 +85,7 @@ export async function render(main, arg) {
         if (!found) return;
         Object.assign(state, fresh(), found, { won: state.won });
         typed = "";
-        history.replaceState(null, "", `#calc-${state.good.code}`);
+        rename(`#calc-${state.good.code}`);
         draw("#calc-tonnes");
       },
     });
@@ -142,7 +143,7 @@ export async function render(main, arg) {
         h("button", { type: "button", class: "btn calc-reset", text: "초기화", onclick: () => {
           Object.assign(state, fresh());  // 넣은 조건만 비운다. 담아 둔 추정은 그대로 둔다
           typed = "";
-          history.replaceState(null, "", "#calc");
+          rename("#calc");
           draw("#calc-q");
         } }),
       ]),
@@ -155,7 +156,7 @@ export async function render(main, arg) {
     const blank = fresh();
     Object.assign(state, { good, choice: 0, route: "", direct: "", indirect: "", pre: blank.pre, scope: blank.scope, precursors: [] });
     Object.assign(state.carbon, { perTonne: "", covered: "", other: "" });
-    history.replaceState(null, "", good ? `#calc-${good.code}` : "#calc");
+    rename(good ? `#calc-${good.code}` : "#calc");
     draw(good ? "#calc-tonnes" : "#calc-q");
   }
 

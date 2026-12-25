@@ -2,6 +2,7 @@
 // #docs-찾는 말로 오면 그 말로 걸러 보여 준다(사이트 검색의 결과가 이 주소로 보낸다).
 import * as data from "../data.js";
 import { figureSection } from "../figure/section.js";
+import { rename } from "../router.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h, safeLink } from "../ui/dom.js";
 import { decode } from "../ui/sitesearch.js";
@@ -54,10 +55,16 @@ export async function render(main, arg) {
     map.hidden = words.length > 0;
   }
 
+  const input = h("input", { id: "doc-q", type: "search", value: asked, placeholder: "예: 가이던스, 기본값, 5d", oninput: (event) => filter(event.target.value) });
+  // 다른 화면으로 옮겨 가기 전에 찾던 말을 주소에 남긴다(뒤로 가기로 돌아오면 그 말로 걸러 보인다)
+  for (const section of sections) section.addEventListener("click", (event) => {
+    const text = input.value.trim();
+    if (event.target.closest("a[href^='#']")) rename(text ? `#docs-${encodeURIComponent(text)}` : "#docs");
+  });
   fill(main,
     head,
     h("div", { class: "filters" }, [
-      h("label", { class: "field field-grow", for: "doc-q" }, [h("span", { text: "문서 검색" }), h("input", { id: "doc-q", type: "search", value: asked, placeholder: "예: 가이던스, 기본값, 5d", oninput: (event) => filter(event.target.value) })]),
+      h("label", { class: "field field-grow", for: "doc-q" }, [h("span", { text: "문서 검색" }), input]),
       status,
     ]),
     map,

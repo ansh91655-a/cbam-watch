@@ -18,6 +18,6 @@ export function aside(rule, acts, read) {
       h("p", { text: "이 규제의 내용을 설명한 해설서 항목입니다." }),
       ...read.map((one) => h("a", { href: one.href }, [h("span", { text: one.title }), icon("next", 15)])),
     ]) : null,
-    findPanel({ examples: ["인증서 제출 기한", "내재배출량 검증", "기본값"] }),
+    rule.group === "uk" ? null : findPanel({ examples: ["인증서 제출 기한", "내재배출량 검증", "기본값"] }),   // 찾는 글이 EU의 법령뿐이라 영국 규제에는 놓지 않는다
   ]);
 }
