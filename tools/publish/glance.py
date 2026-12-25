@@ -15,6 +15,7 @@
 쓰는 법:
   python -m tools.publish.glance                       전체 검사(문제가 있으면 1로 끝난다)
   python -m tools.publish.glance show --id <규제>      그 규제의 글과, 문단마다의 자리(background.1)와 요지
+  python -m tools.publish.glance get --id <규제> --out g.json   그 규제에 적은 것을 고쳐 넣을 수 있는 꼴로 꺼낸다(요지가 떨어진 문단은 빈 글로 나온다)
   python -m tools.publish.glance check --file g.json   파일에 적은 것만 검사. 꼴은 {"<규제 id>": {gist, area, facts, who, figure, heads: {"content.1": "…"}}}
   python -m tools.publish.glance put --file g.json     검사를 통과하면 data/glance.json에 넣는다(적은 규제만 바뀐다)
 """
@@ -206,6 +207,12 @@ def areas(book):
     return [{"code": code, "name": name} for code, name in AREAS.items() if code in used]
 
 
+def taken(rule, book):
+    """고쳐서 다시 넣을 수 있는 꼴: {규제 id: 글}. 넣을 때 스스로 적히는 값은 빼고, 요지가 없는 문단은 빈 글로 자리를 남긴다."""
+    entry = spelled(rule, book.get(rule["id"], {"gist": "", "area": "", "facts": [], "who": []}))
+    return {rule["id"]: {**{key: value for key, value in entry.items() if key not in ("asOf", "basis", "stage")}, "heads": {spot: entry["heads"].get(spot, "") for spot, _ in spots(rule)}}}
+
+
 def show(rule, book):
     print(json.dumps({key: rule.get(key) for key in ("id", "name", "official", "stage", "tone", "path", "at", "summary", "status", "next", "nextDate")}, ensure_ascii=False, indent=1))
     heads = spelled(rule, book.get(rule["id"], {})).get("heads", {})
@@ -219,14 +226,19 @@ def show(rule, book):
 
 def main(argv):
     parser = argparse.ArgumentParser(description="규제를 한눈에 보이게 하는 짧은 글")
-    parser.add_argument("do", nargs="?", default="all", choices=["all", "show", "check", "put"])
+    parser.add_argument("do", nargs="?", default="all", choices=["all", "show", "get", "check", "put"])
     parser.add_argument("--id")
     parser.add_argument("--file")
+    parser.add_argument("--out")
     args = parser.parse_args(argv)
     rules = {rule["id"]: rule for rule in read_json(RULES, {}).get("regulations", [])}
     body = read_json(SOURCE, {"note": "규제를 한눈에 보이게 하는 짧은 글. 꼴과 넣는 법은 tools/publish/glance.py의 머리글에 있다.", "rules": {}})
     if args.do == "show":
         show(rules[args.id], body["rules"])
+        return 0
+    if args.do == "get":
+        write_json(args.out, taken(rules[args.id], body["rules"]))
+        print(f"꺼냄: {args.out}")
         return 0
     if args.do == "all":
         found = problems(list(rules.values()), body["rules"])

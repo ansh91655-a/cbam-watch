@@ -98,6 +98,17 @@ class AttachTest(unittest.TestCase):
         self.assertNotIn("glance", glance.attach(row_of(RULE), RULE, {}))
 
 
+class TakenTest(unittest.TestCase):
+    def test_what_is_taken_out_can_be_put_back(self):
+        self.assertEqual(glance.taken(RULE, {"r": stored()}), {"r": ENTRY})
+
+    def test_a_lost_headline_leaves_its_place_empty(self):
+        rule = copy.deepcopy(RULE)
+        rule["analysis"]["sections"][0]["items"][0]["text"] = "수입자마다 연간 100톤까지 면제됩니다."
+        self.assertEqual(glance.taken(rule, {"r": stored()})["r"]["heads"], {"content.1": "", "content.2": "업계가 반발했다는 보도"})
+        self.assertEqual(glance.taken(RULE, {})["r"], {"gist": "", "area": "", "facts": [], "who": [], "heads": {"content.1": "", "content.2": ""}})
+
+
 class HealthTest(unittest.TestCase):
     def test_words_left_behind_by_a_change_are_reported_after_three_days(self):
         old = {**RULE, "status": "2027년 1월 1일부터 판매합니다."}
