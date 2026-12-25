@@ -1,10 +1,10 @@
 {
- "note": "화면에 쓰는 실제 사진. 게시 페이지(page)에서 작가, 장소, 게시일, 이용 조건을 확인한 것만 넣고 확인한 날을 checked에 적는다. place와 shows는 게시 페이지에 적힌 것과 사진에서 보이는 것만 적는다(장소가 적혀 있지 않으면 비워 둔다). published는 게시일이다: AI로 만든 그림이 사진 사이트에 흔해지기 전인 2022년 6월까지의 것만 쓴다. cuts는 쓰임새마다 자르는 자리로 [가로, 세로(0~1, 자른 면의 가운데), 확대]이다. 고친 뒤에는 python3 -m tools.photos.make와 python3 -m tools.photos.book을 돌린다.",
+ "note": "화면에 쓰는 실제 사진. 게시 페이지(page)에서 작가, 장소, 게시일, 이용 조건을 확인한 것만 넣고 확인한 날을 checked에 적는다. place는 게시 페이지에 적힌 장소이고(적혀 있지 않으면 비워 둔다), shows는 사진을 직접 보고 보이는 것만 적는다: 게시 페이지 주소의 영문 설명은 틀린 것이 있다(scrap의 주소에는 쇳물 레이들이라고 적혀 있으나 사진은 철스크랩 장입통이다). published는 게시일이다: AI로 만든 그림이 사진 사이트에 흔해지기 전인 2022년 6월까지의 것만 쓴다. cuts는 쓰임새마다 자르는 자리로 [가로, 세로(0~1, 자른 면의 가운데), 확대]이다. 고친 뒤에는 python3 -m tools.photos.make를 돌린다. 이 목록은 사이트에 싣지 않는다.",
  "photos": [
   {
    "id": "busan",
    "place": "부산",
-   "shows": "부산항에 드나드는 컨테이너선",
+   "shows": "항구에 드나드는 컨테이너선",
    "author": "Cheolmin Kim",
    "published": "2020-10-01",
    "page": "https://unsplash.com/photos/white-and-red-ship-on-sea-under-blue-sky-during-daytime-hzM6X2SykpA",
@@ -12,15 +12,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "hero": [
-     0.5,
-     0.775
-    ],
-    "tall": [
-     0.5,
-     0.79,
-     1.0
-    ]
+    "hero": [0.5, 0.775],
+    "tall": [0.5, 0.79, 1.0]
    }
   },
   {
@@ -34,14 +27,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.55
-    ],
-    "card": [
-     0.42,
-     0.55
-    ]
+    "band": [0.5, 0.55],
+    "card": [0.42, 0.55]
    }
   },
   {
@@ -55,16 +42,13 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.42
-    ]
+    "band": [0.5, 0.42]
    }
   },
   {
    "id": "hamburg",
    "place": "독일 함부르크",
-   "shows": "함부르크항의 크레인",
+   "shows": "항구의 크레인",
    "author": "Thomas Grams",
    "published": "2019-04-28",
    "page": "https://unsplash.com/photos/boats-on-ocean-glQ8KHegBYI",
@@ -72,16 +56,13 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.72
-    ]
+    "band": [0.5, 0.72]
    }
   },
   {
    "id": "barcelona",
    "place": "스페인 바르셀로나",
-   "shows": "바르셀로나항의 컨테이너 부두",
+   "shows": "컨테이너 부두",
    "author": "Olga Subach",
    "published": "2019-07-12",
    "page": "https://unsplash.com/photos/aerial-view-photo-of-freight-containers-Zuxxq0iHkN4",
@@ -89,10 +70,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.45
-    ]
+    "band": [0.5, 0.45]
    }
   },
   {
@@ -106,11 +84,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.81,
-     1.22
-    ]
+    "band": [0.5, 0.81, 1.22]
    }
   },
   {
@@ -124,10 +98,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.45
-    ]
+    "band": [0.5, 0.45]
    }
   },
   {
@@ -141,20 +112,14 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.45
-    ],
-    "card": [
-     0.5,
-     0.5
-    ]
+    "band": [0.5, 0.45],
+    "card": [0.5, 0.5]
    }
   },
   {
-   "id": "ladle",
+   "id": "scrap",
    "place": "",
-   "shows": "제강 공장에서 쇳물 레이들을 옮기는 크레인",
+   "shows": "제강 공장에서 철스크랩 장입통을 옮기는 크레인",
    "author": "Ant Rozetsky",
    "published": "2016-09-23",
    "page": "https://unsplash.com/photos/industrial-crane-lifting-molten-metal-ladle-io7dX_1EFCg",
@@ -162,14 +127,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.55
-    ],
-    "card": [
-     0.55,
-     0.55
-    ]
+    "band": [0.5, 0.55],
+    "card": [0.55, 0.55]
    }
   },
   {
@@ -183,14 +142,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.5
-    ],
-    "card": [
-     0.55,
-     0.5
-    ]
+    "band": [0.5, 0.5],
+    "card": [0.55, 0.5]
    }
   },
   {
@@ -204,15 +157,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.72
-    ],
-    "card": [
-     0.45,
-     0.75,
-     1.5
-    ]
+    "band": [0.5, 0.72],
+    "card": [0.45, 0.75, 1.5]
    }
   },
   {
@@ -226,14 +172,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.55
-    ],
-    "card": [
-     0.5,
-     0.55
-    ]
+    "band": [0.5, 0.55],
+    "card": [0.5, 0.55]
    }
   },
   {
@@ -247,14 +187,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.55
-    ],
-    "card": [
-     0.5,
-     0.55
-    ]
+    "band": [0.5, 0.55],
+    "card": [0.5, 0.55]
    }
   },
   {
@@ -268,20 +202,14 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.5
-    ],
-    "card": [
-     0.5,
-     0.5
-    ]
+    "band": [0.5, 0.5],
+    "card": [0.5, 0.5]
    }
   },
   {
    "id": "review",
    "place": "",
-   "shows": "지도를 짚어 보는 구조 기술자들",
+   "shows": "지도를 짚어 보는 사람들",
    "author": "ThisisEngineering",
    "published": "2020-02-07",
    "page": "https://unsplash.com/photos/people-in-uniforms-pointing-at-map-xYCBw1uIP_M",
@@ -289,14 +217,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.45
-    ],
-    "card": [
-     0.5,
-     0.5
-    ]
+    "band": [0.5, 0.45],
+    "card": [0.5, 0.5]
    }
   },
   {
@@ -310,10 +232,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.45
-    ]
+    "band": [0.5, 0.45]
    }
   },
   {
@@ -327,20 +246,14 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.55,
-     0.45
-    ],
-    "card": [
-     0.6,
-     0.45
-    ]
+    "band": [0.55, 0.45],
+    "card": [0.6, 0.45]
    }
   },
   {
    "id": "calculator",
    "place": "",
-   "shows": "계산기와 장부",
+   "shows": "계산기와 표가 적힌 서류",
    "author": "FIN",
    "published": "2022-01-13",
    "page": "https://unsplash.com/photos/a-calculator-sitting-on-top-of-a-pile-of-papers-741iShluYhk",
@@ -348,14 +261,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.42
-    ],
-    "card": [
-     0.5,
-     0.42
-    ]
+    "band": [0.8, 0.3, 1.5],
+    "card": [0.8, 0.36, 1.55]
    }
   },
   {
@@ -369,14 +276,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.6
-    ],
-    "card": [
-     0.5,
-     0.55
-    ]
+    "band": [0.5, 0.6],
+    "card": [0.5, 0.55]
    }
   },
   {
@@ -390,14 +291,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.4,
-     0.4
-    ],
-    "card": [
-     0.4,
-     0.45
-    ]
+    "band": [0.4, 0.4],
+    "card": [0.4, 0.45]
    }
   },
   {
@@ -411,14 +306,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.62
-    ],
-    "card": [
-     0.6,
-     0.62
-    ]
+    "band": [0.5, 0.62],
+    "card": [0.6, 0.62]
    }
   },
   {
@@ -432,14 +321,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.5
-    ],
-    "card": [
-     0.5,
-     0.5
-    ]
+    "band": [0.5, 0.5],
+    "card": [0.5, 0.5]
    }
   },
   {
@@ -453,14 +336,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.5
-    ],
-    "card": [
-     0.5,
-     0.5
-    ]
+    "band": [0.5, 0.5],
+    "card": [0.5, 0.5]
    }
   },
   {
@@ -474,10 +351,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [
-     0.5,
-     0.72
-    ]
+    "band": [0.5, 0.72]
    }
   }
  ]

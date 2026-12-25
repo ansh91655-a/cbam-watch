@@ -1,4 +1,4 @@
-"""실제 사진(sources/photos.json, tools/photos): 사진마다 출처와 이용 조건이 적혀 있는지, 파일과 화면의 목록이 그것과 맞는지,
+"""실제 사진(sources/photos.json, tools/photos): 사진마다 출처와 이용 조건이 적혀 있는지, 파일이 그것과 맞는지,
 화면에 놓는 자리(site/js/photo/where.js)가 있는 사진과 있는 화면의 그림만 가리키는지."""
 import json
 import pathlib
@@ -8,7 +8,6 @@ import struct
 import subprocess
 import unittest
 
-from tools.photos import book as book_tool
 from tools.photos import shapes
 
 BOOK = json.loads(pathlib.Path("sources/photos.json").read_text(encoding="utf-8"))["photos"]
@@ -16,10 +15,9 @@ FILES = pathlib.Path("site/assets/photos")
 ART = pathlib.Path("site/assets/art")
 LAST = "2022-06-30"   # AI로 만든 그림이 사진 사이트에 흔해지기 전까지
 SCRIPT = """
-const { PHOTOS } = await import('./site/js/photo/book.js');
 const { WHERE } = await import('./site/js/photo/where.js');
 const { SIZE } = await import('./site/js/photo/size.js');
-console.log(JSON.stringify({ photos: PHOTOS, where: WHERE, size: SIZE }));
+console.log(JSON.stringify({ where: WHERE, size: SIZE }));
 """
 
 
@@ -52,15 +50,6 @@ class PhotoBookTest(unittest.TestCase):
         for name, shape in wanted.items():
             self.assertEqual(size(FILES / name), shape, name)
             self.assertLess((FILES / name).stat().st_size, 200_000, name)
-
-    def test_the_screen_list_is_made_from_the_book(self):
-        # 목록만 고치고 다시 만들지 않으면 여기에서 잡힌다: python3 -m tools.photos.book
-        self.assertEqual(book_tool.OUT.read_text(encoding="utf-8"), book_tool.text(BOOK))
-
-    def test_the_notice_names_every_photo(self):
-        notice = pathlib.Path("site/assets/third-party.txt").read_text(encoding="utf-8")
-        for one in BOOK:
-            self.assertIn(f"{one['id']}: {one['author']}, {one['page']}\n", notice)
 
 
 @unittest.skipUnless(shutil.which("node"), "node가 없으면 화면의 자리는 시험하지 않는다")

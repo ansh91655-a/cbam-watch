@@ -3,7 +3,7 @@
 import { art } from "./art.js";
 import { h, unsplit } from "./dom.js";
 import { heroMap } from "./heromap.js";
-import { photo, photoFor, photoLine } from "./photo.js";
+import { photo, photoFor } from "./photo.js";
 import { shareButton } from "./share.js";
 
 // extra에는 머리 띠 안에 함께 둘 것(묶인 화면을 고르는 탭)을, picture에는 삽화의 이름(assets/art. 사진도 이 이름으로 찾는다)을 넘긴다.
@@ -32,6 +32,5 @@ function photoBand(title, lead, extra, picture) {
       lead ? h("p", { class: "lead", text: lead }) : null,
       h("div", { class: "band-foot" }, [h("p", { class: "fresh", "data-fresh": "" }), shareButton()]),
     ]),
-    photoLine(picture),
   ]);
 }
