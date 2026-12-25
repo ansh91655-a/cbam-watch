@@ -8,6 +8,7 @@ export const ICONS = { support: "support", training: "training", manual: "guide"
 export const ORIGINS = ["국내", "EU", "영국"];          // 자료를 낸 곳의 차례
 const FRESH = { training: 30, slides: 365 };           // 날짜가 적혀 있지 않을 때 게시한 뒤 며칠 동안 지금 것으로 보는지
 const YEARLY = new Set(["support"]);                   // 해마다 새로 공고하는 묶음: 올해 것만 지금 것으로 본다
+const BYGONE = "지난 공고";                            // 해가 지난 공고. 모집이 끝났는지는 확인하지 않았으므로 '마감'이라고 하지 않는다
 
 const year = (date) => String(date || "").slice(0, 4);
 const short = (date) => `${Number(date.slice(5, 7))}월 ${Number(date.slice(8, 10))}일`;
@@ -24,7 +25,7 @@ export function standing(item, today) {
     if (today > item.until) return { past: true, label: ended };
     return { past: false, label: item.use === "training" ? `${short(item.until)} 개최` : `${short(item.until)}까지` };
   }
-  if (YEARLY.has(item.use) && year(item.published) < year(today)) return { past: true, label: ended };
+  if (YEARLY.has(item.use) && year(item.published) < year(today)) return { past: true, label: BYGONE };
   if (FRESH[item.use] && !within(item.published, today, FRESH[item.use])) return { past: true, label: ended };
   return { past: false, label: item.untilNote || "" };
 }
@@ -41,12 +42,23 @@ export function shelve(items, today) {
   for (const item of [...items].sort(newer)) {
     const { past: over, label } = standing(item, today);
     const older = Boolean(item.series) && seen.has(item.series);
-    if (over || older) past.push({ item, label: over ? label : (item.use === "support" ? "지난 공고" : "이전 판") });
+    if (over || older) past.push({ item, label: over ? label : (item.use === "support" ? BYGONE : "이전 판") });
     else now.push({ item, label });
     if (item.series) seen.add(item.series);
   }
   now.sort((a, b) => (a.item.rank || LAST) - (b.item.rank || LAST) || place(a.item) - place(b.item));   // 먼저 놓을 자료, 자료를 낸 곳의 차례. 나머지는 새것부터(정렬이 차례를 지킨다)
   return { now, past };
+}
+
+// 해마다 새로 공고하는 묶음에 올해 것이 아직 없을 때 대신 보여 줄 지난해의 공고(새해 첫머리에 칸이 비지 않게). 같은 사업은 가장 새것만 싣는다.
+export function lately({ use, now, past }, today) {
+  if (now.length || !YEARLY.has(use.code)) return [];
+  const seen = new Set();
+  return past.filter(({ item, label }) => {
+    if (label !== BYGONE || Number(year(item.published)) !== Number(year(today)) - 1 || (item.series && seen.has(item.series))) return false;
+    if (item.series) seen.add(item.series);
+    return true;
+  }).map((row) => ({ ...row, past: true }));
 }
 
 // 묶음의 차례대로 놓은 전체: [{ use, now, past, size }]. 자료가 하나도 없는 묶음은 뺀다.

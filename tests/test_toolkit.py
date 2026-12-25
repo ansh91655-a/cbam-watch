@@ -19,7 +19,7 @@ BOOK = {
 }
 
 SCRIPT = r"""
-import { byOrigin, isAside, isTool, shelve, shelves, standing } from './site/js/toolkit/shelf.js';
+import { byOrigin, isAside, isTool, lately, shelve, shelves, standing } from './site/js/toolkit/shelf.js';
 import { readFileSync } from 'node:fs';
 const today = '2026-12-22';
 const row = (id, published, more = {}) => ({ id, published, use: 'manual', origin: '국내', title: id, ...more });
@@ -28,6 +28,9 @@ const picked = shelve([
   row('ko-old', '2026-01-05'), row('eu', '2026-12-01', { origin: 'EU' }), row('ko-new', '2026-10-06'), row('uk', '2026-12-18', { origin: '영국' }),
   row('book-4', '2025-11-07', { series: 'book' }), row('book-5', '2026-02-04', { series: 'book' }), row('gone', '2025-05-14', { past: true }), row('first', '2026-02-01', { origin: 'EU', rank: 1 }),
 ], today);
+const notice = (id, published, more = {}) => row(id, published, { use: 'support', ...more });
+const notices = [notice('infra-3', '2026-10-02', { series: 'infra', untilNote: '예산 소진 시까지' }), notice('infra-2', '2026-08-26', { series: 'infra' }), notice('desk', '2026-07-09'), notice('shut', '2026-03-27', { past: true }), notice('due', '2026-04-06', { until: '2026-05-14' }), notice('older', '2025-12-18')];
+const last = (rows, day) => ids(lately({ use: { code: 'support' }, ...shelve(rows, day) }, day));
 const state = (item) => { const { past, label } = standing(item, today); return [past, label]; };
 console.log(JSON.stringify({
   now: ids(picked.now), past: ids(picked.past),
@@ -38,6 +41,7 @@ console.log(JSON.stringify({
     slides: state({ use: 'slides', published: '2026-01-20' }), oldSlides: state({ use: 'slides', published: '2025-10-20' }), form: state({ use: 'form', published: '' }),
   },
   shelves: shelves([row('a', '2026-01-01'), row('b', '2026-01-02', { use: 'form' }), row('c', '2026-01-03', { withdrawn: true }), { id: 'news', title: '소식' }], [{ code: 'form' }, { code: 'support' }, { code: 'manual' }], today).map((shelf) => [shelf.use.code, shelf.size]),
+  lately: [last(notices, today), last(notices, '2027-01-01'), last([...notices, notice('new', '2027-01-20')], '2027-02-01'), ids(lately({ use: { code: 'slides' }, ...shelve(notices, '2027-01-01') }, '2027-01-01'))],
   origins: byOrigin(picked.now).map((part) => [part.origin, part.rows.length]),
   kinds: [isTool(row('a', '')), isTool({ id: 'n' }), isAside({ aside: true }), isAside({ aside: true, withdrawn: true }), isAside(null)],
 }));
@@ -141,13 +145,20 @@ class ShelfTest(unittest.TestCase):
         self.assertEqual(states["dated"], [False, "1월 15일까지"])
         self.assertEqual(states["lastDay"], [False, "12월 22일까지"])                         # 마감일 당일은 아직 열려 있다
         self.assertEqual(states["closed"], [True, "마감"])
-        self.assertEqual(states["lastYear"], [True, "마감"])                                  # 지원사업은 올해 공고만 지금 것으로 본다
+        self.assertEqual(states["lastYear"], [True, "지난 공고"])                             # 지원사업은 올해 공고만 지금 것으로 본다. 끝났는지는 모르므로 마감이라 하지 않는다
         self.assertEqual(states["coming"], [False, "1월 8일 개최"])
         self.assertEqual(states["held"], [True, "종료"])
         self.assertEqual(states["quiet"], [True, "종료"])
         self.assertEqual(states["slides"], [False, ""])
         self.assertEqual(states["oldSlides"], [True, "지난 자료"])
         self.assertEqual(states["form"], [False, ""])
+
+    def test_last_years_notices_fill_the_shelf_until_a_new_one_comes(self):
+        before, newyear, renewed, other = self.seen["lately"]
+        self.assertEqual(before, [])                                                         # 올해 공고가 있으면 그것만 보인다
+        self.assertEqual(newyear, [["infra-3", "지난 공고"], ["desk", "지난 공고"]])            # 같은 사업은 가장 새것만, 마감된 것과 더 오래된 것은 뺀다
+        self.assertEqual(renewed, [])
+        self.assertEqual(other, [])
 
     def test_shelves_follow_the_book_and_skip_the_empty_ones(self):
         self.assertEqual(self.seen["shelves"], [["form", 1], ["manual", 1]])
