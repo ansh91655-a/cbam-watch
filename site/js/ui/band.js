@@ -3,10 +3,12 @@
 import { art } from "./art.js";
 import { h, unsplit } from "./dom.js";
 import { heroMap } from "./heromap.js";
+import { photo, photoFor, photoLine } from "./photo.js";
 import { shareButton } from "./share.js";
 
 // extra에는 머리 띠 안에 함께 둘 것(묶인 화면을 고르는 탭)을, picture에는 삽화의 이름(assets/art)을 넘긴다.
 export function band(title, lead, extra, picture) {
+  if (photoFor(picture)) return photoBand(title, lead, extra, picture);
   const map = heroMap();
   map.className = "band-map";
   map.setAttribute("aria-hidden", "true");
@@ -18,4 +20,18 @@ export function band(title, lead, extra, picture) {
     h("div", { class: "band-foot" }, [h("p", { class: "fresh", "data-fresh": "" }), shareButton()]),
     picture ? art(picture, { dark: true, eager: true, className: "band-art" }) : null,
   ]));
+}
+
+// 사진이 있는 화면: 점 지도와 삽화 대신 오른쪽에 실제 사진을 깐다.
+function photoBand(title, lead, extra, picture) {
+  return h("div", { class: "view-head bleed", "data-photo": "" }, [
+    photo(picture, "band", { eager: true, className: "band-photo" }),
+    h("div", { class: "band-inner" }, [
+      extra || null,
+      h("h1", {}, unsplit(title)),
+      lead ? h("p", { class: "lead", text: lead }) : null,
+      h("div", { class: "band-foot" }, [h("p", { class: "fresh", "data-fresh": "" }), shareButton()]),
+    ]),
+    photoLine(picture),
+  ]);
 }

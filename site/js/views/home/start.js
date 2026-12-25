@@ -3,6 +3,7 @@
 import { art } from "../../ui/art.js";
 import { h } from "../../ui/dom.js";
 import { icon } from "../../ui/icons.js";
+import { photo } from "../../ui/photo.js";
 
 const KEY = "cbam.start.closed";
 const WAYS = [
@@ -36,8 +37,8 @@ export function startGuide() {
         h("button", { type: "button", class: "linklike", onclick: fold, text: "접기" }),
       ]),
     ]),
-    h("div", { class: "start-ways" }, WAYS.map((way) => h("a", { class: "start-way", href: way.href }, [
-      art(way.art, { className: "start-art" }),
+    h("div", { class: "start-ways", "data-photo": "" }, WAYS.map((way) => h("a", { class: "start-way", href: way.href }, [
+      photo(way.art, "card", { className: "start-photo" }) || art(way.art, { className: "start-art" }),
       h("span", { class: "start-text" }, [h("b", { text: way.title }), h("span", { text: way.text })]),
       icon("next", 16),
     ]))),

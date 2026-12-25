@@ -3,12 +3,13 @@
 import { art } from "../../ui/art.js";
 import { h } from "../../ui/dom.js";
 import { count } from "../../ui/format.js";
+import { photo, photoFor } from "../../ui/photo.js";
 
 export const chapterArt = (chapter, options) => art(`hb-${chapter.id}`, options);
 
 function card(chapter, at) {
   return h("li", { "data-apart": chapter.scope ? "true" : null }, h("a", { class: "hb-card", href: `#handbook-${chapter.id}` }, [
-    h("span", { class: "hb-card-pic", "aria-hidden": "true" }, [h("span", { class: "hb-no", text: String(at + 1) }), chapterArt(chapter)]),
+    h("span", { class: "hb-card-pic", "aria-hidden": "true", "data-photo": photoFor(`hb-${chapter.id}`) ? "" : null }, [photo(`hb-${chapter.id}`, "card", { className: "hb-photo" }) || chapterArt(chapter), h("span", { class: "hb-no", text: String(at + 1) })]),
     h("span", { class: "hb-card-text" }, [
       h("h3", {}, [h("span", { class: "sr", text: `${at + 1}장 ` }), chapter.title]),
       h("p", { text: chapter.lead }),
