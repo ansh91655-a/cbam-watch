@@ -3,12 +3,13 @@
 알리는 것: 자료의 꼴이 깨짐, 큰 단계와 세부 단계가 어긋남, 연혁이나 분석 글의 근거가 공식 기록과 달라짐, 다음 일정이 지났는데 그대로임,
           공식 기록의 변화가 며칠째 자료에 반영되지 않음, 공식 기록 갱신이 오늘 돌지 않음,
           규제가 바뀐 뒤 며칠째 분석 글이 그대로임,
+          한눈에 보는 글(data/glance.json)의 꼴이 깨지거나, 문단이나 규제의 글과 맞지 않거나, 규제가 바뀐 뒤 며칠째 그대로임,
           입법 절차 안내(data/procedures.json)의 꼴이 깨지거나 그 근거가 받아 둔 글과 달라짐.
 """
 import datetime
 
 from tools.common.jsonio import KST, read_json
-from tools.publish import analysis, procedures, regulations, rule_steps
+from tools.publish import analysis, glance, procedures, regulations, rule_steps
 from tools.run import rules_watch
 
 STALE_DAYS = 3      # 다음 일정이 이만큼 지나도록 그대로면 알린다
@@ -43,6 +44,8 @@ def problems(day, workday):
     late = [rule for rule in behind if _days_between(str(rule.get("changedOn") or rule["analysis"].get("asOf", "")), day) >= ANALYSIS_DAYS]
     if late:
         found.append(f"규제 분석 {len(late)}건이 규제가 바뀐 뒤 {ANALYSIS_DAYS}일 넘게 그대로임({late[0].get('name', '')})"[:160])
+    short = glance_problems(body.get("regulations", []), day)
+    found += short
     for rule in body.get("regulations", []):
         date = str(rule.get("nextDate", ""))
         if len(date) == 10 and _days_between(date, day) >= STALE_DAYS:
@@ -66,7 +69,19 @@ def problems(day, workday):
         found.append(f"규제 기록 갱신이 오늘 돌지 않음({', '.join(stale)})")
     return found, {"regulations": len(body.get("regulations", [])), "regulationDrift": len(drift), "regulationPending": len(pending),
                    "analyses": sum(1 for rule in body.get("regulations", []) if rule.get("analysis")), "analysesBehind": len(behind),
-                   "procedureProblems": len(guide)}
+                   "procedureProblems": len(guide), "glanceProblems": len(short)}
+
+
+def glance_problems(rules, day):
+    """한눈에 보는 글의 문제를 알림 글로. 맞지 않는 수치와 요지는 사이트가 스스로 빼므로, 화면이 틀리기 전에 채워 넣으라는 알림이다."""
+    book, found = glance.load(), []
+    seen = glance.problems(rules, book)
+    if seen:
+        found.append(f"규제를 한눈에 보는 글: 맞지 않거나 빠진 것 {len(seen)}건({seen[0][0]}: {seen[0][1]})"[:160])
+    late = [rule for rule, changed in glance.behind(rules, book) if _days_between(str(changed), day) >= ANALYSIS_DAYS]
+    if late:
+        found.append(f"규제를 한눈에 보는 글 {len(late)}건이 규제가 바뀐 뒤 {ANALYSIS_DAYS}일 넘게 그대로임({late[0].get('name', '')})"[:160])
+    return found
 
 
 def guide_problems():

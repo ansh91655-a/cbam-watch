@@ -56,8 +56,16 @@ export function moveTo(hash) {
   return "";
 }
 
+// 화면에 있는 접는 칸들과, 저마다 펼쳐져 있는지. 뒤로 가기로 돌아왔을 때 펼쳐 보던 것을 다시 펼친다(접힌 채로 두면 읽던 글이 사라지고 스크롤 자리도 어긋난다).
+const folds = () => [...document.querySelectorAll("main details")];
+
+function reopen(open) {
+  const now = folds();
+  if (now.length === open.length) now.forEach((fold, at) => { if (fold.open !== open[at]) fold.open = open[at]; });
+}
+
 export function onRoute(handler) {
-  const left = new Map(); // 주소 → 그 화면을 떠날 때의 스크롤 자리
+  const left = new Map(); // 주소 → 그 화면을 떠날 때의 스크롤 자리와 접는 칸들의 모습: { y, open }
   let lastY = 0;
   let drawing = false; // 화면을 바꿔 그리는 동안의 스크롤은 사람이 한 것이 아니다
   window.addEventListener("scroll", () => { if (!drawing) lastY = window.scrollY; }, { passive: true });
@@ -66,13 +74,15 @@ export function onRoute(handler) {
     if (link) clickedAt = performance.now();
   }, true);
   window.addEventListener("hashchange", async () => {
-    left.set(here, lastY);
+    left.set(here, { y: lastY, open: folds().map((fold) => fold.open) });
     here = location.hash;
     const byLink = performance.now() - clickedAt < CLICK_MS;
     clickedAt = -Infinity;
-    const top = byLink ? 0 : (left.get(here) || 0);
+    const back = byLink ? null : left.get(here);
+    const top = back ? back.y : 0;
     drawing = true;
     await handler(current());
+    if (back) reopen(back.open);
     window.scrollTo(0, top);
     lastY = top;
     drawing = false;

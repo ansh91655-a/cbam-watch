@@ -78,14 +78,14 @@ class RepositoryTest(unittest.TestCase):
         view = pathlib.Path("site/js/views/rules.js").read_text(encoding="utf-8")
         self.assertIn("const days = periodOf(arg);", view)
         self.assertIn("recentBlock(rules)", view)
-        self.assertIn("const sideDays = sidePeriod(arg);", view)                                   # 왼쪽의 '최근 변화'가 가리키는 날수
+        self.assertIn("const sideDays = sidePeriod(arg);", view)                                   # 고르는 줄의 '최근 변경 사항'이 가리키는 날수
         self.assertIn("const recent = changes(rules, today(), sideDays).length;", view)            # 건수도 그 날수로 센다
-        self.assertEqual(view.count("recent, sideDays)"), 2)                                       # 변화 기록 화면과 목록 화면 모두 그 날수를 넘긴다
-        side = pathlib.Path("site/js/views/rules/side.js").read_text(encoding="utf-8")
-        self.assertIn('link(hrefOf(days), picked === RECENT, "clock", "최근 변경 사항", recent, true)', side)
+        self.assertEqual(view.count("recent, sideDays)"), 3)                                       # 변화 기록, 묶음, 전체 화면 모두 그 날수를 넘긴다
+        chips = pathlib.Path("site/js/views/rules/picker.js").read_text(encoding="utf-8")
+        self.assertIn('chip(hrefOf(days), picked === RECENT, "최근 변경 사항", recent)', chips)
 
     def test_the_picked_entry_is_brought_into_view_on_narrow_screens(self):
-        """좁은 화면에서는 왼쪽의 고르기가 가로로 넘겨 보는 줄이 된다. 줄의 끝에 있는 '최근 변화'를 골랐을 때 그것이 보여야 한다."""
+        """좁은 화면에서는 고르는 줄이 가로로 넘겨 보는 줄이 된다. 줄의 끝에 있는 '최근 변화'를 골랐을 때 그것이 보여야 한다."""
         helper = pathlib.Path("site/js/ui/sidenav.js").read_text(encoding="utf-8")
         self.assertIn('nav.querySelector(\'[aria-current="true"]\')', helper)
         self.assertIn("nav.scrollLeft = ", helper)

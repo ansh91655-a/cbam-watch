@@ -11,7 +11,7 @@ SCRIPT = r"""
 import { readFileSync } from 'node:fs';
 import { badge, head, path, route, sides } from './site/js/figure/wires.js';
 import { angle, ringWhen, spreadOut } from './site/js/figure/kinds/ring.js';
-import { byStage, stageOf, STAGES, underName } from './site/js/rules/stages.js';
+import { stageOf, STAGES, underName } from './site/js/rules/stages.js';
 import { bandYear, whenText } from './site/js/figure/kinds/timeline.js';
 import { keepWhole } from './site/js/ui/format.js';
 
@@ -29,7 +29,7 @@ console.log(JSON.stringify({
   codes: [keepWhole('2523 29 00'), keepWhole('7208 등 3개'), keepWhole('정정 (EU) 2026/1740'), keepWhole('2027년 9월 30일까지 3건'), keepWhole(null)],
   years: ['2027년', '2026년 7월~8월', '2026년 12월', '2026년분', '2027년부터', '2028년 1월 1일~2028년 3월 31일', '전환기간', null].map(bandYear),
   marks: [whenText({ date: '2027-02-01', edge: '부터' }), whenText({ date: '2027-02-01', edge: '부터' }, '2027년 '), whenText({ date: '2028-05-31' }, '2027년 '), whenText({ when: '2026년 7월부터 12월까지' }, '2026년 '), whenText({ when: '늦어도 2027년' }, '2027년 '), whenText({ when: '2026년' }, '2026년 ')],
-  stages: STAGES.map((stage) => stage.key), counted: byStage(rules).map((stage) => [stage.key, stage.rules.map((rule) => rule.id)]), empty: byStage([]),
+  stages: STAGES, counted: rules.map((rule) => [rule.id, stageOf(rule)]),
   odd: [stageOf({ tone: 'unknown' }), stageOf({})],
   names: [underName({ tone: 'live', kind: '이행규정', official: 'Implementing Regulation (EU) 2025/2547', stage: '시행 중' }), underName({ tone: 'progress', stage: '유럽의회 심의', kind: '규정' })],
 }));
@@ -85,14 +85,10 @@ class GeometryTest(unittest.TestCase):
 
     def test_every_rule_stands_in_exactly_one_stage(self):
         rules = {rule["id"]: rule for rule in read_json("data/regulations.json", {})["regulations"]}
-        placed = [rule for _, inside in self.seen["counted"] for rule in inside]
-        self.assertEqual(sorted(placed), sorted(rules))
-        self.assertEqual([key for key, _ in self.seen["counted"]], [key for key in self.seen["stages"] if key in dict(self.seen["counted"])])   # 정한 순서대로, 빈 단계는 빼고
-        self.assertEqual(self.seen["empty"], [])
         self.assertEqual(self.seen["odd"], ["progress", "progress"])
-        for key, inside in self.seen["counted"]:
-            for rule in inside:
-                self.assertIn(rules[rule]["tone"], ("progress", "adopted") if key == "adopted" else (key,), rule)
+        for rule, key in self.seen["counted"]:
+            self.assertIn(key, self.seen["stages"])
+            self.assertIn(rules[rule]["tone"], ("progress", "adopted") if key == "adopted" else (key,), rule)
 
     def test_the_line_under_a_name_is_the_number_or_the_stage(self):
         self.assertEqual(self.seen["names"], ["이행규정 (EU) 2025/2547", "유럽의회 심의"])

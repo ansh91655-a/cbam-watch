@@ -28,8 +28,9 @@
   /* 한 규제의 화면: 글 칸과 오른쪽 칸을 함께 넓히고, 글줄을 조금 길게(한 줄에 마흔 자 남짓) */
   .rule-page { grid-template-columns: minmax(0, 1fr) 380px; column-gap: 40px; }
   .rule-detail { max-width: 1040px; }
-  .rule-status, .rule-summary, .an-prose p, .an-point p, .tl p { max-width: 86ch; }
-  .an-point { grid-template-columns: 208px minmax(0, 1fr); }
+  .rule-status, .rule-summary, .an-item p, .tl p { max-width: 86ch; }
+  .an-items[data-labelled] :is(summary, .an-plain) { grid-template-columns: 188px minmax(0, 1fr); }
+  .an-items[data-labelled] details:has(.an-label) > p { margin-left: 208px; }
 
   /* 인증서 가격: 추세 그림과 가격표를 나란히 */
   main:has(> .chart-card) { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: var(--gap-5); }

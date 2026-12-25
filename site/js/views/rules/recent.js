@@ -23,7 +23,7 @@ function row(event) {
 export function recentBlock(rules) {
   const rows = changes(rules, today(), PERIODS[0]);
   if (!rows.length) return null;
-  return h("section", { class: "rule-brief", "aria-labelledby": "h-recent-rules" }, [
+  return h("section", { class: "stack rule-brief", "aria-labelledby": "h-recent-rules" }, [
     h("div", { class: "sec-head" }, [
       h("h2", { id: "h-recent-rules", text: `최근 ${PERIODS[0]}일 변경 사항` }),
       h("a", { href: hrefOf(), text: `${count(rows.length)}건 모두 보기` }),

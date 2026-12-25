@@ -1,0 +1,58 @@
+/* 자료의 묶음(js/views/toolkit/section.js): 왼쪽에 사진과 이름, 오른쪽에 자료. 월간 동향과 설명회는 달력 꼴(js/views/toolkit/months.js) */
+.shelves { display: grid; gap: 34px; margin-top: 10px; }
+.shelf { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 34px; align-items: start; }
+.shelf + .shelf { padding-top: 34px; border-top: 1px solid var(--line); }
+.shelf-head { display: grid; gap: 4px; align-content: start; }
+.shelf-head h2 { font-size: 1.32rem; letter-spacing: -0.025em; }
+.shelf-head p { font-size: var(--fs-s); line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+.shelf-photo { aspect-ratio: 16 / 9; margin-bottom: 8px; border-radius: 12px; background: var(--feat-bg); }
+.shelf-all { display: inline-flex; align-items: center; gap: 4px; justify-self: start; margin-top: 4px; font-size: var(--fs-s); font-weight: 700; text-decoration: none; }
+.shelf-all:hover { text-decoration: underline; text-underline-offset: 3px; }
+.shelf-body { display: grid; gap: 14px; min-width: 0; }
+@media (min-width: 900px) { .shelf { grid-template-columns: 236px minmax(0, 1fr); } }
+@media (min-width: 1560px) { .shelf { grid-template-columns: 280px minmax(0, 1fr); gap: 16px 44px; } }
+/* 좁은 화면: 사진을 작게 왼쪽에 두고 이름을 그 옆에 */
+@media (max-width: 899px) {
+  .shelf-head { grid-template-columns: 108px minmax(0, 1fr); column-gap: 16px; }
+  .shelf-head > * { grid-column: 2; }
+  .shelf-photo { grid-column: 1; grid-row: 1 / span 4; aspect-ratio: 4 / 3; margin: 0; }
+}
+
+/* 월간 동향: 해마다 한 줄, 달마다 한 칸 */
+.issues { display: grid; gap: 16px; padding: 20px 22px 22px; border: 1px solid var(--pane-line); border-radius: 14px; background: var(--pane-2); box-shadow: var(--shadow-1); }
+.issue-year { display: grid; gap: 8px; }
+.issue-year h3, .held h3 { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.issue-year ol, .held ol { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.issue-year li > * { display: grid; justify-items: center; padding: 9px 2px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); text-decoration: none; line-height: 1.4; transition: border-color 0.15s, background 0.15s; }
+.issue-year ol { grid-auto-rows: 1fr; }   /* 자료가 없는 달만 모인 줄도 같은 높이로 */
+.issue-year b { font-size: 0.98rem; font-variant-numeric: tabular-nums; }
+.issue-year li span { font-size: 0.76rem; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.issue-year a:hover { border-color: var(--brand-bright); background: var(--brand-soft); }
+.issue-year a[data-new] { border-color: var(--accent-strong); background: var(--accent); color: var(--on-accent); }
+.issue-year a[data-new] span { color: inherit; font-weight: 700; }
+.issue-last { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: var(--fs-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.issue-last b { color: var(--ink); }
+.issue-none { border: 1px dashed var(--line); border-radius: 8px; }
+.issue-others { display: grid; gap: 6px; font-size: var(--fs-s); }
+
+/* 설명회와 교육: 한 해의 열두 달에 연 것을 이름표로 */
+.held { display: grid; gap: 10px; padding: 18px 22px 16px; border: 1px solid var(--pane-line); border-radius: 14px; background: var(--pane-2); box-shadow: var(--shadow-1); }
+.held ol { gap: 0; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.held li { display: grid; align-content: start; gap: 4px; min-height: 84px; padding: 7px 5px 9px; }
+.held li + li { border-left: 1px solid var(--line-2); }
+.held b { font-size: 0.8rem; color: var(--ink-2); text-align: center; font-variant-numeric: tabular-nums; }
+.held-none { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+.held-none b { font-weight: 500; color: var(--ink-3); }
+.held li a { padding: 2px 0; border-radius: 5px; background: var(--brand); color: var(--on-brand); font-size: 0.76rem; font-weight: 700; text-align: center; text-decoration: none; white-space: nowrap; }
+.held li a[data-what="교육"] { background: var(--brand-soft); color: var(--brand); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 26%, transparent); }
+.held li a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.held-note { font-size: 0.8rem; color: var(--ink-3); }
+@media (max-width: 760px) {
+  .issues, .held { padding: 16px; }
+  .issue-year ol { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .held ol { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .held li { min-height: 74px; padding-inline: 3px; }
+  .held li:nth-child(n + 7) { border-top: 1px solid var(--line-2); }
+  .held li:nth-child(6n + 1) { border-left: 0; }
+}
+@media (max-width: 430px) { .issue-year ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } .held ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } .held li:nth-child(6n + 1) { border-left: 1px solid var(--line-2); } .held li:nth-child(4n + 1) { border-left: 0; } .held li:nth-child(n + 5) { border-top: 1px solid var(--line-2); } }

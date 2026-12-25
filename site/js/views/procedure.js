@@ -30,24 +30,22 @@ function target(book, section, part) {
 function reach(id) {
   const node = id ? document.getElementById(id) : null;
   if (!node) return;
-  const fold = node.querySelector(".who-more");
-  if (fold) fold.open = true;   // 기관을 가리킨 주소로 왔으면 접어 둔 역할과 근거를 펼친다
+  const fold = node.matches("section") ? null : node.querySelector("details");
+  if (fold) fold.open = true;   // 한 기관, 한 단계, 한 법령을 가리킨 주소로 왔으면 접어 둔 설명을 펼친다
   node.scrollIntoView({ block: "start" });
   node.focus({ preventScroll: true });
   node.dataset.flash = "true";
   setTimeout(() => { delete node.dataset.flash; }, FLASH_MS);
 }
 
-// 왼쪽의 차례: 이 화면의 네 묶음과 절차들
+// 왼쪽의 차례: 절차들, 그 아래에 이 화면의 다른 묶음
 function side(book, section, picked) {
   const link = (href, on, picture, name) => h("a", { href, "aria-current": on ? "true" : null },
     [h("span", { class: "chipicon" }, icon(picture, 17)), h("span", { text: name }), h("span", { class: "n" })]);
   return h("nav", { class: "side-nav", "aria-label": "입법 절차 목차" }, [
-    link("#procedure-board", section === "board" || !section, "clock", "진행 중인 규제"),
-    link("#procedure-who", section === "who", "who", "기관"),
-    link("#procedure-acts", section === "acts", "law", "법령의 종류"),
-    ...book.kinds.map((kind, index) => {
-      const one = link(`#procedure-${kind.key}`, picked === kind.key, "procedure", kind.name);
+    ...book.kinds.map((kind, index) => link(`#procedure-${kind.key}`, picked ? picked === kind.key : !section && !index, "procedure", kind.name)),
+    ...[["board", "clock", "진행 중인 규제"], ["who", "who", "기관"], ["acts", "law", "법령의 종류"]].map(([key, picture, name], index) => {
+      const one = link(`#procedure-${key}`, section === key, picture, name);
       if (!index) one.classList.add("side-apart");
       return one;
     }),
@@ -67,7 +65,7 @@ export async function render(main, arg) {
     band(TITLE, book.lead, groupTabs("procedure"), "procedure"),
     h("div", { class: "with-side proc-page" }, [
       h("aside", { class: "side" }, side(book, section, picked)),
-      h("div", { class: "stack-l" }, [board(book, rules), who(book, rules), acts(book), kinds(book, picked, rules)]),
+      h("div", { class: "stack-l" }, [kinds(book, picked, rules), board(book, rules), who(book, rules), acts(book)]),
     ]),
   );
   // 화면을 바꾼 뒤에는 맨 위에서 시작하므로(router.js), 그다음에 주소가 가리키는 자리로 옮겨 간다

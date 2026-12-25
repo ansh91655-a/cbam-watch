@@ -29,6 +29,14 @@ export function cites(book, names) {
   return links.length ? h("div", { class: "cite-line" }, [h("span", { class: "cite-label", text: "근거" }), h("ul", {}, links)]) : null;
 }
 
+// 근거를 접어 두는 자리(글이 먼저 읽히게 한다). 누르면 근거의 줄이 나온다.
+export function citeFold(book, names, about) {
+  const line = cites(book, names);
+  if (!line) return null;
+  const text = `근거 ${line.querySelectorAll("li").length}건`;
+  return h("details", { class: "cite-fold" }, [h("summary", { "aria-label": `${text}: ${about}`, text }), line]);
+}
+
 // 작은 진행 표시: 꼭 있는 단계마다 점 하나. 상태는 글로도 읽힌다(aria-label).
 export function dotTrack(points, label) {
   return h("span", { class: "ps-track", role: "img", "aria-label": label },

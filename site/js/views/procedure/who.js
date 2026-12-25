@@ -1,4 +1,4 @@
-// 입법 절차 화면의 '기관'. 한 판에 기관마다 한 줄: 그림과 이름, 한 줄 정의, CBAM 관련 최근 활동. 하는 일과 그 근거는 접어 둔다(기관이 아홉 곳이라 모두 펼치면 화면이 아주 길어진다).
+// 입법 절차 화면의 '기관'. 기관마다 한 칸: 그림과 이름, 한 줄 정의. 하는 일과 근거, CBAM 관련 최근 활동은 접어 둔다(기관이 아홉 곳이라 모두 펼치면 화면이 아주 길어진다).
 import { activity, alsoCalled } from "../../procedure/model.js";
 import { cites } from "../../procedure/parts.js";
 import { art } from "../../ui/art.js";
@@ -32,18 +32,18 @@ function row(book, rules, one) {
     h("div", { class: "who-main" }, [
       h("p", { class: "who-role", text: one.role }),
       h("details", { class: "who-more" }, [
-        h("summary", { "aria-label": `${one.name}의 역할과 근거 보기`, text: "역할과 근거 보기" }),
+        h("summary", { "aria-label": `${one.name}의 역할과 최근 활동 보기`, text: "역할과 최근 활동 보기" }),
         h("ul", { class: "who-points" }, one.points.map((point) => h("li", {}, [h("p", { text: point.text }), cites(book, point.basis)]))),
+        seen(book, rules, one),
       ]),
     ]),
-    seen(book, rules, one),
   ]);
 }
 
 export function who(book, rules) {
   return h("section", { class: "stack proc-sec", id: "pr-who", tabindex: "-1", "aria-labelledby": "h-pr-who" }, [
     h("div", { class: "sec-head" }, [h("h2", { id: "h-pr-who", text: "기관별 역할" }), h("span", { class: "count", text: `${book.institutions.length}곳` })]),
-    h("p", { class: "sec-lead", text: "입법 과정에 참여하는 기관입니다. 기관별 역할을 근거가 되는 조약과 법령의 조문과 함께 정리했습니다." }),
+    h("p", { class: "sec-lead", text: "입법 과정에 참여하는 기관입니다. 기관별 역할과 근거 조문, 최근 활동은 펼쳐서 확인할 수 있습니다." }),
     h("div", { class: "who-list" }, book.institutions.map((one) => row(book, rules, one))),
   ]);
 }

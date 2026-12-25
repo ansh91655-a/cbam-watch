@@ -455,6 +455,34 @@
    "cuts": {
     "card": [0.6, 0.4, 1.1]
    }
+  },
+  {
+   "id": "meters",
+   "place": "",
+   "shows": "공장 배관에 달린 파란색 디지털 유량계",
+   "author": "Paréj Richárd",
+   "published": "2022-05-17",
+   "page": "https://unsplash.com/photos/a-bunch-of-pipes-that-are-connected-to-each-other-pxs2yJ6Lb9k",
+   "file": "https://images.unsplash.com/photo-1652785723146-ca1a6daf5ecc",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "card": [0.281, 0.472, 1.78]
+   }
+  },
+  {
+   "id": "deskphone",
+   "place": "",
+   "shows": "사무실 책상 위의 검은 전화기",
+   "author": "Julian Hochgesang",
+   "published": "2020-04-22",
+   "page": "https://unsplash.com/photos/black-ip-desk-phone-on-black-wooden-table-Dkn8-zPIbwo",
+   "file": "https://images.unsplash.com/photo-1587560699334-bea93391dcef",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "card": [0.56, 0.5, 1.15]
+   }
   }
  ]
 }

@@ -17,7 +17,7 @@ export function hrefOf(days = PERIODS[0]) {
   return days === PERIODS[0] ? `#rules-${RECENT}` : `#rules-${RECENT}-${days}`;
 }
 
-// 왼쪽 고르기의 '최근 변화'가 가리키는 날수: 변화 기록을 보고 있으면 보고 있는 날수, 다른 화면이면 기본 날수.
+// 고르는 줄의 '최근 변경 사항'이 가리키는 날수: 변화 기록을 보고 있으면 보고 있는 날수, 다른 화면이면 기본 날수.
 // 고른 표시가 붙은 칸의 건수와 주소가 보고 있는 화면과 같게 하려는 것이다(90일을 보는데 30일의 건수를 적지 않는다).
 export function sidePeriod(arg) {
   return periodOf(arg) || PERIODS[0];
