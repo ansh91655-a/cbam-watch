@@ -1,28 +1,32 @@
-/* 일정: 연도 고르기, 의무 일정, 달력. 맨 위의 일정선은 yearline.css에 있다 */
-.year-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.year-nav .next-hint { font-size: var(--fs-s); font-weight: 600; }
-.year-nav .year { font-weight: 800; font-size: var(--fs-2xl); line-height: inherit; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+/* 일정: 가장 가까운 일정의 수치 칸, 연도 고르기. 일정선은 yearline.css, 월별 일정은 agenda.css에 있다 */
+.ag-stat { color: inherit; text-decoration: none; }
+.ag-stat .stat-value { font-variant-numeric: tabular-nums; }
+.ag-stat .stat-note { display: grid; gap: 1px; }
+.ag-stat .stat-note b { font-weight: 600; color: var(--ink); text-wrap: pretty; }
+.ag-stat.stat-hero .stat-note b { color: var(--table-head-ink); }
+.ag-stat:hover .stat-note b { text-decoration: underline; text-underline-offset: 3px; }
+.ag-stat:focus-visible { outline-offset: -4px; }
 
-.cal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); gap: 16px; }
-.cal-month { display: grid; align-content: start; gap: 10px; padding: 18px 18px 20px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); }
-.cal-month[data-has="true"] { box-shadow: var(--shadow-1); }
-.cal-month h3 { display: flex; align-items: baseline; justify-content: space-between; font-size: var(--fs-l); }
-.cal-month h3 small { font-size: var(--fs-s); font-weight: 500; color: var(--ink-3); }
-.cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px 0; font-size: var(--fs-s); text-align: center; font-variant-numeric: tabular-nums; }
-.cal-days .wd { color: var(--ink-3); font-size: 0.75rem; padding-bottom: 2px; }
-.cal-days span, .cal-days button { display: grid; place-items: center; height: 30px; }
-.cal-days .day { color: var(--ink-2); }
-.cal-month:not([data-has="true"]) .cal-days .day { color: var(--ink-3); }
-.cal-days .day[data-today="true"] { outline: 2px solid var(--ink); outline-offset: -3px; border-radius: 50%; color: var(--ink); font-weight: 700; }
-.cal-days button.day { width: 30px; margin: 0 auto; padding: 0; border: 0; border-radius: 50%; background: var(--brand); color: var(--on-brand); font-weight: 700; }
+.year-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.year-nav .year { font-weight: 800; font-size: var(--fs-2xl); line-height: inherit; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.year-ways { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 0 auto; font-size: var(--fs-s); }
+.year-ways a { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+
+/* 한 달의 달력(ui/monthgrid.js). 점의 색은 일정선과 같다: 파랑은 시행, 노랑은 기한, 테두리만 있는 것은 가격 게시 */
+.cal-days { display: grid; grid-template-columns: repeat(7, 1fr); font-size: 0.8rem; text-align: center; font-variant-numeric: tabular-nums; }
+.cal-days .wd { height: 24px; font-size: 0.72rem; color: var(--ink-3); }
+.cal-days > * { display: grid; place-items: center; height: 28px; }
+.cal-days .day { color: var(--ink-3); }
+.cal-days span.day[data-today="true"] { font-weight: 700; color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+.cal-days button.day { width: 26px; height: 26px; margin: 1px auto; padding: 0; border: 0; border-radius: 50%; background: var(--brand); color: var(--on-brand); font: inherit; font-weight: 700; cursor: pointer; }
 .cal-days button.day[data-kind="기한"] { background: var(--accent); color: var(--on-accent); }
-.cal-days button.day[data-kind="가격"] { background: var(--surface); color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
-.cal-events { display: grid; gap: 8px; }
-.cal-event { display: grid; gap: 1px; padding: 8px 0 0 12px; border-top: 1px solid var(--line-2); border-left: 3px solid var(--brand); scroll-margin-top: 20px; }
-.cal-event[data-kind="기한"] { border-left-color: var(--accent-strong); }
-.cal-event[data-kind="가격"] { border-left-color: var(--line); }
-.cal-event[data-flash="true"] { background: var(--accent-soft); }
-.cal-event .d { font-size: var(--fs-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.cal-event .t { font-weight: 700; }
-.cal-event .n, .cal-event .b, .cal-event .s { font-size: var(--fs-s); color: var(--ink-3); }
-.cal-event .b { font-style: normal; }
+.cal-days button.day[data-kind="가격"] { background: var(--surface); color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
+.cal-days button.day[data-today="true"]:not(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 1px; }
+.cal-days button.day:hover { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-bright) 28%, transparent); }
+@media (max-width: 559px) {
+  .ag-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ag-stats .stat { padding: 16px 18px 18px; }
+  .ag-stats .stat-hero, .ag-stats .stat:last-child:nth-child(2) { grid-column: 1 / -1; }
+  .ag-stats .stat:not(.stat-hero) .stat-value { font-size: 1.6rem; }
+  .year-ways { margin-left: 0; }
+}

@@ -1,5 +1,5 @@
 // 소식의 원문 발췌. tools/publish/quotes가 제목, 문장, 목록, 표로 나누어 둔 것(item.quote)을 그린다.
-// 소식 화면(views/item.js)과 소식 카드(ui/card.js)가 같이 쓴다. 값은 글이거나 [국문, 원문]이다.
+// 소식 화면(views/item.js)과 소식 줄(ui/card.js)가 같이 쓴다. 값은 글이거나 [국문, 원문]이다.
 import { h, safeLink, table } from "../ui/dom.js";
 import { stackable } from "../ui/stack.js";
 

@@ -3,11 +3,11 @@
 import { adopted } from "../cn/stage.js";
 
 export const STAGES = [
-  { key: "progress", name: "채택 전", about: "제안, 심의, 협상이 진행 중인 규제입니다.", art: "spot-parliament" },
-  { key: "adopted", name: "채택, 시행 대기", about: "채택되었으나 아직 시행되지 않은 규제입니다.", art: "spot-schedule" },
-  { key: "live", name: "시행 중", about: "현재 적용되는 규제입니다.", art: "spot-law" },
-  { key: "dispute", name: "분쟁·통상 협의", about: "분쟁 절차나 통상 협의가 진행 중인 사안입니다.", art: "spot-court" },
-  { key: "ended", name: "종료", about: "적용 기간이나 절차가 끝난 건입니다.", art: "spot-archive" },
+  { key: "progress", name: "채택 전", about: "제안, 심의, 협상이 진행 중인 규제입니다." },
+  { key: "adopted", name: "채택, 시행 대기", about: "채택되었으나 아직 시행되지 않은 규제입니다." },
+  { key: "live", name: "시행 중", about: "현재 적용되는 규제입니다." },
+  { key: "dispute", name: "분쟁·통상 협의", about: "분쟁 절차나 통상 협의가 진행 중인 사안입니다." },
+  { key: "ended", name: "종료", about: "적용 기간이나 절차가 끝난 건입니다." },
 ];
 const KEYS = new Set(STAGES.map((stage) => stage.key));
 

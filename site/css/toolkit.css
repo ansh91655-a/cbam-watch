@@ -17,6 +17,9 @@
 }
 .contact-phone { font-size: 1.12rem; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 
+/* 자료의 종류를 고르는 줄: 이름과 건수만 적는다 */
+.tool-nav a { grid-template-columns: minmax(0, 1fr) auto; padding: 7px 14px; }
+
 /* 자료의 줄: 왼쪽에 이름과 설명, 오른쪽에 상태와 낸 곳과 날짜, 국문 요약으로 가는 링크 */
 .tools { overflow: hidden; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
 .tool { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 168px 72px; align-items: start; gap: 4px 28px; padding: 16px 22px; transition: background 0.18s; }
@@ -37,7 +40,7 @@
 .tool-more:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tool-origin { display: flex; align-items: center; gap: 14px; font-size: var(--fs-s); font-weight: 700; color: var(--ink-2); }
 .tool-origin::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.tool-none { padding: 14px 20px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--ink-3); font-size: var(--fs-s); }
+.tool-none { padding: 14px 22px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); color: var(--ink-3); font-size: var(--fs-s); }
 @media (max-width: 760px) {
   .tool { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; padding: 15px 18px; }
   .tool-main { grid-column: 1 / -1; }
@@ -68,7 +71,6 @@
 .tk-col h3 a { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
 .tk-col h3 a:hover { color: var(--link); }
 .tk-col h3 a > svg { margin-left: auto; color: var(--ink-3); }
-.tk-col .chipicon { width: 34px; height: 34px; border-radius: 10px; }
 .tk-col li { display: grid; gap: 3px; padding: 11px 0; border-top: 1px solid var(--line-2); }
 .tk-col li:first-child { border-top: 0; }
 .tk-col li:last-child { padding-bottom: 0; }

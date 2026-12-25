@@ -3,11 +3,10 @@
 import * as data from "../data.js";
 import { contactList } from "../toolkit/contacts.js";
 import { pastRow, toolRow } from "../toolkit/entry.js";
-import { byOrigin, ICONS, shelves, TOOLKIT } from "../toolkit/shelf.js";
+import { byOrigin, shelves, TOOLKIT } from "../toolkit/shelf.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h } from "../ui/dom.js";
 import { today } from "../ui/format.js";
-import { icon } from "../ui/icons.js";
 import { groupTabs } from "../ui/tabs.js";
 
 const PREVIEW = 4;   // 전체를 볼 때 묶음마다 보여 주는 자료의 수
@@ -31,7 +30,7 @@ function section({ use, now, past }, whole) {
   const all = whole ? h("span", { class: "count", text: `${total}건` })
     : h("a", { href: `#${TOOLKIT}-${use.code}`, "aria-label": `${use.name} ${total}건 모두 보기`, text: `${total}건 모두 보기` });
   return h("section", { class: "topic-sec tool-sec", "aria-labelledby": `h-tool-${use.code}` }, [
-    h("div", { class: "sec-head" }, [h("h2", { id: `h-tool-${use.code}` }, [h("span", { class: "chipicon" }, icon(ICONS[use.code] || "file", 22)), h("span", { text: use.name })]), all]),
+    h("div", { class: "sec-head" }, [h("h2", { id: `h-tool-${use.code}`, text: use.name }), all]),
     h("p", { class: "about", text: use.about }),
     shown.length ? (whole ? parted(shown) : listOf(shown)) : h("p", { class: "tool-none", text: NONE[use.code] || "현재 자료가 없습니다." }),
     whole && past.length ? h("details", { class: "tool-past", open: now.length ? null : true }, [
@@ -44,11 +43,10 @@ export async function render(main, arg) {
   const list = shelves(items, book.uses, today());
   const picked = list.find((shelf) => shelf.use.code === arg) || null;
   const count = (shelf) => shelf.now.length + shelf.past.length;
-  const line = (href, name, picture, size, current) => h("a", { href, "aria-current": current ? "true" : null },
-    [h("span", { class: "chipicon" }, icon(picture, 17)), h("span", { text: name }), h("span", { class: "n", text: size })]);
-  const side = h("nav", { class: "side-nav", "aria-label": "자료 종류" }, [
-    line(`#${TOOLKIT}`, "전체", "toolkit", list.reduce((sum, shelf) => sum + count(shelf), 0), !picked),
-    ...list.map((shelf) => line(`#${TOOLKIT}-${shelf.use.code}`, shelf.use.name, ICONS[shelf.use.code] || "file", count(shelf), shelf === picked)),
+  const line = (href, name, size, current) => h("a", { href, "aria-current": current ? "true" : null }, [h("span", { text: name }), h("span", { class: "n", text: size })]);
+  const side = h("nav", { class: "side-nav tool-nav", "aria-label": "자료 종류" }, [
+    line(`#${TOOLKIT}`, "전체", list.reduce((sum, shelf) => sum + count(shelf), 0), !picked),
+    ...list.map((shelf) => line(`#${TOOLKIT}-${shelf.use.code}`, shelf.use.name, count(shelf), shelf === picked)),
   ]);
   fill(main,
     band(picked ? `기업 활용 자료: ${picked.use.name}` : "기업 활용 자료", picked ? `${picked.use.about}입니다.` : LEAD, groupTabs("toolkit"), TOOLKIT),

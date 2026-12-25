@@ -37,13 +37,11 @@ class MessageTest(unittest.TestCase):
             raise AssertionError(done.stderr[-1500:])
         cls.seen = json.loads(done.stdout)
 
-    def test_each_kind_has_a_name_an_icon_and_a_hint(self):
-        icons = pathlib.Path("site/js/ui/icons.js").read_text(encoding="utf-8")
+    def test_each_kind_has_a_name_and_a_hint(self):
         codes = [kind["code"] for kind in self.seen["kinds"]]
         self.assertEqual(len(codes), len(set(codes)))
         for kind in self.seen["kinds"]:
             self.assertTrue(kind["name"] and kind["about"] and kind["hint"], kind)
-            self.assertIn(f' "{kind["icon"]}": ', icons)
         self.assertEqual((self.seen["first"], self.seen["idea"]), (codes[0], "idea"))        # 모르는 값이면 첫 종류
 
     def test_the_mail_carries_the_text_and_the_screen_it_is_about(self):

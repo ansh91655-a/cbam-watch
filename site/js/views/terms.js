@@ -29,7 +29,7 @@ export async function render(main, arg) {
     count.textContent = `${found.length}건`;
     map.hidden = Boolean(state.text || state.category);   // 찾거나 고르는 동안에는 결과부터 보이게 그림을 뺀다
     holder.replaceChildren(found.length
-      ? stackable(table(["국문 표기", "영문", "설명"], found.slice(0, state.shown).map((term) => termRow(term, refs.terms[term.en], readTerm(refs, term))), "용어 목록"), { wideLast: true })
+      ? stackable(table(["국문 표기", "영문", "설명", "쓰인 곳"], found.slice(0, state.shown).map((term) => termRow(term, refs.terms[term.en], readTerm(refs, term))), "용어 목록"))
       : empty("검색 결과가 없습니다. 다른 검색어로 다시 시도해 주세요."));
     holder.firstElementChild.classList.add("term-table");
     more.hidden = found.length <= state.shown;

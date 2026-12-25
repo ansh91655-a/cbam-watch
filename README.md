@@ -86,7 +86,7 @@ EU 탄소국경조정제도(CBAM)의 규제 동향을 원문과 함께 정리해
 
 사이트의 '규제' 화면은 `data/regulations.json` 하나로 그린다. 규제마다 지금의 단계, 현재 상황, 다음 단계, 연혁(사건마다 원문 주소)을 가진다.
 
-- 단계별 현황: 묶음을 고르지 않으면 맨 위에 규제 전체를 단계(채택 전, 채택·시행 대기, 시행 중, 분쟁·통상 협의, 종료)로 나눈 판을 보인다. 나누는 기준은 `site/js/rules/stages.js`에 있고(자료의 `tone`과 채택 여부), 새로 적는 자료는 없다.
+- 단계별 현황: 묶음을 고르지 않으면 맨 위에 규제 전체를 단계(채택 전, 채택·시행 대기, 시행 중, 분쟁·통상 협의, 종료)로 나눈 판을 보인다(`views/rules/stageboard.js`). 그 아래에는 묶음마다 진행 중인 규제를 한 줄씩(`lines`), 이미 시행 중이거나 끝난 규제를 표로(`settled`) 놓는다. 나누는 기준은 `site/js/rules/stages.js`에 있고(자료의 `tone`과 채택 여부), 새로 적는 자료는 없다.
 
 - 연혁의 근거는 세 가지다. `stored`는 저장소에 받아 둔 공식 자료(`collected/archive/`의 공식 기록, 원문 대장이 받아 둔 문서의 글 `originals/text/`)와 맞는 사건이고 프로그램이 실제로 맞춰 본다. `web`은 자동으로 받을 수 없는 공식 화면을 읽고 확인한 사건, `press`는 언론 보도로만 아는 사건이다(화면에 '언론 보도'로 표시된다).
 - 검사: `python -m tools.publish.regulations`(꼴, 높임말, 용어, 근거). 사이트를 만들 때는 꼴과 표기만 막고, 근거가 공식 기록과 달라진 것은 알리기만 한다(공식 기록은 날마다 바뀐다).
@@ -113,7 +113,7 @@ EU 탄소국경조정제도(CBAM)의 규제 동향을 원문과 함께 정리해
 - 규제 쪽의 값(`data/regulations.json`): 따르는 절차(`procedure`), 연혁의 사건이 일어난 단계(`step`), 지금 와 있는 단계(`stepNow`), 날짜는 연혁에 없지만 공식 글로 확인되는 단계의 사실(`stepNotes`), 덧붙임(`procedureNote`). 뜻과 셈은 `tools/publish/rule_steps.py`의 머리글에 있다. 사이트에 실을 때 단계마다의 상태(마침, 진행 중, 다음, 기록 없음, 남음)를 셈해 `progress`로 붙이고, 안에서만 쓰는 값은 뺀다.
 - 고치기: `python -m tools.publish.rule_steps --id <규제>`로 단계의 이름과 지금 상태를 보고, `rule_edit`의 `add-event --step`, `step`, `step-note`, `set --step-now`, `set --procedure`로 고친다. 사건에 단계를 적는 것은 그 단계의 일이 실제로 있었다는 뜻이고, `stepNow`는 그 단계에 와 있다는 기록이 있을 때만 적는다(짐작으로 적지 않는다).
 - 큰 단계(`at`)와 세부 단계는 서로 맞아야 한다. 절차의 단계에 적힌 `reach`가 그 단계에 이르면 큰 단계가 적어도 어디까지 와 있어야 하는지다. 어긋나면 검사가 '단계 어긋남'으로 알린다. 고치는 도중에 잠깐 생기는 것이어서 `rule_edit`와 사이트 만들기는 막지 않지만, `python -m tools.publish.regulations`는 문제로 세므로 올리기 전에 없애야 한다.
-- 화면: 셈은 `site/js/procedure/model.js`(node로 시험한다), 함께 쓰는 조각은 `site/js/procedure/parts.js`, 입법 절차 화면은 `site/js/views/procedure.js`와 `views/procedure/`(한눈에 보기 `board`, 기관 `who`, 법령의 종류 `acts`, 절차 `kind`), 규제 화면의 세부 절차는 `site/js/views/rules/steps.js`, 모양은 `site/css/procedure.css`다.
+- 화면: 셈은 `site/js/procedure/model.js`(node로 시험한다), 함께 쓰는 조각은 `site/js/procedure/parts.js`, 입법 절차 화면은 `site/js/views/procedure.js`와 `views/procedure/`(한눈에 보기 `board`, 기관 `who`, 법령의 종류 `acts`, 절차 `kind`), 규제 화면의 세부 절차는 `site/js/views/rules/steps.js`, 모양은 `site/css/procedure.css`와 `procedure-lists.css`다.
 - 이 화면이 풀이한 용어는 글 속 용어 풀이에도 실리고(`tools/publish/gloss.py`), 용어집의 같은 용어에는 이 화면으로 가는 링크가 붙는다(`tools/publish/crossrefs.py`).
 - 시험: `tests/test_procedures.py`(자료의 검사), `tests/test_rule_steps.py`(상태의 셈, 어긋남, 고치는 명령), `tests/test_procedure_view.py`(화면의 셈). 실린 규제는 날마다 단계가 바뀌므로 시험은 만든 표본으로 셈을 확인하고, 실린 자료로는 꼴만 본다.
 
@@ -122,7 +122,7 @@ EU 탄소국경조정제도(CBAM)의 규제 동향을 원문과 함께 정리해
 소식이나 규제의 연혁과 달리, 법령에 적힌 값을 그대로 옮겨 화면의 그림과 계산에 쓰는 자료가 있다. 모두 같은 틀을 따른다: 원본은 `data/`에 있고 항목마다 그 값이 적힌 법령 글(`collected/archive/pages/` 아래)을 가리키며, 검사 프로그램(`tools/publish/`)이 값과 대목을 그 글과 대조한다. 꼴이 깨지면 사이트 만들기가 멈추고, 받아 둔 글과 달라진 것('근거 어긋남')은 알리기만 한다. 공개용 사본에서는 저장소 안의 경로와 대조용 대목을 뺀다. 어긋남은 상태 점검(`tools/run/reference_health.py`)이 일일 보고의 문제로 올린다.
 
 - CBAM 계수(`data/factor.json`, 검사 `python -m tools.publish.factor`): 현행 지침과 개정안의 해마다의 값. 규제 자료에 `figure: cbam-factor`가 적힌 규제의 화면에 그림으로 실리고(`site/js/ui/factorchart.js`), 인증서 비용 추정이 쓴다.
-- 실무 달력(`data/duties.json`, 검사 `python -m tools.publish.duties`): 법령에 날짜가 적힌 EU CBAM과 영국 CBAM의 의무. 일정 화면의 '의무 일정'에 실리고 일정에도 합쳐진다(같은 일을 가리키는 게시 데이터의 일정은 의무 쪽을 남긴다). 날짜가 법령이 아니라 공식 안내에만 적힌 일정(영국 CBAM 등록 개시)은 글에 그렇다고 밝힌다. 글이 날짜가 적힌 글 밖의 다른 글(다른 법령의 조문, 공식 안내)에도 기대면 `evidence`의 `also`에 그 글의 근거를 더 적고, 검사가 함께 대조한다.
+- 실무 달력(`data/duties.json`, 검사 `python -m tools.publish.duties`): 법령에 날짜가 적힌 EU CBAM과 영국 CBAM의 의무. 게시된 일정(가격 게시, 입법 일정)과 합쳐져 일정 화면의 '월별 일정'에 달마다 한 번씩 실린다(같은 일을 가리키는 게시 데이터의 일정은 의무 쪽을 남긴다). 달을 나누고 지난 일정을 가르고 일정이 없는 달을 묶는 셈은 `site/js/calendar/agenda.js`(node로 시험한다), 화면은 `site/js/views/calendar/`(맨 위의 가장 가까운 일정 `next`, 월별 일정 `agenda`, 일정 하나 `entry`), 달력은 `site/js/ui/monthgrid.js`, 모양은 `site/css/agenda.css`와 `calendar.css`다. 날짜가 법령이 아니라 공식 안내에만 적힌 일정(영국 CBAM 등록 개시)은 글에 그렇다고 밝힌다. 글이 날짜가 적힌 글 밖의 다른 글(다른 법령의 조문, 공식 안내)에도 기대면 `evidence`의 `also`에 그 글의 근거를 더 적고, 검사가 함께 대조한다.
   - 의무마다 누구의 일인지 적는다(`roles`: 신고인·수입자, 제3국 사업자, 검증기관, 영국 수입자). 화면에서 역할로 골라 보고, 고른 역할은 주소에 남는다(`#calendar-2027.role-verifier`, `site/js/calendar/roles.js`).
   - 해마다 돌아오는 의무에는 `yearly`를 적는다. 사이트를 만들 때 법령이 정한 날짜로 올해에서 두 해 뒤까지 펴서 싣고(`duties.expanded`), 뒤 해의 제목과 글이 달라야 하면 `yearly` 안에 적는다(`{prev}`는 그 전해). 만든 일정의 id는 `<id>-<해>`여서 같은 꼴의 id를 따로 적으면 검사가 막고, 2월 29일의 의무에는 `yearly`를 붙일 수 없다.
   - 분기마다 돌아오는 의무(분기 말 인증서 보유 기준일)에는 `quarterly`를 적는다. 첫 날짜는 분기의 마지막 날이어야 하고 근거 대목에 그 말(at the end of each quarter)이 있어야 한다. 뒤의 분기는 올해에서 두 해 뒤의 4분기까지 펴서 싣고(id는 `<id>-<해>-q<분기>`), 제목과 글의 `{year}`와 `{quarter}`를 채운다. 싣는 자료의 `repeat`는 해마다면 `year`, 분기마다면 `quarter`다(화면의 말은 `site/js/calendar/repeat.js`).
@@ -363,10 +363,10 @@ EU 집행위원회의 문서 링크 가운데 몇은 자동 실행의 요청을 
 - 조의 달라진 곳: 규정 원문의 조와 부속서 머리에, 앞선 판과 견줘 그 조각에서 달라진 문단이 있으면 '변경 N건' 링크가 붙는다(`tools/laws/revisions.py`의 `brief`가 조각마다의 수를 싣는다). 달라진 곳 화면은 주소에 조각을 적으면 그 조각으로 간다(`#changes-<문서>.<조각>`, 지난 대조는 `#changes-<문서>.<몇 번째>.<조각>`). 차례에서 조각을 고르면 화면을 다시 그리지 않고 주소만 그 조각의 것으로 바꿔 둔다.
 - 조각을 적은 주소와 뒤로 가기: 조각을 적은 주소(`#law-….art-7`, `#handbook-….<절>`, `#changes-….art-7`)는 뒤로·앞으로 가기로 돌아왔을 때에도 그 조각에서 시작한다(다른 화면은 보던 자리로 돌아간다). 세 화면 모두 차례에서 조각을 고르면 주소를 그 조각의 것으로 바꿔 두므로, 돌아오면 마지막에 고른 조각이 보인다.
 - 용어집의 '쓰인 곳': 용어마다 그 국문 표기로 사이트 검색을 여는 링크를 단다(표준의 이름처럼 긴 표기는 영문 표기로 찾는다).
-- 첫 화면의 차례(`site/js/news/lead.js`): 맨 위의 '새 소식' 한 줄과 '최근 소식'의 카드는 최근 30일의 소식 가운데 중요도가 보통 이상인 것을 날짜 차례로 먼저 놓고, 낮은 것을 그 뒤에 놓는다. 소식 화면의 차례는 바꾸지 않는다.
-- 중요도의 이름(`site/js/news/importance.js`): 자료의 값은 높음·보통·낮음이고, 가장 높은 것은 화면에 '중요'로 적는다. 카드의 표시와 소식 화면의 조건이 이 한곳의 이름을 쓴다.
+- 첫 화면의 차례(`site/js/news/lead.js`): 맨 위의 '새 소식' 한 줄과 '최근 소식'의 줄은 최근 30일의 소식 가운데 중요도가 보통 이상인 것을 날짜 차례로 먼저 놓고, 낮은 것을 그 뒤에 놓는다. 소식 화면의 차례는 바꾸지 않는다.
+- 중요도의 이름(`site/js/news/importance.js`): 자료의 값은 높음·보통·낮음이고, 가장 높은 것은 화면에 '중요'로 적는다. 소식 줄의 표시와 소식 화면의 조건이 이 한곳의 이름을 쓴다.
 - 출처의 이름(`sources/labels.json`, `tools/publish/source_names.py`): 출처 대장의 이름은 운영에 쓰는 이름이라 영문 화면 이름이 섞여 있다. 화면에는 국문 이름을 적는다. 저장소의 자료는 고치지 않고, 사이트를 만들 때 자료를 읽자마자 바꾼다(소식, 일정, 가격, 원문 대장의 묶음 이름이 모두 바꾼 이름을 쓴다). 대장에 영문 이름의 출처를 더하면 이 파일에도 적는다(시험이 알린다).
-- 문서 자료실의 국문 이름: 번역해 '규정 원문'에 실은 문서에는 국문 이름을 함께 적고 '원문과 국문 번역 보기'로 그 화면에 잇는다(`tools/publish/derive.py`의 `translated`). 문서 찾기는 국문 이름으로도 된다.
+- 문서 자료실의 국문 이름: 번역해 '규정 원문'에 실은 문서에는 국문 이름을 함께 적고 '번역 보기'로 그 화면에 잇는다(`tools/publish/derive.py`의 `translated`). 문서 찾기는 국문 이름으로도 된다.
 
 ## 화면 점검
 
@@ -447,7 +447,7 @@ EU 공식 자료를 요약한 소식에는 원문의 해당 부분을 함께 싣
 - 글꼴은 Pretendard 하나입니다.
 - 폭: 본문은 1,160px이고, 넓은 모니터에서는 세 단계로 넓어집니다(화면 폭 1500px부터 1,320, 1800px부터 1,560, 2200px부터 1,800. `site/css/layout.css`). 넓어진 폭은 글줄을 늘이는 데 쓰지 않고 칸을 늘리는 데 씁니다: 목록은 칸 수를 더하고, 넣는 칸과 결과가 있는 화면(비용 추정, 인증서 가격, 품목 코드 조회)은 둘로 나눕니다. 비용 추정의 넣는 칸은 화면 높이까지만 차지하고 그 안에서 밀어 보므로, 값을 고치는 동안 결과가 옆에 보입니다. 그 규칙은 모두 `site/css/wide.css`에 있고, 노트북과 패드, 폰에서는 걸리지 않습니다.
 - 이름표는 글자입니다: 'CBAM' 뒤에 노란 세로선(국경선)과 '규제동향'. 아이콘(`site/assets/icon/`)은 탭과 홈 화면, 공유 미리보기 그림에 쓰고 화면의 머리에는 넣지 않습니다.
-- 첫 화면(`site/js/views/home.js`가 `home/` 폴더의 칸들을 차례로 놓습니다): 큰 머리(`hero`. 오른쪽 위에 실제 사진, 단추 줄에 지금 인증서 가격(`pricechip`, 누르면 인증서 가격 화면), 새 소식 한 줄, 이번 달부터 열두 달의 일정을 띠와 번호 칸으로 보여 주는 '앞으로 12개월 일정'(`ahead`. 일정 화면의 일정선 `site/js/ui/yearline.js`를 이번 달부터 열두 달로 그린 것이고, 시행·행사 일정은 넣지 않는다. 기간의 셈은 `site/js/calendar/span.js`, 이름표가 겹치지 않게 층을 나누는 셈은 `site/js/calendar/lanes.js`, 꾸밈은 `site/css/yearline.css`와 `site/css/ahead.css`)), 처음 온 사람을 위한 길잡이(`start`), 가장 최근의 요약(`digest`. 기간에 따라 '이번 주 요약', '지난주 요약', '주간 요약'으로 부르고, 여러 주를 묶은 요약은 '최근 동향 요약'이라고 부릅니다), 기업 활용 자료(`toolkit`. 지원사업, 매뉴얼, 서식, 발표자료와 헬프데스크 전화), 가장 중요한 소식(`feature`), 다가오는 일정(`schedule`. 지난 일정을 빼고 같은 날의 일정을 한 줄로 묶는다, `site/js/calendar/upcoming.js`)·인증서 가격 추세(`pricepanel`)·주제별 소식(`topics`)·규제 진행 상황(`rulespanel`), 네 칸의 머리는 `panelhead`, 품목 코드 조회(`lookup`), 최근 소식, 품목별 가이던스(`sectors`).
+- 첫 화면(`site/js/views/home.js`가 `home/` 폴더의 칸들을 차례로 놓습니다): 큰 머리(`hero`. 오른쪽 위에 실제 사진, 단추 줄에 지금 인증서 가격(`pricechip`, 누르면 인증서 가격 화면), 새 소식 한 줄, 이번 달부터 열두 달의 일정을 띠와 번호 칸으로 보여 주는 '앞으로 12개월 일정'(`ahead`. 일정 화면의 일정선 `site/js/ui/yearline.js`를 이번 달부터 열두 달로 그린 것이고, 시행·행사 일정은 넣지 않는다. 기간의 셈은 `site/js/calendar/span.js`, 이름표가 겹치지 않게 층을 나누는 셈은 `site/js/calendar/lanes.js`, 꾸밈은 `site/css/yearline.css`와 `site/css/ahead.css`)), 처음 온 사람을 위한 길잡이(`start`), 가장 최근의 요약(`digest`. 기간에 따라 '이번 주 요약', '지난주 요약', '주간 요약'으로 부르고, 여러 주를 묶은 요약은 '최근 동향 요약'이라고 부릅니다), 기업 활용 자료(`toolkit`. 지원사업, 매뉴얼, 서식, 발표자료와 헬프데스크 전화), 가장 중요한 소식(`feature`), 다가오는 일정(`schedule`. 지난 일정을 빼고 같은 날의 일정을 한 줄로 묶는다, `site/js/calendar/upcoming.js`)·인증서 가격 추세(`pricepanel`)·주제별 소식(`topics`), 세 칸의 머리는 `panelhead`, 규제 진행 상황(`rulespanel`. 칸 밖에 표로 놓는다), 품목 코드 조회(`lookup`), 최근 소식, 품목별 가이던스(`sectors`).
 - 실제 사진(2026-12-25): 첫 화면의 큰 머리, 화면 머리 띠, 길잡이와 부문별 정보와 해설서 목차의 칸에는 실제 사진을 깝니다. 사진의 목록은 `sources/photos.json`, 어느 화면에 어떤 사진을 놓는지는 `site/js/photo/where.js`(왼쪽의 이름은 삽화의 이름과 같다), 그리는 일은 `site/js/ui/photo.js`, 모양은 `site/css/photo.css`에 있습니다. 표에 없는 화면(이용 안내, 의견, 없는 주소 안내 등)은 점 지도와 삽화를 그대로 씁니다.
   - 사진은 자르고 줄이기만 합니다. 색을 바꾸거나 무엇을 더하고 지우지 않습니다. 바탕에 잠기게 하는 일은 화면의 꾸밈이 사진 위에 면을 덮어서 합니다(바탕의 색은 `--photo-deep`, 덮는 색은 `--photo-veil`).
   - 사이트에는 사진의 장소, 작가, 출처를 적지 않습니다(2026-12-25 결정. Unsplash의 이용 조건은 출처 표시를 의무로 두지 않습니다). 사진마다의 작가, 게시 페이지, 이용 조건은 `sources/photos.json`에만 남겨 둡니다. 거기에 무엇을 찍은 것인지는 사진을 직접 보고 적습니다.
@@ -460,7 +460,7 @@ EU 공식 자료를 요약한 소식에는 원문의 해당 부분을 함께 싣
 - 의견 보내기(`#feedback`, 주 메뉴의 '의견'. `site/js/views/feedback.js`, `site/js/feedback/`): 이 사이트에는 글을 받아 두는 서버가 없으므로 방문자의 메일로 받습니다. 종류, 관련 화면(방금 보던 화면이 골라져 있음), 내용을 적으면 메일 앱이나 Gmail의 쓰기 화면을 채워 열고, 글이 길어 링크에 담기지 않으면 복사해 두고 붙여넣도록 알립니다(`message.js`). 받는 주소는 `site/site.config.json`의 `maker`입니다. 메일 제목은 `[CBAM 규제동향 의견]`으로 시작하므로 받은 편지함에서 `subject:"CBAM 규제동향 의견"`으로 모아 볼 수 있습니다. 내용을 싣는 화면의 끝에는 이 화면으로 가는 한 줄이 있습니다(`line.js`).
 - 닫아 둔 기능: 새 소식 받아 보기(구독 피드와 안내 창, `site/js/ui/subscribe.js`, `tools/publish/feed.py`)는 만들어 두었지만 지금은 닫혀 있습니다. `site/site.config.json`의 `features.subscribe`를 `true`로 바꾸면 다시 열립니다. 닫혀 있는 동안에는 화면에 단추가 없고 구독 피드 파일(`feed.xml`, `rules.xml`)도 만들지 않습니다.
 - 색 변형은 세 가지입니다: 네이비(기본), 화이트, 미드나잇. 주소에 `?theme=white`처럼 붙이면 바꿔 볼 수 있고, 기본값은 `site/js/theme.js`의 `DEFAULT`입니다. 변형마다 달라지는 값은 `site/css/themes.css`에만 있습니다.
-- CSS는 쓰임새로 나눴습니다: 값(`tokens`), 바탕(`base`), 틀과 큰 머리(`layout`), 지도 그림(`map`), 유리 면의 바탕과 흐린 면(`glass`), 여러 화면이 함께 쓰는 부품(`components`, 소식 카드 `card`, 접는 칸 `fold`, 일정선 `yearline`), 첫 화면(`home`, 아래쪽 네 칸 `home-panels`, 12개월 일정 `ahead`), 소식 요약 화면(`item`), 뜨는 창과 여백의 탭(`overlay`), 여러 화면의 작은 것(`views`), 문서 자료실(`docs`), 이용 안내(`about`), 용어집(`terms`), 가격 그림(`chart`), 일정(`calendar`, 의무 일정 `duties`), 규제(`rules`, 단계별 현황 `stageboard`), 기업 활용 자료(`toolkit`), 배출량 보고서 안내(`report`), 품목 코드 조회(`cn`), 설명 그림(`figures`, 관계와 구조 `figure-maps`, 값 `figure-charts`), 삽화의 색(`art`), 해설서 첫 화면(`handbook-front`), 움직임(`motion`), 색 변형(`themes`). 화면 하나의 꾸밈이 길어지면 그 화면의 파일로 떼어 냅니다.
+- CSS는 쓰임새로 나눴습니다: 값(`tokens`), 바탕(`base`), 틀과 큰 머리(`layout`), 지도 그림(`map`), 유리 면의 바탕과 흐린 면(`glass`), 여러 화면이 함께 쓰는 부품(`components`, 소식 줄 `card`, 접는 칸 `fold`, 일정선 `yearline`), 첫 화면(`home`, 아래쪽 판들 `home-panels`, 12개월 일정 `ahead`), 소식 요약 화면(`item`), 뜨는 창과 여백의 탭(`overlay`), 여러 화면의 작은 것(`views`), 문서 자료실(`docs`), 이용 안내(`about`), 용어집(`terms`), 가격 그림(`chart`), 일정(`calendar`, 월별 일정 `agenda`), 규제(`rules`, 규제의 줄과 표 `rulelist`, 단계별 현황 `stageboard`), 입법 절차(`procedure`, 기관과 법령의 종류 `procedure-lists`), 근거와 출처의 링크(`refs`), 기업 활용 자료(`toolkit`), 배출량 보고서 안내(`report`), 품목 코드 조회(`cn`), 설명 그림(`figures`, 관계와 구조 `figure-maps`, 값 `figure-charts`), 삽화의 색(`art`), 해설서 첫 화면(`handbook-front`), 움직임(`motion`), 색 변형(`themes`). 화면 하나의 꾸밈이 길어지면 그 화면의 파일로 떼어 냅니다.
 - 그림은 직접 만든 것과 이용 조건을 확인한 것만 씁니다. AI로 만든 그림은 쓰지 않습니다.
 
 | 그림 | 어디서 왔나 | 만드는 법 |
@@ -472,7 +472,7 @@ EU 공식 자료를 요약한 소식에는 원문의 해당 부분을 함께 싣
 | 글꼴(`site/assets/fonts/pretendard/`) | Pretendard(SIL OFL) 1.3.9의 가변 글꼴 조각 파일. 사이트에 직접 싣는다 | npm의 `pretendard` 꾸러미에서 `dist/web/variable/`의 CSS와 `woff2-dynamic-subset/`을 복사한다 |
 | 공유 미리보기 그림(`site/assets/icon/share-*.jpg`) | 사이트의 색, 글꼴, 이름표, 점 지도, 아이콘으로 만든 것 | `tools/art/social.html`을 고치고 `node tools/art/export.mjs`로 찍는다. 카카오톡은 주소가 같은 그림을 다시 받지 않으므로, 그림을 고치면 파일 이름의 번호(`SHARE`)와 `site/index.html`의 `og:image`를 함께 올린다 |
 | 아이콘(`site/assets/icon/`) | 직접 그린 것: 오른쪽이 열린 육각형(탄소 고리이자 C), 안의 상자(수입 제품), 노란 세로선(국경) | `tools/art/mark.py`를 고치고 `python3 -m tools.art.mark`와 `node tools/art/export.mjs`를 돌린다. 탭에 쓰는 작은 것은 상자를 빼고 선을 굵게 그린다 |
-| 소식 카드의 미리보기 그림(`site/assets/thumbs/`) | 재이용이 허용된 공식 출처(EU 기관, 영국 정부)의 원문 화면에서 제목부터의 글 부분, 법령 PDF 첫 장의 머리 띠 아래. 화면의 사진과 삽화, 기관 로고는 넣지 않는다. 그 밖의 소식은 사이트가 주제 색과 아이콘으로 그린다(`site/js/ui/thumb.js`) | 워크플로 '썸네일 만들기'가 만든다. 실패는 `collected/thumbs/state.json`에 남고 세 번까지 다시 시도한다 |
+| 소식 카드의 미리보기 그림(`site/assets/thumbs/`) | 재이용이 허용된 공식 출처(EU 기관, 영국 정부)의 원문 화면에서 제목부터의 글 부분, 법령 PDF 첫 장의 머리 띠 아래. 화면의 사진과 삽화, 기관 로고는 넣지 않는다. 그 밖의 소식에는 그림을 놓지 않는다(지어낸 그림을 대신 넣지 않는다) | 워크플로 '썸네일 만들기'가 만든다. 실패는 `collected/thumbs/state.json`에 남고 세 번까지 다시 시도한다 |
 | 라이선스 고지(`site/assets/third-party.txt`) | 위 꾸러미의 LICENSE 파일 | `python3 -m tools.art.notices <node_modules>` |
 
 world-atlas, lucide-static, pretendard는 npm에서 받습니다. 그림을 고칠 때만 필요하고, 평소의 자동 실행은 `tools/art`를 쓰지 않습니다.

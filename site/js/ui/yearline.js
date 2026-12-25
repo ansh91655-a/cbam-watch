@@ -12,7 +12,7 @@ const LANE_GAP = 8;                                // 단과 단 사이
 
 // 달력상 한 해의 일정선(일정 화면)
 export function yearLine(events, year, todayIso, onPick) {
-  return timeLine(events, yearSpan(year), todayIso, onPick, { hint: "이름이 표시되지 않은 일정은 아래 달력에서 확인할 수 있습니다." });
+  return timeLine(events, yearSpan(year), todayIso, onPick, { hint: "이름이 표시되지 않은 일정은 아래 월별 일정에서 확인할 수 있습니다." });
 }
 
 // 이름표를 먼저 줄 차례. 자리가 모자라면 뒤의 것이 점으로만 남는다:

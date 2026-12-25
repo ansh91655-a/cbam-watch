@@ -120,7 +120,7 @@ class SiteTest(unittest.TestCase):
         for name, text in self.scripts.items():
             for picture in re.findall(r'["\'](spot-[a-z-]+)["\']', text) + re.findall(r'\bart: "([a-z-]+)" ?[,}]', text):
                 named.setdefault(picture, name)
-        self.assertGreaterEqual(len(named), 19)
+        self.assertGreaterEqual(len(named), 5)   # 메뉴와 단계의 삽화는 2026-12-25에 화면에서 뺐다
         self.assertEqual({picture: name for picture, name in named.items() if picture not in self.pictures}, {})
 
     def test_every_chapter_sector_and_institution_has_its_picture(self):

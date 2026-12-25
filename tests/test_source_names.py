@@ -92,9 +92,9 @@ class RepositoryTest(unittest.TestCase):
             self.assertEqual((row["ko"], row["law"]), (korean[row["id"]]["name"], korean[row["id"]]["id"]))
         for page in body["pages"].values():                                            # 문서가 걸린 화면의 이름도 국문으로 적는다
             self.assertTrue(HANGUL.search(page["name"]), page["name"])
-        view = pathlib.Path("site/js/views/docs.js").read_text(encoding="utf-8")
+        view = pathlib.Path("site/js/views/docs/row.js").read_text(encoding="utf-8")   # 원문 대장은 표이고, 한 줄은 이 파일이 만든다
         self.assertIn('doc.ko ? h("span", { class: "doc-ko", text: doc.ko })', view)
-        self.assertIn('doc.law ? h("a", { href: `#law-${doc.law}`, text: "원문과 국문 번역 보기" })', view)
+        self.assertIn('doc.law ? h("a", { href: `#law-${doc.law}`, "aria-label": `${doc.ko || doc.title}: 원문과 국문 번역 보기`, text: "번역 보기" })', view)
 
 
 if __name__ == "__main__":
