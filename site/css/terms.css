@@ -1,5 +1,6 @@
 /* 용어집(views/terms.js): 국문 표기, 영문과 약어, 설명의 세 칸. 설명 아래 한 줄에 해설서, 근거 조문, 쓰인 곳을 찾는 길을 모은다 */
 .term-table { overflow-x: clip; }
+@media (min-width: 641px) { .term-table { overflow: clip; } }   /* 머리줄의 모서리도 틀을 따라 둥글게 */
 .term-table table { table-layout: fixed; }
 .term-table th:nth-child(1) { width: 23%; }
 .term-table th:nth-child(2) { width: 27%; }

@@ -125,7 +125,7 @@ a.fig-box:hover, a.fig-leaf:hover, a.fig-root:hover, a.fig-end:hover { border-co
 }
 
 /* ── 견주기 ── */
-.fig-compare table { width: 100%; border-collapse: separate; border-spacing: 0; border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); font-size: var(--fs-s); line-height: 1.5; overflow: hidden; }
+.fig-compare table { font-variant-numeric: normal; width: 100%; border-collapse: separate; border-spacing: 0; border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); font-size: var(--fs-s); line-height: 1.5; overflow: hidden; }
 .fig-compare th, .fig-compare td { padding: 10px 14px; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; white-space: normal; background: none; }
 .fig-compare tbody tr:last-child > * { border-bottom: 0; }
 .fig-compare thead th { vertical-align: bottom; font-size: inherit; color: var(--ink); }

@@ -23,6 +23,7 @@
 .quote-table td > a { overflow-wrap: anywhere; }
 .quote-table th { white-space: normal; }
 .quote-table th small { font-weight: 400; }
+.quote-table > table > thead th { vertical-align: top; }   /* 국문 이름끼리 같은 높이에서 시작하게 */
 .quote-table tr:last-child td { border-bottom: 0; }
 .quote-table .quote-key { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .quote-table .quote-key small { font-weight: 400; }
