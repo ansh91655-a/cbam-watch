@@ -30,7 +30,7 @@
   .hb-main > * + *, .hb-aside > * + * { margin-top: 10px; }
   .hb-aside { margin-top: 12px; }
   .hb-sec { padding: 14px 0 !important; border: 0 !important; border-top: 1px solid #bbb !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; }
-  .hb-sec-title, .hb-whole-head, .fig-cap { break-after: avoid; }
+  .hb-sec-title, .hb-whole-head, .fig-cap, .sec-head { break-after: avoid; }
   .hb-main > p, .hb-list li { orphans: 3; widows: 3; }
   /* 표의 짙은 머리줄은 흰 바탕에 검은 글자로 찍는다(배경을 빼고 인쇄해도 읽히게) */
   .table-wrap > table > thead th { background: none !important; color: #000 !important; border-bottom: 2px solid #000 !important; }

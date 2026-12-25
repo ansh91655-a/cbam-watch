@@ -1,5 +1,5 @@
 // 소식. 왼쪽에 주제 메뉴, 오른쪽에 소식. 주제를 고르지 않았을 때는 주제별로 나눠 보여 주고(기본) 최신순으로도 볼 수 있다.
-// 최신순과 주제를 고른 화면에서는 달마다 머리를 달아 지난 소식을 거슬러 보기 쉽게 한다.
+// 최신순과 주제를 고른 화면에서는 달마다 한 판으로 묶고 머리를 달아 지난 소식을 거슬러 보기 쉽게 한다.
 // 제목이 곧 내용인 국내 기관의 공지·자료와 월간 동향은 목록과 건수에서 빼고 기업 활용 자료(#toolkit)에서 보여 준다. 옛 주소(#news-notices)로 오면 그리로 넘긴다.
 // #news-recent는 최근 30일의 소식만 최신순으로 보여 준다. 첫 화면의 '최근 30일 소식' 칸이 센 것과 같다(news/recent.js).
 import * as data from "../data.js";
@@ -8,10 +8,9 @@ import { PERIODS, RECENT, RECENT_DAYS, within } from "../news/recent.js";
 import { moveTo } from "../router.js";
 import { isAside, isTool, TOOLKIT } from "../toolkit/shelf.js";
 import { band } from "../ui/band.js";
-import { card } from "../ui/card.js";
+import { newsList } from "../ui/card.js";
 import { empty, fill, h } from "../ui/dom.js";
 import { today } from "../ui/format.js";
-import { icon } from "../ui/icons.js";
 import { select } from "../ui/select.js";
 import { topicAbout, topicList, topicName, topicOf } from "../ui/topics.js";
 
@@ -58,37 +57,35 @@ export async function render(main, arg) {
     return [...topics.map((topic) => {
       const mine = found.filter((item) => topicOf(item) === topic.code);
       if (!mine.length) return null;
-      return h("section", { class: "topic-sec", "aria-labelledby": `h-topic-${topic.code}`, "data-topic": topic.code }, [
+      return h("section", { class: "news-group", "aria-labelledby": `h-topic-${topic.code}` }, [
         h("div", { class: "sec-head" }, [
-          h("h2", { id: `h-topic-${topic.code}` }, [h("span", { class: "chipicon" }, icon(topic.code, 22)), h("span", { text: topic.name })]),
+          h("h2", { id: `h-topic-${topic.code}`, text: topic.name }),
+          topic.about ? h("p", { class: "topic-note", text: topic.about }) : null,
           mine.length > PER_TOPIC ? h("a", { href: `#news-${topic.code}`, "aria-label": `${topic.name} 소식 ${mine.length}건 모두 보기`, text: `${mine.length}건 모두 보기` }) : h("span", { class: "count", text: `${mine.length}건` }),
         ]),
-        h("p", { class: "about", text: topic.about || "" }),
-        ...preview(mine).map(card),
+        newsList(preview(mine), { topic: false }),
       ]);
     })];
   }
 
-  // 날짜가 늦은 것부터 늘어놓고, 달이 바뀌는 곳에 머리를 단다.
+  // 날짜가 늦은 것부터 늘어놓고, 달마다 한 판으로 묶는다. 한 주제만 볼 때는 줄마다 주제를 되풀이해 적지 않는다.
   function byMonth(found) {
-    const nodes = [];
-    let month = null;
+    const months = new Map();
     for (const item of found.slice(0, state.shown)) {
       const key = data.dateOf(item).slice(0, 7);
-      if (key !== month) {
-        month = key;
-        nodes.push(h("h2", { class: "month-head", text: key ? `${key.slice(0, 4)}년 ${Number(key.slice(5, 7))}월` : "날짜 없음" }));
-      }
-      nodes.push(card(item));
+      months.set(key, [...(months.get(key) || []), item]);
     }
-    return h("div", { class: "stack month-sec" }, nodes);  // month-sec: 넓은 화면에서 카드를 두 칸으로 놓는다(css/wide.css)
+    return [...months].map(([key, mine]) => h("section", { class: "news-group", "aria-labelledby": `h-month-${key || "none"}` }, [
+      h("h2", { id: `h-month-${key || "none"}`, text: key ? `${key.slice(0, 4)}년 ${Number(key.slice(5, 7))}월` : "날짜 없음" }),
+      newsList(mine, { topic: !picked }),
+    ]));
   }
 
   // 목록 위의 알림: 지원사업, 교육, 매뉴얼은 기업 활용 자료에 모여 있음을 알린다(국내 동향과 전체를 볼 때만)
   function elsewhere() {
     if (!tools.length || (picked && picked !== "korea") || onRecent) return null;
-    return h("p", { class: "notice-hint" }, [
-      h("span", { text: `지원사업, 설명회, 매뉴얼, 서식 ${tools.length}건은 기업 활용 자료에서 종류별로 제공합니다.` }), h("a", { href: `#${TOOLKIT}`, text: "기업 활용 자료 보기" })]);
+    return h("p", { class: "news-hint" }, [
+      `지원사업, 설명회, 매뉴얼, 서식 ${tools.length}건은 기업 활용 자료에서 종류별로 제공합니다. `, h("a", { href: `#${TOOLKIT}`, text: "기업 활용 자료 보기" })]);
   }
 
   function draw() {
@@ -114,16 +111,16 @@ export async function render(main, arg) {
     }
   }
 
-  const side = h("nav", { class: "side-nav", "aria-label": "주제" }, [
-    h("a", { href: "#news", "aria-current": picked || onRecent ? null : "true" }, [h("span", { class: "chipicon" }, icon("news", 17)), h("span", { text: "전체" }), h("span", { class: "n", text: news.length })]),
+  const side = h("nav", { class: "side-nav side-topics", "aria-label": "주제" }, [
+    h("a", { href: "#news", "aria-current": picked || onRecent ? null : "true" }, [h("span", { text: "전체" }), h("span", { class: "n", text: news.length })]),
     ...topics.map((topic) => {
       const size = news.filter((item) => topicOf(item) === topic.code).length;
       if (!size && topic.code === "etc") return null;
       return h("a", { href: `#news-${topic.code}`, "data-topic": topic.code, "aria-current": picked === topic.code ? "true" : null, "data-empty": size ? null : "true" },
-        [h("span", { class: "chipicon" }, icon(topic.code, 17)), h("span", { text: topic.name }), h("span", { class: "n", text: size })]);
+        [h("span", { class: "topic-mark", text: topic.name }), h("span", { class: "n", text: size })]);
     }),
     tools.length ? h("a", { class: "side-apart", href: `#${TOOLKIT}` },
-      [h("span", { class: "chipicon" }, icon("toolkit", 17)), h("span", { text: "기업 활용 자료" }), h("span", { class: "n", text: tools.length })]) : null,
+      [h("span", { text: "기업 활용 자료" }), h("span", { class: "n", text: tools.length })]) : null,
   ]);
 
   const reset = (key) => (event) => { state[key] = event.target.value; state.shown = PAGE; draw(); };
@@ -146,7 +143,7 @@ export async function render(main, arg) {
     : (picked ? topicAbout(picked) : "2025년 1월 이후의 CBAM 소식을 주제별로 정리했습니다. 제목을 선택하면 국문 요약과 원문 링크를 확인할 수 있습니다.");
   fill(main,
     band(title, about, null, "news"),
-    h("div", { class: "with-side" }, [h("aside", { class: "side" }, side), h("div", { class: "stack-l" }, [filters, elsewhere(), body, more])]),
+    h("div", { class: "with-side" }, [h("aside", { class: "side" }, side), h("div", { class: "news-main" }, [filters, elsewhere(), body, more])]),
   );
   draw();
   return onRecent ? `${recentName} 소식` : "";

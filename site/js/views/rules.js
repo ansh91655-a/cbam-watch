@@ -6,9 +6,9 @@ import { adopted } from "../cn/stage.js";
 import * as data from "../data.js";
 import { readRule } from "../laws/refs.js";
 import { band } from "../ui/band.js";
-import { card } from "../ui/card.js";
-import { empty, fill, h, safeLink, table, unsplit } from "../ui/dom.js";
-import { countdown, day, koreanDate, today } from "../ui/format.js";
+import { newsList } from "../ui/card.js";
+import { empty, fill, h, safeLink, table } from "../ui/dom.js";
+import { day, koreanDate, today } from "../ui/format.js";
 import { gloss } from "../ui/gloss.js";
 import { icon } from "../ui/icons.js";
 import { outMark } from "../ui/outmark.js";
@@ -19,42 +19,14 @@ import { stepper } from "../ui/stepper.js";
 import { groupTabs } from "../ui/tabs.js";
 import { analysis } from "./rules/analysis.js";
 import { figure } from "./rules/figure.js";
+import { groupSection } from "./rules/group.js";
+import { nextLine, stageMark } from "./rules/parts.js";
 import { recentBlock, recentPage } from "./rules/recent.js";
 import { sideNav } from "./rules/side.js";
+import { soonBlock } from "./rules/soon.js";
 import { stageBoard } from "./rules/stageboard.js";
-import { stepLine, steps } from "./rules/steps.js";
+import { steps } from "./rules/steps.js";
 import { tool } from "./rules/tool.js";
-
-function stageChip(rule) {
-  return h("span", { class: "stage-chip", "data-tone": rule.tone || "progress", text: rule.stage });
-}
-
-// 다음 단계. 날짜가 있으면 그 날짜와, 그 날짜를 알려 준 출처(자료에 적혀 있을 때)를 함께 보여 준다.
-function nextLine(rule) {
-  if (!rule.next) return null;
-  const when = rule.nextDate ? h("time", { datetime: rule.nextDate, text: `${koreanDate(rule.nextDate)}, ${countdown(rule.nextDate)}` }) : null;
-  const from = rule.nextDate && rule.nextSource ? safeLink(rule.nextSource.url, rule.nextSource.text) : null;
-  return h("p", { class: "rule-next" }, [h("strong", { text: "다음 단계" }), h("span", { text: rule.next }), when,
-    from ? h("span", { class: "rule-next-from" }, [h("span", { text: "날짜 출처 " }), from]) : null]);
-}
-
-// book: 입법 절차의 자료(카드에 따르는 절차와 지금 서 있는 세부 단계를 한 줄로 적는다)
-function ruleCard(rule, book) {
-  const last = rule.timeline[rule.timeline.length - 1];
-  return h("article", { class: "rule-card", "data-tone": rule.tone || "progress" }, [
-    h("div", { class: "rule-top" }, [stageChip(rule), h("span", { class: "rule-kind", text: rule.kind })]),
-    h("h3", {}, h("a", { href: `#rules-${rule.id}` }, unsplit(rule.name))),
-    h("p", { class: "rule-official", text: rule.official }),
-    rule.path && rule.path.length ? stepper(rule.path, rule.at, true) : null,
-    stepLine(rule, book),
-    h("p", { class: "rule-status", text: rule.status }),
-    nextLine(rule),
-    h("p", { class: "rule-foot" }, [
-      last ? h("span", { class: "count", text: `최근 변경 ${day(last.date) || last.date}` }) : null,
-      h("a", { href: `#rules-${rule.id}`, text: "연혁과 원문 보기" }),
-    ]),
-  ]);
-}
 
 function timeline(rule) {
   return h("ol", { class: "tl" }, [...rule.timeline].reverse().map((event) => {
@@ -63,7 +35,7 @@ function timeline(rule) {
     return h("li", { "data-press": event.press ? "true" : null }, [
       h("time", { datetime: event.date, text: koreanDate(event.date) || event.date }),
       h("p", { text: event.text }),
-      h("p", { class: "tl-src" }, [event.press ? h("span", { class: "tl-press", text: "언론 보도" }) : null, source]),
+      h("p", { class: "tl-src ref-links" }, [event.press ? h("span", { class: "tl-press", text: "언론 보도" }) : null, source]),
     ]);
   }));
 }
@@ -138,7 +110,7 @@ function detail(main, rule, group, items, drawing, acts, read, book) {
     h("div", { class: "rule-page" }, [h("div", { class: "stack-l rule-detail", "data-reading": "" }, [  // 긴 글 화면: 머리글에 읽는 자리 표시가 보인다(ui/scrollcue.js)
       h("p", { class: "crumbs" }, [h("a", { href: "#rules", text: "규제" }), h("span", { text: "›" }), h("a", { href: `#rules-${group.code}`, text: group.name })]),
       h("section", { class: "rule-now", "data-tone": rule.tone || "progress", "aria-labelledby": "h-now" }, [
-        h("div", { class: "rule-top" }, [stageChip(rule), h("span", { class: "rule-kind", text: rule.kind })]),
+        h("div", { class: "rule-top" }, [stageMark(rule), h("span", { class: "rule-kind", text: rule.kind })]),
         h("h2", { id: "h-now", text: "현재 상황" }),
         rule.path && rule.path.length ? stepper(rule.path, rule.at, false) : null,
         h("p", { class: "rule-status", text: rule.status }),
@@ -160,13 +132,19 @@ function detail(main, rule, group, items, drawing, acts, read, book) {
       links.some(Boolean) ? h("section", { class: "stack", "aria-labelledby": "h-links" }, [h("h2", { id: "h-links", text: "원문과 공식 페이지" }), h("ul", { class: "rule-links" }, links)]) : null,
       related.length ? h("section", { class: "stack", "aria-labelledby": "h-rel" }, [
         h("div", { class: "sec-head" }, [h("h2", { id: "h-rel", text: "관련 소식" }), h("a", { href: "#news", text: "소식 모두 보기" })]),
-        ...related.map(card),
+        newsList(related),
       ]) : null,
     ]), aside(rule, acts, read)]),
   );
   // 현재 상황, 요약, 분석, 연혁의 글에 나온 용어에 풀이를 단다(근거 자료의 목록과 세부 절차에는 달지 않는다: 세부 절차는 단계마다 풀이가 붙어 있다).
   // 묶음의 이름이 용어의 범위와 같은 규제(영국 CBAM)에는 그 범위의 풀이를 단다
   gloss(main, ".rule-now .rule-status, .rule-now .rule-next > span, .rule-summary, .rule-analysis .an-sec:not(.an-src) p, .tl > li > p:not(.tl-src)", { scope: rule.group });
+}
+
+// 전체 화면의 머리: 다가오는 일정과 최근 변경 사항을 한 판에 나란히 놓는다. 둘 다 없으면 null.
+function heads(parts) {
+  const shown = parts.filter(Boolean);
+  return shown.length ? h("div", { class: "rule-heads" }, shown) : null;
 }
 
 export async function render(main, arg) {
@@ -195,28 +173,14 @@ export async function render(main, arg) {
   const picked = groups.some((group) => group.code === arg) ? arg : "";
   const shown = groups.filter((group) => !picked || group.code === picked);
   const side = sideNav(rules, groups, picked, recent, sideDays);
-  const upcoming = rules.filter((rule) => rule.nextDate && rule.nextDate >= today())
-    .sort((a, b) => a.nextDate.localeCompare(b.nextDate)).slice(0, 4);
-  const soon = !picked && upcoming.length ? h("section", { class: "rule-soon", "aria-labelledby": "h-soon" }, [
-    h("h2", { id: "h-soon", text: "다가오는 규제 일정" }),
-    h("ul", {}, upcoming.map((rule) => h("li", {}, [
-      h("time", { datetime: rule.nextDate, text: koreanDate(rule.nextDate) }),
-      h("a", { href: `#rules-${rule.id}` }, unsplit(rule.name)),
-      h("span", { text: rule.next }),
-    ]))),
-  ]) : null;
   fill(main,
     band(picked ? `규제: ${shown[0].name}` : "규제", picked ? shown[0].about : `규제별 현재 단계와 다음 절차를 정리했습니다. ${koreanDate(body.asOf)} 기준입니다.`, groupTabs("rules"), picture(picked)),
     h("div", { class: "with-side" }, [
       h("aside", { class: "side" }, side),
       h("div", { class: "stack-l" }, [
-        picked ? null : h("div", { class: "rule-heads" }, [soon, recentBlock(rules)]),
+        picked ? null : heads([soonBlock(rules), recentBlock(rules)]),
         picked ? null : stageBoard(rules),
-        ...shown.map((group) => h("section", { class: "stack", "aria-labelledby": `h-g-${group.code}` }, [
-          h("div", { class: "sec-head" }, [h("h2", { id: `h-g-${group.code}`, text: group.name }), h("span", { class: "count", text: `${rules.filter((rule) => rule.group === group.code).length}건` })]),
-          picked ? null : h("p", { class: "sec-lead", text: group.about }),
-          h("div", { class: "rule-grid" }, rules.filter((rule) => rule.group === group.code).map((rule) => ruleCard(rule, book))),
-        ])),
+        ...shown.map((group) => groupSection(group, rules.filter((rule) => rule.group === group.code), book, !picked)),
         h("p", { class: "rule-note" }, [
           h("span", { text: "연혁에는 항목별로 원문 링크를 제공합니다. 공식 발표 없이 언론 보도로만 확인된 내용은 '언론 보도'로 표시했습니다. 정확한 내용은 원문에서 확인해 주세요. " }),
           h("a", { href: "#procedure", text: "단계의 의미와 기관의 역할은 입법 절차에서 확인할 수 있습니다." }),

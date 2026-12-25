@@ -1,4 +1,4 @@
-// 소식 카드. 어느 화면에서나 같은 짜임으로 쓴다. 왼쪽에 미리보기 그림, 오른쪽에 본문.
+// 소식 한 건의 줄과 그 줄을 모은 판. 어느 화면에서나 같은 짜임으로 쓴다: 왼쪽에 날짜와 종류, 가운데에 제목, 출처, 요약, 실무 영향, 링크, 오른쪽에 원문 화면의 그림(있을 때만).
 import { h, safeLink } from "./dom.js";
 import { day } from "./format.js";
 import { icon } from "./icons.js";
@@ -18,39 +18,48 @@ function excerpt(item) {
   ]);
 }
 
-export function card(item) {
-  const topic = topicOf(item);
+// 왼쪽 칸: 날짜, 종류, 주제
+function when(item, topic, named) {
   const kind = kindLabel(item.kind, topicName(topic));
-  const meta = h("p", { class: "card-meta" }, [
+  return h("p", { class: "card-when" }, [
     item.published
       ? h("time", { class: "m-date", datetime: day(item.published), text: day(item.published) })
-      : (item.listed ? h("span", { class: "m-date", text: `${day(item.listed)} 수록` }) : null),
-    h("a", { class: "m-topic", href: `#news-${topic}`, text: topicName(topic) }),
+      : (item.listed ? h("span", { class: "m-date" }, [`${day(item.listed)} `, h("small", { text: "수록" })]) : null),
     kind ? h("span", { class: "m-kind", text: kind }) : null,
-    isHigh(item) ? h("span", { class: "m-imp", text: HIGH_NAME }) : null,
-    item.sourceName ? h("span", { class: "m-src", text: item.sourceName }) : null,
+    named ? h("a", { class: "m-topic", href: `#news-${topic}`, text: topicName(topic) }) : null,
   ]);
-  // 제목을 누르면 국문 요약 화면으로 간다. 제목이 곧 내용인 한 줄 소식은 원문으로 바로 간다.
-  const title = titleLink(item);
-  // 제목이 곧 내용인 소식(국내 기관의 공지와 자료 가운데 본문 요약이 아직 없는 것)은 한 줄로 짧게 보여 준다.
-  if (item.brief && !item.withdrawn) {
-    return h("article", { class: "card card-brief", "data-topic": topic }, [
-      h("span", { class: "chipicon" }, icon(topic, 18)),
-      h("div", { class: "card-body" }, [meta, h("h3", { class: "card-title" }, title)]),
-    ]);
-  }
-  const source = safeLink(item.link, "원문 보기");
-  if (source) source.append(icon("out", 15));
-  const quote = !item.withdrawn && item.quote ? excerpt(item) : null;
-  return h("article", { class: "card", "data-importance": item.importance || null, "data-topic": topic }, [
-    thumb(item, topic),
+}
+
+function original(item) {
+  const link = item.brief && !item.withdrawn ? null : safeLink(item.link, "원문 보기");  // 한 줄 소식은 제목이 곧 원문으로 가는 링크다
+  if (link) link.append(icon("out", 14));
+  return link;
+}
+
+// 제목이 곧 내용인 한 줄 소식(brief)은 날짜, 제목, 출처만 적는다.
+// topic: 주제의 이름을 적을지(한 주제의 소식만 놓는 자리에서는 적지 않는다)
+// short: 첫 화면처럼 좁은 자리의 짧은 꼴. 요약은 두 줄까지만 보이고 실무 영향, 발췌, 그림은 빼며, 원문으로 가는 링크는 출처 옆에 붙인다
+export function card(item, { topic: named = true, short = false } = {}) {
+  const topic = topicOf(item);
+  const link = original(item);
+  const shown = !item.withdrawn;
+  const quote = shown && !item.brief && !short && item.quote ? excerpt(item) : null;
+  return h("article", { class: "card", "data-topic": topic }, [
+    when(item, topic, named),
     h("div", { class: "card-body" }, [
-      meta,
-      h("h3", { class: "card-title" }, title),
-      item.withdrawn ? h("p", { class: "card-summary withdrawn", text: "요약 제공을 중단한 소식입니다. 원문에서 확인해 주세요." }) : null,
-      !item.withdrawn && item.summary ? h("p", { class: "card-summary", text: item.summary }) : null,
-      !item.withdrawn && item.impact ? h("p", { class: "card-impact" }, [h("strong", { text: "실무 영향" }), h("span", { text: item.impact })]) : null,
-      source || quote ? h("div", { class: "card-foot" }, [source, quote]) : null,
+      // 제목을 누르면 국문 요약 화면으로 간다. 제목이 곧 내용인 한 줄 소식은 원문으로 바로 간다.
+      h("h3", { class: "card-title" }, [isHigh(item) ? h("span", { class: "m-imp", text: HIGH_NAME }) : null, titleLink(item)]),
+      item.sourceName || (short && link) ? h("p", { class: "card-src ref-links" }, [item.sourceName ? h("span", { text: item.sourceName }) : null, short ? link : null]) : null,
+      shown ? null : h("p", { class: "card-summary withdrawn", text: "요약 제공을 중단한 소식입니다. 원문에서 확인해 주세요." }),
+      shown && !item.brief && item.summary ? h("p", { class: "card-summary", text: item.summary }) : null,
+      shown && !item.brief && !short && item.impact ? h("p", { class: "card-impact" }, [h("strong", { text: "실무 영향" }), h("span", { text: item.impact })]) : null,
     ]),
+    short ? null : thumb(item),
+    !short && (link || quote) ? h("div", { class: "card-foot ref-links" }, [link, quote]) : null,
   ]);
+}
+
+// 소식들을 한 판에 가는 선으로 나눠 놓는다. options는 card와 같다
+export function newsList(items, options = {}) {
+  return h("div", { class: options.short ? "news-list news-short" : "news-list" }, items.map((item) => card(item, options)));
 }

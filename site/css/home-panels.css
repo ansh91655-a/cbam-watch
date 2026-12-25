@@ -1,54 +1,96 @@
-/* 첫 화면의 판들(js/views/home/의 schedule, pricepanel, topics, rulespanel). 놓는 자리(.bento)는 home.css에 있다. */
+/* 첫 화면의 판들(js/views/home/의 digest, schedule, pricepanel, topics, rulespanel). 놓는 자리(.bento)는 home.css에 있다. */
 
-/* 다가오는 일정: 날짜 하나에 그날의 일정을 모두 묶는다 */
-.date-list { display: grid; }
-.date-list > li { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: start; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line-2); }
-.date-list > li:first-child { border-top: 0; padding-top: 2px; }
+/* 지난주 요약: 왼쪽에 이름과 제목, 오른쪽에 본문. 나머지 문단과 관련 소식은 접어 둔다 */
+.digest { gap: 14px 40px; }
+@media (min-width: 900px) { .digest { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.digest-head { display: grid; align-content: start; gap: 6px; }
+.digest-when { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.digest-when b { color: var(--brand); }
+.digest h2 { display: block; font-size: 1.3rem; line-height: 1.42; }
+.digest-body { display: grid; align-content: start; gap: 10px; }
+.digest-body p { color: var(--ink-2); }
+.digest-rest summary { display: inline-flex; align-items: center; gap: 8px; width: fit-content; color: var(--link); font-size: var(--fs-s); font-weight: 600; list-style: none; cursor: pointer; }
+.digest-rest summary::-webkit-details-marker { display: none; }
+.digest-rest summary::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+.digest-rest summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.digest-rest[open] summary { margin-bottom: 10px; }
+.digest-rest[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
+.digest-rest > p + p { margin-top: 10px; }
+.digest-refs { margin-top: 18px; }
+.digest-refs > p { padding-bottom: 7px; font-size: var(--fs-s); font-weight: 700; color: var(--ink); }
+.digest-refs li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; padding: 7px 0; border-top: 1px solid var(--line-2); font-size: var(--fs-s); }
+.digest-refs .when { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.digest-refs a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.digest-refs a:hover { color: var(--link); text-decoration: underline; }
+
+/* 다가오는 일정: 왼쪽에 날짜와 남은 날 수, 오른쪽에 그날의 일정 */
+.date-list > li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 0 14px; padding: 13px 0; border-top: 1px solid var(--line); }
+.date-list > li:first-child { border-top: 0; padding-top: 0; }
 .date-list > li:last-child { padding-bottom: 0; }
-.date-box { display: grid; justify-items: center; padding: 6px 0 7px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); line-height: 1.15; }
-.date-box b { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.date-box span { font-size: 0.72rem; font-weight: 600; }
-.date-list > li[data-kind="기한"] .date-box { background: var(--accent-soft); color: var(--on-accent); }
-.day-body { display: grid; gap: 3px; min-width: 0; }
-.date-list .when { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.date-list .what { display: grid; gap: 4px; }
+.date-list .when { display: grid; align-content: start; font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.date-list .when b { font-size: 1rem; font-weight: 700; color: var(--ink); }
+.date-list .year { font-size: 0.8rem; }
+.date-list .left { font-weight: 600; color: var(--link); }
+.day-body { display: grid; align-content: start; gap: 5px; min-width: 0; }
+.date-list .what { display: grid; gap: 5px; }
+.date-list .what li { font-size: 0.95rem; line-height: 1.6; }
 .date-list .what a { color: var(--ink); font-weight: 600; text-decoration: none; }
 .date-list .what a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
-.date-list .what:has(li + li) li { position: relative; padding-left: 13px; }
-.date-list .what:has(li + li) li::before { content: ""; position: absolute; left: 1px; top: 0.72em; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); }
-.day-rest { width: fit-content; margin-top: 2px; font-size: var(--fs-s); font-weight: 600; }
-@media (max-width: 899px) { .date-list > li:nth-child(n + 5) { display: none; } }
+.day-rest { width: fit-content; font-size: var(--fs-s); font-weight: 600; }
+@media (max-width: 999px) { .date-list > li:nth-child(n + 5) { display: none; } }
 
-/* 인증서 가격 추세: 다음 게시일은 판의 바닥에 붙인다 */
-.panel:has(> .price-next) { grid-template-rows: auto auto 1fr auto; }
-.panel:has(> .price-next) > .chart { align-self: center; }
-.price-next { display: flex; flex-wrap: wrap; gap: 2px 10px; padding-top: 14px; border-top: 1px solid var(--line-2); font-size: var(--fs-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+/* 인증서 가격 추세: 그림 아래에 최근 기간의 가격과 다음 게시일. 옆 판이 더 길면 남는 자리는 그림의 둘레에 둔다 */
+.panel:has(> .price-rows) { grid-template-rows: auto auto 1fr; }
+.panel:has(> .price-rows) > .chart { align-self: center; }
+.price-rows { font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.price-rows li { display: grid; grid-template-columns: 6.4em 6em minmax(0, 1fr); padding: 6px 0; border-top: 1px solid var(--line-2); }
+.price-rows li:first-child { border-top: 0; }
+.price-rows b { color: var(--ink); }
+.price-rows span:last-child { text-align: right; }
+@media (max-width: 999px) { .price-rows { display: none; } }
+.price-next { display: flex; flex-wrap: wrap; gap: 2px 10px; padding-top: 14px; border-top: 1px solid var(--line); font-size: var(--fs-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .price-next b { font-weight: 700; color: var(--ink); }
 
-/* 주제별 소식: 두 줄로 놓아 열 주제가 빈자리 없이 다섯 줄이 된다 */
-.tiles-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.tiles-topics .tile { padding: 9px 14px; column-gap: 13px; }
-.tiles-topics .chipicon { width: 36px; height: 36px; border-radius: 10px; }
-.tiles-topics .tile-sub { display: block; white-space: nowrap; text-overflow: ellipsis; }
+/* 주제별 소식: 한 줄에 주제, 건수, 가장 최근 소식의 제목. 옆 판이 더 길면 줄의 높이를 고르게 늘려 판을 채운다 */
+.panel:has(> .topic-index) { grid-template-rows: auto 1fr; }
+.topic-index { display: grid; }
+.topic-index > li { display: grid; grid-template-columns: 146px minmax(0, 1fr); gap: 0 20px; align-content: center; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); }
+.topic-index > li:last-child { padding-bottom: 0; }
+.ti-topic { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.ti-topic:hover { color: var(--link); }
+.ti-n { font-size: var(--fs-s); font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ti-last { font-size: var(--fs-s); line-height: 1.55; color: var(--ink-3); text-wrap: pretty; }
+.ti-last a { color: var(--ink-2); text-decoration: none; }
+.ti-last a:hover { color: var(--link); text-decoration: underline; }
+.topic-index > li[data-empty] { --t: var(--t-etc); }
+.topic-index > li[data-empty] .ti-topic { color: var(--ink-3); font-weight: 600; }
 @media (max-width: 559px) {
-  .tiles-topics { gap: 8px; }
-  .tiles-topics .tile { grid-template-columns: auto minmax(0, 1fr); padding: 10px; column-gap: 10px; }
-  .tiles-topics .chipicon { grid-row: auto; width: 30px; height: 30px; border-radius: 9px; }
-  .tiles-topics .chipicon svg { width: 16px; height: 16px; }
-  .tiles-topics .tile-name { font-size: 0.94rem; white-space: nowrap; }
-  .tiles-topics .tile-sub { display: none; }
+  .topic-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+  .topic-index > li, .topic-index > li:last-child { display: block; padding: 0; }
+  .topic-index > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ti-topic { padding: 9px 0; }
+  .ti-last { display: none; }
 }
 
-/* 규제 진행 상황: 왼쪽에 규제와 단계, 오른쪽에 다음 일정이나 최근 변경 */
-.rule-rows { display: grid; }
-.rule-rows > li { display: grid; gap: 6px 32px; padding: 15px 0; border-top: 1px solid var(--line-2); }
-.rule-rows > li:first-child { border-top: 0; padding-top: 2px; }
-.rule-rows > li:last-child { padding-bottom: 0; }
-.rr-name { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 6px 12px; }
-.rr-name a { color: var(--ink); font-weight: 700; text-decoration: none; }
-.rr-name a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
-.rr-last { display: grid; gap: 2px; align-content: start; }
-.rr-when { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.rr-when b { font-weight: 700; color: var(--ink-2); }
-.rr-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: var(--fs-s); color: var(--ink-2); text-wrap: pretty; }
-@media (min-width: 900px) { .rule-rows > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+/* 규제 진행 상황의 표. 폰에서는 칸 앞의 이름을 빼고 짧게 쌓는다 */
+.home-rules a { color: var(--ink); text-decoration: none; }
+.home-rules a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.home-rules td:not(:first-child) { font-size: 0.92rem; }
+.home-rules .stage-chip { white-space: nowrap; }
+.hr-kind { display: block; font-size: 0.82rem; color: var(--ink-3); }
+@media (min-width: 641px) { .home-rules td:first-child { width: 28%; } .home-rules td:last-child { width: 36%; } }
+/* 태블릿: 짧은 칸을 좁혀 다음 단계의 글이 낱말 가운데에서 끊기지 않게 한다 */
+@media (min-width: 641px) and (max-width: 900px) {
+  .home-rules th, .home-rules td { padding-inline: 10px; }
+  .home-rules td:nth-child(2), .home-rules td:nth-child(3) { width: 17%; }
+  .home-rules .cell-line { white-space: normal; }
+  .home-rules .stage-chip { align-items: baseline; padding: 0; background: none; line-height: 1.5; white-space: normal; }   /* 두 줄이 되면 알약 모양이 어울리지 않아 점과 글만 남긴다 */
+  .home-rules .stage-chip::before { flex: none; }
+  .home-rules .stage-chip::after { display: none; }
+}
+@media (min-width: 1100px) { .hr-kind { display: inline-block; width: 5.4em; font-size: inherit; } }
+@media (max-width: 640px) {
+  .home-rules tr { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .home-rules td::before { display: none; }
+  .home-rules .hr-kind { display: inline; font-size: inherit; }
+}

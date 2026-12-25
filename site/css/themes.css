@@ -97,8 +97,6 @@ html[data-theme="midnight"] {
   --chart-line-2: #dd7435;
   --chart-line-3: #22a896;
 }
-html[data-theme="midnight"] .date-list > li[data-kind="기한"] .date-box { color: var(--accent); }
-html[data-theme="midnight"] .cal-event[data-flash="true"] { background: var(--accent-soft); }
 html[data-theme="midnight"] .quote { background: var(--surface-2); }
 /* 표와 수치 칸의 바탕(--pane-2)은 다른 칸보다 밝아, 줄 사이의 선과 그래프의 눈금도 한 단계 밝게 한다 */
 html[data-theme="midnight"] :is(.table-wrap, .stats, .chart-card, .sheet-default, .sector-facts, .fig-compare, .fig-matrix) { --line-2: #3a4780; --chart-grid: #3a4780; }

@@ -3,7 +3,8 @@ import { figureNode } from "../../figure/figure.js";
 import { current, kindOf, lanes, shortName } from "../../procedure/model.js";
 import { cites, whoChips } from "../../procedure/parts.js";
 import { art } from "../../ui/art.js";
-import { h, unsplit } from "../../ui/dom.js";
+import { h } from "../../ui/dom.js";
+import { ruleName, stageMark } from "../rules/parts.js";
 
 // 기관별 줄 그림: 기관마다 세로줄 하나, 단계는 그 일을 하는 기관의 줄에 놓인다. 같은 때에 따로 나아가는 단계는 같은 높이에 나란히 놓인다.
 // 아래의 단계 목록과 같은 내용이므로 화면 낭독기에는 읽히지 않게 한다.
@@ -38,9 +39,9 @@ function followers(kind, rules) {
     h("strong", { text: "이 절차가 적용되는 규제" }),
     h("ul", {}, mine.map((rule) => {
       const where = current(kind, rule);
-      return h("li", { "data-tone": rule.tone || "progress" }, [
-        h("a", { href: `#rules-${rule.id}` }, unsplit(rule.name)),
-        h("span", { class: "stage-chip", "data-tone": rule.tone || "progress", text: rule.stage }),
+      return h("li", {}, [
+        h("a", { href: `#rules-${rule.id}` }, ruleName(rule)),
+        stageMark(rule),
         where.names.length ? h("span", { class: "kind-rule-now", text: `${where.label}: ${where.names.join(", ")}` }) : null,
       ]);
     })),
@@ -70,9 +71,9 @@ function panel(book, kind, rules) {
     followers(kind, rules),
     laneFigure(book, kind),
     stepFigure(kind),
-    h("ol", { class: "ps-list guide" }, kind.steps.map((step, index) => stepRow(book, kind, step, index, kind.steps[index - 1]))),
+    h("ol", { class: "ps-list numbered" }, kind.steps.map((step, index) => stepRow(book, kind, step, index, kind.steps[index - 1]))),
     (kind.notes || []).length ? h("div", { class: "kind-notes" }, kind.notes.map((note) => h("section", { class: "kind-note" }, [
-      h("h4", { text: note.title }), h("p", { text: note.text }), cites(book, note.basis),
+      h("h4", { text: note.title }), h("div", {}, [h("p", { text: note.text }), cites(book, note.basis)]),
     ]))) : null,
   ]);
 }

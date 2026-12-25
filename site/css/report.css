@@ -11,7 +11,7 @@
 .rep-body h3 { font-size: 1.12rem; letter-spacing: -0.015em; }
 
 /* 옆 메뉴의 시트 글자 */
-.side-nav .rep-tile { font-size: 0.95rem; font-weight: 800; }
+.side-nav .rep-tile { border-radius: 6px; font-size: 0.95rem; font-weight: 800; }
 .side-nav a[aria-current="true"] .rep-tile { background: var(--brand); color: var(--on-brand); }
 .rep-letter { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: var(--on-brand); font-size: 1.02rem; font-weight: 800; }
 
@@ -24,7 +24,8 @@
 /* 양식과 설명서 */
 .rep-files { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); margin: 0; padding: 0; list-style: none; }
 .rep-file { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-content: start; gap: 14px 16px; padding: 20px 22px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
-.rep-file .doc-type { grid-row: auto; align-self: start; }
+.doc-type { align-self: start; padding: 5px 0; border-radius: 9px; background: var(--brand-soft); color: var(--brand); font-size: 0.72rem; font-weight: 800; text-align: center; letter-spacing: 0.02em; }
+.doc-type[data-type="XLSX"] { background: color-mix(in srgb, var(--t-verify) 13%, var(--surface)); color: color-mix(in srgb, var(--t-verify) 80%, var(--ink)); }
 .rep-file-body { display: grid; gap: 4px; }
 .rep-file-body > p { font-size: var(--fs-s); color: var(--ink-2); }
 .rep-file-body > .count { color: var(--ink-3); }
@@ -152,7 +153,16 @@
 .rep-many { display: grid; gap: 8px; }
 .rep-many .cn-list { padding: 0; }
 .rep-many .cn-list li { grid-template-columns: 124px minmax(0, 1fr); }
-.rep-groups { display: grid; gap: 14px; padding: 4px 18px 18px; }
+/* 부문 목록: 한 판에 부문마다 한 줄. 누르면 그 자리에 생산공정과 코드가 펼쳐진다 */
+.rep-shelf { border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+.rep-shelf details + details { border-top: 1px solid var(--line-2); }
+.rep-shelf summary { display: flex; align-items: center; gap: 14px; padding: 13px 22px; cursor: pointer; list-style: none; }
+.rep-shelf summary::-webkit-details-marker { display: none; }
+.rep-shelf summary:hover strong { color: var(--link); }
+.rep-shelf summary .count { margin-left: auto; }
+.rep-shelf summary::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 2px 0 0; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(45deg); }
+.rep-shelf details[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.rep-groups { display: grid; gap: 14px; padding: 0 22px 18px; }
 .rep-groups section { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line-2); }
 .rep-groups h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 1rem; }
 .rep-codes { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.84rem; font-variant-numeric: tabular-nums; }

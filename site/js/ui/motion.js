@@ -11,10 +11,10 @@
 import { countUp } from "./countup.js";
 
 const RISE = [
-  ".quote", ".feature", ".panel", ".cn-bar", ".card", ".sec-head", ".month-head", ".sector",
-  ".rule-card", ".rule-now", ".rule-summary", ".rule-analysis", ".rule-soon", ".tl > li", ".rule-links > li",
-  ".stat", ".chart-card", ".table-wrap", ".yearline-card", ".cal-month", ".doc", ".step",
-  ".date-list > li", ".rule-rows > li", ".tile", ".item-cols > *", ".cn-result", ".cn-box", ".filters", ".side-nav", ".duty-day",
+  ".quote", ".feature", ".panel", ".cn-bar", ".news-list", ".sec-head", ".sector",
+  ".rule-heads", ".stages", ".rule-lines", ".rule-now", ".rule-summary", ".rule-analysis", ".tl > li", ".rule-links > li", ".who-list", ".act-list",
+  ".stat", ".chart-card", ".table-wrap", ".yearline-card", ".ag-panel", ".step",
+  ".date-list > li", ".item-cols > *", ".cn-result", ".cn-box", ".filters", ".side-nav",
 ].join(", ");
 const DRAW = ".chart, .stepper, .spark, .yl-track";
 const COUNT = "[data-count]";

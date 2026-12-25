@@ -4,13 +4,13 @@ export const SUBJECT_TAG = "[CBAM 규제동향 의견]";
 
 // code는 주소의 값이다(#feedback-error). hint는 고른 종류에 맞춰 내용 칸에 흐리게 보이는 글
 export const KINDS = [
-  { code: "error", name: "잘못된 내용", icon: "alert", about: "사실, 수치, 날짜, 번역의 오류",
+  { code: "error", name: "잘못된 내용", about: "사실, 수치, 날짜, 번역의 오류",
     hint: "잘못된 부분과 수정할 내용을 입력해 주세요. 확인할 수 있는 원문의 조문이나 링크가 있으면 함께 적어 주세요." },
-  { code: "source", name: "누락된 소식·자료", icon: "news", about: "실리지 않은 소식, 공고, 매뉴얼",
+  { code: "source", name: "누락된 소식·자료", about: "실리지 않은 소식, 공고, 매뉴얼",
     hint: "소식이나 자료의 제목과 링크를 입력해 주세요." },
-  { code: "idea", name: "기능·화면 개선", icon: "idea", about: "불편한 점, 필요한 기능",
+  { code: "idea", name: "기능·화면 개선", about: "불편한 점, 필요한 기능",
     hint: "이용하면서 불편했던 점이나 필요한 기능을 입력해 주세요." },
-  { code: "etc", name: "기타 의견", icon: "chat", about: "그 밖의 의견", hint: "의견을 입력해 주세요." },
+  { code: "etc", name: "기타 의견", about: "그 밖의 의견", hint: "의견을 입력해 주세요." },
 ];
 export const kindOf = (code) => KINDS.find((kind) => kind.code === code) || KINDS[0];
 

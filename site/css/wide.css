@@ -20,8 +20,6 @@
 @media (min-width: 1800px) {
   .with-side { grid-template-columns: 264px minmax(0, 1fr); }
   .cols { grid-template-columns: minmax(0, 1fr) 380px; }
-  .rule-grid { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }  /* 묶음에 규제가 둘뿐이면 둘이 줄을 채운다 */
-  .doc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
   /* 해설서: 차례는 네 칸. 절은 글줄을 조금 길게 하고 남는 폭은 곁들이는 것에 준다 */
   .hb-chapters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .hb-cols { grid-template-columns: minmax(0, 86ch) minmax(320px, 1fr); }
@@ -32,11 +30,6 @@
   .rule-detail { max-width: 1040px; }
   .rule-status, .rule-summary, .an-prose p, .an-point p, .tl p { max-width: 86ch; }
   .an-point { grid-template-columns: 208px minmax(0, 1fr); }
-
-  /* 소식: 주제나 달 하나의 카드를 두 칸으로. 카드 안의 그림은 조금 줄인다 */
-  .topic-sec, .month-sec { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
-  .topic-sec > :not(.card), .month-sec > :not(.card) { grid-column: 1 / -1; }
-  .topic-sec > .card .thumb, .month-sec > .card .thumb { width: 150px; }
 
   /* 인증서 가격: 추세 그림과 가격표를 나란히 */
   main:has(> .chart-card) { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: var(--gap-5); }
@@ -56,7 +49,6 @@
 
 /* ── 2200px부터(본문 1,800) ─────────────────────────────────────────── */
 @media (min-width: 2200px) {
-  .cards-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .with-side { grid-template-columns: 280px minmax(0, 1fr); }
   .rule-page { grid-template-columns: minmax(0, 1fr) 420px; column-gap: 56px; }
   .rule-detail { max-width: 1180px; }

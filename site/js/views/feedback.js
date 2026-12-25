@@ -4,16 +4,15 @@ import * as data from "../data.js";
 import { feedbackForm } from "../feedback/form.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h } from "../ui/dom.js";
-import { icon } from "../ui/icons.js";
 
 const NOTES = [
-  ["check", "작성 방법", ["잘못된 내용은 해당 문장과 수정할 내용을 함께 입력해 주세요.", "근거가 되는 원문의 조문이나 링크가 있으면 더 빨리 확인할 수 있습니다."]],
-  ["support", "제도 문의", ["개별 기업의 신고, 산정, 계약에 관한 질문에는 답변해 드리지 않습니다."]],
+  ["작성 방법", ["잘못된 내용은 해당 문장과 수정할 내용을 함께 입력해 주세요.", "근거가 되는 원문의 조문이나 링크가 있으면 더 빨리 확인할 수 있습니다."]],
+  ["제도 문의", ["개별 기업의 신고, 산정, 계약에 관한 질문에는 답변해 드리지 않습니다."]],
 ];
 
-function note([picture, title, lines], more = null) {
+function note([title, lines], more = null) {
   return h("section", { class: "fb-note" }, [
-    h("h2", {}, [h("span", { class: "chipicon" }, icon(picture, 17)), h("span", { text: title })]),
+    h("h2", { text: title }),
     ...lines.map((text) => h("p", { text })), more]);
 }
 

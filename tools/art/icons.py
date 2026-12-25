@@ -20,7 +20,7 @@ ICONS = {
     # 창과 단추
     "mail": "mail", "copy": "copy", "check": "check", "close": "x", "feed": "rss", "back": "arrow-left",
     # 안내 화면
-    "terms": "book-open", "sources": "library", "who": "user-round", "limits": "triangle-alert", "reuse": "recycle",
+    "terms": "book-open", "sources": "library", "who": "user-round", "limits": "triangle-alert",
     # 메뉴: 첫 화면, 해설서, 전체 메뉴, 처음 온 사람을 위한 길잡이
     "home": "house", "guide": "book-marked", "menu": "menu", "start": "compass",
     # 입법 절차 화면

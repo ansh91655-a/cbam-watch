@@ -6,15 +6,14 @@ import { bookFigure } from "../figure/book.js";
 import { digits, verdict } from "../cn/match.js";
 import { GAS, SECTOR, spaced, STATE } from "../cn/names.js";
 import { adopted, proposalRule } from "../cn/stage.js";
-import { art } from "../ui/art.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h, pill, safeLink } from "../ui/dom.js";
 import { icon } from "../ui/icons.js";
 import { outMark } from "../ui/outmark.js";
 import { groupTabs } from "../ui/tabs.js";
+import { annex } from "./cn/annex.js";
 import { sheet } from "./cn/sheet.js";
 
-const SECTOR_ICON = { cement: "cement", electricity: "electricity", fertilisers: "fertilisers", steel: "steel", aluminium: "aluminium", chemicals: "hydrogen", combined: "steel" };
 const LIMIT = 10; // 개정안의 품목을 한 번에 보여 주는 줄 수
 const EXAMPLES = ["7208", "7318 15", "7606", "2523 29 00", "3102", "7202 21 00", "8544 49", "8708 10"];
 
@@ -34,22 +33,23 @@ function entryCard(hit, proposed) {
   const listed = hit.excluded.length ? hit.excluded : hit.partly;
   const others = listed.length ? [] : (entry.except || []);
   return h("article", { class: "cn-entry", "data-sector": entry.sector }, [
-    h("div", { class: "cn-entry-head" }, [
-      h("span", { class: "chipicon" }, icon(SECTOR_ICON[entry.sector] || "file", 20)),
-      h("div", {}, [h("p", { class: "cn-code", text: entry.shown }), h("p", { class: "cn-text", lang: "en", text: entry.text })]),
-    ]),
-    h("dl", { class: "cn-facts" }, facts.flatMap(([name, value]) => [h("dt", { text: name }), h("dd", { text: value })])),
-    entry.ex ? h("p", { class: "cn-note", text: "코드 앞의 ex는 이 코드의 품목 중 위 품목명에 해당하는 것만 대상이라는 의미입니다." }) : null,
+    h("div", { class: "cn-entry-name" }, [h("p", { class: "cn-code", text: entry.shown }), h("p", { class: "cn-text", lang: "en", text: entry.text })]),
+    h("dl", { class: "cn-facts" }, facts.map(([name, value]) => h("div", {}, [h("dt", { text: name }), h("dd", { text: value })]))),
     listed.length ? h("div", { class: "cn-except" }, [h("p", { text: hit.excluded.length ? "이 코드가 해당하는 제외 품목" : "이 품목에서 제외되는 코드" }), h("ul", {}, listed.map(goods))]) : null,
     others.length ? h("details", { class: "cn-except cn-except-other" }, [
       h("summary", { text: `이 항목에서 제외되는 코드 ${others.length}개 보기(조회한 코드는 해당 없음)` }), h("ul", {}, others.map(goods))]) : null,
   ]);
 }
 
+// 코드 앞에 ex가 붙은 품목이 있으면 그 뜻을 품목들 아래에 한 번만 적는다
+function exNote(hits) {
+  return hits.some((hit) => hit.entry.ex) ? h("p", { class: "cn-note", text: "코드 앞의 ex는 이 코드의 품목 중 위 품목명에 해당하는 것만 대상이라는 의미입니다." }) : null;
+}
+
 function basis(source, lead) {
   const link = safeLink(source.url, source.name);
   if (link) link.append(outMark(14));
-  return h("p", { class: "cn-basis" }, [h("span", { text: lead }), link || h("span", { text: source.name })]);
+  return h("p", { class: "cn-basis cite-line" }, [h("span", { text: lead }), link || h("span", { text: source.name })]);
 }
 
 // 개정안의 품목을 알릴 때 붙이는 말. 개정안이 채택 단계에 들어가면 '협상 전의 목록'이라고 스스로 바꿔 말한다.
@@ -72,7 +72,7 @@ function proposalWords(rule) {
 function result(text, book, rule) {
   const now = verdict(text, book.current);
   if (now.state === "short") {
-    return h("div", { class: "cn-result" }, empty(digits(text) ? "코드를 4자리 이상 입력해 주세요." : "CN 코드 또는 HS 코드의 앞 4~8자리를 입력해 주세요."));
+    return h("p", { class: "cn-hint", text: digits(text) ? "코드를 4자리 이상 입력해 주세요." : "CN 코드 또는 HS 코드의 앞 4~8자리를 입력해 주세요." });
   }
   const [name, tone, about] = STATE[now.state];
   const open = !["in", "part"].includes(now.state); // 지금의 목록으로 대상이 아닐 때만 개정안을 알린다
@@ -91,6 +91,7 @@ function result(text, book, rule) {
       h("h3", {}, [h("span", { text: "대상 확대 개정안에 포함된 코드" }), pill(words.stage || "제안 단계", "warn")]),
       h("p", { text: `EU 집행위원회가 2025년 12월에 제안한 하류제품 확대 개정안의 부속서에 이 코드${later.state === "mixed" ? "의 일부 하위 코드" : ""}가 포함되어 있습니다. ${words.commission}` }),
       h("div", { class: "cn-entries" }, added.slice(0, LIMIT).map((hit) => entryCard(hit, true))),
+      exNote(added.slice(0, LIMIT)),
       added.length > LIMIT ? h("p", { class: "count", text: `이 밖에 ${added.length - LIMIT}개가 더 있습니다. 코드를 더 입력하면 범위가 좁혀집니다.` }) : null,
       live(cut) ? h("div", { class: "cn-except" }, [h("p", { text: "EU 이사회 안에서 제외된 코드" }), h("ul", {}, cut.rows.map((hit) => goods(hit.entry)))]) : null,
       basis(book.proposal, "근거: "),
@@ -107,38 +108,20 @@ function result(text, book, rule) {
   }
   if (blocks.length) blocks.push(h("p", { class: "cn-basis" }, h("a", { href: "#rules-cbam-downstream", text: "이 개정안의 진행 상황과 기관별 입장 보기" })));
   return h("div", { class: "cn-result", "data-state": now.state }, [
-    h("div", { class: "cn-verdict" }, [
-      h("p", { class: "cn-query", text: spaced(now.query) }),
-      pill(name, tone),
-      h("p", { class: "cn-about", text: about }),
+    // 판정과 그 판정을 낸 품목의 줄을 한 판에 잇는다
+    h("div", { class: "cn-entries" }, [
+      h("div", { class: "cn-verdict" }, [
+        h("p", { class: "cn-query", text: spaced(now.query) }),
+        pill(name, tone),
+        h("p", { class: "cn-about", text: about }),
+      ]),
+      ...now.rows.map((hit) => entryCard(hit, false)),
     ]),
-    now.rows.length ? h("div", { class: "cn-entries" }, now.rows.map((hit) => entryCard(hit, false))) : null,
+    exNote(now.rows),
     basis(book.law, "근거: "),
     // 대상이거나 일부가 대상이면 그 품목의 한 장 보기를 놓는다: 기본값과 CBAM 벤치마크, 비용의 어림, 일정, 근거 조문, 해설서, 그 부문의 소식
     live(now) ? sheet(now) : null,
     ...blocks,
-  ]);
-}
-
-// 부속서 I의 품목을 부문별로 펼쳐 볼 수 있게 한다.
-function listing(book) {
-  // 정해 둔 차례대로 놓고, 법령에 새 부문이 생기면 그 뒤에 이어 놓는다.
-  const known = ["cement", "electricity", "fertilisers", "steel", "aluminium", "chemicals", "combined"];
-  const present = [...new Set(book.current.map((entry) => entry.sector))];
-  const order = [...known.filter((sector) => present.includes(sector)), ...present.filter((sector) => !known.includes(sector))];
-  return h("section", { class: "stack", "aria-labelledby": "h-cn-list" }, [
-    h("div", { class: "sec-head" }, [h("h2", { id: "h-cn-list", text: "부속서 I의 대상 품목" }), safeLink(book.law.url, "법령 원문 열기")]),
-    ...order.map((sector) => {
-      const mine = book.current.filter((entry) => entry.sector === sector);
-      return h("details", { class: "cn-sector" }, [
-        h("summary", {}, [art(`sector-${SECTOR_ICON[sector] || "steel"}`, { className: "cn-sector-art" }), h("strong", { text: SECTOR[sector] || sector }), h("span", { class: "count", text: `${mine.length}개` })]),
-        h("ul", { class: "cn-list" }, mine.map((entry) => h("li", {}, [
-          h("a", { class: "cn-code", href: `#cn-${entry.codes[0]}`, text: entry.shown }),
-          h("span", { lang: "en", text: entry.text }),
-          entry.except && entry.except.length ? h("span", { class: "count", text: `제외 ${entry.except.length}개` }) : null,
-        ]))),
-      ]);
-    }),
   ]);
 }
 
@@ -177,8 +160,8 @@ export async function render(main, arg) {
   const examples = h("p", { class: "cn-examples" }, [h("span", { text: "예시" }), ...EXAMPLES.map((code) => h("button", {
     type: "button", class: "pill", text: code, onclick: () => { input.value = code; history.replaceState(null, "", `#cn-${digits(code)}`); show(); },
   }))]);
-  fill(main, head, h("section", { class: "cn-box" }, [form, examples, holder]), hint, notes(), listing(book),
-    h("p", { class: "count", text: `목록 기준일 ${book.asOf}. ${book.law.name}` }));
+  // 유의 사항은 조회 칸 바로 뒤에 둔다: 넓은 화면(wide.css)에서 둘이 나란히 놓인다
+  fill(main, head, h("section", { class: "cn-box" }, [form, examples, holder]), notes(), hint, annex(book));
   show();
   return arg ? `품목 코드 조회: ${spaced(digits(arg))}` : "";
 }

@@ -79,17 +79,17 @@ function shelf(goods) {
   return h("section", { class: "stack", "aria-labelledby": "h-rep-shelf" }, [
     head("h-rep-shelf", "부문별 권장 생산공정과 품목", h("span", { class: "count", text: `CN 코드 ${count(goods.codes.length)}개` })),
     h("p", { class: "sec-lead", text: "양식의 품목 목록에 있는 권장 생산공정과 그에 해당하는 CN 코드입니다. 코드를 선택하면 입력 항목을 볼 수 있습니다." }),
-    ...goods.sectors.map(([key, name]) => {
+    h("div", { class: "rep-shelf" }, goods.sectors.map(([key, name]) => {
       const mine = goods.groups.filter((group) => group.sector === key);
       const size = mine.reduce((sum, group) => sum + group.codes.length, 0);
-      return h("details", { class: "cn-sector" }, [
-        h("summary", {}, [h("span", { class: "chipicon" }, icon(SECTOR_ICON[key] || "file", 18)), h("strong", { text: name }), h("span", { class: "count", text: `생산공정 ${mine.length}개, 코드 ${count(size)}개` })]),
+      return h("details", {}, [
+        h("summary", {}, [h("strong", { text: name }), h("span", { class: "count", text: `생산공정 ${mine.length}개, 코드 ${count(size)}개` })]),
         h("div", { class: "rep-groups" }, mine.map((group) => h("section", {}, [
           h("h3", {}, [h("span", { text: group.ko }), h("small", { lang: "en", text: group.en })]),
           h("p", { class: "rep-codes" }, group.codes.map((one) => h("a", { href: hrefOf("goods", one.code), title: one.en, text: one.shown }))),
         ]))),
       ]);
-    }),
+    })),
   ]);
 }
 

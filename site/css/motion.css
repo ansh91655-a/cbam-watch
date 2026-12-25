@@ -2,14 +2,13 @@
    1) 들어올 때 한 번: 덩어리가 올라오고(data-rv), 선이 그려지고(data-draw), 수치가 올라간다. 표시를 붙이고 떼는 것은 js/ui/motion.js가 한다.
    2) 지금 살아 있다는 표시: 갱신 시각의 점, 진행 중인 규제의 점, 지금 가격의 점, 일정선의 오늘이 천천히 번진다.
    3) 손에 답하는 것: 가리킬 때와 누를 때의 반응, 메뉴 밑줄의 이동, 읽는 자리 표시, 맨 위로 가는 단추.
-   4) 바탕의 느린 움직임: 큰 머리의 빛, 가장 중요한 소식 칸의 빛과 그림.
    모두 opacity와 transform(선은 stroke-dashoffset)만 바꾼다. 움직임 줄이기를 켠 사람에게는 base.css가 모두 끄고,
    숨겼다가 보여 주는 것은 움직임을 허용한 사람에게만 건다(끈 사람에게는 처음부터 다 보인다). */
 
 /* ── 1) 들어올 때 한 번 ── */
 @media (prefers-reduced-motion: no-preference) {
   [data-rv] { opacity: 0; transform: translateY(14px); }
-  li[data-rv], .tile[data-rv] { transform: translateY(8px); }
+  li[data-rv] { transform: translateY(8px); }
   [data-rv][data-in] { opacity: 1; transform: none; transition: opacity 0.5s ease var(--rv-d, 0ms), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-d, 0ms); }
 
   /* 화면 머리 띠의 글: 화면을 옮길 때마다 차례로 올라온다 */
@@ -49,7 +48,7 @@
   .yl-track[data-draw][data-in] .yl-today { animation: fade-in 0.4s ease calc(var(--rv-d, 0ms) + 0.95s) both; }
 
   /* 접어 둔 글을 펼칠 때 */
-  .quote-rest[open] > :not(summary), .excerpt[open] > :not(summary) { animation: rise 0.34s ease both; }
+  .digest-rest[open] > :not(summary), .excerpt[open] > :not(summary) { animation: rise 0.34s ease both; }
   .tip { animation: tip-in 0.14s ease-out; }
 }
 .yl-done { transform-origin: left center; }
@@ -81,14 +80,10 @@
 }
 
 /* ── 3) 손에 답하는 것 ── */
-.rule-card { transition: transform 0.18s, box-shadow 0.18s; }
-.rule-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
 .btn:active, .chip:active, .seg button:active, .an-nav button:active { transform: scale(0.97); }
-.price-chip:active, .ah-card:active, .tile:active, .sector:active, .step:active { transform: scale(0.985); }
+.price-chip:active, .ah-card:active, .sector:active, .step:active { transform: scale(0.985); }
 .chipicon { transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1); }
-.tile:hover .chipicon, .side-nav a:hover .chipicon, .step:hover .chipicon { transform: scale(1.08) rotate(-4deg); }
-.date-box { transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1); }
-.date-list > li:hover .date-box { transform: scale(1.06); }
+.step:hover .chipicon { transform: scale(1.08) rotate(-4deg); }
 /* 바깥으로 나가는 링크의 화살표가 나가는 쪽으로 조금 움직인다 */
 a[target="_blank"] > svg.icon, .out-mark > svg.icon { transition: transform 0.18s; }
 a[target="_blank"]:hover > svg.icon, a[target="_blank"]:hover > .out-mark > svg.icon { transform: translate(2px, -2px); }
@@ -112,12 +107,3 @@ html[data-theme="white"] .read-bar { background: linear-gradient(90deg, var(--br
 .to-top:hover { border-color: var(--brand-bright); color: var(--brand-bright); }
 @media (max-width: 640px) { .to-top { right: 10px; bottom: 14px; width: 38px; height: 38px; } }
 @media print { .to-top, .read-bar, .nav-ink { display: none; } }
-
-/* ── 4) 바탕의 느린 움직임 ── */
-@keyframes drift { from { transform: translate3d(-7%, 5%, 0) scale(1); } to { transform: translate3d(8%, -6%, 0) scale(1.16); } }
-@keyframes float { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(-6px, -10px, 0) rotate(-2.5deg); } }
-@keyframes glow { from { transform: translate3d(0, 0, 0) scale(1); opacity: 1; } to { transform: translate3d(-9%, 7%, 0) scale(1.22); opacity: 0.72; } }
-@media (prefers-reduced-motion: no-preference) {
-  .feature::after { animation: glow 15s ease-in-out infinite alternate; }
-  .feature-art { animation: float 9s ease-in-out infinite alternate; }
-}

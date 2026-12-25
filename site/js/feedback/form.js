@@ -15,7 +15,6 @@ const place = (hash) => location.href.replace(/#.*$/, "") + hash;
 function kindCards(state, sync) {
   return h("fieldset", { class: "fb-kinds" }, [h("legend", { text: "의견의 종류" }), ...KINDS.map((kind) => h("label", { class: "fb-kind" }, [
     h("input", { type: "radio", name: "fb-kind", value: kind.code, checked: kind === state.kind, onchange: () => { state.kind = kind; sync(); } }),
-    h("span", { class: "chipicon" }, icon(kind.icon, 18)),
     h("span", { class: "fb-kind-name", text: kind.name }),
     h("span", { class: "fb-kind-about", text: kind.about }),
   ]))]);

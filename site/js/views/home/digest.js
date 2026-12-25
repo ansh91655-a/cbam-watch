@@ -1,8 +1,7 @@
 // 요약 칸. 큰 머리 바로 아래에 가장 최근의 요약을 둔다: 왼쪽에 이름과 제목과 기간, 오른쪽에 첫 문단.
 // 나머지 문단과 근거가 된 소식은 '요약 전체 보기'를 눌러 본다.
 import { h, unsplit } from "../../ui/dom.js";
-import { koreanDate, today } from "../../ui/format.js";
-import { icon } from "../../ui/icons.js";
+import { day, koreanDate, today } from "../../ui/format.js";
 
 // 가장 최근의 요약(기간이 가장 늦은 것)
 export function latestDigest(digests) {
@@ -19,13 +18,13 @@ export function digestName(digest, now = today()) {
   return since >= 1 && since <= 7 ? "지난주 요약" : "주간 요약";
 }
 
-// 요약의 근거가 된 소식의 목록. 누르면 그 소식의 국문 요약으로 간다.
+// 요약의 근거가 된 소식의 목록(날짜와 제목). 누르면 그 소식의 국문 요약으로 간다.
 function sources(digest, byId) {
   const found = (digest.itemIds || []).map((id) => byId.get(id)).filter((item) => item && !item.withdrawn);
   if (!found.length) return null;
-  return h("div", { class: "quote-refs" }, [
+  return h("div", { class: "digest-refs" }, [
     h("p", { text: `관련 소식 ${found.length}건` }),
-    h("ul", {}, found.map((item) => h("li", {}, h("a", { href: `#item-${item.id}`, text: item.title })))),
+    h("ul", {}, found.map((item) => h("li", {}, [h("span", { class: "when", text: day(item.published || item.listed) }), h("a", { href: `#item-${item.id}` }, unsplit(item.title))]))),
   ]);
 }
 
@@ -35,15 +34,14 @@ export function digestPanel(digest, items) {
   const [first, ...rest] = digest.paragraphs || [];
   const refs = sources(digest, byId);
   const sameYear = digest.to.slice(0, 4) === digest.from.slice(0, 4);
-  return h("section", { class: "quote", "aria-labelledby": "h-digest" }, [
-    h("div", { class: "quote-head" }, [
-      h("p", { class: "label" }, [icon("clock", 16), h("span", { text: digestName(digest) })]),
+  return h("section", { class: "panel digest", "aria-labelledby": "h-digest" }, [
+    h("div", { class: "digest-head" }, [
+      h("p", { class: "digest-when" }, [h("b", { text: digestName(digest) }), h("span", { text: `${koreanDate(digest.from)} ~ ${koreanDate(digest.to, !sameYear)}` })]),
       h("h2", { id: "h-digest" }, unsplit(digest.title)),
-      h("p", { class: "count", text: `${koreanDate(digest.from)} ~ ${koreanDate(digest.to, !sameYear)}` }),
     ]),
-    h("div", { class: "quote-body" }, [
+    h("div", { class: "digest-body" }, [
       first ? h("p", { text: first }) : null,
-      rest.length || refs ? h("details", { class: "quote-rest" }, [
+      rest.length || refs ? h("details", { class: "digest-rest" }, [
         h("summary", { text: "요약 전체 보기" }),
         ...rest.map((text) => h("p", { text })),
         refs,

@@ -86,12 +86,18 @@ tr.calc-now td:first-child { box-shadow: inset 3px 0 0 var(--brand-bright); font
 .calc-term-list dt small { font-size: 0.78rem; font-weight: 500; color: var(--ink-3); }
 .calc-term-list dd { display: grid; gap: 5px; margin: 0; color: var(--ink-2); line-height: 1.7; max-width: 78ch; }
 .calc-term-src { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: var(--fs-s); color: var(--ink-3); }
-.calc-term-src a { overflow-wrap: anywhere; }
-.calc-notes ul { margin: 0; padding-left: 18px; list-style: disc; color: var(--ink-2); columns: 2 420px; column-gap: 48px; }   /* 넓은 화면에서는 두 단으로 놓아 오른쪽이 비지 않는다 */
-.calc-notes li { break-inside: avoid; margin-bottom: 12px; }
-.calc-notes li > *, .calc-formula > * { margin-right: 8px; }   /* 앞이 아니라 뒤를 띄워, 링크가 새 줄에서 시작해도 들여 쓴 것처럼 보이지 않는다 */
-.calc-notes li a, .calc-formula a { font-size: var(--fs-s); overflow-wrap: anywhere; }
-.calc-formula { max-width: none; padding: 12px 16px; border-radius: 12px; background: var(--surface-2); font-weight: 600; color: var(--ink); }
+.calc-term-src a { color: var(--ref-ink); text-decoration-color: var(--ref-line); overflow-wrap: anywhere; }
+.calc-term-src a:is(:hover, :focus-visible) { color: var(--link); text-decoration-color: currentColor; }
+/* 계산 근거와 가정(views/calc/notes.js): 갈래의 이름, 글, 근거의 세 칸. 갈래 사이는 선으로, 같은 갈래의 글 사이는 더 옅은 선으로 가른다 */
+.calc-notes dl { margin: 0; border-top: 1px solid var(--line); }
+.note-group { display: grid; grid-template-columns: 9.6em minmax(0, 1fr); gap: 0 20px; border-bottom: 1px solid var(--line); }
+.note-group dt { padding: 10px 0; font-size: var(--fs-s); font-weight: 700; line-height: 1.62; color: var(--ink); }
+.note-group dd, .note-group ul { margin: 0; padding: 0; list-style: none; }
+.note-group li { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 5px 32px; padding: 10px 0; font-size: var(--fs-s); line-height: 1.62; color: var(--ink-2); }
+.note-group li + li { border-top: 1px solid var(--line-2); }
+.note-group[data-formula] li > p:first-child { font-weight: 600; color: var(--ink); }
+.note-src { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 0.8rem; line-height: 1.5; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .note-group li { grid-template-columns: minmax(0, 1fr); } .note-src { flex-flow: row wrap; gap: 6px 14px; } }
 
 @media (max-width: 640px) {
   .calc-hit { grid-template-columns: minmax(0, 1fr) auto; }
@@ -109,4 +115,7 @@ tr.calc-now td:first-child { box-shadow: inset 3px 0 0 var(--brand-bright); font
   .calc-compare th, .calc-compare td { padding: 8px 10px; }
   .calc-cost { min-width: 110px; }
   .calc-mini { display: none; }
+  .note-group { grid-template-columns: minmax(0, 1fr); }
+  .note-group dt { padding-bottom: 0; }
+  .note-group li:first-child { padding-top: 4px; }
 }

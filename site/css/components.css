@@ -44,7 +44,8 @@
 .side-nav a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 12px; color: var(--ink-2); font-weight: 500; text-decoration: none; }
 .side-nav a:hover { background: var(--pane-2); color: var(--ink); }
 .side-nav a[aria-current="true"] { background: var(--pane-2); color: var(--ink); font-weight: 700; box-shadow: var(--shadow-1); }
-.side-nav .chipicon { width: 30px; height: 30px; border-radius: 9px; }
+.side-nav .chipicon { width: 22px; height: 22px; border-radius: 0; background: none; color: var(--ink-3); }
+.side-nav a:hover .chipicon, .side-nav a[aria-current="true"] .chipicon { color: var(--brand-bright); }
 .side-nav .n { font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .side-nav a[data-empty="true"] { color: var(--ink-3); }
 /* 주제가 아닌 묶음(국내 공지·자료)은 가는 줄로 띄워 놓는다 */
@@ -92,15 +93,7 @@ td > .ref-links { margin-top: 6px; }
 .seg button[aria-pressed="true"] { background: var(--pane-2); color: var(--ink); box-shadow: var(--shadow-1); }
 .seg button:disabled { opacity: 0.45; cursor: not-allowed; }
 
-/* 달마다 다는 머리(소식을 날짜순으로 볼 때) */
-.month-head { display: flex; align-items: center; gap: 14px; margin-top: 14px; font-size: var(--fs-l); font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.month-head:first-child { margin-top: 0; }
-.month-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-
-/* 주제별 묶음(소식 화면) */
+/* 종류별 묶음(기업 활용 자료) */
 .topic-sec { display: grid; gap: var(--gap-4); }
 .topic-sec .sec-head h2 { display: flex; align-items: center; gap: 12px; }
 .topic-sec .about { margin-top: -8px; color: var(--ink-3); font-size: var(--fs-s); }
-/* 주제별 화면 끝의 국내 공지·자료 칸과, 주제를 고른 화면 끝의 알림 */
-.notice-sec { padding-top: var(--gap-5); border-top: 1px solid var(--line); }
-.notice-hint { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 12px 16px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--ink-3); font-size: var(--fs-s); }

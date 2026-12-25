@@ -16,7 +16,7 @@ function events(step) {
     return h("li", { "data-press": event.press ? "true" : null }, [
       h("time", { datetime: event.date, text: koreanDate(event.date) || event.date }),
       h("span", { class: "ps-event-text", text: event.text }),
-      h("span", { class: "ps-event-src" }, [event.press ? h("span", { class: "tl-press", text: "언론 보도" }) : null, source]),
+      h("span", { class: "ps-event-src ref-links" }, [event.press ? h("span", { class: "tl-press", text: "언론 보도" }) : null, source]),
     ]);
   }));
 }
@@ -34,7 +34,7 @@ function stepRow(book, kind, step, before) {
       h("details", { class: "ps-what", open: open || null }, [
         h("summary", { text: "단계 설명" }),
         h("p", { text: step.text }),
-        h("a", { href: `#procedure-${kind.key}.${step.key}`, text: "절차 안내에서 근거 보기" }),
+        h("div", { class: "ref-links" }, h("a", { href: `#procedure-${kind.key}.${step.key}`, text: "절차 안내에서 근거 보기" })),
       ]),
     ]),
   ]);
@@ -62,28 +62,29 @@ export function steps(rule, book) {
   const label = where.names.length ? `${where.label} 단계: ${where.names.join(", ")}` : "모든 단계 완료";
   return h("section", { class: "stack rule-steps", "data-tone": rule.tone || "progress", "aria-labelledby": "h-steps" }, [
     h("div", { class: "sec-head" }, [h("h2", { id: "h-steps", text: "세부 절차" }), h("a", { href: `#procedure-${kind.key}`, text: `${kind.name} 안내` })]),
-    h("div", { class: "ps-top" }, [
-      h("p", { class: "ps-kind" }, [h("span", { text: "적용 절차" }), h("strong", { text: kind.name })]),
-      dotTrack(dots(kind, rule), `주요 단계 ${rule.progress.total}개 중 ${rule.progress.passed}개 완료. ${label}`),
-      h("p", { class: "ps-lead", text: summary(kind, rule) }),
-      rule.progress.note ? h("p", { class: "ps-remark", text: rule.progress.note }) : null,
+    h("div", { class: "ps-panel" }, [
+      h("div", { class: "ps-top" }, [
+        h("p", { class: "ps-kind" }, [h("span", { text: "적용 절차" }), h("strong", { text: kind.name })]),
+        dotTrack(dots(kind, rule), `주요 단계 ${rule.progress.total}개 중 ${rule.progress.passed}개 완료. ${label}`),
+        h("p", { class: "ps-lead", text: summary(kind, rule) }),
+        rule.progress.note ? h("p", { class: "ps-remark", text: rule.progress.note }) : null,
+      ]),
+      // 절차를 모두 마친 규제는 접어 둔다(지난 일이다). 진행 중인 규제는 펼쳐 둔다.
+      rule.progress.finished
+        ? h("details", { class: "ps-fold" }, [h("summary", { text: `단계 ${rows.length}개 펼쳐 보기` }), list, legend(rows)])
+        : h("div", { class: "ps-open" }, [list, legend(rows)]),
     ]),
-    // 절차를 모두 마친 규제는 접어 둔다(지난 일이다). 진행 중인 규제는 펼쳐 둔다.
-    rule.progress.finished
-      ? h("details", { class: "ps-fold" }, [h("summary", { text: `단계 ${rows.length}개 펼쳐 보기` }), list, legend(rows)])
-      : h("div", { class: "ps-open" }, [list, legend(rows)]),
   ]);
 }
 
-// 규제 목록의 카드에 적는 한 줄: 따르는 절차와 지금 서 있는 곳. 절차가 없으면 null.
+// 규제 목록의 줄(lines.js)에 적는 글: 따르는 절차와 지금 서 있는 곳. 절차가 없으면 null.
 export function stepLine(rule, book) {
   const kind = rule.progress ? kindOf(book, rule.progress.kind) : null;
   if (!kind) return null;
   const where = current(kind, rule);
   const tail = rule.progress.finished ? "모든 단계 완료" : `${rule.progress.total}단계 중 ${rule.progress.passed}단계 완료`;
   return h("p", { class: "rule-fine" }, [
-    h("span", { class: "rule-fine-kind", text: kind.name }),
-    h("span", { text: tail }),
+    h("span", {}, [h("b", { text: kind.name }), ` ${tail}`]),
     where.names.length ? h("span", { class: "rule-fine-now" }, [h("em", { text: where.label }), h("span", { text: where.names.join(", ") })]) : null,
   ]);
 }

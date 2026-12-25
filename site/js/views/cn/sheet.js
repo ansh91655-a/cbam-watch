@@ -9,7 +9,7 @@ import { flagsOf, goodsUnder, line, nearest, sectorOf, sheetYear, shown, yearly 
 import { fill, h } from "../../ui/dom.js";
 import { today } from "../../ui/format.js";
 import { costSection } from "./sheet/cost.js";
-import { guideSection, sectorSection } from "./sheet/links.js";
+import { linkSections } from "./sheet/links.js";
 import { goodsSection, valuesSection } from "./sheet/values.js";
 
 // 짧은 꼴로 실린 자료를 편 것. 글자를 넣을 때마다 다시 그리므로 한 번만 편다
@@ -59,7 +59,7 @@ function build(now, raw, factorBook, prices, duties, sectorBook, links) {
   } else {
     parts.push(noValues(now, book, sector));
   }
-  parts.push(guideSection(duties.duties, today(), shown(links.basis, flags), shown(links.read, flags)), sectorSection(sector));
+  parts.push(...linkSections(duties.duties, today(), shown(links.basis, flags), shown(links.read, flags), sector));
   return [head(goods.length === 1 ? goods[0].code : now.query), ...parts.filter(Boolean)];
 }
 

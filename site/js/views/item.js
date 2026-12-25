@@ -10,7 +10,7 @@ import { empty, fill, h, safeLink, unsplit } from "../ui/dom.js";
 import { gloss } from "../ui/gloss.js";
 import { day } from "../ui/format.js";
 import { icon } from "../ui/icons.js";
-import { card } from "../ui/card.js";
+import { newsList } from "../ui/card.js";
 import { lawRefs } from "../ui/lawrefs.js";
 import { shareButton } from "../ui/share.js";
 import { topicName, topicOf } from "../ui/topics.js";
@@ -57,13 +57,13 @@ function facts(item, topic) {
     ["종류", kindLabel(item.kind, "")],
     ["출처", item.sourceName || ""],
   ].filter(([, value]) => value);
-  const tags = (item.topics || []).filter(Boolean);
+  const tags = (item.topics || []).filter(Boolean).join(", ");
   return h("aside", { class: "panel item-facts", "aria-label": "소식 정보" }, [
     h("dl", {}, [
       ...rows.flatMap(([name, value]) => [h("dt", { text: name }), h("dd", { text: value })]),
       h("dt", { text: "주제" }), h("dd", {}, h("a", { href: `#news-${topic}`, text: topicName(topic) })),
+      tags ? h("dt", { text: "관련 태그" }) : null, tags ? h("dd", { class: "item-tags", text: tags }) : null,
     ]),
-    tags.length ? h("ul", { class: "item-tags", "aria-label": "관련 태그" }, tags.map((tag) => h("li", { text: tag }))) : null,
   ]);
 }
 
@@ -75,7 +75,7 @@ function body(item, refs) {
     item.withdrawn
       ? h("p", { class: "item-summary withdrawn", text: "요약 제공을 중단한 소식입니다. 원문에서 확인해 주세요." })
       : (item.summary ? h("p", { class: "item-summary", text: item.summary }) : h("p", { class: "item-summary withdrawn", text: "별도 요약 없이 제목과 원문 링크만 제공하는 소식입니다." })),
-    !item.withdrawn && item.impact ? h("p", { class: "card-impact item-impact" }, [h("strong", { text: "실무 영향" }), h("span", { text: item.impact })]) : null,
+    !item.withdrawn && item.impact ? h("p", { class: "item-impact" }, [h("strong", { text: "실무 영향" }), h("span", { text: item.impact })]) : null,
     !item.withdrawn && item.quote ? excerpt(item) : null,
     item.withdrawn ? null : lawRefs(refs, "관련 법령과 조문"),
     source ? h("div", { class: "item-actions" }, [source, item.withdrawn ? null : guideLink(item, { class: "btn" }), host ? h("span", { class: "count", text: `${host}에서 열립니다` }) : null]) : null,
@@ -108,7 +108,7 @@ export async function render(main, id) {
     h("div", { class: "cols item-cols" }, [body(item, refs), facts(item, topic)]),
     related.length ? h("section", { class: "stack", "aria-labelledby": "h-related" }, [
       h("div", { class: "sec-head" }, [h("h2", { id: "h-related", text: `${topicName(topic)}의 다른 소식` }), h("a", { href: `#news-${topic}`, text: "모두 보기" })]),
-      h("div", { class: "cards-2" }, related.map(card)),
+      newsList(related, { topic: false, short: true }),
     ]) : null,
   );
   // 요약과 실무 영향의 글에 나온 용어에 풀이를 단다(영국 CBAM의 출처에서 온 소식에는 그 범위의 풀이를 단다)
