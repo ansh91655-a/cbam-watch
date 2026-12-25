@@ -83,7 +83,7 @@ class CalmTest(unittest.TestCase):
             self.assertLess(vividness(glass.color(values["--bg"])), 0.08, variant)
 
     def test_the_brand_stays_navy(self):
-        for name in ("--deep-1", "--deep-2", "--table-head", "--photo-deep", "--brand"):
+        for name in ("--deep-1", "--table-head", "--photo-deep", "--brand"):
             red, green, blue, _ = glass.color(glass.tokens("navy")[name])
             hue = colorsys.rgb_to_hsv(red / 255, green / 255, blue / 255)[0] * 360
             self.assertTrue(205 <= hue <= 225, f"{name}: {hue:.0f}")

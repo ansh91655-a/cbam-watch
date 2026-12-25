@@ -1,7 +1,7 @@
 """단순한 그림의 꼴: 차례, 때의 흐름, 칸의 묶음, 넣는지 아닌지의 표, 두 쪽이 하는 일, 셈의 틀, 막대, 몫, CBAM 계수. 꼴의 설명은 figures/__init__.py에 있다."""
 import re
 
-from tools.publish.figures.check import LIMITS, art, href, number, rows, text
+from tools.publish.figures.check import LIMITS, href, number, photo, rows, text
 
 OPS = ("+", "−", "×", "÷", "=")
 EDGES = ("", "부터", "까지")
@@ -9,22 +9,13 @@ DATE = re.compile(r"\d{4}-\d{2}-\d{2}$")
 
 
 def _flow(figure, found):
-    steps = rows(figure.get("steps"), "steps", 2, 7, found)
-    for at, step in enumerate(steps, 1):
+    for at, step in enumerate(rows(figure.get("steps"), "steps", 2, 7, found), 1):
         if not isinstance(step, dict):
             found.append(f"steps {at}의 꼴이 다름")
             continue
         text(step.get("title"), LIMITS["label"], f"steps {at}의 title", found)
         text(step.get("text"), LIMITS["text"], f"steps {at}의 text", found, needed=False)
         text(step.get("tag"), LIMITS["tag"], f"steps {at}의 tag", found, needed=False)
-        art(step.get("art"), f"steps {at}", found)
-    links = figure.get("links")
-    if links is not None:
-        if not isinstance(links, list) or len(links) != max(len(steps) - 1, 0):
-            found.append("links는 steps보다 하나 적어야 함")
-        else:
-            for at, link in enumerate(links, 1):
-                text(link, LIMITS["link"], f"links {at}", found)
 
 
 def _timeline(figure, found):
@@ -63,9 +54,7 @@ def _tiles(figure, found):
         text(item.get("title"), LIMITS["label"], f"items {at}의 title", found)
         text(item.get("text"), LIMITS["text"], f"items {at}의 text", found, needed=False)
         href(item.get("href"), f"items {at}", found)
-        art(item.get("art"), f"items {at}", found)
-        if item.get("icon") and not re.match(r"[a-z]+$", str(item["icon"])):
-            found.append(f"items {at}의 icon 이름이 다름")
+        photo(item.get("photo"), f"items {at}", found)
 
 
 def _matrix(figure, found):
@@ -91,7 +80,6 @@ def _lanes(figure, found):
             found.append(f"lanes {at}의 꼴이 다름")
             continue
         text(lane.get("title"), LIMITS["label"], f"lanes {at}의 title", found)
-        art(lane.get("art"), f"lanes {at}", found)
         for order, item in enumerate(rows(lane.get("items"), f"lanes {at}의 items", 1, 6, found), 1):
             text(item, LIMITS["text"], f"lanes {at}의 items {order}", found)
     text(figure.get("handover"), LIMITS["text"], "handover", found)
@@ -105,7 +93,6 @@ def _equation(figure, found):
             continue
         text(term.get("label"), LIMITS["label"], f"terms {at}의 label", found)
         text(term.get("text"), LIMITS["text"], f"terms {at}의 text", found, needed=False)
-        art(term.get("art"), f"terms {at}", found)
     ops = figure.get("ops")
     if not isinstance(ops, list) or len(ops) != max(len(terms) - 1, 0) or any(op not in OPS for op in ops):
         found.append(f"ops는 terms보다 하나 적어야 하고 {' '.join(OPS)} 가운데 하나여야 함")

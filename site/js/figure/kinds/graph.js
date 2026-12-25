@@ -1,6 +1,5 @@
 // 관계도와 공정도: 칸을 격자에 놓고 선으로 잇는다. 선에 글이 있으면 번호를 달고 아래 목록에 풀어 적는다.
 // 넓은 자리에서는 선을 그리고, 좁은 자리에서는 칸을 차례로 쌓고 칸마다 '다음'을 적는다(선은 감춘다). 화면 낭독기는 어느 쪽에서나 글로 읽는다.
-import { art } from "../../ui/art.js";
 import { h } from "../../ui/dom.js";
 import { icon } from "../../ui/icons.js";
 import { s } from "../../ui/svg.js";
@@ -12,7 +11,6 @@ const area = (at, span = [1, 1]) => `--c:${at[0] + 1};--cs:${span[0]};--r:${at[1
 
 function box(node, next) {
   const inside = [
-    art(node.art, { className: "fig-node-art" }),
     h("span", { class: "fig-node-text" }, [
       h("strong", { text: node.title }),
       node.text ? h("span", { class: "fig-text", text: node.text }) : null,
@@ -20,7 +18,7 @@ function box(node, next) {
     ]),
   ];
   return h("li", { class: "fig-node", style: area(node.at, node.span), "data-tone": node.tone || null, "data-node": node.id },
-    h(node.href ? "a" : "div", { class: "fig-box", href: node.href || null, "data-art": node.art ? "" : null, "data-tall": node.span && node.span[1] > 1 ? "" : null }, inside));
+    h(node.href ? "a" : "div", { class: "fig-box", href: node.href || null, "data-tall": node.span && node.span[1] > 1 ? "" : null }, inside));
 }
 
 const flag = (on) => (on ? "" : null);

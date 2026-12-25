@@ -65,10 +65,12 @@ class SettingsTest(unittest.TestCase):
 
     def test_pictures_are_the_size_the_pages_say(self):
         from PIL import Image
+        photos = {one["id"]: one for one in read_json("sources/photos.json", {})["photos"]}
         for one in BOOK["pictures"]:
             with Image.open(pathlib.Path("site") / share.picture_path(BOOK, one["key"])) as image:
                 self.assertEqual(image.size, (1200, 630), one["key"])
-            self.assertTrue(pathlib.Path(f"site/assets/art/{one['art']}.svg").is_file(), one["art"])
+            if "photo" in one:   # 사진이 없는 그림은 점 지도를 깐다(tools/art/share-back.js)
+                self.assertTrue({"hero", "band"} & set(photos[one["photo"]]["cuts"]), one["key"])
 
 
 class EntryTest(unittest.TestCase):

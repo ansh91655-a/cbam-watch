@@ -2,7 +2,8 @@
    좁은 자리의 모양을 먼저 적고, 넓은 자리(틀의 너비 620px부터)에서 옆으로 펼친다. */
 
 /* ── 칸의 뜻(tone) ── 색만으로 가르지 않도록 테두리의 모양도 함께 바꾸고, 그림 아래에 뜻을 적는다 */
-.fig [data-tone="key"] { --edge: color-mix(in srgb, var(--accent-strong) 75%, var(--line-2)); --fill: color-mix(in srgb, var(--accent-soft) 46%, var(--surface)); }
+.fig [data-tone="key"] { --edge: var(--fig-bar); --fill: var(--fig-bar); }
+.fig :is(.fig-node, .fig-end)[data-tone="key"] :is(strong, .fig-text, .fig-next) { color: var(--fig-ink); }
 .fig [data-tone="good"] { --edge: color-mix(in srgb, var(--brand-bright) 50%, var(--line-2)); --fill: var(--brand-soft); }
 .fig [data-tone="raw"] { --edge: color-mix(in srgb, var(--ink-3) 62%, var(--surface)); --fill: var(--surface); --kind: dashed; }
 .fig [data-tone="opt"] { --edge: var(--brand-bright); --fill: var(--surface); --kind: dashed; }
@@ -10,16 +11,15 @@
 .fig [data-tone="go"] { --edge: color-mix(in srgb, var(--brand-bright) 50%, var(--line-2)); --fill: var(--brand-soft); }
 .fig-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; font-size: 0.8rem; color: var(--ink-2); }
 .fig-legend li { display: flex; align-items: center; gap: 7px; }
-.fig-swatch { flex: none; width: 18px; height: 13px; border: 1.5px var(--kind, solid) var(--edge, var(--line)); border-radius: 4px; background: var(--fill, var(--pane-2)); }
+.fig-swatch { flex: none; width: 18px; height: 13px; border: 1.5px var(--kind, solid) var(--edge, var(--line)); border-radius: 2px; background: var(--fill, var(--pane-2)); }
 
 /* ── 관계도와 공정도 ── */
 .fig-graph-wrap { display: grid; gap: 14px; min-width: 0; }
 .fig-graph { position: relative; display: block; }
 .fig-nodes { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .fig-node { min-width: 0; }
-.fig-box { display: flex; align-items: center; gap: 12px; height: 100%; padding: 10px 14px; border: 1px var(--kind, solid) var(--edge, var(--line-2)); border-radius: var(--radius); background: var(--fill, var(--pane-2)); color: inherit; font-size: var(--fs-s); line-height: 1.4; text-decoration: none; }
+.fig-box { display: flex; align-items: center; gap: 12px; height: 100%; padding: 11px 15px; border: 1px var(--kind, solid) var(--edge, color-mix(in srgb, var(--brand) 34%, var(--line))); border-radius: var(--radius); background: var(--fill, var(--pane-2)); color: inherit; font-size: var(--fs-s); line-height: 1.4; text-decoration: none; }
 a.fig-box:hover, a.fig-leaf:hover, a.fig-root:hover, a.fig-end:hover { border-color: var(--brand-bright); box-shadow: var(--shadow-1); }
-.fig-node-art { --art: 52px; margin: -2px 0; }
 .fig-node-text { display: grid; gap: 1px; min-width: 0; }
 .fig-next { display: flex; align-items: baseline; gap: 5px; margin-top: 2px; font-size: 0.8rem; font-weight: 600; color: var(--brand-strong); }
 .fig-next .icon { flex: none; transform: translateY(1px); }
@@ -42,11 +42,7 @@ a.fig-box:hover, a.fig-leaf:hover, a.fig-root:hover, a.fig-end:hover { border-co
   .fig-nodes { display: contents; }
   .fig-node, .fig-frame { grid-column: var(--c) / span var(--cs); grid-row: var(--r) / span var(--rs); }
   .fig-node { z-index: 2; }
-  .fig-box { flex-direction: column; justify-content: center; gap: 4px; padding: 12px 12px 14px; text-align: center; }
-  .fig-box[data-art]:not([data-tall]) { justify-content: flex-start; padding-top: 8px; }   /* 한 줄의 삽화를 같은 높이에 맞춘다. 여러 줄을 차지하는 칸은 가운데에 놓는다 */
-  .fig-node-art { --art: 74px; margin: 0; }
-  .fig-graph[data-cols="2"] .fig-node-art, .fig-graph[data-cols="3"] .fig-node-art { --art: 84px; }
-  .fig-graph .fig-box[data-tall] .fig-node-art { --art: 108px; }
+  .fig-box { flex-direction: column; justify-content: center; gap: 4px; min-height: 68px; padding: 12px 12px 13px; text-align: center; }
   .fig-graph:has(.fig-frame) { margin: 14px 0; }
   .fig-node-text { justify-items: center; }
   .fig-next { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* 넓은 자리에서는 선이 보이므로 글은 낭독기에만 */
@@ -59,15 +55,16 @@ a.fig-box:hover, a.fig-leaf:hover, a.fig-root:hover, a.fig-end:hover { border-co
 .fig-head { fill: var(--wire); }
 .fig-graph { --wire: color-mix(in srgb, var(--brand-bright) 62%, var(--ink-3)); }
 .fig-wire[data-dash] .fig-line { stroke-dasharray: 2 5.5; stroke-width: 2.2; }
-.fig-badge rect { fill: var(--brand); stroke: var(--surface-2); stroke-width: 3; paint-order: stroke; }
+.fig-badge rect { fill: var(--brand); stroke: var(--fig-bg); stroke-width: 3; paint-order: stroke; }
 .fig-badge text { fill: var(--on-brand); font-size: 12px; font-weight: 700; }
-.fig-word rect { fill: var(--surface-2); }
+.fig-word rect { fill: var(--fig-bg); }
 .fig-word text { fill: var(--ink-2); font-size: 11.5px; font-weight: 700; }
 
 /* ── 갈래 ── */
 .fig-tree { display: grid; gap: 14px; }
-.fig-root { display: flex; align-items: center; gap: 14px; padding: 12px 18px; border: 1px solid color-mix(in srgb, var(--accent-strong) 55%, var(--line-2)); border-radius: var(--radius); background: var(--accent-soft); color: inherit; font-size: 0.98rem; line-height: 1.45; text-decoration: none; }
-.fig-root-art { --art: 66px; margin: -6px 0; }
+.fig-root { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 13px 24px 14px; border: 1px solid var(--fig-bar); border-radius: var(--radius); background: var(--fig-bar); color: var(--fig-ink); font-size: 0.98rem; line-height: 1.45; text-decoration: none; }
+.fig .fig-root :is(strong, .fig-text) { color: var(--fig-ink); }
+.fig-root .fig-node-text { justify-items: center; text-align: center; }
 .fig-branches, .fig-leaves { display: grid; margin: 0; padding: 0; list-style: none; }
 .fig-branches { gap: 14px; }
 .fig-branch { display: grid; gap: 8px; align-content: start; min-width: 0; }
@@ -100,10 +97,19 @@ a.fig-box:hover, a.fig-leaf:hover, a.fig-root:hover, a.fig-end:hover { border-co
   .fig-leaves > li:not(:last-child)::after { content: ""; position: absolute; left: -10px; top: 40%; bottom: -9px; border-left: 1.5px solid var(--line); }
 }
 
+/* 묶음이 다섯 이상이면 나란히 놓은 칸이 법령 번호보다 좁아진다. 자리가 넉넉해질 때까지는 묶음을 위아래로 쌓고 칸을 세 줄로 놓는다 */
+@container (min-width: 620px) and (max-width: 879px) {
+  .fig-tree[data-many] { gap: 14px; }
+  .fig-tree[data-many] .fig-branches { grid-template-columns: minmax(0, 1fr); }
+  .fig-tree[data-many] .fig-root::after, .fig-tree[data-many] .fig-branch::before, .fig-tree[data-many] .fig-branch::after, .fig-tree[data-many] .fig-leaves > li::before, .fig-tree[data-many] .fig-leaves > li::after { content: none; }
+  .fig-tree[data-many] .fig-leaves { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-left: 0; }
+  .fig-tree[data-many] .fig-leaves > li:last-child:nth-child(odd) { grid-column: auto; }
+}
+
 /* ── 판단 순서 ── 좁은 자리: 물음 아래에 결론을 들여 놓는다. 넓은 자리: 물음은 왼쪽, 결론은 오른쪽 */
 .fig-decide { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; font-size: var(--fs-s); line-height: 1.45; }
 .fig-ask-row { display: grid; }
-.fig-ask { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--pane-2); }
+.fig-ask { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; align-content: center; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--pane-2); }
 .fig-ask .fig-no { margin: 0; }
 .fig-ask-text { display: grid; gap: 2px; align-self: center; }
 .fig-end { display: grid; gap: 1px; align-content: center; padding: 10px 14px; border: 1px solid var(--edge, var(--line-2)); border-radius: var(--radius); background: var(--fill, var(--pane-2)); color: inherit; text-decoration: none; }
@@ -118,7 +124,7 @@ a.fig-box:hover, a.fig-leaf:hover, a.fig-root:hover, a.fig-end:hover { border-co
   .fig-ask-row { grid-template-columns: minmax(0, 1.35fr) 84px minmax(0, 1fr); }
   .fig-ask-row > .fig-end { margin-left: 0; }
   .fig-answer[data-way="side"] { justify-content: center; margin: 0; padding: 0 10px 0 0; }
-  .fig-answer[data-way="side"] > span { position: relative; z-index: 1; padding: 0 7px; background: var(--surface-2); }
+  .fig-answer[data-way="side"] > span { transform: translateY(-13px); }
   .fig-answer[data-way="side"]::before { left: 0; right: 9px; top: 50%; bottom: auto; border-left: 0; border-top: 1.8px solid var(--wire); }
   .fig-answer[data-way="side"]::after { left: auto; right: 8px; bottom: calc(50% - 5px); transform: rotate(-45deg); }
   .fig-answer[data-way="down"] { grid-column: 1; }
@@ -129,11 +135,10 @@ a.fig-box:hover, a.fig-leaf:hover, a.fig-root:hover, a.fig-end:hover { border-co
 .fig-compare table { font-variant-numeric: normal; width: 100%; border-collapse: separate; border-spacing: 0; border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); font-size: var(--fs-s); line-height: 1.5; overflow: hidden; }
 .fig-compare th, .fig-compare td { padding: 10px 14px; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; white-space: normal; background: none; }
 .fig-compare tbody tr:last-child > * { border-bottom: 0; }
-.fig-compare thead th { vertical-align: bottom; font-size: inherit; color: var(--ink); }
-.fig-compare thead tr > * { border-bottom: var(--table-head-line); }
-.fig-side-art { --art: 60px; margin: -2px 0 2px -6px; }
-.fig-side-name { display: block; font-size: 0.98rem; font-weight: 700; color: var(--brand-strong); }
-.fig-compare thead .fig-text { display: block; font-weight: 400; }
+.fig-compare thead th { vertical-align: bottom; font-size: inherit; color: var(--fig-ink); }
+.fig-compare thead tr > * { border-bottom: var(--table-head-line); background: var(--fig-bar); }
+.fig-side-name { display: block; font-size: 0.98rem; font-weight: 700; color: var(--fig-ink); }
+.fig .fig-compare thead .fig-text { display: block; font-weight: 400; color: color-mix(in srgb, var(--fig-ink) 82%, var(--fig-bar)); }
 .fig-compare tbody th { width: 21%; font-size: 0.84rem; font-weight: 700; color: var(--ink-2); }
 @container (min-width: 620px) { .fig-compare tbody td + td, .fig-compare thead th + th { border-left: 1px solid var(--line-2); } }
 @container (max-width: 619px) {
@@ -158,14 +163,12 @@ a.fig-box:hover, a.fig-leaf:hover, a.fig-root:hover, a.fig-end:hover { border-co
 .fig-limit-mark::after { content: ""; position: absolute; left: 50%; bottom: -26px; z-index: 1; height: 34px; border-left: 2.5px solid var(--ink); }
 .fig-limit-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
 .fig-limit-bar span { height: 16px; }
-.fig-limit-bar [data-zone="below"] { border-radius: var(--radius) 0 0 var(--radius); background: color-mix(in srgb, var(--brand-bright) 26%, var(--surface)); }
-.fig-limit-bar [data-zone="above"] { border-radius: 0 var(--radius) var(--radius) 0; background: var(--brand-bright); }
+.fig-limit-bar [data-zone="below"] { border-radius: var(--radius) 0 0 var(--radius); background: color-mix(in srgb, var(--brand) 22%, var(--surface)); }
+.fig-limit-bar [data-zone="above"] { border-radius: 0 var(--radius) var(--radius) 0; background: var(--fig-bar); }
 .fig-zones { display: grid; gap: 10px; }
-.fig-zone { padding: 12px 14px; border: 1px solid var(--line-2); border-top: 3px solid var(--zone); border-radius: var(--radius); background: var(--pane-2); font-size: var(--fs-s); line-height: 1.5; }
-.fig-zone[data-zone="below"] { --zone: color-mix(in srgb, var(--brand-bright) 40%, var(--surface)); }
-.fig-zone[data-zone="above"] { --zone: var(--brand-bright); }
+.fig-zone { padding: 2px 0 0; font-size: var(--fs-s); line-height: 1.5; }
 .fig-zone ul { display: grid; gap: 4px; margin: 4px 0 0; padding-left: 18px; list-style: disc; color: var(--ink-2); }
-.fig-except { display: grid; gap: 1px; padding: 10px 14px; border: 1px dashed color-mix(in srgb, var(--accent-strong) 70%, var(--line)); border-radius: var(--radius); background: var(--accent-soft); font-size: var(--fs-s); line-height: 1.5; }
+.fig-except { display: grid; gap: 1px; padding: 10px 14px; border: 1px dashed color-mix(in srgb, var(--ink-3) 62%, var(--surface)); font-size: var(--fs-s); line-height: 1.5; }
 @container (min-width: 480px) { .fig-zones { grid-template-columns: 1fr 1fr; } }
 
 /* ── 코드의 자리 ── */

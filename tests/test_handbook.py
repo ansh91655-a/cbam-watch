@@ -100,12 +100,12 @@ class FormatTest(unittest.TestCase):
 
 
 FIGURES = {
-    "flow": {"kind": "flow", "title": "수입에서 신고까지의 차례", "numbered": True, "links": ["다음"],
+    "flow": {"kind": "flow", "title": "수입에서 신고까지의 차례",
              "steps": [{"title": "수입", "text": "제품을 들여옴", "tag": "수입자"}, {"title": "신고"}]},
     "timeline": {"kind": "timeline", "title": "첫 해의 일정", "note": "칸의 간격은 기간의 길이와 비례하지 않습니다.",
                  "bands": [{"label": "2027년", "text": "첫 신고", "marks": [{"date": "2027-02-01", "edge": "부터", "label": "인증서 판매"},
                                                                          {"when": "2027년 각 분기 말", "label": "인증서 보유"}]}]},
-    "tiles": {"kind": "tiles", "title": "대상 부문", "items": [{"icon": "steel", "title": "철강", "text": "이산화탄소", "href": "#calc"}, {"title": "비료"}]},
+    "tiles": {"kind": "tiles", "title": "대상 부문", "items": [{"photo": "sector-steel", "title": "철강", "text": "이산화탄소", "href": "#calc"}, {"title": "비료"}]},
     "matrix": {"kind": "matrix", "title": "산정에 넣는 배출량", "cols": ["직접배출량", "간접배출량"], "yes": "넣음", "no": "넣지 않음",
                "rows": [{"title": "시멘트", "cells": [True, True]}, {"title": "철강", "text": "제72류", "cells": [True, False]}]},
     "lanes": {"kind": "lanes", "title": "두 쪽이 하는 일", "handover": "사업자의 자료",
@@ -139,8 +139,6 @@ class FigureTest(unittest.TestCase):
     def test_the_parts_of_each_kind_must_fit_together(self):
         changed = lambda kind, **parts: figure_problems({**FIGURES[kind], **parts})
         self.assertIn("steps은 2~7개여야 함", changed("flow", steps=[{"title": "수입"}]))
-        self.assertIn("links는 steps보다 하나 적어야 함", changed("flow", links=["다음", "그다음"]))
-        self.assertTrue(any(what.startswith("links 1이 너무 김") for what in changed("flow", links=["길게 적은 화살표의 말"])))
         mark = {"date": "2027-02-01", "when": "2027년", "label": "인증서 판매"}
         self.assertIn("bands 1의 marks 1에는 date와 when 가운데 하나만 적음", changed("timeline", bands=[{"label": "2027년", "marks": [mark]}]))
         self.assertIn("bands 1의 marks 1의 date는 2027-02-01 꼴이어야 함", changed("timeline", bands=[{"label": "2027년", "marks": [{"date": "2027년 2월", "label": "판매"}]}]))

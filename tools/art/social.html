@@ -4,54 +4,27 @@
 <meta charset="utf-8">
 <title>공유 미리보기 그림</title>
 <!--
-  링크를 공유할 때 뜨는 미리보기 그림(site/assets/icon/share-*.jpg)의 원본이다. 크기는 1200x630. 고친 뒤에는 `node tools/art/export.mjs`로 다시 찍는다.
+  사이트의 링크를 공유할 때 뜨는 미리보기 그림(site/assets/icon/share-*.jpg)의 원본이다. 모양은 share.css에 있다. 고친 뒤에는 `node tools/art/export.mjs`로 다시 찍는다.
   그림을 고치면 파일 이름의 번호를 올린다(tools/art/export.mjs의 SHARE와 site/index.html의 og:image). 카카오톡은 주소가 같은 그림을 다시 받지 않아 옛 그림이 계속 보인다.
-  사이트의 색(tokens.css), 글꼴, 점 지도(heromap.js), 이름표, 아이콘을 그대로 가져다 쓰므로 사이트와 같은 모습이 된다. 바뀌는 값(가격, 날짜)은 넣지 않는다.
-  대화방에서는 폭 230픽셀 안팎으로 줄어 보이므로 글자를 크게 쓴다.
+  바뀌는 값(가격, 날짜)은 넣지 않는다.
 -->
 <link rel="stylesheet" href="/site/assets/fonts/pretendard/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="/site/css/tokens.css">
 <link rel="stylesheet" href="/site/css/layout.css">
 <link rel="stylesheet" href="/site/css/map.css">
-<style>
-  html, body { margin: 0; }
-  body { width: 1200px; height: 630px; overflow: hidden; font-family: var(--font); color: #ffffff; background: var(--hero-bg); word-break: keep-all; -webkit-font-smoothing: antialiased; }
-  .frame { position: relative; width: 1200px; height: 630px; padding: 58px 70px 60px; box-sizing: border-box; display: grid; grid-template-rows: auto 1fr auto; }
-  .top { position: relative; z-index: 1; display: flex; align-items: center; gap: 26px; }
-  .top img { width: 104px; height: 104px; filter: drop-shadow(0 14px 30px rgba(6, 12, 22, .55)); }
-  .frame .brand { gap: 20px; }
-  .frame .brand-word { font-size: 52px; }
-  .frame .brand-name { padding-left: 23px; font-size: 40px; }
-  .frame .brand-name::before { width: 4px; }
-  h1 { margin: 0; font-size: 78px; font-weight: 800; line-height: 1.17; letter-spacing: -0.04em; text-shadow: 0 2px 26px rgba(8, 15, 27, .75); }
-    .foot { position: relative; z-index: 1; display: flex; gap: 12px; }
-  .foot span { padding: 10px 24px; border: 1.5px solid rgba(190, 205, 224, .34); border-radius: 999px; background: rgba(120, 148, 184, .2); font-size: 29px; font-weight: 600; color: #e6ebf2; }
-  /* 지도: 움직임은 끄고, 다 그려진 모습으로 찍는다 */
-  .art { position: absolute; top: 14px; right: -50px; width: 780px; aspect-ratio: 1120 / 605; opacity: .92;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%, #000 94%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent); -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, transparent, #000 34%, #000 94%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent); mask-composite: intersect; }
-  .art .map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .art .map-lane, .art .map-lane-glow { animation: none; stroke-dashoffset: 0; }
-  .art .map-lane { stroke-width: 3; }
-  .art .map-port { opacity: 1; animation: none; }
-  .art .map-light, .art .map-home-pulse { display: none; }
-  .copy { position: relative; z-index: 1; align-self: center; padding-top: 26px; }
-</style>
+<link rel="stylesheet" href="/tools/art/share.css">
 </head>
 <body>
 <div class="frame">
-  <div id="art"></div>
+  <div class="back" id="back"></div>
   <div class="top"><img src="/site/assets/icon/mark.svg" alt=""><div class="brand"><span class="brand-word">CBAM</span><span class="brand-name">규제동향</span></div></div>
-  <div class="copy">
-    <h1>EU 탄소국경조정제도<br>CBAM 규제 동향</h1>
-  </div>
-  <div class="foot"><span>소식</span><span>규정 원문·번역</span><span>해설서</span><span>기업 활용 자료</span></div>
+  <div class="copy"><h1><span>EU 탄소국경조정제도</span><span>CBAM 규제 동향</span></h1><span class="kicker">소식, 규정 원문과 국문 번역, 해설서</span></div>
 </div>
 <script type="module">
-  import { heroMap } from "/site/js/ui/heromap.js";
-  const art = heroMap();
-  art.className = "art";
-  document.getElementById("art").replaceWith(art);
+  import { lay } from "/tools/art/share-back.js";
+  await lay(document.getElementById("back"), "busan");
+  await document.fonts.ready;
+  document.body.dataset.ready = "true";
 </script>
 </body>
 </html>

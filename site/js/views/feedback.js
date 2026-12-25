@@ -20,7 +20,7 @@ export async function render(main, arg) {
   const { maker = {} } = await data.site();
   const address = maker.user && maker.host ? `${maker.user}@${maker.host}` : "";
   fill(main,
-    band("의견 보내기", "잘못된 내용, 누락된 소식과 자료, 개선이 필요한 점을 알려 주세요.", null, "feedback"),
+    band("의견 보내기", "잘못된 내용, 누락된 소식과 자료, 개선이 필요한 점을 알려 주세요."),
     h("div", { class: "fb" }, [
       address ? feedbackForm(address, arg) : empty("의견을 받을 주소가 설정되지 않았습니다."),
       h("aside", { class: "fb-side", "aria-label": "의견을 보내기 전에" }, [note(NOTES[0]), note(NOTES[1],

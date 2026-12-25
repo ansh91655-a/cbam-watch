@@ -21,7 +21,7 @@
    "figure": {
     "kind": "tree",
     "title": "확정기간 가이던스와 질의응답",
-    "root": {"title": "EU 집행위원회 가이던스", "text": "제3국 사업장 사업자의 요건을 중심으로 설명", "art": "spot-commission"},
+    "root": {"title": "EU 집행위원회 가이던스", "text": "제3국 사업장 사업자의 요건을 중심으로 설명"},
     "branches": [
      {
       "title": "개요",
@@ -66,7 +66,7 @@
    "figure": {
     "kind": "tree",
     "title": "이용자별 등록부 안내서",
-    "root": {"title": "CBAM 등록부", "text": "신고인 포털, 제3국 사업자와 검증기관의 포털(O3CI)", "art": "spot-registry"},
+    "root": {"title": "CBAM 등록부", "text": "신고인 포털, 제3국 사업자와 검증기관의 포털(O3CI)"},
     "branches": [
      {
       "title": "제3국 사업자",
@@ -96,7 +96,7 @@
    "figure": {
     "kind": "tree",
     "title": "안내 자료와 의견수렴 결과",
-    "root": {"title": "EU 집행위원회 안내 자료", "text": "확정기간 자료와 전환기간(2023년 10월~2025년 12월) 자료", "art": "spot-report"},
+    "root": {"title": "EU 집행위원회 안내 자료", "text": "확정기간 자료와 전환기간(2023년 10월~2025년 12월) 자료"},
     "branches": [
      {
       "title": "제도 안내",

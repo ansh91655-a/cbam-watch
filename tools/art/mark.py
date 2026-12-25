@@ -35,7 +35,7 @@ def ring(cx, cy, radius, width):
 
 
 def box(cx, cy, radius):
-    """등각 투영의 상자(수입 제품). 삽화와 같은 방향에서 빛을 받는다."""
+    """등각 투영의 상자(수입 제품)."""
     top, right_up, right_down, bottom, left_down, left_up = corners(cx, cy, radius)
     middle = (cx, cy)
     faces = (("#f2f5f9", [top, right_up, middle, left_up]), ("#b3c4d8", [left_up, middle, bottom, left_down]), ("#7391b5", [middle, right_up, right_down, bottom]))

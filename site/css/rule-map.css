@@ -1,18 +1,18 @@
 /* 규제 화면의 구성도(js/views/rules/map.js): 기본법에서 갈래로 나뉘고 갈래마다 규제의 칸이 달린다. 좁은 화면을 먼저 적고, 넓은 화면에서 선으로 잇는다 */
 .rmap { --wire: color-mix(in srgb, var(--brand) 26%, var(--line)); display: grid; gap: 18px; padding: 22px 18px 18px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
 .rmap ul { margin: 0; padding: 0; list-style: none; }
-.rmap-root { display: flex; align-items: center; gap: 18px; padding: 14px 20px; border: 1px solid color-mix(in srgb, var(--accent-strong) 55%, var(--line-2)); border-radius: var(--radius); background: var(--accent-soft); color: var(--ink); }
-.rmap-art { flex: none; width: 84px; aspect-ratio: 100 / 106; margin: -6px 0 -8px; }
+.rmap-root { padding: 15px 22px 16px; border-radius: var(--radius); background: var(--table-head); color: var(--table-head-ink); }
 .rmap-root-text { display: grid; gap: 2px; min-width: 0; font-size: var(--fs-s); line-height: 1.5; }
 .rmap-root-name { font-size: 1.16rem; font-weight: 700; letter-spacing: -0.02em; color: inherit; text-decoration: none; }
 .rmap-root-now { display: flex; flex-wrap: wrap; gap: 0 10px; font-variant-numeric: tabular-nums; }
 .rmap-root-also { justify-self: start; color: inherit; text-underline-offset: 3px; }
+.rmap-root a:focus-visible { outline-color: var(--accent); }
 .rmap-root-name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .rmap-row { display: grid; gap: 12px; }
 .rmap-row-name { font-size: 1rem; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); }
 .rmap-branches { display: grid; gap: 18px; }
 .rmap-branch { display: grid; align-content: start; gap: 8px; min-width: 0; }
-.rmap-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 10px 15px; border-radius: var(--radius); background: var(--table-head); color: var(--table-head-ink); font-size: 0.98rem; line-height: 1.4; }
+.rmap-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 10px 15px; border-radius: var(--radius); background: var(--brand); color: var(--on-brand); font-size: 0.98rem; line-height: 1.4; }
 .rmap-head .n { font-size: var(--fs-s); opacity: 0.8; font-variant-numeric: tabular-nums; }
 .rmap-leaves { display: grid; gap: 8px; }
 .rmap-leaves > li { position: relative; display: grid; }
@@ -28,8 +28,7 @@
 /* 좁은 화면: 칸을 한 줄짜리로 줄여 길이를 덜어 낸다 */
 @media (max-width: 559px) {
   .rmap { padding: 16px 12px; }
-  .rmap-root { padding: 12px 14px; gap: 12px; }
-  .rmap-art { width: 60px; }
+  .rmap-root { padding: 12px 14px; }
   .rmap-leaves { gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--pane-2); }
   .rmap-leaf:focus-visible { outline-offset: -3px; }
   .rmap-leaf { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 10px 12px; border: 0; border-radius: 0; background: none; }
@@ -41,7 +40,7 @@
 @media (min-width: 560px) and (max-width: 959px) { .rmap-leaves { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 960px) {
   .rmap { gap: 30px; padding: 28px 24px 20px; }
-  .rmap-root { position: relative; justify-self: center; padding: 14px 30px 14px 24px; }
+  .rmap-root { position: relative; justify-self: center; padding: 15px 34px 16px; }
   .rmap-root::after { content: ""; position: absolute; left: 50%; bottom: -16px; height: 15px; border-left: 1.5px solid var(--wire); }
   .rmap-branches { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; }
   .rmap-row:not([data-first]) { margin-top: 2px; padding-top: 22px; border-top: 1px solid var(--line); }

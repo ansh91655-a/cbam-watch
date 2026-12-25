@@ -12,11 +12,3 @@
   .view-head[data-photo] .band-inner > * { max-width: 62%; }
 }
 @media (max-width: 1023px) { .band-photo::after { background: linear-gradient(100deg, rgb(var(--photo-veil) / 0.9) 30%, rgb(var(--photo-veil) / 0.76)); } }
-
-/* ── 카드의 사진 ── */
-.hb-photo { background: var(--feat-bg); }
-.hb-photo img { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.hb-card:hover .hb-photo img { transform: scale(1.04); }
-.hb-card-pic[data-photo] { display: block; justify-items: stretch; height: 156px; }
-.hb-card-pic .hb-photo { height: 100%; }
-@media (max-width: 640px) { .hb-card-pic[data-photo] { height: 100%; } .hb-card-pic .hb-photo { position: absolute; inset: 0; } }

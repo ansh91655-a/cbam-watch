@@ -1,6 +1,5 @@
 // 배출량 보고서 안내의 개요: 양식과 설명서 받기, 작성 순서와 시트 구성, 전달하는 두 가지 방식, 칸의 색, 작성 전 유의 사항.
 import { hrefOf } from "../../report/place.js";
-import { art } from "../../ui/art.js";
 import { h, safeLink } from "../../ui/dom.js";
 import { bytes, koreanDate } from "../../ui/format.js";
 import { icon } from "../../ui/icons.js";
@@ -41,7 +40,7 @@ function numbers(rows) {
 }
 
 // 작성 순서: 단계마다 하는 일과 그 단계에서 여는 시트. 시트를 누르면 그 시트의 안내로 간다.
-// 단계의 이름, 설명, 삽화, 시트의 글자(tag: "A · B · C")는 자료(data/report/guide.json의 order.figure)에 있다
+// 단계의 이름, 설명, 시트의 글자(tag: "A · B · C")는 자료(data/report/guide.json의 order.figure)에 있다
 function order(one, sheets, result) {
   const byId = new Map(sheets.map((sheet) => [sheet.id, sheet]));
   const link = (href, mark, name, code) => h("li", {}, h("a", { class: "rep-sheet", href }, [mark, h("span", { class: "rep-sheet-name" }, [h("strong", { text: name }), h("small", { lang: "en", text: code })])]));
@@ -51,8 +50,8 @@ function order(one, sheets, result) {
     const back = ids.length > 0 && ids.every((id) => seen.has(id));
     ids.forEach((id) => seen.add(id));
     return h("li", { "data-back": back ? "" : null }, [
-      art(row.art, { className: "rep-step-art" }),
-      h("div", { class: "rep-step-body" }, [h("h3", {}, [h("span", { class: "rep-step-no", text: at + 1 }), h("span", { text: row.title })]), h("p", { text: row.text })]),
+      h("span", { class: "rep-step-no", text: at + 1 }),
+      h("div", { class: "rep-step-body" }, [h("h3", { text: row.title }), h("p", { text: row.text })]),
       h("ul", { class: "rep-step-sheets" }, ids.map((id) => link(hrefOf(id), letter(id), byId.get(id).title, byId.get(id).sheet))),
     ]);
   };
@@ -62,8 +61,8 @@ function order(one, sheets, result) {
     h("ol", { class: "rep-steps" }, [
       ...one.figure.steps.map(step),
       h("li", { "data-auto": "" }, [
-        art("spot-certificate", { className: "rep-step-art" }),
-        h("div", { class: "rep-step-body" }, [h("h3", {}, h("span", { text: "자동으로 만들어지는 시트" })), h("p", { text: "입력을 마치면 요약본과 탄소가격 계산용 자료가 만들어집니다." })]),
+        h("span", { class: "rep-step-no", "aria-hidden": "true", text: "자동" }),
+        h("div", { class: "rep-step-body" }, [h("h3", { text: "자동으로 만들어지는 시트" }), h("p", { text: "입력을 마치면 요약본과 탄소가격 계산용 자료가 만들어집니다." })]),
         h("ul", { class: "rep-step-sheets" }, link(hrefOf("result"), h("span", { class: "rep-letter" }, icon("file", 16)), result.title, "Summary_1~4, CP_Interface")),
       ]),
     ]),

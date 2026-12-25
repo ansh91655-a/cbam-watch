@@ -2,7 +2,6 @@
 import { figureNode } from "../../figure/figure.js";
 import { current, kindOf, lanes, shortName } from "../../procedure/model.js";
 import { citeFold, cites, whoChips } from "../../procedure/parts.js";
-import { art } from "../../ui/art.js";
 import { h } from "../../ui/dom.js";
 import { ruleName, stageMark } from "../rules/parts.js";
 
@@ -14,7 +13,7 @@ function laneFigure(book, kind) {
   const names = new Map(book.institutions.map((one) => [one.key, one.name]));
   const number = new Map(kind.steps.map((step, index) => [step.key, index + 1]));
   return h("div", { class: "lanes", "aria-hidden": "true", style: `--lanes:${plan.lanes.length}` }, [
-    ...plan.lanes.map((key, index) => h("div", { class: "lane-head", "data-who": key, style: `grid-column:${index + 1}` }, [art(`spot-${key}`, { className: "lane-art" }), h("span", { text: names.get(key) || key })])),
+    ...plan.lanes.map((key, index) => h("div", { class: "lane-head", "data-who": key, style: `grid-column:${index + 1}` }, h("span", { text: names.get(key) || key }))),
     ...plan.lanes.map((key, index) => h("div", { class: "lane-line", style: `grid-column:${index + 1};grid-row:2 / span ${plan.rows}` })),
     ...plan.cells.map((cell) => h("div", {
       class: "lane-cell", "data-wide": cell.wide ? "true" : null, "data-optional": cell.step.optional ? "true" : null,
@@ -28,7 +27,7 @@ function laneFigure(book, kind) {
 function stepFigure(kind) {
   if ((kind.lanes || []).length) return null;
   const steps = kind.steps.map((step) => ({ title: step.name, tag: step.optional ? "경우에 따라 생략" : step.part }));
-  return h("div", { class: "kind-fig", "aria-hidden": "true" }, figureNode({ kind: "flow", title: `${kind.name}의 단계`, numbered: true, steps }, `pr-fig-${kind.key}`));
+  return h("div", { class: "kind-fig", "aria-hidden": "true" }, figureNode({ kind: "flow", title: `${kind.name}의 단계`, steps }, `pr-fig-${kind.key}`));
 }
 
 // 이 절차가 적용되는 규제와 그 규제가 지금 서 있는 단계

@@ -67,4 +67,4 @@ details.an-src { display: block; }
   .an-nav[data-more]::after { content: ""; position: sticky; right: -18px; flex: none; align-self: stretch; width: 40px; margin-left: -40px; background: linear-gradient(to right, transparent, var(--surface) 75%); pointer-events: none; }
 }
 html[data-theme="midnight"] .an-stale { color: var(--accent); }
-@media print { .an-nav { display: none; } .an-item::details-content, .an-src::details-content { content-visibility: visible; } }
+@media print { .an-nav { display: none; } .rule-page, .rule-analysis, .an-sec, .an-items { display: block; } .an-sec > * + * { margin-top: 12px; } .an-item::details-content, .an-src::details-content { content-visibility: visible; } }

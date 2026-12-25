@@ -1,22 +1,19 @@
-"""설명 그림(tools/publish/figures, site/js/figure)과 삽화(site/assets/art): 관계와 값의 그림이 꼴을 갖췄는지, 화면이 그릴 줄 아는 종류와 같은지,
-다른 메뉴가 빌려 쓰는 해설서의 그림과 삽화가 실제로 있는지. 단순한 그림의 꼴은 tests/test_handbook.py, 해설서에 실린 그림의 사실은 tests/test_handbook_figures.py가 본다."""
+"""설명 그림(tools/publish/figures, site/js/figure): 관계와 값의 그림이 꼴을 갖췄는지, 화면이 그릴 줄 아는 종류와 같은지,
+다른 메뉴가 빌려 쓰는 해설서의 그림과 칸에 놓는 실제 사진이 있는지. 단순한 그림의 꼴은 tests/test_handbook.py, 해설서에 실린 그림의 사실은 tests/test_handbook_figures.py가 본다."""
 import copy
 import pathlib
 import re
 import unittest
 
-from tools.art.iso import build
-from tools.art.iso.scenes import SCENES
 from tools.common.jsonio import read_json
 from tools.publish import figures, handbook
 from tools.publish.figures import charts, check, maps
 
 SITE = pathlib.Path("site/js")
-ART = pathlib.Path("site/assets/art")
 
 SHAPES = {
     "graph": {"kind": "graph", "title": "제출할 인증서 수의 관계", "cols": 3, "frames": [{"id": "maker", "title": "생산자", "from": [0, 0], "to": [0, 1]}],
-              "nodes": [{"id": "plant", "at": [0, 0], "art": "spot-plant", "title": "사업장", "text": "배출량을 측정"}, {"id": "report", "at": [0, 1], "title": "보고서"},
+              "nodes": [{"id": "plant", "at": [0, 0], "title": "사업장", "text": "배출량을 측정"}, {"id": "report", "at": [0, 1], "title": "보고서"},
                         {"id": "form", "at": [2, 0], "span": [1, 2], "tone": "key", "title": "신고서", "href": "#calc"}],
               "wires": [{"from": "plant", "to": "report", "word": "작성"}, {"from": "maker", "to": "form", "text": "산정한 값을 전달", "out": "r", "in": "l", "inAt": 0.3, "dash": True}],
               "keys": [{"tone": "key", "text": "신고인이 내는 것"}]},
@@ -58,7 +55,6 @@ class ShapeTest(unittest.TestCase):
         self.assertIn("wires 1의 out과 in은 l, r, t, b 가운데 하나여야 함", changed("graph", wires=[{"from": "plant", "to": "form", "out": "up"}]))
         self.assertTrue(any(what.startswith("wires 1의 word이 너무 김") for what in changed("graph", wires=[{"from": "plant", "to": "form", "word": "선 위에 길게 적은 말"}])))
         self.assertTrue(any("tone은" in what for what in changed("graph", nodes=[{**nodes[0], "tone": "blue"}, *nodes[1:]])))
-        self.assertTrue(any(what.startswith("nodes 1의 삽화가 없음") for what in changed("graph", nodes=[{**nodes[0], "art": "spot-nothing"}, *nodes[1:]])))
 
     def test_the_parts_of_the_other_maps_fit_together(self):
         self.assertIn("branches은 2~5개여야 함", changed("tree", branches=SHAPES["tree"]["branches"][:1]))
@@ -78,11 +74,18 @@ class ShapeTest(unittest.TestCase):
         self.assertIn("path에 data/factor.json의 경로 이름을 적음", changed("stairs", path="2026"))
         self.assertIn("origin에 data/spread.json의 원산지를 적음", changed("spread", origin="대한민국"))
 
+    def test_names_the_screen_does_not_draw_are_reported(self):
+        # 예전의 삽화(art)와 화살표의 말(links)처럼 이제 그리지 않는 것을 적으면 말없이 사라진다
+        steps = [{"title": "통지"}, {"title": "등록"}]
+        self.assertEqual(figures.problems({"kind": "flow", "title": "흐름", "steps": steps}), [])
+        self.assertEqual(figures.problems({"kind": "flow", "title": "흐름", "steps": [{**steps[0], "art": "spot-x"}, steps[1]], "links": ["보낸다"]}), ["쓰지 않는 이름이 있음: art, links"])
+        self.assertEqual(set(figures.PARTS), set(figures.KINDS))
+
     def test_words_and_links_are_collected_from_every_depth(self):
         words = figures.texts(SHAPES["graph"])
         self.assertIn("산정한 값을 전달", words)
         self.assertIn("신고인이 내는 것", words)
-        self.assertFalse({"plant", "spot-plant", "key", "#calc", "r"} & set(words))   # 이름표, 삽화, 뜻, 주소는 글이 아니다
+        self.assertFalse({"plant", "key", "#calc", "r"} & set(words))   # 이름표, 뜻, 주소는 글이 아니다
         self.assertEqual(figures.hrefs(SHAPES["graph"]), ["#calc"])
         self.assertEqual(figures.hrefs(SHAPES["tree"]), ["#laws"])
 
@@ -95,7 +98,6 @@ class SiteTest(unittest.TestCase):
         cls.scripts = {str(path.relative_to(SITE)): path.read_text(encoding="utf-8") for path in sorted(SITE.rglob("*.js"))}
         cls.book = read_json(handbook.SOURCE, None)
         cls.sections = {f"{chapter['id']}.{one['id']}": one for chapter in cls.book["chapters"] for one in chapter["sections"]}
-        cls.pictures = {path.stem for path in ART.glob("*.svg")}
 
     def test_the_site_draws_the_kinds_the_check_knows(self):
         listed = re.search(r"const DRAW = \{([^}]+)\}", self.scripts["figure/figure.js"]).group(1)
@@ -115,44 +117,27 @@ class SiteTest(unittest.TestCase):
         for ref, names in borrowed.items():
             self.assertTrue((self.sections.get(ref) or {}).get("figure"), f"{ref}: {names}")
 
-    def test_every_picture_named_in_the_scripts_is_drawn(self):
-        named = {}
-        for name, text in self.scripts.items():
-            for picture in re.findall(r'["\'](spot-[a-z-]+)["\']', text) + re.findall(r'\bart: "([a-z-]+)" ?[,}]', text):
-                named.setdefault(picture, name)
-        self.assertGreaterEqual(len(named), 5)   # 메뉴와 단계의 삽화는 2026-12-25에 화면에서 뺐다
-        self.assertEqual({picture: name for picture, name in named.items() if picture not in self.pictures}, {})
+    def test_every_chapter_sector_and_document_has_its_photo(self):
+        # 화면 머리 띠와 해설서의 칸은 이름으로 사진을 부른다(photo/where.js). 장이나 부문을 더하고 사진을 정하지 않으면 그 자리가 비므로 여기에서 잡는다
+        names = check.photo_names()
+        wanted = {f"hb-{chapter['id']}" for chapter in self.book["chapters"]} | {f"sector-{sector['key']}" for sector in read_json("sources/sectors.json", {})["sectors"]}
+        self.assertEqual(wanted - names, set())
+        self.assertIn("laws", names)   # 한 부문만 다루지 않는 문서(photo/laws.js)
+        for sector in re.findall(r'"guide-5[a-f]": "([a-z]+)"', self.scripts["photo/laws.js"]):
+            self.assertIn(f"sector-{sector}", names)
 
-    def test_every_chapter_sector_and_institution_has_its_picture(self):
-        wanted = {f"hb-{chapter['id']}" for chapter in self.book["chapters"]}
-        wanted |= {f"sector-{sector['key']}" for sector in read_json("sources/sectors.json", {})["sectors"]}
-        institutions = read_json("data/procedures.json", {})["institutions"]
-        wanted |= {f"spot-{one['key']}" for one in institutions}
-        wanted |= {row["art"] for row in self.book["numbers"]}
-        self.assertEqual(wanted - self.pictures, set())
-        self.assertEqual(len(institutions), 9)
+    def test_the_sectors_in_figures_carry_real_photos(self):
+        # 여섯 부문은 실제 사진으로 보인다. 다른 칸에는 사진을 두지 않는다
+        for ref in ("overview.sectors", "uk.goods"):
+            items = self.sections[ref]["figure"]["items"]
+            self.assertTrue(all(one["photo"].startswith("sector-") for one in items), ref)
+        others = [(ref, one["photo"]) for ref, section in self.sections.items() if ref not in ("overview.sectors", "uk.goods")
+                  for one in (section.get("figure") or {}).get("items", []) if isinstance(one, dict) and one.get("photo")]
+        self.assertEqual(others, [])
 
-    def test_the_pictures_carry_shapes_only(self):
-        # 색은 css/art.css가 정한다(화면의 색 변형마다 다르다). 파일에는 색도, 글자도, 바깥 주소도 두지 않는다
-        for path in ART.glob("*.svg"):
-            text = path.read_text(encoding="utf-8")
-            self.assertTrue(text.startswith("<svg "), path.name)
-            self.assertNotRegex(text, r"<(?:text|image|script|style|foreignObject)\b|#[0-9a-fA-F]{3,8}\b|\burl\(|href=", path.name)
-            self.assertLess(len(text), 60000, path.name)
-
-    def test_the_pictures_are_what_the_program_draws(self):
-        # 파일을 손으로 고치거나 프로그램만 고치고 다시 그리지 않으면 여기에서 잡힌다: python3 -m tools.art.iso.build site/assets/art
-        self.assertEqual(set(SCENES), self.pictures)
-        for name in SCENES:
-            self.assertTrue((ART / f"{name}.svg").read_text(encoding="utf-8") == build.text(name), name)
-
-    def test_the_colors_of_every_shape_are_set(self):
-        styled = set(re.findall(r"\.([a-z][a-z0-9]*)", re.sub(r"\{[^}]*\}", "{}", pathlib.Path("site/css/art.css").read_text(encoding="utf-8"))))
-        used = {name for path in ART.glob("*.svg") for group in re.findall(r'class="([^"]+)"', path.read_text(encoding="utf-8")) for name in group.split()}
-        self.assertEqual(used - styled - {"n"}, set())   # n(남색)은 함께 적힌 선의 클래스(hand, rim 등)가 색을 정한다
-
-    def test_the_names_of_pictures_are_checked_against_the_folder(self):
-        self.assertEqual(set(check.art_names()), self.pictures)
+    def test_a_photo_that_is_not_there_is_reported(self):
+        items = [{"photo": "sector-nothing", "title": "철강"}, {"title": "비료"}]
+        self.assertIn("items 1의 사진이 없음: 'sector-nothing'(site/js/photo/where.js)", figures.problems({"kind": "tiles", "title": "부문", "items": items}))
 
 
 if __name__ == "__main__":

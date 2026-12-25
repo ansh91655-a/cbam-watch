@@ -111,7 +111,10 @@ a.who-chip:hover { color: var(--link); text-decoration: underline; }
 .ps-fold > summary { width: fit-content; color: var(--link); font-weight: 600; cursor: pointer; }
 .ps-fold[open] > summary { margin-bottom: 16px; }
 /* 인쇄할 때는 접어 둔 단계의 글과 근거도 모두 찍는다 */
-@media print { :is(.ps-fold, .ps-more, .cite-fold)::details-content { content-visibility: visible; } }
+@media print {
+  :is(.ps-fold, .ps-more, .cite-fold)::details-content { content-visibility: visible; }
+  .lane-head, .lane-n { print-color-adjust: exact; -webkit-print-color-adjust: exact; }   /* 남색 칸의 흰 글자 */
+}
 
 /* 입법 절차 화면 */
 .proc-sec { scroll-margin-top: 92px; }
@@ -141,13 +144,12 @@ a.who-chip:hover { color: var(--link); text-decoration: underline; }
 @media (min-width: 720px) { .kind-note { grid-template-columns: 180px minmax(0, 1fr); } }
 
 /* 기관별 줄 그림: 기관마다 세로줄 하나, 단계는 그 일을 하는 기관의 줄에 놓인다 */
-.lanes { display: grid; grid-template-columns: repeat(var(--lanes, 3), minmax(0, 1fr)); gap: 8px 10px; padding: 14px; border-radius: var(--radius); background: var(--surface-2); }
-.lane-head { grid-row: 1; display: grid; justify-items: center; align-content: end; padding: 4px 6px 6px; border-bottom: 2px solid var(--who, var(--ink-3)); font-size: 0.8rem; font-weight: 700; text-align: center; color: var(--ink); overflow-wrap: anywhere; }
-.lane-art { width: 60px; height: 57px; }
+.lanes { display: grid; grid-template-columns: repeat(var(--lanes, 3), minmax(0, 1fr)); gap: 8px 10px; }
+.lane-head { grid-row: 1; display: grid; place-content: center; padding: 9px 6px; background: var(--table-head); color: var(--table-head-ink); font-size: 0.84rem; font-weight: 700; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
 .lane-line { justify-self: center; width: 2px; background: color-mix(in srgb, var(--brand-bright) 22%, var(--line)); }
 .lane-cell { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 6px; align-self: stretch; padding: 7px 9px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 0.78rem; font-weight: 600; line-height: 1.35; color: var(--ink); overflow-wrap: anywhere; }
 .lane-cell[data-wide="true"] { justify-content: center; background: color-mix(in srgb, var(--brand-bright) 7%, var(--surface)); }
 .lane-cell[data-optional="true"] { border-style: dashed; color: var(--ink-2); font-weight: 500; }
 .lane-n { flex: none; min-width: 18px; height: 18px; padding: 0 4px; border-radius: var(--radius); background: var(--brand); color: var(--on-brand); font-size: 0.7rem; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
-@media (max-width: 480px) { .lanes { gap: 6px; padding: 10px 8px; } .lane-cell { padding: 6px; font-size: 0.72rem; } .lane-head { font-size: 0.72rem; } .lane-art { width: 56px; height: 53px; } .lane-cell:not([data-wide]) { flex-direction: column; gap: 3px; } }
+@media (max-width: 480px) { .lanes { gap: 6px; } .lane-cell { padding: 6px; font-size: 0.72rem; } .lane-head { font-size: 0.72rem; } .lane-cell:not([data-wide]) { flex-direction: column; gap: 3px; } }
 @media (max-width: 699px) { .kind-fig { display: none; } }

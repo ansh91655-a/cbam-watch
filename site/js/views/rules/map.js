@@ -1,7 +1,6 @@
 // 규제 화면의 구성도: 기본법에서 갈래로 나뉘고, 갈래마다 규제가 칸으로 달린다. 칸에는 짧은 이름, 문서 번호, 현재 단계와 그 날짜를 적는다.
 // 무엇을 어디에 놓는지는 data/rulemap.json이 정하고, 선은 CSS가 그린다(css/rule-map.css).
 import { stageOf, toneOf } from "../../rules/stages.js";
-import { art } from "../../ui/art.js";
 import { h, unsplit } from "../../ui/dom.js";
 import { day, keepWhole } from "../../ui/format.js";
 
@@ -67,7 +66,6 @@ export function mapBlock(rules, map) {
     h("div", { class: "sec-head" }, [h("h2", { id: "h-map", text: "규제 구성도" }), h("span", { class: "count", text: `${rules.length}건` })]),
     h("div", { class: "rmap" }, [
       h("div", { class: "rmap-root" }, [
-        art("spot-law", { className: "rmap-art" }),
         h("div", { class: "rmap-root-text" }, [
           h("a", { class: "rmap-root-name", href: `#rules-${map.root.id}`, text: keepWhole(map.root.name) }),
           h("p", { class: "rmap-root-now" }, [h("b", { text: base.stage }), base.dates ? h("span", { text: `${day(base.dates.published)} 관보 게재` }) : null, base.nextDate ? h("span", { text: `${day(base.nextDate) || base.nextDate} 다음 일정` }) : null]),

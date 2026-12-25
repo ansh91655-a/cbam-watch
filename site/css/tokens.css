@@ -40,7 +40,6 @@
 
   /* 어두운 면: 머리글, 첫 화면의 큰 머리, 화면 머리 띠, 바닥글 */
   --deep-1: #0c1626;
-  --deep-2: #14253e;
   --on-deep: #ffffff;
   --on-deep-2: #ccd5e1;
   --on-deep-3: #9eacbf;
@@ -71,12 +70,7 @@
   --map-land: rgba(170, 186, 208, 0.34);
   --map-eu: #b9c8dc;
   --map-kr: #d2a640;
-  --map-arc-from: #d2a640;
-  --map-lane-mid: #dcc48d;
-  --map-arc-to: #d5deea;
   --map-glow: rgba(90, 125, 170, 0.35);
-  --map-light: #f3ead2;
-  --map-port: #ffffff;
 
   /* 주제마다의 색. 아이콘과 그 바탕, 작은 표시에 쓴다. 글자에는 글자색을 섞어서만 쓴다(소식 줄의 주제 이름). */
   --t-law: #2d5b93;

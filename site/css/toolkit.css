@@ -60,4 +60,5 @@
   .tool-past li { grid-template-columns: minmax(0, 1fr) auto; }
   .tool-past .tool-name { grid-column: 1 / -1; grid-row: 2; }
 }
-
+/* 종이에서는 상담 전화를 흰 바탕에 검은 글자로 찍는다 */
+@media print { .contact-photo { display: none !important; } .contact-main { min-height: 0; background: none; } .contact-main * { color: #000 !important; } }

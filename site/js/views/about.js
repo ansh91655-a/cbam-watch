@@ -52,7 +52,7 @@ export async function render(main) {
   const features = (await data.site()).features || {};
   const sections = features.subscribe ? [...SECTIONS.slice(0, 2), SUBSCRIBE, ...SECTIONS.slice(2)] : SECTIONS;
   fill(main,
-    band("이용 안내", "사이트 구성과 이용 시 유의 사항입니다.", groupTabs("about"), "about"),
+    band("이용 안내", "사이트 구성과 이용 시 유의 사항입니다.", groupTabs("about")),
     screens(),
     h("div", { class: "guide" }, sections.map(section)),
   );

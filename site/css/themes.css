@@ -18,11 +18,7 @@ html[data-theme="white"] {
   --map-land: rgba(45, 91, 147, 0.24);
   --map-eu: #2d5b93;
   --map-kr: #b4861f;
-  --map-arc-from: #b4861f;
-  --map-lane-mid: #7d90ab;
-  --map-arc-to: #2d5b93;
   --map-glow: rgba(45, 91, 147, 0.16);
-  --map-light: #1f3f6b;
   --on-deep-link: var(--link);
 }
 html[data-theme="white"] .site-nav > a[aria-current="page"]::after { background: var(--brand-bright); }
@@ -81,7 +77,9 @@ html[data-theme="midnight"] {
   --chart-line-2: #cc7743;
   --chart-line-3: #35ab8c;
 }
+html[data-theme="midnight"] .fig { --fig-bg: #182231; }   /* 그림의 선 위에 글을 얹을 때 선을 가리는 바탕: 판(--pane)이 바닥에 겹친 색과 같다 */
 }
+html[data-theme="midnight"] .fig-limit-bar [data-zone="above"] { background: var(--brand); }   /* 기준의 위쪽: 짙은 바탕에서는 남색 띠가 아래쪽과 비슷해져 밝은 쪽을 쓴다 */
 html[data-theme="midnight"] .quote { background: var(--surface-2); }
 /* 표와 수치 칸의 바탕(--pane-2)은 다른 칸보다 밝아, 줄 사이의 선과 그래프의 눈금도 한 단계 밝게 한다 */
 html[data-theme="midnight"] :is(.table-wrap, .stats, .chart-card, .sheet-default, .sector-facts, .fig-compare, .fig-matrix) { --line-2: #3a4a62; --chart-grid: #3a4a62; }
@@ -89,7 +87,6 @@ html[data-theme="midnight"] :is(.table-wrap, .stats, .chart-card, .sheet-default
 html[data-theme="midnight"] .btn-primary { color: var(--on-brand); }
 /* 고른 칸과 차례의 번호는 바탕에 묻히지 않게 한 단계 밝힌다 */
 html[data-theme="midnight"] :is(.seg button[aria-pressed="true"], .sector-pages a[aria-current="page"]) { background: #2f4361; }
-html[data-theme="midnight"] :is(.fig-no, .rep-step-no) { background: var(--brand); color: var(--on-brand); }
 
 /* ── 투명한 면을 줄여 달라고 한 기기(운영체제의 '투명도 줄이기')에서는 유리 면을 불투명한 면으로 바꾸고 빛의 바탕을 걷는다 ── */
 @media (prefers-reduced-transparency: reduce) {
