@@ -76,6 +76,7 @@ def documents():
     state = read_json("originals/state.json", {"docs": {}})
     rows, diffs = [], []
     korean = translated()
+    named = read_json("sources/doc-names.json", {"names": {}})["names"]   # 번역해 싣지 않은 문서의 국문 이름
     for doc in state["docs"].values():
         versions = doc.get("versions", [])
         latest = versions[-1] if versions else {}
@@ -92,8 +93,8 @@ def documents():
             "earlier": [{"date": version["date"], "download": _download(version, doc)} for version in versions[:-1] if version.get("file")],
             "diff": ("data/diffs/" + diff_path.split("originals/diffs/", 1)[1]) if diff_path else "",
             "linked": doc.get("linked", True), "firstSeen": doc.get("firstSeen", ""),
-            # 번역해 규정 원문에 실은 문서: 국문 이름과 그 화면의 문서 id
-            **({"ko": korean[doc["id"]]["name"], "law": korean[doc["id"]]["id"]} if doc["id"] in korean else {}),
+            # 번역해 규정 원문에 실은 문서: 국문 이름과 그 화면의 문서 id. 그 밖의 문서는 국문 이름만
+            **({"ko": korean[doc["id"]]["name"], "law": korean[doc["id"]]["id"]} if doc["id"] in korean else {"ko": named[doc["id"]]} if doc["id"] in named else {}),
         })
     # 자동으로 받지 못한 문서 링크의 수(화면별). 사이트가 원문 대장에 한 줄로 알린다.
     unreachable = {}

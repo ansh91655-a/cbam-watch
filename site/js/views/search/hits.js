@@ -98,10 +98,11 @@ function codeHit(hit, { needles }) {
 
 function fileHit(hit, { needles, actNames }) {
   const doc = hit.row.ref;
+  const korean = doc.ko || actNames[hit.row.act] || "";
   return inside(`#docs-${encodeURIComponent(doc.title)}`, [
     facts([doc.format, doc.pages ? `${count(doc.pages)}쪽` : "", doc.date ? `${doc.date} 기준` : ""]),
-    name(marked(doc.title, needles), { lang: "en" }),
-    text(actNames[hit.row.act] || "", needles),
+    name(marked(korean || doc.title, needles), { lang: korean ? null : "en" }),
+    text(korean ? doc.title : "", needles, { lang: "en" }),
   ]);
 }
 

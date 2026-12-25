@@ -57,6 +57,7 @@
 /* 규정 원문으로 가는 링크의 줄(ui/lawrefs.js): 소식, 의무 일정, 용어집에서 그 조문으로 간다 */
 .ref-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; font-size: var(--fs-s); }
 .ref-links .ref-name { display: inline-flex; align-items: center; gap: 5px; color: var(--ink-3); font-weight: 600; }
+.ref-links .ref-name > span { align-self: baseline; } /* 이름의 밑줄 높이는 아이콘이 아니라 글자에 맞춘다 */
 .ref-links a { font-weight: 550; }
 /* 법령 링크(ui/lawrefs.js)가 여러 줄이면 첫 링크에 맞춰 선다. 좁은 화면에서는 한 줄에 다 들어가지 않을 때 이름 아래로 내려간다 */
 .ref-links:has(> .ref-list) { flex-wrap: nowrap; align-items: flex-start; }

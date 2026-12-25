@@ -11,7 +11,7 @@ import { docTable } from "./docs/row.js";
 export async function render(main, arg) {
   const asked = decode(arg).trim();
   const [documents, pageOf, unreachable] = await Promise.all([data.documents(), data.documentPages(), data.unreachableDocuments()]);
-  const head = band("문서 자료실", "EU 집행위원회가 게시한 CBAM 문서입니다. 화면에서 바로 보거나 내려받을 수 있고, 개정된 문서는 이전 판과의 변경 사항을 제공합니다. 국문 이름이 표시된 문서는 국문 번역도 볼 수 있습니다.", groupTabs("docs"), "docs");
+  const head = band("문서 자료실", "EU 집행위원회가 게시한 CBAM 문서입니다. 화면에서 바로 보거나 내려받을 수 있고, 개정된 문서는 이전 판과의 변경 사항을 제공합니다. ‘번역 보기’가 있는 문서는 국문 번역도 볼 수 있습니다.", groupTabs("docs"), "docs");
   if (!documents.length) {
     fill(main, head, empty("문서 목록을 준비하고 있습니다."));
     return;
@@ -22,7 +22,7 @@ export async function render(main, arg) {
   const status = h("p", { class: "count", role: "status", text: `문서 ${documents.length}건` });
   const sections = pages.map((page) => {
     const source = sourceOf.get(page);
-    const mine = documents.filter((doc) => (doc.page || "") === page).sort((a, b) => String(a.title).localeCompare(String(b.title), "en", { numeric: true }));
+    const mine = documents.filter((doc) => (doc.page || "") === page).sort((a, b) => (a.ko || a.title).localeCompare(b.ko || b.title, "ko", { numeric: true }));
     return h("section", { class: "stack", "data-group": "true" }, [
       h("div", { class: "sec-head" }, [
         h("h2", { text: source ? source.name : "기타 문서" }),
@@ -56,7 +56,7 @@ export async function render(main, arg) {
   fill(main,
     head,
     h("div", { class: "filters" }, [
-      h("label", { class: "field field-grow", for: "doc-q" }, [h("span", { text: "문서 검색" }), h("input", { id: "doc-q", type: "search", value: asked, placeholder: "예: guidance, default values, 5d", oninput: (event) => filter(event.target.value) })]),
+      h("label", { class: "field field-grow", for: "doc-q" }, [h("span", { text: "문서 검색" }), h("input", { id: "doc-q", type: "search", value: asked, placeholder: "예: 가이던스, 기본값, 5d", oninput: (event) => filter(event.target.value) })]),
       status,
     ]),
     map,

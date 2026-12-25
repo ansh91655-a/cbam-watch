@@ -31,10 +31,13 @@ function filename(doc) {
   return stem === doc.title ? "" : doc.filename;
 }
 
+// 줄의 맨 앞에 굵게 보이는 이름: 국문 이름이 있으면 그것을, 없으면 문서에 붙은 영문 이름을 쓴다
+const nameOf = (doc) => doc.ko || doc.title;
+
 // 문서 이름의 링크. 사본이 있는 PDF는 화면에서 바로 본다. 그럴 수 없는 환경(휴대전화 등)에서는 같은 링크가 새 탭으로 열린다.
 function nameLink(doc) {
   const viewable = Boolean(doc.stored) && doc.format === "PDF";
-  const link = safeLink(doc.download, doc.title, viewable
+  const link = safeLink(doc.download, nameOf(doc), viewable
     ? { class: "doc-title", title: `${doc.title} 바로 보기` }
     : { class: "doc-title", target: null, download: doc.filename, title: `${doc.filename} 내려받기` });
   if (link && viewable) {
@@ -42,10 +45,10 @@ function nameLink(doc) {
       if (!canView() || event.metaKey || event.ctrlKey || event.shiftKey) return; // 새 탭으로 열려는 누름은 그대로 둔다
       event.preventDefault();
       const meta = [filename(doc), size(doc), doc.date ? `${doc.date} 기준` : ""].filter(Boolean).join(", ");
-      openViewer({ title: doc.title, meta, url: link.href, filename: doc.filename });
+      openViewer({ title: nameOf(doc), meta, url: link.href, filename: doc.filename });
     });
   }
-  return link || h("span", { class: "doc-title", text: doc.title });
+  return link || h("span", { class: "doc-title", text: nameOf(doc) });
 }
 
 // 판이 둘 이상인 문서의 딸린 줄: 몇 번째 판인지, 바뀐 곳, 이전 판
@@ -73,13 +76,14 @@ function versions(doc) {
 }
 
 function row(doc) {
-  const save = safeLink(doc.download, "", { class: "doc-save", target: null, download: doc.filename, title: `${doc.filename} 내려받기`, "aria-label": `${doc.title} 내려받기` });
+  const save = safeLink(doc.download, "", { class: "doc-save", target: null, download: doc.filename, title: `${doc.filename} 내려받기`, "aria-label": `${nameOf(doc)} 내려받기` });
   if (save) fill(save, icon("download", 18));
-  const about = [filename(doc), doc.stored ? "" : "EU 사이트로 연결"].filter(Boolean).join(", ");
+  // 국문과 영문 이름이 모두 있으면 파일 이름은 적지 않는다(내려받기 단추의 도움말과 미리 보기에는 남는다)
+  const about = [doc.ko ? "" : filename(doc), doc.stored ? "" : "EU 사이트로 연결"].filter(Boolean).join(", ");
   return h("tr", { "data-text": `${doc.title} ${doc.filename} ${doc.ko || ""}`.toLowerCase() }, [
     h("td", {}, [
       nameLink(doc),
-      doc.ko ? h("span", { class: "doc-ko", text: doc.ko }) : null,   // 번역해 실은 문서의 국문 이름
+      doc.ko ? h("span", { class: "doc-en", lang: "en", text: doc.title }) : null,   // 문서에 붙은 영문 이름
       about ? h("span", { class: "doc-file", text: about }) : null,
       ...versions(doc),
     ]),

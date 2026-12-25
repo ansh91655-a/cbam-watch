@@ -11,6 +11,9 @@ const jobs = JSON.parse(fs.readFileSync(todoPath, "utf8")).filter((job) => job.k
 const CHROME = process.env.CHROME_BIN || ["/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium-browser", "/usr/bin/chromium"].find((path) => fs.existsSync(path));
 const VIEW = { width: 390, height: 1200, deviceScaleFactor: 2 }; // 휴대전화 너비로 열어 제목이 그림에서 읽힐 만큼 크게 나오게 한다
 const CLIP = { width: 390, height: 244 };
+// 좁은 너비에 맞춰 줄을 바꾸지 않는 화면(소식지, legislation.gov.uk)은 오른쪽 글이 잘리므로, 글이 다 들어올 때까지 창을 넓혀 찍는다. 이보다 넓은 화면은 넓힌 데까지만 찍는다
+const WIDER = [560, 720, 900, 1040];
+const SLACK = 8;   // 이만큼까지 넘치는 것은 여백으로 보고 넘어간다
 // 이름표는 수집기와 같은 것을 쓴다(워크플로가 tools/common/net.py의 값을 CBAM_AGENT로 넘긴다).
 const AGENT = process.env.CBAM_AGENT || "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 cbam-watch/0.1 (+https://github.com/ansh91655-a/cbam-watch)";
 const ROBOT = /captcha|automated scraping|flagged as potentially automated|unusual traffic|enable javascript and cookies/i; // 본문에 이런 말이 있으면 막힌 화면이다
@@ -40,6 +43,19 @@ function prepare() {
   return { top: top + window.scrollY, text: heads[0].textContent.trim().replace(/\s+/g, " ").slice(0, 140), words };
 }
 
+// 화면의 글이 창보다 넓으면 창을 차례로 넓힌다. 돌려주는 값: 찍을 너비
+async function widen(page) {
+  const spill = () => page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth);
+  let width = VIEW.width;
+  for (const next of WIDER) {
+    if (await spill() <= SLACK) break;
+    width = next;
+    await page.setViewport({ ...VIEW, width });
+    await sleep(400);
+  }
+  return width;
+}
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function shoot(browser, job) {
@@ -50,11 +66,12 @@ async function shoot(browser, job) {
     const response = await page.goto(job.url, { waitUntil: "networkidle2", timeout: 45000 });
     const status = response ? response.status() : 0;
     await sleep(900);
+    const width = await widen(page);
     const found = await page.evaluate(prepare);
     if (status >= 400 || status === 202) return { name: job.name, ok: false, why: `응답 ${status}` };
     if (!found) return { name: job.name, ok: false, why: "제목을 찾지 못함" };
     if (REFUSED.test(found.text) || ROBOT.test(found.words)) return { name: job.name, ok: false, why: `막힌 화면: ${found.text.slice(0, 60)}` };
-    await page.screenshot({ path: `${outDir}/${job.name}.png`, clip: { x: 0, y: Math.max(0, found.top - 14), ...CLIP } });
+    await page.screenshot({ path: `${outDir}/${job.name}.png`, clip: { x: 0, y: Math.max(0, found.top - 14), width, height: Math.round((CLIP.height * width) / CLIP.width) } });
     return { name: job.name, ok: true, title: found.text };
   } catch (error) {
     return { name: job.name, ok: false, why: String(error).slice(0, 160) };

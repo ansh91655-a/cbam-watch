@@ -13,6 +13,7 @@ import { groupTabs } from "../ui/tabs.js";
 import { field, numberInput, row, seg } from "./calc/fields.js";
 import { notesPanel } from "./calc/notes.js";
 import { picker, SECTOR } from "./calc/picker.js";
+import { ukSamples } from "./calc/samples.js";
 import { basketPanel } from "./ukcalc/basket.js";
 import { europe } from "./ukcalc/europe.js";
 import { pack, recall, remember, restore } from "./ukcalc/memory.js";
@@ -70,7 +71,7 @@ export async function render(main, arg) {
     remember(state, basket);
     if (!state.good) {
       said.textContent = "";
-      fill(out, empty("품목을 선택하면 추정 결과가 표시됩니다."), structure, ratesPanel(book, ""), basket.length ? basketView(false) : null);
+      fill(out, ukSamples(book, state, choose) || empty("품목을 선택하면 추정 결과가 표시됩니다."), structure, ratesPanel(book, ""), basket.length ? basketView(false) : null);
       return;
     }
     const found = result(book, state);
@@ -109,17 +110,19 @@ export async function render(main, arg) {
     ];
   }
 
+  function choose(good) {
+    typed = "";
+    Object.assign(state, { good, intensity: "" });     // 품목이 바뀌면 그 품목에 딸린 값은 비운다. 물량, 시기, 탄소가격은 그대로 둔다
+    state.relief.covered = "";
+    history.replaceState(null, "", good ? `#ukcalc-${good.code}` : "#ukcalc");
+    draw(good ? "#ukcalc-tonnes" : "#ukcalc-q");
+  }
+
   // 넣는 칸을 다시 그린다. focus에 선택자를 주면 그 칸으로 초점을 옮긴다(다시 그리면서 초점이 사라지지 않게).
   function draw(focus) {
     fill(box,
       h("h2", { class: "calc-step", text: "품목과 조건" }),
-      picker(book.goods, state.good, (good) => {
-        typed = "";
-        Object.assign(state, { good, intensity: "" });     // 품목이 바뀌면 그 품목에 딸린 값은 비운다. 물량, 시기, 탄소가격은 그대로 둔다
-        state.relief.covered = "";
-        history.replaceState(null, "", good ? `#ukcalc-${good.code}` : "#ukcalc");
-        draw(good ? "#ukcalc-tonnes" : "#ukcalc-q");
-      }, typed, { id: "ukcalc-q", label: "품목(영국 품목 코드 8자리 또는 품목명)",
+      picker(book.goods, state.good, choose, typed, { id: "ukcalc-q", label: "품목(영국 품목 코드 8자리 또는 품목명)",
         more: (good) => (inEurope.has(good.code) ? { href: `#cn-${good.code}`, text: "EU CBAM의 품목 종합 정보 보기" } : null) }),
       ...(state.good ? conditions() : []));
     show();

@@ -21,6 +21,7 @@ import { paper, printBar } from "./calc/paper.js";
 import { picker } from "./calc/picker.js";
 import { priceFields, startPrice } from "./calc/price.js";
 import { result } from "./calc/result.js";
+import { samples } from "./calc/samples.js";
 import { termsPanel } from "./calc/terms.js";
 import { wonField } from "./calc/won.js";
 
@@ -95,7 +96,7 @@ export async function render(main, arg) {
     remember(state, basket);
     if (!state.good) {
       said.textContent = "";
-      fill(out, empty("품목을 선택하면 추정 결과가 표시됩니다."), structure, basket.length ? basketView(false) : null);
+      fill(out, samples(book, path(), state, prices, choose) || empty("품목을 선택하면 추정 결과가 표시됩니다."), structure, basket.length ? basketView(false) : null);
       return;
     }
     const found = result(book, path(), state, print);
@@ -148,19 +149,21 @@ export async function render(main, arg) {
     ];
   }
 
+  function choose(good) {
+    typed = "";
+    // 품목이 바뀌면 그 품목에 딸린 값(세부 품목, 생산경로, 넣은 배출량과 전구물질, 제품 1톤당 탄소가격)은 비운다. 물량, 연도, 가격은 그대로 둔다.
+    const blank = fresh();
+    Object.assign(state, { good, choice: 0, route: "", direct: "", indirect: "", pre: blank.pre, scope: blank.scope, precursors: [] });
+    Object.assign(state.carbon, { perTonne: "", covered: "", other: "" });
+    history.replaceState(null, "", good ? `#calc-${good.code}` : "#calc");
+    draw(good ? "#calc-tonnes" : "#calc-q");
+  }
+
   // 넣는 칸을 다시 그린다. focus에 선택자를 주면 그 칸으로 초점을 옮긴다(다시 그리면서 초점이 사라지지 않게).
   function draw(focus) {
     fill(box,
       h("h2", { class: "calc-step", text: "품목과 조건" }),
-      picker(book.goods, state.good, (good) => {
-        typed = "";
-        // 품목이 바뀌면 그 품목에 딸린 값(세부 품목, 생산경로, 넣은 배출량과 전구물질, 제품 1톤당 탄소가격)은 비운다. 물량, 연도, 가격은 그대로 둔다.
-        const blank = fresh();
-        Object.assign(state, { good, choice: 0, route: "", direct: "", indirect: "", pre: blank.pre, scope: blank.scope, precursors: [] });
-        Object.assign(state.carbon, { perTonne: "", covered: "", other: "" });
-        history.replaceState(null, "", good ? `#calc-${good.code}` : "#calc");
-        draw(good ? "#calc-tonnes" : "#calc-q");
-      }, typed),
+      picker(book.goods, state.good, choose, typed),
       ...(state.good ? conditions() : []));
     show();
     const target = focus ? box.querySelector(focus) : null;

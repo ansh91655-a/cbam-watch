@@ -93,3 +93,7 @@ html[data-theme="midnight"] .ct-picked .ct-home { color: var(--accent); }   /* �
   .ct-list .table-stack tr.calc-now td { background: none; box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) { .ct-track i { transition: none; } }
+
+/* 품목을 고르기 전의 예시 품목(아래의 값이 어느 품목의 것인지) */
+.ct-sample { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-top: 16px; border-top: 1px solid var(--line-2); font-size: var(--fs-s); color: var(--ink-2); }
+.ct-sample b { font-size: var(--fs-m); color: var(--ink); }

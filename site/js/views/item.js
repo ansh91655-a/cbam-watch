@@ -4,6 +4,7 @@ import * as data from "../data.js";
 import { HIGH_NAME, isHigh } from "../news/importance.js";
 import { kindLabel } from "../news/kind.js";
 import { photosFor } from "../news/photo.js";
+import { SIZE } from "../photo/size.js";
 import { quoteBody, quoteName, quoteNote } from "../news/quote.js";
 import { guideLink } from "../toolkit/entry.js";
 import { isAside } from "../toolkit/shelf.js";
@@ -50,7 +51,16 @@ function excerpt(item) {
   ]);
 }
 
-function facts(item, topic) {
+// 목록에서 보인 그림을 이 화면에서도 보인다: 원문 화면을 줄인 그림이나 내용에 맞춰 고른 자료 사진. 꾸밈이므로 읽어 주지 않는다
+function picture(item, photo) {
+  if (item.withdrawn || (!item.thumb && !photo)) return null;
+  const [width, height] = item.thumb ? [480, 300] : SIZE.card;
+  const image = h("img", { class: item.thumb ? "item-shot" : "item-photo", alt: "", decoding: "async", width, height, src: item.thumb || `assets/photos/${photo}-card.webp` });
+  image.addEventListener("error", () => image.remove());
+  return image;
+}
+
+function facts(item, topic, photo) {
   const rows = [
     ["원문 게시일", item.published ? day(item.published) : ""],
     ["수록일", item.listed ? day(item.listed) : ""],
@@ -60,6 +70,7 @@ function facts(item, topic) {
   ].filter(([, value]) => value);
   const tags = (item.topics || []).filter(Boolean).join(", ");
   return h("aside", { class: "panel item-facts", "aria-label": "소식 정보" }, [
+    picture(item, photo),
     h("dl", {}, [
       ...rows.flatMap(([name, value]) => [h("dt", { text: name }), h("dd", { text: value })]),
       h("dt", { text: "주제" }), h("dd", {}, h("a", { href: `#news-${topic}`, text: topicName(topic) })),
@@ -104,12 +115,13 @@ export async function render(main, id) {
   const topic = topicOf(item);
   const refs = (await data.refs()).items[item.id];  // 글에 또렷이 적힌 법령과 조문만 이어져 있다
   const related = items.filter((entry) => entry.id !== item.id && !entry.withdrawn && !isAside(entry) && topicOf(entry) === topic).slice(0, RELATED);
+  const photos = photosFor(items);
   fill(main,
     head(item, topic),
-    h("div", { class: "cols item-cols" }, [body(item, refs), facts(item, topic)]),
+    h("div", { class: "cols item-cols" }, [body(item, refs), facts(item, topic, photos.get(item.id))]),
     related.length ? h("section", { class: "stack", "aria-labelledby": "h-related" }, [
       h("div", { class: "sec-head" }, [h("h2", { id: "h-related", text: `${topicName(topic)}의 다른 소식` }), h("a", { href: `#news-${topic}`, text: "모두 보기" })]),
-      newsList(related, { topic: false, short: true, photos: photosFor(items) }),
+      newsList(related, { topic: false, short: true, photos }),
     ]) : null,
   );
   // 요약과 실무 영향의 글에 나온 용어에 풀이를 단다(영국 CBAM의 출처에서 온 소식에는 그 범위의 풀이를 단다)

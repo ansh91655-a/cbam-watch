@@ -10,7 +10,7 @@
 .doc-table td:nth-child(n+2) { font-size: var(--fs-s); white-space: nowrap; }
 .doc-title { display: block; width: fit-content; color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 a.doc-title:is(:hover, :focus-visible) { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
-.doc-ko { display: block; font-size: var(--fs-s); font-weight: 500; color: var(--ink-2); }
+.doc-en { display: block; font-size: var(--fs-s); font-weight: 400; color: var(--ink-2); overflow-wrap: anywhere; }
 .doc-file { display: block; font-size: 0.8rem; font-weight: 400; color: var(--ink-3); overflow-wrap: anywhere; }
 .doc-save { display: inline-grid; place-items: center; width: 34px; height: 34px; margin: -5px 0 -5px 4px; border-radius: var(--radius); color: var(--ink-3); }
 .doc-save:hover { background: var(--brand-soft); color: var(--link); }

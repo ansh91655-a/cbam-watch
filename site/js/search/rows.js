@@ -71,7 +71,7 @@ export function fileRows(documents, acts) {
   const known = (acts || []).filter((act) => act && act.url);
   return (documents || []).filter((doc) => doc && doc.title).map((doc) => {
     const act = doc.id ? known.find((one) => String(one.url).includes(String(doc.id))) : null;
-    return row("files", doc.id, [doc.title, doc.filename, act ? act.name : ""], "", doc, { act: act ? act.id : "" });
+    return row("files", doc.id, [doc.title, doc.filename, doc.ko || (act ? act.name : "")], "", doc, { act: act ? act.id : "" });
   });
 }
 
