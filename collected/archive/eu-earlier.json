@@ -1,7 +1,7 @@
 {
  "source": "eu-earlier",
  "note": "법령의 앞선 판. act는 법령의 번호, code는 그 판의 번호(처음 채택된 글은 법령의 번호 그대로, 통합본은 02023R0956-20251020 꼴), kind는 adopted(관보에 실린 처음 글)나 consolidated(통합본), date는 그 판의 기준일이다.",
- "savedAt": "2026-11-13T15:17:59+09:00",
+ "savedAt": "2026-12-25T22:37:20+09:00",
  "entries": [
   {
    "act": "32023R0956",
@@ -11,6 +11,24 @@
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0956",
    "lines": 1192,
    "textPath": "collected/archive/pages/eu-earlier/32023R0956.txt"
+  },
+  {
+   "act": "32024R3210",
+   "code": "32024R3210",
+   "kind": "adopted",
+   "date": "2024-12-30",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R3210",
+   "lines": 339,
+   "textPath": "collected/archive/pages/eu-earlier/32024R3210.txt"
+  },
+  {
+   "act": "32025R0486",
+   "code": "32025R0486",
+   "kind": "adopted",
+   "date": "2025-03-18",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R0486",
+   "lines": 372,
+   "textPath": "collected/archive/pages/eu-earlier/32025R0486.txt"
   }
  ]
 }

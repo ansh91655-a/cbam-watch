@@ -1,6 +1,6 @@
 {
  "source": "eu-pdfs",
- "fetchedAt": "2026-11-18T10:19:34+09:00",
+ "fetchedAt": "2026-12-25T22:37:36+09:00",
  "since": "2025-01-01",
  "report": {
   "targets": 18,
@@ -146,15 +146,15 @@
    "sha256": "2f7c95bfd566cd6bc6ea2f0244f7dd2d45c8c42f1d42786d7f15da2c768856be"
   },
   {
-   "celex": "32025R0486",
+   "celex": "02025R0486-20251225",
    "title": "승인된 CBAM 신고인 지위 이행규정",
-   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32025R0486",
-   "from": "http://publications.europa.eu/resource/celex/32025R0486",
-   "file": "collected/archive/pdfs/32025R0486.pdf",
-   "bytes": 642760,
-   "pages": 16,
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02025R0486-20251225",
+   "from": "http://publications.europa.eu/resource/celex/02025R0486-20251225",
+   "file": "collected/archive/pdfs/02025R0486-20251225.pdf",
+   "bytes": 278220,
+   "pages": 18,
    "parts": 1,
-   "sha256": "1352d640bf2c3718beb3a442732fa4d6dcadd4c845574246477da8bc95b31173"
+   "sha256": "50ebfca1d9c420ce986691fee616b6ed00d1371f1eb29157152d8a8fcb5ee597"
   },
   {
    "celex": "32025R2549",
@@ -168,15 +168,15 @@
    "sha256": "1d471c572dbd569553dd2f1ab0195ac6e8376037c45aa02dbe4a41bbaa8114ca"
   },
   {
-   "celex": "32024R3210",
+   "celex": "02024R3210-20260101",
    "title": "CBAM 등록부 이행규정",
-   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32024R3210",
-   "from": "http://publications.europa.eu/resource/celex/32024R3210",
-   "file": "collected/archive/pdfs/32024R3210.pdf",
-   "bytes": 737956,
-   "pages": 13,
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02024R3210-20260101",
+   "from": "http://publications.europa.eu/resource/celex/02024R3210-20260101",
+   "file": "collected/archive/pdfs/02024R3210-20260101.pdf",
+   "bytes": 280921,
+   "pages": 16,
    "parts": 1,
-   "sha256": "e6f7e6fbdaa6a92af753589a1e03d89569da09b201bf14d823f74c9e52b36034"
+   "sha256": "fb69d58f25196fe742d99d526e609228d6fc6bfbdc815184c37c88572412ad7b"
   },
   {
    "celex": "32025R2550",

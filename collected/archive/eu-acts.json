@@ -1,6 +1,6 @@
 {
  "source": "eu-acts",
- "fetchedAt": "2026-11-18T10:07:38+09:00",
+ "fetchedAt": "2026-12-25T22:37:28+09:00",
  "since": "2025-01-01",
  "report": {
   "targets": 17,
@@ -9,6 +9,7 @@
  "entries": [
   {
    "celex": "32025R2083",
+   "code": "32025R2083",
    "title": "CBAM 간소화·강화 개정 규정",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2083",
    "lines": 606,
@@ -17,6 +18,7 @@
   },
   {
    "celex": "32025R2547",
+   "code": "32025R2547",
    "title": "내재배출량 산정 방법 이행규정",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2547",
    "lines": 2801,
@@ -25,6 +27,7 @@
   },
   {
    "celex": "32025R2546",
+   "code": "32025R2546",
    "title": "내재배출량 검증 원칙 이행규정",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2546",
    "lines": 362,
@@ -33,6 +36,7 @@
   },
   {
    "celex": "32025R2551",
+   "code": "32025R2551",
    "title": "검증기관 인정 조건 위임규정",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2551",
    "lines": 912,
@@ -41,6 +45,7 @@
   },
   {
    "celex": "32025R2548",
+   "code": "32025R2548",
    "title": "CBAM 인증서 가격 산정·공개 이행규정",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2548",
    "lines": 99,
@@ -49,6 +54,7 @@
   },
   {
    "celex": "32025R2620",
+   "code": "32025R2620",
    "title": "무상할당 조정 이행규정",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2620",
    "lines": 204,
@@ -57,6 +63,7 @@
   },
   {
    "celex": "32025R2621",
+   "code": "32025R2621",
    "title": "기본값 이행규정",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2621",
    "lines": 466,
@@ -65,6 +72,7 @@
   },
   {
    "celex": "32026R1740",
+   "code": "32026R1740",
    "title": "기본값 이행규정의 정정 규정",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1740",
    "lines": 310,
@@ -73,6 +81,7 @@
   },
   {
    "celex": "32026R2498",
+   "code": "32026R2498",
    "title": "제3국 탄소가격 차감 이행규정",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2498",
    "lines": 1538,
@@ -81,14 +90,16 @@
   },
   {
    "celex": "32025R0486",
+   "code": "02025R0486-20251225",
    "title": "승인된 CBAM 신고인 지위 이행규정",
-   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R0486",
-   "lines": 368,
-   "fullLines": 368,
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02025R0486-20251225",
+   "lines": 429,
+   "fullLines": 429,
    "textPath": "collected/archive/pages/eu-acts/32025R0486.txt"
   },
   {
    "celex": "32025R2549",
+   "code": "32025R2549",
    "title": "승인된 CBAM 신고인 지위 이행규정의 개정·정정 규정",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2549",
    "lines": 124,
@@ -97,14 +108,16 @@
   },
   {
    "celex": "32024R3210",
+   "code": "02024R3210-20260101",
    "title": "CBAM 등록부 이행규정",
-   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R3210",
-   "lines": 335,
-   "fullLines": 335,
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R3210-20260101",
+   "lines": 426,
+   "fullLines": 426,
    "textPath": "collected/archive/pages/eu-acts/32024R3210.txt"
   },
   {
    "celex": "32025R2550",
+   "code": "32025R2550",
    "title": "CBAM 등록부 이행규정의 개정·정정 규정",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2550",
    "lines": 192,
@@ -113,6 +126,7 @@
   },
   {
    "celex": "32025R2619",
+   "code": "32025R2619",
    "title": "세관당국 정보 전달 이행규정",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2619",
    "lines": 148,
@@ -121,6 +135,7 @@
   },
   {
    "celex": "32025R2210",
+   "code": "32025R2210",
    "title": "대륙붕·배타적 경제수역 반입 제품 이행규정",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2210",
    "lines": 543,
@@ -129,6 +144,7 @@
   },
   {
    "celex": "32023R1773",
+   "code": "32023R1773",
    "title": "전환기간 보고 의무 이행규정",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1773",
    "lines": 1313,
@@ -137,6 +153,7 @@
   },
   {
    "celex": "32026D1862",
+   "code": "32026D1862",
    "title": "부문 간 보정계수 이행결정(2026~2030년)",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D1862",
    "lines": 52,
