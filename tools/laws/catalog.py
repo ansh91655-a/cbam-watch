@@ -51,7 +51,7 @@ def rule_ids(rules):
 # 관보에 실리기 전의 글에 붙이는 알림(화면의 문서 머리에 보인다)과 영문 이름의 끝. {date}는 문서의 날짜다.
 PENDING_STATES = {
     "adopted": ("EU 집행위원회가 {date}에 채택한 글입니다. 아직 유럽연합 관보에 실리지 않아 법령 번호가 없고, 유럽의회와 EU 이사회의 이의 제기 기간이 지나야 발효합니다.", "adopted by the Commission, not yet published in the Official Journal"),
-    "draft": ("의견수렴 중인 초안입니다({date} 공개). 채택되는 법령은 이 글과 다를 수 있습니다.", "draft for feedback"),
+    "draft": ("의견수렴을 위해 공개된 초안입니다({date} 공개). 채택되는 법령은 이 글과 다를 수 있습니다.", "draft for feedback"),
 }
 
 

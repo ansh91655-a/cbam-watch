@@ -1,6 +1,6 @@
 // 찾는 말이 품목 코드일 때: 그 코드가 CBAM 대상인지를 품목 코드 조회와 같은 셈(js/cn/match.js)으로 가려 둔다.
 // 화면 요소를 다루지 않으므로 node로 시험한다(tests/test_search.py).
-import { digits, verdict } from "../cn/match.js";
+import { digits, laterVerdict, verdict } from "../cn/match.js";
 import { spaced } from "../cn/names.js";
 
 // "7208", "7318 15 00", "CN 7208", "HS코드 7208.10", "7208.10-1000"(한국의 10자리 표기)처럼 숫자만 적은 말에서 코드를 읽는다. 코드로 볼 수 없으면 "".
@@ -31,7 +31,7 @@ export function codeVerdict(query, book) {
   if (!code || !book || !Array.isArray(book.current)) return null;
   const now = verdict(code, book.current);
   const open = !["in", "part"].includes(now.state);
-  const next = verdict(code, book.proposed || []);
+  const next = laterVerdict(code, book.proposed || []);
   const fresh = next.rows.filter((row) => !now.rows.some((mine) => mine.entry.shown === row.entry.shown && mine.entry.sector === row.entry.sector));
   const later = open && LIVE.includes(next.state) && fresh.length > 0;
   const known = LIVE.includes(now.state) || now.state === "excluded" || later;

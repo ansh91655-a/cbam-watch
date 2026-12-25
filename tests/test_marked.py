@@ -30,7 +30,19 @@ class StruckTest(unittest.TestCase):
         self.assertFalse(marked.continues([["7309 00 – Reservoirs"], ["Carbon dioxide"]], before))
         self.assertFalse(marked.continues([["roofing frameworks"], []], None))
 
-    def test_the_compromise_is_read_without_the_words_that_were_struck_out(self):
+    def test_struck_letters_and_their_lines_leave_the_page(self):
+        class Page:
+            chars = [char(10), char(20), char(30)]
+            rects = [bar(18, 27, 107), bar(8, 40, 111.8), bar(8, 40, 90, height=20)]   # 가운데 줄, 밑줄, 칸의 바탕
+
+            def filter(self, keep):
+                return [item for item in self.chars + self.rects if keep(item)]
+        kept, struck = marked.without_struck(Page())
+        self.assertEqual(struck, 1)
+        self.assertEqual([item["x0"] for item in kept if item["object_type"] == "char"], [10, 30])
+        self.assertEqual([item["top"] for item in kept if item["object_type"] == "rect"], [111.8, 90])
+
+    def test_the_compromise_is_fetched_with_this_reader(self):
         self.assertIn(("downstream-compromise", "marked", "ST-16912-2026-INIT", "2023/956"), fulltext.TARGETS)
 
 

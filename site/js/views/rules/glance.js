@@ -9,7 +9,7 @@ import { nextLine, stageMark } from "./parts.js";
 const WHO = { maker: "steel", importer: "declare", uk: "pound", verifier: "verify" };
 
 // 핵심 수치: 값은 크게, 무엇의 값인지와 조건은 그 아래에
-export function factList(facts) {
+function factList(facts) {
   return h("dl", { class: "facts", "data-n": facts.length }, facts.map((fact) => h("div", {}, [
     h("dt", { text: fact.label }),
     h("dd", {}, [h("b", { text: keepWhole(fact.value) }), fact.note ? h("span", { text: fact.note }) : null]),

@@ -46,7 +46,7 @@ function formulaNote(part, source) {
 // 정정되었는데 싣고 있는 글에는 반영되지 않은 부속서의 머리에 그 사실을 적는다. fixed는 { by: 정정 규정의 이름, href }다.
 function fixedNote(fixed) {
   if (!fixed) return null;
-  return h("p", { class: "law-fixed-note" }, [h("span", { text: `이 부속서는 ${fixed.by}으로 정정되었습니다. 아래는 정정 전의 내용입니다.` }), h("a", { href: fixed.href, text: "정정된 내용 보기" })]);
+  return h("p", { class: "law-fixed-note" }, [h("span", { text: `이 부속서는 ${fixed.by}으로 ${fixed.verb}되었습니다. 아래는 ${fixed.verb} 전의 내용입니다.` }), h("a", { href: fixed.href, text: `${fixed.verb}된 내용 보기` })]);
 }
 
 // 접어 두는 조각에는 머리가 없다. 펼친 안쪽에 조각을 통째로 인용하는 단추를 둔다(문단의 단추는 자판의 차례에 없다)

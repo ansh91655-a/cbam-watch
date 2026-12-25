@@ -4,11 +4,12 @@ import { h } from "../../ui/dom.js";
 import { day } from "../../ui/format.js";
 import { stepper } from "../../ui/stepper.js";
 import { documentNumber, lastDate, nextLine, ruleName, stageMark } from "./parts.js";
+import { toneOf } from "../../rules/stages.js";
 import { stepLine } from "./steps.js";
 
 function line(rule, book) {
   const last = lastDate(rule);
-  return h("article", { class: "rule-line", "data-tone": rule.tone || "progress" }, [
+  return h("article", { class: "rule-line", "data-tone": toneOf(rule) }, [
     h("div", { class: "rl-name" }, [
       stageMark(rule),
       h("h3", {}, h("a", { href: `#rules-${rule.id}` }, ruleName(rule))),

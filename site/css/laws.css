@@ -65,7 +65,7 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .law-list > summary svg { color: var(--brand); }
 .law-list[open] > summary { border-bottom: 1px solid var(--line-2); }
 .law-list ul { margin: 0; padding: 4px 20px 10px; list-style: none; }
-.law-item { display: grid; grid-template-columns: minmax(0, 1fr) 11.5rem minmax(13rem, auto); gap: 4px 24px; align-items: baseline; padding: 12px 0; }
+.law-item { display: grid; grid-template-columns: minmax(0, 1fr) 11.5rem 21rem; gap: 4px 24px; align-items: baseline; padding: 12px 0; }
 .law-item + .law-item { border-top: 1px solid var(--line-2); }
 .law-item-name { display: grid; gap: 1px; }
 .law-item-name a { font-weight: 650; color: var(--ink); text-decoration: none; }

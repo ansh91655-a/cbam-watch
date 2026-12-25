@@ -99,7 +99,7 @@
   /* 좁은 화면: 쟁점을 카드의 제목으로 두고 기관의 칸을 아래로 쌓는다 */
   .pos-table.table-stack tr { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .pos-table.table-stack tbody th { display: block; padding: 0 0 2px; border: 0; background: none; font-size: 1.04rem; }
-  .pos-table.table-stack td.blank { display: none; }
+  .pos-table.table-stack td.agreed { margin-inline: -10px; padding: 8px 10px; border-radius: 8px; }
 }
 
 /* 규제에 이어 주는 도구(인증서 비용 추정). 한 줄짜리 링크 칸이다. */

@@ -5,6 +5,7 @@
 
 내용이 바뀐 날은 게시 자료(data/)가 스스로 적어 둔 날 가운데 가장 늦은 날이다.
  - 소식: 목록을 고친 때(builtAt)와 소식마다의 게재일(listed), 고친 날(revised)
+ - 주간 요약을 쓴 때(writtenAt), 규정 원문의 번역을 고친 날(laws-ko/*.json의 updated)
  - 날을 asOf나 updated로 적는 자료: 규제, 의무 일정, 해설서, 준비 목록, 입법 절차, 가격, 품목 코드 따위(BOOKS)
 오늘보다 뒤의 날은 잘못 적힌 것으로 보고 쓰지 않는다.
 """
@@ -25,6 +26,9 @@ def days(folder="data"):
     for name in BOOKS:
         book = read_json(folder / name, {}) or {}
         found += [book.get("asOf"), book.get("updated")]
+    digests = read_json(folder / "digests.json", {}) or {}
+    found += [row.get("writtenAt") for row in digests.get("digests", [])]
+    found += [(read_json(path, {}) or {}).get("updated") for path in sorted((folder / "laws-ko").glob("*.json"))]
     return {str(value)[:10] for value in found if value}
 
 

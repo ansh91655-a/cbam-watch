@@ -3,6 +3,7 @@ import os
 import pathlib
 import tempfile
 import unittest
+from unittest import mock
 
 from tools.archive import acts, boards, earlier, ecnews, eurlex, gate, newsletter, store
 from tools.check import term_check
@@ -384,18 +385,30 @@ class ActsTest(unittest.TestCase):
         self.assertEqual(acts.trim(lines, keep=1), lines)
 
     def test_acts_whose_annexes_are_rules_keep_them_whole(self):
-        from unittest import mock
         lines = ["Article 1", "Subject matter", "ANNEX I"] + [f"rule {number}" for number in range(acts.ANNEX_LINES + 30)]
         saved = {}
         with mock.patch.object(acts, "ACTS", [("32025R2547", "산정 방법"), ("32025R2621", "기본값")]), \
                 mock.patch.object(acts.fulltext, "celex_parts", return_value=([("", "https://example.org/x", lines)], "")), \
                 mock.patch.object(acts, "save_text", side_effect=lambda name, kept: saved.update({name: kept}) or name), \
-                mock.patch.object(acts, "save_index") as index:
+                mock.patch.object(acts, "read_json", return_value={}), mock.patch.object(acts.consolidated, "related", return_value=[]), \
+                mock.patch.object(acts, "save_index") as index:   # 저장소의 기록과 받아 둔 글은 건드리지 않는다
             self.assertEqual(acts.crawl(), {"stored": 2, "failures": []})
         self.assertEqual(saved["eu-acts/32025R2547.txt"][4:], lines)                                    # 규칙의 글인 부속서는 모두 남긴다
         self.assertEqual(saved["eu-acts/32025R2621.txt"][-1], "[이 부속서의 나머지 30줄은 싣지 않음]")   # 값의 표인 부속서는 앞부분만 남긴다
         self.assertEqual([entry["lines"] for entry in index.call_args.args[1]], [len(lines), 3 + acts.ANNEX_LINES + 1])
         self.assertTrue(acts.WHOLE <= {celex for celex, _ in acts.ACTS})
+
+    def test_a_new_consolidated_text_replaces_the_line_and_a_failed_act_keeps_its_own(self):
+        stored = {"entries": [{"celex": "32025R2210", "code": "32025R2210", "url": "a"}, {"celex": "32025R2547", "code": "32025R2547", "url": "b", "textPath": __file__}, {"celex": "32025R2548", "code": "32025R2548", "url": "c"}]}
+        answer = lambda code: ([], "응답 503") if code == "32025R2210" else ([("", "https://example.org/x", ["Article 1"])], "")
+        with mock.patch.object(acts, "ACTS", [("32025R2210", "하나"), ("32025R2547", "둘"), ("32025R2548", "셋")]), mock.patch.object(acts, "read_json", return_value=stored), \
+                mock.patch.object(acts.consolidated, "related", return_value=[{"celex": "02025R2547-20270201"}]), mock.patch.object(acts.fulltext, "celex_parts", side_effect=answer), \
+                mock.patch.object(acts, "save_text", side_effect=lambda name, kept: name), mock.patch.object(acts.earlier, "keep") as keep, mock.patch.object(acts, "save_index") as index:
+            self.assertEqual(acts.crawl(), {"stored": 2, "failures": ["32025R2210: 응답 503"]})
+        self.assertEqual([(row["celex"], row["code"]) for row in index.call_args.args[1]],
+                         [("32025R2210", "32025R2210"), ("32025R2547", "02025R2547-20270201"), ("32025R2548", "32025R2548")])   # 법령마다 한 줄, 차례도 그대로
+        self.assertIs(index.call_args.kwargs["incomplete"], False)
+        self.assertEqual(keep.call_args.args[:2], ("32025R2547", "32025R2547"))   # 앞의 판은 남겨 둔다
 
     def test_every_act_is_listed_once(self):
         numbers = [celex for celex, _ in acts.ACTS]

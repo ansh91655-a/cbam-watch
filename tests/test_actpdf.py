@@ -85,6 +85,11 @@ class TargetsTest(unittest.TestCase):
         self.assertEqual(found[0], ("02023R0956-20270101", "CBAM 규정 통합본"))
         self.assertEqual(found[1:], list(actpdf.acts.ACTS))
 
+    def test_an_act_is_fetched_in_the_version_whose_text_is_stored(self):
+        stored = {"entries": [{"celex": "32025R0486", "code": "02025R0486-20251225"}, {"celex": "32025R2621", "code": "32025R2621"}]}
+        with mock.patch.object(actpdf, "read_json", return_value=stored), mock.patch.object(actpdf.acts, "ACTS", [("32025R0486", "신고인 지위"), ("32025R2621", "기본값"), ("32025R2548", "가격")]):
+            self.assertEqual(actpdf.targets()[1:], [("02025R0486-20251225", "신고인 지위"), ("32025R2621", "기본값"), ("32025R2548", "가격")])
+
     def test_without_a_record_the_first_version_is_used(self):
         with mock.patch.object(actpdf, "read_json", return_value={}):
             self.assertEqual(actpdf.targets()[0][0], versions.FIRST)
@@ -143,6 +148,17 @@ class CrawlTest(unittest.TestCase):
             answers["32025R0002"] = ([_pdf(201)], "")
             result, asked = self._run(folder, wanted, answers)
             self.assertEqual((result["stored"], result["fetched"], asked), (2, 1, ["32025R0002", "32025R0003"]))
+
+    def test_a_new_version_of_a_trimmed_act_waits_for_its_page_numbers(self):
+        answers = {"32099R0001": ([_pdf(101, 102, 103)], ""), "02099R0001-20990101": ([_pdf(201, 202, 203)], "")}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.dict(actpdf.KEEP, {"32099R0001": [(1, 1)]}):
+            self._run(folder, [("32099R0001", "표가 긴 법령")], answers)
+            result, asked = self._run(folder, [("02099R0001-20990101", "표가 긴 법령")], answers)
+            self.assertEqual(asked, [])                                  # 쪽을 적지 않은 판은 청하지 않는다
+            self.assertIn("KEEP", result["failures"][0])
+            self.assertEqual([path.name for path in (pathlib.Path(folder) / "pdfs").iterdir()], ["32099R0001.pdf"])   # 앞의 판은 남는다
+            entries = json.loads((pathlib.Path(folder) / "eu-pdfs.json").read_text(encoding="utf-8"))["entries"]
+            self.assertEqual([row["celex"] for row in entries], ["32099R0001"])
 
     def test_a_file_over_the_limit_is_not_stored(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(actpdf, "LIMIT", 10):

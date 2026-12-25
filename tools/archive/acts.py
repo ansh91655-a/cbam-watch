@@ -77,7 +77,7 @@ def _keep_before(celex, code, stored):
 
 
 def crawl():
-    entries, failures = [], []
+    entries, failures, carried = [], [], 0
     stored = {row.get("celex"): row for row in (read_json(ROOT / "eu-acts.json", {}) or {}).get("entries", [])}
     related = consolidated.related()
     for celex, what in ACTS:
@@ -91,11 +91,15 @@ def crawl():
             why = f"받은 글에 '{MUST}'이 없음(법령 본문이 아닐 수 있음)"
         if why:
             failures.append(f"{code}: {why}")
+            if celex in stored:   # 받지 못한 법령은 앞의 목록의 줄을 제자리에 그대로 둔다
+                entries.append(stored[celex])
+                carried += 1
             continue
         _keep_before(celex, code, stored)
         kept = lines if celex in WHOLE else trim(lines)
         address = f"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{code}"
         path = save_text(f"eu-acts/{celex}.txt", [f"[주소] {address}", f"[받은 곳] {parts[0][1]}", f"[무엇] {what}", ""] + kept)
         entries.append({"celex": celex, "code": code, "title": what, "url": address, "lines": len(kept), "fullLines": len(lines), "textPath": path})
-    save_index("eu-acts", entries, {"targets": len(ACTS), "failures": failures})
-    return {"stored": len(entries), "failures": failures}
+    # 판이 바뀌면 주소(url)도 달라지므로, 앞의 목록과 주소로 견주어 합치는 일(incomplete)은 맡기지 않는다. 맡기면 한 법령이 두 줄이 된다
+    save_index("eu-acts", entries, {"targets": len(ACTS), "failures": failures, **({"keptFromBefore": carried} if carried else {})}, incomplete=False)
+    return {"stored": len(entries) - carried, "failures": failures}

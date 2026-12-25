@@ -48,7 +48,8 @@ def problems(book, data_out):
         if sector.get("calc") and sector["calc"] not in calc_sectors:
             found.append((where, f"인증서 비용 추정의 자료에 없는 부문: {sector['calc']}"))
         found += [(where, f"규정 원문에 없는 문서: {doc}") for doc in sector.get("docs", []) if doc not in acts]
-        found += [(where, f"개정안의 품목 목록에 없는 부문: {name}") for name in sector.get("proposed", []) if name not in proposed_sectors]
+        if not cn.get("proposalEnacted"):   # 개정안이 법이 되면 개정안의 품목 목록이 빈다
+            found += [(where, f"개정안의 품목 목록에 없는 부문: {name}") for name in sector.get("proposed", []) if name not in proposed_sectors]
     found += [("부문별 모아 보기", f"규정 원문에 없는 문서(common): {doc}") for doc in book.get("common", []) if doc not in acts]
     return found
 

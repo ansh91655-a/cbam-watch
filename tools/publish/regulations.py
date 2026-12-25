@@ -209,9 +209,11 @@ def problems(body, term_index=None, kinds=("format", "evidence")):
 def related_items(rule, items):
     """이 규제와 이어진 소식의 id. 출처 코드가 같거나 제목·요약에 정해 둔 낱말이 든 소식을 새 것부터 고른다."""
     related = rule.get("related", {})
-    sources, words, fixed = set(related.get("sources", [])), related.get("words", []), related.get("items", [])
+    sources, words, fixed, skip = set(related.get("sources", [])), related.get("words", []), related.get("items", []), related.get("skip", [])
     picked = []
     for item in items:
+        if item.get("id") in skip:   # 출처는 같으나 다른 규제를 다룬 소식
+            continue
         text = f"{item.get('title', '')} {item.get('summary', '')}"
         if item.get("id") in fixed or item.get("sourceCode") in sources or any(word in text for word in words):
             picked.append(item)

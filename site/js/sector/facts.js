@@ -17,7 +17,7 @@ export function scopeText(goods) {
   const direct = (goods && goods.directOnly) || 0;
   const both = (goods && goods.both) || 0;
   if (!direct && !both) return "";
-  if (!both) return "직접배출만(부속서 II)";
+  if (!both) return "직접배출만(부속서\u00a0II)";
   if (!direct) return "직접배출과 간접배출";
   return `직접배출만 ${direct}개, 직접배출과 간접배출 ${both}개`;
 }

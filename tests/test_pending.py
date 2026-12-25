@@ -83,7 +83,7 @@ class Listed(unittest.TestCase):
         self.assertIn("관보에 실리지 않아", adopted["remark"])
         self.assertIn("Delegated Regulation", adopted["official"])
         self.assertIn("C(2026) 8367 final", adopted["official"])
-        self.assertIn("의견수렴 중인 초안", draft["remark"])
+        self.assertIn("의견수렴을 위해 공개된 초안", draft["remark"])
         self.assertIn("Implementing Regulation", draft["official"])
 
     def test_pending_acts_come_after_the_acts_in_force(self):

@@ -80,7 +80,7 @@ export function stepLine(rule, book) {
   const kind = rule.progress ? kindOf(book, rule.progress.kind) : null;
   if (!kind) return null;
   const where = current(kind, rule);
-  const tail = rule.progress.finished ? "모든 단계 완료" : `${rule.progress.total}단계 중 ${rule.progress.passed}단계 완료`;
+  const tail = rule.progress.finished ? "모든 단계 완료" : `세부 ${rule.progress.total}단계 중 ${rule.progress.passed}단계 완료`;
   return h("p", { class: "rule-fine" }, [
     h("span", {}, [h("b", { text: kind.name }), ` ${tail}`]),
     where.names.length ? h("span", { class: "rule-fine-now" }, [h("em", { text: where.label }), h("span", { text: where.names.join(", ") })]) : null,

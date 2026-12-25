@@ -48,10 +48,15 @@ const NAMES = { news: "소식", toolkit: "기업 활용 자료", report: "사업
 const SITE_NAME = "CBAM 규제동향";
 const fresh = { text: "데이터를 불러오는 중", state: "ok" };
 
+// 글을 날짜의 가운데에서 줄이 나뉘지 않는 조각들로.
+function unbroken(text) {
+  return text.split(/(\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?)/).filter(Boolean).map((piece) => (/^\d{4}-/.test(piece) ? h("span", { class: "nb", text: piece }) : piece));
+}
+
 // 화면마다 있는 '출처 확인'과 '내용 변경' 자리를 채운다.
 function stamp() {
   for (const node of document.querySelectorAll("[data-fresh], #freshness")) {
-    node.textContent = fresh.text;
+    node.replaceChildren(h("span", {}, unbroken(fresh.text)));
     node.dataset.state = fresh.state;
   }
 }

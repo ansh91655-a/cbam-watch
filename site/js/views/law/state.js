@@ -19,8 +19,8 @@ export function stateLine(state, acts) {
   ]);
 }
 
-// 이 조각(부속서)을 고친 정정 규정: { by: 이름, href }. 없으면 null.
+// 이 조각(부속서)을 고친 규정: { by: 이름, verb: 개정이나 정정, href }. 없으면 null.
 export function fixedBy(state, partId) {
-  const by = state && state.parts && state.parts[partId];
-  return by ? { by, href: state.acts && state.acts.length ? `#law-${state.acts[state.acts.length - 1]}.${partId}` : "#laws" } : null;
+  const change = state && state.parts && state.parts[partId];
+  return change ? { ...change, href: change.celex ? `#law-${change.celex}.${partId}` : "#laws" } : null;
 }

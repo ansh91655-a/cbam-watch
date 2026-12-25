@@ -271,7 +271,7 @@ class SiteModulesTest(unittest.TestCase):
     def test_sector_facts_are_worded_from_the_data(self):
         sector = self.seen["sector"]
         self.assertEqual(sector["gases"], ["이산화탄소, 과불화탄소", "이산화탄소, xx", ""])
-        self.assertEqual(sector["scope"], ["직접배출만 14개, 직접배출과 간접배출 1개", "직접배출만(부속서 II)", "직접배출과 간접배출", "", "직접배출만", "직접배출과 간접배출"])
+        self.assertEqual(sector["scope"], ["직접배출만 14개, 직접배출과 간접배출 1개", "직접배출만(부속서\u00a0II)", "직접배출과 간접배출", "", "직접배출만", "직접배출과 간접배출"])
         self.assertEqual(sector["markups"], ["2026년 10%, 2027년 20%, 2028년부터 30%", "2026년부터 1%", ""])   # 마지막 값은 그 뒤의 해에도 쓴다
         self.assertEqual(sector["next"], ["today", "soon", "late"])                                          # 오늘부터, 그 제도의 것만, 날짜 차례로
         self.assertTrue(sector["proposed"][0].startswith("철강 품목 22개와 복합 금속 제품 107개를 추가하는 하류제품 확대 개정안이 있습니다(잠정 합의)."))

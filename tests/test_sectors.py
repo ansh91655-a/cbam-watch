@@ -109,6 +109,10 @@ class ProblemsTest(unittest.TestCase):
     def test_a_good_book_has_no_problems(self):
         self.assertEqual(sectors.problems(BOOK, self.root), [])
 
+    def test_nothing_is_reported_once_the_proposal_is_law_and_its_list_is_empty(self):
+        (self.root / "cn.json").write_text(json.dumps({**CN, "proposalEnacted": True, "proposed": []}, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(sectors.problems(BOOK, self.root), [])   # 날마다의 수집이 이렇게 바꿔 놓아도 게시가 멈추지 않는다
+
     def test_names_that_point_nowhere_are_reported(self):
         broken = {"common": ["nothing"], "sectors": [
             {"key": "steel", "name": "철강", "cn": ["iron"], "calc": "metal", "docs": ["guide-9"], "words": ["철강"], "proposed": ["wires"]},

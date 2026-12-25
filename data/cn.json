@@ -2463,7 +2463,24 @@
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87042139"
+     ],
+     "shown": "8704 21 39",
+     "ex": false,
+     "text": ""
+    },
+    {
+     "codes": [
+      "87042199"
+     ],
+     "shown": "8704 21 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
@@ -2477,7 +2494,16 @@
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87042299"
+     ],
+     "shown": "8704 22 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
@@ -2491,7 +2517,16 @@
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87042399"
+     ],
+     "shown": "8704 23 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
@@ -2505,7 +2540,24 @@
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87043139"
+     ],
+     "shown": "8704 31 39",
+     "ex": false,
+     "text": ""
+    },
+    {
+     "codes": [
+      "87043199"
+     ],
+     "shown": "8704 31 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
@@ -2519,7 +2571,16 @@
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87043299"
+     ],
+     "shown": "8704 32 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
@@ -2533,7 +2594,24 @@
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87044139"
+     ],
+     "shown": "8704 41 39",
+     "ex": false,
+     "text": ""
+    },
+    {
+     "codes": [
+      "87044199"
+     ],
+     "shown": "8704 41 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
@@ -2547,7 +2625,16 @@
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87044299"
+     ],
+     "shown": "8704 42 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",
@@ -2561,7 +2648,16 @@
     "co2",
     "pfc"
    ],
-   "except": []
+   "except": [
+    {
+     "codes": [
+      "87044399"
+     ],
+     "shown": "8704 43 99",
+     "ex": false,
+     "text": ""
+    }
+   ]
   },
   {
    "sector": "combined",

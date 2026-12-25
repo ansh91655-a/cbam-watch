@@ -136,8 +136,28 @@ class MatchTest(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which("node"), "node가 없으면 화면의 셈은 시험하지 않는다")
+class LaterTest(unittest.TestCase):
+    """개정안의 목록으로 낸 판정(match.js의 laterVerdict)."""
+    ROWS = [{"codes": ["85013310"], "shown": "8501 33 10", "ex": False, "text": "", "except": []},
+            {"codes": ["85013390"], "shown": "8501 33 90", "ex": False, "text": "", "except": []},
+            {"codes": ["870421"], "shown": "ex 8704 21", "ex": True, "text": "", "except": [{"codes": ["87042139"], "shown": "8704 21 39", "ex": False, "text": ""}]}]
+
+    def test_a_code_the_proposal_splits_and_a_code_it_excludes(self):
+        queries = ["8501 33 00", "8501 34 00", "8501 33 20", "8704 21 39", "8704 21 31"]
+        script = ("import('./site/js/cn/match.js').then((m) => { const e = JSON.parse(process.argv[1]); const q = JSON.parse(process.argv[2]);"
+                  " console.log(JSON.stringify(q.map((text) => { const v = m.laterVerdict(text, e); return [v.state, v.split || []]; }))); });")
+        done = subprocess.run(["node", "-e", script, json.dumps(self.ROWS), json.dumps(queries)], capture_output=True, text=True, check=True)
+        got = dict(zip(queries, json.loads(done.stdout)))
+        self.assertEqual(got["8501 33 00"], ["mixed", ["8501 33 10", "8501 33 90"]])   # 지금의 코드를 더 나눈 코드로만 적혀 있다
+        self.assertEqual(got["8501 34 00"], ["out", []])
+        self.assertEqual(got["8501 33 20"], ["out", []])                               # 끝이 00이 아니면 나누기 전의 코드가 아니다
+        self.assertEqual(got["8704 21 39"], ["excluded", []])
+        self.assertEqual(got["8704 21 31"], ["part", []])
+
+
+@unittest.skipUnless(shutil.which("node"), "node가 없으면 화면의 셈은 시험하지 않는다")
 class StageTest(unittest.TestCase):
-    PATH = ["집행위 제안", "의회·이사회 입장", "3자 협상", "채택·공포", "시행"]
+    PATH = ["집행위 제안", "의회·이사회 입장", "3자 협상·합의", "채택·공포", "시행"]
 
     def test_the_screen_and_the_health_check_agree_on_when_a_proposal_is_adopted(self):
         from tools.run import cn_health
@@ -196,6 +216,7 @@ Annex IV is amended as follows:""".split("\n")
         self.assertEqual([(row["sector"], row["shown"], row["gases"]) for row in rows], [
             ("steel", "72", ["co2"]), ("steel", "7318", ["co2"]), ("steel", "7312 90 00", ["co2"]), ("aluminium", "7601", ["co2", "pfc"]), ("combined", "ex 8704 23", ["co2", "pfc"])])
         self.assertEqual([item["shown"] for item in rows[0]["except"]], ["7202 21 00, 7202 29"])
+        self.assertEqual([item["shown"] for item in rows[-1]["except"]], ["8704 23 99"])   # 이름 안에 적은 제외('excluding …')도 예외로 읽는다
         current = [{"sector": "steel", "codes": ["72"]}, {"sector": "steel", "codes": ["7318"]}, {"sector": "aluminium", "codes": ["7601"]}]
         self.assertEqual([row["shown"] for row in agreed.added(rows, current)], ["7312 90 00", "ex 8704 23"])
 
@@ -218,6 +239,7 @@ Annex IV is amended as follows:""".split("\n")
         self.assertNotIn("90183210", by_code)
         self.assertEqual(by_code["90271090"]["text"], "Other gas or smoke analysis apparatus, containing steel or aluminium")
         self.assertEqual(by_code["94017900"]["text"], "Seats, with metal frames, containing steel or aluminium")
+        self.assertEqual([item["shown"] for item in by_code["870421"]["except"]], ["8704 21 39", "8704 21 99"])
 
 
 class CnHealthTest(unittest.TestCase):

@@ -33,6 +33,13 @@ class ChangedTest(unittest.TestCase):
                             duties={"asOf": "2026-12-21"}, prices={"updated": "2026-12-23T03:00:00+09:00"})
         self.assertEqual(changed.last(folder, "2026-12-25"), "2026-12-23")
 
+    def test_weekly_digests_and_translations_count_too(self):
+        folder = self.write(items={"items": [{"listed": "2026-12-20"}]}, digests={"digests": [{"writtenAt": "2026-12-22T16:10:05+09:00"}]})
+        self.assertEqual(changed.last(folder, "2026-12-25"), "2026-12-22")
+        (folder / "laws-ko").mkdir()
+        (folder / "laws-ko" / "32025R0486.json").write_text(json.dumps({"updated": "2026-12-24"}), encoding="utf-8")
+        self.assertEqual(changed.last(folder, "2026-12-25"), "2026-12-24")
+
     def test_a_day_after_today_is_not_used(self):
         folder = self.write(items={"items": [{"listed": "2026-12-20"}]}, duties={"asOf": "2027-12-21"})
         self.assertEqual(changed.last(folder, "2026-12-25"), "2026-12-20")
