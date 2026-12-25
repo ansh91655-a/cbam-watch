@@ -55,7 +55,7 @@
 .who-points > li { padding: 10px 0; border-top: 1px solid var(--line-2); }
 .who-points p { font-size: 0.94rem; color: var(--ink-2); max-width: 64ch; }
 /* 넓은 화면: 왼쪽에 그림과 이름, 오른쪽에 정의. 펼쳐도 칸이 제자리에서 아래로만 길어진다 */
-@media (min-width: 720px) { .who-row { grid-template-columns: 270px minmax(0, 1fr); gap: 10px 28px; } }
+@media (min-width: 720px) { .who-row { grid-template-columns: 270px minmax(0, 1fr); gap: 10px 28px; } .who-head { align-self: start; } }
 /* 최근 활동: 날짜, 단계, 규제를 열로 맞춘다 */
 .who-seen { padding-top: 10px; border-top: 1px solid var(--line-2); }
 .who-seen h4 { font-size: 0.8rem; font-weight: 600; line-height: 1.7; color: var(--ink-3); }
