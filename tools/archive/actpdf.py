@@ -22,6 +22,7 @@ from tools.common.net import fetch, header
 # 자료 창구는 PDF의 꼴(type)까지 맞아야 내준다. 관보의 꼴은 해마다 달랐으므로 차례대로 청해 본다.
 KINDS = ("application/pdf;type=pdfa2a", "application/pdf;type=pdfa1a", "application/pdf;type=pdfa1b", "application/pdf;type=pdfx", "application/pdf")
 FOLDER = ROOT / "pdfs"
+ACTS_STORED = ROOT / "eu-acts.json"
 LIMIT = 45 * 1024 * 1024   # 파일 하나의 크기 한도. 넘으면 받지 않고 알린다
 MOST = 12                  # 한 법령에서 받는 파일 수의 한도
 PAUSE = 1.5
@@ -43,7 +44,8 @@ ABOUT = {
 def targets():
     """받을 법령: 사이트가 싣는 CBAM 규정 통합본과 하위 법령들. [(CELEX 번호, 무엇인지)]"""
     used = next((entry.get("code") for entry in read_json(STORED, {}).get("entries", []) if entry.get("name") == "cbam-consolidated"), None)
-    return [(used or versions.FIRST, "CBAM 규정 통합본")] + list(acts.ACTS)
+    codes = {row.get("celex"): row.get("code") for row in (read_json(ACTS_STORED, {}) or {}).get("entries", [])}   # 받아 둔 글과 같은 판(통합본이면 통합본)
+    return [(used or versions.FIRST, "CBAM 규정 통합본")] + [(codes.get(celex) or celex, what) for celex, what in acts.ACTS]
 
 
 def _pdf(address, kinds=KINDS):

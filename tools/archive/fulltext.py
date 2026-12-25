@@ -28,6 +28,8 @@ TARGETS = [
     ("cbam-consolidated", "celex", versions.FIRST, "ANNEX I"),
     ("downstream-commission", "celex", "52025PC0989", "2023/956"),
     ("downstream-council", "council", "ST-10423-2026-INIT", "2023/956"),
+    # 기관 간 협상에서 합의한 최종 타협안(2026년 12월 9일 상주대표회의가 승인한 글). 공식 채택 전의 글이므로 법률·언어 검토에서 글자가 바뀔 수 있다.
+    ("downstream-compromise", "council", "ST-16912-2026-INIT", "2023/956"),
     ("downstream-parliament", "parliament", "TA-10-2026-0276", "2023/956"),
     # 기관 간 협상에 쓰는 대조 문서(집행위 제안, 유럽의회 수정안, 이사회 안을 나란히 실은 것). 이사회 문서 등록부에 공개되어 있다.
     # 유럽의회 누리집은 자동 실행에 문서를 내주지 않아, 유럽의회가 채택한 수정안의 문안은 이 문서에서 확인한다.
