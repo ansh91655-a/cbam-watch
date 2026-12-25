@@ -4,6 +4,7 @@
 // '확인함' 표시는 이 브라우저에만 남는다(js/prepare/done.js. 저장소를 쓸 수 없으면 화면을 떠날 때까지만 기억한다). 항목 한 줄은 views/prepare/item.js, 다가오는 날짜는 views/prepare/soon.js가 그린다.
 import * as data from "../data.js";
 import { bookFigure } from "../figure/book.js";
+import { roleName } from "../calendar/roles.js";
 import { cleared, keeper, pruned, toggled } from "../prepare/done.js";
 import { hrefOf, itemsOf, placeOf, progress, resolve, upcoming } from "../prepare/plan.js";
 import { rename } from "../router.js";
@@ -97,7 +98,7 @@ export async function render(main, arg) {
     band(TITLE, book.lead || "", groupTabs("prepare"), "prepare"),
     h("nav", { class: "chips prep-roles", "aria-label": "역할 선택" }, roles.map((one) =>
       h("a", { class: "chip", href: hrefOf(roles, one.key), "aria-current": one.key === role.key ? "true" : null }, [
-        h("span", { text: one.name }), h("span", { class: "n", text: itemsOf(one).length }),
+        h("span", { text: roleName(one) }), h("span", { class: "n", text: itemsOf(one).length }),
       ]))),
     role.about ? h("p", { class: "prep-about", text: role.about }) : null,
     FIGURES[role.key] ? bookFigure(FIGURES[role.key], { wide: true }) : null,

@@ -33,6 +33,7 @@ export async function render(main, arg) {
     ]);
   });
   const map = figureSection("h-doc-map", "안내 자료의 구성", "overview.guides", { lead: "EU 집행위원회가 낸 가이던스와 안내서를 주제별로 나눈 것입니다. 문서를 선택하면 원문과 국문 번역으로 이동합니다." });
+  const dates = h("p", { class: "count", text: "‘문서 날짜’는 문서의 표지나 파일 이름에 적힌 날짜이며, 현재 판의 날짜로 확인되지 않으면 비워 둡니다. ‘수집일’은 이 사이트가 그 판을 처음 확인한 날입니다." });
   const none = h("div", { hidden: true }, empty("검색 결과가 없습니다. 다른 검색어로 다시 시도해 주세요."));
 
   function filter(text) {
@@ -60,6 +61,7 @@ export async function render(main, arg) {
       status,
     ]),
     map,
+    dates,
     ...sections,
     none,
   );

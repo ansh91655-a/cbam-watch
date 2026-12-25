@@ -163,9 +163,9 @@ class ChainTest(unittest.TestCase):
             with unittest.mock.patch.object(revisions, "read_json", return_value=state):
                 found = revisions.chain(act)
             self.assertEqual([(row["tag"], row["label"], row["url"]) for row in found], [
-                ("20260301", "2026-03-01 기준", "https://example.eu/old"), ("20260601", "2026-06-01 기준", "https://example.eu/old"),
-                ("20261110", "2026-11-10 기준", "https://example.eu/new")])   # 글을 받아 두지 못한 판은 건너뛴다
-            self.assertEqual(revisions.current(act)["label"], "2027-01-05 기준")
+                ("20260301", "2026-03-01 수집본", "https://example.eu/old"), ("20260601", "2026-06-01 수집본", "https://example.eu/old"),
+                ("20261110", "2026-11-10 수집본", "https://example.eu/new")])   # 글을 받아 두지 못한 판은 건너뛴다
+            self.assertEqual(revisions.current(act)["label"], "2027-01-05 수집본")
             with unittest.mock.patch.object(revisions, "read_json", return_value={"docs": {}}):
                 self.assertEqual(revisions.chain(act), [])
 

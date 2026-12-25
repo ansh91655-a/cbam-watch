@@ -108,7 +108,7 @@ console.log(JSON.stringify({
     oneReport: names(keep(one.found, 1).report), englishReport: names(keep(english.found, 1).report),
     oneBook: names(keep(one.found, 1).book), markup: names(keep(ask('마크업').found, 1).book), cscf: names(keep(ask('CSCF').found, 1).book), revise: names(keep(ask('2027년 개정').found, 2).book),
   },
-  pages: Object.fromEntries(['가격', '인증서 가격 추이', '탄소가격 차감', 'three months', 'hs', '규제', '규정', '신고 기한', '기본값', '마크업', '가', '해설서', '비용 추정', '안내서'].map((query) => [query, findPages(query).map((page) => page.href)])),
+  pages: Object.fromEntries(['가격', '인증서 가격 추이', '탄소가격 차감', 'three months', 'hs', '규제', '규정', '신고 기한', '기본값', '마크업', '가', '해설서', '비용 추정', '안내서', '철강', '수소', '비료 기본값', '저탄소수소협의체'].map((query) => [query, findPages(query).map((page) => page.href)])),
   codes: {
     read: ['7208', '7318 15 00', 'CN 7208', 'HS코드 7208.10', '7208.10-1000', '2027-01-01', '720', 'abc 7208', '2026년'].map(codeIn),
     verdicts: Object.fromEntries(['7208', '2026', 'cn 9999', '999999', '7202 21 00', '8544 49', '8708 10', '2507 00 80'].map((query) => { const found = codeVerdict(query, cn); return [query, found ? [found.state, found.later, found.rows.length] : null]; })),
@@ -220,6 +220,9 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(pages["가"], [])
         self.assertEqual(pages["해설서"], ["#handbook"])
         self.assertEqual(pages["비용 추정"][0], "#calc")                          # 메뉴에 적는 짧은 이름으로도 그 화면을 찾는다
+        self.assertEqual((pages["철강"], pages["수소"]), (["#sector-steel"], ["#sector-hydrogen"]))   # 부문의 이름으로 그 부문의 화면을 찾는다
+        self.assertIn("#sector-fertilisers", pages["비료 기본값"])
+        self.assertEqual(pages["저탄소수소협의체"], [])
         self.assertEqual(pages["안내서"], [])                                    # '안내서'는 '안내' 화면을 부르는 말이 아니다
 
     def test_a_code_is_read_only_when_it_is_one(self):

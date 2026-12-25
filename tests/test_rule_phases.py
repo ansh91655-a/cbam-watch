@@ -86,7 +86,7 @@ class PhasesTest(unittest.TestCase):
 
     def test_the_day_on_the_map_belongs_to_the_rule_itself(self):
         self.assertEqual(self.seen["when"], [None, {"date": "2026-11-12", "tail": ""},                                       # 끝난 법령에는 날짜를 적지 않고, 판결은 판결일을 적는다
-                                             {"date": "2026-12-07", "tail": "최근 변경"}, {"date": "2026-12-15", "tail": "최근 변경"},   # 함께 다루는 다른 제안의 날짜가 섞이지 않는다
+                                             {"date": "2026-12-07", "tail": "단계 변경"}, {"date": "2026-12-15", "tail": "단계 변경"},   # 함께 다루는 다른 제안의 날짜가 섞이지 않는다
                                              {"date": "2025-12-25", "tail": "적용", "next": "2027-02-01"}, {"date": "2027-04-12", "tail": "다음 일정(잠정)"}, {"date": "2027-01-01", "tail": "다음 일정"}])
 
     def test_the_table_of_days_holds_rules_in_force_and_then_the_ended(self):

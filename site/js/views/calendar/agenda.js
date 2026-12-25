@@ -1,7 +1,7 @@
 // 일정 화면의 '월별 일정': 달마다 왼쪽에 달력, 오른쪽에 그달의 일정을 놓는다. 일정이 없는 달은 한 줄로 줄인다.
 // 올해는 앞으로의 일정을 먼저 펼쳐 두고 지난 일정은 접어 둔다. 역할(신고인·수입자, 제3국 사업자, 검증기관, 영국 수입자)을 골라 그 역할의 의무 일정만 볼 수 있다.
 import { entriesOf, monthRuns, ofRole, split } from "../../calendar/agenda.js";
-import { tally } from "../../calendar/roles.js";
+import { roleName, tally } from "../../calendar/roles.js";
 import { byDay } from "../../calendar/upcoming.js";
 import { fill, h } from "../../ui/dom.js";
 import { monthGrid } from "../../ui/monthgrid.js";
@@ -55,7 +55,7 @@ export function agenda(events, book, year, todayIso, { role = "", onRole = () =>
   const fold = h("details", { class: "ag-past" }, [pastName, pastBody]);
   const body = h("div", { class: "ag-body" });
   const buttons = [{ key: "", name: "전체", size: mine.length }, ...roles].map((one) => {
-    const button = h("button", { class: "chip", type: "button", "aria-pressed": "false" }, [h("span", { text: one.name }), h("span", { class: "n", text: one.size })]);
+    const button = h("button", { class: "chip", type: "button", "aria-pressed": "false" }, [h("span", { text: roleName(one) }), h("span", { class: "n", text: one.size })]);
     button.addEventListener("click", () => choose(one.key));
     return [one.key, button];
   });

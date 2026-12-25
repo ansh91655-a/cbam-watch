@@ -55,9 +55,15 @@ function row(act, pdfs) {
   ]);
 }
 
+// 접어 둔 목록에 무엇이 들어 있는지 이름 옆에 적는다(변경 사항은 비교할 이전 판이 있는 문서가 있을 때만)
+function inside(mine) {
+  const act = isAct(mine[0]);
+  return [act ? "현행 여부" : "", mine.some((one) => one.changes) ? "변경 사항" : "", act ? "EUR-Lex 링크" : "원문 PDF 링크"].filter(Boolean).join(", ");
+}
+
 function list(mine, pdfs) {
   return h("details", { class: "law-list" }, [
-    h("summary", {}, [icon("file", 15), h("span", { text: "문서 목록과 원문 링크" }), h("span", { class: "count", text: `${count(mine.length)}건` })]),
+    h("summary", {}, [icon("file", 15), h("span", { text: "문서 목록과 원문 링크" }), h("span", { class: "count", text: `${count(mine.length)}건` }), h("span", { class: "fold-about", text: inside(mine) })]),
     h("ul", {}, mine.map((act) => row(act, pdfs))),
   ]);
 }

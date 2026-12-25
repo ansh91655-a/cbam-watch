@@ -8,6 +8,7 @@
 import pathlib
 
 from tools.common.jsonio import read_json
+from tools.originals import dates
 
 SOURCE = "sources/guides.json"
 STATE = "originals/state.json"
@@ -37,7 +38,7 @@ def covers(entry):
 
 
 def documents():
-    """싣는 문서의 목록. 법령의 목록(tools.laws.catalog.acts)과 같은 꼴에 group, format, received, pages, turn을 더한 것이다."""
+    """싣는 문서의 목록. 법령의 목록(tools.laws.catalog.acts)과 같은 꼴에 group, format, issued(문서에 적힌 날짜), received(받은 날), pages, turn을 더한 것이다."""
     stored = list(((read_json(STATE, {}) or {}).get("docs") or {}).values())
     found = []
     for entry in entries():
@@ -48,7 +49,7 @@ def documents():
         found.append({"id": entry["id"], "celex": "", "name": entry["name"], "short": entry.get("short", entry["name"]), "official": entry.get("en", ""),
                       "url": doc.get("url", ""), "path": version["text"], "consolidated": "", "rule": "", "group": entry.get("group", DEFAULT_GROUP), "format": "pdf",
                       "outline": entry.get("outline", "auto"), "units": entry.get("units", True), "side": entry.get("side", True), "remark": entry.get("remark", ""),
-                      "received": version.get("date", ""), "pages": version.get("pages", 0), "turn": entry.get("turn", 99), "cover": covers(entry)})
+                      "issued": dates.issued(doc), "received": version.get("date", ""), "pages": version.get("pages", 0), "turn": entry.get("turn", 99), "cover": covers(entry)})
     return found
 
 

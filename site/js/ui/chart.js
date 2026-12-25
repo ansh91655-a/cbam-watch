@@ -1,12 +1,14 @@
 // 가격 그림. 가격은 적용 기간 동안 같은 값이므로 계단 모양의 선으로 그린다.
 // 값은 그림을 가리키지 않아도 아래 표에서 모두 볼 수 있다(그림 위의 풍선은 보조 수단이다).
+// 세로축이 0에서 시작하지 않으면 그림 아래에 그렇게 적고, 선 아래의 칠은 바닥으로 갈수록 옅어지게 한다(칠의 높이를 값으로 읽지 않게).
 // 선에는 길이를 1로 적어 둔다(pathLength). 화면에 들어올 때 선이 왼쪽에서 그려지게 하는 데 쓴다(motion.css).
-import { timeTicks, valueAxis } from "./chartaxis.js";
+import { cutNote, timeTicks, valueAxis } from "./chartaxis.js";
 import { fill, h } from "./dom.js";
 import { price } from "./format.js";
 import { s } from "./svg.js";
 
 const DAY = 86400000;
+const FADE = "chart-fade";
 const NARROW = 520;   // 이보다 좁으면 그림을 낮추고, 눈금의 해를 달의 아래 줄에 적는다
 const time = (iso) => Date.parse(`${iso}T00:00:00Z`);
 
@@ -51,6 +53,7 @@ function areaPath(list, x, y, floor) {
 export function priceChart(rows, unit = "유로") {
   const holder = h("div", { class: "chart" });
   const tip = h("div", { class: "tip", hidden: true });
+  const note = h("p", { class: "chart-note" });
   const list = steps(rows);
   let drawn = 0;
 
@@ -80,6 +83,7 @@ export function priceChart(rows, unit = "유로") {
     const y = (value) => Math.round((box.top + (1 - (value - axis.min) / (axis.max - axis.min)) * (height - box.top - box.bottom)) * 10) / 10;
     const floor = height - box.bottom;
     const marks = labelled(list);
+    const cut = cutNote(axis, unit);
     const last = list[list.length - 1];
 
     const cross = s("line", { class: "cross", y1: box.top, y2: floor, visibility: "hidden" });
@@ -94,7 +98,8 @@ export function priceChart(rows, unit = "유로") {
           return narrow ? [name(tick.month, 0), tick.year ? name(tick.year, 1) : null] : [name([tick.year, tick.month].filter(Boolean).join(" "), 0)];
         }).filter(Boolean),
       ]),
-      s("path", { class: "area", d: areaPath(list, x, y, floor) }),
+      cut ? s("defs", {}, [s("linearGradient", { id: FADE, x1: 0, x2: 0, y1: 0, y2: 1 }, [s("stop", { class: "fade-from", offset: 0 }), s("stop", { class: "fade-to", offset: 1 })])]) : null,
+      s("path", { class: "area", d: areaPath(list, x, y, floor), ...(cut ? { style: `fill: url(#${FADE})` } : {}) }),
       s("path", { class: "line", d: linePath(list, x, y), pathLength: 1 }),
       cross,
       s("circle", { class: "dot", cx: x(last.end), cy: y(last.value), r: 5 }),
@@ -120,7 +125,8 @@ export function priceChart(rows, unit = "유로") {
         return hit;
       })),
     ]);
-    holder.replaceChildren(svg, tip);
+    note.textContent = cut;
+    holder.replaceChildren(...[svg, tip, cut ? note : null].filter(Boolean));
   }
 
   if (!list.length) return holder;

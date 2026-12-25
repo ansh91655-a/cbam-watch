@@ -1,8 +1,9 @@
 // 일정. 맨 위에 가장 가까운 일정과 기한, 그 아래에 한 해를 한 줄로 그린 일정선, 이어서 월별 일정. 출처에 날짜가 적혀 있는 일정만 싣는다.
 // 의무 일정(법령에 날짜가 적힌 것)과 그 밖의 일정(가격 게시, 입법 일정)을 한 목록에 모은다(calendar/agenda.js).
+// 주소에 해가 없으면(#calendar) 가장 가까운 일정이 있는 해를 연다.
 // #calendar-2027.일정의 번호로 오면 그 일정으로 옮겨 가 잠깐 표시한다(사이트 검색의 결과가 이 주소로 보낸다).
 // #calendar-2027.role-verifier처럼 오면 그 역할의 일정만 보여 준다(역할을 바꾸면 주소도 따라 바뀐다).
-import { entriesOf } from "../calendar/agenda.js";
+import { entriesOf, landingYear } from "../calendar/agenda.js";
 import { roleIn, roleTarget } from "../calendar/roles.js";
 import * as data from "../data.js";
 import { figureSection } from "../figure/section.js";
@@ -39,7 +40,7 @@ export async function render(main, arg) {
   const now = today();
   const thisYear = Number(now.slice(0, 4));
   const years = [...new Set([thisYear, ...events.map((event) => Number(String(event.date).slice(0, 4)))])].filter(Boolean).sort();
-  const year = years.includes(Number(asked)) ? Number(asked) : thisYear;
+  const year = years.includes(Number(asked)) ? Number(asked) : landingYear(entriesOf(events, duties.duties), now);
   const first = roleOf("", roads.roles);   // 첫 신고 일정의 첫 역할(신고인·수입자)
 
   // 일정선의 점과 달력의 날을 누르면 그 일정으로 간다. 고른 역할의 목록에 없는 일정이면 먼저 '전체'로 바꾼다.

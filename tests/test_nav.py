@@ -77,7 +77,10 @@ class MapTest(unittest.TestCase):
 
     def test_the_search_shortcuts_come_from_the_table(self):
         pages = self.seen["pages"]
-        self.assertEqual([page["href"] for page in pages], [one["href"] for one in self.seen["all"]])
+        screens = [one["href"] for one in self.seen["all"]]
+        self.assertEqual([page["href"] for page in pages[:len(screens)]], screens)
+        sectors = json.loads(pathlib.Path("sources/sectors.json").read_text(encoding="utf-8"))["sectors"]
+        self.assertEqual([(page["href"], page["name"]) for page in pages[len(screens):]], [(f"#sector-{one['key']}", f"{one['name']} 부문 정보") for one in sectors])   # 부문마다의 주소
         by_href = {page["href"]: page for page in pages}
         self.assertEqual(by_href["#price"]["name"], "CBAM 인증서 가격")           # 길게 부르는 이름으로 싣고
         self.assertIn("인증서 가격", by_href["#price"]["words"])                  # 메뉴의 짧은 이름으로도 찾는다

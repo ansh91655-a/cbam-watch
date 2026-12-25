@@ -109,7 +109,7 @@ export async function render(main, arg) {
   }
   const holder = h("div", { "aria-live": "polite" });
   const asked = typed(arg);
-  const input = h("input", { id: "cn-q", type: "search", autocomplete: "off", placeholder: "예: 7318 15 00 또는 볼트", value: asked });
+  const input = h("input", { id: "cn-q", type: "search", autocomplete: "off", placeholder: "예: 7318 15 또는 볼트", value: asked });
   const hint = bookFigure("scope.goods-cn", { wide: true });   // 코드를 넣기 전에는 코드의 자리가 무엇을 뜻하는지부터 보인다
   function show() {
     const named = asksByName(input.value);

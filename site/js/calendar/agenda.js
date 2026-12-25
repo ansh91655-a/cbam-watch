@@ -55,3 +55,9 @@ export function upNext(entries, goal, todayIso) {
   const filing = goal && !goal.past && goal.duty.date !== next.entry.date ? goal : null;
   return { next, due: due && filing && due.entry.date === filing.duty.date ? null : due, later, goal: filing };
 }
+
+// 주소에 해가 없을 때 처음 보일 해: 가장 가까운 일정이 있는 해. 한 해의 일정이 모두 지난 12월 말에 빈 목록부터 보이지 않게 한다. 남은 일정이 없으면 올해.
+export function landingYear(entries, todayIso) {
+  const next = nearest(entries, todayIso);
+  return Number(String(next ? next.entry.date : todayIso).slice(0, 4));
+}

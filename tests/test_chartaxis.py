@@ -5,7 +5,7 @@ import subprocess
 import unittest
 
 SCRIPT = r"""
-import { timeTicks, valueAxis } from './site/js/ui/chartaxis.js';
+import { cutNote, timeTicks, valueAxis } from './site/js/ui/chartaxis.js';
 const at = (iso) => Date.parse(`${iso}T00:00:00Z`);
 const names = (from, to, wide, stacked) => timeTicks(at(from), at(to), wide, stacked).map((one) => [one.year, one.month].filter(Boolean).join(' '));
 const gaps = [];
@@ -18,7 +18,7 @@ console.log(JSON.stringify({
   now: names('2026-01-01', '2026-10-01', 1000, false),
   phone: names('2026-01-01', '2027-08-02', 170, true),
   weeks: names('2027-05-04', '2027-08-02', 250, true),
-  gaps, axis: valueAxis([75.36, 75.28, 82.32]),
+  gaps, axis: valueAxis([75.36, 75.28, 82.32]), cut: cutNote(valueAxis([75.36, 75.28, 82.32]), "유로"), whole: cutNote({ min: 0, max: 90 }, "유로"),
 }));
 """
 
@@ -42,6 +42,7 @@ class ChartAxisTest(unittest.TestCase):
 
     def test_values(self):
         self.assertEqual(self.seen["axis"], {"min": 70, "max": 90, "ticks": [70, 75, 80, 85, 90]})
+        self.assertEqual((self.seen["cut"], self.seen["whole"]), ("세로축은 70유로부터 표시합니다.", ""))   # 0에서 시작하지 않는 축은 밝힌다
 
 
 if __name__ == "__main__":

@@ -319,7 +319,7 @@ class SiteModulesTest(unittest.TestCase):
         self.assertEqual([line[:4] for line in cite["same"]], ["[원문]", "[출처]", "[주소]"])
         self.assertTrue(cite["waiting"][-1].endswith("#law-32023R0956.art-6.2"))
         # 안내 문서는 그 문단이 있는 PDF의 쪽과 받은 판을 적는다
-        self.assertEqual(cite["paged"][2], "[출처] 가이던스 3: 제품의 내재배출량 산정 방법 4.3.1 확정기간 규칙, PDF 38쪽 (Guidance document 3, EU 집행위원회, 2026-11-10 기준)")
+        self.assertEqual(cite["paged"][2], "[출처] 가이던스 3: 제품의 내재배출량 산정 방법 4.3.1 확정기간 규칙, PDF 38쪽 (Guidance document 3, EU 집행위원회, 2026-11-10 수집)")
         self.assertEqual(cite["paged"][3], "[주소] https://example.org/cbam-watch/#law-guide-3.sec-4-3-1.2")
 
     def test_a_cited_part_lists_the_whole_text_then_the_translation(self):

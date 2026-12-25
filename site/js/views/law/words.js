@@ -1,4 +1,5 @@
 // 규정 원문 화면에 쓰는 말: 문서의 갈래마다 다른 이름과 안내. 화면의 다른 모듈이 함께 쓴다.
+import { dated } from "../../docs/dated.js";
 import { count } from "../../ui/format.js";
 
 export const FOLDED = { front: "제목과 근거", recitals: "전문", closing: "맺음말", notes: "각주", cover: "표지와 일러두기" };  // 접어 두는 조각
@@ -32,6 +33,6 @@ export function note(act, state) {
 }
 
 export function about(act) {
-  if (!isAct(act)) return [act.official, act.pages ? `${count(act.pages)}쪽` : "", act.received ? `${act.received} 기준` : ""].filter(Boolean).join(", ");
+  if (!isAct(act)) return [act.official, act.pages ? `${count(act.pages)}쪽` : "", dated(act)].filter(Boolean).join(", ");
   return `${act.official}${act.consolidated ? `, ${act.consolidated} 통합본` : ""}`;
 }

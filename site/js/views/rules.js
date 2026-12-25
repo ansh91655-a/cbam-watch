@@ -7,7 +7,7 @@ import { readRule } from "../laws/refs.js";
 import { changes, periodOf, RECENT, sidePeriod } from "../rules/changes.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h } from "../ui/dom.js";
-import { koreanDate, today } from "../ui/format.js";
+import { today } from "../ui/format.js";
 import { groupTabs } from "../ui/tabs.js";
 import { dateBlock } from "./rules/dates.js";
 import { detail } from "./rules/detail.js";
@@ -55,7 +55,7 @@ export async function render(main, arg) {
       picker(rules, groups, picked.code, recent, sideDays), groupSection(picked, rules.filter((rule) => rule.group === picked.code), book), note());
     return "";
   }
-  fill(main, band("규제", `규제별 현재 단계와 다음 절차를 정리했습니다. ${koreanDate(body.asOf)} 기준입니다.`, groupTabs("rules"), picture("")),
+  fill(main, band("규제", "규제별 현재 단계와 다음 절차를 정리했습니다.", groupTabs("rules"), picture("")),
     picker(rules, groups, "", recent, sideDays), mapBlock(rules, body.map), phaseBlock(rules, book, shortNames(body.map)), dateBlock(rules), recentBlock(rules), note());
   return "";
 }

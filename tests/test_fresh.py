@@ -17,6 +17,7 @@ console.log(JSON.stringify({
   edge: freshness({ lastCollected: `${back(STALE_DAYS)}T07:06:42+09:00`, changedOn: '' }).state,
   stale: freshness({ lastCollected: `${back(STALE_DAYS + 1)}T07:06:42+09:00`, builtAt: `${back(0)}T09:00:00+09:00`, changedOn: '2026-12-24' }),
   none: freshness({}),
+  views: ['', 'home', 'rules', 'news', undefined].map((view) => freshness({ lastCollected: `${back(0)}T07:06:42+09:00`, changedOn: '2026-12-24', dates: { rules: '2026-12-20' } }, view).text.split(' · ')[1] || ''),
 }));
 """
 
@@ -47,6 +48,14 @@ class ChangedTest(unittest.TestCase):
     def test_nothing_written_gives_an_empty_text(self):
         self.assertEqual(changed.last(self.write(), "2026-12-25"), "")
 
+    def test_each_view_has_the_day_of_its_book(self):
+        folder = self.write(regulations={"asOf": "2026-12-20"}, countries={"updated": "2026-12-22T03:00:00+09:00"}, calc={"asOf": "2027-01-05"}, cn={})
+        self.assertEqual(changed.by_view(folder, "2026-12-25"), {"rules": "2026-12-20", "procedure": "2026-12-20", "countries": "2026-12-22"})   # 오늘보다 뒤이거나 적히지 않은 날은 싣지 않는다
+        routes = pathlib.Path("site/js/router.js").read_text(encoding="utf-8")
+        for view, names in changed.VIEWS.items():
+            self.assertIn(f'"{view}"', routes)
+            self.assertLessEqual(set(names), set(changed.BOOKS), view)
+
     def test_the_real_books_all_exist_and_carry_a_day(self):
         for name in changed.BOOKS:
             book = json.loads(pathlib.Path("data", name).read_text(encoding="utf-8"))
@@ -65,6 +74,9 @@ class FreshTextTest(unittest.TestCase):
     def test_an_old_check_is_told_even_if_the_site_was_just_built(self):
         self.assertEqual(self.seen["stale"]["state"], "stale")
         self.assertTrue(self.seen["stale"]["text"].startswith(f"출처 확인 {self.seen['old']} 07:06 · 내용 변경 2026-12-24. 6일 동안"))
+
+    def test_each_menu_tells_its_own_day(self):
+        self.assertEqual(self.seen["views"], ["내용 변경 2026-12-24", "내용 변경 2026-12-24", "자료 기준일 2026-12-20", "", "내용 변경 2026-12-24"])   # 바닥글과 첫 화면만 사이트 전체의 날
 
     def test_no_data_is_told(self):
         self.assertEqual(self.seen["none"]["state"], "bad")

@@ -3,6 +3,7 @@
 // 소식의 출처 이름은 보여 주지 않는다.
 import { SECTOR, STATE } from "../../cn/names.js";
 import { dateOf } from "../../data.js";
+import { dated } from "../../docs/dated.js";
 import { split } from "../../laws/engine.js";
 import { waitLabel } from "../../laws/ready.js";
 import { remember } from "../../laws/recent.js";
@@ -100,7 +101,7 @@ function fileHit(hit, { needles, actNames }) {
   const doc = hit.row.ref;
   const korean = doc.ko || actNames[hit.row.act] || "";
   return inside(`#docs-${encodeURIComponent(doc.title)}`, [
-    facts([doc.format, doc.pages ? `${count(doc.pages)}쪽` : "", doc.date ? `${doc.date} 기준` : ""]),
+    facts([doc.format, doc.pages ? `${count(doc.pages)}쪽` : "", dated(doc)]),
     name(marked(korean || doc.title, needles), { lang: korean ? null : "en" }),
     text(korean ? doc.title : "", needles, { lang: "en" }),
   ]);
