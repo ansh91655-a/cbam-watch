@@ -16,7 +16,7 @@ import sys
 
 from tools.check import style_check, term_check
 from tools.common.jsonio import read_json
-from tools.publish import analysis, glance, rule_steps
+from tools.publish import analysis, glance, rule_dates, rule_steps, rulemap
 
 SOURCE = "data/regulations.json"
 ARCHIVE = pathlib.Path("collected/archive")
@@ -226,6 +226,7 @@ def public(body, items, short=None):
     short = glance.load() if short is None else short
     rules = []
     procedures = rule_steps.load_kinds()
+    acts = rule_dates.record()
     for rule in body.get("regulations", []):
         row = {key: value for key, value in rule.items() if key not in ("related", "timeline", "analysis", "changedOn") + rule_steps.FIELDS}
         row["timeline"] = [{"date": event["date"], "text": event["text"], "source": event["source"], "link": event["link"],
@@ -241,8 +242,11 @@ def public(body, items, short=None):
         if rule.get("analysis"):  # 분석 글: 자료의 파일 경로는 빼고, 규제가 그 뒤에 달라졌는지를 함께 싣는다
             row["analysis"] = analysis.public(rule)
         row["relatedItems"] = related_items(rule, items)
+        dates = rule_dates.of(rule, acts) or rule_dates.from_steps(row)
+        if dates:  # 채택, 관보 게재, 발효, 적용 시작의 날짜: 받아 둔 원문에서 읽은 것. 원문이 없으면 연혁의 단계에서 읽는다
+            row["dates"] = dates
         rules.append(glance.attach(row, rule, short))
-    return {"asOf": body.get("asOf", ""), "groups": body.get("groups", []), "areas": glance.areas(short), "regulations": rules}
+    return {"asOf": body.get("asOf", ""), "groups": body.get("groups", []), "areas": glance.areas(short), "map": rulemap.public(rulemap.load(), rules), "regulations": rules}
 
 
 def main(argv):

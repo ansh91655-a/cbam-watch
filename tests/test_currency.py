@@ -75,6 +75,11 @@ class CurrencyTest(unittest.TestCase):
         found = self.states()["base"]
         self.assertIn("제22조(3)", found["text"])      # 통합본의 머리에는 적혀 있으나 본문에는 없는 정정(GAPS)
 
+    def test_a_correction_of_one_language_version_is_found_too(self):
+        title = "Commission Implementing Regulation (EU) 2024/2649 of 10 October 2024 correcting the Swedish language version of Implementing Regulation (EU) 2023/1773 laying down the rules"
+        row = currency.changes([{"celex": "32024R2649", "date": "2024-10-10", "title": title}])[0]
+        self.assertEqual((row["target"], row["verb"], row["only"], row["kind"]), ("2023/1773", "정정", "스웨덴어", "이행규정"))
+
     def test_corrigenda_after_the_consolidated_text_are_named_with_the_act_they_correct(self):
         entries = self.ENTRIES + [{"celex": "32025R2549R(01)", "date": "2026-03-02", "title": ""}, {"celex": "32025R0486R(02)", "date": "2026-05-04", "title": ""},
                                   {"celex": "32025R0486R(01)", "date": "2025-04-01", "title": ""}, {"celex": "32025R2621R(01)", "date": "2026-06-01", "title": ""}]

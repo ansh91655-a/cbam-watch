@@ -12,7 +12,7 @@ import { countUp } from "./countup.js";
 
 const RISE = [
   ".quote", ".feature", ".panel", ".cn-bar", ".news-list", ".sec-head", ".sector",
-  ".soon > li", ".track", ".areas", ".closing", ".rule-line", ".rule-table", ".glance", ".rule-summary", ".rule-analysis", ".tl > li", ".rule-links > li", ".who-list", ".act-list",
+  ".rmap-root", ".rmap-branch", ".rule-line", ".rule-table", ".glance", ".rule-summary", ".rule-analysis", ".tl > li", ".rule-links > li", ".who-list", ".act-list",
   ".stat", ".chart-card", ".table-wrap", ".yearline-card", ".ag-panel", ".step",
   ".date-list > li", ".item-cols > *", ".cn-result", ".cn-box", ".filters", ".side-nav",
 ].join(", ");

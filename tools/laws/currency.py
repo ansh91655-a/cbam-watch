@@ -18,7 +18,8 @@ from tools.archive import consolidated
 from tools.common.jsonio import read_json
 from tools.laws import catalog
 
-LEAD = re.compile(r"\b(amending and correcting|correcting|amending) (?:Commission )?(?:Implementing |Delegated )?(?:Regulation|Decision|Directive) \((?:EU|EC)\) (?:No )?(\d{4}/\d+)")
+TONGUES = {"Swedish": "스웨덴어", "German": "독일어", "French": "프랑스어", "Spanish": "스페인어", "Italian": "이탈리아어", "Polish": "폴란드어", "Dutch": "네덜란드어", "Danish": "덴마크어", "Finnish": "핀란드어"}   # 한 언어본만 고치는 정정
+LEAD = re.compile(r"\b(amending and correcting|correcting|amending) (?:the (\w+) language version of )?(?:Commission )?(?:Implementing |Delegated )?(?:Regulation|Decision|Directive) \((?:EU|EC)\) (?:No )?(\d{4}/\d+)")
 CORRIGENDUM = re.compile(r"^(3\d{4}[RDL]\d{4})R\(\d+\)$")   # 관보의 정오표
 ANNEXES = re.compile(r"as regards Annex(?:es)? ([IVX]+(?:(?:, | and )[IVX]+)*) thereto")
 VERBS = {"amending and correcting": "개정·정정", "correcting": "정정", "amending": "개정"}
@@ -41,7 +42,10 @@ def _korean_annexes(title):
 
 
 def changes(entries):
-    """[{"target": "2025/486", "by": "2025/2549", "celex", "day", "verb", "kind", "annexes"}]: 다른 법령을 고치는 법령들. 이른 것부터."""
+    """[{"target": "2025/486", "only": "", "by": "2025/2549", "celex", "day", "verb", "kind", "annexes"}]: 다른 법령을 고치는 법령들. 이른 것부터.
+
+    only는 한 언어본만 고친 정정일 때 그 언어의 이름이다(이행규정 (EU) 2023/1773의 스웨덴어본).
+    """
     found = []
     for entry in entries:
         celex, title = str(entry.get("celex", "")), " ".join(str(entry.get("title", "")).split())  # 제목에는 줄바꿈 없는 빈칸이 섞여 있다
@@ -49,7 +53,7 @@ def changes(entries):
         if not hit or not re.fullmatch(r"3\d{4}[RDL]\d{4}", celex):
             continue
         kind = next((korean for english, korean in KINDS if english in title[:hit.start()]), "규정")
-        found.append({"target": hit.group(2), "by": catalog.number_of(celex), "celex": celex, "day": str(entry.get("date", "")), "verb": VERBS[hit.group(1)], "kind": kind,
+        found.append({"target": hit.group(3), "only": TONGUES.get(hit.group(2), hit.group(2) or ""), "by": catalog.number_of(celex), "celex": celex, "day": str(entry.get("date", "")), "verb": VERBS[hit.group(1)], "kind": kind,
                       "annexes": _korean_annexes(title)})
     return sorted(found, key=lambda row: (row["day"], row["celex"]))
 

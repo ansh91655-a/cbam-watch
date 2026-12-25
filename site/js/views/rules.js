@@ -1,7 +1,7 @@
 // 규제. 규제마다 지금 어느 단계에 있는지, 그동안 무슨 일이 있었는지, 다음에 무엇이 남았는지를 보여 준다.
 // #rules는 전체 화면, #rules-<묶음>은 한 묶음, #rules-<규제>는 한 규제의 자세한 화면(rules/detail.js)이다.
 // #rules-recent(와 #rules-recent-90)는 연혁을 합쳐 최근에 달라진 것만 보는 화면이다(rules/recent.js).
-// 전체 화면은 규제마다 한 번만 놓는다: 진행 중인 것은 절차의 길로, 시행 중인 것은 업무별로, 분쟁과 종료된 것은 끝에.
+// 전체 화면은 구성도(rules/map.js)로 규제 전부의 자리와 단계를 먼저 보이고, 진행 중인 규제의 단계별 날짜(rules/phases.js)와 시행 중인 규정의 날짜(rules/dates.js)를 표로 잇는다.
 import * as data from "../data.js";
 import { readRule } from "../laws/refs.js";
 import { changes, periodOf, RECENT, sidePeriod } from "../rules/changes.js";
@@ -9,15 +9,14 @@ import { band } from "../ui/band.js";
 import { empty, fill, h } from "../ui/dom.js";
 import { koreanDate, today } from "../ui/format.js";
 import { groupTabs } from "../ui/tabs.js";
-import { areaBlock } from "./rules/areas.js";
+import { dateBlock } from "./rules/dates.js";
 import { detail } from "./rules/detail.js";
-import { closing } from "./rules/closing.js";
 import { figure } from "./rules/figure.js";
 import { groupSection } from "./rules/group.js";
-import { movingBlock } from "./rules/moving.js";
+import { mapBlock, shortNames } from "./rules/map.js";
+import { phaseBlock } from "./rules/phases.js";
 import { picker } from "./rules/picker.js";
 import { recentBlock, recentPage } from "./rules/recent.js";
-import { soonBlock } from "./rules/soon.js";
 
 // 머리 띠의 사진: 영국의 규제에 EU 의회의 사진이 놓이지 않게 가른다
 const picture = (group) => (group === "uk" ? "hb-uk" : "rules");
@@ -57,6 +56,6 @@ export async function render(main, arg) {
     return "";
   }
   fill(main, band("규제", `규제별 현재 단계와 다음 절차를 정리했습니다. ${koreanDate(body.asOf)} 기준입니다.`, groupTabs("rules"), picture("")),
-    picker(rules, groups, "", recent, sideDays), soonBlock(rules), movingBlock(rules), areaBlock(rules, body.areas), closing(rules), recentBlock(rules), note());
+    picker(rules, groups, "", recent, sideDays), mapBlock(rules, body.map), phaseBlock(rules, book, shortNames(body.map)), dateBlock(rules), recentBlock(rules), note());
   return "";
 }
