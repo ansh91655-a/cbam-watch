@@ -376,7 +376,7 @@ class PositionsTest(unittest.TestCase):
         shown = next(rule for rule in regulations.public(body, [])["regulations"] if rule["id"] == "cbam-downstream")
         self.assertGreaterEqual(len(shown["positions"]["rows"]), 6)
         self.assertNotIn("evidence", json.dumps(shown["positions"]))
-        self.assertTrue(all(set(row) == {"topic", "commission", "council", "parliament"} for row in shown["positions"]["rows"]))
+        self.assertTrue(all(set(row) == {"topic", "agreed", "commission", "council", "parliament"} for row in shown["positions"]["rows"]))
 
     def test_the_council_counts_in_the_table_match_the_code_list(self):
         import json

@@ -56,7 +56,8 @@ def evidence_problem(evidence, date):
                 isinstance(group, list) and group and all(isinstance(phrase, str) and phrase for phrase in group) for group in evidence["lines"])):
             return "근거의 lines는 글 묶음의 목록이어야 함"
         text = path.read_text(encoding="utf-8")
-        missing = [phrase for phrase in evidence.get("contains", []) if phrase not in text]
+        flat = " ".join(text.split())   # PDF에서 뽑은 글은 문장 가운데서 줄이 바뀐다
+        missing = [phrase for phrase in evidence.get("contains", []) if phrase not in text and " ".join(phrase.split()) not in flat]
         present = [phrase for phrase in evidence.get("lacks", []) if phrase.lower() in text.lower()]  # '그런 조항이 없음'의 근거
         # lines: 묶음마다 그 글들이 한 줄에 함께 있어야 한다(칸별로 한 줄씩 적은 대조 문서에서 "의회 칸에 이 말이 있다"를 확인할 때 쓴다)
         rows = text.split("\n")

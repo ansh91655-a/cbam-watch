@@ -4,7 +4,7 @@ import re
 import urllib.parse
 
 from tools.common.jsonio import read_json, stamp
-from tools.publish import source_names
+from tools.publish import changed, source_names
 
 # 문서 사본은 사이트 안의 files/ 아래에 싣는다(빌드가 originals/files/에서 복사한다). 원문 대장이 이 주소로 문서를 보여 주고 내려받게 한다.
 STORE = "originals/files/"
@@ -168,5 +168,5 @@ def menu(rules, listed, items=None, topics=None, handbook=None, uses=None):
 def site(counts, rules=None, listed=None, items=None, topics=None, handbook=None, uses=None):
     config = read_json("site/site.config.json", {})
     status = read_json("collected/status.json", {})
-    config.update({"builtAt": stamp(), "lastCollected": status.get("checkedAt", ""), "counts": counts, "menu": menu(rules, listed, items, topics, handbook, uses)})
+    config.update({"builtAt": stamp(), "lastCollected": status.get("checkedAt", ""), "changedOn": changed.last(), "priceChecked": ((status.get("sources") or {}).get("ec-price") or {}).get("lastOk", ""), "counts": counts, "menu": menu(rules, listed, items, topics, handbook, uses)})
     return config

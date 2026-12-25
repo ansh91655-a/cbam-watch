@@ -1,4 +1,4 @@
-/* 규제 전체 화면의 최근 변경 사항(js/views/rules/recent.js)과, 좁은 화면에서 쌓은 표의 한 갈래.
+/* 규제 목록: 전체 화면의 최근 변경 사항(js/views/rules/recent.js), 묶음 화면의 줄과 표(lines.js, settled.js).
    전체 화면의 다른 칸은 rule-overview.css, 연혁과 단계 표시는 rules.css에 있다. */
 
 /* 최근 변경 사항: 날짜는 왼쪽의 정해진 자리에 둔다 */
@@ -11,6 +11,56 @@
 .rule-brief li > span { grid-column: 2; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--ink-2); }
 @media (max-width: 640px) { .rule-brief ul { padding: 2px 18px; } .rule-brief li { grid-template-columns: minmax(0, 1fr); } .rule-brief time { grid-row: auto; } .rule-brief li > span { grid-column: 1; } }
 
+/* 아직 움직이는 규제: 단계와 규제명, 현재 상황, 진행과 다음 단계 */
+.rule-lines { border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+.rule-line { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 26px; padding: 20px 24px 22px; }
+.rule-line + .rule-line { border-top: 1px solid var(--line); }
+.rl-name { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.rl-name h3 { font-size: 1.06rem; line-height: 1.45; letter-spacing: -0.02em; text-wrap: pretty; }
+.rl-name h3 a { color: inherit; text-decoration: none; }
+.rl-name h3 a:hover { color: var(--link); text-decoration: underline; }
+.rl-doc { font-size: 0.8rem; line-height: 1.6; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+/* 현재 상황은 여섯 줄까지만 보인다. 전체 글은 규제 화면에 있다 */
+.rl-now { display: grid; gap: 6px; align-content: start; }
+.rl-now .rule-status { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 6; font-size: 0.94rem; line-height: 1.65; }
+.rl-more { font-size: 0.8rem; }
+.rl-steps { display: grid; gap: 8px; align-content: start; min-width: 0; font-size: 0.84rem; }
+.rl-steps .rule-next { gap: 1px; padding: 8px 0 0; border-top: 1px solid var(--line-2); border-radius: 0; background: none; font-size: inherit; line-height: 1.55; }
+.rl-steps .stepper { max-width: 340px; }
+/* 따르는 절차와 지금 서 있는 곳(steps.js의 stepLine) */
+.rule-fine { display: grid; gap: 1px; line-height: 1.55; color: var(--ink-3); }
+.rule-fine b { font-weight: 600; color: var(--ink-2); }
+.rule-fine-now { display: flex; flex-wrap: wrap; gap: 0 6px; color: var(--ink); font-weight: 600; }
+.rule-fine-now em { font-style: normal; font-weight: 700; color: var(--brand); }
+@media (max-width: 480px) { .rule-line { padding: 17px 18px 19px; } }
+@media (min-width: 720px) {
+  .rule-line { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .rl-steps { grid-column: 1; }
+  .rl-now { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (min-width: 1180px) {
+  .rule-line { grid-template-columns: 224px minmax(0, 1fr) 222px; }
+  .rl-steps { grid-column: 3; }
+  .rl-now { grid-row: 1; }
+}
+@media (min-width: 1500px) { .rule-line { grid-template-columns: 268px minmax(0, 1fr) 270px; gap: 14px 36px; } }
+
+/* 시행 중이거나 종료된 규제의 표 */
+.rule-table tbody th a { color: var(--ink); text-decoration: none; }
+.rule-table tbody th a:hover { color: var(--link); text-decoration: underline; }
+.rule-table .meta-line { margin-top: 2px; }
+.rule-table td { font-size: var(--fs-s); }
+.rule-table .rt-doc, .rule-table .rt-date { font-size: 0.84rem; line-height: 1.75; }
+.rule-table .rule-next { gap: 0; margin-top: 6px; padding: 0; background: none; }
+@media (min-width: 641px) {
+  .rule-table table { table-layout: fixed; }
+  .rule-table :is(th, td) { padding: 12px 14px; }
+  .rule-table :is(th, td):first-child { padding-left: 20px; }
+  .rule-table thead th:nth-child(1) { width: 26%; }
+  .rule-table thead th:nth-child(2) { width: 23.5%; }
+  .rule-table thead th:nth-child(4) { width: 114px; }
+  .rule-table tbody th { white-space: normal; }
+}
 /* 좁은 화면에서 쌓은 표(ui/stack.js)의 한 갈래: 항목의 이름을 왼쪽에, 값을 오른쪽에 둔다. 입법 절차 화면의 표도 쓴다 */
 @media (max-width: 640px) {
   .table-stack.stack-side tr { row-gap: 6px; }

@@ -118,7 +118,19 @@ def assemble(law, drafts, celex):
         "current": current, "proposed": [] if done else agreed.added(final, current),
         "dropped": [] if done else agreed.dropped(final, current, [("commission", first), ("council", more)]),
     }
+    data["proposedCounts"] = counts(data["proposed"])
     return data, []
+
+
+def counts(rows):
+    """개정안이 더하는 항목의 수: 모두, 부문별, 류(코드의 앞 두 자리)별, 여섯 자리 이하의 코드로 적은 것(short). 규제 설명에 적은 수를 여기에 견준다."""
+    out = {"all": len(rows), "short": sum(1 for row in rows if min(len(code) for code in row["codes"]) < 8), "sectors": {}, "chapters": {}}
+    for row in rows:
+        chapter = row["codes"][0][:2]
+        out["sectors"][row["sector"]] = out["sectors"].get(row["sector"], 0) + 1
+        out["chapters"][chapter] = out["chapters"].get(chapter, 0) + 1
+    out["chapters"] = dict(sorted(out["chapters"].items()))
+    return out
 
 
 def summary(data):

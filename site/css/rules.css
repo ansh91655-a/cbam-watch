@@ -39,7 +39,16 @@
 .stepper li[data-state="now"] .dot { border-color: var(--rule-tone, var(--brand-bright)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--rule-tone, var(--brand-bright)) 22%, transparent); }
 .stepper li[data-state="now"] { color: var(--ink); font-weight: 700; }
 .stepper .name { padding: 0 2px; overflow-wrap: anywhere; }
-@media (max-width: 520px) { .stepper li[data-state="done"] .name, .stepper li[data-state="todo"] .name { font-size: 0.72rem; } }
+.stepper.compact { margin: 5px 0 0; }
+.stepper.compact li { grid-template-columns: 100%; justify-items: end; gap: 5px; }
+.stepper.compact li:first-child { flex: 0 0 12px; justify-items: start; }
+.stepper.compact li::before, .stepper.compact li::after { top: 5px; left: 0; }
+.stepper.compact .dot { width: 12px; height: 12px; }
+.stepper.compact li[data-state="now"] .dot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--rule-tone, var(--brand-bright)) 22%, transparent); }
+.stepper.compact .name { padding: 0; white-space: nowrap; }
+.stepper.compact li:not(:first-child, :last-child) .name { transform: translateX(calc(50% - 6px)); }
+.stepper.compact li:not([data-state="now"]) .name { display: none; }
+@media (max-width: 520px) { .stepper:not(.compact) li[data-state="done"] .name, .stepper:not(.compact) li[data-state="todo"] .name { font-size: 0.72rem; } }
 
 /* 한 규제의 자세한 화면 */
 /* 글 폭은 860px로 묶는다. 칸의 폭을 minmax(0, 1fr)로 적어 두어야, 본문 폭을 다 쓰는 비교표(.pos-wide)가 있어도 다른 절들이 따라 넓어지지 않는다. */
@@ -79,6 +88,7 @@
 .pos-table td, .pos-table th { vertical-align: top; }
 .pos-table tbody th { font-size: 0.92rem; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; white-space: normal; text-transform: none; color: var(--ink); text-align: left; }
 .pos-table td { color: var(--ink-2); line-height: 1.6; }
+.pos-table td.agreed { background: var(--surface-2); color: var(--ink); font-weight: 500; }  /* 합의 문안의 칸 */
 .pos-table td.blank { color: var(--ink-3); font-size: var(--fs-s); }
 .pos-sources { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-s); color: var(--ink-3); }
 .pos-sources li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }

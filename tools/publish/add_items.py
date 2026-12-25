@@ -38,7 +38,7 @@ LEVELS = {"높음", "보통", "낮음"}
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{5,79}$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 DATE_OR_MONTH = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
-EVENT_KINDS = {"기한", "시행", "가격", "행사"}
+EVENT_KINDS = {"기한", "시행", "가격", "행사", "예정"}   # 예정: 의무나 시행이 아니라 자료 공개처럼 기관이 하겠다고 밝힌 일
 PUBLIC_FIELDS = ["id", "published", "title", "summary", "impact", "kind", "topic", "importance", "topics", "sourceCode", "sourceName", "link", "price"]
 
 

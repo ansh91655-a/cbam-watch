@@ -74,3 +74,15 @@ export function steps(rule, book) {
     ]),
   ]);
 }
+
+// 규제 목록의 줄(lines.js)에 적는 글: 따르는 절차와 지금 서 있는 곳. 절차가 없으면 null.
+export function stepLine(rule, book) {
+  const kind = rule.progress ? kindOf(book, rule.progress.kind) : null;
+  if (!kind) return null;
+  const where = current(kind, rule);
+  const tail = rule.progress.finished ? "모든 단계 완료" : `${rule.progress.total}단계 중 ${rule.progress.passed}단계 완료`;
+  return h("p", { class: "rule-fine" }, [
+    h("span", {}, [h("b", { text: kind.name }), ` ${tail}`]),
+    where.names.length ? h("span", { class: "rule-fine-now" }, [h("em", { text: where.label }), h("span", { text: where.names.join(", ") })]) : null,
+  ]);
+}

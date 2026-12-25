@@ -108,6 +108,12 @@
    "short": "기본값 고시 초안",
    "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document",
    "path": "collected/archive/pages/uk-values/notice-the-carbon-border-adjustment-mechanism-default-values-force-of-law-notice-draft.txt"
+  },
+  "uk-exemption-draft": {
+   "text": "영국 국세청: EU, 유럽경제지역(EEA), 스위스 원산지 제품의 CBAM 면제 법안 초안(2026년 11월 23일)",
+   "short": "면제 법안 초안 안내",
+   "url": "https://www.gov.uk/government/publications/draft-legislation-exemption-for-eu-eea-and-swiss-origin-goods-from-cbam",
+   "path": "collected/pages/items/bedbe763d8a1.txt"
   }
  },
  "chapters": [
@@ -8822,6 +8828,7 @@
      "title": "과세하지 않는 경우",
      "body": [
       "대상 품목을 영국으로 수입하더라도 수입자가 누구인지, 원산지가 어디인지에 따라 CBAM을 부과하지 않는 경우가 있습니다. 아래 그림은 제147조(1)과 (2)가 정한 경우를 차례로 확인하는 순서입니다.",
+      "2026년 11월 23일에는 EU, 유럽경제지역(EEA), 스위스 원산지 제품을 2027년 1월 1일 수입분부터 면제하는 법안 초안이 게시되었습니다. 영국 국세청은 이 법이 그날 이후에 제정될 것으로 예상하며, 제정되면 소급해 적용된다고 안내합니다. 제정되기 전까지는 시행 중인 법령에 따라 원산지 증빙을 포함한 기록을 계속 보관해야 하고, 초안의 내용은 제정 전에 바뀔 수 있습니다.",
       "재무부는 규정으로 과세하지 않는 경우를 더 정할 수 있습니다. 제147조가 정한 경우는 아래와 같습니다."
      ],
      "list": [
@@ -8897,6 +8904,16 @@
         "liability to duty was incurred by virtue of HMRC accepting a declaration of the good for a temporary admission procedure",
         "the good is treated as not having been imported as described in section 144(2) or (3) on that occasion",
         "there was no entitlement to make the declaration mentioned in subsection (4)(b)"
+       ]
+      },
+      {
+       "source": "uk-exemption-draft",
+       "label": "안내의 설명",
+       "contains": [
+        "CBAM goods originating in the EU, European Economic Area and Switzerland to be exempt from the UK CBAM from 1 January 2027",
+        "is expected to receive Royal Assent after this date, it will take effect retrospectively once enacted",
+        "including evidence demonstrating the origin of those goods",
+        "may change before it is enacted"
        ]
       }
      ]
@@ -9018,9 +9035,10 @@
       },
       {
        "source": "uk-govuk-changes",
-       "label": "2026년 11월 10일의 갱신",
+       "label": "2026년 11월 10일과 23일의 갱신",
        "contains": [
-        "ahead of registration opening on 1 January 2028"
+        "ahead of registration opening on 1 January 2028",
+        "from 1 January 2027, goods originating in the European Union (EU), European Economic Area (EEA) and Switzerland and being imported to the UK do not count towards your £50,000 Carbon Border Adjustment Mechanism (CBAM) threshold."
        ]
       },
       {
@@ -9070,7 +9088,8 @@
        "title": "합산하는 기간",
        "text": "매월 1일에 직전 12개월의 수입 가액을 합산합니다. 앞으로 30일 안에 수입할 가액이 5만 파운드 이상으로 예상될 때에도 의무가 발생합니다."
       }
-     }
+     },
+     "caveat": "영국 국세청은 2027년 1월 1일부터 EU, 유럽경제지역(EEA), 스위스 원산지 제품을 등록 기준의 가액에 넣지 않는다고 안내합니다. 근거가 되는 면제 법안은 2026년 11월 23일에 초안이 게시된 단계이며 아직 제정되지 않았습니다."
     },
     {
      "id": "rate-relief",
