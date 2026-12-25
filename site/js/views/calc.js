@@ -69,7 +69,7 @@ export async function render(main, arg) {
   const restored = () => basket.map((item) => restore(item, book, factorBook.paths)).filter(Boolean).map((one) => ({ input: { ...one, prices }, path: pathOf(one.path) }));
   const print = printBar(sheet, (title) => {
     const period = periodsOf(prices, state.year).find((one) => one.period === state.period);
-    return paper({ book, path: path(), state, now: estimate(book, path(), state), row: pair().row, items: restored(), price: period ? `${period.label} 가격` : "", today: today(), title });
+    return paper({ book, path: path(), state, now: estimate(book, path(), state), row: pair().row, items: restored(), price: period ? `${period.label} 가격${period.value === null ? " 게시 전" : ""}` : "", today: today(), title });
   });
 
   // 여러 품목 모아 보기: 담아 둔 추정을 조건으로 되살려 셈한다. 담기, 불러오기, 빼기를 한 뒤에는 '이 추정 담기' 단추로 초점을 돌려 둔다.

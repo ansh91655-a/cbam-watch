@@ -68,7 +68,7 @@
   "5-12"
  ],
  "items": [
-  {"sec": "1-1", "of": "c9512599d3", "short": "승인된 CBAM 신고인이 되어 수입 이듬해 9월 30일까지 신고서와 인증서를 제출해야 합니다. 다만 수소와 전력을 뺀 연간 수입량이 50톤을 넘지 않으면 승인이 필요 없습니다.", "roles": ["importer"], "sectors": []},
+  {"sec": "1-1", "of": "c9512599d3", "short": "승인된 CBAM 신고인이 되어 수입 이듬해 9월 30일까지 신고서와 인증서를 제출해야 합니다. 수소와 전력이 아닌 품목만 연간 50톤 이하로 수입하면 승인이 필요 없습니다(소량 면제). 수소와 전력은 양과 관계없이 승인이 필요합니다.", "roles": ["importer"], "sectors": []},
   {"sec": "1-2", "of": "226e141a34", "short": "2026년 1월 1일부터 확정기간에 들어섰습니다. 전환기간은 2023년 10월부터 2025년 12월까지였습니다.", "roles": [], "sectors": [], "later": {"text": "2025년 12월에 제안된 CBAM 개정안은 2026년 12월에 유럽의회와 EU 이사회의 합의 문안이 나와 두 기관의 공식 채택을 기다리고 있습니다.", "rule": "cbam-downstream", "basis": "규제 cbam-downstream(stage 잠정 합의, 공식 채택 대기: 상주대표위원회 2026-12-09, 유럽의회 환경위원회 2026-12-10 합의 문안 승인); data/regulations.json cbam-downstream timeline 2025-12-17, 2026-12-01, 2026-12-09, 2026-12-10"}},
   {"sec": "1-3", "of": "d023e1b720", "short": "EU로 수입되는 대상 품목의 내재배출량에 EU 생산자가 배출권거래제에서 부담하는 수준의 가격을 매기며, 수입자는 이에 해당하는 CBAM 인증서를 구매해야 합니다.", "roles": [], "sectors": []},
   {"sec": "1-4", "of": "513dbca12f", "short": "인증서 가격은 배출권 가격을 따르고, CBAM 부문의 무상할당이 2034년에 완전히 폐지될 때까지 CBAM은 무상할당을 받지 않는 배출량에만 적용됩니다.", "roles": [], "sectors": []},
@@ -106,7 +106,7 @@
   {"sec": "3-7", "of": "96dab725ca", "short": "수입량과 고유 내재배출량으로 정하되, 고유 내재무상할당량과 제3국에서 실질적으로 지불된 탄소가격으로 이미 충당된 배출량을 뺍니다.", "roles": ["importer", "agent"], "sectors": []},
   {"sec": "3-8", "of": "e8748618d4", "short": "EU 생산자가 같은 제품을 생산할 때 받을 무상할당만큼 내재배출량에서 빼며, 전력 수입에는 이 조정이 없습니다.", "roles": ["importer", "agent", "operator"], "sectors": []},
   {"sec": "3-9", "of": "1bf6600691", "short": "EU 배출권거래제 벤치마크를 조합하고 그 제도의 무상할당 규칙을 그대로 반영하는 원칙에 따라 CN 코드별로 정했습니다.", "roles": ["importer", "agent", "operator"], "sectors": []},
-  {"sec": "3-10", "of": "7435f035bd", "short": "원산지에서 실질적으로 지불된 탄소가격에 상응하는 만큼, 승인된 CBAM 신고인이 제출할 인증서 수의 차감을 청구할 수 있습니다.", "roles": ["importer", "agent", "operator"], "sectors": [], "later": {"text": "규정 (EU) 2025/2083의 개정으로 원산지가 아닌 제3국에서 실질적으로 지불된 탄소가격도 차감 대상이 되었고, 세부사항은 2026년 1월 1일부터 적용되는 이행규정 (EU) 2026/2498이 정합니다.", "rule": "ir-carbon-price", "basis": "data/laws/32026R2498.json: front (OJ L, 2026/2498, 16.11.2026, 'of 5 November 2026', based on Article 9(5) of Regulation (EU) 2023/956) and art-36 (applies from 1 January 2026); 규제 ir-carbon-price (status); data/laws/32025R2083.json recital (22)와 제9조 대체; data/laws/32023R0956.json art-9(1)(제3국에서 실질적으로 지불된 탄소가격)"}},
+  {"sec": "3-10", "of": "7435f035bd", "short": "원산지에서 실질적으로 지불된 탄소가격에 상응하는 만큼, 승인된 CBAM 신고인이 제출할 인증서 수의 차감을 청구할 수 있습니다.", "roles": ["importer", "agent", "operator"], "sectors": [], "later": {"text": "규정 (EU) 2025/2083의 개정으로 원산지가 아닌 제3국에서 실질적으로 지불된 탄소가격도 차감 대상이 되었습니다. 다만 내재배출량을 기본값으로 신고하면 연간 기본 탄소가격을 참조해서만 차감을 청구할 수 있습니다.", "rule": "ir-carbon-price", "basis": "data/laws/32026R2498.json: front (OJ L, 2026/2498, 16.11.2026, 'of 5 November 2026', based on Article 9(5) of Regulation (EU) 2023/956) and art-36 (applies from 1 January 2026); 규제 ir-carbon-price (status); data/laws/32025R2083.json recital (22)와 제9조 대체; data/laws/32023R0956.json art-9(1)(제3국에서 실질적으로 지불된 탄소가격), art-9(4)(기본값으로 신고할 때)"}},
   {"sec": "3-11", "of": "13fd175112", "short": "예산 수입을 창출하도록 설계된 제도는 아니며, 그런 수입이 생기면 EU 예산의 자체 재원이 될 예정입니다.", "roles": [], "sectors": []},
   {"sec": "4-1", "of": "03859d140d", "short": "같은 CN 코드 제품의 톤 단위 수량이 기본이며, 비료와 시멘트는 질소와 클링커 함량이 제품의 성능을 정하므로 그 함량으로 정의합니다.", "roles": ["operator", "verifier"], "sectors": ["fertilisers", "cement"]},
   {"sec": "4-2", "of": "f1939532b9", "short": "적용할 수 없으며, 고유 내재배출량은 8자리 CN 코드별로 따로 계산해야 합니다. 다만 CN 코드를 같은 생산공정으로 묶어야 하는 경우가 있습니다.", "roles": ["operator", "verifier"], "sectors": ["steel"]},
@@ -121,7 +121,7 @@
   {"sec": "4-11", "of": "1b057198e8", "short": "사용할 수 없습니다. 절단 활동의 배출량이 산입되지 않더라도 생산공정에 투입되는 절단 전 전구물질의 질량을 사용해야 합니다.", "roles": ["operator", "verifier"], "sectors": ["steel"]},
   {"sec": "4-12", "of": "d6e7a78da3", "short": "포함되지 않습니다. 산소는 CBAM 규정 부속서 I에 없어 수소의 전구물질로 보지 않으므로 그 내재배출량을 고려하지 않습니다.", "roles": ["operator", "verifier"], "sectors": ["hydrogen"]},
   {"sec": "4-13", "of": "9bbff542bc", "short": "같은 CN 코드 제품이면 배치들의 배출량을 가중평균하여 보고해야 하며, 물질수지 관리연속성 모델은 추적성의 증거로 사용할 수 없습니다.", "roles": ["operator", "verifier"], "sectors": ["fertilisers"]},
-  {"sec": "4-14", "of": "b312b89bc7", "short": "기본 기준 기간은 2026년 이후의 역년(달력상 연도) 전체이며, 이전 연도 데이터는 해당 기간의 데이터가 없고 생산 조건을 계속 대표할 때만 사용할 수 있습니다.", "roles": ["operator", "importer", "verifier"], "sectors": []},
+  {"sec": "4-14", "of": "b312b89bc7", "short": "기본 기준 기간은 역년(달력상 연도) 전체이며, 2026년보다 앞선 기간은 보고기간이 될 수 없습니다. 이전 연도 데이터는 해당 기간의 데이터가 없고 생산 조건을 계속 대표할 때만 사용할 수 있습니다.", "roles": ["operator", "importer", "verifier"], "sectors": []},
   {"sec": "4-15", "of": "2859bd1bda", "short": "단순제품은 내재배출량을 0으로 보는 투입 물질로 생산한 제품이고, 복합제품은 그 자체가 CBAM 대상 품목인 전구물질을 사용하여 생산한 제품입니다.", "roles": [], "sectors": []},
   {"sec": "4-16", "of": "22735118cf", "short": "직접배출량은 열과 냉기의 생산을 포함한 생산공정의 배출량이고, 간접배출량은 생산 중에 소비되는 전력의 생산에서 나오는 배출량입니다.", "roles": [], "sectors": []},
   {"sec": "4-17", "of": "4d2c4aa0a0", "short": "한 사업장이 복합제품과 그 전구물질을 생산하고 전구물질을 그 복합제품에 전부 사용하는 경우, 하나의 공동 생산공정으로 정의하는 방법입니다.", "roles": ["operator", "verifier"], "sectors": []},

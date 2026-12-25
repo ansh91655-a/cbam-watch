@@ -3,9 +3,9 @@ import { aheadByDay } from "../calendar/upcoming.js";
 
 const DEADLINE = "기한";
 
-// 일정선에 점으로 놓을 날들. 분기마다 돌아오는 의무(minor)만 있는 날은 빼고, 이름은 그날의 가장 무거운 일정으로 적는다.
+// 일정선에 점으로 놓을 날들. 분기마다 돌아오는 의무(minor)만 있는 날은 빼고 다른 일정이 있는 날에는 함께 세며, 이름은 그날의 가장 무거운 일정으로 적는다.
 export function daysIn(span, events, todayIso) {
-  return aheadByDay(events.filter((event) => !event.minor), todayIso).filter((one) => span.holds(one.date))
+  return aheadByDay(events, todayIso).filter((one) => span.holds(one.date) && one.events.some((event) => !event.minor))
     .map(({ date, events: list }) => ({ date, kind: list[0].kind, title: list[0].title, more: list.length - 1, event: list[0], events: list, at: span.at(date) }));
 }
 
