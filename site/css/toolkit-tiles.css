@@ -17,20 +17,20 @@
 .tile-more a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* 표지 그림: 종류마다 색 하나 */
-.cover { --cover: var(--brand); display: block; width: 54px; height: auto; filter: drop-shadow(0 1px 1px rgb(13 27 84 / 0.14)) drop-shadow(0 5px 8px rgb(13 27 84 / 0.13)); }
+.cover { --cover: var(--brand); display: block; width: 54px; height: auto; filter: drop-shadow(0 1px 1px rgb(20 37 62 / 0.14)) drop-shadow(0 4px 6px rgb(20 37 62 / 0.1)); }
 .cover[data-form="sheet"] { --cover: var(--t-emissions); }
 .cover[data-form="slides"], .cover[data-form="video"] { --cover: var(--t-events); }
-.cover[data-form="notice"] { --cover: var(--accent); }
+.cover[data-form="notice"] { --cover: var(--t-etc); }
 .cover[data-form="law"] { --cover: var(--t-legis); }
 .cv-page { fill: #fff; }
-.cv-fold { fill: #d5dcee; }
-.cv-line { fill: #c3cce2; }
+.cv-fold { fill: #d8dee6; }
+.cv-line { fill: #c7cfd9; }
 .cv-fill { fill: var(--cover); }
 .cv-dark { fill: color-mix(in srgb, var(--cover) 72%, #000); }
 .cv-ink { fill: var(--cover); }
 .cv-light { fill: rgb(255 255 255 / 0.6); }
-.cv-grid { fill: none; stroke: #c3cce2; stroke-width: 1; }
-.cv-stand { fill: none; stroke: #aab4cf; stroke-width: 2.4; stroke-linecap: round; }
+.cv-grid { fill: none; stroke: #c7cfd9; stroke-width: 1; }
+.cv-stand { fill: none; stroke: #aeb7c3; stroke-width: 2.4; stroke-linecap: round; }
 .cv-sign { fill: var(--cover); font: 700 24px/1 var(--font); }
 @media (max-width: 560px) {
   .tile { grid-template-columns: 44px minmax(0, 1fr); gap: 0 14px; padding: 15px 16px 14px; }

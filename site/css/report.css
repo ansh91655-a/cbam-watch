@@ -45,7 +45,7 @@
 .rep-step-art { width: 96px; height: 82px; }
 .rep-step-body { display: grid; gap: 4px; }
 .rep-step-body h3 { display: flex; align-items: center; gap: 9px; }
-.rep-step-no { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--deep-2); color: var(--accent); font-size: 0.82rem; font-weight: 800; }
+.rep-step-no { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--deep-2); color: var(--on-feat); font-size: 0.82rem; font-weight: 800; }
 .rep-step-body p { font-size: var(--fs-s); color: var(--ink-2); text-wrap: pretty; }
 .rep-step-sheets { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .rep-sheet { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 11px; padding: 6px 8px; border-radius: 12px; color: var(--ink); text-decoration: none; }
@@ -74,7 +74,7 @@
 .rep-cell[data-tone="optional"] { background: var(--cell-optional); }
 .rep-cell[data-tone="auto"] { background: var(--cell-auto); }
 .rep-cell[data-tone="none"] { color: #8a90a3; }
-.rep-cell[data-tone="error"] { color: #b3121f; }
+.rep-cell[data-tone="error"] { color: #a6323a; }
 /* 해당할 때에만 입력하는 칸: 양식에서도 다른 칸의 답에 따라 노란색이 되거나 흰색으로 남는다 */
 .rep-cell[data-tone="when"] { background: linear-gradient(118deg, var(--cell-must) 0 26%, var(--cell-none) 26.5%); }
 .rep-colours { display: grid; gap: 0 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 8px 22px; list-style: none; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }

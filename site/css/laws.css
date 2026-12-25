@@ -10,7 +10,7 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .law-search { min-width: 0; }
 .law-search > svg { flex: none; }
 .law-search input { flex: 1 1 0; width: 0; min-width: 0; height: 44px; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--fs-l); outline: none; }
-.law-search .btn-main { flex: none; box-shadow: none; }
+.law-search .btn-main { flex: none; }
 @media (max-width: 480px) { .law-search { padding-left: 14px; } .law-search > svg { display: none; } .law-search input { font-size: var(--fs-m); } .law-search .btn-main { padding-inline: 16px; } }
 .find-examples { display: flex; flex-wrap: wrap; gap: 8px; }
 .find-examples .chip { font-size: var(--fs-s); cursor: pointer; }

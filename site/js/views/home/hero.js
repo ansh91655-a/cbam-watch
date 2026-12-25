@@ -10,7 +10,7 @@ export function hero(book, events, items, dated, ordered = dated) {
   return h("section", { class: "hero bleed", "aria-label": "소개와 주요 현황" }, [photo("home", "hero", { eager: true, phone: "tall", className: "hero-photo" }), h("div", { class: "hero-inner" }, [
     h("div", { class: "hero-copy" }, [
       h("p", { class: "hero-fresh", "data-fresh": "" }),
-      h("h1", {}, ["EU 탄소국경조정제도", h("br"), "CBAM ", h("span", { class: "hl", text: "규제 동향" })]),
+      h("h1", {}, ["EU 탄소국경조정제도", h("br"), "CBAM 규제 동향"]),
       h("div", { class: "hero-actions" }, [
         h("a", { class: "btn btn-main", href: "#news", text: "새 소식 보기" }),
         priceChip(book),

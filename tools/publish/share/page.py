@@ -11,7 +11,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#050b24">
+<meta name="theme-color" content="#101d31">
 <title>{title} - {site}</title>
 <meta name="description" content="{text}">
 <meta property="og:type" content="article">
@@ -33,10 +33,10 @@ PAGE = """<!DOCTYPE html>
 }})();
 </script>
 <style>
-body {{ margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 14px; padding: 24px; background: #050b24; color: #ffffff; font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; }}
+body {{ margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 14px; padding: 24px; background: #101d31; color: #ffffff; font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; }}
 h1 {{ margin: 0; font-size: 1.4rem; }}
-p {{ margin: 0; line-height: 1.6; color: #c9d7ff; }}
-a {{ color: #ffcc00; }}
+p {{ margin: 0; line-height: 1.6; color: #ccd5e1; }}
+a {{ color: #cfdcec; }}
 </style>
 </head>
 <body>

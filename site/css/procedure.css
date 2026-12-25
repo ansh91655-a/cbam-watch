@@ -6,7 +6,7 @@
 [data-who="parliament"] { --who: var(--t-emissions); }
 [data-who="council"] { --who: var(--t-events); }
 [data-who="summit"] { --who: var(--t-abroad); }
-[data-who="court"] { --who: var(--t-legis); }
+[data-who="court"] { --who: var(--t-korea); }
 [data-who="states"] { --who: var(--t-price); }
 [data-who="committee"] { --who: var(--t-verify); }
 [data-who="advisory"], [data-who="auditors"] { --who: var(--t-etc); }

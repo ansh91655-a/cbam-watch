@@ -3,6 +3,7 @@
 // 절차가 적혀 있지 않은 규제에는 아무것도 그리지 않는다. 셈은 js/procedure/model.js, 함께 쓰는 조각은 js/procedure/parts.js, 모양은 css/procedure.css다.
 import { current, dots, kindOf, STATES, stepsOf, summary } from "../../procedure/model.js";
 import { dotTrack, stateMark, whoChips } from "../../procedure/parts.js";
+import { toneOf } from "../../rules/stages.js";
 import { h, safeLink } from "../../ui/dom.js";
 import { koreanDate } from "../../ui/format.js";
 import { outMark } from "../../ui/outmark.js";
@@ -60,7 +61,7 @@ export function steps(rule, book) {
   const where = current(kind, rule);
   const list = h("ol", { class: "ps-list" }, rows.map((step, index) => stepRow(book, kind, step, rows[index - 1])));
   const label = where.names.length ? `${where.label} 단계: ${where.names.join(", ")}` : "모든 단계 완료";
-  return h("section", { class: "stack rule-steps", "data-tone": rule.tone || "progress", "aria-labelledby": "h-steps" }, [
+  return h("section", { class: "stack rule-steps", "data-tone": toneOf(rule), "aria-labelledby": "h-steps" }, [
     h("div", { class: "sec-head" }, [h("h2", { id: "h-steps", text: "세부 절차" }), h("a", { href: `#procedure-${kind.key}`, text: `${kind.name} 안내` })]),
     h("div", { class: "ps-panel" }, [
       h("div", { class: "ps-top" }, [

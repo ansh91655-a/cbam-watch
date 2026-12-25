@@ -18,15 +18,14 @@
   body { width: 1200px; height: 630px; overflow: hidden; font-family: var(--font); color: #ffffff; background: var(--hero-bg); word-break: keep-all; -webkit-font-smoothing: antialiased; }
   .frame { position: relative; width: 1200px; height: 630px; padding: 58px 70px 60px; box-sizing: border-box; display: grid; grid-template-rows: auto 1fr auto; }
   .top { position: relative; z-index: 1; display: flex; align-items: center; gap: 26px; }
-  .top img { width: 104px; height: 104px; filter: drop-shadow(0 14px 30px rgba(3, 8, 30, .55)); }
+  .top img { width: 104px; height: 104px; filter: drop-shadow(0 14px 30px rgba(6, 12, 22, .55)); }
   .frame .brand { gap: 20px; }
   .frame .brand-word { font-size: 52px; }
   .frame .brand-name { padding-left: 23px; font-size: 40px; }
   .frame .brand-name::before { width: 4px; }
-  h1 { margin: 0; font-size: 78px; font-weight: 800; line-height: 1.17; letter-spacing: -0.04em; text-shadow: 0 2px 26px rgba(4, 9, 32, .75); }
-  h1 span { background: linear-gradient(90deg, #ffcc00, #ffe58a); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
-  .foot { position: relative; z-index: 1; display: flex; gap: 12px; }
-  .foot span { padding: 10px 24px; border: 1.5px solid rgba(170, 195, 255, .38); border-radius: 999px; background: rgba(60, 98, 220, .28); font-size: 29px; font-weight: 600; color: #e6edff; }
+  h1 { margin: 0; font-size: 78px; font-weight: 800; line-height: 1.17; letter-spacing: -0.04em; text-shadow: 0 2px 26px rgba(8, 15, 27, .75); }
+    .foot { position: relative; z-index: 1; display: flex; gap: 12px; }
+  .foot span { padding: 10px 24px; border: 1.5px solid rgba(190, 205, 224, .34); border-radius: 999px; background: rgba(120, 148, 184, .2); font-size: 29px; font-weight: 600; color: #e6ebf2; }
   /* 지도: 움직임은 끄고, 다 그려진 모습으로 찍는다 */
   .art { position: absolute; top: 14px; right: -50px; width: 780px; aspect-ratio: 1120 / 605; opacity: .92;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%, #000 94%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent); -webkit-mask-composite: source-in;
@@ -44,7 +43,7 @@
   <div id="art"></div>
   <div class="top"><img src="/site/assets/icon/mark.svg" alt=""><div class="brand"><span class="brand-word">CBAM</span><span class="brand-name">규제동향</span></div></div>
   <div class="copy">
-    <h1>EU 탄소국경조정제도<br>CBAM <span>규제 동향</span></h1>
+    <h1>EU 탄소국경조정제도<br>CBAM 규제 동향</h1>
   </div>
   <div class="foot"><span>소식</span><span>규정 원문·번역</span><span>해설서</span><span>기업 활용 자료</span></div>
 </div>

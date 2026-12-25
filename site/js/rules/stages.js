@@ -11,6 +11,9 @@ export function stageOf(rule) {
   return STAGES.includes(tone) ? tone : "progress";
 }
 
+// 단계의 색을 정하는 이름(data-tone). 한 규제의 진행선과 단계 표시가 같은 색이 되게 모두 이것을 쓴다.
+export const toneOf = (rule) => (stageOf(rule) === "adopted" ? "adopted" : rule.tone || "progress");
+
 // 규제 이름 아래의 한 줄. 시행 중인 것은 모두 같은 단계라 법령의 종류와 번호를, 나머지는 지금 단계를 적는다.
 export function underName(rule) {
   if (stageOf(rule) !== "live") return rule.stage;

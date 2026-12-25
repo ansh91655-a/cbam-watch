@@ -5,7 +5,7 @@ import { launch } from "../sitecheck/browser.mjs";
 import { serve } from "../sitecheck/serve.mjs";
 
 const OUT = "site/assets/icon";
-export const SHARE = "share-2.jpg";  // 그림을 고치면 번호를 올리고 site/index.html의 og:image도 함께 고친다
+export const SHARE = "share-3.jpg";  // 그림을 고치면 번호를 올리고 site/index.html의 og:image도 함께 고친다
 const ICONS = [
   ["favicon.svg", 32, "icon-32.png"],
   ["bleed.svg", 180, "icon-180.png"],

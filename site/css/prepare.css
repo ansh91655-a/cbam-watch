@@ -24,7 +24,7 @@
 .prep-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .prep-state { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
 .prep-state .count:focus { outline: none; }
-.prep-state .count:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 4px; border-radius: 4px; }
+.prep-state .count:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
 .prep-state .linklike { font-size: var(--fs-s); color: var(--link); }
 
 /* 묶음과 항목 */
@@ -35,7 +35,7 @@
 .prep-item + .prep-item { border-top: 1px solid var(--line-2); }
 /* 옮겨 온 항목: 마우스로 왔으면 잠깐의 표시로 알리고, 자판으로 왔으면 초점 테두리도 보인다 */
 .prep-item:focus { outline: none; }
-.prep-item:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 6px; border-radius: 8px; }
+.prep-item:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; border-radius: 8px; }
 /* 주소나 '다가오는 날짜'에서 넘어온 항목: 잠깐 표시한다 */
 .prep-item[data-flash="true"] { border-radius: 8px; background: var(--accent-soft); box-shadow: 0 0 0 10px var(--accent-soft); }
 /* 표시 칸: 칸보다 넓은 자리(28px)를 눌러도 표시된다 */
@@ -61,7 +61,7 @@
 .prep-links { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: var(--fs-s); }
 
 html[data-theme="midnight"] .prep-date[data-tone="due"], html[data-theme="midnight"] .prep-soon-card[data-tone="due"] .prep-soon-when b { color: var(--accent); }
-html[data-theme="midnight"] .prep-item[data-past="true"] .prep-date { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+html[data-theme="midnight"] .prep-item[data-past="true"] .prep-date { background: var(--surface); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
 
 @media (max-width: 640px) {
   .prep-list { padding: 2px 14px; }

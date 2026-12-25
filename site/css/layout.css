@@ -10,11 +10,11 @@
 .site-head { position: sticky; top: 0; z-index: 30; color: var(--on-deep); border-bottom: 1px solid var(--head-line); }
 /* 머리글의 유리 면은 뒤에 깐 한 겹에 둔다. 머리글 자체가 뒤를 흐리게 하면, 그 안에서 펼쳐지는 목록은 본문을 흐리게 하지 못한다(브라우저가 안쪽의 흐림을 바깥 것 안에 가둔다).
    화면 맨 위에 있을 때는 제 빛깔 그대로 두고(뒤가 본문의 밝은 바탕이라 비치면 빛깔이 바랜다), 내려가기 시작하면 유리가 된다 */
-.site-head::before { content: ""; position: absolute; inset: 0 0 -1px; z-index: -1; background: var(--head-bg); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.site-head::before { content: ""; position: absolute; inset: 0 0 -1px; z-index: -1; background: var(--head-bg); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 html:not([data-scrolled]) .site-head::before { background: var(--head-rest, var(--head-bg)); }
 .head-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--on-deep); text-decoration: none; }
-/* 이름표: 'CBAM' 글자, 노란 세로선(국경), '규제동향' */
+/* 이름표: 'CBAM' 글자, 금색 세로선(국경), '규제동향' */
 .brand-word { font-size: 1.36rem; font-weight: 800; letter-spacing: 0.03em; line-height: 1; }
 .brand-name { position: relative; padding-left: 14px; font-size: 1.04rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1; }
 .brand-name::before { content: ""; position: absolute; left: 0; top: 50%; width: 2px; height: 1.2em; background: var(--accent); transform: translateY(-50%); }
@@ -80,10 +80,9 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 .hero-inner { position: relative; display: grid; gap: 28px; padding-block: 56px 44px; }
 .hero-copy { position: relative; z-index: 2; display: grid; gap: 18px; max-width: 560px; }
 .hero-fresh { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 0; font-size: 0.8rem; color: var(--on-deep-3); font-variant-numeric: tabular-nums; }
-.hero-fresh::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+.hero-fresh::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #7fb894; }
 .hero-fresh[data-state="stale"]::before, .hero-fresh[data-state="bad"]::before { background: var(--accent); }
 .hero h1 { font-size: var(--fs-hero); font-weight: 700; letter-spacing: -0.03em; line-height: 1.16; }
-.hero h1 .hl { color: var(--hl-from); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
 /* 일정 그림 위의 한 줄: 새 소식 한 줄(home.css의 ticker). 일정 그림(.ahead)은 ahead.css */
 .hero-strip { position: relative; z-index: 2; display: flex; margin-top: -4px; }
@@ -108,7 +107,7 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .tabs a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 16px 7px 13px; border: 1px solid color-mix(in srgb, var(--on-deep) 24%, transparent); border-radius: 999px; background: var(--tab-bg); color: var(--on-deep-2); font-size: 0.92rem; font-weight: 600; text-decoration: none; transition: background 0.15s, border-color 0.15s, color 0.15s; }
 .tabs a:hover { border-color: color-mix(in srgb, var(--on-deep) 50%, transparent); color: var(--on-deep); }
-.tabs a[aria-current="page"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.tabs a[aria-current="page"] { border-color: var(--on-deep); background: var(--on-deep); color: var(--photo-deep); font-weight: 700; }
 .view-head h1 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -0.03em; }
 .view-head .lead { max-width: 88ch; color: var(--on-deep-2); text-wrap: pretty; }
 .view-head .fresh { font-size: 0.8rem; color: var(--on-deep-3); font-variant-numeric: tabular-nums; }
@@ -156,5 +155,5 @@ main:has(> .showcase:last-child) { padding-bottom: 0; }
 .freshness { font-variant-numeric: tabular-nums; }
 .freshness[data-state="stale"], .freshness[data-state="bad"] { color: var(--accent); }
 
-.preview-bar { position: sticky; bottom: 0; z-index: 25; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; padding: 9px 16px; background: var(--accent); color: var(--on-accent); font-size: var(--fs-s); font-weight: 600; }
+.preview-bar { position: sticky; bottom: 0; z-index: 25; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; padding: 9px 16px; background: var(--table-head); color: var(--table-head-ink); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--table-head-ink) 18%, transparent); font-size: var(--fs-s); font-weight: 600; }
 .preview-bar a { color: inherit; font-weight: 800; }

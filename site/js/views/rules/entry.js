@@ -1,6 +1,6 @@
 // 규제 하나를 목록에 놓는 칸: 왼쪽에 단계와 규제명, 한 줄 풀이, 오른쪽에 핵심 수치. 아직 움직이는 규제에는 절차의 길을 함께 그린다.
 // 핵심 수치가 없는 규제에는 그 자리에 현재 상황을 적는다.
-import { stageOf } from "../../rules/stages.js";
+import { stageOf, toneOf } from "../../rules/stages.js";
 import { h } from "../../ui/dom.js";
 import { day } from "../../ui/format.js";
 import { stepper } from "../../ui/stepper.js";
@@ -15,7 +15,7 @@ function entry(rule) {
   const facts = ((rule.glance || {}).facts || []).slice(0, FACTS);
   const going = !SETTLED.has(stageOf(rule)) && rule.path && rule.path.length;
   const next = rule.nextDate ? h("p", { class: "entry-next" }, [h("b", { text: "다음 일정" }), nextDay(rule), rule.next ? h("span", { text: rule.next }) : null]) : null;
-  return h("article", { class: "entry", "data-tone": rule.tone || "progress" }, [
+  return h("article", { class: "entry", "data-tone": toneOf(rule) }, [
     h("div", { class: "entry-name" }, [
       stageMark(rule),
       h("h3", {}, h("a", { href: `#rules-${rule.id}` }, ruleName(rule))),

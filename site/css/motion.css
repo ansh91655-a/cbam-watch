@@ -67,8 +67,8 @@
 .hero-fresh, .stage-chip { position: relative; }
 @media (prefers-reduced-motion: no-preference) {
   /* 마지막 갱신: 제때 갱신되고 있을 때만 점이 번진다 */
-  .hero-fresh[data-state="ok"]::after { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #4ade80; animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
-  html[data-theme="white"] .hero-fresh[data-state="ok"]::after { background: #16a34a; }
+  .hero-fresh[data-state="ok"]::after { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #7fb894; animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+  html[data-theme="white"] .hero-fresh[data-state="ok"]::after { background: var(--ok); }
   .ticker-tag i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) 0.6s infinite; }
   /* 아직 진행 중인 규제(협상, 예정, 분쟁)의 단계 표시 */
   .stage-chip:is([data-tone="progress"], [data-tone="planned"], [data-tone="dispute"])::after { content: ""; position: absolute; left: 11px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: currentColor; animation: ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
@@ -97,9 +97,9 @@ html[data-theme="white"] .nav-ink { background: var(--brand-bright); }
 
 /* 머리글: 조금이라도 내려오면 그림자가 생기고, 긴 글 화면에서는 읽은 만큼 아래 선이 찬다(js/ui/scrollcue.js) */
 .site-head { transition: box-shadow 0.25s; }
-html[data-scrolled] .site-head { box-shadow: 0 14px 34px -22px rgb(2 6 23 / 0.75); }
-.read-bar { position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: linear-gradient(90deg, var(--accent), var(--hl-to)); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
-html[data-theme="white"] .read-bar { background: linear-gradient(90deg, var(--brand), var(--brand-bright)); }
+html[data-scrolled] .site-head { box-shadow: 0 14px 34px -22px rgb(12 22 38 / 0.75); }
+.read-bar { position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+html[data-theme="white"] .read-bar { background: var(--brand); }
 /* 맨 위로 가는 단추: 한참 내려왔을 때만 보인다 */
 .to-top { position: fixed; right: 20px; bottom: 22px; z-index: 24; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink-2); box-shadow: var(--shadow-2); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.25s, transform 0.25s, color 0.15s, border-color 0.15s, visibility 0s 0.25s; }
 .to-top[data-show] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }

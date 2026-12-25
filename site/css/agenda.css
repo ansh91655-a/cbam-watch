@@ -34,10 +34,10 @@
 .ag-item { display: grid; gap: 4px; min-width: 0; border-radius: 4px; scroll-margin-top: 90px; }
 .ag-item + .ag-item { padding-top: 18px; border-top: 1px solid var(--line-2); border-radius: 0; }
 .ag-item:focus { outline: none; }
-.ag-item:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 6px; }
+.ag-item:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
 .ag-item[data-flash="true"] { background: var(--accent-soft); box-shadow: 0 0 0 10px var(--accent-soft); }
 .ag-item h4 { font-size: 1.06rem; font-weight: 750; letter-spacing: -0.015em; line-height: 1.5; text-wrap: pretty; }
-/* 종류, 제도, 되풀이, 대상을 한 줄에. 기한만 노란 바탕으로 가린다. 줄이 바뀌어 줄 앞에 남는 세로선은 왼쪽 바깥으로 내어 잘라 낸다(rules.css의 meta-line과 같다) */
+/* 종류, 제도, 되풀이, 대상을 한 줄에. 기한만 금색 바탕으로 가린다. 줄이 바뀌어 줄 앞에 남는 세로선은 왼쪽 바깥으로 내어 잘라 낸다(rules.css의 meta-line과 같다) */
 .ag-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; margin-left: -11px; clip-path: inset(0 0 0 11px); font-size: var(--fs-s); color: var(--ink-3); }
 .ag-meta > * { position: relative; margin: 0 10px 0 11px; }
 .ag-meta > * + *::after { content: ""; position: absolute; left: -11px; top: 50%; width: 1px; height: 0.8em; transform: translateY(-50%); background: var(--line); }

@@ -1,37 +1,35 @@
 /* 색 변형. 기본(네이비)의 값은 tokens.css에 있고, 여기에는 화이트와 미드나잇이 덮어쓰는 값만 적는다.
-   어느 변형도 EU 엠블럼(별 열두 개)이나 기관 로고를 쓰지 않는다. 색만 빌린다. */
+   어느 변형도 EU 엠블럼(별 열두 개)이나 기관 로고를 쓰지 않는다. */
 
 /* ── 화이트: 머리 쪽까지 밝게. 지도와 강조만 파랑 ── */
 html[data-theme="white"] {
   --head-bg: rgba(255, 255, 255, 0.9);
   --head-rest: rgba(255, 255, 255, 0.92);
-  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 32px -18px rgba(13, 27, 84, 0.24);
-  --head-line: #e4e9f5;
-  --hero-bg: linear-gradient(180deg, #ffffff, #f4f7ff);
-  --photo-deep: #f3f7ff;
-  --photo-veil: 243 247 255;
-  --band-bg: radial-gradient(640px 260px at 88% 130%, rgba(43, 89, 224, 0.14), transparent 65%), linear-gradient(120deg, #ffffff, #f0f4ff);
+  --head-line: #e3e7ec;
+  --hero-bg: #f7f8fa;
+  --photo-deep: #f4f6f8;
+  --photo-veil: 244 246 248;
+  --band-bg: #f4f6f8;
   --foot-bg: #ffffff;
-  --on-deep: #0b1230;
-  --on-deep-2: #3f486a;
-  --on-deep-3: #5d6787;
-  --tab-bg: #f1f3f9;
+  --on-deep: #17202c;
+  --on-deep-2: #363f4d;
+  --on-deep-3: #5e6979;
+  --tab-bg: #ffffff;
   --glass: rgba(255, 255, 255, 0.78);
-  --glass-line: #dde3f2;
-  --map-land: rgba(43, 89, 224, 0.24);
-  --map-eu: #2b59e0;
-  --map-kr: #e0a400;
-  --map-arc-from: #e0a400;
-  --map-lane-mid: #6f86dd;
-  --map-arc-to: #2b59e0;
-  --map-glow: rgba(43, 89, 224, 0.16);
-  --map-light: #003399;
-  --spark-ring: #ffffff;
+  --glass-line: #dce1e8;
+  --map-land: rgba(45, 91, 147, 0.24);
+  --map-eu: #2d5b93;
+  --map-kr: #b4861f;
+  --map-arc-from: #b4861f;
+  --map-lane-mid: #7d90ab;
+  --map-arc-to: #2d5b93;
+  --map-glow: rgba(45, 91, 147, 0.16);
+  --map-light: #1f3f6b;
   --on-deep-link: var(--link);
-  --hl-from: #003399;
-  --hl-to: #2b59e0;
 }
 html[data-theme="white"] .site-nav > a[aria-current="page"]::after { background: var(--brand-bright); }
+html[data-theme="white"] .tabs a[aria-current="page"] { border-color: var(--brand); background: var(--brand); color: var(--on-brand); }
+html[data-theme="white"] .share[data-state="done"] { border-color: var(--ok); color: var(--ok); }
 html[data-theme="white"] .hero, html[data-theme="white"] .view-head { border-bottom: 1px solid var(--line-2); }
 html[data-theme="white"] .ahead .yl-dot, html[data-theme="white"] .ahead .yl-dot[data-kind="가격"] { border-color: #ffffff; }
 html[data-theme="white"] .ahead .yl-dot[data-kind="가격"] { background: #ffffff; }
@@ -42,67 +40,68 @@ html[data-theme="white"] .btn-ghost { border-color: var(--line); background: #ff
 html[data-theme="white"] .btn-ghost:hover { border-color: var(--brand-bright); background: #ffffff; color: var(--brand-bright); }
 html[data-theme="white"] .feature .btn-ghost { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.08); color: #ffffff; }
 html[data-theme="white"] .law-open a { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.12); }
-html[data-theme="white"] .hero-fresh::before { background: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18); }
+html[data-theme="white"] .hero-fresh::before { background: var(--ok); }
 html[data-theme="white"] .site-foot { border-top: 1px solid var(--line-2); }
 html[data-theme="white"] .showcase { border-top: 1px solid var(--line-2); }
 html[data-theme="white"] .showcase .sector { box-shadow: var(--shadow-1); }
 html[data-theme="white"] .view-head .fresh[data-state="stale"], html[data-theme="white"] .freshness[data-state="stale"] { color: var(--warn); }
 
-/* ── 미드나잇: 본문까지 어둡게 ── */
+/* ── 미드나잇: 본문까지 어둡게 ── 인쇄할 때는 흰 종이에 찍히므로 이 값을 쓰지 않는다 */
+@media not print {
 html[data-theme="midnight"] {
   color-scheme: dark;
-  --bg: #060b22;
-  --surface: #0d1535;
-  --surface-2: #131d47;
-  --ink: #eef1fb;
-  --ink-2: #bac4e6;
-  --ink-3: #93a0cb;
-  --line: #28335f;
-  --line-2: #1c2650;
-  --brand: #8fa9ff;
-  --brand-strong: #b9c8ff;
-  --brand-bright: #7c9bff;
-  --brand-soft: #18245a;
-  --on-brand: #060b22;
-  --accent-soft: #3d340c;
-  --link: #9db4ff;
-  --ok: #4ade80;
-  --warn: #fbbf24;
-  --bad: #ff8f8f;
-  --foot-bg: #040817;
-  --feat-bg: linear-gradient(135deg, #15215c, #1d3190);
-  --tip-bg: #1d3190;
-  --table-head: #2a3f9e;   /* 바탕이 이미 남색이라 한 단계 밝게 띄운다 */
-  --t-law: #7c9bff;
-  --t-legis: #a595ff;
-  --t-declare: #5cc3f2;
-  --t-emissions: #45d0c1;
-  --t-verify: #5fd08c;
-  --t-price: #ffcc00;
-  --t-korea: #ff8fae;
-  --t-abroad: #b99cff;
-  --t-events: #ffa26b;
-  --t-etc: #93a0cb;
-  --pane: rgba(24, 37, 92, 0.5);
-  --pane-2: rgba(33, 48, 112, 0.72);
-  --pane-line: rgba(160, 182, 255, 0.16);
-  --frost-bg: rgba(10, 17, 50, 0.86);
-  --field:
-    radial-gradient(64vw 72vh at 3% 0%, rgba(43, 89, 224, 0.34), transparent 70%),
-    radial-gradient(50vw 60vh at 100% 4%, rgba(255, 204, 0, 0.07), transparent 68%),
-    radial-gradient(64vw 74vh at 96% 100%, rgba(43, 89, 224, 0.3), transparent 70%),
-    radial-gradient(52vw 62vh at 4% 100%, rgba(122, 72, 214, 0.18), transparent 68%);
+  --bg: #0c131d;
+  --surface: #141e2c;
+  --surface-2: #1b283a;
+  --ink: #e9edf3;
+  --ink-2: #b6c0ce;
+  --ink-3: #94a0b1;
+  --line: #2f3e53;
+  --line-2: #233044;
+  --brand: #9db8da;
+  --brand-strong: #bccde4;
+  --brand-bright: #86a8d2;
+  --brand-soft: #1f2f47;
+  --on-brand: #0c131d;
+  --accent-soft: #3a3018;
+  --focus: #b4861f;
+  --link: #a9c3e4;
+  --ok: #7fbf98;
+  --warn: #d9b25c;
+  --bad: #e39a9a;
+  --foot-bg: #080e16;
+  --feat-bg: #1d304b;
+  --tip-bg: #25405f;
+  --table-head: #263d5c;   /* 바탕이 이미 남색이라 한 단계 밝게 띄운다 */
+  --t-law: #86a8d2;
+  --t-legis: #a3a6d3;
+  --t-declare: #86b7cd;
+  --t-emissions: #83bdb3;
+  --t-verify: #8fbd9a;
+  --t-price: #d2a640;
+  --t-korea: #d79aa7;
+  --t-abroad: #b7a8d4;
+  --t-events: #d6a07c;
+  --t-etc: #94a0b1;
+  --pane: rgba(26, 38, 55, 0.8);
+  --pane-2: rgba(33, 47, 67, 0.85);
+  --pane-line: rgba(170, 190, 215, 0.14);
+  --frost-bg: rgba(14, 22, 34, 0.92);
   --shadow-1: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 32px -18px rgba(0, 0, 0, 0.7);
   --shadow-2: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.45), 0 28px 60px -24px rgba(0, 0, 0, 0.8);
-  --chart-line: #5b82f5;
-  --chart-line-2: #dd7435;
-  --chart-line-3: #22a896;
+  --chart-line: #5f86d0;
+  --chart-line-2: #cc7743;
+  --chart-line-3: #35ab8c;
+}
 }
 html[data-theme="midnight"] .quote { background: var(--surface-2); }
 /* 표와 수치 칸의 바탕(--pane-2)은 다른 칸보다 밝아, 줄 사이의 선과 그래프의 눈금도 한 단계 밝게 한다 */
-html[data-theme="midnight"] :is(.table-wrap, .stats, .chart-card, .sheet-default, .sector-facts, .fig-compare, .fig-matrix) { --line-2: #3a4780; --chart-grid: #3a4780; }
+html[data-theme="midnight"] :is(.table-wrap, .stats, .chart-card, .sheet-default, .sector-facts, .fig-compare, .fig-matrix) { --line-2: #3a4a62; --chart-grid: #3a4a62; }
 /* 이 변형의 대표색은 밝은 파랑이라 단추의 흰 글자가 묻힌다. 글자를 어둡게 한다. */
-html[data-theme="midnight"] .btn-primary { color: #0b1230; }
+html[data-theme="midnight"] .btn-primary { color: var(--on-brand); }
+/* 고른 칸과 차례의 번호는 바탕에 묻히지 않게 한 단계 밝힌다 */
+html[data-theme="midnight"] :is(.seg button[aria-pressed="true"], .sector-pages a[aria-current="page"]) { background: #2f4361; }
+html[data-theme="midnight"] :is(.fig-no, .rep-step-no) { background: var(--brand); color: var(--on-brand); }
 
 /* ── 투명한 면을 줄여 달라고 한 기기(운영체제의 '투명도 줄이기')에서는 유리 면을 불투명한 면으로 바꾸고 빛의 바탕을 걷는다 ── */
 @media (prefers-reduced-transparency: reduce) {

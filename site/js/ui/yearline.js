@@ -42,7 +42,7 @@ function monthAxis(span) {
 
 const dateText = (event) => (String(event.date).length === 7 ? `${koreanDate(event.date, false)} 중` : koreanDate(event.date, false));
 
-// span: calendar/span.js의 기간. 고를 수 있는 것: plain(범례에서 기본 점(파랑)이 뜻하는 일정의 종류), most(이름표를 그만큼까지만 단다),
+// span: calendar/span.js의 기간. 고를 수 있는 것: plain(범례에서 기본 점(남색)이 뜻하는 일정의 종류), most(이름표를 그만큼까지만 단다),
 // below(달의 눈금 아래에 붙여 함께 밀리게 할 것), hint(이름표가 다 달리지 않았을 때 아래에 적는 글).
 export function timeLine(events, span, todayIso, onPick, { plain = "시행, 행사", most = Infinity, below = null, hint = "점을 선택하면 일정 상세로 이동합니다." } = {}) {
   const inSpan = span.holds(todayIso);

@@ -1,6 +1,6 @@
 {
  "note": "링크를 보낼 때 뜨는 미리보기(카카오톡 등)의 글과 그림. 화면마다 공유용 쪽(s/<주소>.html)을 만들 때 쓴다(tools/publish/share). pictures는 그림(assets/share/<version>/<key>.jpg)에 적는 말과 삽화이고, node tools/art/share.mjs로 찍는다. 그림을 고치면 version을 올린다(미리보기는 그림을 주소별로 저장해 두므로 같은 주소면 옛 그림이 계속 보인다). screens는 메뉴의 제목과 설명이다. 소식, 규제, 해설서, 규정 원문은 자료에서 제목과 설명을 만들고, 어느 그림을 쓸지만 여기에서 정한다(topics, groups, chapters, laws, sectors). 바뀌는 값(가격, 날짜)은 적지 않는다.",
- "version": 1,
+ "version": 2,
  "default": "news",
  "pictures": [
   {"key": "news", "art": "news", "kicker": "CBAM 규제동향", "title": ["소식"]},

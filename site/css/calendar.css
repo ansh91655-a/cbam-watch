@@ -12,7 +12,7 @@
 .year-ways { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 0 auto; font-size: var(--fs-s); }
 .year-ways a { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
 
-/* 한 달의 달력(ui/monthgrid.js). 점의 색은 일정선과 같다: 파랑은 시행, 노랑은 기한, 테두리만 있는 것은 가격 게시 */
+/* 한 달의 달력(ui/monthgrid.js). 점의 색은 일정선과 같다: 남색은 시행, 금색은 기한, 테두리만 있는 것은 가격 게시 */
 .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); font-size: 0.8rem; text-align: center; font-variant-numeric: tabular-nums; }
 .cal-days .wd { height: 24px; font-size: 0.72rem; color: var(--ink-3); }
 .cal-days > * { display: grid; place-items: center; height: 28px; }
