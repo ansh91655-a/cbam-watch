@@ -12,7 +12,7 @@
 .ag-month { display: grid; grid-template-columns: 214px minmax(0, 1fr); gap: 0 44px; padding: 26px 30px 24px; }
 .ag-panel > * + * { border-top: 1px solid var(--line); }
 .ag-side { position: sticky; top: calc(var(--head-h, 64px) + 20px); align-self: start; display: grid; gap: 10px; }
-.ag-side h3 { display: flex; align-items: baseline; justify-content: space-between; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+.ag-side h3 { display: flex; align-items: baseline; justify-content: space-between; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 .ag-side h3 small { font-size: var(--fs-s); font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
 .ag-none { display: flex; align-items: baseline; gap: 14px; padding: 13px 30px; color: var(--ink-3); }
 .ag-none h3 { font-size: var(--fs-m); font-weight: 700; }
@@ -26,7 +26,7 @@
 .ag-day + .ag-day { border-top: 1px solid var(--line-2); }
 .ag-when { display: grid; align-content: start; gap: 1px; font-variant-numeric: tabular-nums; }
 .ag-when time { display: flex; align-items: baseline; gap: 3px; }
-.ag-when b { font-size: 1.06rem; font-weight: 750; letter-spacing: -0.015em; }
+.ag-when b { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.015em; }
 .ag-when time span { color: var(--ink-3); }
 .ag-left { font-size: var(--fs-s); font-weight: 600; color: var(--link); }
 .ag-undated { font-size: var(--fs-s); color: var(--ink-3); }
@@ -36,7 +36,7 @@
 .ag-item:focus { outline: none; }
 .ag-item:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
 .ag-item[data-flash="true"] { background: var(--accent-soft); box-shadow: 0 0 0 10px var(--accent-soft); }
-.ag-item h4 { font-size: 1.06rem; font-weight: 750; letter-spacing: -0.015em; line-height: 1.5; text-wrap: pretty; }
+.ag-item h4 { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.5; text-wrap: pretty; }
 /* 종류, 제도, 되풀이, 대상을 한 줄에. 기한만 금색 바탕으로 가린다. 줄이 바뀌어 줄 앞에 남는 세로선은 왼쪽 바깥으로 내어 잘라 낸다(rules.css의 meta-line과 같다) */
 .ag-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; margin-left: -11px; clip-path: inset(0 0 0 11px); font-size: var(--fs-s); color: var(--ink-3); }
 .ag-meta > * { position: relative; margin: 0 10px 0 11px; }
@@ -51,7 +51,7 @@
 .ag-more > summary { width: fit-content; color: var(--ink-2); font-weight: 600; cursor: pointer; }
 .ag-more > summary:hover { color: var(--link); }
 .ag-more[open] { flex-basis: 100%; margin-top: 2px; }
-.ag-more-body { display: grid; gap: 12px; margin-top: 8px; padding: 14px 18px; border-radius: 8px; background: var(--surface-2); }
+.ag-more-body { display: grid; gap: 12px; margin-top: 8px; padding: 14px 18px; border-radius: var(--radius); background: var(--surface-2); }
 .ag-aside { display: grid; gap: 1px; max-width: 60em; color: var(--ink-2); }
 .ag-aside b { font-weight: 700; color: var(--ink); }
 .ag-onward a { font-weight: 650; }

@@ -21,12 +21,12 @@
    { "item": "20260210-compass-384eb2", "text": "확대 예정 품목 한-EU 연계표" },
    { "item": "20260626-compass-e58b5d", "text": "EU 품목분류 사전심사 가이드북" }
   ] },
-  { "code": "emissions", "name": "배출량 산정", "about": "사업장 모니터링과 제품별 내재배출량 산정", "photo": "refinery", "links": [
+  { "code": "emissions", "name": "배출량 산정", "about": "사업장 모니터링과 제품별 내재배출량 산정", "photo": "chimneys", "links": [
    { "item": "20260616-keco-cbam-2abaaa", "text": "배출량 산정 실무 핸드북" },
    { "href": "#handbook-embedded", "text": "해설서: 내재배출량" },
    { "href": "#countries", "text": "국가별 기본값 비교" }
   ] },
-  { "code": "report", "name": "보고서 작성", "about": "EU 공식 양식의 작성과 제3국 사업자 포털 등록", "photo": "files", "links": [
+  { "code": "report", "name": "보고서 작성", "about": "EU 공식 양식의 작성과 제3국 사업자 포털 등록", "photo": "paperform", "links": [
    { "item": "20261222-ec-news-80320d", "text": "배출량 보고서 양식" },
    { "href": "#report", "text": "시트별 작성 안내" },
    { "item": "20260303-compass-8afa5b", "text": "포털 접근 권한 신청 가이드" }

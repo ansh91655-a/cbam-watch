@@ -2,7 +2,7 @@
    문단과 표, 수식은 laws-text.css, 목차는 laws-toc.css에 있다 */
 
 /* 넓게 쓰는 화면(원문과 번역을 나란히 볼 때). 머리 띠와 본문이 함께 넓어진다 */
-body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner { max-width: min(max(1480px, var(--maxw)), 100%); }
+body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .tabs, body[data-wide] .head-inner { max-width: min(max(1480px, var(--maxw)), 100%); }
 
 /* 찾기: 큰 검색 칸과 예시 */
 .law-search { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 18px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--pane-2); box-shadow: var(--shadow-1); color: var(--ink-3); }
@@ -39,7 +39,7 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .find-panel h2 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; color: var(--brand); }
 .find-lead { font-size: var(--fs-s); color: var(--ink-2); }
 .find-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
-.find-form input { box-sizing: border-box; min-width: 0; height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--pane-2); color: var(--ink); font: inherit; font-size: var(--fs-s); }
+.find-form input { box-sizing: border-box; min-width: 0; height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--pane-2); color: var(--ink); font: inherit; font-size: var(--fs-s); }
 .find-form input:focus { border-color: var(--brand-bright); outline: none; }
 .find-form .btn { padding-inline: 14px; }
 .find-panel .find-examples .chip { padding: 3px 10px; font-size: 0.78rem; }
@@ -49,7 +49,7 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .find-more { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-s); font-weight: 600; }
 .law-open { display: grid; gap: 8px; padding: 16px 18px; border-radius: var(--radius-l); background: var(--feat-bg); color: var(--on-feat); }
 .law-open p { font-size: var(--fs-s); color: var(--on-feat-2); }
-.law-open a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border: 1px solid var(--glass-line); border-radius: 12px; background: var(--glass); color: var(--on-feat); font-size: var(--fs-s); font-weight: 600; text-decoration: none; }
+.law-open a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border: 1px solid var(--glass-line); border-radius: var(--radius); background: var(--glass); color: var(--on-feat); font-size: var(--fs-s); font-weight: 600; text-decoration: none; }
 .law-open a:hover { border-color: var(--accent); color: var(--accent); }
 
 /* 문서의 갈래: 바로 내려가는 단추, 구성 그림, 접어 둔 목록 */
@@ -110,7 +110,7 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .law-fixed-note { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-bottom: 10px; padding: 9px 14px; border-left: 3px solid var(--warn); background: var(--surface-2); font-size: var(--fs-s); color: var(--ink); }
 .law-fold-tools { display: flex; justify-content: flex-end; padding: 4px 0 8px; }
 /* 조각에 이어진 것(의무 일정, 소식, 용어). 접어 두고, 펼치면 갈래마다 한 줄씩 보인다 */
-.law-linked { margin-top: 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface-2); font-size: var(--fs-s); }
+.law-linked { margin-top: 12px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface-2); font-size: var(--fs-s); }
 .law-linked > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 9px 14px; cursor: pointer; font-weight: 650; color: var(--ink-2); }
 .law-linked > summary .count { font-weight: 500; }
 .law-linked[open] > summary { border-bottom: 1px solid var(--line-2); }
@@ -124,7 +124,7 @@ body[data-wide] main, body[data-wide] .band-inner, body[data-wide] .head-inner {
 .law-note .law-linked { margin: 4px 0 2px; background: var(--surface); }
 @media (max-width: 640px) { .law-linked-row { grid-template-columns: minmax(0, 1fr); } }
 /* 받아 둘 때 뒷부분을 뺀 부속서의 끝: 싣지 않은 부분이 있다고 알린다 */
-.law-cut-note { margin: 12px 0; padding: 10px 14px; border: 1px dashed var(--line); border-radius: 12px; background: var(--surface-2); font-size: var(--fs-s); color: var(--ink-2); }
+.law-cut-note { margin: 12px 0; padding: 10px 14px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--surface-2); font-size: var(--fs-s); color: var(--ink-2); }
 .law-fold summary { display: flex; align-items: baseline; gap: 10px; padding: 2px 0 8px; font-weight: 700; cursor: pointer; }
 .law-fold:not([open]) summary { padding-bottom: 6px; }
 .law-source { font-size: var(--fs-s); color: var(--ink-3); }

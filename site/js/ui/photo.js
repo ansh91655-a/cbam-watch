@@ -12,15 +12,21 @@ function image(id, shape, eager) {
   return h("img", { alt: "", width, height, decoding: "async", loading: eager ? null : "lazy", fetchpriority: eager ? "high" : null, onerror: (event) => event.target.remove(), src: `assets/photos/${id}-${shape}.webp` });
 }
 
-// name: 그림의 이름, shape: 쓰임새(hero, band, card). phone: 휴대폰에서 바꿔 쓸 쓰임새
-export function photo(name, shape, { eager = false, phone = "", className = "" } = {}) {
+const frame = (body, className = "") => h("span", { class: `photo ${className}`.trim(), "aria-hidden": "true" }, body);
+
+// name: 그림의 이름, shape: 쓰임새(band, card)
+export function photo(name, shape, { eager = false, className = "" } = {}) {
   const id = photoFor(name);
-  if (!id) return null;
-  const picture = phone
-    ? h("picture", {}, [h("source", { media: "(max-width: 700px)", srcset: `assets/photos/${id}-${phone}.webp` }), image(id, shape, eager)])
-    : image(id, shape, eager);
-  return h("span", { class: `photo ${className}`.trim(), "aria-hidden": "true" }, picture);
+  return id ? frame(image(id, shape, eager), className) : null;
 }
 
+// 화면을 가득 채우는 사진(첫 화면의 장면). id를 바로 받고, 휴대폰에는 세로로 자른 것을 준다
+export const widePhoto = (id, eager = false) => frame(h("picture", {}, [
+  h("source", { media: "(max-width: 700px)", srcset: `assets/photos/${id}-tall.webp` }), image(id, "hero", eager),
+]));
+
+// 세로로 자른 사진(첫 화면의 바로가기와 부문별 정보처럼 세로로 긴 칸)
+export const tallPhoto = (name) => { const id = photoFor(name); return id ? frame(image(id, "tall", false)) : null; };
+
 // 사진의 id를 바로 적는 자리(기업 활용 자료의 묶음과 업무 순서)의 카드 사진
-export const cardPhoto = (id, className = "") => (id ? h("span", { class: `photo ${className}`.trim(), "aria-hidden": "true" }, image(id, "card", false)) : null);
+export const cardPhoto = (id, className = "") => (id ? frame(image(id, "card", false), className) : null);

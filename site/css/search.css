@@ -10,7 +10,7 @@
 .head-search input { flex: 1 1 0; width: 0; min-width: 0; height: 100%; padding: 0 6px 0 0; border: 0; background: none; color: var(--on-deep); font-size: 0.9rem; outline: none; }
 .head-search input::placeholder { color: var(--on-deep-3); opacity: 1; }
 .head-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
-.head-search kbd { flex: none; margin-right: 10px; padding: 0 6px; border: 1px solid var(--glass-line); border-radius: 5px; font-family: inherit; font-size: 0.72rem; line-height: 1.5; color: var(--on-deep-3); }
+.head-search kbd { flex: none; margin-right: 10px; padding: 0 6px; border: 1px solid var(--glass-line); border-radius: var(--radius); font-family: inherit; font-size: 0.72rem; line-height: 1.5; color: var(--on-deep-3); }
 .head-search:focus-within kbd, .head-search input:not(:placeholder-shown) + kbd { display: none; }
 /* 한 줄 머리글에 칸까지 넣을 자리가 없는 너비: 단추만 */
 @media (min-width: 1001px) and (max-width: 1199px) {

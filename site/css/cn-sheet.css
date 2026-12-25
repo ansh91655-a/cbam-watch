@@ -35,19 +35,19 @@
 .sheet-cells > div + div { border-left: 1px solid var(--line-2); }
 .sheet-cells dt { font-size: 0.76rem; line-height: 1.4; color: var(--ink-3); }
 .sheet-cells dd { margin: 0; font-size: 1.02rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-2); }
-.sheet-cells .sheet-cell-strong dd { font-weight: 800; color: var(--ink); }
+.sheet-cells .sheet-cell-strong dd { font-weight: 700; color: var(--ink); }
 
 /* 비용의 어림 */
 .sheet-stats { display: flex; flex-wrap: wrap; gap: 8px 34px; }
 .sheet-stats p { display: grid; gap: 0; }
 .sheet-stats p > span { font-size: var(--fs-s); font-weight: 600; color: var(--ink-3); }
-.sheet-stats b { font-size: 1.9rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.sheet-stats b { font-size: 1.9rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .sheet-stats small { margin-left: 4px; font-size: 0.95rem; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
 .sheet-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .sheet-how { font-size: var(--fs-s); line-height: 1.65; color: var(--ink-2); }
 .sheet-foot { max-width: 110ch; }
 .sheet-years { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
-.sheet-years li { display: grid; grid-template-columns: 3.7em minmax(36px, 1fr) 6.6em 4.4em; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 8px; }
+.sheet-years li { display: grid; grid-template-columns: 3.7em minmax(36px, 1fr) 6.6em 4.4em; align-items: center; gap: 10px; padding: 5px 8px; border-radius: var(--radius); }
 .sheet-years li[aria-current] { background: var(--surface-2); font-weight: 700; }
 .sheet-year { color: var(--ink-2); }
 .sheet-bar { height: 8px; border-radius: 4px; background: var(--surface-2); }

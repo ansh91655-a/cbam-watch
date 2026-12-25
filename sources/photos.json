@@ -12,8 +12,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "hero": [0.5, 0.775],
-    "tall": [0.5, 0.79, 1.0],
+    "hero": [0.34, 0.775, 1.45],
+    "tall": [0.43, 0.9, 2.6],
     "card": [0.5, 0.7, 1.25]
    }
   },
@@ -28,51 +28,9 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
+    "tall": [0.42, 0.55],
     "band": [0.5, 0.55],
     "card": [0.42, 0.55]
-   }
-  },
-  {
-   "id": "dunes",
-   "place": "네덜란드 베이크안제이",
-   "shows": "모래언덕 너머의 고로",
-   "author": "Anton Eprev",
-   "published": "2019-09-11",
-   "page": "https://unsplash.com/photos/grass-field-SQEo2zSXB04",
-   "file": "https://images.unsplash.com/photo-1568229604627-a52511e7bd04",
-   "licence": "Unsplash License",
-   "checked": "2026-12-25",
-   "cuts": {
-    "band": [0.5, 0.42],
-    "card": [0.5, 0.5]
-   }
-  },
-  {
-   "id": "hamburg",
-   "place": "독일 함부르크",
-   "shows": "항구의 크레인",
-   "author": "Thomas Grams",
-   "published": "2019-04-28",
-   "page": "https://unsplash.com/photos/boats-on-ocean-glQ8KHegBYI",
-   "file": "https://images.unsplash.com/photo-1556444489-1fcb262616bd",
-   "licence": "Unsplash License",
-   "checked": "2026-12-25",
-   "cuts": {
-    "band": [0.5, 0.72]
-   }
-  },
-  {
-   "id": "barcelona",
-   "place": "스페인 바르셀로나",
-   "shows": "컨테이너 부두",
-   "author": "Olga Subach",
-   "published": "2019-07-12",
-   "page": "https://unsplash.com/photos/aerial-view-photo-of-freight-containers-Zuxxq0iHkN4",
-   "file": "https://images.unsplash.com/photo-1562892302-97faedd66f1c",
-   "licence": "Unsplash License",
-   "checked": "2026-12-25",
-   "cuts": {
-    "band": [0.5, 0.45]
    }
   },
   {
@@ -86,22 +44,10 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [0.5, 0.81, 1.22],
+    "hero": [0.5, 0.82, 1.95],
+    "tall": [0.5, 0.8, 2.3],
+    "band": [0.5, 0.81, 1.5],
     "card": [0.5, 0.78, 1.15]
-   }
-  },
-  {
-   "id": "river",
-   "place": "프랑스 스트라스부르",
-   "shows": "강 건너에서 본 유럽의회",
-   "author": "Jonathan Marchal",
-   "published": "2022-04-24",
-   "page": "https://unsplash.com/photos/a-wooden-dock-leading-to-a-building-TLNahr6uv9M",
-   "file": "https://images.unsplash.com/photo-1650789922827-9fd608d9a1b3",
-   "licence": "Unsplash License",
-   "checked": "2026-12-25",
-   "cuts": {
-    "band": [0.5, 0.45]
    }
   },
   {
@@ -130,6 +76,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
+    "tall": [0.55, 0.5],
     "band": [0.5, 0.55],
     "card": [0.55, 0.55]
    }
@@ -145,6 +92,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
+    "tall": [0.55, 0.5],
     "band": [0.5, 0.5],
     "card": [0.55, 0.5]
    }
@@ -160,6 +108,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
+    "tall": [0.45, 0.7, 1.2],
     "band": [0.5, 0.72],
     "card": [0.45, 0.75, 1.5]
    }
@@ -175,6 +124,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
+    "tall": [0.5, 0.55],
     "band": [0.5, 0.55],
     "card": [0.5, 0.55]
    }
@@ -190,6 +140,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
+    "tall": [0.5, 0.55],
     "band": [0.5, 0.55],
     "card": [0.5, 0.55]
    }
@@ -205,6 +156,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
+    "tall": [0.5, 0.5],
     "band": [0.5, 0.5],
     "card": [0.5, 0.5]
    }
@@ -220,7 +172,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [0.5, 0.45],
+    "band": [0.42, 0.62, 1.55],
     "card": [0.5, 0.5]
    }
   },
@@ -235,23 +187,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [0.5, 0.45],
     "card": [0.5, 0.5]
-   }
-  },
-  {
-   "id": "planner",
-   "place": "",
-   "shows": "월간 일정표",
-   "author": "Eric Rothermel",
-   "published": "2015-06-28",
-   "page": "https://unsplash.com/photos/open-monthly-planner-on-wooden-desk-FoKO4DpXamQ",
-   "file": "https://images.unsplash.com/photo-1435527173128-983b87201f4d",
-   "licence": "Unsplash License",
-   "checked": "2026-12-25",
-   "cuts": {
-    "band": [0.55, 0.45],
-    "card": [0.6, 0.45]
    }
   },
   {
@@ -265,8 +201,9 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [0.8, 0.3, 1.5],
-    "card": [0.8, 0.36, 1.55]
+    "tall": [0.71, 0.5, 1.8],
+    "band": [0.6, 0.62, 1.5],
+    "card": [0.69, 0.62, 1.7]
    }
   },
   {
@@ -280,8 +217,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [0.5, 0.6],
-    "card": [0.5, 0.55]
+    "band": [0.5, 0.6]
    }
   },
   {
@@ -325,7 +261,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [0.5, 0.5],
+    "band": [0.38, 0.55, 1.25],
     "card": [0.5, 0.5]
    }
   },
@@ -340,6 +276,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
+    "tall": [0.5, 0.5],
     "band": [0.5, 0.5],
     "card": [0.5, 0.5]
    }
@@ -369,6 +306,7 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
+    "band": [0.425, 0.4, 1.43],
     "card": [0.505, 0.36, 1.35]
    }
   },
@@ -482,6 +420,141 @@
    "checked": "2026-12-25",
    "cuts": {
     "card": [0.56, 0.5, 1.15]
+   }
+  },
+  {
+   "id": "eurocoin",
+   "place": "",
+   "shows": "검은 나무 바닥 위의 1유로 동전",
+   "author": "Victor G",
+   "published": "2021-03-01",
+   "page": "https://unsplash.com/photos/gold-and-silver-round-coin-EWTQlNEckEc",
+   "file": "https://images.unsplash.com/photo-1614623071923-a7d1d22dacfb",
+   "licence": "Unsplash License",
+   "checked": "2026-12-26",
+   "cuts": {
+    "hero": [0.43, 0.53, 1.15],
+    "tall": [0.744, 0.9, 1.2],
+    "band": [0.43, 0.48, 1.15],
+    "card": [0.515, 0.5]
+   }
+  },
+  {
+   "id": "duedate",
+   "place": "",
+   "shows": "30일에 빨간 동그라미를 치고 빨간 핀을 꽂아 둔 달력",
+   "author": "Towfiqu barbhuiya",
+   "published": "2021-10-06",
+   "page": "https://unsplash.com/photos/a-calendar-with-red-push-buttons-pinned-to-it-bwOAixLG0uc",
+   "file": "https://images.unsplash.com/photo-1633526543814-9718c8922b7a",
+   "licence": "Unsplash License",
+   "checked": "2026-12-26",
+   "cuts": {
+    "hero": [0.46, 0.59, 1.05],
+    "tall": [0.72, 0.45, 1.2],
+    "band": [0.384, 0.8, 1.3]
+   }
+  },
+  {
+   "id": "yearcalendar",
+   "place": "",
+   "shows": "빨간색과 검은색 날짜가 빼곡한 연간 달력",
+   "author": "Road Ahead",
+   "published": "2022-04-07",
+   "page": "https://unsplash.com/photos/a-close-up-of-a-calendar-on-a-table-r1CDF8HXgJY",
+   "file": "https://images.unsplash.com/photo-1649298173603-9c95aa950879",
+   "licence": "Unsplash License",
+   "checked": "2026-12-26",
+   "cuts": {
+    "band": [0.5, 0.43],
+    "card": [0.545, 0.4, 1.1]
+   }
+  },
+  {
+   "id": "checklist",
+   "place": "",
+   "shows": "공책에 네모 칸 점검 목록을 적고 있는 손",
+   "author": "Glenn Carstens-Peters",
+   "published": "2017-01-15",
+   "page": "https://unsplash.com/photos/person-writing-bucket-list-on-book-RLw-UC03Gwc",
+   "file": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b",
+   "licence": "Unsplash License",
+   "checked": "2026-12-26",
+   "cuts": {
+    "band": [0.4, 0.585, 1.25],
+    "tall": [0.62, 0.5]
+   }
+  },
+  {
+   "id": "paperform",
+   "place": "",
+   "shows": "표로 된 종이 서식 위에서 펜을 든 손",
+   "author": "Masjid MABA",
+   "published": "2022-03-31",
+   "page": "https://unsplash.com/photos/a-hand-holding-a-pen-fTRZAC-uri4",
+   "file": "https://images.unsplash.com/photo-1648712898089-4435bc87b587",
+   "licence": "Unsplash License",
+   "checked": "2026-12-26",
+   "cuts": {
+    "card": [0.52, 0.5]
+   }
+  },
+  {
+   "id": "fivepound",
+   "place": "",
+   "shows": "어두운 배경 앞에 둥글게 말린 5파운드 지폐",
+   "author": "Philip Veater",
+   "published": "2018-01-29",
+   "page": "https://unsplash.com/photos/selective-focus-photography-of-rolled-5-banknote-mRlmfQ_yVFQ",
+   "file": "https://images.unsplash.com/photo-1517232117795-40c9d8212a04",
+   "licence": "Unsplash License",
+   "checked": "2026-12-26",
+   "cuts": {
+    "band": [0.37, 0.44, 1.35]
+   }
+  },
+  {
+   "id": "globe",
+   "place": "미국 네바다시티",
+   "shows": "나라별로 색이 나뉜 탁상용 지구본",
+   "author": "Kyle Glenn",
+   "published": "2018-03-17",
+   "page": "https://unsplash.com/photos/nXt5HtLmlgE",
+   "file": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2",
+   "licence": "Unsplash License",
+   "checked": "2026-12-26",
+   "cuts": {
+    "band": [0.5, 0.36],
+    "card": [0.62, 0.48, 1.05]
+   }
+  },
+  {
+   "id": "advice",
+   "place": "",
+   "shows": "탁자에 마주 앉아 서류를 함께 검토하는 세 사람",
+   "author": "Van Tay Media",
+   "published": "2019-08-13",
+   "page": "https://unsplash.com/photos/two-people-reviewing-documents-at-meeting-table-TFFn3BYLc5s",
+   "file": "https://images.unsplash.com/photo-1565688534245-05d6b5be184a",
+   "licence": "Unsplash License",
+   "checked": "2026-12-26",
+   "cuts": {
+    "card": [0.45, 0.5, 1.08]
+   }
+  },
+  {
+   "id": "chimneys",
+   "place": "",
+   "shows": "흰 연기를 내뿜는 공장 굴뚝과 공장 건물",
+   "author": "Weichao Deng",
+   "published": "2018-03-15",
+   "page": "https://unsplash.com/photos/smoke-comes-out-from-industrial-factory-chimney-KKFKrOu3BVc",
+   "file": "https://images.unsplash.com/photo-1521111756787-d2f69136cedf",
+   "licence": "Unsplash License",
+   "checked": "2026-12-26",
+   "cuts": {
+    "band": [0.4, 0.68, 1.25],
+    "card": [0.6, 0.6, 1.2]
    }
   }
  ]

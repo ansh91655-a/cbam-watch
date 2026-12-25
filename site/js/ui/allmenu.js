@@ -60,9 +60,5 @@ export function openAllMenu(site) {
 export function allMenu(button, site) {
   if (!button) return;
   button.addEventListener("click", () => openAllMenu(site));
-  // 화면 안의 다른 단추(첫 화면의 길잡이)도 같은 창을 연다
-  document.addEventListener("click", (event) => {
-    if (event.target instanceof Element && event.target.closest("[data-open='menu']")) openAllMenu(site);
-  });
   window.addEventListener("hashchange", closeDialog);
 }

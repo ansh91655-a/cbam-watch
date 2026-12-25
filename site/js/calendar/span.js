@@ -1,4 +1,4 @@
-// 일정선이 그리는 기간. 일정 화면은 달력상 한 해(yearSpan), 첫 화면은 이번 달부터 열두 달(ahead), 첫 신고 일정은 신고 전해부터 신고하는 해까지(monthSpan)를 그린다(ui/yearline.js).
+// 일정선이 그리는 기간. 일정 화면은 달력상 한 해(yearSpan), 첫 화면은 이번 달부터 열두 달(ahead, 그리는 곳은 views/home/ahead.js), 첫 신고 일정은 신고 전해부터 신고하는 해까지(monthSpan)를 그린다(ui/yearline.js).
 // 화면 요소를 다루지 않아 브라우저 없이 시험한다(tests/test_span.py).
 
 // 달까지만 적힌 일정("2027-02")은 그달 1일에 둔다

@@ -74,7 +74,7 @@ class LeadTest(unittest.TestCase):
     def test_the_first_screen_uses_the_order(self):
         home = pathlib.Path("site/js/views/home.js").read_text(encoding="utf-8")
         self.assertIn("const ordered = leadFirst(dated, today(), data.dateOf);", home)
-        self.assertIn("hero(book, events, items, dated, ordered)", home)
+        self.assertIn("hero({ lead: first[0] || items[0], ordered,", home)
         self.assertIn("ticker(ordered)", pathlib.Path("site/js/views/home/hero.js").read_text(encoding="utf-8"))
 
     def test_the_data_uses_only_the_three_values(self):

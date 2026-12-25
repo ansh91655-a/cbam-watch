@@ -18,7 +18,7 @@
 .hb-back:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hb-toc h2 { margin-bottom: 6px; padding-left: 10px; font-size: 0.82rem; font-weight: 700; color: var(--ink-3); }
 .hb-toc ol { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-s); }
-.hb-toc a { display: flex; gap: 8px; padding: 6px 10px; border-radius: 8px; color: var(--ink-2); line-height: 1.45; text-decoration: none; }
+.hb-toc a { display: flex; gap: 8px; padding: 6px 10px; border-radius: var(--radius); color: var(--ink-2); line-height: 1.45; text-decoration: none; }
 .hb-toc a:hover { background: var(--pane-2); color: var(--ink); }
 .hb-toc a[aria-current="page"] { background: var(--pane-2); color: var(--ink); font-weight: 700; box-shadow: var(--shadow-1); }
 .hb-toc-no { flex: none; min-width: 1.5em; color: var(--ink-3); font-variant-numeric: tabular-nums; text-align: right; }

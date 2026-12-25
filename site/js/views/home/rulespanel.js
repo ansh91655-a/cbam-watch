@@ -4,6 +4,8 @@ import { toneOf } from "../../rules/stages.js";
 import { h, table, unsplit } from "../../ui/dom.js";
 import { koreanDate, today } from "../../ui/format.js";
 import { stackable } from "../../ui/stack.js";
+import { track } from "../../ui/track.js";
+import { section } from "./section.js";
 
 const ROWS = 5;
 const OPEN_TONES = ["progress", "planned", "dispute"];
@@ -13,7 +15,7 @@ function row(rule, now) {
   const last = latest(rule, now);
   return h("tr", {}, [
     h("td", {}, h("a", { href: `#rules-${rule.id}` }, unsplit(rule.name))),
-    h("td", {}, h("span", { class: "stage-chip", "data-tone": toneOf(rule), text: rule.stage })),
+    h("td", { "data-tone": toneOf(rule) }, [rule.path && rule.path.length ? track(rule.path, rule.at) : null, h("span", { class: "hr-stage", text: rule.stage })]),
     h("td", { class: "cell-line" }, last ? [h("span", { class: "hr-kind", text: `${last.label} ` }), h("time", { datetime: last.date, text: koreanDate(last.date) })] : []),
     h("td", { text: last ? last.text : "" }),
   ]);
@@ -26,8 +28,5 @@ export function rulesPanel(body) {
   if (!open.length) return null;
   const sheet = stackable(table(HEAD, open.map((rule) => row(rule, now)), "규제 진행 상황"), { wideLast: true });
   sheet.classList.add("home-rules");
-  return h("section", { class: "stack", "aria-labelledby": "h-rules" }, [
-    h("div", { class: "sec-head" }, [h("h2", { id: "h-rules", text: "규제 진행 상황" }), h("a", { href: "#rules", text: `규제 ${all.length}건 모두 보기` })]),
-    sheet,
-  ]);
+  return section("rules", { id: "h-rules", title: "규제 진행 상황", href: "#rules", more: `규제 ${all.length}건 모두 보기`, tone: "grey" }, [sheet]);
 }

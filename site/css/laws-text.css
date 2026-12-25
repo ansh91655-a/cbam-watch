@@ -56,7 +56,7 @@
 .law-row[data-box~="last"] > p { padding-bottom: 10px; border-bottom-right-radius: 12px; }
 
 /* 수식: 원문에 그림으로 실린 식. 두 칸에 걸쳐 가운데에 놓고 번호를 오른쪽에 적는다 */
-.law-equation { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 20px; margin-block: 8px; padding: 14px 20px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--pane-2); }
+.law-equation { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 20px; margin-block: 8px; padding: 14px 20px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--pane-2); }
 .law-eq-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; min-width: 0; }
 .law-eq { max-width: 100%; }
 .law-eq, .law-sym { mix-blend-mode: multiply; }
@@ -65,14 +65,14 @@
 html[data-theme="midnight"] :is(.law-eq, .law-sym) { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
 
 /* 문단마다의 인용 복사: 조각의 오른쪽 여백에 둔다. 마우스를 올리면 보이고, 손가락으로 쓰는 기기에서는 흐리게 늘 보인다 */
-.law-cite { position: absolute; top: 6px; right: -31px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 7px; background: none; color: var(--ink-3); opacity: 0; cursor: pointer; transition: opacity 0.12s; }
+.law-cite { position: absolute; top: 6px; right: -31px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--ink-3); opacity: 0; cursor: pointer; transition: opacity 0.12s; }
 .law-row:hover > .law-cite, .law-cite:focus-visible, .law-cite[data-state] { opacity: 1; }
 .law-cite:hover { background: var(--surface-2); color: var(--brand-bright); }
 .law-cite[data-state="done"] { color: var(--ok); }
 .law-cite[data-state="failed"] { color: var(--bad); }
 @media (hover: none) { .law-cite { opacity: 0.45; } }
 /* 주소가 가리킨 문단: 잠깐 표시한다(views/law.js의 reach) */
-:is(.law-row, .law-pair)[data-flash="true"] { border-radius: 6px; background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); }
+:is(.law-row, .law-pair)[data-flash="true"] { border-radius: var(--radius); background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); }
 
 /* 표: 칸마다 원문과 국문을 위아래로 둔다. 넓은 표는 옆으로 민다 */
 .law-table { overflow-x: auto; margin-block: 10px 14px; padding-bottom: 1px; margin-left: calc(var(--box, 0) * var(--step)); }

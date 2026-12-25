@@ -1,4 +1,4 @@
-/* 기업 활용 자료: 상담 창구, 묶음을 고르는 줄, 접어 둔 지난 자료(views/toolkit.js, js/toolkit/)와 첫 화면의 칸(home/toolkit.js).
+/* 기업 활용 자료: 상담 창구, 묶음을 고르는 줄, 접어 둔 지난 자료(views/toolkit.js, js/toolkit/).
    업무 순서는 toolkit-path.css, 자료의 칸과 표지는 toolkit-tiles.css, 묶음과 달력 꼴은 toolkit-shelf.css에 있다. */
 
 /* 상담 창구: 왼쪽에 헬프데스크를 짙은 면과 사진으로 크게, 오른쪽에 나머지 창구를 세 줄로 */
@@ -20,7 +20,7 @@
 .contact-main :is(.contact-org, .contact-about) { color: var(--on-deep-2); }
 .contact-main .contact-about { font-size: 1rem; }
 .contact-main .contact-ways { align-items: baseline; gap: 6px 24px; }
-.contact-main .contact-phone { gap: 9px; font-size: 2.1rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; color: var(--on-deep-link); }
+.contact-main .contact-phone { gap: 9px; font-size: 2.1rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; color: var(--on-deep-link); }
 .contact-main .contact-phone svg { width: 25px; height: 25px; }
 .contact-main .contact-link { color: var(--on-deep); }
 .contact-photo { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 56%; -webkit-mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.55) 45%, #000 80%); mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.55) 45%, #000 80%); }
@@ -42,7 +42,7 @@
   .tool-chips::-webkit-scrollbar { display: none; }
 }
 
-.tool-state { padding: 0 9px; border-radius: 999px; background: var(--surface-2); color: var(--ink-3); font-size: 0.76rem; font-weight: 700; line-height: 1.75; white-space: nowrap; }
+.tool-state { padding: 0 9px; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--ink-3); font-size: 0.76rem; font-weight: 700; line-height: 1.75; white-space: nowrap; }
 .tool-state[data-open] { background: var(--accent); color: var(--on-accent); }
 .tool-origin { display: flex; align-items: baseline; gap: 8px; font-size: 1.1rem; letter-spacing: -0.015em; }
 .tool-none { padding: 14px 22px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); color: var(--ink-2); font-size: var(--fs-s); }
@@ -61,34 +61,3 @@
   .tool-past .tool-name { grid-column: 1 / -1; grid-row: 2; }
 }
 
-/* 첫 화면의 칸: 네 묶음을 나란히, 묶음마다 자료 세 건 */
-.toolkit { display: grid; gap: var(--gap-4); }
-.tk-cols { display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
-.tk-col { padding: 20px 22px; }
-.tk-col + .tk-col { border-top: 1px solid var(--line-2); }
-.tk-col h3 { font-size: 1.04rem; letter-spacing: -0.02em; }
-.tk-col h3 a { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
-.tk-col h3 a:hover { color: var(--link); }
-.tk-col h3 a > svg { margin-left: auto; color: var(--ink-3); }
-.tk-col li { display: grid; gap: 3px; padding: 11px 0; border-top: 1px solid var(--line-2); }
-.tk-col li:first-child { border-top: 0; }
-.tk-col li:last-child { padding-bottom: 0; }
-.tk-col li > a { color: var(--ink); font-size: 0.95rem; font-weight: 600; line-height: 1.45; text-decoration: none; text-wrap: pretty; }
-.tk-col li > a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
-.tk-col li > a svg { margin-left: 3px; vertical-align: -1px; color: var(--ink-3); }
-.tk-when { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 0.8rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.tk-when b { font-weight: 700; color: var(--warn); }
-@media (min-width: 760px) {
-  .tk-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tk-col:nth-child(2) { border-top: 0; }
-  .tk-col:nth-child(even) { border-left: 1px solid var(--line-2); }
-}
-@media (min-width: 1100px) {
-  .tk-cols[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .tk-cols[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tk-cols .tk-col + .tk-col { border-top: 0; border-left: 1px solid var(--line-2); }
-}
-.tk-desk { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 12px 22px; border-radius: var(--radius-l); background: var(--brand-soft); color: var(--ink); font-weight: 700; }
-.tk-desk a { display: inline-flex; align-items: center; gap: 6px; font-size: 1.1rem; font-variant-numeric: tabular-nums; text-decoration: none; }
-.tk-desk a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.tk-note { font-size: var(--fs-s); font-weight: 500; color: var(--ink-2); }

@@ -88,11 +88,10 @@ class CalmTest(unittest.TestCase):
             hue = colorsys.rgb_to_hsv(red / 255, green / 255, blue / 255)[0] * 360
             self.assertTrue(205 <= hue <= 225, f"{name}: {hue:.0f}")
 
-    def test_the_veil_over_a_photo_is_the_colour_it_sinks_into(self):
-        for variant in ("navy", "white"):
-            values = glass.tokens(variant)
-            veil = tuple(float(number) for number in values["--photo-veil"].split())
-            self.assertEqual(veil, glass.color(values["--photo-deep"])[:3], variant)
+    def test_the_veil_over_a_photo_is_the_navy_ground_in_every_theme(self):
+        navy = glass.color(glass.tokens("navy")["--photo-deep"])[:3]
+        for variant in glass.VARIANTS:
+            self.assertEqual(tuple(float(number) for number in glass.tokens(variant)["--photo-veil"].split()), navy, variant)
 
 
 class ContrastTest(unittest.TestCase):

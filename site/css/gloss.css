@@ -3,7 +3,7 @@
   text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--brand-bright) 75%, transparent); text-underline-offset: 4px; }
 .gloss:hover, .gloss[aria-expanded="true"] { background: var(--brand-soft); text-decoration-color: var(--brand-bright); }
 .gloss:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; }
-.gloss-tip { position: absolute; z-index: 40; display: grid; gap: 8px; width: min(344px, calc(100vw - 24px)); padding: 15px 40px 14px 16px; border: 1px solid var(--line); border-radius: 14px;
+.gloss-tip { position: absolute; z-index: 40; display: grid; gap: 8px; width: min(344px, calc(100vw - 24px)); padding: 15px 40px 14px 16px; border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--surface); color: var(--ink); box-shadow: var(--shadow-2); font-size: var(--fs-s); line-height: 1.6; text-align: left; }
 .gloss-tip[hidden] { display: none; }
 .gloss-tip:focus { outline: none; }
@@ -14,7 +14,7 @@
 .gloss-tip-text { color: var(--ink-2); }
 .gloss-tip-links { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 8px; border-top: 1px solid var(--line-2); }
 .gloss-tip-links a { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
-.gloss-tip-close { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 8px; background: none; color: var(--ink-3); cursor: pointer; }
+.gloss-tip-close { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: var(--radius); background: none; color: var(--ink-3); cursor: pointer; }
 .gloss-tip-close:hover { background: var(--surface-2); color: var(--ink); }
 @media print {
   .gloss { text-decoration: none; }

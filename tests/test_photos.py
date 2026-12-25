@@ -19,7 +19,8 @@ const { WHERE } = await import('./site/js/photo/where.js');
 const { SIZE } = await import('./site/js/photo/size.js');
 const { PHOTOS } = await import('./site/js/news/photo.js');
 const { PICTURES } = await import('./site/js/toolkit/pictures.js');
-console.log(JSON.stringify({ where: WHERE, size: SIZE, news: PHOTOS, tools: Object.values(PICTURES) }));
+const scenes = (await import('node:fs')).readFileSync('./site/js/home/scenes.js', 'utf8').match(/photo: "[a-z]+"/g).map((one) => one.slice(8, -1));
+console.log(JSON.stringify({ where: WHERE, size: SIZE, news: PHOTOS, tools: Object.values(PICTURES), scenes }));
 """
 
 
@@ -80,18 +81,21 @@ class PlaceTest(unittest.TestCase):
         if done.returncode:
             raise AssertionError(done.stderr[-1500:])
         cls.seen = json.loads(done.stdout)
-        # 칸(카드)으로도 나오는 그림: 첫 화면의 길잡이와 부문별 정보, 해설서의 장
+        # 머리 띠 말고 칸으로도 나오는 그림: 첫 화면의 바로가기와 부문별 정보(세로로 긴 칸), 해설서의 장(카드)
         read = lambda name: pathlib.Path(f"site/js/views/home/{name}.js").read_text(encoding="utf-8")
-        cls.ways = re.findall(r'art: "([a-z-]+)"', read("start"))
+        cls.ways = re.findall(r'art: "([a-z-]+)"', read("ways"))
         cls.sectors = re.findall(r'\["([a-z]+)", "[가-힣]+", "5[a-f]"\]', read("sectors"))
         cls.chapters = [one["id"] for one in json.loads(pathlib.Path("data/handbook.json").read_text(encoding="utf-8"))["chapters"]]
-        cls.cards = {*cls.ways, *(f"sector-{one}" for one in cls.sectors), *(f"hb-{one}" for one in cls.chapters)}
+        cls.columns = {*cls.ways, *(f"sector-{one}" for one in cls.sectors)}
+        cls.cards = {f"hb-{one}" for one in cls.chapters}
 
     def test_every_place_has_a_photo_cut_for_it(self):
-        """쓰임새는 자리가 정한다: 첫 화면은 hero와 tall, 나머지는 머리 띠의 band, 칸으로도 나오거나 소식 줄, 기업 활용 자료(묶음, 업무 순서, 상담 창구)에 놓는 것은 card. 쓰지 않는 사진과 파일은 싣지 않는다."""
+        """쓰임새는 자리가 정한다: 첫 화면의 장면은 hero와 tall, 화면 머리 띠는 band, 첫 화면의 세로로 긴 칸은 tall, 해설서의 장과 소식 줄, 기업 활용 자료(묶음, 업무 순서, 상담 창구)에 놓는 것은 card. 쓰지 않는 사진과 파일은 싣지 않는다."""
         needed = {}
         for name, photo in self.seen["where"].items():
-            needed.setdefault(photo, set()).update({"hero", "tall"} if name == "home" else {"band", "card"} if name in self.cards else {"band"})
+            needed.setdefault(photo, set()).update({"band"} | ({"card"} if name in self.cards else set()) | ({"tall"} if name in self.columns else set()))
+        for photo in self.seen["scenes"]:
+            needed.setdefault(photo, set()).update({"hero", "tall"})
         path = [step["photo"] for step in json.loads(pathlib.Path("data/toolkit.json").read_text(encoding="utf-8"))["path"]]
         named = [name for file in pathlib.Path("site/js").rglob("*.js") for name in re.findall(r'cardPhoto\("([a-z-]+)"', file.read_text(encoding="utf-8"))]
         for photo in [*self.seen["news"], *self.seen["tools"], *path, *named]:
@@ -100,15 +104,14 @@ class PlaceTest(unittest.TestCase):
 
     def test_every_place_is_the_name_of_a_picture(self):
         """왼쪽의 이름은 화면이 부르는 삽화의 이름이다. 화면이 부르지 않는 이름이 있으면, 이름이 바뀌어 사진이 조용히 사라진 것이다."""
-        self.assertEqual(sorted(set(self.seen["where"]) - self.cards - named_by_screens() - {"home"}), [])
+        self.assertEqual(sorted(set(self.seen["where"]) - self.cards - self.columns - named_by_screens()), [])
         for name in self.seen["where"]:
-            if name != "home":
-                self.assertTrue((ART / f"{name}.svg").is_file(), name)
+            self.assertTrue((ART / f"{name}.svg").is_file(), name)
 
     def test_every_card_has_a_photo(self):
         """한 줄에 사진과 삽화가 섞이지 않는다."""
-        self.assertEqual((len(self.ways), len(self.sectors)), (4, 6))
-        self.assertEqual(sorted(self.cards - set(self.seen["where"])), [])
+        self.assertEqual((len(self.ways), len(self.sectors), len(set(self.seen["scenes"]))), (4, 6, 4))
+        self.assertEqual(sorted((self.cards | self.columns) - set(self.seen["where"])), [])
 
     def test_the_sizes_match_the_program(self):
         self.assertEqual({name: tuple(one) for name, one in self.seen["size"].items()}, shapes.SHAPES)

@@ -1,82 +1,60 @@
-/* 첫 화면의 판들(js/views/home/의 digest, schedule, pricepanel, topics, rulespanel). 놓는 자리(.bento)는 home.css에 있다. */
+/* 첫 화면의 지난주 요약, 인증서 가격, 규제 진행 상황, 기업 활용 자료(js/views/home/의 digest, pricepanel, rulespanel, toolkit). 단락의 틀은 home.css에 있다. */
 
-/* 지난주 요약: 왼쪽에 이름과 제목, 오른쪽에 본문. 나머지 문단과 관련 소식은 접어 둔다 */
-.digest { gap: 14px 40px; }
-@media (min-width: 900px) { .digest { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
-.digest-head { display: grid; align-content: start; gap: 6px; }
-.digest-when { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.digest-when b { color: var(--brand); }
-.digest h2 { display: block; font-size: 1.3rem; line-height: 1.42; }
-.digest-body { display: grid; align-content: start; gap: 10px; }
-.digest-body p { color: var(--ink-2); }
-.digest-rest summary { display: inline-flex; align-items: center; gap: 8px; width: fit-content; color: var(--link); font-size: var(--fs-s); font-weight: 600; list-style: none; cursor: pointer; }
+/* 지난주 요약: 남색 띠. 왼쪽에 이름과 제목, 오른쪽에 본문. 나머지 문단과 관련 소식은 접어 둔다 */
+.digest { gap: 22px 72px; }
+@media (min-width: 900px) { .digest { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.digest-head { display: grid; align-content: start; gap: 12px; }
+.digest-when { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 0.95rem; color: var(--on-deep-2); font-variant-numeric: tabular-nums; }
+.digest-when b { font-weight: 700; color: var(--on-deep); }
+.digest h2 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.42; text-wrap: balance; }
+.digest-body { display: grid; align-content: start; gap: 14px; }
+.digest-body p { font-size: 1.05rem; line-height: 1.8; color: var(--on-deep-2); }
+.digest-rest summary { display: inline-flex; align-items: center; gap: 10px; width: fit-content; padding: 6px 0; color: var(--on-deep); font-weight: 600; list-style: none; cursor: pointer; }
 .digest-rest summary::-webkit-details-marker { display: none; }
-.digest-rest summary::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
-.digest-rest summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.digest-rest summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+.digest-rest summary:hover { text-decoration: underline; text-underline-offset: 4px; }
 .digest-rest[open] summary { margin-bottom: 10px; }
 .digest-rest[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
-.digest-rest > p + p { margin-top: 10px; }
-.digest-refs { margin-top: 18px; }
-.digest-refs > p { padding-bottom: 7px; font-size: var(--fs-s); font-weight: 700; color: var(--ink); }
-.digest-refs li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; padding: 7px 0; border-top: 1px solid var(--line-2); font-size: var(--fs-s); }
-.digest-refs .when { color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.digest-refs a { color: var(--ink); font-weight: 600; text-decoration: none; }
-.digest-refs a:hover { color: var(--link); text-decoration: underline; }
+.digest-rest > p + p { margin-top: 12px; }
+.digest-refs { margin-top: 24px; }
+.digest-refs > p { padding-bottom: 9px; font-size: 0.95rem; font-weight: 700; color: var(--on-deep); }
+.digest-refs li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 9px 0; border-top: 1px solid var(--glass-line); font-size: 0.95rem; }
+.digest-refs .when { color: var(--on-deep-3); font-variant-numeric: tabular-nums; }
+.digest-refs a { color: var(--on-deep); font-weight: 600; text-decoration: none; }
+.digest-refs a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* 다가오는 일정: 왼쪽에 날짜와 남은 날 수, 오른쪽에 그날의 일정 */
-.date-list > li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 0 14px; padding: 13px 0; border-top: 1px solid var(--line); }
-.date-list > li:first-child { border-top: 0; padding-top: 0; }
-.date-list > li:last-child { padding-bottom: 0; }
-.date-list .when { display: grid; align-content: start; font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.date-list .when b { font-size: 1rem; font-weight: 700; color: var(--ink); }
-.date-list .year { font-size: 0.8rem; }
-.date-list .left { font-weight: 600; color: var(--link); }
-.day-body { display: grid; align-content: start; gap: 5px; min-width: 0; }
-.date-list .what { display: grid; gap: 5px; }
-.date-list .what li { font-size: 0.95rem; line-height: 1.6; }
-.date-list .what a { color: var(--ink); font-weight: 600; text-decoration: none; }
-.date-list .what a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
-.day-rest { width: fit-content; font-size: var(--fs-s); font-weight: 600; }
-@media (max-width: 999px) { .date-list > li:nth-child(n + 5) { display: none; } }
-
-/* 인증서 가격 추세: 그림 아래에 최근 기간의 가격과 다음 게시일. 옆 판이 더 길면 남는 자리는 그림의 둘레에 둔다 */
-.panel:has(> .price-rows) { grid-template-rows: auto auto 1fr; }
-.panel:has(> .price-rows) > .chart { align-self: center; }
-.price-rows { font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.price-rows li { display: grid; grid-template-columns: 6.4em 6em minmax(0, 1fr); padding: 6px 0; border-top: 1px solid var(--line-2); }
-.price-rows li:first-child { border-top: 0; }
-.price-rows b { color: var(--ink); }
-.price-rows span:last-child { text-align: right; }
-@media (max-width: 999px) { .price-rows { display: none; } }
-.price-next { display: flex; flex-wrap: wrap; gap: 2px 10px; padding-top: 14px; border-top: 1px solid var(--line); font-size: var(--fs-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+/* 인증서 가격: 왼쪽에 지금 가격과 최근 기간, 오른쪽에 추세 그림 */
+.price-cols { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px 72px; align-items: end; }
+.price-now { display: grid; align-content: end; }
+.price-label { font-weight: 600; color: var(--ink-2); }
+.price-fig { display: flex; align-items: baseline; gap: 10px; margin-top: 2px; }
+.price-fig b { font-size: clamp(3.2rem, 5.6vw, 4.75rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1.12; font-variant-numeric: tabular-nums; }
+.price-fig span { font-size: 1.2rem; font-weight: 600; color: var(--ink-2); }
+.price-change { font-weight: 600; font-variant-numeric: tabular-nums; }
+.price-change::before { margin-right: 6px; font-size: 0.72em; vertical-align: 0.12em; }
+.price-change[data-dir="up"] { color: var(--bad); }
+.price-change[data-dir="up"]::before { content: "▲" / ""; }
+.price-change[data-dir="down"] { color: var(--link); }
+.price-change[data-dir="down"]::before { content: "▼" / ""; }
+.price-rows { margin-top: 26px; border-top: 2px solid var(--ink); font-size: 0.95rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.price-rows li { display: grid; grid-template-columns: 6.6em 1fr auto; gap: 0 10px; padding: 11px 0; border-bottom: 1px solid var(--line-2); }
+.price-rows b { color: var(--ink); white-space: nowrap; }
+.price-next { display: flex; flex-wrap: wrap; gap: 2px 10px; padding-top: 12px; font-size: 0.95rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .price-next b { font-weight: 700; color: var(--ink); }
+@media (min-width: 1001px) and (max-width: 1240px) { .price-cols { gap: 32px 48px; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+@media (max-width: 1000px) { .price-cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .price-rows li { grid-template-columns: 1fr auto; } .price-rows span:last-child { grid-column: 1 / -1; } }
 
-/* 주제별 소식: 한 줄에 주제, 건수, 가장 최근 소식의 제목. 옆 판이 더 길면 줄의 높이를 고르게 늘려 판을 채운다 */
-.panel:has(> .topic-index) { grid-template-rows: auto 1fr; }
-.topic-index { display: grid; }
-.topic-index > li { display: grid; grid-template-columns: 146px minmax(0, 1fr); gap: 0 20px; align-content: center; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); }
-.topic-index > li:last-child { padding-bottom: 0; }
-.ti-topic { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
-.ti-topic:hover { color: var(--link); }
-.ti-n { font-size: var(--fs-s); font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.ti-last { font-size: var(--fs-s); line-height: 1.55; color: var(--ink-3); text-wrap: pretty; }
-.ti-last a { color: var(--ink-2); text-decoration: none; }
-.ti-last a:hover { color: var(--link); text-decoration: underline; }
-.topic-index > li[data-empty] { --t: var(--t-etc); }
-.topic-index > li[data-empty] .ti-topic { color: var(--ink-3); font-weight: 600; }
-@media (max-width: 559px) {
-  .topic-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
-  .topic-index > li, .topic-index > li:last-child { display: block; padding: 0; }
-  .topic-index > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .ti-topic { padding: 9px 0; }
-  .ti-last { display: none; }
-}
+/* 단계의 막대(ui/track.js) */
+.track { display: flex; gap: 3px; max-width: 190px; margin: 7px 0 6px; }
+.track i { flex: 1; height: 5px; background: var(--line); transform-origin: left center; }
+.track i[data-state="done"] { background: var(--brand); }
+.track i[data-state="now"] { background: var(--accent); }
 
 /* 규제 진행 상황의 표. 폰에서는 칸 앞의 이름을 빼고 짧게 쌓는다 */
 .home-rules a { color: var(--ink); text-decoration: none; }
 .home-rules a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .home-rules td:not(:first-child) { font-size: 0.92rem; }
-.home-rules .stage-chip { white-space: nowrap; }
 .hr-kind { display: block; font-size: 0.82rem; color: var(--ink-3); }
 @media (min-width: 641px) { .home-rules td:first-child { width: 28%; } .home-rules td:last-child { width: 36%; } }
 /* 태블릿: 짧은 칸을 좁혀 다음 단계의 글이 낱말 가운데에서 끊기지 않게 한다 */
@@ -84,9 +62,6 @@
   .home-rules th, .home-rules td { padding-inline: 10px; }
   .home-rules td:nth-child(2), .home-rules td:nth-child(3) { width: 17%; }
   .home-rules .cell-line { white-space: normal; }
-  .home-rules .stage-chip { align-items: baseline; padding: 0; background: none; line-height: 1.5; white-space: normal; }   /* 두 줄이 되면 알약 모양이 어울리지 않아 점과 글만 남긴다 */
-  .home-rules .stage-chip::before { flex: none; }
-  .home-rules .stage-chip::after { display: none; }
 }
 @media (min-width: 1100px) { .hr-kind { display: inline-block; width: 5.4em; font-size: inherit; } }
 @media (max-width: 640px) {
@@ -94,3 +69,34 @@
   .home-rules td::before { display: none; }
   .home-rules .hr-kind { display: inline; font-size: inherit; }
 }
+
+/* 기업 활용 자료: 묶음마다 사진 하나와 자료 세 건, 아래에 헬프데스크 전화 */
+.tk-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px 28px; }
+.tk-col h3 { font-size: 1.3rem; letter-spacing: -0.03em; }
+.tk-col h3 a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 10px; color: var(--ink); text-decoration: none; }
+.tk-col h3 .photo { grid-column: 1 / -1; aspect-ratio: 16 / 10; background: var(--feat-bg); }
+.tk-col h3 .photo img { transition: transform 1.1s var(--ease); }
+.tk-col h3 a:hover .photo img { transform: scale(1.05); }
+.tk-col h3 .icon { transition: transform 0.3s var(--ease); }
+.tk-col h3 a:hover .icon { transform: translateX(5px); }
+.tk-col ul { margin-top: 12px; border-top: 2px solid var(--ink); }
+.tk-col li { display: grid; gap: 3px; padding: 13px 0; border-bottom: 1px solid var(--line-2); }
+.tk-col li > a { color: var(--ink); font-weight: 600; line-height: 1.5; text-decoration: none; text-wrap: pretty; }
+.tk-col li > a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.tk-col li > a svg { margin-left: 3px; vertical-align: -1px; color: var(--ink-3); }
+.tk-when { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 0.86rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.tk-when b { font-weight: 700; color: var(--warn); }
+@media (max-width: 699px) {   /* 폰: 사진을 이름의 왼쪽에 작게 놓는다 */
+  .tk-cols { gap: 30px; }
+  .tk-col h3 a { grid-template-columns: 104px minmax(0, 1fr) auto; }
+  .tk-col h3 .photo { grid-column: auto; aspect-ratio: 4 / 3; }
+}
+@media (min-width: 700px) { .tk-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .tk-cols[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tk-cols[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tk-desk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 24px 28px; background: var(--band-bg); color: var(--on-deep); }
+.tk-name { display: grid; gap: 2px; }
+.tk-name b { font-size: 1.15rem; letter-spacing: -0.02em; }
+.tk-name span { font-size: 0.95rem; color: var(--on-deep-2); }
+.tk-desk a { display: inline-flex; align-items: center; gap: 12px; color: var(--on-deep); font-size: 1.85rem; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-decoration: none; }
+.tk-desk a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+@media (max-width: 640px) { .tk-desk { padding: 20px 18px; } .tk-desk a { font-size: 1.5rem; } }

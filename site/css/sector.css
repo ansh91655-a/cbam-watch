@@ -10,7 +10,7 @@
 .sector-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin: 0; border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); overflow: hidden; }
 .sector-facts > div { display: grid; gap: 4px; align-content: start; padding: 16px 20px; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); margin: 0 -1px -1px 0; }
 .sector-facts dt { font-size: var(--fs-s); color: var(--ink-3); font-weight: 600; }
-.sector-facts dd { margin: 0; font-size: var(--fs-l); font-weight: 750; letter-spacing: -0.015em; line-height: 1.35; }
+.sector-facts dd { margin: 0; font-size: var(--fs-l); font-weight: 700; letter-spacing: -0.015em; line-height: 1.35; }
 
 .sector-main { display: grid; gap: var(--gap-6); align-content: start; min-width: 0; }
 .sector-sec { gap: 12px; align-content: start; min-width: 0; }
@@ -80,7 +80,7 @@
 
 /* 보는 내용을 고르는 줄(한눈에 보기, 기본값과 벤치마크) */
 .sector-pages { width: fit-content; }
-.sector-pages a { padding: 7px 16px; border-radius: 10px; color: var(--ink-2); font-size: var(--fs-s); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.sector-pages a { padding: 7px 16px; border-radius: var(--radius); color: var(--ink-2); font-size: var(--fs-s); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .sector-pages a:hover { color: var(--ink); }
 .sector-pages a[aria-current="page"] { background: var(--pane-2); color: var(--ink); font-weight: 700; box-shadow: var(--shadow-1); }
 .sector-facts dd a { color: inherit; text-decoration-color: color-mix(in srgb, var(--brand-bright) 60%, transparent); }
@@ -124,9 +124,9 @@
 .sv-origin { margin-left: 10px; font-size: var(--fs-s); color: var(--ink-3); }
 .sv-rowtext { font-size: var(--fs-s); color: var(--ink-2); }
 .sv-marked { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 0; }
-.sv-marked > div { display: grid; gap: 2px; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--pane-2); }
+.sv-marked > div { display: grid; gap: 2px; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--pane-2); }
 .sv-marked dt { font-size: 0.78rem; color: var(--ink-3); font-weight: 600; }
-.sv-marked dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }
+.sv-marked dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sv-detail th[scope="row"] { background: none; font-size: var(--fs-s); color: var(--ink); white-space: normal; }
 .sv-detail tbody tr:last-child th { border-bottom: 0; }
 /* 안쪽 표의 머리줄은 '기본 / 벤치마크(B열) / 연도'로 줄을 나눠 다섯 칸이 한눈에 들어오게 한다 */
