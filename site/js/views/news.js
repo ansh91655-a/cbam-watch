@@ -4,6 +4,7 @@
 // #news-recent는 최근 30일의 소식만 최신순으로 보여 준다. 첫 화면의 '최근 30일 소식' 칸이 센 것과 같다(news/recent.js).
 import * as data from "../data.js";
 import { IMPORTANCE } from "../news/importance.js";
+import { photosFor } from "../news/photo.js";
 import { PERIODS, RECENT, RECENT_DAYS, within } from "../news/recent.js";
 import { moveTo } from "../router.js";
 import { isAside, isTool, TOOLKIT } from "../toolkit/shelf.js";
@@ -54,30 +55,33 @@ export async function render(main, arg) {
   }
 
   function grouped(found) {
-    return [...topics.map((topic) => {
+    const groups = topics.map((topic) => {
       const mine = found.filter((item) => topicOf(item) === topic.code);
-      if (!mine.length) return null;
-      return h("section", { class: "news-group", "aria-labelledby": `h-topic-${topic.code}` }, [
-        h("div", { class: "sec-head" }, [
-          h("h2", { id: `h-topic-${topic.code}`, text: topic.name }),
-          topic.about ? h("p", { class: "topic-note", text: topic.about }) : null,
-          mine.length > PER_TOPIC ? h("a", { href: `#news-${topic.code}`, "aria-label": `${topic.name} 소식 ${mine.length}건 모두 보기`, text: `${mine.length}건 모두 보기` }) : h("span", { class: "count", text: `${mine.length}건` }),
-        ]),
-        newsList(preview(mine), { topic: false }),
-      ]);
-    })];
+      return { topic, mine, first: preview(mine) };
+    }).filter(({ mine }) => mine.length);
+    const photos = photosFor(groups.flatMap(({ first }) => first));
+    return groups.map(({ topic, mine, first }) => h("section", { class: "news-group", "aria-labelledby": `h-topic-${topic.code}` }, [
+      h("div", { class: "sec-head" }, [
+        h("h2", { id: `h-topic-${topic.code}`, text: topic.name }),
+        topic.about ? h("p", { class: "topic-note", text: topic.about }) : null,
+        mine.length > PER_TOPIC ? h("a", { href: `#news-${topic.code}`, "aria-label": `${topic.name} 소식 ${mine.length}건 모두 보기`, text: `${mine.length}건 모두 보기` }) : h("span", { class: "count", text: `${mine.length}건` }),
+      ]),
+      newsList(first, { topic: false, photos }),
+    ]));
   }
 
   // 날짜가 늦은 것부터 늘어놓고, 달마다 한 판으로 묶는다. 한 주제만 볼 때는 줄마다 주제를 되풀이해 적지 않는다.
   function byMonth(found) {
     const months = new Map();
-    for (const item of found.slice(0, state.shown)) {
+    const listed = found.slice(0, state.shown);
+    const photos = photosFor(listed);
+    for (const item of listed) {
       const key = data.dateOf(item).slice(0, 7);
       months.set(key, [...(months.get(key) || []), item]);
     }
     return [...months].map(([key, mine]) => h("section", { class: "news-group", "aria-labelledby": `h-month-${key || "none"}` }, [
       h("h2", { id: `h-month-${key || "none"}`, text: key ? `${key.slice(0, 4)}년 ${Number(key.slice(5, 7))}월` : "날짜 없음" }),
-      newsList(mine, { topic: !picked }),
+      newsList(mine, { topic: !picked, photos }),
     ]));
   }
 

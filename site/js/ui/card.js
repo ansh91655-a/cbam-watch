@@ -1,10 +1,11 @@
-// 소식 한 건의 줄과 그 줄을 모은 판. 어느 화면에서나 같은 짜임으로 쓴다: 왼쪽에 날짜와 종류, 가운데에 제목, 출처, 요약, 실무 영향, 링크, 오른쪽에 원문 화면의 그림(있을 때만).
+// 소식 한 건의 줄과 그 줄을 모은 판. 어느 화면에서나 같은 짜임으로 쓴다: 왼쪽에 그림(ui/thumb.js), 오른쪽에 날짜와 출처, 제목, 요약, 실무 영향, 링크.
 import { h, safeLink } from "./dom.js";
 import { day } from "./format.js";
 import { icon } from "./icons.js";
 import { titleLink } from "./itemlink.js";
 import { HIGH_NAME, isHigh } from "../news/importance.js";
 import { kindLabel } from "../news/kind.js";
+import { photosFor } from "../news/photo.js";
 import { quoteBody, quoteName } from "../news/quote.js";
 import { thumb } from "./thumb.js";
 import { topicName, topicOf } from "./topics.js";
@@ -18,15 +19,16 @@ function excerpt(item) {
   ]);
 }
 
-// 왼쪽 칸: 날짜, 종류, 주제
-function when(item, topic, named) {
+// 제목 위의 한 줄: 날짜, 주제, 종류, 출처
+function meta(item, topic, named) {
   const kind = kindLabel(item.kind, topicName(topic));
-  return h("p", { class: "card-when" }, [
+  return h("p", { class: "card-meta" }, [
     item.published
       ? h("time", { class: "m-date", datetime: day(item.published), text: day(item.published) })
       : (item.listed ? h("span", { class: "m-date" }, [`${day(item.listed)} `, h("small", { text: "수록" })]) : null),
-    kind ? h("span", { class: "m-kind", text: kind }) : null,
     named ? h("a", { class: "m-topic", href: `#news-${topic}`, text: topicName(topic) }) : null,
+    kind ? h("span", { text: kind }) : null,
+    item.sourceName ? h("span", { text: item.sourceName }) : null,
   ]);
 }
 
@@ -36,30 +38,31 @@ function original(item) {
   return link;
 }
 
-// 제목이 곧 내용인 한 줄 소식(brief)은 날짜, 제목, 출처만 적는다.
+// 제목이 곧 내용인 한 줄 소식(brief)은 그림 없이 날짜, 출처, 제목만 적는다.
 // topic: 주제의 이름을 적을지(한 주제의 소식만 놓는 자리에서는 적지 않는다)
-// short: 첫 화면처럼 좁은 자리의 짧은 꼴. 요약은 두 줄까지만 보이고 실무 영향, 발췌, 그림은 빼며, 원문으로 가는 링크는 출처 옆에 붙인다
-export function card(item, { topic: named = true, short = false } = {}) {
+// short: 첫 화면처럼 좁은 자리의 짧은 꼴. 그림을 줄이고 요약은 두 줄까지만 보이며 실무 영향과 발췌는 뺀다
+// photo: 원문 화면의 그림이 없을 때 놓을 자료 사진의 이름
+export function card(item, { topic: named = true, short = false, photo = "" } = {}) {
   const topic = topicOf(item);
   const link = original(item);
   const shown = !item.withdrawn;
   const quote = shown && !item.brief && !short && item.quote ? excerpt(item) : null;
-  return h("article", { class: "card", "data-topic": topic }, [
-    when(item, topic, named),
+  return h("article", { class: item.brief ? "card card-brief" : "card", "data-topic": topic }, [
+    item.brief ? null : thumb(item, photo),
     h("div", { class: "card-body" }, [
+      meta(item, topic, named),
       // 제목을 누르면 국문 요약 화면으로 간다. 제목이 곧 내용인 한 줄 소식은 원문으로 바로 간다.
       h("h3", { class: "card-title" }, [isHigh(item) ? h("span", { class: "m-imp", text: HIGH_NAME }) : null, titleLink(item)]),
-      item.sourceName || (short && link) ? h("p", { class: "card-src ref-links" }, [item.sourceName ? h("span", { text: item.sourceName }) : null, short ? link : null]) : null,
       shown ? null : h("p", { class: "card-summary withdrawn", text: "요약 제공을 중단한 소식입니다. 원문에서 확인해 주세요." }),
       shown && !item.brief && item.summary ? h("p", { class: "card-summary", text: item.summary }) : null,
       shown && !item.brief && !short && item.impact ? h("p", { class: "card-impact" }, [h("strong", { text: "실무 영향" }), h("span", { text: item.impact })]) : null,
+      link || quote ? h("div", { class: "card-foot ref-links" }, [link, quote]) : null,
     ]),
-    short ? null : thumb(item),
-    !short && (link || quote) ? h("div", { class: "card-foot ref-links" }, [link, quote]) : null,
   ]);
 }
 
-// 소식들을 한 판에 가는 선으로 나눠 놓는다. options는 card와 같다
-export function newsList(items, options = {}) {
-  return h("div", { class: options.short ? "news-list news-short" : "news-list" }, items.map((item) => card(item, options)));
+// 소식들을 한 판에 가는 선으로 나눠 놓는다. options는 card와 같다.
+// photos: 소식마다 놓을 자료 사진(news/photo.js). 한 화면에 목록이 여럿이면 화면이 한꺼번에 골라 넘겨, 이웃한 목록에 같은 사진이 놓이지 않게 한다
+export function newsList(items, { photos = photosFor(items), ...options } = {}) {
+  return h("div", { class: options.short ? "news-list news-short" : "news-list" }, items.map((item) => card(item, { ...options, photo: photos.get(item.id) })));
 }

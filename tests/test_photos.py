@@ -17,7 +17,8 @@ LAST = "2022-06-30"   # AI로 만든 그림이 사진 사이트에 흔해지기 
 SCRIPT = """
 const { WHERE } = await import('./site/js/photo/where.js');
 const { SIZE } = await import('./site/js/photo/size.js');
-console.log(JSON.stringify({ where: WHERE, size: SIZE }));
+const { PHOTOS } = await import('./site/js/news/photo.js');
+console.log(JSON.stringify({ where: WHERE, size: SIZE, news: PHOTOS }));
 """
 
 
@@ -86,10 +87,12 @@ class PlaceTest(unittest.TestCase):
         cls.cards = {*cls.ways, *(f"sector-{one}" for one in cls.sectors), *(f"hb-{one}" for one in cls.chapters)}
 
     def test_every_place_has_a_photo_cut_for_it(self):
-        """쓰임새는 자리가 정한다: 첫 화면은 hero와 tall, 나머지는 머리 띠의 band, 칸으로도 나오는 것은 card. 쓰지 않는 사진과 파일은 싣지 않는다."""
+        """쓰임새는 자리가 정한다: 첫 화면은 hero와 tall, 나머지는 머리 띠의 band, 칸으로도 나오거나 소식 줄에 놓는 것은 card. 쓰지 않는 사진과 파일은 싣지 않는다."""
         needed = {}
         for name, photo in self.seen["where"].items():
             needed.setdefault(photo, set()).update({"hero", "tall"} if name == "home" else {"band", "card"} if name in self.cards else {"band"})
+        for photo in self.seen["news"]:
+            needed.setdefault(photo, set()).add("card")
         self.assertEqual({one["id"]: set(one["cuts"]) for one in BOOK}, needed)
 
     def test_every_place_is_the_name_of_a_picture(self):
