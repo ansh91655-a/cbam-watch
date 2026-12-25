@@ -1,5 +1,4 @@
-/* 일정선(js/ui/yearline.js): 한 기간을 한 줄로 그리고 일정을 점과 이름표로 놓는다. 일정 화면과 첫 화면의 큰 머리가 함께 쓴다.
-   첫 화면의 어두운 바탕에서 쓰는 색은 ahead.css가 바꾼다. */
+/* 일정선(js/ui/yearline.js): 한 기간을 한 줄로 그리고 일정을 점과 이름표로 놓는다. 일정 화면과 첫 신고 일정 화면이 함께 쓴다. */
 
 /* 칸 안에서만 옆으로 밀어 본다. min-width가 없으면 본문 폭이 일정선의 너비만큼 늘어난다 */
 .yearline-card { min-width: 0; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--surface); box-shadow: var(--shadow-1); }

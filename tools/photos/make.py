@@ -33,8 +33,14 @@ def cut(picture, size, focus, zoom=1.0):
     return picture.crop((round(left), round(top), round(left + w), round(top + h))).resize(size, Image.LANCZOS)
 
 
-def fetch(url):
-    with urllib.request.urlopen(f"{url}?w={WIDTH}&q=85&fm=jpg", timeout=90) as answer:
+def wanted_width(one):
+    """받아 올 너비. 가장 좁게 자르는 쓰임새에서도 흐려지지 않게 한다."""
+    return round(WIDTH * max([1.0, *(spot[2] for spot in one["cuts"].values() if len(spot) > 2)]))
+
+
+def fetch(url, width):
+    # fit=max: 원본보다 크게 늘려 받지 않는다
+    with urllib.request.urlopen(f"{url}?w={width}&fit=max&q=85&fm=jpg", timeout=90) as answer:
         return Image.open(io.BytesIO(answer.read())).convert("RGB")
 
 
@@ -45,10 +51,10 @@ def main(wanted):
     for one in book:
         if wanted and one["id"] not in wanted:
             continue
-        picture = fetch(one["file"])
+        picture = fetch(one["file"], wanted_width(one))
         for shape, spot in one["cuts"].items():
             target = OUT / f"{one['id']}-{shape}.webp"
-            cut(picture, SHAPES[shape], spot[:2], spot[2] if len(spot) > 2 else 1.0).save(target, "WEBP", quality=QUALITY, method=6)
+            cut(picture, SHAPES[shape], spot[:2], spot[2] if len(spot) > 2 else 1.0).save(target, "WEBP", quality=QUALITY[shape], method=6)
             table[target.name] = {"from": made.recipe(one, shape), "sha256": made.digest(target)}
             print(target.name, target.stat().st_size // 1024, "KB")
     wanted_names = {f"{one['id']}-{shape}.webp" for one in book for shape in one["cuts"]}

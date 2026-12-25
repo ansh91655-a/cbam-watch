@@ -15,12 +15,12 @@ body {
   overflow-wrap: anywhere;
 }
 h1, h2, h3, h4 { margin: 0; }
-h1, h2, h3 { font-weight: 750; letter-spacing: -0.022em; line-height: 1.3; text-wrap: balance; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.022em; line-height: 1.3; text-wrap: balance; }
 /* 가운뎃점으로 이어진 낱말은 줄이 바뀌어도 갈라지지 않는다(ui/dom.js의 unsplit) */
 .nb { white-space: nowrap; }
 /* 바깥 사이트 표시(ui/outmark.js)는 링크의 마지막 글자 옆에 붙는다. 링크를 flex로 놓으면 긴 링크가 줄을 바꿀 때 표시가 오른쪽 끝에 따로 서므로, 링크는 글처럼 흐르게 둔다 */
 .out-mark > .icon { margin-left: 3px; vertical-align: -1px; }
-h1 { font-size: var(--fs-2xl); font-weight: 800; }
+h1 { font-size: var(--fs-2xl); font-weight: 700; }
 h2 { font-size: var(--fs-xl); }
 h3 { font-size: var(--fs-l); font-weight: 700; }
 p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
@@ -33,7 +33,7 @@ strong { font-weight: 700; }
 time, .num { font-variant-numeric: tabular-nums; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .skip { position: absolute; left: -9999px; }
-.skip:focus { left: 16px; top: 8px; z-index: 50; background: var(--surface); color: var(--ink); padding: 6px 12px; border-radius: 8px; }
+.skip:focus { left: 16px; top: 8px; z-index: 50; background: var(--surface); color: var(--ink); padding: 6px 12px; border-radius: var(--radius); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .icon { flex: none; }
 [hidden] { display: none !important; }

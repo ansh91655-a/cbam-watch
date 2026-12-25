@@ -15,7 +15,6 @@ const samples = {
   edge: arrange(at(1090), size),
   narrow: arrange(at(50), { ...size, width: 160 }),
   fit: fitLabels(at(500, 520, 540, 560, 580, 600, 620, 640, 660, 680, 700, 720, 740), size),
-  most: fitLabels(at(0, 300, 600, 900), size, 2),
 };
 console.log(JSON.stringify(samples));
 """
@@ -57,7 +56,6 @@ class LanesTest(unittest.TestCase):
         self.assertIsNone(self.seen["narrow"])
         self.assertLess(len(self.seen["fit"]), 13)
         self.assertIn(500, [one["center"] for one in self.seen["fit"]])               # 먼저 준 것이 자리를 얻는다
-        self.assertEqual(sorted(one["center"] for one in self.seen["most"]), [0, 300])
 
 
 if __name__ == "__main__":

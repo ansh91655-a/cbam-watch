@@ -15,8 +15,6 @@
 [data-tone="adopted"] { --rule-tone: var(--t-legis); }
 [data-tone="dispute"] { --rule-tone: var(--t-korea); }
 [data-tone="ended"] { --rule-tone: var(--ink-3); }
-.stage-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 11px; border-radius: 999px; background: color-mix(in srgb, var(--rule-tone, var(--brand-bright)) 12%, var(--surface)); color: color-mix(in srgb, var(--rule-tone, var(--brand)) 80%, var(--ink)); font-size: 0.82rem; font-weight: 700; line-height: 1.7; }
-.stage-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--rule-tone, var(--brand)); }
 
 /* 현재 단계의 표시: 점과 글(js/views/rules/parts.js) */
 .stage-mark { display: inline-flex; align-items: baseline; gap: 7px; font-size: 0.84rem; font-weight: 700; line-height: 1.5; color: color-mix(in srgb, var(--rule-tone, var(--brand)) 80%, var(--ink)); }
@@ -77,7 +75,7 @@
   .tl > li > *, .tl > li > time { grid-column: 1; grid-row: auto; }
 }
 .tl-src { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: var(--fs-s); }
-.tl-press { padding: 0 8px; border: 1px solid currentColor; border-radius: 999px; color: var(--warn); font-size: 0.76rem; font-weight: 700; line-height: 1.6; }
+.tl-press { padding: 0 8px; border: 1px solid currentColor; border-radius: var(--radius-pill); color: var(--warn); font-size: 0.76rem; font-weight: 700; line-height: 1.6; }
 
 /* 기관별 입장 비교표. 칸이 넷이라 글 폭(860px)에 가두지 않고 본문 폭을 다 쓴다.
    표가 오른쪽 칸(규정에서 찾기)의 자리까지 넓어지므로, 이 표가 있는 화면에서는 오른쪽 칸이 따라 내려오지 않게 한다(laws.css의 .rule-page:has(.pos-wide)). */
@@ -99,7 +97,7 @@
   /* 좁은 화면: 쟁점을 카드의 제목으로 두고 기관의 칸을 아래로 쌓는다 */
   .pos-table.table-stack tr { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .pos-table.table-stack tbody th { display: block; padding: 0 0 2px; border: 0; background: none; font-size: 1.04rem; }
-  .pos-table.table-stack td.agreed { margin-inline: -10px; padding: 8px 10px; border-radius: 8px; }
+  .pos-table.table-stack td.agreed { margin-inline: -10px; padding: 8px 10px; border-radius: var(--radius); }
 }
 
 /* 규제에 이어 주는 도구(인증서 비용 추정). 한 줄짜리 링크 칸이다. */

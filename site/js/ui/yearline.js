@@ -1,4 +1,4 @@
-// 일정선. 한 기간(일정 화면은 달력상 한 해, 첫 화면은 이번 달부터 열두 달, 첫 신고 일정은 신고 전해부터 두 해. calendar/span.js)을 한 줄로 그리고, 일정을 날짜 자리에 점으로 찍는다.
+// 일정선. 한 기간(일정 화면은 달력상 한 해, 첫 신고 일정은 신고 전해부터 두 해. calendar/span.js)을 한 줄로 그리고, 일정을 날짜 자리에 점으로 찍는다.
 // 이름표는 선 위에 단을 나눠 놓는다(놓는 셈은 calendar/lanes.js). 자리가 없는 일정은 점만 찍고, 점을 누르면 그 일정으로 간다.
 import { fitLabels } from "../calendar/lanes.js";
 import { yearSpan } from "../calendar/span.js";
@@ -42,9 +42,9 @@ function monthAxis(span) {
 
 const dateText = (event) => (String(event.date).length === 7 ? `${koreanDate(event.date, false)} 중` : koreanDate(event.date, false));
 
-// span: calendar/span.js의 기간. 고를 수 있는 것: plain(범례에서 기본 점(남색)이 뜻하는 일정의 종류), most(이름표를 그만큼까지만 단다),
+// span: calendar/span.js의 기간. 고를 수 있는 것: plain(범례에서 기본 점(남색)이 뜻하는 일정의 종류),
 // below(달의 눈금 아래에 붙여 함께 밀리게 할 것), hint(이름표가 다 달리지 않았을 때 아래에 적는 글).
-export function timeLine(events, span, todayIso, onPick, { plain = "시행, 행사, 예정", most = Infinity, below = null, hint = "점을 선택하면 일정 상세로 이동합니다." } = {}) {
+export function timeLine(events, span, todayIso, onPick, { plain = "시행, 행사, 예정", below = null, hint = "점을 선택하면 일정 상세로 이동합니다." } = {}) {
   const inSpan = span.holds(todayIso);
   const mine = events.filter((event) => span.holds(event.date));
   const days = groupByDay(mine);
@@ -92,7 +92,7 @@ export function timeLine(events, span, todayIso, onPick, { plain = "시행, 행�
   function layout() {
     const width = root.clientWidth;
     if (!width) return;
-    const placed = fitLabels(leads.map((event) => ({ event, center: span.at(event.date) * width })), { width, ...LABEL }, most);
+    const placed = fitLabels(leads.map((event) => ({ event, center: span.at(event.date) * width })), { width, ...LABEL });
     const nodes = placed.map(labelNode);
     fill(labels, nodes);
     const heights = Array.from({ length: Math.max(1, ...placed.map((one) => one.lane + 1)) }, () => 0);

@@ -1,29 +1,23 @@
-// 첫 화면. 맨 위에 큰 머리(제목, 실제 사진, 지금 가격, 앞으로 12개월 일정)를 두고, 바로 아래에 처음 온 사람을 위한 길잡이와 가장 최근의 요약을 놓는다.
-// 이어서 국내 기업이 바로 쓸 수 있는 자료(기업 활용 자료), 가장 중요한 소식, 다가오는 일정, 가격 추세, 주제별 소식을 칸으로 나눠 놓고, 규제 진행 상황, 품목 코드 조회, 최근 소식을 차례로 두며,
-// 맨 아래 짙은 띠에 부문별 보기로 가는 칸을 둔다. 칸마다의 모듈은 home/ 아래에 있다.
+// 첫 화면. 화면을 가득 채운 큰 머리(실제 사진 네 장면) 아래에 앞으로 12개월 일정, 업무별 바로가기, 주요 소식, 지난주 요약, 인증서 가격, 규제 진행 상황, 기업 활용 자료, 부문별 정보를 차례로 둔다.
+// 같은 내용은 큰 머리 아래에서 한 번만 적는다. 단락마다의 모듈은 home/ 아래에, 꾸밈은 hero.css, home.css, home-panels.css, deadlines.css에 있다.
 import * as data from "../data.js";
 import { isHigh } from "../news/importance.js";
 import { leadFirst } from "../news/lead.js";
-import { photosFor } from "../news/photo.js";
 import { isAside } from "../toolkit/shelf.js";
-import { newsList } from "../ui/card.js";
-import { empty, fill, h } from "../ui/dom.js";
+import { fill } from "../ui/dom.js";
 import { daysSince, today } from "../ui/format.js";
+import { ahead } from "./home/ahead.js";
 import { digestPanel, latestDigest } from "./home/digest.js";
-import { feature } from "./home/feature.js";
 import { hero } from "./home/hero.js";
-import { lookupBar } from "./home/lookup.js";
 import { pricePanel } from "./home/pricepanel.js";
 import { rulesPanel } from "./home/rulespanel.js";
-import { schedule } from "./home/schedule.js";
 import { sectors } from "./home/sectors.js";
-import { startGuide } from "./home/start.js";
+import { stories } from "./home/stories.js";
 import { toolkitPanel } from "./home/toolkit.js";
-import { topicsPanel } from "./home/topics.js";
+import { ways } from "./home/ways.js";
 
 const IMPORTANT_DAYS = 45;
-const RECENT_COUNT = 6;
-const MORE_IMPORTANT = 3;
+const MOST_IMPORTANT = 3;   // 중요한 소식을 앞에 놓되 이만큼만 놓는다. 나머지 줄은 새 소식이 차지한다
 
 export async function render(main) {
   const [all, events, digests, book, rules, kit] = await Promise.all([data.items(), data.events(), data.digests(), data.prices(), data.regulations(), data.toolkit()]);
@@ -31,27 +25,21 @@ export async function render(main) {
   // 제목이 곧 내용인 국내 공지·자료는 소식으로 세지 않고 '기업 활용 자료' 칸에서 보여 준다.
   const items = data.newestFirst(all).filter((item) => !item.withdrawn && !isAside(item));
   const dated = items.filter((item) => data.dateOf(item));
-  // 맨 위의 '새 소식' 한 줄과 '최근 소식'의 목록은 중요도가 보통 이상인 최근 소식을 먼저 놓는다(news/lead.js)
+  // 맨 위의 '새 소식' 한 줄과 '주요 소식'의 목록은 중요도가 보통 이상인 최근 소식을 먼저 놓는다(news/lead.js)
   const ordered = leadFirst(dated, today(), data.dateOf);
   const isImportant = (item) => isHigh(item) && (daysSince(data.dateOf(item)) ?? 999) <= IMPORTANT_DAYS;
-  const important = items.find(isImportant);
-  const lead = important || ordered[0] || items[0];
-  const others = important ? items.filter((item) => isImportant(item) && item.id !== lead.id).slice(0, MORE_IMPORTANT) : [];
-  const shown = new Set([lead, ...others].filter(Boolean).map((item) => item.id));
-  const recent = ordered.filter((item) => !shown.has(item.id)).slice(0, RECENT_COUNT);
+  const important = items.filter(isImportant).slice(0, MOST_IMPORTANT);
+  const first = [...important, ...ordered.filter((item) => !important.includes(item))];
 
   fill(main,
-    hero(book, events, items, dated, ordered),
-    startGuide(),
+    hero({ lead: first[0] || items[0], ordered, book, rules: rules.regulations, events }),
+    ahead(events),
+    ways(),
+    stories(first.length ? first : items, items),
     digestPanel(latestDigest(digests), items),
-    toolkitPanel(all, kit),
-    h("div", { class: "bento" }, [lead ? feature(lead, Boolean(important), others) : null, schedule(events), pricePanel(book), topicsPanel(items)]),
+    pricePanel(book),
     rulesPanel(rules),
-    lookupBar(),
-    h("section", { class: "stack", "aria-labelledby": "h-recent" }, [
-      h("div", { class: "sec-head" }, [h("h2", { id: "h-recent", text: "최근 소식" }), h("a", { href: "#news", text: `${items.length}건 모두 보기` })]),
-      recent.length ? newsList(recent, { short: true, photos: photosFor(items) }) : empty(items.length ? "표시할 다른 소식이 없습니다." : "게시된 소식이 없습니다."),
-    ]),
+    toolkitPanel(all, kit),
     sectors(),
   );
 }

@@ -1,4 +1,4 @@
-// 요약 칸. 큰 머리 바로 아래에 가장 최근의 요약을 둔다: 왼쪽에 이름과 제목과 기간, 오른쪽에 첫 문단.
+// 요약 칸. 남색 띠에 가장 최근의 요약을 둔다: 왼쪽에 이름과 기간과 제목, 오른쪽에 첫 문단.
 // 나머지 문단과 근거가 된 소식은 '요약 전체 보기'를 눌러 본다.
 import { h, unsplit } from "../../ui/dom.js";
 import { day, koreanDate, today } from "../../ui/format.js";
@@ -34,7 +34,7 @@ export function digestPanel(digest, items) {
   const [first, ...rest] = digest.paragraphs || [];
   const refs = sources(digest, byId);
   const sameYear = digest.to.slice(0, 4) === digest.from.slice(0, 4);
-  return h("section", { class: "panel digest", "aria-labelledby": "h-digest" }, [
+  return h("section", { class: "hs hs-digest bleed", "data-tone": "navy", "aria-labelledby": "h-digest" }, h("div", { class: "hs-inner digest" }, [
     h("div", { class: "digest-head" }, [
       h("p", { class: "digest-when" }, [h("b", { text: digestName(digest) }), h("span", { text: `${koreanDate(digest.from)} ~ ${koreanDate(digest.to, !sameYear)}` })]),
       h("h2", { id: "h-digest" }, unsplit(digest.title)),
@@ -47,5 +47,5 @@ export function digestPanel(digest, items) {
         refs,
       ]) : null,
     ]),
-  ]);
+  ]));
 }

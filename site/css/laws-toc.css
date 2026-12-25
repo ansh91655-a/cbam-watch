@@ -1,7 +1,7 @@
 /* 규정 원문의 목차(js/views/law/toc.js). 넓은 화면에서는 왼쪽에 붙어 지금 읽는 조를 표시하고, 좁은 화면에서는 접어 둔다 */
 .law-toc { font-size: var(--fs-s); }
 .law-toc ul { display: grid; gap: 1px; padding: 0; list-style: none; }
-.law-toc a { display: block; padding: 5px 10px; border-left: 2px solid transparent; border-radius: 0 8px 8px 0; color: var(--ink-2); line-height: 1.45; text-decoration: none; }
+.law-toc a { display: block; padding: 5px 10px; border-left: 2px solid transparent; border-radius: 0 var(--radius) var(--radius) 0; color: var(--ink-2); line-height: 1.45; text-decoration: none; }
 .law-toc a b { font-weight: 650; }
 .law-toc a:hover { background: var(--pane-2); color: var(--ink); }
 .law-toc a[aria-current] { border-left-color: var(--brand-bright); background: var(--brand-soft); color: var(--brand); font-weight: 650; }

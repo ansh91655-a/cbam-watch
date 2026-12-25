@@ -8,7 +8,7 @@
 .ag-stat:focus-visible { outline-offset: -4px; }
 
 .year-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.year-nav .year { font-weight: 800; font-size: var(--fs-2xl); line-height: inherit; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.year-nav .year { font-weight: 700; font-size: var(--fs-2xl); line-height: inherit; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .year-ways { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 0 auto; font-size: var(--fs-s); }
 .year-ways a { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
 

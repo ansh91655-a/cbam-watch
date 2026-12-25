@@ -19,7 +19,7 @@
   /* 펼침 단추: 메뉴 이름 바로 뒤의 작은 화살표 */
   .site-nav > a[data-menu] { padding-right: 2px; }
   .site-nav > a[data-menu][aria-current="page"]::after { right: 2px; }
-  .nav-more { display: grid; place-items: center; flex: none; align-self: center; width: 24px; height: 32px; margin-right: 2px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--on-deep-3); }
+  .nav-more { display: grid; place-items: center; flex: none; align-self: center; width: 24px; height: 32px; margin-right: 2px; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--on-deep-3); }
   .nav-more[hidden] + .nav-drop { display: none; }
   .nav-more .icon { transition: transform 0.18s ease; }
   .nav-more:hover, .site-nav > a[data-menu]:hover + .nav-more, .nav-more[aria-expanded="true"] { color: var(--on-deep); }
@@ -33,11 +33,11 @@
   .nav-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
   /* 줄이 많은 목록은 두 단으로 나눈다. 위에서 아래로 읽고 다음 단으로 넘어간다(줄 수는 js가 --rows에 적는다). */
   .nav-list[data-cols="2"] { grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 5), auto); grid-auto-columns: minmax(0, 1fr); column-gap: 6px; }
-  .nav-drop a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 10px; min-width: 176px; padding: 7px 14px 7px 8px; border-radius: 12px; color: var(--ink); font-size: 0.92rem; font-weight: 500; line-height: 1.4; text-decoration: none; white-space: nowrap; }
+  .nav-drop a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 10px; min-width: 176px; padding: 7px 14px 7px 8px; border-radius: var(--radius); color: var(--ink); font-size: 0.92rem; font-weight: 500; line-height: 1.4; text-decoration: none; white-space: nowrap; }
   .nav-drop a:hover { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
   .nav-drop a:hover .nav-name { color: var(--link); }
   .nav-drop a[aria-current="page"] { color: var(--brand); font-weight: 700; }
-  .nav-drop .chipicon { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 9px; }
+  .nav-drop .chipicon { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: var(--radius); }
   .nav-drop a > .nav-name:last-child { grid-row: 1 / span 2; }  /* 설명이 없는 줄은 이름을 아이콘의 가운데에 맞춘다 */
   .nav-about { grid-column: 2; font-size: 0.78rem; font-weight: 400; color: var(--ink-3); white-space: normal; max-width: 30ch; }
 }

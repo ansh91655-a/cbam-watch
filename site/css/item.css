@@ -15,7 +15,7 @@
 .item-excerpt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .item-excerpt h2 { font-size: 1.05rem; }
 .item-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.item-actions .btn { padding: 10px 18px; border-radius: 8px; }
+.item-actions .btn { padding: 10px 18px; border-radius: var(--radius); }
 .item-actions .btn:hover { transform: none; }
 .item-body > .item-note { margin-top: 18px; padding-top: 0; border-top: 0; font-size: var(--fs-s); color: var(--ink-3); }
 @media (max-width: 640px) { .item-body { padding: 20px 18px; } .item-impact { grid-template-columns: minmax(0, 1fr); } }

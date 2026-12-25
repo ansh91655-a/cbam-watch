@@ -7,7 +7,7 @@
 .chg-row { display: grid; gap: 6px; padding: 12px 0; border-top: 1px solid var(--line-2); }
 .chg-tag { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: var(--fs-s); }
 /* 갈래의 이름표: 색만으로 가리지 않도록 글자를 함께 적는다 */
-.chg-op { display: inline-block; padding: 0 9px; border: 1px solid currentColor; border-radius: 999px; font-size: 0.75rem; font-weight: 700; line-height: 1.7; white-space: nowrap; }
+.chg-op { display: inline-block; padding: 0 9px; border: 1px solid currentColor; border-radius: var(--radius-pill); font-size: 0.75rem; font-weight: 700; line-height: 1.7; white-space: nowrap; }
 .chg-op[data-op="changed"] { color: var(--warn); }
 .chg-op[data-op="added"] { color: var(--ok); }
 .chg-op[data-op="removed"] { color: var(--bad); }

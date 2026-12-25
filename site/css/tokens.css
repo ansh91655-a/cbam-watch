@@ -1,21 +1,21 @@
 /* 디자인 값. 화면의 색, 글꼴, 간격, 그림자는 모두 여기의 이름을 거친다. 색 변형은 themes.css가 덮어쓴다.
-   기본은 '네이비': 먹빛이 도는 남색과 옅은 회색 바탕. 노랑은 낮은 금색 한 가지만, 기한과 지금의 값처럼 꼭 눈에 띄어야 하는 곳에 쓴다.
+   기본은 '네이비': 먹빛이 도는 남색과 흰 바탕. 노랑은 낮은 금색 한 가지만, 기한과 지금의 값처럼 꼭 눈에 띄어야 하는 곳에 쓴다.
    채도가 높은 순색(형광처럼 보이는 노랑, 파랑, 보라)은 쓰지 않는다. tests/test_palette.py가 본다. */
 :root {
   color-scheme: light;
-  --bg: #f5f6f8;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #eef1f5;
-  /* 유리 면(글래스모피즘). 본문은 옅은 회색 한 가지이고, 판과 카드는 거의 흰 면에 가는 테두리를 둔다.
+  --surface-2: #f2f4f7;
+  /* 유리 면(글래스모피즘). 본문은 흰색 한 가지이고, 판과 카드는 거의 흰 면에 가는 테두리를 둔다.
      --pane은 판과 카드, --pane-2는 그 안의 작은 칸과 단추·입력 칸(더 불투명하다), --pane-line은 그 테두리.
      뒤로 내용이 지나가는 면(붙어 있는 도구 줄, 펼침 목록, 작은 창)은 --frost-bg에 --frost로 뒤를 흐리게 한다(glass.css).
      불투명해야 하는 것(선을 가리는 점, 빛깔을 섞는 바탕)은 그대로 --surface를 쓴다. */
-  --pane: rgba(255, 255, 255, 0.92);
-  --pane-2: rgba(255, 255, 255, 0.96);
-  --pane-line: rgba(20, 37, 62, 0.1);
+  --pane: #ffffff;
+  --pane-2: #ffffff;
+  --pane-line: #d9dfe7;
   --frost-bg: rgba(249, 250, 251, 0.93);   /* 뒤로 짙은 남색 면이 지나가도 흐린 글자(--ink-3)가 4.5:1을 넘는 가장 옅은 값 */
   --frost: blur(16px);
-  /* 본문의 바탕은 색이 번지지 않는 옅은 회색 한 가지다(2026-12-25: 파랑, 노랑, 보라가 번지던 빛의 바탕을 걷음).
+  /* 본문의 바탕은 색이 번지지 않는 흰색 한 가지다(2026-12-25: 파랑, 노랑, 보라가 번지던 빛의 바탕을 걷음).
      --field에 radial-gradient를 적으면 그 빛이 본문 뒤에 깔리고, tools/art/glass.py가 그 위의 글자 대비를 셈한다 */
   --field: none;
   --ink: #17202c;
@@ -44,7 +44,6 @@
   --on-deep: #ffffff;
   --on-deep-2: #ccd5e1;
   --on-deep-3: #9eacbf;
-  --tab-bg: #1d2e48;   /* 머리 띠의 탭: 어두운 면에 흰색을 조금 섞은 색 */
   --glass: rgba(255, 255, 255, 0.075);
   --glass-line: rgba(255, 255, 255, 0.17);
   --head-bg: rgba(14, 25, 43, 0.9);
@@ -59,9 +58,9 @@
   --table-head-ink: #ffffff;
   --table-head-line: 2px solid var(--accent);
   --table-edge: 1px solid var(--line);
-  --table-radius: 10px;
-  --photo-deep: #101d31;   /* 사진이 잠기는 바탕: 첫 화면의 큰 머리와 사진이 있는 머리 띠 */
-  --photo-veil: 16 29 49;   /* 사진 위에 덮는 면. --photo-deep과 같은 색을 rgb()에 넣을 수로 적은 것 */
+  --table-radius: 0;
+  --photo-deep: #101d31;   /* 사진이 잠기는 칸의 바탕(기업 활용 자료의 상담 창구) */
+  --photo-veil: 16 29 49;   /* 글씨를 얹는 사진(첫 화면의 큰 머리, 화면 머리 띠)에 덮는 남색: rgb()에 넣을 수로 적는다. 모든 변형이 같은 값을 쓴다 */
   --band-bg: #14253e;
   --foot-bg: #0c1626;
   --feat-bg: #14253e;
@@ -95,9 +94,10 @@
   --fs-s: 0.875rem;
   --fs-m: 1rem;
   --fs-l: 1.125rem;
-  --fs-xl: 1.5rem;
-  --fs-2xl: 2rem;
-  --fs-hero: clamp(2.1rem, 4.4vw, 3.1rem);
+  --fs-xl: 1.625rem;
+  --fs-2xl: 2.25rem;
+  --fs-page: clamp(1.85rem, 3.5vw, 3rem);      /* 화면 머리 띠의 제목 */
+  --fs-section: clamp(1.55rem, 2.6vw, 2.25rem);  /* 첫 화면의 단락 제목 */
 
   --gap-2: 8px;
   --gap-3: 12px;
@@ -106,13 +106,18 @@
   --gap-6: 40px;
   --gap-7: 64px;
   --maxw: 1160px;
-  --radius: 10px;
-  --radius-l: 18px;
-  --radius-pill: 999px;
+  /* 모서리는 거의 각지게(4px) 하나로 쓴다(2026-12-26). 사진, 띠, 표는 각지게 두고, 동그라미(50%)는 점과 둥근 단추에만 쓴다 */
+  --radius: 4px;
+  --radius-l: 4px;
+  --radius-pill: 4px;
   --card-pad: 22px 24px;
   /* 유리의 위쪽 가장자리에 맺히는 빛(안쪽의 밝은 선)은 미드나잇에만 있다(themes.css) */
-  --shadow-1: 0 1px 2px rgba(20, 37, 62, 0.05), 0 10px 24px -20px rgba(20, 37, 62, 0.3);
+  --shadow-1: 0 0 #0000;   /* 판과 카드에는 그림자를 두지 않고 선으로 나눈다(none은 다른 그림자와 나란히 적을 수 없어 보이지 않는 값을 쓴다). 떠 있는 것(펼침 목록, 작은 창)만 --shadow-2 */
   --shadow-2: 0 2px 6px rgba(20, 37, 62, 0.08), 0 22px 44px -26px rgba(20, 37, 62, 0.4);
+
+  /* 움직임의 빠르기: 들어오는 것은 --ease, 넘어가는 것(장면, 넓어지는 사진)은 --ease-move */
+  --ease: cubic-bezier(0.16, 0.84, 0.3, 1);
+  --ease-move: cubic-bezier(0.76, 0, 0.18, 1);
 
   --chart-line: #2d5b93;
   --chart-line-2: #b5613a;  /* 선이 둘인 그림의 둘째 선. 첫째 선과의 짝을 색 검사로 확인했다(밝은 바탕) */

@@ -1,33 +1,52 @@
 /* 움직임. 무엇이 언제 움직이는지를 이 파일 한곳에 모은다.
-   1) 들어올 때 한 번: 덩어리가 올라오고(data-rv), 선이 그려지고(data-draw), 수치가 올라간다. 표시를 붙이고 떼는 것은 js/ui/motion.js가 한다.
-   2) 지금 살아 있다는 표시: 갱신 시각의 점, 진행 중인 규제의 점, 지금 가격의 점, 일정선의 오늘이 천천히 번진다.
-   3) 손에 답하는 것: 가리킬 때와 누를 때의 반응, 메뉴 밑줄의 이동, 읽는 자리 표시, 맨 위로 가는 단추.
-   모두 opacity와 transform(선은 stroke-dashoffset)만 바꾼다. 움직임 줄이기를 켠 사람에게는 base.css가 모두 끄고,
+   1) 들어올 때 한 번: 덩어리가 올라오고(data-rv), 사진이 열리고(data-unroll), 선이 그려지고(data-draw), 수치가 올라간다. 표시를 붙이고 떼는 것은 js/ui/motion.js가 한다.
+   2) 손에 답하는 것: 가리킬 때와 누를 때의 반응, 메뉴 밑줄의 이동, 읽는 자리 표시, 맨 위로 가는 단추.
+   끝없이 되풀이되는 움직임은 두지 않는다. 저절로 넘어가는 것은 첫 화면의 장면(hero.css)과 새 소식 한 줄뿐이고, 둘 다 멈출 수 있다.
+   opacity, transform, clip-path(선은 stroke-dashoffset)만 바꾼다. 움직임 줄이기를 켠 사람에게는 base.css가 모두 끄고,
    숨겼다가 보여 주는 것은 움직임을 허용한 사람에게만 건다(끈 사람에게는 처음부터 다 보인다). */
 
 /* ── 1) 들어올 때 한 번 ── */
 @media (prefers-reduced-motion: no-preference) {
-  [data-rv] { opacity: 0; transform: translateY(14px); }
-  li[data-rv] { transform: translateY(8px); }
-  [data-rv][data-in] { opacity: 1; transform: none; transition: opacity 0.5s ease var(--rv-d, 0ms), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-d, 0ms); }
+  [data-rv] { opacity: 0; transform: translateY(22px); }
+  li[data-rv] { transform: translateY(10px); }
+  [data-rv][data-in] { opacity: 1; transform: none; transition: opacity 0.6s ease var(--rv-d, 0ms), transform 0.8s var(--ease) var(--rv-d, 0ms); }
+
+  /* 사진: 아래에서 위로 열리면서, 안의 사진은 살짝 당겨져 있다가 제자리로 온다 */
+  /* 기다리는 동안 clip-path로 숨기지 않는다. 다 잘린 것은 화면에 들어와도 브라우저가 보이지 않는 것으로 세어, 뒤로 가기로 돌아오면 빈칸으로 남는다 */
+  [data-unroll] { opacity: 0; }
+  [data-unroll] img { transform: scale(1.18); }
+  [data-unroll][data-in] { opacity: 1; animation: unroll-up 1s var(--ease-move) calc(var(--rv-d, 0ms) * 1.7) both; }
+  [data-unroll][data-in] img { transform: none; transition: transform 1.4s var(--ease) calc(var(--rv-d, 0ms) * 1.7 + 0.15s); }
+
+  /* 앞으로 12개월 일정: 선이 왼쪽에서 그어지고, 점이 뒤따라 찍히고, 이름을 적은 칸으로 선이 내려온다 */
+  .dl[data-draw] .dl-line { transform: scaleX(0); }
+  .dl[data-draw] :is(.dl-dot, .dl-today, .dl-days li) { opacity: 0; }
+  .dl[data-draw] .dl-leaders { clip-path: inset(0 -1px 100%); }
+  .dl[data-draw][data-in] .dl-line { animation: grow-x 1.3s var(--ease-move) both; }
+  .dl[data-draw][data-in] .dl-today { animation: fade-in 0.4s ease 0.4s both; }
+  .dl[data-draw][data-in] .dl-dot { animation: fade-in 0.5s ease 0.9s both; }
+  .dl[data-draw][data-in] .dl-leaders { animation: unroll 0.5s ease 1.1s both; }
+  .dl[data-draw][data-in] .dl-days li { animation: settle-up 0.6s var(--ease) calc(1.35s + var(--n, 0) * 90ms) both; }
+
+  /* 규제의 단계 막대: 지나온 칸부터 차례로 찬다 */
+  .track[data-draw] i:not([data-state="todo"]) { transform: scaleX(0); }
+  .track[data-draw][data-in] i:not([data-state="todo"]) { animation: grow-x 0.35s ease-out calc(var(--rv-d, 0ms) + 0.25s + var(--k, 0) * 0.28s) both; }
 
   /* 화면 머리 띠의 글: 화면을 옮길 때마다 차례로 올라온다 */
   .band-inner > :not(.band-map) { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .band-inner > h1 { animation-delay: 0.05s; }
   .band-inner > .lead, .band-inner > .item-meta { animation-delay: 0.11s; }
   .band-inner > .band-foot { animation-delay: 0.17s; }
-  .hero-strip { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
+  /* 띠의 사진은 살짝 당겨져 있다가 한 번 제자리로 온다 */
+  .band-photo img { animation: band-settle 1.6s var(--ease) both; }
 
   /* 가격 그림: 선이 왼쪽에서 그려지고, 면이 차오르고, 마지막 점과 값이 나타난다 */
-  .chart[data-draw] .line, .spark[data-draw] .line { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
-  .chart[data-draw] .area, .chart[data-draw] .dot, .chart[data-draw] .label, .spark[data-draw] .dot { opacity: 0; }
-  .chart[data-draw] .halo, .spark[data-draw] .halo { animation: none; }
-  .chart[data-draw][data-in] .line, .spark[data-draw][data-in] .line { opacity: 1; animation: line-draw 1.25s cubic-bezier(0.4, 0, 0.2, 1) var(--rv-d, 0ms) both; }
+  .chart[data-draw] .line { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+  .chart[data-draw] .area, .chart[data-draw] .dot, .chart[data-draw] .label { opacity: 0; }
+  .chart[data-draw][data-in] .line { opacity: 1; animation: line-draw 1.25s cubic-bezier(0.4, 0, 0.2, 1) var(--rv-d, 0ms) both; }
   .chart[data-draw][data-in] .area { animation: fade-in 0.7s ease calc(var(--rv-d, 0ms) + 0.75s) both; }
   .chart[data-draw][data-in] .label { animation: fade-in 0.45s ease calc(var(--rv-d, 0ms) + 1s) both; }
-  .chart[data-draw][data-in] .dot, .spark[data-draw][data-in] .dot { transform-box: fill-box; transform-origin: center; animation: dot-pop 0.36s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--rv-d, 0ms) + 1.15s) both; }
-  .spark[data-draw][data-in] .line { animation-delay: calc(var(--rv-d, 0ms) + 0.5s); }
-  .spark[data-draw][data-in] .dot { animation-delay: calc(var(--rv-d, 0ms) + 1.6s); }
+  .chart[data-draw][data-in] .dot { transform-box: fill-box; transform-origin: center; animation: dot-pop 0.36s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--rv-d, 0ms) + 1.15s) both; }
 
   /* 단계 표시: 지나온 단계의 선이 왼쪽에서 차례로 차오르고, 선이 닿을 때 그 단계의 점이 찍힌다 */
   .stepper li:nth-child(3) { --k: 1; }
@@ -52,38 +71,26 @@
   .tip { animation: tip-in 0.14s ease-out; }
 }
 .yl-done { transform-origin: left center; }
-@media print { [data-rv] { opacity: 1 !important; transform: none !important; } }
+@media print {
+  [data-rv], [data-unroll] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .dl[data-draw] :is(.dl-dot, .dl-today, .dl-days li), .chart[data-draw] :is(.line, .area, .dot, .label), .stepper[data-draw] .dot, .yl-track[data-draw] :is(.yl-dot, .yl-today) { opacity: 1 !important; animation: none !important; }
+  .dl[data-draw] :is(.dl-line, .dl-leaders), .track[data-draw] i, .stepper[data-draw] li::after, .yl-track[data-draw] .yl-done { transform: none !important; clip-path: none !important; animation: none !important; }
+  .chart[data-draw] .line { stroke-dasharray: none !important; }
+}
+@keyframes unroll { from { clip-path: inset(0 -1px 100%); } to { clip-path: inset(0 -1px); } }
+@keyframes unroll-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes settle-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes line-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes dot-pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: scale(1); } }
 @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes band-settle { from { transform: scale(1.07); } }
 @keyframes tip-in { from { opacity: 0; transform: translate(-50%, calc(-100% + 6px)); } }
 /* 올라가는 수치는 숫자마다 폭이 같아야 흔들리지 않는다 */
 [data-count] { font-variant-numeric: tabular-nums; }
 
-/* ── 2) 지금 살아 있다는 표시 ── */
-@keyframes ping { 0% { transform: scale(1); opacity: 0.65; } 70%, 100% { transform: scale(2.7); opacity: 0; } }
-@keyframes halo { 0% { transform: scale(1); opacity: 0.42; } 75%, 100% { transform: scale(3.2); opacity: 0; } }
-.hero-fresh, .stage-chip { position: relative; }
-@media (prefers-reduced-motion: no-preference) {
-  /* 마지막 갱신: 제때 갱신되고 있을 때만 점이 번진다 */
-  .hero-fresh[data-state="ok"]::after { content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #7fb894; animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
-  html[data-theme="white"] .hero-fresh[data-state="ok"]::after { background: var(--ok); }
-  .ticker-tag i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) 0.6s infinite; }
-  /* 아직 진행 중인 규제(협상, 예정, 분쟁)의 단계 표시 */
-  .stage-chip:is([data-tone="progress"], [data-tone="planned"], [data-tone="dispute"])::after { content: ""; position: absolute; left: 11px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: currentColor; animation: ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
-  :is([data-tone="progress"], [data-tone="planned"], [data-tone="dispute"]) .stepper li[data-state="now"] .dot::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--rule-tone, var(--brand-bright)); animation: ping 2.6s cubic-bezier(0, 0, 0.2, 1) 1.4s infinite; }
-  /* 지금 가격의 점 */
-  .chart .halo, .spark .halo { transform-box: fill-box; transform-origin: center; animation: halo 2.8s ease-out 1.6s infinite; }
-  /* 일정선의 오늘 */
-  .yl-today::after { content: ""; position: absolute; left: 50%; top: 10px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ink); animation: ping 2.8s cubic-bezier(0, 0, 0.2, 1) 1.5s infinite; }
-}
-
-/* ── 3) 손에 답하는 것 ── */
+/* ── 2) 손에 답하는 것 ── */
 .btn:active, .chip:active, .seg button:active, .an-nav button:active { transform: scale(0.97); }
-.price-chip:active, .ah-card:active, .sector:active, .step:active { transform: scale(0.985); }
-.chipicon { transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1); }
-.step:hover .chipicon { transform: scale(1.08) rotate(-4deg); }
 /* 바깥으로 나가는 링크의 화살표가 나가는 쪽으로 조금 움직인다 */
 a[target="_blank"] > svg.icon, .out-mark > svg.icon { transition: transform 0.18s; }
 a[target="_blank"]:hover > svg.icon, a[target="_blank"]:hover > .out-mark > svg.icon { transform: translate(2px, -2px); }

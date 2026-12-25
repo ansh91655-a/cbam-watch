@@ -42,12 +42,11 @@ export function arrange(items, options) {
   return null;
 }
 
-// 먼저 줄 차례(items의 차례)대로 하나씩 더해 보며, 놓을 수 있는 것만 most개까지 놓는다.
-export function fitLabels(items, options, most = Infinity) {
+// 먼저 줄 차례(items의 차례)대로 하나씩 더해 보며, 놓을 수 있는 것만 놓는다.
+export function fitLabels(items, options) {
   let chosen = [];
   let fit = [];
   for (const item of items) {
-    if (chosen.length >= most) break;
     const next = arrange([...chosen, item], options);
     if (!next) continue;
     chosen = [...chosen, item];

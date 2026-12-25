@@ -5,7 +5,7 @@
 /* 그림: 신고 전해부터 두 해를 그리므로 한 해의 일정선보다 넓게 잡는다. 화면이 좁으면 칸 안에서 옆으로 민다 */
 .rm-chart .yearline { min-width: 1040px; }
 .yl-dot[data-goal] { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
-.yl-label[data-goal] .t { font-size: var(--fs-m); font-weight: 800; }
+.yl-label[data-goal] .t { font-size: var(--fs-m); font-weight: 700; }
 
 /* 기간의 띠: 수입분·보고기간(term), 그동안 할 일(work), 다음 신고를 위한 할 일(next) */
 .rm-lanes { display: grid; gap: 14px; margin-top: 10px; padding: 16px 0 6px; border-top: 1px solid var(--line-2); }
@@ -26,7 +26,7 @@
 /* 태블릿에서 넷이면 셋과 하나로 갈리지 않게 둘씩 놓는다 */
 @media (min-width: 761px) and (max-width: 1009px) { .rm-periods:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .rm-periods > li { display: grid; align-content: start; gap: 6px; padding: 20px 24px 22px; box-shadow: -1px 0 0 var(--line-2), 0 -1px 0 var(--line-2); }
-.rm-periods h3 { display: flex; align-items: baseline; gap: 9px; font-size: var(--fs-m); font-weight: 750; letter-spacing: -0.012em; }
+.rm-periods h3 { display: flex; align-items: baseline; gap: 9px; font-size: var(--fs-m); font-weight: 700; letter-spacing: -0.012em; }
 .rm-periods h3 i { flex: none; width: 18px; height: 8px; border-radius: 4px; background: var(--rm-tone); transform: translateY(-2px); }
 .rm-range { font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .rm-about { color: var(--ink-2); }
@@ -56,16 +56,16 @@
 .rm-day + .rm-day { border-top: 1px solid var(--line-2); }
 .rm-when { display: grid; align-content: start; justify-items: start; gap: 6px; font-variant-numeric: tabular-nums; }
 .rm-date { font-weight: 700; letter-spacing: -0.012em; }
-.rm-left { padding: 0 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-size: 0.8rem; font-weight: 700; line-height: 1.75; }
+.rm-left { padding: 0 10px; border-radius: var(--radius-pill); background: var(--brand-soft); color: var(--brand); font-size: 0.8rem; font-weight: 700; line-height: 1.75; }
 .rm-day[data-kind="기한"] .rm-left { background: var(--accent-soft); color: var(--on-accent); }
 @media not print { html[data-theme="midnight"] .rm-day[data-kind="기한"] .rm-left { color: var(--accent); } }
 .rm-day[data-past="true"] .rm-left, html[data-theme="midnight"] .rm-day[data-past="true"] .rm-left { background: var(--surface-2); color: var(--ink-2); }
 .rm-stack { display: grid; min-width: 0; }
-.rm-row { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 10px; min-width: 0; border-radius: 8px; }
+.rm-row { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 10px; min-width: 0; border-radius: var(--radius); }
 .rm-row[data-plain] { grid-template-columns: minmax(0, 1fr); }
 .rm-row + .rm-row { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-2); border-radius: 0; }
 .rm-row:focus { outline: none; }
-.rm-row:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; border-radius: 8px; }
+.rm-row:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; border-radius: var(--radius); }
 .rm-row[data-flash="true"] { background: var(--accent-soft); box-shadow: 0 0 0 10px var(--accent-soft); }
 .rm-row .prep-head { font-weight: 400; }
 .duty-tags { display: inline-flex; gap: 6px; }   /* 표시들은 한 덩어리로 줄을 바꾼다 */

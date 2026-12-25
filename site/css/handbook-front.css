@@ -7,7 +7,7 @@
 .hb-card-pic { position: relative; display: grid; place-items: center; height: 148px; border-bottom: 1px solid var(--line-2); background: linear-gradient(180deg, color-mix(in srgb, var(--brand-bright) 9%, var(--surface)), color-mix(in srgb, var(--brand-bright) 3%, var(--surface))); }
 .hb-card-pic .art { width: 210px; height: 140px; transition: transform 0.35s; }
 .hb-card:hover .hb-card-pic .art { transform: translateY(-3px) scale(1.03); }
-.hb-no { position: absolute; left: 14px; top: 14px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--feat-bg); color: var(--on-feat); font-size: 0.95rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hb-no { position: absolute; left: 14px; top: 14px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius); background: var(--feat-bg); color: var(--on-feat); font-size: 0.95rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .hb-card-text { display: grid; gap: 4px; align-content: start; padding: 16px 20px 20px; }
 .hb-card h3 { font-size: 1.1rem; }
 .hb-card p { font-size: var(--fs-s); color: var(--ink-2); }
@@ -25,7 +25,7 @@
   .hb-card { grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto; }
   .hb-card-pic { height: 100%; min-height: 112px; border-bottom: 0; border-right: 1px solid var(--line-2); }
   .hb-card-pic .art { width: 100px; height: 72px; margin-top: 22px; }
-  .hb-no { left: 10px; top: 10px; width: 26px; height: 26px; border-radius: 8px; font-size: 0.84rem; }
+  .hb-no { left: 10px; top: 10px; width: 26px; height: 26px; border-radius: var(--radius); font-size: 0.84rem; }
   .hb-card-text { padding: 13px 15px 14px; }
   .hb-card h3 { font-size: 1.03rem; }
 }
@@ -34,7 +34,7 @@
 .hb-numbers { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .hb-number { position: relative; display: grid; gap: 2px; align-content: start; height: 100%; min-height: 128px; padding: 18px 20px 18px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); color: inherit; text-decoration: none; transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
 .hb-number:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--brand-bright) 40%, var(--line-2)); box-shadow: var(--shadow-2); }
-.hb-number strong { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: var(--brand-strong); font-variant-numeric: tabular-nums; }
+.hb-number strong { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; color: var(--brand-strong); font-variant-numeric: tabular-nums; }
 .hb-number > span { max-width: 20em; font-size: var(--fs-s); line-height: 1.5; color: var(--ink-2); }
 .hb-number-art { width: 58px; height: 62px; margin: -6px 0 2px -6px; }
 @media (max-width: 1000px) { .hb-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -14,7 +14,7 @@
 .cn-entries { display: grid; border: 1px solid var(--line); border-radius: var(--radius); background: var(--pane-2); overflow: hidden; }
 .cn-entries > * + * { border-top: 1px solid var(--line-2); }
 .cn-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 14px 18px; background: var(--surface-2); }
-.cn-query { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.cn-query { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
 .cn-verdict .pill { font-size: 0.86rem; font-weight: 700; }
 .cn-about { color: var(--ink-2); }
 .cn-result[data-state="in"] .cn-verdict { background: color-mix(in srgb, var(--ok) 10%, var(--surface)); }
@@ -23,7 +23,7 @@
 .cn-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 32px; align-items: start; padding: 14px 18px; }
 .cn-entry > :not(.cn-entry-name, .cn-facts) { grid-column: 1 / -1; }
 .cn-entry-name { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 2px 14px; align-items: baseline; }
-.cn-code { font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: var(--ink); white-space: nowrap; }
+.cn-code { font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: var(--ink); white-space: nowrap; }
 .cn-text { color: var(--ink-2); overflow-wrap: anywhere; }
 .cn-facts { display: flex; gap: 0 28px; margin: 0; font-size: var(--fs-s); }
 .cn-facts dt { font-size: 0.8rem; color: var(--ink-3); }
@@ -65,15 +65,6 @@
   .annex td:nth-child(3), .annex td:nth-child(4) { white-space: normal; word-break: keep-all; }
 }
 @media (min-width: 641px) and (max-width: 760px) { .annex th, .annex td { padding-inline: 10px; } }
-/* 첫 화면의 조회 띠 */
-.cn-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 18px 22px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
-.cn-bar-text { flex: 1 1 260px; display: grid; gap: 2px; }
-.cn-bar-text strong { font-size: 1.05rem; letter-spacing: -0.01em; }
-.cn-bar-text span { font-size: var(--fs-s); color: var(--ink-3); }
-.cn-bar form { display: flex; flex: 1 1 300px; gap: 8px; min-width: 0; }
-.cn-bar input { flex: 1; width: 0; min-width: 0; height: 46px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--pane-2); font-weight: 600; font-variant-numeric: tabular-nums; }
-.cn-bar input:focus { border-color: var(--brand-bright); }
-.cn-bar .btn { height: 46px; }
 @media (max-width: 760px) {
   .cn-entry { grid-template-columns: minmax(0, 1fr); }
   .cn-entry-name { grid-template-columns: minmax(0, 1fr); }

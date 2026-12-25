@@ -2,6 +2,7 @@
 // 무엇이 움직이는지는 이 파일 한 곳에 모아 둔다. 화면을 그리는 모듈은 움직임을 모른다(수치 올리기만 data-count로 알린다).
 //
 //   올라오기(RISE): 한 덩어리씩 아래에서 올라오며 나타난다. 한꺼번에 들어온 것들은 차례를 두고 나타난다.
+//   열리기(OPEN): 사진이 아래에서 위로 열리며 나타난다. 나란히 놓인 사진은 차례로 열린다.
 //   그려지기(DRAW): 숨기지 않는다. 화면에 들어오면 표시(data-in)만 붙이고, 선이 그려지는 모양은 motion.css가 맡는다.
 //   수치(COUNT):   data-count가 붙은 글의 숫자가 화면에 들어올 때 올라간다(ui/countup.js).
 //
@@ -11,20 +12,23 @@
 import { countUp } from "./countup.js";
 
 const RISE = [
-  ".quote", ".feature", ".panel", ".cn-bar", ".news-list", ".sec-head", ".sector",
+  ".quote", ".panel", ".news-list", ".sec-head",
+  ".hs-head", ".story", ".story-main > :not(.thumb)", ".digest-head", ".digest-body", ".price-now", ".tk-col ul", ".tk-desk",
   ".rmap-root", ".rmap-branch", ".rule-line", ".rule-table", ".glance", ".rule-summary", ".rule-analysis", ".tl > li", ".rule-links > li", ".who-list", ".act-list",
   ".stat", ".chart-card", ".table-wrap", ".yearline-card", ".ag-panel", ".step",
-  ".date-list > li", ".item-cols > *", ".cn-result", ".cn-box", ".filters", ".side-nav",
+  ".item-cols > *", ".cn-result", ".cn-box", ".filters", ".side-nav",
 ].join(", ");
-const DRAW = ".chart, .stepper, .spark, .yl-track";
+const OPEN = ".way, .cn-bar, .sector, .story-main > .thumb, .tk-col .photo, .hb-photo";
+const DRAW = ".chart, .stepper, .yl-track, .dl, .track";
 const COUNT = "[data-count]";
 
 const STEP_MS = 55;       // 한꺼번에 들어온 것들 사이의 간격
 const MAX_STEPS = 9;      // 간격을 이만큼까지만 벌린다(긴 목록의 끝이 너무 늦지 않게)
 const RISE_MS = 900;      // 올라오기가 끝났다고 보는 시간
-const DRAW_MS = 2600;     // 그려지기가 끝났다고 보는 시간
-const HERO_WAIT_MS = 480; // 큰 머리의 글이 올라온 뒤에 수치를 올린다
-const MARKS = { rise: "data-rv", draw: "data-draw" };
+const OPEN_MS = 1500;     // 열리기가 끝났다고 보는 시간
+const DRAW_MS = 3200;     // 그려지기가 끝났다고 보는 시간
+// 붙이는 표시의 이름. 화면이 제 뜻으로 쓰는 이름과 겹치면 그 화면의 내용이 숨으므로 여기서만 쓴다(tests/test_motion.py)
+const MARKS = { rise: "data-rv", open: "data-unroll", draw: "data-draw" };
 
 let observer = null;
 const kinds = new WeakMap();
@@ -34,7 +38,7 @@ export function moving() {
 }
 
 function finish(node) {
-  for (const name of ["data-rv", "data-draw", "data-in"]) node.removeAttribute(name);
+  for (const name of [...Object.values(MARKS), "data-in"]) node.removeAttribute(name);
   node.style.removeProperty("--rv-d");
 }
 
@@ -42,12 +46,12 @@ function reveal(node, order) {
   const kind = kinds.get(node);
   const wait = Math.min(order, MAX_STEPS) * STEP_MS;
   if (kind === "count") {
-    countUp(node, { delay: wait + (node.closest(".hero") ? HERO_WAIT_MS : 120) });
+    countUp(node, { delay: wait + 120 });
     return;
   }
   node.style.setProperty("--rv-d", `${wait}ms`);
   node.setAttribute("data-in", "");
-  window.setTimeout(() => finish(node), wait + (kind === "rise" ? RISE_MS : DRAW_MS));
+  window.setTimeout(() => finish(node), wait + (kind === "rise" ? RISE_MS : kind === "open" ? OPEN_MS : DRAW_MS));
 }
 
 function seen(entries) {
@@ -72,7 +76,7 @@ export function watch(root) {
   observer = null;
   if (!moving() || typeof IntersectionObserver !== "function") return;
   observer = new IntersectionObserver(seen, { rootMargin: "0px 0px -7% 0px" });
-  for (const [selector, kind] of [[RISE, "rise"], [DRAW, "draw"], [COUNT, "count"]]) {
+  for (const [selector, kind] of [[RISE, "rise"], [OPEN, "open"], [DRAW, "draw"], [COUNT, "count"]]) {
     for (const node of root.querySelectorAll(selector)) {
       if (kinds.has(node)) continue;
       kinds.set(node, kind);

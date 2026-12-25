@@ -1,0 +1,60 @@
+/* 첫 화면의 '앞으로 12개월 일정'(js/views/home/ahead.js): 열두 달의 선 위에 일정이 있는 날을 점으로 찍고, 여섯 날은 아래의 칸과 선으로 잇는다. */
+.dl { display: grid; }
+.dl-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.dl-months span { display: flex; align-items: baseline; gap: 7px; padding-bottom: 12px; white-space: nowrap; }
+.dl-months b { font-size: 0.95rem; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.dl-months small { font-size: 0.82rem; color: var(--ink-3); }
+.dl-track { position: relative; height: 24px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 12)); }
+.dl-line { position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: var(--brand); transform-origin: left center; }
+.dl-today { position: absolute; top: 0; width: 2px; height: 24px; background: var(--ink); }
+.dl-dot { position: absolute; top: 12px; width: 10px; height: 10px; margin: -5px 0 0 -5px; border: 2px solid var(--brand); border-radius: 50%; background: var(--brand); transition: transform 0.2s; }
+.dl-dot::before { content: ""; position: absolute; inset: -9px 0; }   /* 누르는 자리는 점보다 길게. 옆으로 넓히면 가까운 날의 점을 덮는다 */
+/* 이름을 적은 날은 아래 칸으로도 갈 수 있으므로 누르는 자리를 조금 좁혀 옆의 점에 내준다 */
+.dl-dot[data-named] { pointer-events: none; }
+.dl-dot[data-named]::before { inset: -9px 1px; pointer-events: auto; }
+.dl-dot:hover { transform: scale(1.5); }
+.dl-dot[data-kind="가격"] { background: var(--bg); }
+.dl-dot[data-month], .dl-key i[data-month] { border-radius: 2px; transform: rotate(45deg); }
+.dl-dot[data-month]:hover { transform: rotate(45deg) scale(1.5); }
+.dl-dot[data-kind="기한"] { border-color: var(--accent-strong); background: var(--accent); }
+.dl-dot[data-named] { width: 14px; height: 14px; margin: -7px 0 0 -7px; }
+.dl-leaders { display: block; width: 100%; height: 44px; overflow: visible; }
+.dl-leaders path { fill: none; stroke: var(--ink-3); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dl-days { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.dl-days a { display: grid; align-content: start; gap: 3px; height: 100%; padding: 2px 22px 0 14px; border-left: 1px solid var(--ink-3); color: var(--ink); text-decoration: none; }
+.dl-days time { font-size: 0.88rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.dl-left { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.dl-name { margin-top: 4px; font-weight: 600; line-height: 1.5; text-wrap: pretty; }
+.dl-name .caveat { margin-left: 6px; }
+.dl-more { font-size: 0.88rem; color: var(--ink-3); }
+.dl-days a:hover .dl-name { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.dl-key { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 30px; font-size: 0.86rem; color: var(--ink-3); }
+.dl-key span { display: inline-flex; align-items: center; gap: 8px; }
+.dl-key i { width: 10px; height: 10px; border: 2px solid var(--brand); border-radius: 50%; }
+.dl-key i[data-kind="시행"] { background: var(--brand); }
+.dl-key i[data-kind="기한"] { border-color: var(--accent-strong); background: var(--accent); }
+.dl-key .dl-key-today { width: 2px; height: 16px; border: 0; border-radius: 0; background: var(--ink); }
+.dl-near { display: grid; gap: 14px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+.dl-near h3 { font-size: 0.95rem; font-weight: 600; color: var(--ink-2); }
+.dl-near ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 36px; margin: 0; padding: 0; list-style: none; }
+.dl-near ul { display: grid; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
+.dl-near time { font-size: 0.88rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.dl-near a { color: var(--ink); font-weight: 600; line-height: 1.5; text-decoration: none; text-wrap: pretty; }
+.dl-near .caveat { margin-left: 6px; }
+.dl-near a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1100px) { .dl-months span { flex-direction: column-reverse; align-items: flex-start; gap: 0; line-height: 1.35; } .dl-days a { padding-right: 14px; } .dl-name { font-size: 0.94rem; } .dl-left { font-size: 1.25rem; } }
+/* 좁은 화면: 선을 왼쪽에 세우고 여섯 날을 차례로 적는다 */
+@media (max-width: 860px) {
+  .dl-months, .dl-track, .dl-leaders, .dl-key { display: none; }
+  .dl-days { grid-template-columns: minmax(0, 1fr); border-left: 2px solid var(--brand); margin-left: 6px; }
+  .dl-days li { position: relative; padding: 0 0 22px 22px; }
+  .dl-days li:last-child { padding-bottom: 0; }
+  .dl-days li::before { content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border: 2px solid var(--brand); border-radius: 50%; background: var(--brand); }
+  .dl-days li[data-kind="기한"]::before { border-color: var(--accent-strong); background: var(--accent); }
+  .dl-days li[data-kind="가격"]::before { background: var(--bg); }
+  .dl-days a { grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; padding: 0; border: 0; }
+  .dl-days time { align-self: center; }
+  .dl-left { font-size: 1rem; }
+  .dl-days :is(.dl-name, .dl-more) { grid-column: 1 / -1; margin-top: 2px; }
+  .dl-near ol { grid-template-columns: minmax(0, 1fr); }
+}
