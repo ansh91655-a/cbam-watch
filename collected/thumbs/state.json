@@ -59,7 +59,31 @@
    "tries": 3,
    "why": "Error: net::ERR_ABORTED at https://taxation-customs.ec.europa.eu/document/download/2c15cd0e-2447-4ef8-ab70-68b80b66ede8_en?filename=CBAM%20Communication%20templ",
    "at": "2026-12-22T18:06:13+09:00"
+  },
+  "65368ed7350d2d1c": {
+   "url": "https://www.legislation.gov.uk/ukpga/2026/11/contents",
+   "tries": 1,
+   "why": "응답 404",
+   "at": "2026-12-26T04:47:06+09:00"
+  },
+  "39d50c89da5f8c20": {
+   "url": "https://www.legislation.gov.uk/uksi/2026/802/made",
+   "tries": 1,
+   "why": "응답 404",
+   "at": "2026-12-26T04:47:06+09:00"
+  },
+  "8f999ad1ec3983e0": {
+   "url": "https://www.legislation.gov.uk/uksi/2026/809/made",
+   "tries": 1,
+   "why": "응답 404",
+   "at": "2026-12-26T04:47:06+09:00"
+  },
+  "ee317542dbbd0269": {
+   "url": "https://www.legislation.gov.uk/uksi/2026/995/made",
+   "tries": 1,
+   "why": "응답 404",
+   "at": "2026-12-26T04:47:06+09:00"
   }
  },
- "updatedAt": "2026-12-23T08:24:45+09:00"
+ "updatedAt": "2026-12-26T04:47:06+09:00"
 }
