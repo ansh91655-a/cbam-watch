@@ -61,7 +61,7 @@ POINTER = re.compile(r"아래(?!\s*(?:표|절|식|그림))|다음(?:을|과 같)
 LIMITS = {"title": 40, "lead": 220, "body": 420, "list": 220, "term": 280, "caveat": 280, "cell": 120, "formula": 200, "point": 120, "value": 14, "label": 44}
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 BODY_MAX = 5
-BASIS_MAX = 10
+BASIS_MAX = 11
 PHRASE_MIN = 20   # 근거 대목은 이만큼은 길어야 한다(짧은 낱말은 어디에나 있다)
 
 
