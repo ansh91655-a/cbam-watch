@@ -4,6 +4,7 @@
 import * as data from "../data.js";
 import { isHigh } from "../news/importance.js";
 import { leadFirst } from "../news/lead.js";
+import { photosFor } from "../news/photo.js";
 import { isAside } from "../toolkit/shelf.js";
 import { newsList } from "../ui/card.js";
 import { empty, fill, h } from "../ui/dom.js";
@@ -49,7 +50,7 @@ export async function render(main) {
     lookupBar(),
     h("section", { class: "stack", "aria-labelledby": "h-recent" }, [
       h("div", { class: "sec-head" }, [h("h2", { id: "h-recent", text: "최근 소식" }), h("a", { href: "#news", text: `${items.length}건 모두 보기` })]),
-      recent.length ? newsList(recent, { short: true }) : empty(items.length ? "표시할 다른 소식이 없습니다." : "게시된 소식이 없습니다."),
+      recent.length ? newsList(recent, { short: true, photos: photosFor(items) }) : empty(items.length ? "표시할 다른 소식이 없습니다." : "게시된 소식이 없습니다."),
     ]),
     sectors(),
   );

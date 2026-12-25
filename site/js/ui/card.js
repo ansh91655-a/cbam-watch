@@ -6,7 +6,7 @@ import { icon } from "./icons.js";
 import { titleLink } from "./itemlink.js";
 import { HIGH_NAME, isHigh } from "../news/importance.js";
 import { kindLabel } from "../news/kind.js";
-import { photosFor } from "../news/photo.js";
+import { APART } from "../news/photo.js";
 import { quoteBody, quoteName } from "../news/quote.js";
 import { thumb } from "./thumb.js";
 import { topicName, topicOf } from "./topics.js";
@@ -43,12 +43,13 @@ function original(item) {
 // topic: 주제의 이름을 적을지(한 주제의 소식만 놓는 자리에서는 적지 않는다)
 // short: 첫 화면처럼 좁은 자리의 짧은 꼴. 그림을 줄이고 요약은 두 줄까지만 보이며 실무 영향과 발췌는 뺀다
 // photo: 원문 화면의 그림이 없을 때 놓을 자료 사진의 이름(내용과 맞는 사진이 없으면 비어 있다)
-export function card(item, { topic: named = true, short = false, photo = "" } = {}) {
+// again: 원문 화면의 그림이 바로 위의 몇 줄에 이미 있어 놓지 않을지(한 법안의 소식들은 그림이 같다)
+export function card(item, { topic: named = true, short = false, photo = "", again = false } = {}) {
   const topic = topicOf(item);
   const link = original(item);
   const shown = !item.withdrawn;
   const quote = shown && !item.brief && !short && item.quote ? excerpt(item) : null;
-  const picture = item.brief ? null : thumb(item, photo);
+  const picture = item.brief || again ? null : thumb(item, photo);
   const about = meta(item, topic, named);
   return h("article", { class: `card${picture ? "" : " card-plain"}${item.brief ? " card-brief" : ""}`, "data-topic": topic }, [
     picture || about,
@@ -59,13 +60,15 @@ export function card(item, { topic: named = true, short = false, photo = "" } = 
       shown ? null : h("p", { class: "card-summary withdrawn", text: "요약 제공을 중단한 소식입니다. 원문에서 확인해 주세요." }),
       shown && !item.brief && item.summary ? h("p", { class: "card-summary", text: item.summary }) : null,
       shown && !item.brief && !short && item.impact ? h("p", { class: "card-impact" }, [h("strong", { text: "실무 영향" }), h("span", { text: item.impact })]) : null,
-      link || quote ? h("div", { class: "card-foot ref-links" }, [link, quote]) : null,
     ]),
+    link || quote ? h("div", { class: "card-foot ref-links" }, [link, quote]) : null,
   ]);
 }
 
 // 소식들을 한 판에 가는 선으로 나눠 놓는다. options는 card와 같다.
-// photos: 소식마다 놓을 자료 사진(news/photo.js). 한 화면에 목록이 여럿이면 화면이 한꺼번에 골라 넘겨, 이웃한 목록에 같은 사진이 놓이지 않게 한다
-export function newsList(items, { photos = photosFor(items), ...options } = {}) {
-  return h("div", { class: options.short ? "news-list news-short" : "news-list" }, items.map((item) => card(item, { ...options, photo: photos.get(item.id) })));
+// photos: 소식마다 놓을 자료 사진. 화면이 소식 전체에서 한 번 골라 넘긴다(news/photo.js의 photosFor)
+export function newsList(items, { photos = new Map(), ...options } = {}) {
+  const repeats = (item, at) => Boolean(item.thumb) && items.slice(Math.max(0, at - APART), at).some((other) => other.thumb === item.thumb);
+  return h("div", { class: options.short ? "news-list news-short" : "news-list" },
+    items.map((item, at) => card(item, { ...options, photo: photos.get(item.id), again: repeats(item, at) })));
 }

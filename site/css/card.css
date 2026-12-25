@@ -1,7 +1,7 @@
 /* 소식 목록(ui/card.js): 한 판에 소식을 가는 선으로 나눠 놓는다. 왼쪽에 그림(원문 화면이나 자료 사진), 오른쪽에 날짜와 출처, 제목, 요약, 실무 영향.
    그림이 없는 소식(card-plain)은 그 자리에 날짜와 출처를 적어 제목의 왼쪽 끝을 맞춘다. */
 .news-list { --news-pic: 232px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); overflow: hidden; }
-.card { display: grid; grid-template-columns: var(--news-pic) minmax(0, 1fr); gap: 0 28px; padding: 24px 26px; transition: background 0.18s; }
+.card { display: grid; grid-template-columns: var(--news-pic) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 28px; padding: 24px 26px; transition: background 0.18s; }
 .card + .card { border-top: 1px solid var(--line); }
 .card:hover { background: color-mix(in srgb, var(--brand-soft) 50%, transparent); }
 .card:not(.card-plain):not(:has(> .thumb)) { grid-template-columns: minmax(0, 1fr); }   /* 그림을 받지 못했을 때 */
@@ -12,7 +12,7 @@
 .m-date small { font-size: 0.78rem; font-weight: 400; color: var(--ink-3); }
 .m-topic { font-weight: 700; color: color-mix(in srgb, var(--t, var(--brand)) 78%, var(--ink)); text-decoration: none; }
 .m-topic:hover { text-decoration: underline; }
-/* 주제의 색은 이 작은 표시에만 쓴다(소식의 줄, 옆 메뉴, 첫 화면의 주제별 소식) */
+/* 주제의 색은 이 작은 표시에 쓰고, 소식 줄의 주제 이름에는 글자색을 섞어 쓴다(소식의 줄, 옆 메뉴, 첫 화면의 주제별 소식) */
 .m-topic::before, .topic-mark::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 2px; background: var(--t, var(--ink-3)); }
 .m-imp { display: inline-block; padding: 0 7px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-size: 0.75rem; font-weight: 700; line-height: 1.6; letter-spacing: 0; }
 
@@ -23,10 +23,11 @@
 .card-title a svg { margin-left: 4px; vertical-align: -1px; color: var(--ink-3); }
 /* 목록에서는 세 줄까지만 보이고, 나머지는 제목을 눌러 여는 요약 화면에서 읽는다 */
 .card-summary { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; max-width: 60em; font-size: 1rem; line-height: 1.7; color: var(--ink-2); }
+.news-whole .card-summary { display: block; overflow: visible; }   /* 검색하는 동안에는 끝까지 */
 .card-summary.withdrawn { color: var(--ink-3); }
 .card-impact { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; width: fit-content; margin-top: 5px; padding: 9px 15px; border-radius: 8px; background: var(--brand-soft); font-size: 0.94rem; color: var(--ink); }
 .card-impact strong { color: var(--link); }
-.card-foot { gap: 4px 18px; margin-top: 5px; }
+.card-foot { grid-column: -2 / -1; align-self: start; gap: 4px 18px; margin-top: 11px; }
 .card-foot > a { display: inline-flex; align-items: center; gap: 3px; }
 
 /* 그림이 없는 소식: 왼쪽 칸에 날짜, 그 아래에 주제와 출처 */
@@ -38,14 +39,19 @@
 .card-brief { padding-block: 15px; }
 .card-brief .card-title { font-size: 1.06rem; font-weight: 650; letter-spacing: -0.015em; }
 
-/* 원문 발췌: '원문 보기' 옆에 두고, 펼치면 다음 줄에서 너비를 다 쓴다 */
+/* 원문 발췌: '원문 보기' 옆에 두고, 펼치면 다음 줄에서 그림 아래까지 너비를 다 쓴다(표가 든 발췌가 있다) */
 .excerpt summary { width: fit-content; color: var(--ref-ink); font-weight: 500; cursor: pointer; }
 .excerpt summary:hover { color: var(--link); }
 .excerpt[open] { flex-basis: 100%; min-width: 0; }
 .excerpt > .count { margin-top: 8px; }
+@media (min-width: 641px) {
+  .card-foot:has(> .excerpt[open]) { display: contents; }
+  .card-foot:has(> .excerpt[open]) > a { grid-column: -2 / -1; width: fit-content; margin-top: 11px; font-size: var(--fs-s); }
+  .card-foot > .excerpt[open] { grid-column: 1 / -1; margin-top: 11px; font-size: var(--fs-s); }
+}
 
 /* 그림: 원문 화면을 줄인 것은 맨 위부터 보이고 가는 테두리를 두르며, 자료 사진은 칸을 채운다 */
-.thumb { display: block; align-self: start; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 0 0 1px var(--line); }
+.thumb { display: block; grid-row: 1 / span 2; align-self: start; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 0 0 1px var(--line); }
 .thumb-photo { background: var(--surface-2); box-shadow: none; }
 .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .thumb-photo img { object-position: 50% 50%; }
@@ -60,7 +66,7 @@
 .news-short .card-body { gap: 4px; }
 .news-short .card-title { font-size: 1.1rem; }
 .news-short .card-summary { -webkit-line-clamp: 2; font-size: 0.95rem; line-height: 1.6; }
-.news-short .card-plain { grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: 4px; }
+.news-short .card-plain { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; align-content: start; row-gap: 4px; }
 .news-short .card-plain > .card-meta .m-date { flex-basis: auto; }
 @media (min-width: 1000px) { .news-short { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -81,20 +87,27 @@
 @media (max-width: 760px) { .news-group .topic-note { order: 1; flex-basis: 100%; } }   /* 좁으면 이름과 '모두 보기'를 한 줄에, 설명은 그 아래에 */
 
 @media (max-width: 760px) {
-  .news-list, .news-short { --news-pic: 104px; }
+  .news-list { --news-pic: 148px; }
   .card, .news-short .card, .news-short .card + .card { gap: 0 16px; padding: 18px; }
   .card-title, .news-short .card-title { font-size: 1.1rem; }
 }
 /* 휴대폰: 그림은 날짜와 제목 옆에 작게 두고, 요약부터는 너비를 다 쓴다 */
 @media (max-width: 640px) {
-  .card-plain, .news-short .card-plain { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+  .news-list { --news-pic: 112px; }
+  .card-plain, .news-short .card-plain { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 4px; }
   .card-plain > .card-meta .m-date { flex-basis: auto; }
-  .card:has(> .thumb) { grid-template-rows: auto auto; }
   .card:has(> .thumb) .card-body { display: contents; }
   .card .thumb { grid-column: 1; grid-row: 1 / span 2; }
-  .card .thumb-photo { aspect-ratio: 1; }   /* 원문 화면의 그림은 글이 잘리므로 비율을 그대로 둔다 */
+  .card .thumb-photo { aspect-ratio: 4 / 3; }   /* 원문 화면의 그림은 글이 잘리므로 비율을 그대로 둔다 */
   .card .card-meta { gap: 0 9px; font-size: 0.8rem; }
   .card:has(> .thumb) :is(.card-meta, .card-title) { grid-column: 2; }
+  .card:has(> .thumb) .card-title { margin-top: 3px; }
   .card:has(> .thumb) :is(.card-summary, .card-impact, .card-foot) { grid-column: 1 / -1; margin-top: 10px; }
   .card-impact { grid-template-columns: minmax(0, 1fr); gap: 0; width: auto; }
+}
+/* 인쇄: 자료 사진은 빼고 요약은 끝까지 보인다 */
+@media print {
+  .thumb-photo { display: none; }
+  .card:has(> .thumb-photo) { grid-template-columns: minmax(0, 1fr); }
+  .card-summary { display: block; overflow: visible; }
 }

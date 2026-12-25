@@ -15,13 +15,17 @@ export function h(tag, attrs = {}, children = []) {
   return node;
 }
 
-// 제목에 쓴다: 가운뎃점(·)으로 이어진 낱말("확대·우회방지")이 줄 끝에서 갈라지지 않게 묶은 자식들을 돌려준다.
+// 제목에 쓴다: 가운뎃점(·)으로 이어진 낱말("확대·우회방지")과 붙임표가 든 번호("C-512/23", "EA-6/06")가 줄 끝에서 갈라지지 않게 묶은 자식들을 돌려준다.
 // 글자는 바꾸지 않는다(화면에서 찾기와 복사가 그대로 된다). 묶음이 너무 길면 좁은 화면에서 넘칠 수 있어 그대로 둔다.
 const UNSPLIT_MAX = 14;
+const NUMBERED = /([A-Z]{1,4}-\d[\d/]*)/;   // 사건과 문서의 번호. 앞뒤에 괄호나 조사가 붙어 있어도 번호만 묶는다
 export function unsplit(text) {
   const whole = String(text || "");
-  if (!whole.includes("·")) return [whole];
-  return whole.split(/(\s+)/).map((part) => (part.includes("·") && part.length <= UNSPLIT_MAX ? h("span", { class: "nb", text: part }) : part));
+  const keep = (text) => h("span", { class: "nb", text });
+  return whole.split(/(\s+)/).flatMap((part) => {
+    if (part.includes("·") && part.length <= UNSPLIT_MAX) return [keep(part)];
+    return part.split(NUMBERED).filter(Boolean).map((piece) => (NUMBERED.test(piece) ? keep(piece) : piece));
+  });
 }
 
 // 요소의 자식을 통째로 바꾼다. 빈 값(null, false)은 건너뛴다(그냥 넣으면 "null"이라는 글자가 찍힌다).

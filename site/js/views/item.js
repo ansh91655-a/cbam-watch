@@ -3,6 +3,7 @@
 import * as data from "../data.js";
 import { HIGH_NAME, isHigh } from "../news/importance.js";
 import { kindLabel } from "../news/kind.js";
+import { photosFor } from "../news/photo.js";
 import { quoteBody, quoteName, quoteNote } from "../news/quote.js";
 import { guideLink } from "../toolkit/entry.js";
 import { isAside } from "../toolkit/shelf.js";
@@ -108,7 +109,7 @@ export async function render(main, id) {
     h("div", { class: "cols item-cols" }, [body(item, refs), facts(item, topic)]),
     related.length ? h("section", { class: "stack", "aria-labelledby": "h-related" }, [
       h("div", { class: "sec-head" }, [h("h2", { id: "h-related", text: `${topicName(topic)}의 다른 소식` }), h("a", { href: `#news-${topic}`, text: "모두 보기" })]),
-      newsList(related, { topic: false, short: true }),
+      newsList(related, { topic: false, short: true, photos: photosFor(items) }),
     ]) : null,
   );
   // 요약과 실무 영향의 글에 나온 용어에 풀이를 단다(영국 CBAM의 출처에서 온 소식에는 그 범위의 풀이를 단다)

@@ -1,5 +1,5 @@
 """소식의 자료 사진 고르기(site/js/news/photo.js): 내용과 맞는 사진만 고르고 맞는 것이 없으면 비워 두는지,
-가까운 줄에 같은 사진이 놓이지 않는지, 그림이 이미 있거나 제목뿐인 소식은 빼는지."""
+한 주제의 가까운 줄에 같은 사진이 놓이지 않는지, 어느 화면에서나 같은 소식에 같은 사진이 놓이는지, 그림이 이미 있거나 제목뿐인 소식은 빼는지."""
 import json
 import pathlib
 import shutil
@@ -32,7 +32,7 @@ class NewsPhotoTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rows = sorted(ROWS, key=lambda item: item.get("published") or item.get("listed") or "", reverse=True)
-        cls.photos, (cls.whole, cls.first) = pick(cls.rows, cls.rows[:40])
+        cls.photos, (cls.whole, cls.shown) = pick(cls.rows, [item for item in cls.rows if not item.get("withdrawn")])
 
     def test_every_photo_has_the_small_cut(self):
         cut = {one["id"] for one in BOOK if "card" in one["cuts"]}
@@ -42,14 +42,16 @@ class NewsPhotoTest(unittest.TestCase):
     def test_the_same_photo_does_not_come_back_within_a_few_rows(self):
         picked = dict(self.whole)
         self.assertGreater(len(picked), 20)
-        names = [picked.get(item["id"]) for item in self.rows]
-        for at, name in enumerate(names):
-            if name:
-                self.assertNotIn(name, names[max(0, at - 5):at], self.rows[at]["title"])
+        for topic in {item["topic"] for item in self.rows}:
+            mine = [item for item in self.rows if item["topic"] == topic and not item.get("withdrawn")]
+            names = [picked.get(item["id"]) for item in mine]
+            for at, name in enumerate(names):
+                if name:
+                    self.assertNotIn(name, names[max(0, at - 5):at], mine[at]["title"])
 
-    def test_showing_more_does_not_change_what_is_already_there(self):
-        """'더 보기'를 눌러 목록이 길어져도 앞에 있던 소식의 사진은 그대로다."""
-        self.assertEqual(self.whole[:len(self.first)], self.first)
+    def test_withdrawn_items_do_not_change_the_others(self):
+        """내린 소식을 빼고 넘기는 화면(첫 화면)과 넣어 넘기는 화면(소식)에서 같은 소식에 같은 사진이 놓인다."""
+        self.assertEqual(self.whole, self.shown)
 
     def test_items_with_their_own_picture_or_only_a_title_get_none(self):
         plain = {"id": "a", "title": "철강 수출"}

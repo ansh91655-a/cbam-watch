@@ -5,6 +5,7 @@
 import { adopted } from "../cn/stage.js";
 import * as data from "../data.js";
 import { readRule } from "../laws/refs.js";
+import { photosFor } from "../news/photo.js";
 import { band } from "../ui/band.js";
 import { newsList } from "../ui/card.js";
 import { empty, fill, h, safeLink, table } from "../ui/dom.js";
@@ -132,7 +133,7 @@ function detail(main, rule, group, items, drawing, acts, read, book) {
       links.some(Boolean) ? h("section", { class: "stack", "aria-labelledby": "h-links" }, [h("h2", { id: "h-links", text: "원문과 공식 페이지" }), h("ul", { class: "rule-links" }, links)]) : null,
       related.length ? h("section", { class: "stack", "aria-labelledby": "h-rel" }, [
         h("div", { class: "sec-head" }, [h("h2", { id: "h-rel", text: "관련 소식" }), h("a", { href: "#news", text: "소식 모두 보기" })]),
-        newsList(related),
+        newsList(related, { photos: photosFor(data.newestFirst(items)) }),
       ]) : null,
     ]), aside(rule, acts, read)]),
   );
