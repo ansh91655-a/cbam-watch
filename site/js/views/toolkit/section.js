@@ -1,5 +1,5 @@
 // 자료 묶음 하나: 왼쪽에 사진과 이름, 설명, 건수, 오른쪽에 그 묶음의 자료. 월간 동향과 설명회는 달력 꼴로 놓는다(months.js).
-import { byOrigin, TOOLKIT } from "../../toolkit/shelf.js";
+import { byOrigin, lately, TOOLKIT } from "../../toolkit/shelf.js";
 import { pastRow } from "../../toolkit/entry.js";
 import { PICTURES } from "../../toolkit/pictures.js";
 import { tiles } from "../../toolkit/tile.js";
@@ -11,10 +11,14 @@ import { heldYear, issueGrid } from "./months.js";
 
 const PREVIEW = 4;   // 전체를 볼 때 묶음마다 보여 주는 자료의 수
 const PLACE = { "국내": "국내 기관", "EU": "EU 집행위원회", "영국": "영국 정부" };
-const PAST = { support: "마감된 공고", training: "지난 설명회·교육" };
+const PAST = { support: "지난 공고", training: "지난 설명회·교육" };
 const NONE = { support: "올해 새로 게시된 지원사업 공고가 없습니다.", training: "예정된 설명회·교육 공지가 없습니다. 지난 설명회의 내용은 발표자료에서 확인할 수 있습니다." };
 
-const none = (code) => h("p", { class: "tool-none", text: NONE[code] || "현재 자료가 없습니다." });
+const LASTYEAR = " 아래는 지난해의 공고이며, 모집 여부는 원문에서 확인해 주세요.";
+
+const none = (code, more = "") => h("p", { class: "tool-none", text: (NONE[code] || "현재 자료가 없습니다.") + more });
+// 지금 쓸 수 있는 자료가 없을 때: 없다는 안내와, 있으면 지난해의 공고
+const instead = (code, last) => [none(code, last.length ? LASTYEAR : ""), last.length ? tiles(last) : null];
 const items = (rows) => rows.map((row) => row.item);
 
 function held(shelf, whole) {
@@ -27,8 +31,8 @@ function held(shelf, whole) {
 // 전체 화면에서 그 묶음을 대신해 보여 줄 것
 function preview(shelf) {
   if (shelf.use.code === "monthly") return [issueGrid(items([...shelf.now, ...shelf.past]), 2)];
-  const rows = shelf.now.length ? tiles(shelf.now.slice(0, PREVIEW)) : none(shelf.use.code);
-  return shelf.use.code === "training" ? [rows, ...held(shelf, false)] : [rows];
+  const rows = shelf.now.length ? [tiles(shelf.now.slice(0, PREVIEW))] : instead(shelf.use.code, lately(shelf, today()).slice(0, PREVIEW));
+  return shelf.use.code === "training" ? [...rows, ...held(shelf, false)] : rows;
 }
 
 export function shelfRow(shelf) {
@@ -54,12 +58,14 @@ function parted(rows) {
 }
 
 export function shelfPage(shelf) {
-  const { use, now, past } = shelf;
+  const { use, now } = shelf;
+  const last = lately(shelf, today());
+  const past = shelf.past.filter((row) => !last.some((one) => one.item === row.item));
   if (use.code === "monthly") return [issueGrid(items([...now, ...past]))];
   return [
-    ...(now.length ? parted(now) : [none(use.code)]),
+    ...(now.length ? parted(now) : instead(use.code, last)),
     ...(use.code === "training" ? held(shelf, true) : []),
-    past.length ? h("details", { class: "tool-past", open: now.length || use.code === "training" ? null : true }, [
-      h("summary", { text: `${PAST[use.code] || "이전 판과 지난 자료"} ${past.length}건` }), h("ul", {}, past.map(pastRow))]) : null,
+    past.length ? h("details", { class: "tool-past", open: now.length || last.length || use.code === "training" ? null : true }, [
+      h("summary", { text: `${last.length ? "그 밖의 " : ""}${PAST[use.code] || "이전 판과 지난 자료"} ${past.length}건` }), h("ul", {}, past.map(pastRow))]) : null,
   ];
 }
