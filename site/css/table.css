@@ -17,7 +17,7 @@ tbody th { font-size: inherit; font-weight: 600; line-height: 1.6; color: var(--
 td.num, th.num { text-align: right; white-space: nowrap; }
 .table-wrap tbody td.num { color: var(--ink); }
 td .count { display: block; font-weight: 400; }
-@media (hover: hover) { .table-wrap > table > tbody > tr:hover > * { background: color-mix(in srgb, var(--brand-bright) 5%, transparent); } }
+@media (hover: hover) and (min-width: 641px) { .table-wrap > table > tbody > tr:hover > * { background: color-mix(in srgb, var(--brand-bright) 5%, transparent); } }
 /* 지금 적용되는 줄(가격표의 최근 분기) */
 .row-now > * { background: color-mix(in srgb, var(--accent) 13%, transparent); }
 
@@ -28,7 +28,8 @@ td .count { display: block; font-weight: 400; }
   .table-wrap[data-fit] th, .table-wrap[data-fit] td { padding-right: 34px; }
   .cell-line { white-space: nowrap; }
 }
-/* 비율: 값과 막대 */
+/* 비율: 값과 막대. 줄의 이름(연도)은 줄을 바꾸지 않고, 남는 너비를 막대가 쓴다 */
+.table-wrap[data-share] tbody th { white-space: nowrap; }
 .cell-share { width: 62%; }
 .cell-share b { display: inline-block; width: 4.2em; font-weight: 700; color: var(--ink); }
 .cell-bar { display: inline-block; vertical-align: middle; width: calc(100% - 4.6em); height: 8px; border-radius: 2px; background: linear-gradient(var(--chart-line), var(--chart-line)) 0 0 / calc(var(--share) * 100%) 100% no-repeat, color-mix(in srgb, var(--brand) 8%, transparent); }

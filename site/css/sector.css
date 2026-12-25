@@ -115,7 +115,12 @@ html[data-theme="midnight"] .sector-remark { background: var(--surface-2); color
 .sv-marked dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }
 .sv-detail th[scope="row"] { background: none; font-size: var(--fs-s); color: var(--ink); white-space: normal; }
 .sv-detail tbody tr:last-child th { border-bottom: 0; }
-.sv-detail th[scope="row"] .pill { margin-left: 8px; }
+/* 안쪽 표의 머리줄은 '기본 / 벤치마크(B열) / 연도'로 줄을 나눠 다섯 칸이 한눈에 들어오게 한다 */
+@media (min-width: 641px) {
+  .sv .sv-detail .table-wrap > table > thead > tr > th { min-width: 112px; padding-inline: 10px; font-size: 0.78rem; white-space: normal; line-height: 1.4; }
+  .sv .sv-detail .table-wrap > table > tbody > tr > * { padding-inline: 10px; }
+}
+.sv-detail th[scope="row"] .pill { display: block; width: fit-content; margin: 4px 0 0; }
 .sv > .fig { max-width: none; }
 .sv-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
 .sv-pager { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -60,7 +60,7 @@
 .calc-out .sec-head .btn { padding: 7px 16px; }
 /* 여러 품목 모아 보기: 담아 둔 추정의 표와 합계 */
 .calc-basket-good { display: grid; gap: 2px; min-width: 150px; max-width: 30em; }
-.calc-basket-good .calc-good-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.calc-basket-good .calc-good-text { font-weight: 400; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .calc-basket-acts { display: flex; gap: 6px; justify-content: flex-end; }
 .calc-basket-acts .btn { padding: 5px 12px; font-size: 0.8rem; white-space: nowrap; }
 .calc-basket-sum th, .calc-basket-sum td { background: var(--surface-2); font-size: var(--fs-m); font-weight: 700; color: var(--ink); }

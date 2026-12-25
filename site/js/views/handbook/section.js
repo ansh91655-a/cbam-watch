@@ -30,6 +30,7 @@ function sheet(one, name) {
   const node = table(one.head.map((text, at) => (kinds[at] === "num" ? { text, num: true } : text)),
     one.rows.map((cells) => h("tr", {}, cells.map((text, at) => (at === 0 ? rowName(text) : cell(text, kinds[at]))))), `${name} 표`);
   if (fits(one.head, one.rows)) node.dataset.fit = "";
+  if (kinds.includes("share")) node.dataset.share = "";
   const crowded = one.head.length >= 3 && one.rows.some((cells) => cells.slice(1).some((cell) => String(cell).length > LONG_CELL));
   return crowded ? stackable(node) : node;
 }
