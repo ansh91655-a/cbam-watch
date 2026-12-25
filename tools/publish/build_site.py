@@ -12,6 +12,7 @@ from tools.common.jsonio import read_json, today, write_json
 from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
 from tools.cn import korean
+from tools.publish.figures import shelf as figure_shelf
 from tools.publish import bundle, calc, countries, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, qa, quotes, regulations, report, roadmap, routes, rule_steps, sectors, share, shelf, source_names, spread, thumbs, toolkit, ukcalc
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
@@ -173,7 +174,9 @@ def main(argv):
         if what.startswith(handbook.DRIFT):
             print(f"알림: 해설서: {where}: {what}")
     if guide and not handbook.blocking(guide_found):
-        write_json(data_out / "handbook.json", handbook.public(guide, handbook.known_laws(read_json(data_out / "laws" / "index.json", None))))
+        book = handbook.public(guide, handbook.known_laws(read_json(data_out / "laws" / "index.json", None)))
+        write_json(data_out / "handbook.json", book)
+        write_json(data_out / "figures.json", figure_shelf.shelf(book))   # 다른 메뉴가 부르는 그림만
         counts["handbook"] = sum(len(chapter.get("sections", [])) for chapter in guide.get("chapters", []))
     # EU 공식 질의응답: 질문마다의 한 줄 답과 역할, 부문. 꼴이 깨졌으면 멈추고, 문서가 새로 나와 답이 달라진 것은 그 질문의 한 줄 답만 빼고 알린다
     counts["qa"], qa_found = qa.write(data_out, {rule.get("id"): rule.get("name") for rule in rules.get("regulations", [])})

@@ -7,6 +7,7 @@ import unittest
 
 from tools.common.jsonio import read_json
 from tools.publish import figures, handbook
+from tools.publish.figures import shelf
 from tools.publish.figures import charts, check, maps
 
 SITE = pathlib.Path("site/js")
@@ -116,6 +117,19 @@ class SiteTest(unittest.TestCase):
         self.assertGreaterEqual(len(borrowed), 11)
         for ref, names in borrowed.items():
             self.assertTrue((self.sections.get(ref) or {}).get("figure"), f"{ref}: {names}")
+
+    def test_the_menus_get_only_the_figures(self):
+        """다른 메뉴는 그림만 모은 파일을 받는다. 그림이 뒤늦게 끼어들어 아래 글을 밀지 않도록, 그 메뉴는 그리기 전에 그 파일을 기다린다."""
+        found = shelf.shelf({"chapters": [{"id": "a", "sections": [{"id": "b", "figure": {"kind": "flow"}, "body": ["글"]}, {"id": "c", "body": ["글"]}]}]})
+        self.assertEqual(found, {"a.b": {"kind": "flow"}})
+        self.assertEqual(shelf.shelf({}), {})
+        views = pathlib.Path("site/js/views")
+        drawn_by = {"laws/documents.js": "laws.js", "handbook/contents.js": "handbook.js", "rules/detail.js": "rules.js"}   # 부품이 그림을 놓으면 그것을 부르는 화면이 기다린다
+        users = [path.relative_to(views).as_posix() for path in views.rglob("*.js") if re.search(r"\b(?:bookFigure|figureSection)\(", path.read_text(encoding="utf-8"))]
+        self.assertGreater(len(users), 8)
+        for name in users:
+            with self.subTest(name):
+                self.assertIn("data.figures()", (views / drawn_by.get(name, name)).read_text(encoding="utf-8"))
 
     def test_every_chapter_sector_and_document_has_its_photo(self):
         # 화면 머리 띠와 해설서의 칸은 이름으로 사진을 부른다(photo/where.js). 장이나 부문을 더하고 사진을 정하지 않으면 그 자리가 비므로 여기에서 잡는다

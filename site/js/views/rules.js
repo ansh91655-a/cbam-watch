@@ -36,7 +36,7 @@ export async function render(main, arg) {
   }
   const one = rules.find((rule) => rule.id === arg);
   if (one) {
-    const [drawing, acts, refs] = [await figure(one), await data.laws(), await data.refs()];
+    const [drawing, acts, refs] = await Promise.all([figure(one), data.laws(), data.refs(), data.figures()]);
     detail(main, one, { group: groups.find((group) => group.code === one.group) || { code: "", name: "" }, items, drawing, acts, read: readRule(refs, one.id), book, picture: picture(one.group) });
     return "";
   }

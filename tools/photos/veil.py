@@ -13,6 +13,7 @@ from pathlib import Path
 from PIL import Image
 
 from tools.art import glass
+from tools.photos.shapes import wanted
 
 FILES = Path("site/assets/photos")
 BOOK = Path("sources/photos.json")
@@ -46,7 +47,7 @@ PLACES = {
     "hero": [((width, height), "hero", False, _hero(width)) for width, height in ((1024, 768), (1440, 900), (1920, 1080), (2560, 1300))]
     + [((768, 860), "hero", True, HERO_PHONE), ((390, 844), "tall", True, HERO_PHONE), ((360, 740), "tall", True, HERO_PHONE)],
     "band": [((width, 349), "band", False, [("제목과 설명", SMALL, (0, 0.1, round(0.62 * content(width)), 0.84)), TABS]) for width in (1024, 1440, 1920, 2560)]
-    + [((768, 300), "band", True, [("모든 글", SMALL, (0, 0, None, 1)), TABS]), ((390, 330), "band", True, [("모든 글", SMALL, (0, 0, None, 1)), TABS])],
+    + [((768, 300), "band", True, [("모든 글", SMALL, (0, 0, None, 1)), TABS]), ((390, 330), "narrow", True, [("모든 글", SMALL, (0, 0, None, 1)), TABS])],
 }
 
 
@@ -113,7 +114,7 @@ def shown(path, size, spot, zoom):
 
 
 def photos(shape):
-    return [one["id"] for one in json.loads(BOOK.read_text(encoding="utf-8"))["photos"] if shape in one["cuts"]]
+    return [one["id"] for one in json.loads(BOOK.read_text(encoding="utf-8"))["photos"] if shape in dict(wanted(one))]
 
 
 def covered(cover, size, across, down, more=0.0):

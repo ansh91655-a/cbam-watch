@@ -5,9 +5,17 @@ const cache = new Map();
 // 받아 둔 것이 있어도 바뀌었는지 서버에 묻고 쓴다. 새 소식은 바로 보이고, 바뀌지 않은 파일은 다시 내려받지 않는다.
 const FRESH = { cache: "no-cache" };
 
+// 화면 모듈을 받는 동안 먼저 받기 시작한 것(js/early.js)이 있으면 그것을 쓴다. 한 번 꺼낸 것은 목록에서 지운다.
+function asked(name) {
+  const early = globalThis.CBAM_EARLY || {};
+  const sent = early[name];
+  delete early[name];
+  return sent || fetch(`data/${name}.json`, FRESH);
+}
+
 async function load(name, fallback) {
   if (!cache.has(name)) {
-    cache.set(name, fetch(`data/${name}.json`, FRESH)
+    cache.set(name, asked(name)
       .then((response) => (response.ok ? response.json() : fallback))
       .catch(() => fallback));
   }
@@ -59,6 +67,8 @@ export const ukcalc = () => load("ukcalc", { goods: [], quarters: [] });
 export const countries = () => load("countries", { countries: [] });
 // CBAM 해설서(tools/publish/handbook.py): 장과 절, 절마다의 근거 조문, 한데 모은 용어 풀이
 export const handbook = () => load("handbook", { chapters: [] }).then((body) => ({ chapters: [], terms: [], ...body }));
+// 해설서의 그림만 모은 것("장.절"마다 하나, tools/publish/figures/shelf.py). 다른 메뉴가 그림을 놓을 때 쓴다(js/figure/book.js)
+export const figures = () => load("figures", {});
 // 규정 원문: 법령의 목록과 차례, 법령 하나의 본문과 번역, 전체 규정 검색에 쓰는 글(크므로 찾을 때만 읽는다)
 export const laws = () => load("laws/index", { acts: [] }).then((body) => body.acts || []);
 // 목록 화면에 보이는 문서의 구성: 갈래마다의 그림(tools/laws/maps.py)

@@ -37,7 +37,7 @@ function reach(id) {
 }
 
 export async function render(main, arg) {
-  const [book, duties, refs] = await Promise.all([data.prepare(), data.duties(), data.refs()]);
+  const [book, duties, refs] = await Promise.all([data.prepare(), data.duties(), data.refs(), data.figures()]);
   const roles = book.roles || [];
   if (!roles.length) {
     fill(main, band(TITLE, "", groupTabs("prepare")), empty("준비 목록을 불러오지 못했습니다."));
