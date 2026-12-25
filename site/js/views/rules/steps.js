@@ -69,22 +69,7 @@ export function steps(rule, book) {
         h("p", { class: "ps-lead", text: summary(kind, rule) }),
         rule.progress.note ? h("p", { class: "ps-remark", text: rule.progress.note }) : null,
       ]),
-      // 절차를 모두 마친 규제는 접어 둔다(지난 일이다). 진행 중인 규제는 펼쳐 둔다.
-      rule.progress.finished
-        ? h("details", { class: "ps-fold" }, [h("summary", { text: `단계 ${rows.length}개 펼쳐 보기` }), list, legend(rows)])
-        : h("div", { class: "ps-open" }, [list, legend(rows)]),
+      h("details", { class: "ps-fold" }, [h("summary", { text: `단계 ${rows.length}개의 날짜와 설명 보기` }), list, legend(rows)]),
     ]),
-  ]);
-}
-
-// 규제 목록의 줄(lines.js)에 적는 글: 따르는 절차와 지금 서 있는 곳. 절차가 없으면 null.
-export function stepLine(rule, book) {
-  const kind = rule.progress ? kindOf(book, rule.progress.kind) : null;
-  if (!kind) return null;
-  const where = current(kind, rule);
-  const tail = rule.progress.finished ? "모든 단계 완료" : `${rule.progress.total}단계 중 ${rule.progress.passed}단계 완료`;
-  return h("p", { class: "rule-fine" }, [
-    h("span", {}, [h("b", { text: kind.name }), ` ${tail}`]),
-    where.names.length ? h("span", { class: "rule-fine-now" }, [h("em", { text: where.label }), h("span", { text: where.names.join(", ") })]) : null,
   ]);
 }

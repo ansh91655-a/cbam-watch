@@ -15,6 +15,7 @@
   aside   참이면 소식 목록에는 싣지 않고 기업 활용 자료에만 싣는다(제목이 곧 내용인 한 줄 소식과 월간 동향)
 쓰는 법: python -m tools.publish.toolkit   (묶음마다의 수와, 규칙이 고르지 못한 한 줄 소식을 보여 준다)
 """
+import pathlib
 import re
 import sys
 
@@ -22,6 +23,7 @@ from tools.common.jsonio import read_json
 
 SOURCE = "data/toolkit.json"
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+PHOTOS = pathlib.Path("site/assets/photos")
 GUIDE = re.compile(r"^#[a-z]+(-[\w.-]+)?$")   # 이 사이트의 메뉴
 FIELDS = ("use", "series", "until", "untilNote", "name", "about")  # 초안에 적을 수 있는 값(tools/publish/add_items.py가 게시할 때 본다)
 ALWAYS_ASIDE = {"monthly"}  # 요약이 있어도 소식 목록에는 싣지 않는 묶음(달마다 같은 제목이 이어진다)
@@ -98,8 +100,27 @@ def attach(items, book):
 
 
 def public(book):
-    """사이트에 싣는 꼴: 묶음과 상담 창구."""
-    return {"uses": book.get("uses", []), "contacts": book.get("contacts", [])}
+    """사이트에 싣는 꼴: 묶음, 상담 창구, 업무 순서."""
+    return {"uses": book.get("uses", []), "contacts": book.get("contacts", []), "path": book.get("path", [])}
+
+
+def path_problems(path, known=frozenset()):
+    """업무 순서(path)의 꼴: 단계마다 이름, 설명, 사진과, 이 사이트의 메뉴(href)나 게시한 자료(item)를 가리키는 링크."""
+    found = []
+    for step in path:
+        where = f"path.{step.get('code')}"
+        if not all(step.get(key) for key in ("code", "name", "about", "photo", "links")):
+            found.append((where, "빈 값"))
+        elif not (PHOTOS / f"{step['photo']}-card.webp").is_file():
+            found.append((where, f"없는 사진: {step['photo']}"))
+        for link in step.get("links", []):
+            if not 0 < len(str(link.get("text", ""))) <= 24 or ("href" in link) == ("item" in link):
+                found.append((where, f"링크의 꼴: {link}"))
+            elif "href" in link and not GUIDE.match(str(link["href"])):
+                found.append((where, f"이 사이트의 메뉴가 아님: {link['href']}"))
+            elif known and "item" in link and link["item"] not in known:
+                found.append((where, f"없는 소식: {link['item']}"))
+    return found
 
 
 def item_problems(item, codes):
@@ -143,6 +164,7 @@ def problems(book, items=()):
             found.append(("contacts", f"전화번호의 꼴: {row['phone']}"))
     known = {item.get("id") for item in items}
     found += [("first", f"없는 소식: {name}") for name in book.get("first", []) if known and name not in known]
+    found += path_problems(book.get("path", []), known)
     for item in items:
         found += [(item.get("id", ""), what) for what in item_problems(item, codes)]
     return found

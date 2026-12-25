@@ -31,3 +31,6 @@ export function lastDate(rule) {
 
 // 문서 번호. 번호 하나가 두 줄로 갈라지지 않고, 번호를 잇는 가운뎃점이 줄의 처음에 오지 않게 한다(글자는 그대로다).
 export const documentNumber = (rule) => keepWhole(rule.official).replace(/ · /g, "\u00a0· ");
+
+// 규제를 한 줄로 푼 말(data/glance.json). 적혀 있지 않은 규제면 null
+export const gistOf = (rule) => (rule.glance && rule.glance.gist ? h("p", { class: "gist" }, unsplit(rule.glance.gist)) : null);

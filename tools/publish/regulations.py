@@ -16,7 +16,7 @@ import sys
 
 from tools.check import style_check, term_check
 from tools.common.jsonio import read_json
-from tools.publish import analysis, rule_steps
+from tools.publish import analysis, glance, rule_steps
 
 SOURCE = "data/regulations.json"
 ARCHIVE = pathlib.Path("collected/archive")
@@ -218,8 +218,9 @@ def related_items(rule, items):
     return [item["id"] for item in picked[:RELATED_LIMIT]]
 
 
-def public(body, items):
-    """사이트에 실을 모양. 안에서만 쓰는 값(근거, 확인한 날, 소식 고르는 조건)은 뺀다."""
+def public(body, items, short=None):
+    """사이트에 실을 모양. 안에서만 쓰는 값(근거, 확인한 날, 소식 고르는 조건)은 뺀다. short는 한눈에 보는 짧은 글(glance.py)이다."""
+    short = glance.load() if short is None else short
     rules = []
     procedures = rule_steps.load_kinds()
     for rule in body.get("regulations", []):
@@ -237,8 +238,8 @@ def public(body, items):
         if rule.get("analysis"):  # 분석 글: 자료의 파일 경로는 빼고, 규제가 그 뒤에 달라졌는지를 함께 싣는다
             row["analysis"] = analysis.public(rule)
         row["relatedItems"] = related_items(rule, items)
-        rules.append(row)
-    return {"asOf": body.get("asOf", ""), "groups": body.get("groups", []), "regulations": rules}
+        rules.append(glance.attach(row, rule, short))
+    return {"asOf": body.get("asOf", ""), "groups": body.get("groups", []), "areas": glance.areas(short), "regulations": rules}
 
 
 def main(argv):

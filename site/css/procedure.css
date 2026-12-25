@@ -22,6 +22,12 @@ a.who-chip:hover { color: var(--link); text-decoration: underline; }
 .cite-label { font-weight: 600; }
 .cite-line ul { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 0; padding: 0; list-style: none; }
 .cite-line li { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+/* 접어 둔 근거 */
+.cite-fold { margin-top: 5px; font-size: 0.8rem; }
+.cite-fold > summary { width: fit-content; color: var(--ink-3); font-weight: 600; line-height: 1.8; cursor: pointer; }
+.cite-fold > summary:hover { color: var(--link); }
+.cite-fold .cite-line { grid-template-columns: minmax(0, 1fr); margin-top: 2px; }
+.cite-fold .cite-label { display: none; }
 .cite-seen { font-variant-numeric: tabular-nums; }
 .cite-seen::before { content: "("; }
 .cite-seen::after { content: ")"; }
@@ -77,10 +83,19 @@ a.who-chip:hover { color: var(--link); text-decoration: underline; }
 .ps-legend strong { color: var(--ink-2); }
 
 /* 절차 안내의 단계 목록: 점 안에 차례 번호를 적는다 */
-.ps-list.numbered .ps { grid-template-columns: 30px minmax(0, 1fr); padding-bottom: 22px; }
+.ps-list.numbered .ps { grid-template-columns: 30px minmax(0, 1fr); padding-bottom: 12px; }
 .ps-list.numbered .ps::before { left: 14px; background: color-mix(in srgb, var(--brand-bright) 30%, var(--line)); }
 .ps-list.numbered .ps-dot { display: grid; place-items: center; width: 26px; height: 26px; margin-top: 0; border-color: var(--brand-bright); background: var(--surface); color: var(--brand); font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ps-list.numbered .ps[data-optional="true"] .ps-dot { border-style: dashed; color: var(--ink-3); }
+/* 단계의 이름만 보이고, 누르면 그 단계의 풀이와 근거가 나온다. 하는 기관은 오른쪽에 */
+.ps-list.numbered .ps-body { gap: 2px 16px; }
+.ps-more > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 26px; list-style: none; cursor: pointer; }
+.ps-more > summary::-webkit-details-marker { display: none; }
+.ps-more > summary::after { content: ""; width: 7px; height: 7px; margin: -4px 0 0 3px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(45deg); transition: transform 0.2s; }
+.ps-more[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.ps-more > summary:hover .ps-name { color: var(--link); }
+.ps-more > .ps-text { padding-top: 4px; }
+@media (min-width: 720px) { .ps-list.numbered .ps-body { grid-template-columns: minmax(0, 1fr) auto; } .ps-list.numbered .who-chips { max-width: 260px; justify-content: flex-end; } }
 .ps:focus { outline: none; }
 .ps[data-flash="true"] > .ps-body { border-radius: var(--radius); background: var(--accent-soft); box-shadow: 0 0 0 8px var(--accent-soft); }
 
@@ -92,7 +107,7 @@ a.who-chip:hover { color: var(--link); text-decoration: underline; }
 .ps-kind strong { color: var(--ink); font-size: 1rem; }
 .ps-lead { color: var(--ink); max-width: 68ch; }
 .ps-remark { font-size: var(--fs-s); color: var(--ink-2); max-width: 72ch; }
-.ps-open, .ps-fold { padding: 20px 24px; }
+.ps-fold { padding: 20px 24px; }
 .ps-fold > summary { width: fit-content; color: var(--link); font-weight: 600; cursor: pointer; }
 .ps-fold[open] > summary { margin-bottom: 16px; }
 
@@ -109,17 +124,14 @@ a.who-chip:hover { color: var(--link); text-decoration: underline; }
 /* 이름 옆의 영문 이름 */
 .act-en { font-size: 0.8rem; font-weight: 500; color: var(--ink-3); }
 /* 절차 */
-.kind-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.kind-tabs a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--pane-2); color: var(--ink-2); font-size: var(--fs-s); font-weight: 600; text-decoration: none; }
-.kind-tabs a:hover { border-color: var(--brand-bright); color: var(--ink); }
-.kind-tabs a[aria-current="true"] { border-color: var(--brand); background: var(--brand); color: var(--on-brand); }
 .kind { padding: 24px 26px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
-@media (max-width: 560px) { .kind, .ps-open, .ps-fold, .ps-top { padding: 18px 16px; } }
+@media (max-width: 560px) { .kind, .ps-fold, .ps-top { padding: 18px 16px; } }
 .kind-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
 .kind-head h3 { font-size: 1.3rem; letter-spacing: -0.02em; }
 .kind-lead p { color: var(--ink); max-width: 72ch; }
 .kind-rules { display: grid; gap: 4px; font-size: var(--fs-s); }
-.kind-rules > strong { font-size: 0.8rem; color: var(--ink-2); }
+.kind-sub { font-size: 1rem; letter-spacing: -0.01em; }
+.kind-sub:not(:first-child) { margin-top: 6px; }
 .kind-rules li { display: grid; gap: 0 20px; padding: 7px 0; border-top: 1px solid var(--line-2); }
 .kind-rules a { color: var(--ink); font-weight: 600; text-decoration: none; }
 .kind-rules a:hover { color: var(--link); text-decoration: underline; }

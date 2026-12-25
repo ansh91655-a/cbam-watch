@@ -1,0 +1,76 @@
+/* 규제 전체 화면(js/views/rules/의 soon, moving, areas, entry의 closing): 날짜 칸, 진행 중인 규제의 길, 업무별 시행 규정, 분쟁과 종료된 건 */
+
+/* 한 줄 풀이: 규제의 이름 아래 어디에서나 같은 꼴 */
+.gist { font-size: var(--fs-s); line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+
+/* 다가오는 일정: 남은 날을 크게. 가장 가까운 날의 것은 짙은 면으로 */
+.soon { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); list-style: none; }
+.soon > li { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 20px 22px 22px; }
+.soon-day { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.soon-day b { font-size: 1.95rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.035em; color: var(--brand); font-variant-numeric: tabular-nums; }
+.soon-day time { font-size: var(--fs-s); font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.soon h3 { margin-top: 4px; font-size: 1.06rem; line-height: 1.42; letter-spacing: -0.02em; text-wrap: pretty; }
+.soon h3 a { color: inherit; text-decoration: none; }
+.soon h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.soon-what { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: var(--fs-s); line-height: 1.6; color: var(--ink-2); }
+.soon > li[data-near] { background: var(--feat-bg); color: var(--on-feat); }
+.soon > li[data-near] .soon-day b { color: var(--on-feat-link); }
+.soon > li[data-near] :is(.soon-day time, .soon-what) { color: var(--on-feat-2); }
+.soon > li + li { border-top: 1px solid var(--line-2); }
+.soon > li[data-near] + li[data-near] { box-shadow: -1px 0 0 color-mix(in srgb, var(--on-feat) 16%, transparent), 0 -1px 0 color-mix(in srgb, var(--on-feat) 16%, transparent); border-color: transparent; }
+@media (min-width: 640px) { .soon { grid-template-columns: repeat(2, minmax(0, 1fr)); } .soon > li:nth-child(2) { border-top: 0; } .soon > li:nth-child(even) { border-left: 1px solid var(--line-2); } }
+@media (min-width: 1024px) { .soon { grid-template-columns: repeat(4, minmax(0, 1fr)); } .soon > li + li { border-top: 0; border-left: 1px solid var(--line-2); } .soon[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .soon > li { padding: 15px 18px 16px; } .soon-day b { font-size: 1.6rem; } }
+
+/* 진행 중인 규제: 규제마다 한 줄. 이름과 한 줄 풀이, 절차의 길, 현재 단계와 다음 날짜 */
+.tracks { margin: 0; padding: 0; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); list-style: none; }
+.track { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 34px; align-items: center; padding: 19px 24px 17px; }
+.track + .track { border-top: 1px solid var(--line); }
+.track-name { display: grid; gap: 3px; }
+.track-name h3 { font-size: 1.05rem; line-height: 1.42; letter-spacing: -0.02em; text-wrap: pretty; }
+.track-name h3 a { color: inherit; text-decoration: none; }
+.track-name h3 a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.track-next { display: grid; gap: 3px; font-size: var(--fs-s); line-height: 1.5; color: var(--ink-3); }
+.track-next time { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; text-wrap: pretty; }
+.track .stepper { margin: 0; }
+/* 길을 굵게: 지나온 구간은 채우고, 현재 단계는 큰 점으로 */
+.track .stepper li, .glance .stepper li, .entry .stepper li { gap: 9px; }
+.track .stepper li::before, .track .stepper li::after, .glance .stepper li::before, .glance .stepper li::after, .entry .stepper li::before, .entry .stepper li::after { top: 7px; height: 5px; border-radius: 3px; }
+.track .stepper .dot, .glance .stepper .dot, .entry .stepper .dot { width: 19px; height: 19px; border-width: 3px; }
+.track .stepper li[data-state="now"] .dot, .glance .stepper li[data-state="now"] .dot, .entry .stepper li[data-state="now"] .dot { background: var(--surface); box-shadow: 0 0 0 5px color-mix(in srgb, var(--rule-tone, var(--brand-bright)) 20%, transparent); }
+.track .stepper .name, .glance .stepper .name, .entry .stepper .name { line-height: 1.4; text-wrap: balance; word-break: keep-all; }
+@media (min-width: 760px) { .track { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } .track-next { grid-column: 1; } .track-way { grid-column: 2; grid-row: 1 / span 2; } }
+@media (min-width: 1100px) { .track { grid-template-columns: 330px minmax(0, 1fr) 176px; } .track-next { grid-column: 3; } .track-way { grid-row: 1; } }
+@media (min-width: 1500px) { .track { grid-template-columns: 420px minmax(0, 1fr) 220px; gap: 14px 48px; } }
+@media (max-width: 520px) { .track { padding: 16px 16px 15px; } }
+
+/* 업무별 시행 규정: 업무마다 한 단 */
+.areas { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+.area { min-width: 0; }
+.area h3 { display: flex; align-items: center; gap: 9px; padding: 13px 18px; background: var(--table-head); color: var(--table-head-ink); border-bottom: var(--table-head-line); font-size: 1rem; letter-spacing: -0.015em; }
+.area h3 svg { flex: none; color: var(--accent); }
+.area-n { margin-left: auto; font-size: var(--fs-s); font-weight: 600; opacity: 0.8; font-variant-numeric: tabular-nums; }
+.area ul { margin: 0; padding: 0; list-style: none; }
+.area li + li { border-top: 1px solid var(--line-2); }
+.area li a { display: grid; gap: 4px; padding: 14px 18px 15px; color: var(--ink); text-decoration: none; transition: background 0.15s; }
+.area li a:hover { background: var(--brand-soft); }
+.area li a:hover strong { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.area li strong { font-size: 0.98rem; line-height: 1.42; letter-spacing: -0.02em; text-wrap: pretty; }
+.area li .gist { font-size: 0.84rem; line-height: 1.55; }
+.area-doc { font-size: 0.78rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+@media (min-width: 640px) and (max-width: 1023px) { .area ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .area li + li { border-top: 0; } .area li:nth-child(n + 3) { border-top: 1px solid var(--line-2); } }
+@media (min-width: 1024px) { .areas { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); } .areas[data-n="4"] { --n: 4; } .areas[data-n="3"] { --n: 3; } .area + .area { border-left: 1px solid var(--line); } .area + .area h3 { box-shadow: -1px 0 0 color-mix(in srgb, var(--table-head-ink) 18%, transparent); } }
+
+/* 분쟁과 종료된 건 */
+.closing { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); list-style: none; }
+.closing li { display: grid; align-content: start; gap: 4px; padding: 17px 20px 19px; box-shadow: -1px -1px 0 var(--line-2); }
+.closing h3 { font-size: 0.98rem; line-height: 1.45; letter-spacing: -0.02em; text-wrap: pretty; }
+.closing h3 a { color: inherit; text-decoration: none; }
+.closing h3 a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 고르는 줄: 좁으면 한 줄로 두고 옆으로 민다(기업 활용 자료와 같다) */
+.slide-chips .n { font-size: 0.8rem; font-variant-numeric: tabular-nums; opacity: 0.8; }
+@media (max-width: 760px) {
+  .slide-chips { flex-wrap: nowrap; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; }
+  .slide-chips::-webkit-scrollbar { display: none; }
+}

@@ -1,7 +1,7 @@
 // 입법 절차 화면의 '절차'. 절차 하나를 고르면 그 절차의 풀이, 기관별 줄 그림, 단계마다의 풀이와 근거, 그 절차를 따르는 규제를 보여 준다.
 import { figureNode } from "../../figure/figure.js";
 import { current, kindOf, lanes, shortName } from "../../procedure/model.js";
-import { cites, whoChips } from "../../procedure/parts.js";
+import { citeFold, cites, whoChips } from "../../procedure/parts.js";
 import { art } from "../../ui/art.js";
 import { h } from "../../ui/dom.js";
 import { ruleName, stageMark } from "../rules/parts.js";
@@ -36,7 +36,7 @@ function followers(kind, rules) {
   const mine = rules.filter((rule) => rule.progress && rule.progress.kind === kind.key);
   if (!mine.length) return null;
   return h("div", { class: "kind-rules" }, [
-    h("strong", { text: "이 절차가 적용되는 규제" }),
+    h("h4", { class: "kind-sub", text: "이 절차가 적용되는 규제" }),
     h("ul", {}, mine.map((rule) => {
       const where = current(kind, rule);
       return h("li", {}, [
@@ -53,13 +53,12 @@ function stepRow(book, kind, step, index, before) {
     !before || before.part !== step.part ? h("span", { class: "ps-part", text: step.part }) : null,
     h("span", { class: "ps-dot", "aria-hidden": "true", text: index + 1 }),
     h("div", { class: "ps-body" }, [
-      h("div", { class: "ps-head" }, [
-        h("strong", { class: "ps-name", text: step.name }),
-        step.optional ? h("span", { class: "ps-optional", text: "경우에 따라 생략" }) : null,
-        whoChips(book, step),
+      h("details", { class: "ps-more" }, [
+        h("summary", {}, [h("strong", { class: "ps-name", text: step.name }), step.optional ? h("span", { class: "ps-optional", text: "경우에 따라 생략" }) : null]),
+        h("p", { class: "ps-text", text: step.text }),
+        cites(book, step.basis),
       ]),
-      h("p", { class: "ps-text", text: step.text }),
-      cites(book, step.basis),
+      whoChips(book, step),
     ]),
   ]);
 }
@@ -67,14 +66,15 @@ function stepRow(book, kind, step, index, before) {
 function panel(book, kind, rules) {
   return h("article", { class: "kind stack", id: `pr-kind-${kind.key}` }, [
     h("header", { class: "kind-head" }, [h("h3", { text: kind.name }), h("span", { class: "act-en", lang: "en", text: kind.en })]),
-    h("div", { class: "kind-lead" }, [h("p", { text: kind.lead.text }), cites(book, kind.lead.basis)]),
-    followers(kind, rules),
+    h("div", { class: "kind-lead" }, [h("p", { text: kind.lead.text }), citeFold(book, kind.lead.basis, kind.name)]),
     laneFigure(book, kind),
     stepFigure(kind),
+    h("h4", { class: "kind-sub", text: "단계별 내용" }),
     h("ol", { class: "ps-list numbered" }, kind.steps.map((step, index) => stepRow(book, kind, step, index, kind.steps[index - 1]))),
     (kind.notes || []).length ? h("div", { class: "kind-notes" }, kind.notes.map((note) => h("section", { class: "kind-note" }, [
-      h("h4", { text: note.title }), h("div", {}, [h("p", { text: note.text }), cites(book, note.basis)]),
+      h("h4", { text: note.title }), h("div", {}, [h("p", { text: note.text }), citeFold(book, note.basis, note.title)]),
     ]))) : null,
+    followers(kind, rules),
   ]);
 }
 
@@ -83,9 +83,7 @@ export function kinds(book, picked, rules) {
   const kind = kindOf(book, picked) || book.kinds[0];
   return h("section", { class: "stack proc-sec", id: "pr-kinds", tabindex: "-1", "aria-labelledby": "h-pr-kinds" }, [
     h("div", { class: "sec-head" }, [h("h2", { id: "h-pr-kinds", text: "절차별 단계" }), h("span", { class: "count", text: `${book.kinds.length}가지` })]),
-    h("p", { class: "sec-lead", text: "절차를 선택하면 단계별 담당 기관과 내용, 근거를 확인할 수 있습니다." }),
-    h("nav", { class: "kind-tabs", "aria-label": "절차 선택" }, book.kinds.map((one) =>
-      h("a", { href: `#procedure-${one.key}`, "aria-current": one.key === kind.key ? "true" : null, text: one.name }))),
+    h("p", { class: "sec-lead", text: "목차에서 절차를 선택하면 단계별 담당 기관과 내용, 근거를 확인할 수 있습니다." }),
     panel(book, kind, rules),
   ]);
 }

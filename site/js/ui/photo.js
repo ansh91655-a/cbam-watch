@@ -21,3 +21,6 @@ export function photo(name, shape, { eager = false, phone = "", className = "" }
     : image(id, shape, eager);
   return h("span", { class: `photo ${className}`.trim(), "aria-hidden": "true" }, picture);
 }
+
+// 사진의 id를 바로 적는 자리(기업 활용 자료의 묶음과 업무 순서)의 카드 사진
+export const cardPhoto = (id, className = "") => (id ? h("span", { class: `photo ${className}`.trim(), "aria-hidden": "true" }, image(id, "card", false)) : null);

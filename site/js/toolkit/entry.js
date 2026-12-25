@@ -1,8 +1,7 @@
-// 기업 활용 자료 하나를 그린다: 지금 쓸 수 있는 것은 이름, 설명, 낸 곳, 여는 링크를 갖춘 줄, 지난 것은 이름만 적은 짧은 줄.
+// 기업 활용 자료 하나의 조각: 이름, 한 줄 설명, 상태, 이어 주는 메뉴, 그리고 지난 자료의 짧은 줄. 지금 쓸 수 있는 자료의 칸은 tile.js가 그린다.
 import { h, safeLink } from "../ui/dom.js";
 import { day } from "../ui/format.js";
 import { icon } from "../ui/icons.js";
-import { hasPage } from "../ui/itemlink.js";
 
 const SHORT = 130;  // 설명의 길이. 넘으면 문장의 끝에서 끊는다
 
@@ -31,17 +30,8 @@ export function toolName(item) {
 // 이 사이트에 그 자료를 설명하는 메뉴가 있으면(소식의 guide) 그리로 잇는다
 export const guideLink = (item, attrs = {}) => (item.guide ? h("a", { href: item.guide.href, ...attrs }, [icon("next", 14), h("span", { text: item.guide.text })]) : null);
 
-const state = (label, open) => (label ? h("span", { class: "tool-state", "data-open": open ? "" : null, text: label }) : null);
+export const state = (label, open) => (label ? h("span", { class: "tool-state", "data-open": open ? "" : null, text: label }) : null);
 const when = (item) => (item.published ? h("time", { datetime: day(item.published), text: day(item.published) }) : null);
-
-export function toolRow({ item, label }) {
-  const text = gist(item);
-  return h("li", { class: "tool" }, [
-    h("div", { class: "tool-main" }, [h("h3", {}, toolName(item)), text ? h("p", { class: "tool-text", text }) : null, guideLink(item, { class: "tool-guide" })]),
-    h("p", { class: "tool-meta" }, [state(label, true), h("span", { text: item.maker || item.sourceName || "" }), when(item)]),
-    hasPage(item) ? h("a", { class: "tool-more", href: `#item-${item.id}`, "aria-label": `국문 요약: ${item.name || item.title}`, text: "국문 요약" }) : null,
-  ]);
-}
 
 export function pastRow({ item, label }) {
   return h("li", {}, [when(item), h("span", { class: "tool-name" }, toolName(item)), state(label, false)]);
