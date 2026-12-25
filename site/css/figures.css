@@ -136,7 +136,7 @@ a.fig-tile:hover { border-color: color-mix(in srgb, var(--brand-bright) 45%, var
 .fig-whole b { color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* ── CBAM 계수 ── 규제 화면의 그림을 틀 안에 담는다 */
-.fig-factor .chart-card { padding: 16px 18px 12px; border-radius: 12px; box-shadow: none; }
+.fig-factor .chart-card { padding: 16px 18px 12px; box-shadow: none; }
 .fig-factor .chart-card > .sub:empty { display: none; }
 /* 값의 표와 출처는 같은 절의 표와 근거에 있으므로 그림 안에서는 뺀다 */
 .fig-factor .chart-table, .fig-factor .chart-sources { display: none; }

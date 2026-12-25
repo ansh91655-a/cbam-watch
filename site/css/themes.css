@@ -71,7 +71,7 @@ html[data-theme="midnight"] {
   --foot-bg: #040817;
   --feat-bg: linear-gradient(135deg, #15215c, #1d3190);
   --tip-bg: #1d3190;
-  --table-head: #1b2a6b;
+  --table-head: #2a3f9e;   /* 바탕이 이미 남색이라 한 단계 밝게 띄운다 */
   --t-law: #7c9bff;
   --t-legis: #a595ff;
   --t-declare: #5cc3f2;

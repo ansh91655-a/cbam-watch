@@ -32,11 +32,11 @@
 
 @media (max-width: 640px) {
   .quote-table.table-stack { border: 0; background: none; }
-  .quote-table.table-stack tr { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 14px; margin-bottom: 8px; border-radius: 12px; background: var(--surface); box-shadow: none; }
+  .quote-table.table-stack tr { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 14px; margin-bottom: 8px; box-shadow: none; }
   .quote-table.table-stack tr:last-child { margin-bottom: 0; }
   .quote-table.table-stack td { padding: 0; overflow-wrap: anywhere; }
   .quote-matrix table { min-width: 560px; }
-  .quote-matrix .quote-key { position: sticky; left: 0; z-index: 1; width: 150px; background: var(--surface); box-shadow: 1px 0 0 var(--line-2); }
+  .quote-matrix .quote-key { position: sticky; left: 0; z-index: 1; width: 150px; background: linear-gradient(var(--pane-2) 0 0), var(--surface-2); box-shadow: 1px 0 0 var(--line-2); }   /* 밀려 온 칸이 비치지 않게 표의 바탕을 불투명하게 깐다 */
 }
 
 /* 소식 카드 안: 펼친 칸이므로 한 단계 작게 */

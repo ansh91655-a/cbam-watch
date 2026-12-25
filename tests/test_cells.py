@@ -16,9 +16,17 @@ const cases = JSON.parse(process.argv[1]);
 console.log(JSON.stringify(cases.map(([head, rows]) => ({ kinds: columns(head, rows), fits: fits(head, rows) }))));
 """
 
+# 글자를 모두 이은 것(<wbr>은 글자가 아니다)
+TEXT = """
+globalThis.document = { createElement: () => ({ parts: [], setAttribute() {}, append(one) { this.parts.push(one); }, set textContent(text) { this.parts = [text]; } }) };
+const { cell, rowName } = await import('./site/js/ui/cells.js');
+const words = (node) => (typeof node === 'string' ? node : node.parts.map(words).join(''));
+console.log(JSON.stringify(JSON.parse(process.argv[1]).map((text) => [words(rowName(text)), words(cell(text, 'text'))])));
+"""
 
-def ask(cases):
-    done = subprocess.run(["node", "--input-type=module", "-e", SCRIPT, "--", json.dumps(cases, ensure_ascii=False)], capture_output=True, text=True)
+
+def ask(cases, script=SCRIPT):
+    done = subprocess.run(["node", "--input-type=module", "-e", script, "--", json.dumps(cases, ensure_ascii=False)], capture_output=True, text=True)
     if done.returncode:
         raise AssertionError(done.stderr[-1500:])
     return json.loads(done.stdout)
@@ -49,6 +57,14 @@ class ColumnsTest(unittest.TestCase):
             for row in table["rows"]:
                 if re.fullmatch(r"[\d.]+%", row[1]):
                     self.assertLessEqual(float(row[1][:-1]), 100, row)
+
+    def test_the_text_of_a_cell_is_the_text_of_the_data(self):
+        """줄이 갈라지는 자리만 정하고 글자는 더하거나 빼지 않는다(찾기와 복사)."""
+        texts = sorted({str(one) for chapter in json.loads(pathlib.Path("data/handbook.json").read_text(encoding="utf-8"))["chapters"] for section in chapter["sections"] if section.get("table")
+                        for row in section["table"]["rows"] for one in row})
+        self.assertTrue(any("(SI " in one for one in texts))
+        for text, shown in zip(texts, ask(texts, TEXT)):
+            self.assertEqual([one.replace("\u00a0", " ").replace("\u2060", "") for one in shown], [text, text])
 
 
 class OnePlaceTest(unittest.TestCase):

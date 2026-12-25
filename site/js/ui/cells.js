@@ -9,7 +9,9 @@ const LINE = 14;    // 이보다 짧은 글만 든 열은 줄을 바꾸지 않�
 const SHORT = 26;   // 칸의 글이 모두 이보다 짧은 표는 화면 너비를 다 쓰지 않는다
 
 // 번호가 든 괄호 하나("(SI 2026/802)")는 한 덩어리로 두고, 이름과 붙어 있으면 그 앞에서 줄을 바꿀 수 있게 한다.
-const whole = (text) => keepWhole(text).replace(/\(SI (?=\d)/g, "(SI\u00a0").replace(/([가-힣])\((?=SI\u00a0)/g, "$1 (");
+// 글자는 더하지 않는다(찾기와 복사가 자료의 글 그대로 되게). 요소의 자식을 돌려준다.
+const whole = (text) => keepWhole(text).replace(/\(SI (?=\d)/g, "(SI\u00a0").split(/(?<=[가-힣])(?=\(SI\u00a0)/)
+  .flatMap((part, at) => (at ? [h("wbr"), part] : [part]));
 
 // 열마다의 꼴: "share"(비율만 든 열 하나뿐인 표), "num"(수), "line"(날짜처럼 모두 짧은 글이라 줄을 바꾸지 않는 열), "text"
 export function columns(head, rows) {
@@ -28,10 +30,10 @@ export function cell(text, kind) {
   if (kind === "share" && PERCENT.test(text)) {
     return h("td", { class: "cell-share" }, [h("b", { text }), h("span", { class: "cell-bar", "aria-hidden": "true", style: `--share:${(parseFloat(text) / 100).toFixed(4)}` })]);
   }
-  return h("td", { class: kind === "num" && NUMBER.test(text) ? "num" : kind === "line" ? "cell-line" : null, text: whole(text) });
+  return h("td", { class: kind === "num" && NUMBER.test(text) ? "num" : kind === "line" ? "cell-line" : null }, whole(text));
 }
 
-export const rowName = (text) => h("th", { scope: "row", text: whole(text) });
+export const rowName = (text) => h("th", { scope: "row" }, whole(text));
 
 // 오르내림: 방향을 세모로도 알린다(색만으로 뜻을 나누지 않는다)
 export const delta = (value, text) => h("span", { class: "cell-delta", "data-dir": value > 0 ? "up" : value < 0 ? "down" : null, text });

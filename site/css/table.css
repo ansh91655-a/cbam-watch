@@ -1,4 +1,4 @@
-/* 표: 사이트의 모든 표(js/ui/dom.js의 table)가 함께 쓰는 꼴. 색과 틀의 값은 tokens.css의 --table-* 다섯 개이고, 그것만 고치면 모든 표가 함께 바뀐다.
+/* 표: 사이트의 모든 표(js/ui/dom.js의 table)가 함께 쓰는 꼴. 색과 틀의 값은 tokens.css의 --table-* 다섯 개이고, 그것만 고치면 모든 표가 함께 바뀐다(규정 원문 안의 표 .law-table은 원문의 모양을 따로 따른다).
    화면마다의 열 너비와 좁은 화면에서 쌓는 자리는 그 화면의 꾸밈 파일에 있다. 칸의 내용에 맞춘 것(막대, 오르내림)은 js/ui/cells.js가 만든다. */
 
 /* 자리를 잡아 둔다: 칸 안의 '화면 낭독기에만 읽히는 글'(.sr)이 옆으로 밀린 칸과 함께 가려지고, 문서의 너비를 늘리지 않는다 */
@@ -10,6 +10,7 @@ th, td { padding: 13px 18px; line-height: 1.6; text-align: left; vertical-align:
 tbody tr:last-child > * { border-bottom: 0; }
 th { font-size: 0.84rem; font-weight: 700; line-height: 1.45; white-space: nowrap; }
 .table-wrap > table > thead th { padding-block: 11px; border-bottom: var(--table-head-line); background: var(--table-head); color: var(--table-head-ink); vertical-align: bottom; }
+.table-wrap > table > thead th small { color: inherit; }   /* 병기한 원문 이름(소식의 표)도 머리줄의 글자색으로 */
 /* 줄의 이름(첫 칸)은 또렷하게, 나머지 글은 한 단계 옅게, 수는 다시 또렷하게 */
 tbody th { font-size: inherit; font-weight: 600; line-height: 1.6; color: var(--ink); }
 .table-wrap tbody td { color: var(--ink-2); }
@@ -17,7 +18,8 @@ tbody th { font-size: inherit; font-weight: 600; line-height: 1.6; color: var(--
 td.num, th.num { text-align: right; white-space: nowrap; }
 .table-wrap tbody td.num { color: var(--ink); }
 td .count { display: block; font-weight: 400; }
-@media (hover: hover) and (min-width: 641px) { .table-wrap > table > tbody > tr:hover > * { background: color-mix(in srgb, var(--brand-bright) 5%, transparent); } }
+/* 가리킨 줄: 줄이 가진 바탕(지금 적용되는 줄, 합계)을 지우지 않게 그 위에 옅게 얹는다 */
+@media (hover: hover) and (min-width: 641px) { .table-wrap > table > tbody > tr:hover > * { background-image: linear-gradient(color-mix(in srgb, var(--brand-bright) 5%, transparent) 0 0); } }
 /* 지금 적용되는 줄(가격표의 최근 분기) */
 .row-now > * { background: color-mix(in srgb, var(--accent) 13%, transparent); }
 

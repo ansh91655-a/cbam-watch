@@ -179,7 +179,7 @@
   .rep-prepare { padding: 16px 18px; }
   .rep-faq { padding: 2px 16px; }
   .rep-many .cn-list li { grid-template-columns: 110px minmax(0, 1fr); }
-  /* 표는 줄마다 한 칸으로 쌓는다(components.css의 table-stack). 칸 이름과 항목을 맨 위에 두고, 입력 내용과 단위를 그 아래에 둔다 */
+  /* 표는 줄마다 한 칸으로 쌓는다(table.css의 .table-stack). 칸 이름과 항목을 맨 위에 두고, 입력 내용과 단위를 그 아래에 둔다 */
   .rep-block .table-stack tr { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 16px; }
   .rep-block .table-stack td:first-child { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: inherit; }
   .rep-block .table-stack .rep-need { margin-top: 0; }
