@@ -1,4 +1,4 @@
-"""첫 화면의 점 지도(tools/art/dotmap.py, sealane.py)와 그 그림을 쓰는 꾸밈: 점을 선으로 묶기, 좁은 물길 트기, 뱃길의 짜임, 만들어 둔 그림과 꾸밈의 값이 맞는지."""
+"""점 지도(tools/art/dotmap.py, sealane.py)와 그 그림을 쓰는 꾸밈: 점을 선으로 묶기, 좁은 물길 트기, 뱃길의 짜임, 만들어 둔 그림과 꾸밈의 값이 맞는지."""
 import pathlib
 import re
 import unittest
@@ -99,7 +99,7 @@ class PictureTest(unittest.TestCase):
         dash, gap = re.search(r"\.map-dots \{[^}]*stroke-dasharray: ([\d.]+) ([\d.]+)", self.map).groups()
         self.assertAlmostEqual(float(dash) + float(gap), dotmap.STEP)                   # 점선의 토막과 틈을 더하면 점 사이의 거리다
         frames = re.findall(r"aspect-ratio: (\d+) / (\d+)", self.layout)
-        self.assertEqual(set(frames), {(f"{dotmap.WIDTH:.0f}", f"{dotmap.HEIGHT:.0f}")})  # 첫 화면과 머리 띠의 틀이 그림의 크기와 같다
+        self.assertEqual(set(frames), {(f"{dotmap.WIDTH:.0f}", f"{dotmap.HEIGHT:.0f}")})  # 머리 띠의 틀이 그림의 크기와 같다
 
     def test_the_map_leaves_the_header_band_together_with_the_picture(self):
         """삽화가 있는 폭에서만 글의 오른쪽을 비워 둔다. 지도만 남으면 화면 설명과 탭이 점 위에 놓인다."""

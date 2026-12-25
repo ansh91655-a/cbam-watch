@@ -67,6 +67,8 @@ class TriggersTest(unittest.TestCase):
         for name in ("tools/publish/build_site.py", "tools/sitecheck/checks/axe_rules.mjs", "tests/test_triggers.py", "requirements.txt", WORKFLOW):
             self.assertTrue(runs_on(name, self.rules), name)
         self.assertTrue(runs_on("site/css/any.css", self.rules))   # 꾸밈의 빛깔 값으로 글자의 대비를 셈하는 시험이 있다(tests/test_glass.py)
+        for name in ("site/assets/photos/any-band.webp", "site/assets/art/any.svg"):   # 폴더째 읽는 시험이 있다(test_photos.py, test_figures.py)
+            self.assertTrue(runs_on(name, self.rules), name)
 
     def test_data_is_watched_like_the_site_deploy_but_not_at_every_translation_batch(self):
         """사이트에 싣는 자료가 바뀌면 돈다(날마다의 게시도). 번역은 묶음마다가 아니라 실행이 끝났다는 표가 바뀔 때 한 번 돈다."""

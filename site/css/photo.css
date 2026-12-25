@@ -1,5 +1,7 @@
 /* 실제 사진(js/ui/photo.js). 사진 파일은 고치지 않고, 바탕과 이어지게 하는 일은 여기에서 면을 덮어서 한다.
-   사진이 잠기는 바탕의 색은 --photo-deep, 덮는 면의 색은 --photo-veil이다(tokens.css, themes.css). 글씨가 놓이는 쪽은 늘 이 색이라 색 변형이 바뀌어도 읽힌다. */
+   사진이 잠기는 바탕의 색은 --photo-deep, 덮는 면의 색은 --photo-veil이다(tokens.css, themes.css).
+   넓은 화면에서는 글씨가 이 바탕 위에 놓인다. 좁은 화면에서는 사진이 글씨 뒤 전체에 깔리므로, 덮는 면의 가장 옅은 값을 실제 사진으로 셈해 정했다
+   (python3 -m tools.photos.veil, 시험은 tests/test_photo_veil.py). 사진 위의 글씨에는 --on-deep-2보다 흐린 색을 쓰지 않는다. */
 .photo { display: block; overflow: hidden; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
@@ -12,26 +14,33 @@
   .view-head[data-photo] .band-inner > :not(.tabs) { max-width: min(620px, 56%); }
   .view-head[data-photo] .band-inner > .tabs { max-width: 100%; }
 }
+/* 노트북 폭의 좁은 쪽: 글이 사진에 닿지 않게 사진을 오른쪽으로 더 물린다 */
+@media (min-width: 1024px) and (max-width: 1320px) { .band-photo { width: 50%; } }
 /* 좁은 화면: 사진을 띠 전체에 깔고 짙은 면을 덮는다(제목과 설명이 먼저다) */
 @media (max-width: 1023px) {
   .band-photo { width: 100%; -webkit-mask-image: none; mask-image: none; }
-  .band-photo::after { background: linear-gradient(100deg, rgb(var(--photo-veil) / 0.93) 30%, rgb(var(--photo-veil) / 0.6)); }
+  .band-photo::after { background: linear-gradient(100deg, rgb(var(--photo-veil) / 0.93) 30%, rgb(var(--photo-veil) / 0.76)); }
 }
 
 /* ── 첫 화면의 큰 머리 ── 오른쪽 위에 사진. 아래의 12개월 일정으로 내려가며 바탕에 잠긴다 */
 .hero-photo { position: absolute; inset: 0 0 auto auto; width: min(80%, 1720px); height: 480px; -webkit-mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) 18%, #000 40%); mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) 18%, #000 40%); }
 .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--photo-veil) / 0.18), transparent 26%, transparent 66%, var(--photo-deep)); }
 .hero .hero-copy { min-height: 250px; }
+@media (min-width: 901px) and (max-width: 1320px) { .hero-photo { width: 66%; } }
 @media (max-width: 900px) {
   .hero-photo { width: 100%; height: 430px; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
-  .hero-photo::after { background: linear-gradient(180deg, rgb(var(--photo-veil) / 0.6), rgb(var(--photo-veil) / 0.55) 40%, rgb(var(--photo-veil) / 0.74) 70%, rgb(var(--photo-veil) / 0.82)); }
+  .hero-photo::after { background: linear-gradient(180deg, rgb(var(--photo-veil) / 0.74), rgb(var(--photo-veil) / 0.74) 50%, rgb(var(--photo-veil) / 0.82)); }
 }
+
+/* 사진 위의 작은 글씨(갱신 시각)는 한 단계 또렷한 색으로 */
+.view-head[data-photo] .fresh:not([data-state="stale"], [data-state="bad"]), .hero .hero-fresh { color: var(--on-deep-2); }
 
 /* ── 카드의 사진 ── */
 .start-ways[data-photo] .start-way { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 0 12px; padding: 0; overflow: hidden; align-items: start; }
 .start-ways[data-photo] .start-photo { grid-column: 1 / -1; aspect-ratio: 16 / 8.4; }
 .start-ways[data-photo] .start-text { padding: 14px 0 17px 18px; }
 .start-ways[data-photo] .start-way > .icon { margin: 19px 16px 0 0; }
+.start-photo, .sector-photo, .hb-photo { background: var(--feat-bg); }
 .start-photo img, .sector-photo img, .hb-photo img { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .start-way:hover .start-photo img, .sector:hover .sector-photo img, .hb-card:hover .hb-photo img { transform: scale(1.04); }
 .sector .sector-photo { height: 142px; }

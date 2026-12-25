@@ -1,4 +1,4 @@
-// 해설서 목차의 카드: 장마다 하나. 위에 그 장의 삽화(assets/art/hb-<장>.svg), 아래에 장의 번호와 제목, 한 줄 설명을 둔다.
+// 해설서 목차의 카드: 장마다 하나. 위에 그 장의 실제 사진(photo/where.js), 아래에 장의 번호와 제목, 한 줄 설명을 둔다.
 // 다른 제도를 다루는 장(scope가 있는 장: 영국 CBAM)은 EU CBAM의 장들 아래에 한 줄을 다 써서 놓는다(data-apart).
 import { art } from "../../ui/art.js";
 import { h } from "../../ui/dom.js";

@@ -1,6 +1,6 @@
 """지도 그림이 함께 쓰는 것: 나라 경계 자료(world-atlas의 TopoJSON)를 읽고, 한 점이 어느 나라 위인지 본다.
 
-나라 경계는 Natural Earth(공개 자료)를 TopoJSON으로 묶은 world-atlas의 자료다(첫 화면의 점 지도는 countries-50m.json을 쓴다).
+나라 경계는 Natural Earth(공개 자료)를 TopoJSON으로 묶은 world-atlas의 자료다(점 지도는 countries-50m.json을 쓴다).
 """
 import json
 import pathlib

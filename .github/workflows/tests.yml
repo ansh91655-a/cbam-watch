@@ -15,6 +15,7 @@ on:
       - "site/*.html"
       - "site/site.config.json"
       - "site/assets/photos/**"
+      - "site/assets/art/**"
       - "console/**"
       - "sources/**"
       - "deploy.json"
@@ -26,7 +27,7 @@ on:
       - "data/**"
       - "!data/laws-ko/**"
       - "stamps/**"
-      # 넣지 않은 것: 화면의 그림(site/assets)은 실제 사진만 시험이 읽는다(나머지는 화면 점검이 본다). 수집해 둔 자료(collected),
+      # 넣지 않은 것: 화면의 파일(site/assets)은 실제 사진과 삽화만 넣었다(나머지는 화면 점검이 본다). 수집해 둔 자료(collected),
       # 원문 대장의 상태(originals/state.json), 번역 실행들이 적는 파일(language/translation-*.json)은 자동 실행이 돌 때마다 바뀌고 그 실행이 스스로 검사한다.
   workflow_dispatch:
 

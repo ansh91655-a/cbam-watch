@@ -8,7 +8,8 @@ export const photoFor = (name) => (Object.hasOwn(WHERE, name) ? WHERE[name] : nu
 
 function image(id, shape, eager) {
   const [width, height] = SIZE[shape];
-  return h("img", { src: `assets/photos/${id}-${shape}.webp`, alt: "", width, height, decoding: "async", loading: eager ? null : "lazy", fetchpriority: eager ? "high" : null });
+  // src는 맨 뒤에: 먼저 적으면 '화면에 가까워지면 받기'(lazy)가 정해지기 전에 받기 시작하는 브라우저가 있다. 받지 못하면 깨진 그림 표시 대신 바탕만 남긴다
+  return h("img", { alt: "", width, height, decoding: "async", loading: eager ? null : "lazy", fetchpriority: eager ? "high" : null, onerror: (event) => event.target.remove(), src: `assets/photos/${id}-${shape}.webp` });
 }
 
 // name: 그림의 이름, shape: 쓰임새(hero, band, card). phone: 휴대폰에서 바꿔 쓸 쓰임새

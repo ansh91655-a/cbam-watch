@@ -8,7 +8,7 @@ import struct
 import subprocess
 import unittest
 
-from tools.photos import shapes
+from tools.photos import made, shapes
 
 BOOK = json.loads(pathlib.Path("sources/photos.json").read_text(encoding="utf-8"))["photos"]
 FILES = pathlib.Path("site/assets/photos")
@@ -28,6 +28,17 @@ def size(path):
         raise AssertionError(f"{path}: 손실 압축 WebP가 아님")
     width, height = struct.unpack("<HH", head[26:30])
     return width & 0x3FFF, height & 0x3FFF
+
+
+def named_by_screens():
+    """화면들이 머리 띠(band)에 넘기는 그림의 이름. 글로 적은 이름과, 이름을 고르는 곳(기업 활용 자료의 이름, 규제의 묶음, 규정 원문)의 것을 모은다."""
+    read = lambda name: pathlib.Path(f"site/js/{name}").read_text(encoding="utf-8")
+    calls = [line for path in pathlib.Path("site/js/views").rglob("*.js") for line in path.read_text(encoding="utf-8").splitlines() if "band(" in line]
+    names = {name for line in calls for name in re.findall(r'(?:groupTabs\("[a-z]+"\)|null), "([a-z-]+)"\)', line)}
+    names |= set(re.findall(r'export const TOOLKIT = "([a-z]+)"', read("toolkit/shelf.js")))
+    names |= set(re.findall(r'"([a-z-]+)"', re.search(r"const picture = .*\? (.*)\);", read("views/rules.js")).group(1)))
+    names |= set(re.findall(r': "([a-z]+)";', re.search(r"function lawArt\(.*?\n\}", read("ui/art.js"), re.S).group(0)))
+    return names
 
 
 class PhotoBookTest(unittest.TestCase):
@@ -50,6 +61,13 @@ class PhotoBookTest(unittest.TestCase):
         for name, shape in wanted.items():
             self.assertEqual(size(FILES / name), shape, name)
             self.assertLess((FILES / name).stat().st_size, 200_000, name)
+
+    def test_the_files_were_made_from_what_the_book_says_now(self):
+        """목록의 주소나 자르는 자리만 고치고 다시 만들지 않으면(python3 -m tools.photos.make <id>) 화면에는 예전 사진이 남는다."""
+        table = made.read()
+        self.assertEqual({name: row["from"] for name, row in table.items()}, {f"{one['id']}-{shape}.webp": made.recipe(one, shape) for one in BOOK for shape in one["cuts"]})
+        for name, row in table.items():
+            self.assertEqual(made.digest(FILES / name), row["sha256"], name)
 
 
 @unittest.skipUnless(shutil.which("node"), "node가 없으면 화면의 자리는 시험하지 않는다")
@@ -75,7 +93,8 @@ class PlaceTest(unittest.TestCase):
         self.assertEqual({one["id"]: set(one["cuts"]) for one in BOOK}, needed)
 
     def test_every_place_is_the_name_of_a_picture(self):
-        """왼쪽의 이름은 화면이 부르는 삽화의 이름이다. 이름이 바뀌면 사진이 조용히 사라지고 삽화가 나온다."""
+        """왼쪽의 이름은 화면이 부르는 삽화의 이름이다. 화면이 부르지 않는 이름이 있으면, 이름이 바뀌어 사진이 조용히 사라진 것이다."""
+        self.assertEqual(sorted(set(self.seen["where"]) - self.cards - named_by_screens() - {"home"}), [])
         for name in self.seen["where"]:
             if name != "home":
                 self.assertTrue((ART / f"{name}.svg").is_file(), name)
