@@ -5,9 +5,11 @@
 // 여러 품목을 모아 보는 목록은 calc/basket.js, 넣은 값과 담아 둔 추정을 남겨 두는 일은 calc/memory.js가 한다.
 import * as data from "../data.js";
 import { bookFigure } from "../figure/book.js";
-import { unpack } from "../calc/compute.js";
+import { estimate, unpack } from "../calc/compute.js";
+import { periodsOf } from "../calc/prices.js";
 import { band } from "../ui/band.js";
 import { empty, fill, h } from "../ui/dom.js";
+import { today } from "../ui/format.js";
 import { groupTabs } from "../ui/tabs.js";
 import { actualFields } from "./calc/actual.js";
 import { basketPanel } from "./calc/basket.js";
@@ -15,10 +17,12 @@ import { carbonFields } from "./calc/carbon.js";
 import { field, numberInput, row, seg } from "./calc/fields.js";
 import { pack, recall, remember, restore } from "./calc/memory.js";
 import { notes } from "./calc/notes.js";
+import { paper, printBar } from "./calc/paper.js";
 import { picker } from "./calc/picker.js";
 import { priceFields, startPrice } from "./calc/price.js";
 import { result } from "./calc/result.js";
 import { termsPanel } from "./calc/terms.js";
+import { wonField } from "./calc/won.js";
 
 const MODES = [["default", "기본값으로 신고"], ["actual", "실제배출량으로 신고"]];
 
@@ -36,7 +40,7 @@ export async function render(main, arg) {
   const fresh = () => ({
     good: null, choice: 0, mode: "default",
     year: thisYear, ...startPrice(prices, thisYear),
-    tonnes: 100, path: factorBook.paths[0].key,
+    tonnes: 100, won: "", path: factorBook.paths[0].key,
     direct: "", indirect: "", route: "", pre: "none", scope: "whole", precursors: [],
     carbon: { how: "none", entry: "report", perTonne: "", price: "", covered: "", free: "", rate: "", other: "", dcp: "", ref: "" },
     prices,  // 기준가격을 정하는 데 쓰는 인증서 가격
@@ -57,18 +61,27 @@ export async function render(main, arg) {
   const path = () => pathOf(state.path);
   const pair = () => state.good.defaults[state.choice] || state.good.defaults[0];
 
+  // 한 장으로 인쇄하기: 단추를 누른 때의 값으로 한 장을 지어 sheet에 넣고 그것만 찍는다. 적은 이름이 남도록 줄은 한 번만 짓는다
+  const exchange = raw.exchange || [];
+  const sheet = h("section", { class: "calc-paper", "aria-label": "인쇄할 한 장" });
+  const restored = () => basket.map((item) => restore(item, book, factorBook.paths)).filter(Boolean).map((one) => ({ input: { ...one, prices }, path: pathOf(one.path) }));
+  const print = printBar(sheet, (title) => {
+    const period = periodsOf(prices, state.year).find((one) => one.period === state.period);
+    return paper({ book, path: path(), state, now: estimate(book, path(), state), row: pair().row, items: restored(), price: period ? `${period.label} 가격` : "", today: today(), title });
+  });
+
   // 여러 품목 모아 보기: 담아 둔 추정을 조건으로 되살려 셈한다. 담기, 불러오기, 빼기를 한 뒤에는 '이 추정 담기' 단추로 초점을 돌려 둔다.
   function basketView(canAdd) {
     const again = () => { show(); const add = out.querySelector(".calc-basket-add"); if (add) add.focus(); };
     return basketPanel({
-      book, canAdd,
-      items: basket.map((item) => restore(item, book, factorBook.paths)).filter(Boolean).map((one) => ({ input: { ...one, prices }, path: pathOf(one.path) })),
+      book, canAdd, won: state.won,
+      items: restored(),
       onAdd: () => { basket.push(pack(state)); again(); },
       onDrop: (index) => { basket.splice(index, 1); again(); },
       onLoad: (index) => {
         const found = restore(basket[index], book, factorBook.paths);
         if (!found) return;
-        Object.assign(state, fresh(), found);
+        Object.assign(state, fresh(), found, { won: state.won });
         typed = "";
         history.replaceState(null, "", `#calc-${state.good.code}`);
         draw("#calc-tonnes");
@@ -85,7 +98,7 @@ export async function render(main, arg) {
       fill(out, empty("품목을 선택하면 추정 결과가 표시됩니다."), structure, basket.length ? basketView(false) : null);
       return;
     }
-    const found = result(book, path(), state);
+    const found = result(book, path(), state, print);
     if (said.textContent !== found.said) said.textContent = found.said;
     fill(out, ...found.nodes, basketView(found.ready));
   }
@@ -94,7 +107,7 @@ export async function render(main, arg) {
   function conditions() {
     const good = state.good;
     const origin = pair().row.origin;
-    const ctx = { book, state, path, prices, show, draw };
+    const ctx = { book, state, path, prices, exchange, show, draw };
     const set = (key) => (value) => { state[key] = value; show(); };
     return [
       good.defaults.length > 1 ? row("세부 품목",
@@ -102,6 +115,7 @@ export async function render(main, arg) {
       h("div", { class: "calc-grid" }, [
         field("calc-tonnes", "수입 물량(톤)", numberInput("calc-tonnes", state.tonnes, set("tonnes"))),
         ...priceFields(ctx),
+        wonField(ctx),
       ]),
       row("신고 방법", [
         seg("mode", "신고 방법", MODES, state.mode, (mode) => {
@@ -153,6 +167,6 @@ export async function render(main, arg) {
     if (target) target.focus();
   }
 
-  fill(main, head, box, said, out, termsPanel(raw, true), notes(book, factorBook));
+  fill(main, head, box, said, out, termsPanel(raw, true), notes(book, factorBook), sheet);
   draw();
 }

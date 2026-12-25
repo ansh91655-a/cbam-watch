@@ -8,6 +8,7 @@ import { markupText } from "../../sector/facts.js";
 import { csv, filterRows, PAGE, routeRows, summary, valueRows } from "../../sector/values.js";
 import { h, pill, table } from "../../ui/dom.js";
 import { count } from "../../ui/format.js";
+import { goodName, shortName } from "../../ui/goodname.js";
 import { icon } from "../../ui/icons.js";
 import { saveCsv } from "../../ui/save.js";
 import { stackable } from "../../ui/stack.js";
@@ -32,7 +33,7 @@ function detail(book, good, row, spans) {
   return h("div", { class: "sv-detail" }, [
     h("div", { class: "sv-block" }, [
       h("p", { class: "sv-label", text: "품목" }),
-      h("p", { class: "sv-fullname", lang: "en", text: good.text }),
+      goodName(good, "p", "sv-fullname"),
       h("p", { class: "sv-label", text: "기본값 표의 항목" }),
       h("p", {}, [h("span", { class: "cn-code", text: spaced(row.shown) }), h("span", { class: "sv-origin", text: ORIGIN[row.origin] || row.origin })]),
       h("p", { class: "sv-rowtext", lang: "en", text: row.rowText }),
@@ -63,7 +64,7 @@ function line(book, row, index, columns, spans) {
   const main = h("tr", {}, [
     h("td", {}, [h("a", { class: "cn-code", href: `#cn-${row.code}`, title: "품목 종합 정보 보기", text: spaced(row.code) }),
       row.split ? h("span", { class: "count", text: `세부 품목 ${spaced(row.shown)}` }) : null]),
-    h("td", {}, [h("span", { class: "sv-name", lang: "en", title: row.split ? row.rowText : row.text, text: row.split ? row.rowText : row.text }), row.origin !== "kr" ? pill("그 밖의 나라와 영역의 값", "warn") : null]),
+    h("td", {}, [shortName(row.split ? { text: row.rowText } : row, "span", "sv-name"), row.origin !== "kr" ? pill("그 밖의 나라와 영역의 값", "warn") : null]),
     num(row.direct), columns.indirect ? num(row.indirect) : null, num(row.total),
     num(row.benchmark[0]), columns.periods ? num(row.benchmark[1]) : null,
     h("td", {}, row.route ? h("span", { text: `(${row.route}) ${row.routeName}` }) : none()),
@@ -130,7 +131,7 @@ export function valuesView(book, sector) {
     const labels = [...wrap.querySelectorAll("thead th")].map((cell) => cell.textContent);
     for (const row of body.querySelectorAll("tr:not(.sv-extra)")) [...row.children].forEach((cell, index) => cell.setAttribute("data-label", labels[index] || ""));
     tally.textContent = state.text
-      ? (found.length ? `검색 결과 ${count(found.length)}개 중 ${count(visible.length)}개 표시` : "일치하는 품목이 없습니다. 코드 앞자리나 영문 품목명으로 검색해 주세요.")
+      ? (found.length ? `검색 결과 ${count(found.length)}개 중 ${count(visible.length)}개 표시` : "일치하는 품목이 없습니다. 코드 앞자리나 품목명으로 검색해 주세요.")
       : `전체 ${count(found.length)}개 중 ${count(visible.length)}개 표시`;
     const left = found.length - visible.length;
     pager.hidden = left <= 0;
@@ -140,7 +141,7 @@ export function valuesView(book, sector) {
   allButton.addEventListener("click", () => { state.shown = all.length; draw(); });
 
   let waiting = 0;
-  const find = h("input", { id: "sv-find", type: "search", placeholder: "예: 7208, stainless, 전기로", autocomplete: "off", spellcheck: "false", oninput: (event) => {
+  const find = h("input", { id: "sv-find", type: "search", placeholder: "예: 7208, 스테인리스, 전기로", autocomplete: "off", spellcheck: "false", oninput: (event) => {
     clearTimeout(waiting);
     waiting = setTimeout(() => { state.text = event.target.value; state.shown = PAGE; draw(); }, 160);
   } });
@@ -148,7 +149,7 @@ export function valuesView(book, sector) {
   const markups = markupText(facts.markups);
   const section = h("section", { class: "stack sector-sec sv", "aria-labelledby": "h-sector-values" }, [
     h("div", { class: "sec-head" }, [h("h2", { id: "h-sector-values", text: "기본값과 CBAM 벤치마크" }), h("a", { href: `#calc`, text: "인증서 비용 추정" })]),
-    h("p", { class: "sector-lead", text: `${sector.name} 품목 ${count(facts.goods)}개(8자리 CN 코드)의 내재배출량 기본값과 CBAM 벤치마크입니다. 값은 법령의 표와 같으며 단위는 ${UNIT}입니다. 품목명은 법령의 영문 표기를 그대로 사용합니다.` }),
+    h("p", { class: "sector-lead", text: `${sector.name} 품목 ${count(facts.goods)}개(8자리 CN 코드)의 내재배출량 기본값과 CBAM 벤치마크입니다. 값은 법령의 표와 같으며 단위는 ${UNIT}입니다. 국문 품목명은 참고 번역이며, 품목의 정확한 범위는 영문 원문을 기준으로 확인해 주세요.` }),
     h("dl", { class: "sector-facts sv-facts" }, [
       h("div", {}, [h("dt", { text: "기본값 적용 국가" }), h("dd", { text: facts.other ? `대한민국 ${count(facts.korea)}개, 그 밖의 나라와 영역 ${count(facts.other)}개` : "대한민국" })]),
       markups ? h("div", {}, [h("dt", { text: "기본값에 적용되는 마크업" }), h("dd", { text: markups })]) : null,

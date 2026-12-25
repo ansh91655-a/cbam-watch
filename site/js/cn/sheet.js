@@ -33,7 +33,7 @@ export function line(book, path, good, year, price, choice = 0) {
   const now = estimate(book, path, { good, choice, mode: "default", year, tonnes: 1, price });
   if (!now) return null;
   const pair = good.defaults[choice] || good.defaults[0];
-  return { ...now, code: good.code, text: good.text, row: pair.row, value: pair.row.total, more: good.defaults.length - 1 };
+  return { ...now, code: good.code, text: good.text, ko: good.ko, row: pair.row, value: pair.row.total, more: good.defaults.length - 1 };
 }
 
 // 해마다의 제품 1톤당 인증서와 비용(인증서 가격은 그대로 두고 해만 바꾼다)

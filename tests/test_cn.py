@@ -108,8 +108,8 @@ class CodeListTest(unittest.TestCase):
 
 
 class MatchTest(unittest.TestCase):
-    def states(self, queries):
-        entries = annex.tables(annex.between(SAMPLE, "ANNEX I", "ANNEX II"))
+    def states(self, queries, entries=None):
+        entries = entries or annex.tables(annex.between(SAMPLE, "ANNEX I", "ANNEX II"))
         script = ("import('./site/js/cn/match.js').then((m) => { const e = JSON.parse(process.argv[1]); const q = JSON.parse(process.argv[2]);"
                   " console.log(JSON.stringify(q.map((text) => { const v = m.verdict(text, e); return [v.state, v.rows.map((r) => r.entry.shown)]; }))); });")
         done = subprocess.run(["node", "-e", script, json.dumps(entries), json.dumps(queries)], capture_output=True, text=True, check=True)
@@ -133,6 +133,11 @@ class MatchTest(unittest.TestCase):
         self.assertEqual(got["8302 42 00"][0], "part")
         self.assertEqual(got["8703"][0], "out")
         self.assertEqual(got["7208100000"][0], "in")        # 10자리 코드도 앞자리로 견준다
+
+    def test_a_code_that_ends_in_zeros_covers_the_whole_heading(self):
+        entries = [{"codes": [code], "shown": code, "ex": ex, "except": []} for code, ex in (("76090000", False), ("73030010", False), ("28080000", True), ("760110", False), ("760120", False))]
+        got = self.states(["7609", "7609 00", "7303", "2808", "7601"], entries)
+        self.assertEqual({query: state for query, (state, _) in got.items()}, {"7609": "in", "7609 00": "in", "7303": "mixed", "2808": "mixed", "7601": "mixed"})
 
 
 @unittest.skipUnless(shutil.which("node"), "node가 없으면 화면의 셈은 시험하지 않는다")

@@ -67,6 +67,30 @@ async function detail(page, fail) {
   if (kept.direct !== "2.9" || kept.rows !== 1 || !kept.stats) fail("넣은 값", `다른 화면에 다녀오니 넣은 값이 남아 있지 않음(직접배출량 ${kept.direct}, 전구물질 ${kept.rows}줄)`);
 }
 
+// 원화 환율을 넣고 요약본을 찍어 본다. 인쇄 창은 띄우지 않고(window.print를 바꿔치기), 찍을 한 장이 지어지는지와 찍은 뒤에 걷히는지만 본다
+async function print(page, fail) {
+  const pressed = await page.evaluate(() => {
+    window.print = () => { window.sheetSeen = document.documentElement.hasAttribute("data-paper") ? document.querySelector(".calc-paper").textContent : ""; };
+    const button = document.querySelector(".calc-field:has(#calc-won) button");
+    if (button) button.click();
+    return Boolean(button);
+  });
+  await pause(200);
+  if (!pressed) fail("원화 환율", "참고 환율을 넣는 단추가 없음");
+  else if (!(await page.$(".calc-stats .calc-won"))) fail("원화 환율", "환율을 넣었는데 원화 금액이 나오지 않음");
+  const after = await page.evaluate(() => {
+    const button = document.querySelector(".calc-print .btn");
+    if (button) button.click();
+    const seen = window.sheetSeen || "";
+    window.dispatchEvent(new Event("afterprint"));
+    return { button: Boolean(button), seen, left: document.querySelector(".calc-paper").childElementCount || document.documentElement.hasAttribute("data-paper") };
+  });
+  if (!after.button) fail("요약본", "인쇄 단추가 없음");
+  else if (!["추정 조건", "연도별 추정", "유의 사항과 근거"].every((title) => after.seen.includes(title))) fail("요약본", "찍을 한 장이 다 지어지지 않음");
+  else if (/NaN|undefined|null|Infinity/.test(after.seen)) fail("요약본", "깨진 값이 찍힘");
+  if (after.left) fail("요약본", "찍은 뒤에 한 장이 걷히지 않음");
+}
+
 async function walk(browser, base, width, failures) {
   const { page, took } = await open(browser, base, width);
   const fail = (step, why) => failures.push({ check: "calc", where: `#calc (너비 ${width}) ${step}`, why });
@@ -97,6 +121,7 @@ async function walk(browser, base, width, failures) {
     if (!(await press(page, "개정안"))) fail("CBAM 계수", "'개정안' 단추가 없음");
     const rows = await page.$$eval('.calc-out [aria-label="연도별 추정"] tbody tr', (nodes) => nodes.length);
     if (rows < 5) fail("연도별 추정", `표의 행이 ${rows}개뿐임`);
+    await print(page, fail);
     const seen = await measure(page);
     if (seen.overflow || seen.wide.length) fail("결과", `가로로 넘침(${seen.wide.join(", ") || `${seen.width}px`})`);
     if (seen.broken.length) fail("결과", `깨진 값이 찍힘(${seen.broken.join(", ")})`);

@@ -3,6 +3,7 @@ import { fixed, pounds, weight } from "../../calc/numbers.js";
 import { basketRows } from "../../ukcalc/export.js";
 import { csvText } from "../../ui/csv.js";
 import { h, table } from "../../ui/dom.js";
+import { shortName } from "../../ui/goodname.js";
 import { icon } from "../../ui/icons.js";
 import { saveCsv } from "../../ui/save.js";
 import { spaced } from "../calc/picker.js";
@@ -23,7 +24,7 @@ export function basketPanel({ book, items, canAdd, onAdd, onLoad, onDrop }) {
   const rows = found.lines.map(({ input, now }, index) => {
     const name = `${spaced(input.good.code)} ${quarterName(book, input)}`;
     return h("tr", {}, [
-      h("td", {}, h("div", { class: "calc-basket-good" }, [h("span", { class: "cn-code", text: spaced(input.good.code) }), h("span", { class: "calc-good-text", lang: "en", text: input.good.text })])),
+      h("td", {}, h("div", { class: "calc-basket-good" }, [h("span", { class: "cn-code", text: spaced(input.good.code) }), shortName(input.good, "span", "calc-good-text")])),
       h("td", { text: now ? method(now) : "추정 불가" }),
       h("td", { text: quarterName(book, input) }),
       h("td", { class: "num", text: now ? weight(now.tonnes) : "" }),

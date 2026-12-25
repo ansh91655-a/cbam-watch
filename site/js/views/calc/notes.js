@@ -31,5 +31,5 @@ export function notes(book, factorBook) {
   const factor = { key: "factor", text: "CBAM 계수는 현행 지침과 개정안 중에서 선택할 수 있습니다. 개정안은 심의 중이므로 변경될 수 있습니다.",
     sources: factorBook.paths.map((path) => path.source), links: [{ href: "#rules-ets-review", text: "두 값 비교 그래프 보기" }] };
   return notesPanel("h-calc-notes", { formula: book.formula, items: [...book.notes, factor],
-    foot: `자료 기준일 ${book.asOf}. 품목 ${book.goods.length}개의 CBAM 벤치마크와 기본값은 법령의 표를 따르며, 품목명은 법령의 영문 표기를 그대로 사용합니다.` });
+    foot: `자료 기준일 ${book.asOf}. 품목 ${book.goods.length}개의 CBAM 벤치마크와 기본값은 법령의 표를 따르며, 국문 품목명은 참고 번역입니다. 품목의 정확한 범위는 영문 원문을 기준으로 확인해 주세요.` });
 }

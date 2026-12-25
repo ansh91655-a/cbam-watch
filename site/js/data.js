@@ -63,6 +63,8 @@ export const handbook = () => load("handbook", { chapters: [] }).then((body) => 
 export const laws = () => load("laws/index", { acts: [] }).then((body) => body.acts || []);
 // 목록 화면에 보이는 문서의 구성: 갈래마다의 그림(tools/laws/maps.py)
 export const lawMaps = () => load("laws/maps", { maps: [] }).then((body) => body.maps || []);
+// EU 공식 질의응답의 질문마다의 한 줄 답과 역할, 부문(tools/publish/qa.py). 답의 전문은 law("qa")에 있다
+export const qa = () => load("qa", { size: 0 }).then((body) => ({ size: 0, roles: [], sectors: [], first: [], sections: [], ...body }));
 export const law = (id) => (/^[0-9A-Za-z-]+$/.test(String(id)) ? load(`laws/${id}`, null) : Promise.resolve(null));
 // 문서의 앞선 판과 견줘 달라진 문단(앞선 판을 받아 둔 문서만 있다). 없으면 null
 export const changes = (id) => (/^[0-9A-Za-z-]+$/.test(String(id)) ? load(`laws/changes/${id}`, null) : Promise.resolve(null));

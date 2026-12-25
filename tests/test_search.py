@@ -65,8 +65,9 @@ const report = [{ faq: [{ id: 'when', q: '기본값도 입력하나요?', a: [{ 
   { sheets: [{ id: 'j', sheet: 'J_Precursors', title: '전구물질', lead: { text: '전구물질을 입력하는 시트입니다.' }, prepare: ['공급 사업장의 보고서'], notes: [{ text: '재고는 나눠 적습니다.' }],
       blocks: [{ title: '표 1', text: '첫 표입니다.', rows: [{ cell: 'Z232', ko: '실제값 또는 기본값', text: '값의 종류를 선택', en: ['uses actual or default values?'] }] }] }],
     result: { title: '요약본과 도구', lead: { text: '제출하는 시트입니다.' }, sheets: [{ sheet: 'Summary_4_goods', title: '제품별 결과', text: '제품마다의 값입니다.' }], notes: [] } }];
+const answers = { sections: [{ key: 's4', name: '산정 방법', items: [{ id: '4-25', no: '4.25', q: '기본값이란 무엇인가?', en: 'What are default values?', short: '검증된 실제 데이터가 없을 때 쓰는 값입니다.', later: { text: '마크업의 비율이 정해졌습니다.', href: '#rules-x', name: 'x' } }] }] };
 const book = { news: rows.newsRows(items), rules: rows.ruleRows(rules), terms: rows.termRows(terms), dates: rows.dateRows(events, duties), codes: rows.codeRows(cn),
-  files: rows.fileRows(documents, acts), laws: rows.lawRows(acts), book: rows.bookRows(handbook), report: rows.reportRows(...report) };
+  files: rows.fileRows(documents, acts), laws: rows.lawRows(acts), book: rows.bookRows(handbook), report: rows.reportRows(...report), qa: rows.qaRows(answers) };
 
 const ask = (query) => { const parsed = parse(query, index); return { parsed, found: gather(parsed, book, { today: '2026-11-12' }) }; };
 const names = (hits) => hits.map((hit) => hit.row.p);
@@ -91,6 +92,7 @@ console.log(JSON.stringify({
     rule: book.rules[0].y, termNames: book.terms[2].names, dateForms: book.dates.map((row) => row.form), codeForms: book.codes.map((row) => [row.form, row.ref.shown]),
     fileActs: book.files.map((row) => [row.p, row.act, row.names.includes('가이던스 5d: 철강')]), lawNames: book.laws[0].names,
     report: book.report.map((row) => [row.p, row.names, row.ref.at, row.ref.from]), reportText: book.report[0].y, reportNone: rows.reportRows(null, null),
+    qa: book.qa.map((row) => [row.p, row.names, row.ref.section, row.ref.no]), qaText: book.qa[0].y, qaNone: rows.qaRows(null),
     book: book.book.map((row) => [row.p, row.names, row.ref.chapterNo, row.ref.chapterTitle]), bookText: book.book[0].y, bookFormula: book.book[2].y,
   },
   find: {
@@ -102,6 +104,7 @@ console.log(JSON.stringify({
     englishFiles: names(keep(english.found, 1).files), englishTerms: names(keep(english.found, 1).terms),
     empty: tally(ask('무엇인가요').found).total,
     plain: names(rank(book.news, parse('인증서 가격', index))),
+    oneQa: names(keep(one.found, 1).qa), englishQa: names(keep(ask('default values').found, 1).qa),
     oneReport: names(keep(one.found, 1).report), englishReport: names(keep(english.found, 1).report),
     oneBook: names(keep(one.found, 1).book), markup: names(keep(ask('마크업').found, 1).book), cscf: names(keep(ask('CSCF').found, 1).book), revise: names(keep(ask('2027년 개정').found, 2).book),
   },
@@ -157,6 +160,9 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(rows["report"], [["sheet-j", ["전구물질", "J_Precursors"], ["j", ""], "J 시트"], ["result", ["요약본과 도구"], ["result", ""], "요약본"],
                                           ["faq-when", ["기본값도 입력하나요?"], ["faq", "when"], "자주 묻는 질문"]])
         self.assertIn("실제값 또는 기본값: 값의 종류를 선택\nuses actual or default values?", rows["reportText"])   # 칸의 국문과 영문 이름으로 찾는다
+        self.assertEqual(rows["qa"], [["4-25", ["기본값이란 무엇인가?", "What are default values?"], "산정 방법", "4.25"]])   # 질문의 국문과 영문이 이름이다
+        self.assertEqual(rows["qaText"], "검증된 실제 데이터가 없을 때 쓰는 값입니다.\n마크업의 비율이 정해졌습니다.")
+        self.assertEqual(rows["qaNone"], [])
         self.assertEqual(rows["reportNone"], [])                                # 안내를 읽지 못해도 다른 갈래는 찾는다
         self.assertEqual(rows["book"], [["defaults.markup", ["마크업", "마크업", "mark-up"], 1, "기본값과 마크업"], ["defaults.tables", ["기본값을 찾는 표"], 1, "기본값과 마크업"],
                                         ["certificates.cscf", ["부문 간 보정계수", "부문 간 보정계수", "cross-sectoral correction factor", "CSCF"], 2, "제출할 인증서 수"]])
@@ -177,6 +183,7 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(found["twoTerms"], [])                                  # 한 낱말만 나온 용어는 뺀다
         self.assertEqual(found["threeRules"], ["uk-cbam"])
         self.assertEqual(found["plain"], ["price"])
+        self.assertEqual((found["oneQa"], found["englishQa"]), (["4-25"], ["4-25"]))
         self.assertEqual(found["oneReport"], ["faq-when", "sheet-j"])
         self.assertEqual(found["englishReport"], ["faq-when", "sheet-j"])       # 영문으로 찾아도 국문 표기가 함께 걸린다
         self.assertEqual(found["oneBook"][0], "defaults.tables")                 # 해설서: 제목에 찾는 말이 든 절이 본문에만 든 절보다 앞
@@ -270,7 +277,7 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(menu["keys"], ["calendar", "goods", "handbook", "library", "news", "rules", "toolkit"])  # 첫 화면만 목록이 없다
         self.assertEqual(menu["goods"], [["#cn", True], ["#sector", True], ["#price", True], ["#calc", True], ["#ukcalc", True], ["#countries", True]])  # 화면이 여럿인 묶음은 그 화면들이 목록이고, 화면의 설명이 붙는다
         self.assertEqual(menu["handbook"], ["#handbook", "#terms", "#about"])
-        self.assertEqual(menu["library"], ["#laws", "#docs"])
+        self.assertEqual(menu["library"], ["#laws", "#qa", "#docs"])
         self.assertEqual(menu["bare"], 3)                                        # 메뉴 값이 없으면 주제를 모두 싣는다
         self.assertEqual(menu["tools"], [["#toolkit", "전체 자료", "toolkit"], ["#toolkit-manual", "매뉴얼·해설서", "guide"], ["#report", "배출량 보고서 안내", "form"]])   # 자료가 있는 묶음과 함께 묶인 화면
 

@@ -21,8 +21,8 @@ export const SCREENS = {
     detail: "역할을 선택하면 첫 CBAM 신고까지의 기간과 기한을 한눈에 확인할 수 있습니다. 필요한 일정은 달력 앱에 추가할 수 있는 파일로 내려받을 수 있습니다." },
   prepare: { name: "준비 목록", title: "역할별 준비 목록", icon: "checklist", about: "역할별로 법령이 정한 이행 사항", words: ["준비", "체크리스트", "할 일", "역할", "신고인", "수입자", "사업자", "생산자", "검증기관", "checklist"],
     detail: "신고인·수입자, 제3국 사업자, 검증기관, 영국 수입자가 해야 할 일을 순서대로 정리했습니다. 항목마다 해설서, 근거 조문, 일정으로 연결됩니다." },
-  cn: { name: "품목 코드 조회", icon: "search", about: "CN 코드로 CBAM 대상 여부 확인", words: ["품목", "대상 품목", "cn", "hs"],
-    detail: "CN 코드를 입력하면 CBAM 대상 여부와 법령 근거를 확인할 수 있습니다." },
+  cn: { name: "품목 코드 조회", icon: "search", about: "코드나 품목명으로 CBAM 대상 여부 확인", words: ["품목", "대상 품목", "cn", "hs"],
+    detail: "CN 코드나 품목명을 입력하면 CBAM 대상 여부와 법령 근거를 확인할 수 있습니다." },
   sector: { name: "부문별 정보", icon: "steel", about: "부문별 대상 품목, 안내 문서, 기본값, 소식", words: ["부문", "부문별", "품목별", "업종", "sector"],
     detail: "CBAM 대상 부문별로 대상 품목, EU 집행위원회 가이던스, 기본값, 소식을 한곳에 모았습니다." },
   price: { name: "인증서 가격", title: "CBAM 인증서 가격", icon: "price", about: "EU 집행위원회가 게시한 인증서 가격과 추세", words: ["가격", "price"],
@@ -40,6 +40,8 @@ export const SCREENS = {
   about: { name: "이용 안내", icon: "who", about: "사이트 구성과 이용 시 유의 사항", words: ["사이트 안내", "소개", "about"] },
   laws: { name: "규정 원문", icon: "law", about: "CBAM 법령·가이던스의 원문과 국문 번역", words: ["법령", "규정", "조문", "번역", "가이던스", "guidance", "regulation"],
     detail: "CBAM 법령과 EU 집행위원회 가이던스의 원문과 국문 번역을 문단별로 나란히 제공합니다. 개정 전후를 비교할 수 있고, 가이던스는 원문 PDF와 번역 PDF를 쪽별로 나란히 볼 수 있습니다." },
+  qa: { name: "공식 질의응답", title: "EU 공식 질의응답", icon: "chat", about: "EU 집행위원회 질의응답을 역할과 주제로 찾기", words: ["질의응답", "자주 묻는 질문", "질문", "faq", "q&a", "qa", "문답"],
+    detail: "EU 집행위원회가 공개한 CBAM 질의응답을 역할과 주제로 찾습니다. 질문마다 답변 요약을 표시하며, 답변 전문은 국문 번역과 영문 원문으로 확인할 수 있습니다." },
   docs: { name: "문서 자료실", icon: "file", about: "EU 집행위원회가 게시한 CBAM 문서", words: ["원문 대장", "자료실", "문서", "자료", "pdf", "내려받기", "다운로드", "download"],
     detail: "EU 집행위원회의 가이던스와 서식을 화면에서 바로 보거나 내려받을 수 있습니다." },
   feedback: { name: "의견 보내기", icon: "feedback", about: "오류 신고, 자료 제보, 개선 의견", words: ["의견", "문의", "오류", "제보", "건의", "연락처", "메일", "feedback", "contact"],
@@ -55,7 +57,7 @@ export const GROUPS = [
   { key: "calendar", name: "일정", about: "날짜가 정해진 일정, 첫 신고까지의 일정, 역할별 할 일", views: ["calendar", "roadmap", "prepare"] },
   { key: "goods", name: "품목·비용", about: "대상 품목 확인, EU·영국 비용 추정, 국가별 기본값", views: ["cn", "sector", "price", "calc", "ukcalc", "countries"] },
   { key: "handbook", name: "해설서", about: "제도 해설과 용어", views: ["handbook", "terms", "about"] },
-  { key: "library", name: "원문·자료", about: "법령과 공식 문서의 원문", views: ["laws", "docs"] },
+  { key: "library", name: "원문·자료", about: "법령, 질의응답, 공식 문서의 원문", views: ["laws", "qa", "docs"] },
   { key: "feedback", name: "의견", views: ["feedback"] },
 ];
 

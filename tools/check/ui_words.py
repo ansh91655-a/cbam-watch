@@ -31,6 +31,7 @@ TEXTS = {
     "data/ukcalc.json": ["formula.text", "notes.*.text"],
     "data/countries.json": ["notes.*.text"],
     "data/factor.json": ["about"],
+    "data/qa.json": ["roles.*.name", "roles.*.about", "items.*.short", "items.*.later.text"],
     "sources/item-sheet.json": ["basis.*.about"],
     "sources/guides.json": ["documents.*.name", "documents.*.remark"],
     "data/handbook.json": ["lead", "chapters.*.title", "chapters.*.lead", "chapters.*.sections.*.title"],
@@ -49,7 +50,9 @@ def _blank(match):
 def script_texts(code):
     """코드에서 따옴표 안의 국문 글: [(줄 번호, 글)]"""
     code = ALIASES.sub(_blank, COMMENT.sub(_blank, code))
-    return [(code.count("\n", 0, hit.start()) + 1, hit.group(0)[1:-1]) for hit in STRING.finditer(code) if HANGUL.search(hit.group(0))]
+    found = [(code.count("\n", 0, hit.start()) + 1, hit.group(0)[1:-1]) for hit in STRING.finditer(code) if HANGUL.search(hit.group(0))]
+    left = STRING.sub(_blank, code).split("\n")   # 겹쳐 적은 글틀(`… ${a ? ` …` : ""}`)은 위의 식으로 다 읽지 못하므로, 남은 줄에 국문이 있으면 그것도 본다
+    return sorted(found + [(at, line.strip()) for at, line in enumerate(left, 1) if HANGUL.search(line)])
 
 
 def page_texts(page):

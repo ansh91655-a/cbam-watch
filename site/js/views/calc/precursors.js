@@ -4,6 +4,7 @@ import { period, routesOf } from "../../calc/compute.js";
 import { tonnes } from "../../calc/numbers.js";
 import { precursorLine } from "../../calc/precursor.js";
 import { h } from "../../ui/dom.js";
+import { goodName } from "../../ui/goodname.js";
 import { icon } from "../../ui/icons.js";
 import { field, numberInput, selectInput } from "./fields.js";
 import { finder, spaced } from "./picker.js";
@@ -32,7 +33,7 @@ function precursorRow(ctx, item, index) {
     : routes.length ? field(`${base}-route`, "생산경로", selectInput(`${base}-route`, routes.map((key) => [key, routeName(key)]), item.route || pair.route, (value) => { item.route = value; draw(`#${base}-route`); })) : null;
   return h("li", { class: "calc-pre", "aria-label": `전구물질 ${spaced(good.code)}` }, [
     h("div", { class: "calc-pre-head" }, [
-      h("p", {}, [h("span", { class: "cn-code", text: spaced(good.code) }), h("span", { class: "calc-good-text", lang: "en", text: good.text })]),
+      h("p", {}, [h("span", { class: "cn-code", text: spaced(good.code) }), goodName(good, "span", "calc-good-text")]),
       h("button", { type: "button", class: "btn calc-pre-drop", "aria-label": `전구물질 ${spaced(good.code)} 삭제`, onclick: () => { state.precursors.splice(index, 1); draw("#calc-pre-q"); } },
         [icon("close", 14), h("span", { text: "삭제" })]),
     ]),
@@ -62,7 +63,7 @@ export function precursorEditor(ctx) {
     state.precursors.push(item);
     draw(`#calc-pre-${item.id}-mass`);
   };
-  const [form, status, list] = finder(book.goods, add, { id: "calc-pre-q", label: "전구물질 추가(CN 코드 또는 영문 품목명)", placeholder: "예: 7208 또는 clinker" });
+  const [form, status, list] = finder(book.goods, add, { id: "calc-pre-q", label: "전구물질 추가(CN 코드 또는 품목명)", placeholder: "예: 7208 또는 클링커" });
   const blank = state.scope === "process"
     ? "입력하지 않은 내재배출량은 대한민국 기본값에 마크업을 더한 값으로, 입력하지 않은 고유 내재무상할당량은 기본 벤치마크(B열)에 CBAM 계수와 부문 간 보정계수를 곱한 값으로 계산합니다."
     : "입력하지 않은 고유 내재무상할당량은 기본 벤치마크(B열)에 CBAM 계수와 부문 간 보정계수를 곱한 값으로 계산합니다.";

@@ -15,6 +15,10 @@ class ReadTest(unittest.TestCase):
         code = "// 어림한 값을 적는다\nconst a = h(\"p\", { text: \"추정 비용\" }); // 어림\n/* 어림\n   여러 줄 */\nconst b = `${count(n)}개 항목`;\nconst c = \"plain\";\n"
         self.assertEqual(ui_words.script_texts(code), [(2, "추정 비용"), (5, "${count(n)}개 항목")])
 
+    def test_a_text_inside_another_is_read_too(self):
+        code = "const a = `처음 글.${x ? ` ${day} 갱신본` : \"\"}`;\n"
+        self.assertIn("갱신본", " ".join(text for _, text in ui_words.script_texts(code)))
+
     def test_an_address_in_a_string_is_not_taken_for_a_comment(self):
         self.assertEqual(ui_words.script_texts('const a = ["https://example.eu/a", "원문 보기"];'), [(1, "원문 보기")])
 

@@ -1,7 +1,8 @@
-// 품목 코드 조회의 '부속서 I의 대상 품목': 부문마다 한 줄인 표. CN 코드는 바로 보이고, 영문 품목명은 그 칸 안에서 펼쳐 본다.
+// 품목 코드 조회의 '부속서 I의 대상 품목': 부문마다 한 줄인 표. CN 코드는 바로 보이고, 품목명은 그 칸 안에서 펼쳐 본다.
 import { SECTOR } from "../../cn/names.js";
 import { gasText, scopeOf } from "../../sector/facts.js";
 import { h, safeLink, table } from "../../ui/dom.js";
+import { goodName } from "../../ui/goodname.js";
 import { stackable } from "../../ui/stack.js";
 
 // 정해 둔 차례대로 놓고, 법령에 새 부문이 생기면 그 뒤에 이어 놓는다.
@@ -21,11 +22,11 @@ function shared(entries, say) {
 
 const codeLink = (entry) => h("a", { class: "cn-code", href: `#cn-${entry.codes[0]}`, text: entry.shown });
 
-const named = (entry) => h("li", {}, [codeLink(entry), h("span", { lang: "en", text: entry.text }),
+const named = (entry) => h("li", {}, [codeLink(entry), goodName(entry),
   entry.except && entry.except.length ? h("span", { class: "count", text: `제외 ${entry.except.length}개` }) : null]);
 
 function codes(entries, name) {
-  if (entries.length === 1) return h("p", { class: "annex-codes" }, [codeLink(entries[0]), h("span", { lang: "en", text: entries[0].text })]);
+  if (entries.length === 1) return h("p", { class: "annex-codes" }, [codeLink(entries[0]), goodName(entries[0])]);
   return [
     h("p", { class: "annex-codes" }, entries.map(codeLink)),
     h("details", { class: "annex-names" }, [h("summary", { "aria-label": `${name} 품목명 보기`, text: "품목명 보기" }), h("ul", { class: "cn-list" }, entries.map(named))]),

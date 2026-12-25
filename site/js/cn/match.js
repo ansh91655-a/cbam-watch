@@ -27,7 +27,7 @@ export function hits(query, entries) {
 }
 
 // 판정. state는 "short"(자릿수가 모자람), "in"(대상), "part"(코드의 일부 품목만 대상: 목록에 ex로 적힌 것),
-// "mixed"(하위 코드에 따라 다름), "excluded"(따로 제외한 품목), "out"(목록에 없음) 가운데 하나다.
+// "mixed"(하위 코드를 보아야 앎), "excluded"(따로 제외한 품목), "out"(목록에 없음) 가운데 하나다.
 export function verdict(text, entries) {
   const query = digits(text);
   if (query.length < 4) return { state: "short", query, rows: [] };
@@ -39,6 +39,8 @@ export function verdict(text, entries) {
     return { state, query, rows: live };
   }
   const under = all.filter((hit) => hit.how === "under");
+  const whole = under.filter((hit) => !hit.entry.ex && !hit.partly.length && hit.entry.codes.some((code) => code.startsWith(query) && /^0+$/.test(code.slice(query.length))));
+  if (whole.length) return { state: "in", query, rows: whole };   // 나머지 자리가 모두 0인 코드(7609 00 00)는 그 위의 코드(7609) 전체이다
   if (under.length) return { state: "mixed", query, rows: under };
   if (inside.length) return { state: "excluded", query, rows: inside };
   return { state: "out", query, rows: [] };

@@ -14,7 +14,7 @@ import { allScreens, GROUPS, groupOf, SCREENS, screensOf, UNDER } from './site/j
 import { PAGES } from './site/js/search/pages.js';
 console.log(JSON.stringify({
   groups: GROUPS, screens: SCREENS, under: UNDER, all: allScreens(), pages: PAGES,
-  of: Object.fromEntries(['home', 'item', 'law', 'changes', 'pdf', 'calc', 'sector', 'handbook', 'terms', 'about', 'docs', 'feedback', 'search', 'design'].map((view) => [view, (groupOf(view) || {}).key || null])),
+  of: Object.fromEntries(['home', 'item', 'law', 'changes', 'pdf', 'calc', 'sector', 'handbook', 'terms', 'about', 'qa', 'docs', 'feedback', 'search', 'design'].map((view) => [view, (groupOf(view) || {}).key || null])),
   first: GROUPS.map((group) => screensOf(group)[0].href),
 }));
 """
@@ -46,7 +46,7 @@ class MapTest(unittest.TestCase):
 
     def test_screens_outside_the_menu_fall_under_the_right_group(self):
         self.assertEqual(self.seen["of"], {"home": "home", "item": "news", "law": "library", "changes": "library", "pdf": "library", "calc": "goods", "sector": "goods",
-                                           "handbook": "handbook", "terms": "handbook", "about": "handbook", "docs": "library", "feedback": "feedback", "search": None, "design": None})
+                                           "handbook": "handbook", "terms": "handbook", "about": "handbook", "qa": "library", "docs": "library", "feedback": "feedback", "search": None, "design": None})
 
     def test_the_header_menu_in_the_page_follows_the_table(self):
         nav = self.page.split('<nav class="site-nav"', 1)[1].split("</nav>", 1)[0]

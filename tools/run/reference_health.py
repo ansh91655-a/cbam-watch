@@ -1,11 +1,13 @@
 """법령에서 옮겨 온 참고 자료가 낡지 않았는지 본다. 실행 확인과 보고(tools.run.health)가 불러 쓴다.
 
-참고 자료는 여덟이다: CBAM 계수(data/factor.json), 실무 달력(data/duties.json), 인증서 비용 추정(data/calc.json, data/calc-goods.json), 영국 비용 추정(data/ukcalc.json, data/ukvalues.json), 국가별 기본값(data/countries.json, data/countryvalues.json),
-배출량 보고서 안내(data/report/), 첫 신고 일정(data/roadmap.json), CBAM 해설서(data/handbook.json).
+참고 자료는 아홉이다: CBAM 계수(data/factor.json), 실무 달력(data/duties.json), 인증서 비용 추정(data/calc.json, data/calc-goods.json), 영국 비용 추정(data/ukcalc.json, data/ukvalues.json), 국가별 기본값(data/countries.json, data/countryvalues.json),
+배출량 보고서 안내(data/report/), 첫 신고 일정(data/roadmap.json), CBAM 해설서(data/handbook.json), EU 공식 질의응답의 한 줄 답(data/qa.json).
 - 해설서는 절마다 근거로 적은 영문 대목이 받아 둔 법령과 안내 문서의 글에 그대로 있는지 본다. 원문이 개정되어 대목이 사라지면 그 절을 다시 봐야 한다.
   절이 관련 화면으로 가리킨 규제의 단계나 연혁이 해설서를 맞춰 본 뒤에 달라진 것은 따로 알린다(handbook_rule_lines, tools.publish.handbook_rules).
   규제는 자주 움직이므로 문제로 세지 않고 '다시 볼 절'로 보고에 싣는다. 그 절을 다시 보고 기록을 고치면 사라진다.
   절이 역할별 준비 목록의 역할이나 항목을 가리키면(#prepare-<역할>.<항목>) 그곳이 목록(data/prepare.json)에 있는지도 본다.
+- EU 공식 질의응답의 새 판에서 답이 달라졌거나 새로 생긴 질문이 있으면 알린다. 그 질문은 한 줄 답 없이 질문과 답의 전문만 실린다.
+  답을 다시 읽어 data/qa.json을 고치고 python -m tools.publish.qa <만든 사이트의 data> --stamp <번호…>를 돌리면 사라진다.
 - 의무 일정과 용어집의 근거에 적힌 조나 부속서가 사이트의 규정 원문에 없는 것도 알린다(tools.publish.crossrefs: 근거를 잘못 적었거나 받아 둔 글이 제대로 갈리지 않은 것).
 - 받아 둔 법령 글과 어긋난 것('근거 어긋남')을 알린다. 사이트는 앞의 값으로 계속 돌지만, 글이 바뀐 것인지 자료가 틀린 것인지 사람이 봐야 한다.
 - 꼴이 깨진 것도 알린다(이때는 사이트 만들기가 멈춘다).
@@ -21,7 +23,7 @@ import datetime
 from tools.check import term_check
 from tools.common.jsonio import now_kst, read_json
 from tools.countries import Unreadable, build as country_values
-from tools.publish import calc, countries, crossrefs, duties, factor, handbook, handbook_rules, prepare, report, roadmap, ukcalc
+from tools.publish import calc, countries, crossrefs, duties, factor, handbook, handbook_rules, prepare, qa, report, roadmap, ukcalc
 
 RELATED = "collected/archive/eur-lex-related.json"
 LIMIT = 4  # 한 자료에서 알리는 줄 수(같은 까닭의 줄이 길게 이어지지 않게)
@@ -92,6 +94,15 @@ def roadmap_lines(day=None):
     return _lines("첫 신고 일정", found + (roadmap.stale(body, dated, day.isoformat() if day else None) if not roadmap.blocking(found) else []))
 
 
+def qa_lines(body=None, act=None):
+    """EU 공식 질의응답: 문서가 새로 나와 한 줄 답을 다시 봐야 하는 질문."""
+    body = read_json(qa.SOURCE, None) if body is None else body
+    act = act or qa.stored()
+    if not body or not act:
+        return ["질의응답: 자료나 받아 둔 문서를 읽지 못함"]
+    return _lines("질의응답", qa.drifted(body, act))
+
+
 def new_acts(terms, entries):
     """근거 법령을 제목에서 가리키는 문서 가운데 아직 반영하지 않은 것. [(CELEX 번호, 제목)]."""
     watch = (terms or {}).get("watch") or {}
@@ -117,6 +128,7 @@ def problems(entries=None, day=None):
     found += roadmap_lines(day)
     found += _lines("조문 잇기", crossrefs.source_problems())
     found += handbook_lines()
+    found += qa_lines()
     for celex, title in new_acts(terms, entries):
         found.append(f"인증서 비용 추정: 근거 법령을 고치거나 바로잡는 것으로 보이는 새 문서 {celex}({title[:90]}). 표를 다시 받아 자료를 다시 만들어야 하는지 확인이 필요함")
     return found

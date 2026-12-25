@@ -2,6 +2,7 @@
 // 판정은 js/search/codes.js가 품목 코드 조회와 같은 셈으로 해 둔 것이다. 근거와 제외 품목은 품목 코드 조회에서 본다.
 import { SECTOR, spaced, STATE } from "../../cn/names.js";
 import { h, pill } from "../../ui/dom.js";
+import { shortName } from "../../ui/goodname.js";
 import { icon } from "../../ui/icons.js";
 
 const ROWS = 2;  // 걸린 품목을 보여 주는 줄 수
@@ -13,7 +14,7 @@ export function codeCard(found) {
     h("span", { class: "search-code-top" }, [h("strong", { class: "cn-code", text: spaced(found.code) }), pill(name, tone)]),
     h("span", { class: "hit-text", text: [about, more].filter(Boolean).join(" ") }),
     ...found.rows.slice(0, ROWS).map((hit) => h("span", { class: "hit-text" }, [
-      h("span", { class: "hit-code", text: hit.entry.shown }), h("span", { lang: "en", text: hit.entry.text }), h("span", { text: ` (${SECTOR[hit.entry.sector] || hit.entry.sector})` })])),
+      h("span", { class: "hit-code", text: hit.entry.shown }), shortName(hit.entry), h("span", { text: ` (${SECTOR[hit.entry.sector] || hit.entry.sector})` })])),
     h("span", { class: "search-code-go" }, [h("span", { text: "품목 코드 조회에서 근거 보기" }), icon("next", 14)]),
   ]);
 }

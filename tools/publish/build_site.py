@@ -11,7 +11,8 @@ from tools.check import term_check
 from tools.common.jsonio import read_json, today, write_json
 from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
-from tools.publish import bundle, calc, countries, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, quotes, regulations, report, roadmap, routes, rule_steps, sectors, share, shelf, source_names, spread, thumbs, toolkit, ukcalc
+from tools.cn import korean
+from tools.publish import bundle, calc, countries, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, qa, quotes, regulations, report, roadmap, routes, rule_steps, sectors, share, shelf, source_names, spread, thumbs, toolkit, ukcalc
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
 LIST_KEY = {"items": "items", "events": "events", "digests": "digests", "terms": "terms", "topics": "topics", "prices": "prices"}
@@ -107,6 +108,14 @@ def main(argv):
     if not broken:
         write_json(data_out / "factor.json", factor.public(book))
 
+    # 품목명의 국문 참고 번역. 품목 코드 조회와 비용 추정의 자료에 붙인다. 번역이 없는 품목은 영문만 보이므로 알리기만 한다
+    korean_book, codes = korean.load(), read_json("data/cn.json", None)
+    korean_found = korean.problems(korean_book, codes or {}, (read_json(calc.GOODS, None) or {}).get("goods", []))
+    problems += [f"국문 품목명: {where}: {what}" for where, what in korean.blocking(korean_found)]
+    lacking = [where for where, what in korean_found if what == korean.MISSING]
+    if lacking:
+        print(f"알림: 국문 품목명이 없는 품목 {len(lacking)}개: {', '.join(lacking[:5])}")
+
     # 인증서 비용 추정의 자료(법령의 표에서 만든 품목별 벤치마크와 기본값). 꼴이 깨졌으면 멈추고, 받아 둔 글과 달라진 것은 알리기만 한다
     terms, goods = read_json(calc.SOURCE, None), read_json(calc.GOODS, None)
     calc_found = calc.problems(terms, goods)
@@ -115,7 +124,7 @@ def main(argv):
         if what.startswith(calc.DRIFT):
             print(f"알림: 비용 추정: {where}: {what}")
     if not calc.blocking(calc_found):
-        (data_out / "calc.json").write_text(calc.dump(calc.public(terms, goods)), encoding="utf-8")
+        (data_out / "calc.json").write_text(calc.dump(korean.for_goods(calc.public(terms, goods, (read_json(ukcalc.VALUES, None) or {}).get("exchange") or []), korean_book, 6)), encoding="utf-8")
         counts["calc"] = len(goods["goods"])
         # 기본값의 분포(해설서와 부문별 정보의 그림이 쓴다). 위의 자료에서 부문과 품목 묶음마다 모은다
         spread_body, spread_problems = spread.load()
@@ -130,7 +139,7 @@ def main(argv):
         if what.startswith(ukcalc.DRIFT):
             print(f"알림: 영국 비용 추정: {where}: {what}")
     if not ukcalc.blocking(uk_found):
-        (data_out / "ukcalc.json").write_text(calc.dump(ukcalc.public(terms, values)), encoding="utf-8")
+        (data_out / "ukcalc.json").write_text(calc.dump(korean.for_goods(ukcalc.public(terms, values), korean_book, 5, remarks=False)), encoding="utf-8")
         counts["ukcalc"] = len(values["goods"])
 
     # 국가별 기본값 비교의 자료(법령의 나라별 표에서 만든 값과 설명 글). 위와 같이 본다
@@ -144,11 +153,11 @@ def main(argv):
         (data_out / "countries.json").write_text(calc.dump(countries.public(terms, values, names)), encoding="utf-8")
         counts["countries"] = len(names["countries"])
 
-    codes = read_json("data/cn.json", None)  # 품목 코드 조회의 목록(법령 원문에서 뽑은 것)
+    # 품목 코드 조회의 목록(법령 원문에서 뽑은 것)
     if codes is None or not codes.get("current"):
         problems.append("data/cn.json 을 읽지 못함")
     else:
-        write_json(data_out / "cn.json", codes)
+        write_json(data_out / "cn.json", korean.with_names(codes, korean_book))
         counts["cn"] = len(codes["current"])
 
     # 규정 원문과 국문 번역, 전체 규정 검색에 쓰는 글(받아 둔 법령의 글에서 만든다)
@@ -166,6 +175,12 @@ def main(argv):
     if guide and not handbook.blocking(guide_found):
         write_json(data_out / "handbook.json", handbook.public(guide, handbook.known_laws(read_json(data_out / "laws" / "index.json", None))))
         counts["handbook"] = sum(len(chapter.get("sections", [])) for chapter in guide.get("chapters", []))
+    # EU 공식 질의응답: 질문마다의 한 줄 답과 역할, 부문. 꼴이 깨졌으면 멈추고, 문서가 새로 나와 답이 달라진 것은 그 질문의 한 줄 답만 빼고 알린다
+    counts["qa"], qa_found = qa.write(data_out, {rule.get("id"): rule.get("name") for rule in rules.get("regulations", [])})
+    problems += [f"질의응답: {where}: {what}" for where, what in qa.blocking(qa_found)]
+    for where, what in qa_found:
+        if what.startswith(qa.DRIFT):
+            print(f"알림: 질의응답: {where}: {what}")
     # 입법 절차: EU 기관의 역할과 법이 만들어지는 절차의 단계. 꼴이 깨졌으면 멈추고, 근거로 적은 말이 받아 둔 글과 달라진 것은 알리기만 한다.
     # 규제마다 지금 어느 단계인지는 위에서 규제 자료를 실을 때 함께 셈해 실었다(regulations.public의 progress)
     steps_book = read_json(procedures.SOURCE, None)

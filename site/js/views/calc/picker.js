@@ -1,6 +1,7 @@
-// 품목 고르기. CN 코드나 영문 품목 이름으로 찾아 하나를 고른다. 품목 이름은 법령의 표에 적힌 영문 그대로다.
-import { search } from "../../calc/compute.js";
+// 품목 고르기. CN 코드나 품목명(국문, 영문)으로 찾아 하나를 고른다. 국문 이름은 참고 번역이고 영문은 법령의 표에 적힌 그대로다.
+import { instead, search } from "../../calc/compute.js";
 import { h } from "../../ui/dom.js";
+import { goodName } from "../../ui/goodname.js";
 import { icon } from "../../ui/icons.js";
 
 export const SECTOR = { cement: "시멘트", fertilisers: "비료", steel: "철강", aluminium: "알루미늄", hydrogen: "수소" };
@@ -17,7 +18,7 @@ export function spaced(code) {
 export function goodLine(good) {
   return [
     h("span", { class: "cn-code", text: spaced(good.code) }),
-    h("span", { class: "calc-good-text", lang: "en", text: good.text }),
+    goodName(good, "span", "calc-good-text"),
     h("span", { class: "pill", text: SECTOR[good.sector] || good.sector }),
   ];
 }
@@ -28,7 +29,7 @@ function chosenCard(good, onPick, more) {
     h("span", { class: "chipicon" }, icon(SECTOR_ICON[good.sector] || "file", 20)),
     h("div", { class: "calc-chosen-body" }, [
       h("p", {}, [h("span", { class: "cn-code", text: spaced(good.code) }), h("span", { class: "pill", text: SECTOR[good.sector] || good.sector })]),
-      h("p", { class: "calc-good-text", lang: "en", text: good.text }),
+      goodName(good, "p", "calc-good-text"),
       more ? h("p", { class: "calc-chosen-more" }, h("a", more)) : null,
     ]),
     h("button", { type: "button", class: "btn calc-change", onclick: () => onPick(null), text: "품목 변경" }),
@@ -42,14 +43,25 @@ export function finder(goods, onPick, { id, label, placeholder, typed = "" }) {
   const status = h("p", { class: "count", "aria-live": "polite" });
   const input = h("input", { id, type: "search", autocomplete: "off", placeholder, value: typed || null });
   const show = () => {
-    const hits = search(goods, input.value, LIMIT + 1);
     const asked = input.value.trim();
+    let hits = search(goods, asked, LIMIT + 1);
+    const other = asked && !hits.length ? instead(goods, asked) : "";   // 맞는 품목이 없으면 넣은 말의 끝에 든 업계 용어로 다시 찾는다
+    if (other) hits = search(goods, other, LIMIT + 1);
+    const lead = other ? `'${asked}'에 해당하는 품목이 없어 '${other}' 검색 결과를 표시합니다. ` : "";
     list.replaceChildren(...hits.slice(0, LIMIT).map((good) => h("li", {}, h("button", { type: "button", class: "calc-hit", onclick: () => onPick(good) }, goodLine(good)))));
-    status.textContent = !asked ? "" : !hits.length ? "일치하는 품목이 없습니다. CN 코드를 앞 4자리부터 입력해 주세요." : hits.length > LIMIT ? `상위 ${LIMIT}개를 표시합니다. 더 입력하면 범위가 좁혀집니다.` : `${hits.length}개를 찾았습니다.`;
+    status.textContent = !asked ? "" : !hits.length ? "일치하는 품목이 없습니다. 다른 품목명이나 CN 코드의 앞 4자리를 입력해 주세요." : lead + (hits.length > LIMIT ? `상위 ${LIMIT}개를 표시합니다. 더 입력하면 범위가 좁혀집니다.` : `${hits.length}개를 찾았습니다.`);
+    return hits;
+  };
+  // 하나로 좁혀졌을 때만 Enter로 바로 고른다. 여럿이면 첫 줄로 초점을 옮겨 고르게 한다
+  const enter = (event) => {
+    event.preventDefault();
+    const hits = show();
+    if (hits.length === 1) onPick(hits[0]);
+    else if (hits.length) list.querySelector("button").focus();
   };
   input.addEventListener("input", show);
   if (typed) show();
-  const form = h("form", { class: "calc-search", role: "search", onsubmit: (event) => { event.preventDefault(); const first = search(goods, input.value, 1)[0]; if (first) onPick(first); } }, [
+  const form = h("form", { class: "calc-search", role: "search", onsubmit: enter }, [
     h("label", { class: "field", for: id }, [h("span", { text: label }), input]),
   ]);
   return [form, status, list];
@@ -57,13 +69,13 @@ export function finder(goods, onPick, { id, label, placeholder, typed = "" }) {
 
 // goods: 품목 목록, chosen: 고른 품목(없으면 찾는 칸을 보여 준다), onPick(품목 또는 null), typed: 찾는 칸에 미리 넣어 둘 글
 // options: { id(찾는 칸의 id), label(칸의 이름), examples(예시로 둘 코드들), more(고른 품목에 붙일 링크를 돌려주는 함수) }
-export function picker(goods, chosen, onPick, typed = "", { id = "calc-q", label = "품목(CN 코드 8자리 또는 영문 품목명)", examples = EXAMPLES, more = MORE } = {}) {
+export function picker(goods, chosen, onPick, typed = "", { id = "calc-q", label = "품목(CN 코드 8자리 또는 품목명)", examples = EXAMPLES, more = MORE } = {}) {
   if (chosen) return chosenCard(chosen, onPick, more(chosen));
-  const [form, status, list] = finder(goods, onPick, { id, label, placeholder: "예: 7208 10 00 또는 hot-rolled", typed });
+  const [form, status, list] = finder(goods, onPick, { id, label, placeholder: "예: 7208 10 00 또는 볼트", typed });
   const known = examples.map((code) => goods.find((good) => good.code === code)).filter(Boolean);
   return h("div", { class: "calc-picker" }, [
     form,
-    h("p", { class: "cn-examples" }, [h("span", { text: "예시" }), ...known.map((good) => h("button", { type: "button", class: "pill", text: spaced(good.code), title: good.text, onclick: () => onPick(good) }))]),
+    h("p", { class: "cn-examples" }, [h("span", { text: "예시" }), ...known.map((good) => h("button", { type: "button", class: "pill", text: spaced(good.code), title: good.ko || good.text, onclick: () => onPick(good) }))]),
     status,
     list,
   ]);

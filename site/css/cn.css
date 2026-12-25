@@ -25,6 +25,24 @@
 .cn-entry-name { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 2px 14px; align-items: baseline; }
 .cn-code { font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: var(--ink); white-space: nowrap; }
 .cn-text { color: var(--ink-2); overflow-wrap: anywhere; }
+/* 품목의 이름(js/ui/goodname.js): 국문 이름 아래에 영문 원문을 작게 */
+.good-name { display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; }
+.good-ko { font-weight: 600; color: var(--ink); text-wrap: pretty; }
+.good-name small { font-size: 0.8rem; font-weight: 400; line-height: 1.5; color: var(--ink-3); }
+.good-name .good-remark { color: var(--ink-2); }
+.annex-codes .good-name { flex: 1 1 260px; }
+/* 품목명으로 찾은 코드(js/views/cn/byname.js): 한 줄이 한 코드이고 줄 전체를 누른다 */
+.cn-named { display: grid; gap: 10px; }
+.cn-named-more { justify-self: start; }
+.cn-named-list { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+.cn-named-list li { border-bottom: 1px solid var(--line-2); }
+.cn-named-list a { display: grid; grid-template-columns: 7.4em minmax(0, 1fr) auto; align-items: start; gap: 4px 14px; padding: 11px 6px; color: inherit; text-decoration: none; }
+.cn-named-list a:is(:hover, :focus-visible) { background: var(--surface-2); }
+.cn-named-list a:is(:hover, :focus-visible) .good-ko { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) {
+  .cn-named-list a { grid-template-columns: minmax(0, 1fr) auto; }
+  .cn-named-list .good-name { grid-column: 1 / -1; grid-row: 2; }
+}
 .cn-facts { display: flex; gap: 0 28px; margin: 0; font-size: var(--fs-s); }
 .cn-facts dt { font-size: 0.8rem; color: var(--ink-3); }
 .cn-facts dd { margin: 0; color: var(--ink); font-weight: 600; }
@@ -35,7 +53,7 @@
 .cn-except-other > summary:hover { color: var(--link); }
 .cn-except-other[open] > summary { margin-bottom: 6px; font-weight: 600; color: var(--ink-2); }
 .cn-except ul, .cn-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
-.cn-except li, .cn-list li { display: grid; grid-template-columns: 6.6em minmax(0, 1fr) auto; gap: 10px; padding: 5px 0; color: var(--ink-2); font-size: var(--fs-s); }
+.cn-except li, .cn-list li { display: grid; grid-template-columns: 7.6em minmax(0, 1fr) auto; gap: 10px; padding: 5px 0; color: var(--ink-2); font-size: var(--fs-s); }
 .cn-except li + li, .cn-list li + li { border-top: 1px solid var(--line-2); }
 .cn-list a.cn-code, .sheet-goods a.cn-code, .annex-codes a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ref-line); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .cn-list a.cn-code:hover, .sheet-goods a.cn-code:hover, .annex-codes a:hover { color: var(--link); text-decoration-color: currentColor; }
@@ -75,6 +93,6 @@
   .annex.table-stack td:nth-child(2)::before, .annex.table-stack td:last-child { display: none; }
 }
 @media (max-width: 560px) {
-  .cn-except li, .cn-list li { grid-template-columns: 84px minmax(0, 1fr); }
+  .cn-except li, .cn-list li { grid-template-columns: 7.6em minmax(0, 1fr); }
   .cn-list li .count { grid-column: 2; }
 }

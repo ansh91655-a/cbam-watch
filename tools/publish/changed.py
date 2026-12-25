@@ -6,7 +6,7 @@
 내용이 바뀐 날은 게시 자료(data/)가 스스로 적어 둔 날 가운데 가장 늦은 날이다.
  - 소식: 목록을 고친 때(builtAt)와 소식마다의 게재일(listed), 고친 날(revised)
  - 주간 요약을 쓴 때(writtenAt), 규정 원문의 번역을 고친 날(laws-ko/*.json의 updated)
- - 날을 asOf나 updated로 적는 자료: 규제, 의무 일정, 해설서, 준비 목록, 입법 절차, 가격, 품목 코드 따위(BOOKS)
+ - 날을 asOf나 updated로 적는 자료: 규제, 의무 일정, 해설서, 준비 목록, 입법 절차, 가격, 품목 코드, 질의응답 따위(BOOKS)
 오늘보다 뒤의 날은 잘못 적힌 것으로 보고 쓰지 않는다.
 """
 import pathlib
@@ -15,7 +15,7 @@ from tools.common.jsonio import read_json, today
 
 ITEMS = "items.json"
 BOOKS = ["regulations.json", "duties.json", "handbook.json", "prepare.json", "procedures.json", "roadmap.json", "routes.json", "countries.json",
-         "calc.json", "ukcalc.json", "factor.json", "cn.json", "prices.json", "ukvalues.json"]
+         "calc.json", "ukcalc.json", "factor.json", "cn.json", "prices.json", "ukvalues.json", "qa.json"]
 
 
 def days(folder="data"):

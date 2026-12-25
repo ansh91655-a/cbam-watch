@@ -304,7 +304,7 @@ class ComputeTest(unittest.TestCase):
     def test_goods_are_found_by_code_or_by_words(self):
         got = self.run_js("return [m.search(book.goods, '7208 10').map((one) => one.code), m.search(book.goods, '7208').length, m.search(book.goods, 'UREA aqueous').length,"
                           " m.search(book.goods, '').length, m.search(book.goods, '9999').length, m.routesOf(good('72253010')), m.routesOf(good('28041000'))];")
-        self.assertEqual(got, [["72081000"], 8, 6, 0, 0, ["F", "G", "H", "J"], []])
+        self.assertEqual(got, [["72081000"], 8, 5, 0, 0, ["F", "G", "H", "J"], []])   # 이름에서 요소를 뺀다고 적은 3102 90 00은 나오지 않는다
 
 
 if __name__ == "__main__":
