@@ -2,7 +2,7 @@
 .count { font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .empty { padding: 32px 20px; text-align: center; color: var(--ink-3); background: var(--surface-2); border-radius: var(--radius-l); }
 
-/* 주제마다의 색을 --t에 싣는다. 아이콘 바탕과 테두리에만 쓴다. */
+/* 주제마다의 색을 --t에 싣는다. 쓰는 자리는 tokens.css에 적었다. */
 [data-topic="law"] { --t: var(--t-law); }
 [data-topic="legis"] { --t: var(--t-legis); }
 [data-topic="declare"] { --t: var(--t-declare); }

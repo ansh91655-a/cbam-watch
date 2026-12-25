@@ -4,6 +4,7 @@
 // #news-recent는 최근 30일의 소식만 최신순으로 보여 준다. 첫 화면의 '최근 30일 소식' 칸이 센 것과 같다(news/recent.js).
 import * as data from "../data.js";
 import { IMPORTANCE } from "../news/importance.js";
+import { photosFor } from "../news/photo.js";
 import { PERIODS, RECENT, RECENT_DAYS, within } from "../news/recent.js";
 import { moveTo } from "../router.js";
 import { isAside, isTool, TOOLKIT } from "../toolkit/shelf.js";
@@ -31,6 +32,7 @@ export async function render(main, arg) {
   const all = data.newestFirst(await data.items());
   const news = all.filter((item) => !isAside(item));   // 이 화면이 다루는 소식
   const tools = all.filter(isTool);
+  const photos = photosFor(all);
   const topics = topicList();
   const onRecent = arg === RECENT;
   const picked = topics.some((topic) => topic.code === arg) ? arg : "";
@@ -54,18 +56,18 @@ export async function render(main, arg) {
   }
 
   function grouped(found) {
-    return [...topics.map((topic) => {
+    const groups = topics.map((topic) => {
       const mine = found.filter((item) => topicOf(item) === topic.code);
-      if (!mine.length) return null;
-      return h("section", { class: "news-group", "aria-labelledby": `h-topic-${topic.code}` }, [
-        h("div", { class: "sec-head" }, [
-          h("h2", { id: `h-topic-${topic.code}`, text: topic.name }),
-          topic.about ? h("p", { class: "topic-note", text: topic.about }) : null,
-          mine.length > PER_TOPIC ? h("a", { href: `#news-${topic.code}`, "aria-label": `${topic.name} 소식 ${mine.length}건 모두 보기`, text: `${mine.length}건 모두 보기` }) : h("span", { class: "count", text: `${mine.length}건` }),
-        ]),
-        newsList(preview(mine), { topic: false }),
-      ]);
-    })];
+      return { topic, mine, first: preview(mine) };
+    }).filter(({ mine }) => mine.length);
+    return groups.map(({ topic, mine, first }) => h("section", { class: "news-group", "aria-labelledby": `h-topic-${topic.code}` }, [
+      h("div", { class: "sec-head" }, [
+        h("h2", { id: `h-topic-${topic.code}`, text: topic.name }),
+        topic.about ? h("p", { class: "topic-note", text: topic.about }) : null,
+        mine.length > PER_TOPIC ? h("a", { href: `#news-${topic.code}`, "aria-label": `${topic.name} 소식 ${mine.length}건 모두 보기`, text: `${mine.length}건 모두 보기` }) : h("span", { class: "count", text: `${mine.length}건` }),
+      ]),
+      newsList(first, { topic: false, photos }),
+    ]));
   }
 
   // 날짜가 늦은 것부터 늘어놓고, 달마다 한 판으로 묶는다. 한 주제만 볼 때는 줄마다 주제를 되풀이해 적지 않는다.
@@ -77,7 +79,7 @@ export async function render(main, arg) {
     }
     return [...months].map(([key, mine]) => h("section", { class: "news-group", "aria-labelledby": `h-month-${key || "none"}` }, [
       h("h2", { id: `h-month-${key || "none"}`, text: key ? `${key.slice(0, 4)}년 ${Number(key.slice(5, 7))}월` : "날짜 없음" }),
-      newsList(mine, { topic: !picked }),
+      newsList(mine, { topic: !picked, photos }),
     ]));
   }
 
@@ -92,6 +94,7 @@ export async function render(main, arg) {
     const found = news.filter(matches);
     const filtered = Boolean(state.text || state.kind || state.importance || state.when);
     count.textContent = `${found.length}건`;
+    body.classList.toggle("news-whole", Boolean(state.text));   // 찾은 말이 요약의 뒤쪽에 있어도 보이게 한다
     // 조건(검색어, 기간, 종류, 중요도)을 건 동안에는 주제로 나누지 않고 최신순으로 보여 준다. 보는 방법의 단추도 그 모습을 따른다
     // (눌린 단추와 목록이 어긋나지 않게). 조건을 풀면 고른 방법으로 돌아간다.
     byTopic.disabled = filtered;
