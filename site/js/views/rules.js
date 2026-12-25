@@ -123,6 +123,9 @@ function aside(rule, acts, read) {
   ]);
 }
 
+// 머리 띠의 사진: 영국의 규제에 EU 의회의 사진이 놓이지 않게 가른다
+const picture = (group) => (group === "uk" ? "hb-uk" : "rules");
+
 function detail(main, rule, group, items, drawing, acts, read, book) {
   const related = (rule.relatedItems || []).map((id) => items.find((item) => item.id === id)).filter(Boolean);
   const links = (rule.links || []).map((link) => {
@@ -131,7 +134,7 @@ function detail(main, rule, group, items, drawing, acts, read, book) {
     return node ? h("li", {}, node) : null;
   });
   fill(main,
-    band(rule.name, rule.official, groupTabs("rules"), "rules"),
+    band(rule.name, rule.official, groupTabs("rules"), picture(rule.group)),
     h("div", { class: "rule-page" }, [h("div", { class: "stack-l rule-detail", "data-reading": "" }, [  // 긴 글 화면: 머리글에 읽는 자리 표시가 보인다(ui/scrollcue.js)
       h("p", { class: "crumbs" }, [h("a", { href: "#rules", text: "규제" }), h("span", { text: "›" }), h("a", { href: `#rules-${group.code}`, text: group.name })]),
       h("section", { class: "rule-now", "data-tone": rule.tone || "progress", "aria-labelledby": "h-now" }, [
@@ -203,7 +206,7 @@ export async function render(main, arg) {
     ]))),
   ]) : null;
   fill(main,
-    band(picked ? `규제: ${shown[0].name}` : "규제", picked ? shown[0].about : `규제별 현재 단계와 다음 절차를 정리했습니다. ${koreanDate(body.asOf)} 기준입니다.`, groupTabs("rules"), "rules"),
+    band(picked ? `규제: ${shown[0].name}` : "규제", picked ? shown[0].about : `규제별 현재 단계와 다음 절차를 정리했습니다. ${koreanDate(body.asOf)} 기준입니다.`, groupTabs("rules"), picture(picked)),
     h("div", { class: "with-side" }, [
       h("aside", { class: "side" }, side),
       h("div", { class: "stack-l" }, [

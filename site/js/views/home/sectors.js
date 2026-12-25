@@ -3,13 +3,14 @@
 import { art } from "../../ui/art.js";
 import { h } from "../../ui/dom.js";
 import { icon } from "../../ui/icons.js";
+import { photo } from "../../ui/photo.js";
 
 // CBAM 대상 부문과 EU 집행위원회의 부문별 가이던스 번호
 const SECTORS = [["steel", "철강", "5d"], ["aluminium", "알루미늄", "5e"], ["cement", "시멘트", "5a"], ["fertilisers", "비료", "5c"], ["hydrogen", "수소", "5b"], ["electricity", "전력", "5f"]];
 
 function tile([key, name, no]) {
   return h("a", { class: "sector", "data-sector": key, href: `#sector-${key}`, title: `${name} 부문의 대상 품목, 가이던스, 기본값, 소식 보기` }, [
-    h("span", { class: "sector-art", "aria-hidden": "true" }, art(`sector-${key}`, { dark: true })),
+    photo(`sector-${key}`, "card", { className: "sector-photo" }) || h("span", { class: "sector-art", "aria-hidden": "true" }, art(`sector-${key}`, { dark: true })),
     h("span", { class: "sector-body" }, [
       h("span", { class: "tile-name", text: name }),
       h("span", { class: "tile-sub", text: `대상 품목, 가이던스 ${no}, 소식` }),

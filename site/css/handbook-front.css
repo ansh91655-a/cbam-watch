@@ -1,6 +1,6 @@
 /* 해설서의 첫 화면(js/views/handbook/contents.js)과 장의 맨 앞(핵심 정리, points.js) */
 
-/* ── 목차 ── 장마다 카드 하나. 위에 삽화, 아래에 글 */
+/* ── 목차 ── 장마다 카드 하나. 위에 사진, 아래에 글 */
 .hb-chapters { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin: 0; padding: 0; list-style: none; }
 .hb-card { display: grid; grid-template-rows: auto 1fr; height: 100%; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); color: inherit; overflow: hidden; text-decoration: none; transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
 .hb-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--brand-bright) 40%, var(--line-2)); box-shadow: var(--shadow-2); }
@@ -12,14 +12,14 @@
 .hb-card h3 { font-size: 1.1rem; }
 .hb-card p { font-size: var(--fs-s); color: var(--ink-2); }
 .hb-card .count { margin-top: 2px; }
-/* 다른 제도를 다루는 장(영국 CBAM)은 한 줄을 다 쓰고, 삽화를 왼쪽에 둔다 */
+/* 다른 제도를 다루는 장(영국 CBAM)은 한 줄을 다 쓰고, 사진을 왼쪽에 둔다 */
 .hb-chapters > [data-apart] { grid-column: 1 / -1; }
 @media (min-width: 700px) {
   .hb-chapters > [data-apart] .hb-card { grid-template-columns: 280px minmax(0, 1fr); grid-template-rows: auto; }
   .hb-chapters > [data-apart] .hb-card-pic { height: 100%; min-height: 148px; border-bottom: 0; border-right: 1px solid var(--line-2); }
   .hb-chapters > [data-apart] .hb-card-text { align-content: center; padding: 20px 26px; }
 }
-/* 휴대폰: 삽화를 왼쪽에 작게 두어 장의 목록이 길어지지 않게 한다 */
+/* 휴대폰: 사진을 왼쪽에 작게 두어 장의 목록이 길어지지 않게 한다 */
 @media (max-width: 640px) {
   .hb-chapters { gap: 10px; }
   .hb-card { grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto; }
@@ -58,7 +58,7 @@
 .hb-points li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent-strong); }
 .hb-points a { color: var(--ink); text-decoration: none; }
 .hb-points a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
-/* 넓은 화면에서는 머리 띠에 같은 삽화가 크게 있으므로 뺀다. 인쇄할 화면(전체 보기)에서는 그대로 둔다 */
+/* 넓은 화면에서는 머리 띠의 사진이 그 장을 나타내므로 뺀다. 인쇄할 화면(전체 보기)에서는 그대로 둔다 */
 .hb-points-art { position: absolute; right: 16px; top: 10px; width: 84px; height: 60px; }
 @media (min-width: 1024px) { .hb-points:not([data-whole]) .hb-points-art { display: none; } }
 @media (min-width: 900px) { .hb-points ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

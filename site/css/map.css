@@ -1,6 +1,6 @@
-/* 지도 그림: 첫 화면의 큰 머리와 화면 머리 띠가 함께 쓴다. 그림은 tools/art/dotmap.py가 만든다(js/ui/heromap.js).
+/* 지도 그림: 사진이 없는 화면의 머리 띠에 옅게 깐다. 그림은 tools/art/dotmap.py가 만든다(js/ui/heromap.js).
    놓는 자리는 layout.css에 있고, 여기에는 그림 안의 것(점, 뱃길, 빛, 항구)만 둔다. 색은 tokens.css와 themes.css의 --map-* 값이다. */
-.hero-map .map, .band-map .map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.band-map .map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
 /* 점: 줄마다 이어진 선을 점선으로 그린다. 선 끝을 둥글려, 길이 0.01의 토막이 동그란 점이 된다.
    토막과 틈을 더한 값(8.6)은 점 사이의 거리이고 dotmap.py의 STEP과 같아야 한다. */
@@ -55,5 +55,3 @@
   .map-port { opacity: 1; animation: none; }
   .map-light, .map-home-pulse { display: none; }
 }
-/* 첫 화면 큰 머리에서는 지도 뒤의 빛 번짐을 걷는다(2026-12-17). 화면 머리 띠의 지도는 그대로 */
-.hero .map-glow-in, .hero .map-glow-kr-in { stop-opacity: 0; }

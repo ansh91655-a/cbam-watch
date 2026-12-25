@@ -1,4 +1,4 @@
-"""첫 화면의 점 지도를 만든다. 유럽에서 동아시아까지를 점으로 찍고 EU 회원국과 한국을 따로 표시하고,
+"""점 지도(사진이 없는 화면의 머리 띠, 공유 미리보기 그림)를 만든다. 유럽에서 동아시아까지를 점으로 찍고 EU 회원국과 한국을 따로 표시하고,
 부산에서 말라카 해협과 수에즈 운하를 지나 EU의 항구로 가는 뱃길을 그린다.
 
 쓰는 법: python -m tools.art.dotmap <countries-50m.json의 경로> [출력 파일]
@@ -190,7 +190,7 @@ def pictures(countries):
     return base(rows, routes), over(routes), counts
 
 
-MODULE = """// 첫 화면의 점 지도. tools/art/dotmap.py가 만든 파일이므로 손으로 고치지 않는다.
+MODULE = """// 점 지도(사진이 없는 화면의 머리 띠, 공유 미리보기 그림). tools/art/dotmap.py가 만든 파일이므로 손으로 고치지 않는다.
 // 나라 경계: Natural Earth(공개 자료), world-atlas(ISC)의 countries-50m.
 const BASE = %s;
 const OVER = %s;

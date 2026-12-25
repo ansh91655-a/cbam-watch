@@ -1,0 +1,358 @@
+{
+ "note": "화면에 쓰는 실제 사진. 게시 페이지(page)에서 작가, 장소, 게시일, 이용 조건을 확인한 것만 넣고 확인한 날을 checked에 적는다. place는 게시 페이지에 적힌 장소이고(적혀 있지 않으면 비워 둔다), shows는 사진을 직접 보고 보이는 것만 적는다: 게시 페이지 주소의 영문 설명은 틀린 것이 있다(scrap의 주소에는 쇳물 레이들이라고 적혀 있으나 사진은 철스크랩 장입통이다). published는 게시일이다: AI로 만든 그림이 사진 사이트에 흔해지기 전인 2022년 6월까지의 것만 쓴다. cuts는 쓰임새마다 자르는 자리로 [가로, 세로(0~1, 자른 면의 가운데), 확대]이다. 고친 뒤에는 python3 -m tools.photos.make를 돌린다. 이 목록은 사이트에 싣지 않는다.",
+ "photos": [
+  {
+   "id": "busan",
+   "place": "부산",
+   "shows": "항구에 드나드는 컨테이너선",
+   "author": "Cheolmin Kim",
+   "published": "2020-10-01",
+   "page": "https://unsplash.com/photos/white-and-red-ship-on-sea-under-blue-sky-during-daytime-hzM6X2SykpA",
+   "file": "https://images.unsplash.com/photo-1601561831532-6870badf3e29",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "hero": [0.5, 0.775],
+    "tall": [0.5, 0.79, 1.0]
+   }
+  },
+  {
+   "id": "ijmuiden",
+   "place": "네덜란드 에이마위던",
+   "shows": "제철소와 부두의 화물선",
+   "author": "Ilse Orsel",
+   "published": "2020-09-16",
+   "page": "https://unsplash.com/photos/red-and-white-ship-on-sea-under-white-clouds-during-daytime-zxdC7S7yEGI",
+   "file": "https://images.unsplash.com/photo-1600248128303-81d1968f9ecb",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.55],
+    "card": [0.42, 0.55]
+   }
+  },
+  {
+   "id": "dunes",
+   "place": "네덜란드 베이크안제이",
+   "shows": "모래언덕 너머의 고로",
+   "author": "Anton Eprev",
+   "published": "2019-09-11",
+   "page": "https://unsplash.com/photos/grass-field-SQEo2zSXB04",
+   "file": "https://images.unsplash.com/photo-1568229604627-a52511e7bd04",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.42]
+   }
+  },
+  {
+   "id": "hamburg",
+   "place": "독일 함부르크",
+   "shows": "항구의 크레인",
+   "author": "Thomas Grams",
+   "published": "2019-04-28",
+   "page": "https://unsplash.com/photos/boats-on-ocean-glQ8KHegBYI",
+   "file": "https://images.unsplash.com/photo-1556444489-1fcb262616bd",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.72]
+   }
+  },
+  {
+   "id": "barcelona",
+   "place": "스페인 바르셀로나",
+   "shows": "컨테이너 부두",
+   "author": "Olga Subach",
+   "published": "2019-07-12",
+   "page": "https://unsplash.com/photos/aerial-view-photo-of-freight-containers-Zuxxq0iHkN4",
+   "file": "https://images.unsplash.com/photo-1562892302-97faedd66f1c",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.45]
+   }
+  },
+  {
+   "id": "chamber",
+   "place": "프랑스 스트라스부르",
+   "shows": "유럽의회 본회의장",
+   "author": "Frederic Köberl",
+   "published": "2018-09-05",
+   "page": "https://unsplash.com/photos/aerial-view-photography-of-room-x_0hW-KaCgI",
+   "file": "https://images.unsplash.com/photo-1536181783029-1097aaf179de",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.81, 1.22]
+   }
+  },
+  {
+   "id": "river",
+   "place": "프랑스 스트라스부르",
+   "shows": "강 건너에서 본 유럽의회",
+   "author": "Jonathan Marchal",
+   "published": "2022-04-24",
+   "page": "https://unsplash.com/photos/a-wooden-dock-leading-to-a-building-TLNahr6uv9M",
+   "file": "https://images.unsplash.com/photo-1650789922827-9fd608d9a1b3",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.45]
+   }
+  },
+  {
+   "id": "parliament",
+   "place": "프랑스 스트라스부르",
+   "shows": "유럽의회 건물",
+   "author": "Hassan Anayi",
+   "published": "2020-10-07",
+   "page": "https://unsplash.com/photos/gray-concrete-building-near-green-grass-field-during-daytime-O9ZNJex_06M",
+   "file": "https://images.unsplash.com/photo-1602077710236-cc8bfae339fb",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.45],
+    "card": [0.5, 0.5]
+   }
+  },
+  {
+   "id": "scrap",
+   "place": "",
+   "shows": "제강 공장에서 철스크랩 장입통을 옮기는 크레인",
+   "author": "Ant Rozetsky",
+   "published": "2016-09-23",
+   "page": "https://unsplash.com/photos/industrial-crane-lifting-molten-metal-ladle-io7dX_1EFCg",
+   "file": "https://images.unsplash.com/photo-1474674556023-efef886fa147",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.55],
+    "card": [0.55, 0.55]
+   }
+  },
+  {
+   "id": "extrusion",
+   "place": "",
+   "shows": "알루미늄 압출재",
+   "author": "Mastars",
+   "published": "2021-06-27",
+   "page": "https://unsplash.com/photos/silver-round-frame-on-white-surface-CjSksgRqFbc",
+   "file": "https://images.unsplash.com/photo-1624775103325-8fe5c3b7d821",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.5],
+    "card": [0.55, 0.5]
+   }
+  },
+  {
+   "id": "cement",
+   "place": "",
+   "shows": "시멘트 공장",
+   "author": "Bruno Miguel",
+   "published": "2021-06-23",
+   "page": "https://unsplash.com/photos/white-and-orange-tower-under-cloudy-sky-during-daytime-w2POsL0NOmo",
+   "file": "https://images.unsplash.com/photo-1624484582400-3b947099da49",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.72],
+    "card": [0.45, 0.75, 1.5]
+   }
+  },
+  {
+   "id": "granules",
+   "place": "",
+   "shows": "손에 올린 비료 알갱이",
+   "author": "Soo Ann Woon",
+   "published": "2018-09-17",
+   "page": "https://unsplash.com/photos/teal-beads-TR3sVVi4G3Q",
+   "file": "https://images.unsplash.com/photo-1537155023352-cda15844e56d",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.55],
+    "card": [0.5, 0.55]
+   }
+  },
+  {
+   "id": "refinery",
+   "place": "",
+   "shows": "굴뚝과 배관이 늘어선 공장",
+   "author": "Patrick Hendry",
+   "published": "2018-01-26",
+   "page": "https://unsplash.com/photos/factories-with-smoke-under-cloudy-sky-6xeDIZgoPaw",
+   "file": "https://images.unsplash.com/photo-1516937941344-00b4e0337589",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.55],
+    "card": [0.5, 0.55]
+   }
+  },
+  {
+   "id": "substation",
+   "place": "",
+   "shows": "변전소",
+   "author": "American Public Power Association",
+   "published": "2017-10-30",
+   "page": "https://unsplash.com/photos/gray-metal-power-station-u719UbWj0us",
+   "file": "https://images.unsplash.com/photo-1509390673020-a5b2450e33f1",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.5],
+    "card": [0.5, 0.5]
+   }
+  },
+  {
+   "id": "review",
+   "place": "",
+   "shows": "지도를 짚어 보는 사람들",
+   "author": "ThisisEngineering",
+   "published": "2020-02-07",
+   "page": "https://unsplash.com/photos/people-in-uniforms-pointing-at-map-xYCBw1uIP_M",
+   "file": "https://images.unsplash.com/photo-1581094488379-6a10d04c0f04",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.45],
+    "card": [0.5, 0.5]
+   }
+  },
+  {
+   "id": "notes",
+   "place": "미국 덴버",
+   "shows": "행사에서 메모하는 참석자",
+   "author": "The Climate Reality Project",
+   "published": "2017-08-22",
+   "page": "https://unsplash.com/photos/selective-focus-photography-of-people-sitting-on-chairs-while-writing-on-notebooks-Hb6uWq0i4MI",
+   "file": "https://images.unsplash.com/photo-1503428593586-e225b39bddfe",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.45]
+   }
+  },
+  {
+   "id": "planner",
+   "place": "",
+   "shows": "월간 일정표",
+   "author": "Eric Rothermel",
+   "published": "2015-06-28",
+   "page": "https://unsplash.com/photos/open-monthly-planner-on-wooden-desk-FoKO4DpXamQ",
+   "file": "https://images.unsplash.com/photo-1435527173128-983b87201f4d",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.55, 0.45],
+    "card": [0.6, 0.45]
+   }
+  },
+  {
+   "id": "calculator",
+   "place": "",
+   "shows": "계산기와 표가 적힌 서류",
+   "author": "FIN",
+   "published": "2022-01-13",
+   "page": "https://unsplash.com/photos/a-calculator-sitting-on-top-of-a-pile-of-papers-741iShluYhk",
+   "file": "https://images.unsplash.com/photo-1642043175009-5997b3a078d8",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.8, 0.3, 1.5],
+    "card": [0.8, 0.36, 1.55]
+   }
+  },
+  {
+   "id": "files",
+   "place": "",
+   "shows": "쌓아 둔 서류",
+   "author": "Wesley Tingey",
+   "published": "2020-03-06",
+   "page": "https://unsplash.com/photos/stacks-of-paper-documents-and-file-folders-snNHKZ-mGfE",
+   "file": "https://images.unsplash.com/photo-1583521214690-73421a1829a9",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.6],
+    "card": [0.5, 0.55]
+   }
+  },
+  {
+   "id": "library",
+   "place": "미국 뉴욕",
+   "shows": "도서관 서가의 장서",
+   "author": "Aleix Ventayol",
+   "published": "2019-12-02",
+   "page": "https://unsplash.com/photos/black-book-on-shelf-yPoM-wmzKMM",
+   "file": "https://images.unsplash.com/photo-1575282343536-469af953c6e7",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.4, 0.4],
+    "card": [0.4, 0.45]
+   }
+  },
+  {
+   "id": "westminster",
+   "place": "영국 런던",
+   "shows": "웨스트민스터 다리와 영국 의회",
+   "author": "N R",
+   "published": "2022-06-20",
+   "page": "https://unsplash.com/photos/a-bridge-over-a-river-with-a-clock-tower-in-the-background-pF4qfacfDuA",
+   "file": "https://images.unsplash.com/photo-1655704554443-9957eeaaaba6",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.62],
+    "card": [0.6, 0.62]
+   }
+  },
+  {
+   "id": "euro",
+   "place": "라트비아 리가",
+   "shows": "유로 지폐",
+   "author": "CARTIST",
+   "published": "2020-12-28",
+   "page": "https://unsplash.com/photos/10-euro-on-brown-wooden-table-B5NMSjIJGn4",
+   "file": "https://images.unsplash.com/photo-1609151968755-508d1e545076",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.5],
+    "card": [0.5, 0.5]
+   }
+  },
+  {
+   "id": "yard",
+   "place": "싱가포르",
+   "shows": "하늘에서 본 컨테이너 야드",
+   "author": "CHUTTERSNAP",
+   "published": "2017-05-10",
+   "page": "https://unsplash.com/photos/aerial-view-of-shipping-container-yard-9cCeS9Sg6nU",
+   "file": "https://images.unsplash.com/photo-1494412519320-aa613dfb7738",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.5],
+    "card": [0.5, 0.5]
+   }
+  },
+  {
+   "id": "papers",
+   "place": "프랑스 아를",
+   "shows": "묶어 둔 옛 신문",
+   "author": "Mr Cup / Fabien Barral",
+   "published": "2018-04-17",
+   "page": "https://unsplash.com/photos/bundle-of-newspaper-on-table-Mwuod2cm8g4",
+   "file": "https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9",
+   "licence": "Unsplash License",
+   "checked": "2026-12-25",
+   "cuts": {
+    "band": [0.5, 0.72]
+   }
+  }
+ ]
+}
