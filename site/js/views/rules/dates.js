@@ -13,7 +13,7 @@ function changed({ after, corrigenda }) {
   if (!after) return h("span", { class: "ph-none", text: "-" });   // 개정 기록을 받지 않는 법령(영국의 법률 등)
   if (!after.length && !corrigenda.length) return h("span", { class: "ph-none", text: "없음" });
   return [
-    ...after.map((one) => h("span", { class: "rd-after" }, [one.published ? time(one.published) : null, h("span", { text: `${one.verb} ${keepWhole(`(EU) ${one.by}`)}${one.only ? `(${one.only}본)` : ""}` })])),
+    ...after.map((one) => h("span", { class: "rd-after" }, [one.published ? time(one.published) : null, h("span", { text: `${one.verb} ${keepWhole(`(EU) ${one.by}`)}${one.only ? ` (${one.only}본)` : ""}` })])),
     corrigenda.length ? h("span", { class: "rd-after" }, [time(corrigenda[corrigenda.length - 1]), h("span", { text: corrigenda.length > 1 ? `정오표(모두 ${corrigenda.length}건)` : "정오표" })]) : null,
   ];
 }
