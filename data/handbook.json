@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-25",
+ "asOf": "2026-12-26",
  "lead": "CBAM 업무를 처음 맡은 담당자를 위해 제도의 구조와 절차를 순서대로 설명한 해설서입니다. 절마다 근거가 된 CBAM 규정과 이행규정의 조문으로 연결됩니다. 마지막 장에서는 영국 CBAM을 영국 법령에 따라 설명합니다.",
  "sources": {
   "ets-directive": {
@@ -531,7 +531,7 @@
        },
        {
         "title": "환매와 말소",
-        "text": "남은 인증서는 환매를 요청할 수 있고, 구매한 해의 두 해 뒤 11월 1일에도 남은 것은 말소",
+        "text": "남은 인증서는 환매를 요청할 수 있고, 구매한 해의 두 해 뒤 11월 1일에도 남은 것은 말소. 2026년분으로 구매한 것은 2027년 11월 1일에 말소",
         "tag": "환매 요청은 10월 31일까지"
        }
       ]
@@ -541,7 +541,7 @@
       "제품의 내재배출량을 정합니다. 실제배출량으로 정하면 인정받은 검증기관의 검증을 받아야 하고, 그렇지 않으면 기본값을 씁니다.",
       "신고인은 수입한 다음 해 9월 30일까지 CBAM 신고서를 냅니다. 신고서에는 수입량, 총 내재배출량, 제출할 인증서 수가 들어갑니다.",
       "신고인은 공통 중앙 플랫폼에서 인증서를 구매하고, 같은 기한까지 신고서에 적은 수만큼 제출합니다. 그 수는 총 내재배출량에 무상할당 조정과 제3국 탄소가격 차감을 반영한 것입니다.",
-      "제출하고 남은 인증서는 제출한 해의 10월 31일까지 환매를 요청할 수 있습니다. 구매한 해의 두 해 뒤 11월 1일에도 계정에 남아 있는 인증서는 보상 없이 말소됩니다."
+      "제출하고 남은 인증서는 제출한 해의 10월 31일까지 환매를 요청할 수 있습니다. 구매한 해의 두 해 뒤 11월 1일에도 계정에 남아 있는 인증서는 보상 없이 말소됩니다. 다만 2026년분으로 구매한 인증서는 2027년에만 환매할 수 있고, 남은 것은 2027년 11월 1일에 말소됩니다."
      ],
      "basis": [
       {
@@ -592,7 +592,8 @@
        "part": "art-23",
        "contains": [
         "1. Where an authorised CBAM declarant so requests, the Member State where that authorised CBAM declarant is established shall repurchase the excess CBAM certificates remaining on the account of the declarant in the CBAM registry after the certificates have been surrendered in accordance with Article 22.",
-        "The authorised CBAM declarant shall submit the repurchase request by 31 October of each year during which CBAM certificates were surrendered."
+        "The authorised CBAM declarant shall submit the repurchase request by 31 October of each year during which CBAM certificates were surrendered.",
+        "CBAM certificates purchased in 2027 in respect of the embedded emissions for the year 2026 may only be repurchased in 2027."
        ]
       },
       {
@@ -600,7 +601,8 @@
        "part": "art-24",
        "contains": [
         "On 1 November of each year, the Commission shall cancel any CBAM certificates that were purchased during the year before the previous calendar year and that remained in the account of an authorised CBAM declarant in the CBAM registry.",
-        "Those CBAM certificates shall be cancelled without any compensation."
+        "Those CBAM certificates shall be cancelled without any compensation.",
+        "on 1 November 2027, the Commission shall cancel any CBAM certificates purchased in respect of the embedded emissions for the year 2026"
        ]
       },
       {
@@ -1316,8 +1318,8 @@
      "id": "direct-only",
      "title": "직접배출량만 산정하는 품목",
      "body": [
-      "부속서 II에 적힌 제품은 직접배출량만 산정하고 반영합니다. 철강(제72류의 해당 품목, 7301~7311, 7318, 7326), 알루미늄, 수소, 전력이 여기에 듭니다.",
-      "부속서 II에 없는 제품은 간접배출량도 포함합니다. 시멘트, 비료, 소결광(2601 12 00)가 그렇습니다. 자세한 내용은 내재배출량 장에서 다룹니다."
+      "부속서 II에 적힌 제품은 직접배출량만 산정하고 반영합니다. 철강(제72류의 해당 품목, 7301~7311, 7318, 7326), 알루미늄, 수소, 전력이 여기에 듭니다. 다만 소결광처럼 부속서 II에 없는 전구물질을 써서 만들었으면 그 전구물질의 간접배출량은 포함합니다.",
+      "부속서 II에 없는 제품은 간접배출량도 포함합니다. 시멘트, 비료, 소결광(2601 12 00)이 그렇습니다. 자세한 내용은 내재배출량 장에서 다룹니다."
      ],
      "figure": {
       "kind": "matrix",
@@ -1351,7 +1353,7 @@
        },
        {
         "title": "철강",
-        "text": "제72류의 해당 품목, 7301~7311, 7318, 7326",
+        "text": "제72류의 해당 품목, 7301~7311, 7318, 7326. 소결광을 썼으면 소결광의 간접배출량은 포함",
         "cells": [
          true,
          false
@@ -1398,6 +1400,13 @@
         "2804 10 00 – Hydrogen",
         "2716 00 00 – Electrical energy"
        ]
+      },
+      {
+       "act": "32025R2547",
+       "part": "annex-i",
+       "contains": [
+        "When the production process of complex goods listed in Annex II to Regulation (EU) 2023/956 includes one or more precursors not listed in that Annex, the indirect emissions of those precursors will be included in the calculation of the embedded emissions of the complex goods."
+       ]
       }
      ],
      "see": [
@@ -1411,7 +1420,7 @@
      "id": "other-exclusions",
      "title": "그 밖의 제외와 특별한 취급",
      "body": [
-      "군사 활동에 쓰는 제품과 바다에서 생산한 일부 전력·수소에는 CBAM 규정이 적용되지 않습니다. 적용에서 빠지지는 않지만 신고 방법이 다른 제품도 있습니다. 경우마다의 취급은 아래 표와 같습니다."
+      "군사 활동(위임규정 (EU) 2015/2446 제1조(49))에서 옮기거나 쓰는 제품과 바다에서 생산한 일부 전력·수소에는 CBAM 규정이 적용되지 않습니다. 기업이 EU 군대에 판매하는 상업용 제품은 이 제외에 들지 않습니다. 적용에서 빠지지는 않지만 신고 방법이 다른 제품도 있습니다. 경우마다의 취급은 아래 표와 같습니다."
      ],
      "basis": [
       {
@@ -1430,6 +1439,14 @@
         "only the emissions of the processing operation undertaken outside the customs territory of the Union",
         "for the total embedded emissions corresponding to those goods"
        ]
+      },
+      {
+       "act": "qa",
+       "part": "sec-1-13",
+       "contains": [
+        "does not apply to the movement of commercial goods, e.g. goods sold by a commercial company to EU military forces",
+        "CBAM does not apply to goods to be moved or used in the context of military activities pursuant to Article 1, point (49), of the Union Customs Code Delegated Act (UCC-DA) 2015/2446"
+       ]
       }
      ],
      "table": {
@@ -1439,7 +1456,7 @@
       ],
       "rows": [
        [
-        "군사 활동에서 옮기거나 쓰는 제품",
+        "군사 활동(위임규정 (EU) 2015/2446 제1조(49))에서 옮기거나 쓰는 제품",
         "적용 제외"
        ],
        [
@@ -1476,7 +1493,7 @@
      "section": "de-minimis"
     },
     {
-     "text": "부속서 II의 품목은 직접배출량만 산정하고, 시멘트와 비료, 소결광은 간접배출량도 포함합니다.",
+     "text": "부속서 II의 품목은 직접배출량만 산정하되, 부속서 II에 없는 전구물질의 간접배출량은 포함합니다. 시멘트와 비료, 소결광은 간접배출량도 포함합니다.",
      "section": "direct-only"
     }
    ]
@@ -1708,9 +1725,9 @@
      "title": "승인된 CBAM 신고인과 간접 세관 대리인",
      "body": [
       "CBAM 제품은 승인된 CBAM 신고인(authorised CBAM declarant)만 EU로 수입할 수 있습니다. 회원국에 설립된 수입자는 수입하기 전에 CBAM 등록부를 통해 이 지위를 신청해야 합니다. 소량 면제(제2a조)를 받는 수입자는 단일 중량 임계값을 넘을 것으로 예상할 때 신청합니다. 신청인이 설립된 회원국의 관할당국이 지위를 주며, 이 지위는 모든 회원국에서 인정됩니다.",
-      "수입자가 회원국에 설립되어 있지 않으면 간접 세관 대리인(indirect customs representative)이 지위를 받아야 합니다. 간접 세관 대리인이 신고인으로 일하면 그 수입자를 대신해 수입한 제품에 대해 수입자의 의무를 집니다.",
+      "수입자가 회원국에 설립되어 있지 않으면 간접 세관 대리인(indirect customs representative)이 지위를 받아야 합니다. 수입자가 소량 면제를 받는 경우에도 간접 세관 대리인은 수입하기 전에 이 지위를 받아야 합니다. 간접 세관 대리인이 신고인으로 일하면 그 수입자를 대신해 수입한 제품에 대해 수입자의 의무를 집니다.",
       "관할당국은 신청을 받은 날부터 120일 안에 평가합니다. 추가 정보를 요구하면 기한을 30일까지 늘릴 수 있으며, 이때 평가 기간은 신청을 받은 날부터 180일을 넘을 수 없습니다. 2026년 3월 31일까지 신청한 수입자나 간접 세관 대리인은 관할당국이 결정할 때까지 잠정적으로 수입을 이어 갈 수 있습니다.",
-      "신청한 해에 앞선 두 회계연도 내내 설립되어 있지 않았던 신청인에게는 담보(guarantee)를 요구합니다. 신고인은 신고서 제출을 다른 사람에게 맡길 수 있지만, 의무를 지키는 책임은 신고인에게 남습니다.",
+      "신청한 해에 앞선 두 회계연도 가운데 설립되어 있지 않았던 기간이 조금이라도 있는 신청인에게는 담보(guarantee)를 요구합니다. 신고인은 신고서 제출을 다른 사람에게 맡길 수 있지만, 의무를 지키는 책임은 신고인에게 남습니다.",
       "관할당국은 아래 네 가지 기준을 모두 갖춘 신청인에게 지위를 줍니다."
      ],
      "list": [
@@ -1751,7 +1768,9 @@
         "The authorised CBAM declarant shall remain responsible for compliance with the obligations applicable to it under this Regulation.",
         "3. The application for an authorisation shall be submitted via the CBAM registry established in accordance with Article 14.",
         "An authorised CBAM declarant may delegate the submission of CBAM declarations as referred to in Article 6 to a person acting on behalf and in the name of that authorised CBAM declarant. The authorised CBAM declarant shall remain responsible for compliance with the obligations applicable to it under this Regulation.",
-        "1b. Where Article 2a applies, the importer shall submit the application for an authorisation in cases where that importer expects to exceed the single mass-based threshold."
+        "1b. Where Article 2a applies, the importer shall submit the application for an authorisation in cases where that importer expects to exceed the single mass-based threshold.",
+        "1a. An indirect customs representative shall obtain the status of authorised CBAM declarant prior to importing goods into the customs territory of the Union.",
+        "irrespective of whether the importer is exempted from the obligations under this Regulation pursuant to Article 2a"
        ]
       },
       {
@@ -1817,7 +1836,7 @@
        },
        {
         "title": "담보 제공",
-        "text": "앞선 두 회계연도 내내 설립되어 있지 않았던 신청인",
+        "text": "앞선 두 회계연도 가운데 설립되어 있지 않았던 기간이 있는 신청인",
         "tag": "해당하는 경우"
        },
        {
@@ -1879,12 +1898,19 @@
         "Where the embedded emissions are calculated based on actual emissions, the operators shall prepare an emissions report",
         "The operator’s emissions report shall be submitted in English."
        ]
+      },
+      {
+       "act": "32025R2547",
+       "part": "annex-ii",
+       "contains": [
+        "Complete and transparent records shall be kept at the installation of all data relevant for determining embedded emissions of the goods produced, including necessary supporting documents, for at least six years after the reporting period."
+       ]
       }
      ],
      "list": [
       "부속서 IV의 방법으로 제품별 내재배출량을 정합니다.",
       "내재배출량이 인정받은 검증기관의 검증을 받도록 합니다.",
-      "검증보고서와 내재배출량을 산정하는 데 쓴 정보의 기록을 검증 후 4년간 보관합니다.",
+      "검증보고서와 내재배출량을 산정하는 데 쓴 정보의 기록을 검증 후 4년간 보관합니다. 이와 별도로 이행규정 (EU) 2025/2547은 내재배출량을 정하는 데 관련된 모든 자료의 기록과 증빙 문서를 보고기간이 끝난 뒤 적어도 6년간 사업장에 보관하도록 정합니다. 이 의무에는 등록이 조건으로 붙어 있지 않습니다.",
       "해당하면 제3국에서 지불한 탄소가격을 제9조에 따라 정하고, 서류와 증거를 올립니다.",
       "탄소가격이 실질적으로 지불되었음을 증명하는 서류의 사본은 독립된 자가 인증한 해가 지난 뒤 네 번째 해가 끝날 때까지 보관합니다."
      ],
@@ -2101,7 +2127,7 @@
         "items": [
          "실제배출량을 쓸 때 사업자 배출량 보고서를 작성",
          "CBAM 등록부에 등록을 요청(선택)",
-         "등록했으면 내재배출량을 산정하고, 검증기관의 검증을 받고, 기록을 보관"
+         "등록했으면 내재배출량을 산정하고, 검증기관의 검증을 받고, 그 기록을 검증 후 4년간 보관. 산정 자료의 기록은 등록과 관계없이 보고기간이 끝난 뒤 적어도 6년간 보관"
         ]
        },
        {
@@ -2143,7 +2169,7 @@
         "제10조(1)"
        ],
        [
-        "내재배출량 산정, 검증기관의 검증 받기, 기록 보관(등록한 경우)",
+        "내재배출량 산정, 검증기관의 검증 받기, 검증 후 4년간 기록 보관(등록한 경우). 산정 자료의 기록은 등록과 관계없이 보고기간이 끝난 뒤 적어도 6년간 보관",
         "제3국의 사업자",
         "제10조(5)"
        ],
@@ -2202,7 +2228,7 @@
    ],
    "points": [
     {
-     "text": "CBAM 제품은 승인된 CBAM 신고인만 수입할 수 있습니다. EU에 설립되지 않은 수입자는 간접 세관 대리인이 지위를 받아야 합니다.",
+     "text": "CBAM 제품은 승인된 CBAM 신고인만 수입할 수 있습니다. EU에 설립되지 않은 수입자는 소량 면제에 해당하더라도 간접 세관 대리인이 지위를 받아야 합니다.",
      "section": "declarant"
     },
     {
@@ -2210,7 +2236,7 @@
      "section": "korea-eu"
     },
     {
-     "text": "제3국 사업자의 등록은 선택입니다. 등록하면 산정과 검증, 기록 보관의 의무를 집니다.",
+     "text": "제3국 사업자의 등록은 선택입니다. 등록하면 내재배출량을 산정해 검증을 받고, 검증보고서와 산정 자료의 기록을 검증 후 4년간 보관할 의무를 집니다.",
      "section": "operators"
     },
     {
@@ -2917,8 +2943,8 @@
      "title": "단순제품, 복합제품, 전구물질",
      "body": [
       "단순제품(simple goods)은 내재배출량이 0인 투입물질과 연료만 써서 만든 제품입니다. 그 밖의 제품은 모두 복합제품(complex goods)입니다.",
-      "전구물질(precursor)은 생산공정에 들어가는 투입물질 가운데 부속서 I의 제품에 해당하는 것입니다. 복합제품의 내재배출량에는 전구물질의 내재배출량이 더해집니다. 다만 부속서 I에 있고 부속서 III 제1호의 나라가 원산지가 아닌 전구물질만 포함합니다.",
-      "전구물질의 내재배출량은 그 전구물질을 만든 사업장의 자료를 적절히 측정할 수 있으면 그 사업장의 값을 씁니다. 복합제품의 공정은 실제배출량으로, 전구물질은 기본값으로 산정해 섞어 쓸 수도 있습니다."
+      "전구물질(precursor)은 생산공정에 들어가는 투입물질 가운데 부속서 I의 제품에 해당하는 것입니다. 복합제품의 내재배출량에는 전구물질의 내재배출량이 더해집니다. 다만 부속서 I에 있고, 부속서 III 제1호에 따라 제외되지 않은 제3국이나 영역이 원산지인 전구물질만 포함합니다. EU나 부속서 III 제1호의 나라와 영역이 원산지인 전구물질의 내재배출량은 0으로 봅니다.",
+      "전구물질의 내재배출량은 그 전구물질을 만든 사업장의 자료를 적절히 측정할 수 있으면 그 사업장의 값을 씁니다. 다만 다른 사업장에서 만든 전구물질의 실제값은 인정받은 검증기관이 발행한 검증보고서에서 나온 것이어야 하고, 그 보고서가 전구물질을 생산한 보고기간을 다루어야 합니다. 그런 보고서가 없으면 기본값을 씁니다. 복합제품의 공정은 실제배출량으로, 전구물질은 기본값으로 산정해 섞어 쓸 수도 있습니다."
      ],
      "terms": [
       {
@@ -2979,6 +3005,22 @@
        "part": "annex-i",
        "contains": [
         "Specific embedded emissions shall be calculated as the emissions of the production process and, for complex goods, the embedded emissions of the precursors"
+       ]
+      },
+      {
+       "act": "32025R2547",
+       "part": "annex-iii",
+       "contains": [
+        "the specific direct or indirect embedded emissions of that precursor shall be counted as zero"
+       ]
+      },
+      {
+       "act": "32025R2547",
+       "part": "annex-ii",
+       "contains": [
+        "the data must be taken from a verification report that has been issued by a verifier having an accreditation",
+        "the verification report must cover the reporting period during which the precursor was produced.",
+        "Where the operator does not have a verification report meeting conditions (a) and (b), the relevant default values"
        ]
       }
      ],
@@ -3627,7 +3669,7 @@
      "title": "간접배출량을 포함하는 품목과 포함하지 않는 품목",
      "body": [
       "부속서 II에 적힌 제품은 직접배출량만 산정하고 반영합니다. 부속서 II에 없는 부속서 I의 제품은 간접배출량도 포함합니다.",
-      "전구물질의 간접배출량은 복합제품이 아니라 그 전구물질이 부속서 II에 있는지에 따라 정합니다. 부속서 II의 복합제품이 부속서 II에 없는 전구물질을 쓰면 그 전구물질의 간접배출량을 포함합니다. 소결광을 써서 만든 철강 제품이 그렇습니다. 반대로 부속서 II에 없는 복합제품이 부속서 II의 전구물질을 쓰면 그 간접배출량은 포함하지 않습니다. 수소를 써서 만든 암모니아가 그렇습니다.",
+      "전구물질의 간접배출량은 복합제품이 아니라 그 전구물질이 부속서 II에 있는지에 따라 정합니다. 부속서 II의 복합제품이 부속서 II에 없는 전구물질을 쓰면 그 전구물질의 간접배출량을 포함합니다. 소결광을 써서 만든 철강 제품이 그렇습니다. 반대로 부속서 II에 없는 복합제품이 부속서 II의 전구물질을 쓰면 그 간접배출량은 포함하지 않습니다. 다른 사업장이나 별도의 생산공정에서 만든 수소를 써서 만든 암모니아가 그렇습니다. 수소 생산이 암모니아 공정 안에 통합되어 있으면 공정 전체의 간접배출량을 포함합니다.",
       "부속서 I과 부속서 II를 대조하면 아래 표와 같습니다."
      ],
      "table": {
@@ -3701,6 +3743,13 @@
        "contains": [
         "Hydrogen, sintered ore, ferro alloys, pig iron/DRI"
        ]
+      },
+      {
+       "act": "guide-5c",
+       "part": "sec-2-2-2",
+       "contains": [
+        "this applies only where hydrogen from external installations or separate production processes"
+       ]
       }
      ]
     },
@@ -3708,7 +3757,7 @@
      "id": "example",
      "title": "산정 예: 사 온 강봉으로 만든 나사와 너트",
      "body": [
-      "철강 부문을 설명한 가이던스 5d의 예시 3은 강봉을 구매해 나사와 너트를 만드는 사업장입니다. 이 사업장에서 나오는 배출량은 가열과 단조에 쓴 천연가스의 배출량뿐입니다. 철강 부문은 직접배출량만 산정하므로 전력은 포함하지 않습니다.",
+      "철강 부문을 설명한 가이던스 5d의 예시 3은 강봉을 구매해 나사와 너트를 만드는 사업장입니다. 이 사업장에서 나오는 배출량은 가열과 단조에 쓴 천연가스의 배출량뿐입니다. 나사와 너트는 부속서 II의 제품이라 직접배출량만 산정하므로, 이 사업장이 쓴 전력의 배출량은 포함하지 않습니다.",
       "탄소강 제품 17,000톤을 만드는 데 강봉 20,000톤이 들어가고 스크랩 3,000톤이 나옵니다. 제품 1톤에 들어간 강봉은 20,000 ÷ 17,000 = 1.176톤입니다. 여기에 강봉의 내재배출량 1.567tCO2/t을 곱한 1.843tCO2가 제품 1톤에 더할 전구물질의 몫입니다.",
       "제품 1톤에 쓴 천연가스 3.5GJ에 배출계수 56.1tCO2/TJ를 곱한 배출량은 0.196tCO2입니다. 이를 더하면 제품의 고유 내재배출량은 2.039tCO2/t입니다. 대부분은 사 온 강봉에서 나온 것입니다. 스크랩의 내재배출량은 0으로 보므로, 들어간 강봉 전체의 내재배출량이 제품의 몫이 됩니다."
      ],
@@ -4372,7 +4421,7 @@
      "title": "기본값의 조정과 개정",
      "body": [
       "기본값은 가장 최신의 믿을 만한 정보에 따라 주기적으로 개정됩니다. 제3국이 낸 정보도 개정의 바탕이 될 수 있습니다.",
-      "기본값은 제3국 안의 특정 지역에 맞추어 조정될 수 있습니다. 그 지역의 객관적인 배출계수에 뚜렷한 특성이 있을 때입니다. 신고인이 믿을 만한 자료로 지역별 조정값이 집행위원회가 정한 기본값보다 낮다는 것을 보이면 그 조정값을 쓸 수 있습니다."
+      "기본값은 제3국 안의 특정 지역에 맞추어 조정될 수 있습니다. 그 지역의 객관적인 배출계수에 뚜렷한 특성이 있을 때입니다. 승인된 CBAM 신고인이 국가 통계 같은 믿을 만한 대체 공식 자료로 지역별 조정값이 집행위원회가 정한 기본값보다 낮다는 것을 수입하는 해의 6월 30일까지 집행위원회에 보이고, 집행위원회가 그 자료를 믿을 만하다고 보면 기본값을 고칩니다. 고친 값은 자료를 낸 해에 수입한 제품에 적용됩니다. 6월 30일이 지난 뒤에 낸 자료에 따라 고친 값은 원칙적으로 자료를 낸 해의 다음 해에 수입한 제품부터 적용됩니다."
      ],
      "caveat": "이행규정 (EU) 2025/2621은 늦어도 2027년에 개정하도록 되어 있습니다. 전문은 기본값과 마크업을 늦어도 2027년 12월까지 개정한다고 적고 있어, 이 장의 수치는 그 뒤에 달라질 수 있습니다.",
      "basis": [
@@ -4397,6 +4446,14 @@
        "part": "recitals",
        "contains": [
         "The default values and mark-ups shall be revised by December 2027 at the latest. The Commission should make all necessary efforts, in close collaboration with the Member States and based on a systematic and holistic review, to ensure that a revision of the default values can already be carried out in 2026."
+       ]
+      },
+      {
+       "act": "32025R2547",
+       "part": "annex-v",
+       "contains": [
+        "where the authorised CBAM declarant demonstrates to the Commission, by 30 June of that year, based on datasets from reliable alternative official sources, including national statistics",
+        "The modified default values shall be applicable to goods imported during the year in which the datasets from alternative official sources were provided."
        ]
       }
      ],
@@ -4454,7 +4511,7 @@
        ],
        [
         "탄소가격 차감분",
-        "제3국에서 지불한 탄소가격(환급과 보상을 뺀 값)을 제품 1톤당 유로로 나타내 CBAM 인증서의 기준가격으로 나눈 값입니다. 이행규정 (EU) 2026/2498은 기준가격을 수입한 해에 공표된 CBAM 인증서 가격의 평균으로 정합니다. 내재배출량을 기본값으로 정했으면 연간 기본 탄소가격을 참조해서만 차감을 청구할 수 있습니다."
+        "제3국에서 지불한 탄소가격(환급과 보상을 뺀 값)을 제품 1톤당 유로로 나타내 CBAM 인증서의 기준가격으로 나눈 값입니다. 이행규정 (EU) 2026/2498은 기준가격을 수입한 해의 CBAM 인증서 가격(2026년이면 네 분기의 가격)의 평균으로 정합니다. 내재배출량을 기본값으로 정했으면 연간 기본 탄소가격을 참조해서만 차감을 청구할 수 있습니다."
        ],
        [
         "수입량",
@@ -5077,7 +5134,7 @@
       "실제 데이터로 계산할 때에는 생산공정마다 공정 관련 CBAM 벤치마크(A열)에 CBAM 계수와 부문 간 보정계수를 곱합니다. 단순제품은 이 값이 그대로 고유 내재무상할당량입니다.",
       "복합제품은 여기에 전구물질의 몫을 더합니다. 제품 1톤을 만드는 데 쓴 전구물질의 양에 그 전구물질의 고유 내재무상할당량을 곱해 더합니다. 전구물질이 다시 복합제품이면 같은 계산을 거슬러 올라가며 반복합니다. 같은 종류의 전구물질을 여러 사업장에서 받아 쓰면 원칙적으로 사업장별 값을 가중평균합니다. 전구물질의 생산자가 값을 주지 않으면 B열에서 그 전구물질에 맞는 기본 CBAM 벤치마크를 선택합니다.",
       "가이던스 4는 사업자의 검증된 배출량 보고서에 고유 내재무상할당량에 필요한 정보가 모두 담긴다고 설명합니다.",
-      "철강 부문을 설명한 가이던스 5d의 예시 3인 나사와 너트에서 탄소강 제품의 값은 1.499tCO2/t입니다. 공정의 벤치마크 0.038에 강봉의 몫 1.461(1.242 × 1.176)을 더한 것입니다. 이 값에 수입 연도의 CBAM 계수와 부문 간 보정계수를 곱합니다. 2027년에 수입하면 1.499 × 95.0% × 100% = 1.424이고, 고유 내재배출량 2.039(강봉 1.843, 천연가스 0.196)에서 이 값을 뺀 0.615가 제품 1톤당 제출할 인증서 수입니다."
+      "철강 부문을 설명한 가이던스 5d의 예시 3인 나사와 너트에서 탄소강 제품의 값은 1.499tCO2/t입니다. 공정의 벤치마크 0.038에 강봉의 몫 1.461(1.242 × 1.176)을 더한 것입니다. 이 값에 보고기간에 해당하는 해의 CBAM 계수와 부문 간 보정계수를 곱합니다. 2027년에 수입하고 보고기간도 2027년이면 1.499 × 95.0% × 100% = 1.424이고, 고유 내재배출량 2.039(강봉 1.843, 천연가스 0.196)에서 이 값을 뺀 0.615가 제품 1톤당 제출할 인증서 수입니다."
      ],
      "basis": [
       {
@@ -5110,7 +5167,8 @@
         "For a complex good, the calculation of the SEFA shall take into account the production process as well as the SEFA of each precursor",
         "is the specific mass of precursor i consumed for the production of one tonne of good g, as determined in accordance with the rules set out in Implementing Regulation (EU) 2025/2547, expressed as t/t;",
         "Where precursors are themselves complex goods, the calculation of SEFAi,y’ shall be repeated recursively using Equations 2, 3 and 4, as appropriate, until no more precursors are relevant.",
-        "is determined by selecting the appropriate BM g value from point 5, Column B, of this Annex, taking into account the following factors:"
+        "is determined by selecting the appropriate BM g value from point 5, Column B, of this Annex, taking into account the following factors:",
+        "is the reporting period identified in accordance with Article 7 of Implementing Regulation (EU) 2025/2547"
        ]
       },
       {
@@ -5174,7 +5232,7 @@
         "text": "탄소가격 차감 전"
        }
       ],
-      "note": "가이던스 5d의 예시 3에 나온 값을 2027년에 수입하는 경우로 계산한 것입니다. 실제 사업장의 값이 아닙니다."
+      "note": "가이던스 5d의 예시 3에 나온 값을 2027년에 수입하고 보고기간도 2027년인 경우로 계산한 것입니다. 실제 사업장의 값이 아닙니다."
      }
     },
     {
@@ -5297,7 +5355,7 @@
      "section": "sum"
     },
     {
-     "text": "제출할 수는 고유 내재배출량에서 무상할당 조정과 탄소가격 차감분을 뺀 뒤 수입량을 곱해 구합니다.",
+     "text": "제출할 수는 고유 내재배출량에서 고유 내재무상할당량과 탄소가격 차감분을 뺀 뒤 수입량을 곱해 구합니다.",
      "section": "sum"
     },
     {
@@ -5762,7 +5820,7 @@
   {
    "id": "carbon-price",
    "title": "제3국에서 지불한 탄소가격",
-   "lead": "제품을 생산한 제3국에서 이미 지불한 탄소가격만큼 제출할 인증서 수를 줄이는 규칙과 필요한 증빙을 이행규정 (EU) 2026/2498에 따라 설명합니다.",
+   "lead": "제3국에서 이미 지불한 탄소가격만큼 제출할 인증서 수를 줄이는 규칙과 필요한 증빙을 이행규정 (EU) 2026/2498에 따라 설명합니다.",
    "sections": [
     {
      "id": "deduction",
@@ -6293,7 +6351,7 @@
       "이 방법은 제3국의 규칙이 탄소가격을 정하고 있고, 그 나라의 연간 기본 탄소가격을 보수적으로라도 정할 수 있을 때만 쓸 수 있습니다. 내재배출량을 기본값으로 정한 경우에는 기본 탄소가격을 참조하는 방법으로만 차감을 청구할 수 있습니다.",
       "집행위원회는 2027년부터 탄소가격 규칙이 있는 제3국의 기본 탄소가격을 정해 CBAM 등록부에 올리고 계산 방법을 공개할 수 있습니다. 믿을 만한 공개 정보와 제3국이 제공한 정보 가운데 가장 좋은 자료를 근거로 합니다.",
       "기본 탄소가격으로 청구할 때 줄어드는 인증서 수는 아래 식으로 구합니다. 내재배출량을 실제배출량으로 신고했으면 직접배출량, 간접배출량, 전구물질의 배출량에 저마다 이 식을 적용해 더합니다.",
-      "이행규정은 사업자가 탄소가격 보고서를 쓸 때에도 기본 탄소가격을 쓸 수 있는 경우를 둘 정했습니다. 다른 사업장에서 만든 전구물질의 탄소가격을 정할 때와, CBAM 규정 부속서 II에 들지 않은 제품의 간접배출량에 대한 탄소가격을 정할 때입니다."
+      "이행규정은 사업자가 탄소가격 보고서를 쓸 때에도 기본 탄소가격을 쓸 수 있는 경우를 정했습니다. 다른 사업장에서 만든 전구물질의 탄소가격을 정할 때, CBAM 규정 부속서 II에 들지 않은 제품의 간접배출량에 대한 탄소가격을 정할 때, 수입 전력의 배출량에 대한 탄소가격을 정할 때입니다."
      ],
      "formula": {
       "text": "줄어드는 인증서 수 = 기본 탄소가격 × 신고한 내재배출량 ÷ 기준가격 × 수입량",
@@ -6354,6 +6412,13 @@
         "For the purposes of determining the carbon price effectively paid for the embedded emissions of a precursor produced outside the installation, the operator may, in accordance with point 6.2 of Annex I, use the applicable default carbon price",
         "For the purposes of determining the carbon price effectively paid for the indirect emissions of a good that is not listed in Annex II to Regulation (EU) 2023/956, the operator may, in accordance with point 3.2 of Annex I to this Regulation, use the applicable default carbon price"
        ]
+      },
+      {
+       "act": "32026R2498",
+       "part": "annex-i",
+       "contains": [
+        "Where the carbon price applies to emissions of imported electricity (as a CBAM good), the carbon price may be established by using the relevant default carbon price made available by the Commission"
+       ]
       }
      ],
      "see": [
@@ -6412,7 +6477,7 @@
      "id": "evidence",
      "title": "증빙과 기록",
      "body": [
-      "신고인은 신고한 내재배출량에 제3국의 탄소가격이 부과되었고 실질적으로 지불되었음을 증명하는 서류를 기록으로 보관해야 합니다. 특히 환급이나 보상에 관한 증거와 그 나라의 관련 법령에 대한 참조를 보관해야 합니다. 탄소가격을 실제로 지불했다는 증거도 보관해야 합니다.",
+      "실질적으로 지불된 탄소가격으로 청구하는 신고인은 신고한 내재배출량에 제3국의 탄소가격이 부과되었고 실질적으로 지불되었음을 증명하는 서류를 기록으로 보관해야 합니다. 특히 환급이나 보상에 관한 증거와 그 나라의 관련 법령에 대한 참조를 보관해야 합니다. 탄소가격을 실제로 지불했다는 증거도 보관해야 합니다.",
       "서류의 정보는 신고인과도, 제3국 당국과도 독립된 자(independent person)가 인증해야 합니다. 그 독립된 자의 이름과 연락처가 서류에 나타나야 합니다. 신고인은 이 기록을 CBAM 신고서를 냈거나 냈어야 할 해가 지난 뒤 네 번째 해가 끝날 때까지 보관합니다.",
       "CBAM 등록부에 등록한 제3국의 사업자는 해당하는 경우 제9조에 따라 탄소가격을 정하고 서류와 증거를 올립니다. 탄소가격이 실질적으로 지불되었음을 증명하는 서류의 사본은 독립된 자가 그 정보를 인증한 해가 지난 뒤 네 번째 해가 끝날 때까지 보관합니다. 사업자는 그 정보를 승인된 CBAM 신고인에게 공개할 수 있습니다.",
       "이행규정 (EU) 2026/2498은 이 증빙의 형식을 정했습니다. 사업자가 탄소가격 보고서를 작성하고, 독립된 자가 그 보고서를 인증해 인증보고서를 냅니다. 전문은 신고인이 실제 지불의 증거를, 사업자가 작성하고 독립된 자가 인증한 탄소가격 보고서의 형태로 보관하는 것이 바람직하다고 설명합니다."
@@ -6422,7 +6487,7 @@
        "ko": "독립된 자",
        "en": "independent person",
        "abbr": "",
-       "text": "제3국에서 지불한 탄소가격의 증빙 서류에 담긴 정보를 확인하는 사람입니다. 승인된 CBAM 신고인과 제3국 당국 모두로부터 독립되어 있어야 합니다."
+       "text": "제3국에서 지불한 탄소가격의 증빙 서류에 담긴 정보를 인증하는 법인입니다. 승인된 CBAM 신고인과 제3국 당국 모두로부터 독립되어 있어야 합니다."
       }
      ],
      "basis": [
@@ -6460,7 +6525,15 @@
        "act": "32026R2498",
        "part": "recitals",
        "contains": [
-        "The declarant should keep the evidence of the actual payment in the form of a carbon price report prepared by the operator and certified by the independent person"
+        "The declarant should keep the evidence of the actual payment in the form of a carbon price report prepared by the operator and certified by the independent person",
+        "Reporting on the basis of default carbon prices made available by the Commission, as an alternative to reporting on the basis of the carbon price effectively paid based on evidence certified by an independent person"
+       ]
+      },
+      {
+       "act": "32026R2498",
+       "part": "art-2",
+       "contains": [
+        "means a legal person that is certifying the carbon price report"
        ]
       }
      ],
@@ -6611,7 +6684,7 @@
      "title": "독립된 자의 자격과 인정",
      "body": [
       "탄소가격 보고서를 인증하는 독립된 자는 법인입니다. 이행규정 부속서 IV가 정한 범위(실질적으로 지불된 탄소가격의 인증)로 인정을 받아야 하고, 이 이행규정과 조화 표준 EN ISO/IEC 17029:2019의 요건을 지켜야 합니다.",
-      "독립된 자는 넷으로부터 독립되어 있어야 합니다. 인증을 받는 사업자, 회원국의 관할당국, 집행위원회, 그리고 그 탄소가격제도를 규제하거나 감독하는 제3국의 당국입니다.",
+      "독립된 자는 이행규정에 따라 인증 대상인 사업자, 회원국의 관할당국, 집행위원회, 그리고 그 탄소가격제도를 규제하거나 감독하는 제3국의 당국으로부터 독립되어 있어야 합니다. CBAM 규정 제9조(2)에 따라 승인된 CBAM 신고인으로부터도 독립되어 있어야 합니다.",
       "2026년과 2027년의 보고기간에는 예외가 있습니다. 내재배출량의 검증기관으로 인정받은 검증기관이 부속서 IV의 범위로 인정을 받지 않고도 독립된 자의 역할을 임시로 맡을 수 있습니다. 이 역할은 부속서 IV의 범위로 인정을 받지 않으면 2028년 9월 30일까지 종료됩니다. 조건과 취소는 다음 절에 적었습니다.",
       "인정은 회원국의 국가인정기구가 합니다. 회원국의 법에 따라 설립되지 않은 신청인은 이 범위의 인정을 하는 어느 회원국의 국가인정기구에든 신청할 수 있습니다. CBAM이나 EU 배출권거래제의 검증기관으로 인정받은 곳은 인정 범위의 확대를 신청할 수 있습니다. 인정서의 유효기간은 발급일부터 5년을 넘지 않습니다.",
       "인정받은 독립된 자는 인정받은 날부터 두 달 안에 CBAM 등록부 등록을 신청하며, 신청은 2026년 12월 1일부터 할 수 있습니다. 인증보고서는 2027년 2월 1일부터 CBAM 등록부에서 발행합니다. 매년 11월 15일까지는 다음 해에 할 인증의 시기와 장소, 대상 사업자와 사업장, 인증팀을 자신을 인정한 국가인정기구에 알립니다."
@@ -6719,6 +6792,13 @@
        "part": "annex-iv",
        "contains": [
         "Certification of the carbon price effectively paid"
+       ]
+      },
+      {
+       "act": "32023R0956",
+       "part": "art-9",
+       "contains": [
+        "shall be certified by a person that is independent from the authorised CBAM declarant and from the authorities of the third country"
        ]
       }
      ],
@@ -6930,7 +7010,7 @@
      "section": "kets"
     },
     {
-     "text": "청구에는 사업자의 탄소가격 보고서와 독립된 자의 인증보고서가 필요합니다.",
+     "text": "실질적으로 지불된 탄소가격으로 청구하려면 사업자의 탄소가격 보고서와 독립된 자의 인증보고서가 필요합니다. 기본 탄소가격을 참조해 청구할 때에는 필요하지 않습니다.",
      "section": "report-certification"
     },
     {
@@ -7643,7 +7723,7 @@
         "name": "과징금을 낸 뒤",
         "cells": [
          "제출하지 않은 인증서를 제출할 의무가 남음",
-         "그 수입분의 신고와 인증서 제출 의무가 면제됨"
+         "단일 중량 임계값을 넘었거나 제17조(7a)의 경우에 해당하는 수입자는 그 수입분의 신고와 인증서 제출 의무가 면제됨"
         ]
        },
        {
@@ -8095,7 +8175,7 @@
           "date": "2027-01-01",
           "edge": "부터",
           "label": "갱신된 CBAM 벤치마크",
-          "text": "이 날부터 수입되는 제품에 적용"
+          "text": "이날부터 수입되는 제품에 적용할 예정(아직 채택되지 않음)"
          },
          {
           "date": "2027-02-01",
@@ -8985,7 +9065,7 @@
       "세액은 부문별 국내 가격(sectoral domestic price)에 그 품목의 내재배출량(이산화탄소 환산톤)을 곱한 금액입니다. 재무부는 부문별 국내 가격을 CBAM 부문과 분기별로 계산해 공표합니다. 품목에는 그 품목이 속한 부문과 납세의무가 발생한 분기의 가격을 씁니다.",
       "계산은 두 단계입니다. 먼저 직전 분기에 열린 영국 배출권거래제(UK ETS) 배출권 경매의 낙찰가격을 모두 평균합니다. 그 분기에 경매로 팔린 배출권이 없었으면, 경매로 배출권이 팔린 가장 최근 분기의 낙찰가격을 모두 평균합니다. 이어서 그 가격을 그 부문의 기준 무상할당 비율에 조정 계수를 적용한 비율만큼 낮춥니다. 조정 계수는 위임규정 (EU) 2019/331 제16조(14)가 그 분기가 속한 해에 대응하는 의무이행연도에 대해 정한 계수와 같습니다. 규정의 각주에 따르면 이 제16조는 영국 법령(SI 2026/278)으로 개정되었고, 제16조(14)는 영국 CBAM 부문에서 가동하는 일부 하위사업장의 사업자가 2027~2030년 의무이행연도마다 받을 무상 배출권을 계산할 때 적용하는 영국 CBAM 감축 계수를 정합니다.",
       "기준 무상할당 비율은 그 부문의 품목을 생산하는 영국 안 하위사업장의 배출량 가운데 무상 배출권으로 충당된 비율의 평균입니다. 2019년 의무이행연도에는 EU 배출권거래제의 무상 배출권을, 2022년과 2023년 의무이행연도에는 영국 배출권거래제의 무상 배출권을 봅니다. 그 부문의 배출량이 없던 연도는 제외하고 계산합니다.",
-      "같은 배출량에 대해 세금, 배출권거래제의 배출권 대가, 다른 나라가 수입 때 부과하는 금액 같은 다른 금전 부담이 있으면 세액을 줄일 수 있습니다. 이미 낸 금액과 앞으로 낼 금액, 배출량과 간접적으로 관련된 금액도 여기에 들어갑니다. 2026년 12월 14일에 제정된 개정 규정(SI 2026/1330)은 경감을 두 가지로 나눕니다. 적격 탄소가격제도에 따라 내는 금액에 대한 생산 기반 탄소가격 경감과, 영국에 들어오기 전에 다른 나라가 그 품목의 수입에 부과한 인정 수입 기반 부과금에 대한 수입 기반 탄소가격 경감입니다. 생산 기반 경감을 받으려면 제품을 제조하거나 가공한 사업장이 적격 탄소가격제도에 참여하고 있어야 하고(자발적 참여를 포함) 검증 요건을 갖추어야 합니다.",
+      "같은 배출량에 대해 세금, 배출권거래제의 배출권 대가, 다른 나라가 수입 때 부과하는 금액 같은 다른 금전 부담이 있으면 세액을 줄일 수 있습니다. 이미 낸 금액과 앞으로 낼 금액, 배출량과 간접적으로 관련된 금액도 여기에 들어갑니다. 2026년 12월 14일에 제정된 개정 규정(SI 2026/1330)은 경감을 두 가지로 나눕니다. 적격 탄소가격제도에 따라 내는 금액에 대한 생산 기반 탄소가격 경감과, 영국에 들어오기 전에 그 품목의 수입에 부과된 인정 수입 기반 부과금에 대한 수입 기반 탄소가격 경감입니다. 생산 기반 경감을 받으려면 제품을 제조하거나 가공한 사업장이 적격 탄소가격제도에 참여하고 있어야 하고(자발적 참여를 포함) 검증 요건을 갖추어야 합니다.",
       "생산 기반 경감을 받으려는 수입자는 검증기관이 작성해 사업장에 준 탄소가격 검증 양식을 얻고, 그 자료로 실효 탄소가격과 경감액을 직접 계산합니다. 경감액은 실효 탄소가격과, 적격 탄소가격제도가 적용되지 않은 배출량을 뺀 내재배출량으로 정합니다. 외화로 계산한 경감액은 국세청 고시의 환율로 파운드로 바꿉니다."
      ],
      "formula": {
@@ -9187,7 +9267,7 @@
        "ko": "수입 기반 탄소가격 경감",
        "en": "import based carbon price relief",
        "abbr": "",
-       "text": "CBAM 대상 품목이 영국에 들어오기 전에, 재무부가 고시로 지정한 다른 나라의 제도에 따라 수입과 관련해 배출량에 대한 금액이 부과되었을 때 주어지는 탄소가격 경감입니다."
+       "text": "CBAM 대상 품목이 영국에 들어오기 전에, 재무부가 고시로 지정한 수입 기반 제도에 따라 수입과 관련해 배출량에 대한 금액이 부과되었을 때 주어지는 탄소가격 경감입니다."
       }
      ],
      "basis": [
@@ -9275,7 +9355,7 @@
        },
        {
         "title": "수입 기반 경감",
-        "text": "다른 나라가 수입에 부과한 금액"
+        "text": "인정 수입 기반 제도에 따라 수입에 부과된 금액"
        }
       ],
       "rows": [
@@ -9688,7 +9768,7 @@
       "등록자는 등록할 때 내는 정보를 증명하는 기록을 남깁니다. 신고서를 내는 사람은 실제 자료를 쓴 품목이면 신고한 배출집약도의 검증보고서나 품목별 검증 요약을 남깁니다. 생산 기반 탄소가격 경감을 청구하는 사람은 탄소가격 검증 양식과 계산의 근거를, 수입 기반 탄소가격 경감을 청구하는 사람은 품목이 인정 수입 기반 부과금의 대상이었다는 사실과 그 총액의 계산을 입증하는 근거를 남깁니다. 원산지의 기록은 신고서를 내는 사람에게만 지우던 의무였으나, 2026년 12월 14일의 개정 규정(SI 2026/1330)이 사업 과정에서 수입하는 모든 사람의 기록 항목으로 옮겼습니다.",
       "기록은 6년간 보관합니다. 기간은 회계기간에 관한 기록이면 그 회계기간이 끝난 다음 날부터, 그 밖의 기록이면 만든 날부터 계산합니다. 행정 규정에 따른 기록과 탄소가격 경감의 근거 기록은 서면으로 남겨야 합니다.",
       "신고서에 적은 무게가 틀렸거나 무게 기록을 남기지 않은 것으로 보이면 국세청 공무원이 그 품목의 무게를 정할 수 있습니다. 이때 추정이나 가정을 하거나 성질이 비슷한 제품과 비교할 수 있습니다.",
-      "부칙 19는 2008년 재정법 부칙 36(정보와 조사 권한)의 '관여한 제3자' 정의에, CBAM 대상 품목의 생산이나 영국으로의 수입, 영국에서의 수출, 그와 이어진 활동에 어떤 자격으로든 관여한 사람을 더합니다. 대상 문서는 그 사람이 관여한 사항에 관한 문서입니다."
+      "부칙 19는 2008년 재정법 부칙 36(정보와 조사 권한)의 '관여한 제3자' 정의에 두 부류의 사람을 더합니다. CBAM 대상 품목의 생산이나 영국으로의 수입, 영국에서의 수출, 그와 이어진 활동에 어떤 자격으로든 관여한 사람과, CBAM 대상 품목의 공급, 보관, 구매, 판매, 운송에 어떤 자격으로든 관여한 사람입니다. 대상 문서는 그 사람이 관여한 사항에 관한 문서입니다."
      ],
      "figure": {
       "kind": "tiles",
@@ -9767,7 +9847,8 @@
        "contains": [
         "definition of involved third parties",
         "A person involved (in any capacity) in the production, or importation to or exportation from the United Kingdom, of CBAM goods",
-        "Documents relating to matters in which the person is or has been involved"
+        "Documents relating to matters in which the person is or has been involved",
+        "A person involved (in any capacity) in the supply, storage purchase, sale or transportation of CBAM goods"
        ]
       },
       {
@@ -9904,7 +9985,7 @@
      "title": "세액의 결정과 불복",
      "body": [
       "국세청 공무원은 신고서를 내지 않거나 틀린 신고서를 낸 경우 등에 세액을 결정(assessment)할 수 있습니다. 결정은 회계기간이 끝난 뒤 4년과, 결정할 만한 사실을 국세청 공무원이 안 날부터 1년 가운데 이른 때까지 할 수 있습니다. 고의로 세금을 줄였거나 등록과 등록 정보의 의무를 어겨 세금이 줄었으면 20년까지입니다. 부칙 17 제48항이 정한 결정(신고서를 낸 회계기간의 납세의무와 세액, 등록과 등록 취소, 환급, 제38항과 제39항의 과징금 등)과 지시에는 심판소에 불복할 수 있습니다. 국세청은 그런 결정을 알릴 때 검토(review)를 제안해야 하고, 통지받은 사람은 결정을 알리는 문서의 날짜부터 30일 안에 그 제안을 받아들일 수 있습니다.",
-      "불복은 결정을 알리는 문서의 날짜부터 30일 안에 심판소에 해야 하며, 검토를 받아들이거나 요구할 수 있는 기간이 더 늦게 끝나면 그때까지 할 수 있습니다. 내야 할 금액에 관한 결정에 불복하려면 국세청이 정한 금액을 먼저 내거나 맡겨야 합니다. 그 요건이 곤란을 일으킨다고 국세청이나 심판소가 인정하고 담보를 내면 그러지 않아도 됩니다."
+      "불복은 결정을 알리는 문서의 날짜부터 30일 안에 심판소에 해야 하며, 검토를 받아들이거나 요구할 수 있는 기간이 더 늦게 끝나면 그때까지 할 수 있습니다. 검토를 받기로 한 경우에는 검토의 결론을 알리는 문서의 날짜가 되기 전에는 불복할 수 없고, 그 날짜부터 30일 안에 불복해야 합니다. 다만 국세청이 45일(따로 합의한 기간이 있으면 그 기간) 안에 결론을 알리지 않으면 원래의 결정을 유지한 것으로 보며, 이때는 그 기간이 끝난 때부터 불복할 수 있습니다. 내야 할 금액에 관한 결정에 불복하려면 국세청이 정한 금액을 먼저 내거나 맡겨야 합니다. 그 요건이 곤란을 일으킨다고 국세청이나 심판소가 인정하고 담보를 내면 그러지 않아도 됩니다."
      ],
      "figure": {
       "kind": "flow",
@@ -9915,12 +9996,12 @@
         "text": "영국 국세청이 결정을 알리면서 검토를 제안"
        },
        {
-        "title": "검토",
+        "title": "검토(선택)",
         "text": "결정을 알리는 문서의 날짜부터 30일 안에 제안을 받아들일 수 있음"
        },
        {
         "title": "심판소에 불복",
-        "text": "그 문서의 날짜부터 30일 안. 검토를 받아들이거나 요구할 수 있는 기간이 더 늦게 끝나면 그때까지"
+        "text": "검토를 받지 않으면 결정을 알리는 문서의 날짜부터 30일 안(검토를 받아들이거나 요구할 수 있는 기간이 더 늦게 끝나면 그때까지). 검토를 받으면 검토의 결론을 알리는 문서의 날짜부터 30일 안"
        }
       ],
       "note": "내야 할 금액에 관한 결정에 불복하려면 원칙적으로 그 금액을 먼저 내거나 맡겨야 합니다."
@@ -9960,7 +10041,10 @@
         "the date of the document notifying P of the decision to which the appeal relates",
         "if later, the end of the period in which the appellant may accept or require a review",
         "may not be entertained by the tribunal unless the amount which HMRC have determined to be due has been paid to or deposited with the Commissioners",
-        "the requirement to pay or deposit the amount would cause the appellant to suffer hardship"
+        "the requirement to pay or deposit the amount would cause the appellant to suffer hardship",
+        "an appeal may not be made until the conclusion date",
+        "is to be made within the period of 30 days beginning with the conclusion date",
+        "means the date of the document notifying the conclusions of the review"
        ]
       }
      ]
@@ -10101,7 +10185,7 @@
         "name": "시작 시기",
         "cells": [
          "2027년 1월 1일 이후 수입분",
-         "2023년 10월 1일부터 전환기간(보고 의무), 2026년 1월 1일부터 신고서와 인증서 제출"
+         "2023년 10월 1일부터 전환기간(보고 의무), 2026년 1월 1일 이후 수입분부터 신고서와 인증서 제출 의무(첫 제출 기한은 2027년 9월 30일)"
         ]
        },
        {

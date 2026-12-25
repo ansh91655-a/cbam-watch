@@ -1,4 +1,4 @@
-// 탄소가격 차감을 넣는 칸. 제품을 만든 나라에서 낸 탄소가격만큼 제출할 인증서 수를 줄인다(셈은 calc/carbon.js).
+// 탄소가격 차감을 넣는 칸. 제3국에서 낸 탄소가격만큼 제출할 인증서 수를 줄인다(셈은 calc/carbon.js).
 // 실제 배출량으로 신고하면 실질적으로 지불된 탄소가격(인증보고서의 값이나 넣은 값으로 계산한 값)이나 기본 탄소가격으로,
 // 기본값으로 신고하면 기본 탄소가격으로만 청구할 수 있다.
 import { referencePrice } from "../../calc/carbon.js";
@@ -29,8 +29,8 @@ export function carbonFields(ctx) {
   const paid = carbon.how === "paid" && actual;
   return group("h-calc-carbon", "탄소가격 차감", [
     h("p", { class: "count", text: actual
-      ? "제품을 생산한 국가에서 지불한 탄소가격이 있으면 그만큼 제출할 인증서 수가 줄어듭니다."
-      : "제품을 생산한 국가에서 지불한 탄소가격이 있으면 그만큼 제출할 인증서 수가 줄어듭니다. 기본값으로 신고할 때는 기본 탄소가격으로만 청구할 수 있습니다." }),
+      ? "제3국에서 지불한 탄소가격이 있으면 그만큼 제출할 인증서 수가 줄어듭니다."
+      : "제3국에서 지불한 탄소가격이 있으면 그만큼 제출할 인증서 수가 줄어듭니다. 기본값으로 신고할 때는 기본 탄소가격으로만 청구할 수 있습니다." }),
     seg("carbon", "탄소가격 차감", options, carbon.how, (how) => { carbon.how = how; draw(`[data-seg="carbon:${how}"]`); }),
     paid ? row("입력 방법", seg("entry", "실질적으로 지불된 탄소가격 입력 방법", ENTRY, carbon.entry, (entry) => { carbon.entry = entry; draw(`[data-seg="entry:${entry}"]`); })) : null,
     paid && carbon.entry === "report" ? h("div", { class: "calc-grid" }, [

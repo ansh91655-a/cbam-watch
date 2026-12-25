@@ -481,7 +481,7 @@
    "q": "전력만 생산하는 사업장도 이 양식을 사용합니까?",
    "a": [
     {
-     "text": "사용합니다. A 시트의 전력 수출 항목을 작성하고, D 시트에서 전력(CN 2716 00 00)을 선택합니다. E 시트에서는 권장 생산공정을 그대로 쓰고, I 시트에 배출량과 생산한 전력량(MWh)을 입력합니다. J 시트와 K 시트는 작성하지 않습니다.",
+     "text": "사용합니다. A 시트의 전력 수출 항목을 작성하고, D 시트에서 전력(CN 2716 00 00)을 선택합니다. E 시트에서는 권장 생산공정을 그대로 쓰고, I 시트에 배출량과 생산한 전력량(MWh)을 입력합니다. H 시트에서는 자동으로 나타난 생산량(S35)과 같은 값을 T35에 입력합니다. J 시트와 K 시트는 작성하지 않습니다.",
      "manual": [
       "In sheet D, operators should select the good “Electrical energy” (CN Code 2716 00 00).",
       "In sheet E, operators should use the default suggested production process by selecting TRUE in cell O45",
@@ -493,6 +493,7 @@
     "a",
     "d",
     "e",
+    "h",
     "i"
    ]
   },

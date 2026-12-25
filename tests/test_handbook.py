@@ -49,7 +49,7 @@ class FormatTest(unittest.TestCase):
         self.assertIn("표는 머리와 같은 칸 수의 줄들이어야 함", blocking(book(section(table={"head": ["가", "나"], "rows": [["하나"]]}))))
         self.assertIn("식은 {text, parts: [[말, 풀이]]} 꼴이어야 함", blocking(book(section(formula={"text": "가 = 나", "parts": [["가"]]}))))
         self.assertIn("용어 풀이에 ko, en, text가 있어야 함", blocking(book(section(terms=[{"ko": "기본값", "text": "풀이입니다."}]))))
-        self.assertIn("근거 조문은 1~10개여야 함", blocking(book(section(basis=[]))))
+        self.assertIn("근거 조문은 1~11개여야 함", blocking(book(section(basis=[]))))
         self.assertIn("근거 대목은 원문의 영문 그대로 20자 이상이어야 함", blocking(book(section(basis=[{"act": "32023R0956", "part": "art-7", "contains": ["Annex IV"]}]))))
         good = section(list=["첫째 항목입니다.", "둘째 항목입니다."], ordered=True, formula={"text": "가 = 나 × 다", "parts": [["나", "곱하는 값입니다."]]},
                        table={"head": ["연도", "값"], "rows": [["2026년", "97.5%"]]}, terms=[{"ko": "기본값", "en": "default value", "text": "2차 데이터로 정한 값입니다."}],

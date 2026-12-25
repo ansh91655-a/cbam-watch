@@ -2208,7 +2208,7 @@
     },
     {
      "title": "전력이 제품인 경우",
-     "text": "전력을 CBAM 제품으로 EU에 수출하는 사업장은 이 시트에 '내보낸 전력'으로 입력하지 않습니다. D 시트에서 전력(CN 2716 00 00)을 선택하고 I 시트의 제품으로 생산량을 입력합니다.",
+     "text": "전력을 CBAM 제품으로 EU에 수출하는 사업장은 이 시트에 '생산공정에서 내보낸 전력'으로 입력하지 않습니다. D 시트에서 전력(CN 2716 00 00)을 선택하고 I 시트의 제품으로 생산량을 입력합니다. 생산량은 표 1의 첫 행(S35)에 자동으로 나타나며, 사용 설명서는 전력만 생산하는 사업장이 T35에 같은 값을 입력하도록 안내합니다.",
      "template": [
       "In this case, electricity is not entered as “exported from a production process” in sheet H, but the electricity is the good resulting from a production process."
      ]
