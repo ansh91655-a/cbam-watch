@@ -7488,6 +7488,20 @@
         ]
        },
        {
+        "label": "소량 면제의 50톤",
+        "text": "EU 집행위원회의 안내문에 따르면 2027년 1월 1일부터 소량 면제의 50톤은 EU, 노르웨이, 아이슬란드로 수입한 양을 합쳐 판단합니다. 전력과 수소는 양이 적어도 CBAM 승인이 필요합니다.",
+        "refs": [
+         "notice"
+        ]
+       },
+       {
+        "label": "CBAM 승인의 상호 인정",
+        "text": "EU에서 받은 CBAM 승인으로 노르웨이나 아이슬란드에 수입할 수 있고, 반대 방향도 같습니다. 두 나라에 설립된 수입자는 EU로 수입할 때 CBAM 목적의 간접 세관 대리인을 두지 않아도 되지만, EU 관세법에 따른 세관 대리는 그대로 필요합니다.",
+        "refs": [
+         "notice"
+        ]
+       },
+       {
         "label": "EU를 거쳐 가는 물량",
         "text": "EU에서 이미 자유유통을 위한 반출이 이루어진 제품을 EFTA 국가로 다시 들여갈 때에는 CBAM이 한 번 더 적용되지 않습니다. 반대 방향도 같습니다.",
         "refs": [
@@ -7560,6 +7574,13 @@
       "url": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2497",
       "basis": "stored",
       "path": "collected/archive/pages/ec-press/mex_26_2497.txt"
+     },
+     {
+      "key": "notice",
+      "text": "EU 집행위원회 안내문(EEA 협정 편입 뒤의 CBAM 적용, 2026년 12월 게시판)",
+      "url": "https://taxation-customs.ec.europa.eu/document/download/8d8c0277-4fcb-4148-a919-7e0ed5a18b68_en?filename=Notice%20CBAM%20implementation%20following%20EEA%20agreement.pdf",
+      "basis": "stored",
+      "path": "originals/text/8d8c0277-4fcb-4148-a919-7e0ed5a18b68/d68bd8373100.txt"
      }
     ]
    },
