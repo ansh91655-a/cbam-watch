@@ -20,8 +20,7 @@ const SUBJECTS = [
   [/전력/, ["substation"]],
   [/인프라|계측/, ["meters"]],
   [/배출량|MRV|배출권거래제|온실가스/, ["chimneys", "refinery"]],
-  [/수출.*국내/, ["busan"]],
-  [/수출|무역/, ["yard"]],
+  [/무역/, ["yard"]],
 ];
 export const APART = 5;   // 같은 그림 사이에 둘 줄의 수
 

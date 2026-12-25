@@ -13,8 +13,7 @@
    "checked": "2026-12-25",
    "cuts": {
     "hero": [0.34, 0.775, 1.45],
-    "tall": [0.43, 0.9, 2.6],
-    "card": [0.5, 0.7, 1.25]
+    "tall": [0.43, 0.9, 2.6]
    }
   },
   {
@@ -162,21 +161,6 @@
    }
   },
   {
-   "id": "review",
-   "place": "",
-   "shows": "지도를 짚어 보는 사람들",
-   "author": "ThisisEngineering",
-   "published": "2020-02-07",
-   "page": "https://unsplash.com/photos/people-in-uniforms-pointing-at-map-xYCBw1uIP_M",
-   "file": "https://images.unsplash.com/photo-1581094488379-6a10d04c0f04",
-   "licence": "Unsplash License",
-   "checked": "2026-12-25",
-   "cuts": {
-    "band": [0.42, 0.62, 1.55],
-    "card": [0.5, 0.5]
-   }
-  },
-  {
    "id": "notes",
    "place": "미국 덴버",
    "shows": "행사에서 메모하는 참석자",
@@ -217,7 +201,8 @@
    "licence": "Unsplash License",
    "checked": "2026-12-25",
    "cuts": {
-    "band": [0.5, 0.6]
+    "band": [0.5, 0.6],
+    "card": [0.5, 0.6]
    }
   },
   {

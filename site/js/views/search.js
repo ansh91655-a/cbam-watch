@@ -2,6 +2,7 @@
 // 주소는 #search-찾는 말이다(결과를 주소로 남겨 뒤로 가기와 공유가 되게 한다). 머리글의 검색 칸(ui/sitesearch.js)이 이 화면으로 보낸다.
 // 찾는 일은 js/search/의 모듈이, 구역과 결과 한 줄을 그리는 일은 views/search/의 모듈이 한다. 여기에서는 무엇을 보여 줄지와 갈래 고르기만 맡는다.
 import * as data from "../data.js";
+import { findGoods, instead } from "../cn/find.js";
 import { makeIndex, marks, parse } from "../laws/engine.js";
 import { visit } from "../router.js";
 import { codeVerdict, codeWords } from "../search/codes.js";
@@ -66,6 +67,7 @@ async function results(out, query) {
   const parsed = code ? { query, groups: [codeWords(code.code)] } : parse(query, index);  // 품목 코드는 자리마다 나누지 않고 낱말 하나로 찾는다
   const context = { needles: marks(parsed), ruleGroups, actNames };
   const pages = findPages(query);
+  const goods = !code && Boolean(findGoods(query, cn).length || instead(query, cn));   // 찾은 것이 없어도 품목 이름이면 품목 코드 조회로 잇는다
   const found = gather(parsed, mine, { today: today() });
   const state = { extra: null, pick: last.query === query ? last.pick : "all", shown: PAGE };
   last.query = query;
@@ -160,6 +162,7 @@ async function results(out, query) {
     }
     if (nothing && !pages.length && !parsed.groups.length) wanted.push({ key: "unread", make: () => empty("‘기본값’, ‘검증기관 인정’과 같이 단어로 입력해 주세요.") });
     if (nothing && !pages.length && parsed.groups.length) wanted.push({ key: "none", make: () => h("p", { class: "find-none", text: "다른 검색어로 다시 시도해 주세요. 검색어를 줄이거나 영문 표기로 입력하면 더 정확하게 검색됩니다." }) });
+    if (nothing && !pages.length && goods) wanted.push({ key: "goods", make: () => h("p", { class: "find-none" }, h("a", { href: `#cn-${encodeURIComponent(query)}`, text: `품목 코드 조회에서 ‘${query}’ 찾기` })) });
     if (nothing && !pages.length) wanted.push({ key: "examples", make: examples });
     settle(body, wanted);
   }

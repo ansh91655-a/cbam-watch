@@ -31,7 +31,7 @@
    { "href": "#report", "text": "시트별 작성 안내" },
    { "item": "20260303-compass-8afa5b", "text": "포털 접근 권한 신청 가이드" }
   ] },
-  { "code": "verify", "name": "검증", "about": "인정받은 검증기관의 배출량 보고서 검증", "photo": "review", "links": [
+  { "code": "verify", "name": "검증", "about": "인정받은 검증기관의 배출량 보고서 검증", "photo": "files", "links": [
    { "item": "20260824-ec-news-b4b73d", "text": "검증·인정 가이던스" },
    { "href": "#handbook-verification", "text": "해설서: 검증" },
    { "href": "#prepare-verifier", "text": "검증기관 준비 목록" }
