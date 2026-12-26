@@ -15,7 +15,7 @@ const meta = (item) => h("p", { class: "story-meta" }, [
   h("span", { text: topicName(topicOf(item)) }),
   item.sourceName ? h("span", { text: item.sourceName }) : null,
 ]);
-const picture = (item, shown) => thumb({ ...item, thumb: null }, shown.get(item.id));
+const picture = (item, shown, large = false) => thumb({ ...item, thumb: null }, shown.get(item.id), large);
 
 function topics(items) {
   const rows = topicList().map((topic) => [topic, items.filter((item) => topicOf(item) === topic.code).length]).filter(([, size]) => size);
@@ -29,7 +29,7 @@ export function stories(rows, items) {
   return section("news", { id: "h-news", title: "주요 소식", href: "#news", more: `소식 ${items.length}건 모두 보기` }, [
     h("div", { class: "stories" }, [
       h("article", { class: "story-main" }, [
-        picture(main, shown), meta(main), h("h3", {}, titleLink(main)),
+        picture(main, shown, true), meta(main), h("h3", {}, titleLink(main)),
         main.summary ? h("p", { class: "story-text" }, unsplit(main.summary)) : null,
       ]),
       h("div", { class: "story-rows" }, newestFirst(others).map((item) => h("article", { class: "story" }, [

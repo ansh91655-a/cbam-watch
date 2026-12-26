@@ -1,6 +1,6 @@
 // 실제 사진(assets/photos/<id>-<쓰임새>.webp). 파일은 tools/photos가 만들고, 어디에 놓을지는 photo/where.js가 정한다.
 // 사진은 꾸밈이므로 화면 낭독기에는 읽히지 않는다(alt=""). 화면에는 사진의 장소나 작가를 적지 않는다. 출처는 sources/photos.json에 있다.
-import { SIZE } from "../photo/size.js";
+import { INSTEAD, SIZE } from "../photo/size.js";
 import { WHERE } from "../photo/where.js";
 import { h } from "./dom.js";
 
@@ -12,10 +12,8 @@ function image(id, shape, eager) {
   return h("img", { alt: "", width, height, decoding: "async", loading: eager ? null : "lazy", fetchpriority: eager ? "high" : null, onerror: (event) => event.target.remove(), src: `assets/photos/${id}-${shape}.webp` });
 }
 
-// 화면 너비를 다 채우는 두 꼴은 휴대폰에 작게 자른 것을 준다. 먼저 받아 두는 쪽(js/early.js)도 같은 너비에서 나눈다
-const PHONE = "(max-width: 700px)";
-const ON_PHONE = { hero: "tall", band: "narrow" };
-const sized = (id, shape, eager) => (ON_PHONE[shape] ? h("picture", {}, [h("source", { media: PHONE, srcset: `assets/photos/${id}-${ON_PHONE[shape]}.webp` }), image(id, shape, eager)]) : image(id, shape, eager));
+// 화면 너비를 다 채우는 두 꼴은 휴대폰에는 작게 자른 것을, 큰 화면에는 더 큰 것을 준다(photo/size.js)
+const sized = (id, shape, eager) => (INSTEAD[shape] ? h("picture", {}, [...INSTEAD[shape].map(([media, other]) => h("source", { media, srcset: `assets/photos/${id}-${other}.webp` })), image(id, shape, eager)]) : image(id, shape, eager));
 
 const frame = (body, className = "") => h("span", { class: `photo ${className}`.trim(), "aria-hidden": "true" }, body);
 
