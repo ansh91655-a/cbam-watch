@@ -1,0 +1,88 @@
+/* 값의 그림: 더하고 빼는 셈(waterfall), 해마다의 몫(stairs), 값의 분포(spread), 한 해의 고리(ring). 틀은 figures.css에 있다.
+   모두 CSS의 비율로 놓으므로 화면과 종이의 너비에 저절로 맞는다. */
+
+/* ── 더하고 빼는 셈 ── 줄마다 이름, 막대, 값 */
+.fig-fall { display: grid; margin: 0; padding: 0; list-style: none; font-size: var(--fs-s); line-height: 1.4; }
+.fig-fall li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 6px 0; }
+.fig-fall-name { display: grid; gap: 1px; }
+.fig-fall-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fig-fall-value small { font-weight: 400; color: var(--ink-3); }
+.fig-fall-track { position: relative; grid-column: 1 / -1; height: 22px; border-radius: var(--radius); background: var(--surface-2); }
+.fig-fall-bar { position: absolute; top: 0; bottom: 0; min-width: 3px; border-radius: var(--radius); background: var(--fall); }
+.fig-fall [data-way="up"] { --fall: var(--chart-line); }
+.fig-fall [data-way="down"] { --fall: repeating-linear-gradient(-45deg, var(--chart-line-2) 0 5px, color-mix(in srgb, var(--chart-line-2) 55%, var(--surface)) 5px 9px); }
+.fig-fall [data-way="total"] { --fall: var(--ink); }
+html[data-theme="midnight"] .fig-fall [data-way="total"] { --fall: var(--accent); }
+.fig-fall [data-way="total"] { border-top: 1px solid var(--line-2); }
+.fig-fall [data-way="total"] .fig-fall-value { font-size: 1.02rem; font-weight: 700; }
+@container (min-width: 620px) {
+  .fig-fall li { grid-template-columns: minmax(0, 30%) minmax(0, 1fr) 118px; align-items: center; gap: 16px; padding: 7px 0; }
+  .fig-fall-track { grid-column: auto; height: 26px; }
+  .fig-fall-value { grid-column: 3; text-align: right; }
+  .fig-fall-link { position: absolute; top: 100%; height: 26px; border-left: 1.5px dotted var(--ink-3); }
+}
+
+/* ── 해마다의 몫 ── */
+.fig-stairs { display: grid; gap: 12px; min-height: 60px; }
+.fig-stair-cols { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.fig-stair-cols li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr) 3.7em; gap: 6px; align-items: center; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.fig-stair-year { order: -1; color: var(--ink-2); }
+.fig-stair-top { order: 1; font-weight: 700; color: var(--brand-strong); text-align: right; }
+.fig-stair { display: flex; gap: 2px; height: 22px; border-radius: var(--radius); overflow: hidden; }
+.fig-stair > span { display: grid; flex: none; place-items: center; width: calc(var(--v) - 2px); min-width: 0; }
+.fig-stair b { font-size: 0.72rem; font-weight: 700; }
+.fig-stair-free[data-small] b { display: none; }
+.fig-stair-pay, .fig-swatch[data-tone="pay"] { background: var(--chart-line); color: #fff; }
+.fig-stair-free, .fig-swatch[data-tone="free"] { background: color-mix(in srgb, var(--chart-line) 20%, var(--surface)); color: var(--ink); }
+.fig-swatch[data-tone="pay"], .fig-swatch[data-tone="free"] { border: 0; }
+/* 넓은 자리에서는 해마다 한 기둥으로 세운다 */
+@container (min-width: 560px) {
+  .fig-stair-cols { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(3px, 1.6cqi, 12px); }
+  .fig-stair-cols li { grid-template-columns: none; gap: 6px; justify-items: center; }
+  .fig-stair-year { order: 2; }
+  .fig-stair-top { order: 0; font-size: 0.88rem; }
+  .fig-stair { order: 1; flex-direction: column; width: 100%; max-width: 62px; height: 210px; border-radius: var(--radius); }
+  .fig-stair > span { width: auto; height: calc(var(--v) - 1px); }
+  .fig-stair b, .fig-stair-free[data-small] b { display: inline; font-size: 0.82rem; }
+}
+
+/* ── 값의 분포 ── 점 하나가 품목 하나다. 긴 막대 표시는 가운데 값 */
+.fig-spread { min-height: 60px; font-size: var(--fs-s); line-height: 1.4; }
+.fig-spread ol { display: grid; margin: 0; padding: 0; list-style: none; }
+.fig-spread li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line-2); }
+.fig-spread-head { display: none; font-size: 0.78rem; font-weight: 700; color: var(--ink-3); }
+.fig-spread-name { display: grid; gap: 0; }
+.fig-spread-name a { color: inherit; text-decoration: none; }
+.fig-spread-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fig-spread-track { position: relative; grid-column: 1 / -1; grid-row: 2; height: 34px; border-radius: var(--radius); background: linear-gradient(var(--surface-2), var(--surface-2)) center / 100% 26px no-repeat; }
+.fig-spread-track i { position: absolute; top: calc(7px + var(--lane) * 4.4px); width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--chart-line); opacity: 0.42; }
+.fig-spread-mid { position: absolute; top: 1px; bottom: 1px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); }
+.fig-spread-value { display: grid; justify-items: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fig-spread-value small { font-size: 0.78rem; color: var(--ink-3); }
+@container (min-width: 620px) {
+  .fig-spread li, .fig-spread-head { display: grid; grid-template-columns: 176px minmax(0, 1fr) 108px; gap: 18px; }
+  .fig-spread-head { padding: 0 0 8px; }
+  .fig-spread-head > span:last-child { text-align: right; }
+  .fig-spread-scale { display: flex; justify-content: space-between; font-weight: 400; }
+  .fig-spread-track { grid-column: auto; grid-row: auto; }
+}
+
+/* ── 한 해의 고리 ── */
+.fig-ring { display: grid; gap: 16px; justify-items: center; }
+.fig-ring-plot { position: relative; width: min(100%, 320px); }
+.fig-ring-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fig-month path { fill: none; stroke: color-mix(in srgb, var(--chart-line) 24%, var(--surface)); stroke-width: 20; }
+.fig-month[data-quarter="even"] path { stroke: color-mix(in srgb, var(--chart-line) 40%, var(--surface)); }
+.fig-month text { fill: var(--ink-3); font-size: 11.5px; font-weight: 600; }
+.fig-ring-mark { --mark: var(--brand); }
+.fig-ring-mark[data-tone="key"] { --mark: var(--accent); }
+.fig-ring-mark line { stroke: var(--mark); stroke-width: 1.6; }
+.fig-ring-dot { fill: var(--surface); stroke: var(--mark); stroke-width: 3; }
+.fig-ring-no { fill: var(--mark); stroke: var(--fig-bg); stroke-width: 2; }
+.fig-ring-mark text { fill: var(--on-brand); font-size: 13px; font-weight: 700; }
+.fig-ring-mark[data-tone="key"] text, .fig-ring-list [data-tone="key"] .fig-rel-no { fill: var(--on-accent); color: var(--on-accent); }
+.fig-ring-list [data-tone="key"] .fig-rel-no { background: var(--accent); }
+.fig-ring-center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2px; padding: 0 32%; text-align: center; font-size: 0.8rem; line-height: 1.4; color: var(--ink-2); pointer-events: none; }
+.fig-ring-center strong { font-size: 1.15rem; }
+.fig-ring-list { display: grid; gap: 12px; margin: 0; padding: 0; width: 100%; list-style: none; font-size: var(--fs-s); line-height: 1.45; }
+@container (min-width: 620px) { .fig-ring { grid-template-columns: 320px minmax(0, 1fr); gap: 30px; align-items: center; } }

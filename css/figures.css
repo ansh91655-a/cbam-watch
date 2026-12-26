@@ -1,0 +1,148 @@
+/* 설명 그림의 틀과 단순한 그림(js/figure/). 해설서의 절과 다른 메뉴가 함께 쓴다. 관계와 구조의 그림은 figure-maps.css, 값의 그림은 figure-charts.css에 있다.
+   모든 그림이 표와 같은 꼴을 따른다: 흰 바탕에 위에는 굵은 남색 선, 아래에는 가는 선. 짙은 남색 띠(--fig-bar)는 차례와 머리, 결과처럼 뜻이 있는 곳에만 쓴다.
+   넓은 화면에서는 가로로, 좁은 화면에서는 세로로 놓이는 그림(흐름, 때, 두 쪽)은 틀의 너비로 가른다. */
+.fig { --fig-bar: var(--table-head); --fig-ink: var(--table-head-ink); --fig-bg: var(--surface); container-type: inline-size; display: grid; gap: 18px; max-width: 86ch; margin: 2px 0; padding: 14px 0 20px; border-top: 2px solid var(--fig-bar); border-bottom: 1px solid var(--line); }
+.fig-cap { display: flex; align-items: baseline; gap: 10px; font-size: 0.95rem; font-weight: 700; letter-spacing: -0.012em; color: var(--ink); }
+.fig-cap-mark { flex: none; color: var(--ink-3); font-size: 0.8rem; font-weight: 600; }
+.fig-note { font-size: 0.82rem; line-height: 1.6; color: var(--ink-3); }
+.fig .fig-text { font-size: 0.84rem; line-height: 1.55; color: var(--ink-2); }
+.fig strong { font-weight: 700; color: var(--ink); }
+.fig-tag { justify-self: start; margin-top: 4px; overflow-wrap: normal; padding: 1px 8px; border-radius: 2px; background: var(--brand-soft); color: var(--brand-strong); font-size: 0.78rem; font-weight: 700; line-height: 1.6; }
+/* 차례의 번호: 어느 그림에서나 남색 칸에 흰 수 */
+.fig-no { display: grid; flex: none; place-items: center; width: 26px; height: 26px; border-radius: 2px; background: var(--fig-bar); color: var(--fig-ink); font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ── 흐름 ── 좁은 자리: 번호가 왼쪽에 세로로 놓이고 가는 선으로 이어진다. 넓은 자리: 번호의 줄이 화살 모양의 띠로 이어지고, 이름과 설명은 그 아래에 놓인다 */
+.fig-flow { display: grid; font-size: var(--fs-s); line-height: 1.45; }
+.fig-step { position: relative; min-width: 0; }
+.fig-card { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 14px; }
+.fig-step-body { display: grid; gap: 3px; align-content: start; padding: 2px 0 20px; }
+.fig-step-body strong { font-size: 0.98rem; }
+.fig-step:last-child .fig-step-body { padding-bottom: 0; }
+.fig-step:not(:last-child) > .fig-card::before { content: ""; position: absolute; left: 12px; top: 26px; bottom: 0; border-left: 2px solid var(--line); }
+@container (min-width: 620px) {
+  .fig-flow { display: flex; }
+  .fig-step { flex: 1 1 0; }
+  .fig-card { display: block; }
+  .fig-step:not(:last-child) > .fig-card::before { display: none; }
+  .fig-flow .fig-no { --tip: 11px; display: flex; align-items: center; width: auto; height: 32px; margin-right: calc(3px - var(--tip)); padding-left: 24px; border-radius: 0; font-size: 0.92rem; clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%); }
+  .fig-flow .fig-step:first-child .fig-no { padding-left: 14px; clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%); }
+  .fig-flow .fig-step:last-child .fig-no { margin-right: 0; }
+  .fig-step-body, .fig-step:last-child .fig-step-body { padding: 13px 14px 0 12px; }
+  .fig-step:first-child .fig-step-body { padding-left: 2px; }
+}
+/* 조금 좁은 자리에서는 글자를 줄여 낱말이 가운데에서 끊기지 않게 한다 */
+@container (min-width: 620px) and (max-width: 720px) { .fig-step-body strong { font-size: 0.9rem; } .fig-step-body { padding-right: 10px; } }
+
+/* ── 때의 흐름 ── 기간마다 한 묶음, 그 안에 날짜가 붙은 일 */
+.fig-time { display: grid; gap: 22px; }
+.fig-band { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.fig-band-head { display: grid; gap: 1px; font-size: var(--fs-s); line-height: 1.45; }
+.fig-band-head strong { font-size: 0.98rem; color: var(--brand-strong); }
+.fig-band-head span { font-size: 0.84rem; color: var(--ink-2); }
+.fig-marks { position: relative; display: grid; gap: 14px; margin: 0; padding: 0 0 0 20px; list-style: none; }
+.fig-marks::before { content: ""; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.fig-mark { position: relative; display: grid; gap: 1px; align-content: start; font-size: var(--fs-s); line-height: 1.45; }
+.fig-mark::before { content: ""; position: absolute; left: -20px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 3px var(--fig-bg); }
+.fig-mark time, .fig-when { font-size: 0.8rem; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+@container (min-width: 620px) {
+  /* 시기의 이름이 몇 줄이든 때의 선이 한 높이에 놓이게, 이름의 줄과 때의 줄을 시기끼리 함께 맞춘다(subgrid) */
+  .fig-time { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0; }
+  .fig-band { grid-column: span var(--marks, 1); grid-row: span 2; grid-template-rows: subgrid; row-gap: 12px; }
+  .fig-band-head { align-content: start; }
+  .fig-band + .fig-band { margin-left: 16px; padding-left: 16px; border-left: 1px solid var(--line); }
+  .fig-marks { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; padding: 20px 0 0; }
+  .fig-marks::before { left: 4px; right: 0; top: 4px; bottom: auto; width: auto; height: 2px; }
+  .fig-mark::before { left: 0; top: -20px; }
+}
+@container (min-width: 620px) and (max-width: 720px) { .fig-marks { gap: 8px; } .fig-mark, .fig-mark .fig-text { font-size: 0.8rem; letter-spacing: -0.02em; } }
+
+/* ── 칸의 묶음 ── 칸마다 위에 가는 남색 선을 두고 이름과 설명을 적는다. 상자를 두르지 않는다 */
+.fig-tiles { display: grid; gap: 20px 26px; margin: 0; padding: 0; list-style: none; }
+@container (min-width: 460px) { .fig-tiles:not([data-plain]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 620px) { .fig-tiles[data-many]:not([data-plain]) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fig-tile { display: flex; align-items: flex-start; gap: 13px; height: 100%; padding-top: 11px; border-top: 1px solid var(--fig-bar); color: inherit; font-size: var(--fs-s); line-height: 1.45; text-decoration: none; }
+.fig-tile strong { font-size: 0.98rem; }
+a.fig-tile:hover strong { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.fig-tile-text { display: grid; gap: 3px; min-width: 0; }
+/* 실제 사진(여섯 부문): 이름의 왼쪽에 작게 */
+.fig-tile-pic { flex: none; width: 86px; aspect-ratio: 8 / 5; }
+/* 사진과 이름만 있는 칸은 사진을 위에 두고 한 줄에 늘어놓는다 */
+.fig-tiles[data-plain] { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 16px 14px; }
+.fig-tiles[data-plain] .fig-tile { flex-direction: column; gap: 9px; padding: 0; border: 0; }
+.fig-tiles[data-plain] .fig-tile-pic { width: 100%; }
+
+/* ── 넣는지 아닌지의 표 ── */
+.fig-matrix { display: grid; gap: 10px; }
+.fig-matrix table { width: 100%; border-collapse: separate; border-spacing: 0; border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); font-size: var(--fs-s); overflow: hidden; }
+.fig-matrix th, .fig-matrix td { padding: 9px 9px; border-bottom: 1px solid var(--line-2); text-align: center; vertical-align: middle; }
+.fig-matrix tbody tr:last-child > * { border-bottom: 0; }
+.fig-matrix thead th { font-size: 0.8rem; font-weight: 700; color: var(--fig-ink); white-space: nowrap; }
+.fig-matrix thead tr > * { border-bottom: var(--table-head-line); background: var(--fig-bar); }
+.fig-matrix tbody th { display: grid; gap: 1px; padding-left: 13px; background: none; font-size: inherit; font-weight: 700; color: var(--ink); text-align: left; white-space: normal; }
+.fig-matrix tbody th small { font-size: 0.78rem; font-weight: 400; color: var(--ink-3); }
+.fig-dot { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--ink-3); border-radius: 50%; vertical-align: -2px; opacity: 0.55; }
+.fig-dot[data-on] { opacity: 1; }
+.fig-dot[data-on] { border-color: var(--brand); background: var(--brand); }
+@container (min-width: 620px) { .fig-matrix th, .fig-matrix td { padding-inline: 14px; } }
+.fig-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--ink-2); }
+.fig-key .fig-dot:not(:first-child) { margin-left: 12px; }
+
+/* ── 두 쪽이 하는 일 ── 쪽마다 남색 머리와 할 일의 목록, 사이에는 넘겨주는 것을 화살표에 얹는다 */
+.fig-lanes { display: grid; gap: 0; }
+.fig-lane { min-width: 0; border: 1px solid var(--line); border-top: 0; font-size: var(--fs-s); line-height: 1.55; }
+.fig-lane-head { margin: 0 -1px; padding: 9px 15px; background: var(--fig-bar); line-height: 1.45; }
+.fig .fig-lane-head strong { color: var(--fig-ink); }
+.fig-lane ul { display: grid; margin: 0; padding: 3px 15px 5px; list-style: none; }
+.fig-lane li { padding: 9px 0; }
+.fig-lane li + li { border-top: 1px solid var(--line-2); }
+.fig-hand { --wire: var(--brand-bright); position: relative; display: grid; align-content: center; padding: 14px 10px 14px 44px; color: var(--brand-strong); font-size: 0.82rem; font-weight: 700; line-height: 1.45; }
+.fig-hand::before { content: ""; position: absolute; left: 25px; top: 6px; bottom: 9px; border-left: 2px solid var(--wire); }
+.fig-hand::after { content: ""; position: absolute; left: 21px; bottom: 5px; border: 5px solid transparent; border-top: 8px solid var(--wire); border-bottom: 0; }
+@container (min-width: 620px) {
+  .fig-lanes { grid-template-columns: minmax(0, 1fr) minmax(112px, 0.36fr) minmax(0, 1fr); }
+  .fig-hand { padding: 0 14px; text-align: center; }
+  .fig-hand > span:last-child { transform: translateY(calc(-50% - 8px)); }
+  .fig-hand::before { left: 9px; right: 14px; top: 50%; bottom: auto; border-left: 0; border-top: 2px solid var(--wire); }
+  .fig-hand::after { left: auto; right: 7px; top: calc(50% - 4px); bottom: auto; border: 5px solid transparent; border-left: 8px solid var(--wire); border-right: 0; }
+}
+
+/* ── 셈의 틀 ── 값의 칸과 셈 기호. = 뒤(식 한 줄에서는 = 앞)의 칸이 결과이고, 결과만 짙은 남색이다 */
+.fig-eq { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px 10px; }
+.fig-term { display: grid; gap: 4px; align-content: center; min-width: 0; max-width: 100%; padding: 12px 15px; border: 1px solid var(--line); background: var(--pane-2); font-size: var(--fs-s); line-height: 1.4; }
+.fig-term strong { font-size: 1.04rem; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+.fig-term[data-result] { border-color: var(--table-head); background: var(--table-head); }
+.fig .fig-term[data-result] :is(strong, .fig-text), .fig-term[data-result] strong { color: var(--table-head-ink); }
+.fig-op { display: grid; place-items: center; min-width: 16px; color: var(--brand); font-size: 1.35rem; font-weight: 600; }
+.fig-eq[data-even] .fig-term { flex: 1 1 128px; align-content: start; }
+.fig-eq[data-even] .fig-term[data-result] { align-content: center; }
+@container (max-width: 479.98px) {   /* 좁은 자리에서는 칸 하나가 한 줄을 채우고 셈 기호가 그 오른쪽에 온다 */
+  .fig-eq:not(.fig-eq-line) .fig-term { flex: 1 1 calc(100% - 32px); }
+}
+/* 식 한 줄(절의 formula): 옅은 바탕의 틀 안에 놓인다 */
+.fig-eq-line { margin: 0; }
+.fig-eq-line .fig-term { padding: 6px 12px; }
+.fig-eq-line .fig-term strong { font-size: inherit; }
+.fig-eq-line .fig-term[data-plain] { padding-inline: 2px; border-color: transparent; background: none; }
+.fig-eq-line .fig-op { font-size: 1.15rem; }
+.fig-eq-line .fig-op[data-paren] { min-width: 6px; font-weight: 400; color: var(--ink-3); }
+
+/* ── 묶음별 막대 ── */
+.fig-bars-wrap { display: grid; gap: 10px; }
+.fig-bars svg { width: auto; max-width: 100%; margin-inline: auto; }
+.fig-bar { fill: var(--chart-line); }
+.fig-bar-2 { fill: var(--chart-line-2); }
+.fig-bars-wrap .fig-key-box { width: 12px; height: 12px; border-radius: 3px; }
+
+/* ── 전체를 두 몫으로 ── */
+.fig-split { display: grid; gap: 10px; }
+.fig-whole { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font-size: var(--fs-s); color: var(--ink-2); }
+.fig-whole b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* ── CBAM 계수 ── 규제 화면의 그림을 틀 안에 담는다 */
+.fig-factor .chart-card { padding: 0; border: 0; background: none; box-shadow: none; }
+.fig-factor .chart-card > .sub:empty { display: none; }
+/* 값의 표와 출처는 같은 절의 표와 근거에 있으므로 그림 안에서는 뺀다 */
+.fig-factor .chart-table, .fig-factor .chart-sources { display: none; }
+
+/* 인쇄: 그림 안의 색은 뜻이 있으므로 그대로 찍는다 */
+@media print { .fig { break-inside: avoid; } .fig *, .fig-eq-line * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }

@@ -1,0 +1,14 @@
+/* 영국 CBAM 비용 추정. 넣는 칸과 결과의 모양은 인증서 비용 추정(calc.css)과 같고, 여기에는 이 화면에만 있는 것을 둔다. */
+.calc-field .field input[readonly] { background: var(--surface-2); color: var(--ink-2); }   /* 공표된 요율: 고칠 수 없는 값 */
+.calc-stats .stat-note + .stat-note { margin-top: -2px; }
+/* EU CBAM과 비교: 첫 열은 항목, 뒤의 두 열은 같은 너비 */
+.ukcalc-eu th[scope="row"] { width: 22%; background: none; font-size: var(--fs-s); font-weight: 600; color: var(--ink-2); white-space: normal; text-align: left; }
+.ukcalc-eu td { width: 39%; }
+.ukcalc-eu tbody tr:nth-last-child(-n+2) td { font-weight: 700; }
+/* 휴대폰: 항목의 이름을 두 값의 위에 놓는다 */
+@media (max-width: 640px) {
+  .ukcalc-eu thead th:first-child { display: none; }
+  .ukcalc-eu thead tr, .ukcalc-eu tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ukcalc-eu tbody th[scope="row"] { grid-column: 1 / -1; width: auto; padding: 11px 12px 0; border-bottom: 0; }
+  .ukcalc-eu thead th, .ukcalc-eu td { width: auto; padding: 8px 12px 11px; }
+}

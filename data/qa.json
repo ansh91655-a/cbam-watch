@@ -1,0 +1,1745 @@
+{
+ "updated": "2026-10-15",
+ "size": 129,
+ "roles": [
+  {
+   "key": "operator",
+   "name": "제3국 사업자",
+   "about": "EU 밖의 사업장에서 CBAM 대상 품목을 생산하는 기업입니다. 한국의 제조기업이 여기에 해당합니다."
+  },
+  {
+   "key": "importer",
+   "name": "EU 수입자·신고인",
+   "about": "EU로 제품을 수입하는 기업과, CBAM 신고서를 제출하는 승인된 CBAM 신고인입니다."
+  },
+  {
+   "key": "agent",
+   "name": "간접 세관 대리인",
+   "about": "자신의 이름으로 수입자를 대신하여 세관신고를 하는 대리인입니다."
+  },
+  {
+   "key": "verifier",
+   "name": "검증기관",
+   "about": "사업장의 배출량 보고서를 검증하는 기관입니다."
+  }
+ ],
+ "sectors": [
+  {
+   "key": "steel",
+   "name": "철강"
+  },
+  {
+   "key": "aluminium",
+   "name": "알루미늄"
+  },
+  {
+   "key": "cement",
+   "name": "시멘트"
+  },
+  {
+   "key": "fertilisers",
+   "name": "비료"
+  },
+  {
+   "key": "hydrogen",
+   "name": "수소"
+  },
+  {
+   "key": "electricity",
+   "name": "전력"
+  }
+ ],
+ "first": [
+  "1-1",
+  "1-7",
+  "2-1",
+  "2-5",
+  "3-5",
+  "3-10",
+  "4-25",
+  "5-12"
+ ],
+ "sections": [
+  {
+   "no": "1",
+   "key": "s1",
+   "name": "일반",
+   "items": [
+    {
+     "id": "1-1",
+     "no": "1.1",
+     "q": "CBAM 대상 품목의 수입자는 어떤 의무를 준수해야 하는가?",
+     "en": "What obligations must importers of CBAM goods comply with?",
+     "roles": [
+      "importer"
+     ],
+     "sectors": [],
+     "short": "승인된 CBAM 신고인이 되어 수입 이듬해 9월 30일까지 신고서와 인증서를 제출해야 합니다. 수소와 전력이 아닌 품목만 연간 50톤 이하로 수입하면 승인이 필요 없습니다(소량 면제). 수소와 전력은 양과 관계없이 승인이 필요합니다."
+    },
+    {
+     "id": "1-2",
+     "no": "1.2",
+     "q": "CBAM 이행의 현재 단계는 어떠한가?",
+     "en": "What is the current stage of implementation of CBAM?",
+     "roles": [],
+     "sectors": [],
+     "short": "2026년 1월 1일부터 확정기간에 들어섰습니다. 전환기간은 2023년 10월부터 2025년 12월까지였습니다.",
+     "later": {
+      "text": "2025년 12월에 제안된 CBAM 개정안은 2026년 12월에 유럽의회와 EU 이사회의 합의 문안이 나와 두 기관의 공식 채택을 기다리고 있습니다.",
+      "href": "#rules-cbam-downstream",
+      "name": "CBAM 하류제품 확대·우회방지 개정안"
+     }
+    },
+    {
+     "id": "1-3",
+     "no": "1.3",
+     "q": "CBAM은 어떻게 작동하는가?",
+     "en": "How does the CBAM work?",
+     "roles": [],
+     "sectors": [],
+     "short": "EU로 수입되는 대상 품목의 내재배출량에 EU 생산자가 배출권거래제에서 부담하는 수준의 가격을 매기며, 수입자는 이에 해당하는 CBAM 인증서를 구매해야 합니다."
+    },
+    {
+     "id": "1-4",
+     "no": "1.4",
+     "q": "CBAM은 EU 배출권거래제와 어떻게 상호작용하는가?",
+     "en": "How does CBAM interact with the EU Emissions Trading System (ETS)?",
+     "roles": [],
+     "sectors": [],
+     "short": "인증서 가격은 배출권 가격을 따르고, CBAM 부문의 무상할당이 2034년에 완전히 폐지될 때까지 CBAM은 무상할당을 받지 않는 배출량에만 적용됩니다."
+    },
+    {
+     "id": "1-5",
+     "no": "1.5",
+     "q": "제3국에서 이미 지불한 탄소가격은 어떻게 고려되는가?",
+     "en": "How will the carbon price already paid in a third country will be taken into account?",
+     "roles": [
+      "operator",
+      "importer"
+     ],
+     "sectors": [],
+     "short": "제3국에서 실질적으로 지불된 탄소가격은 CBAM 의무에서 차감됩니다. 다만 환급되거나 보상받은 금액은 지불된 것으로 보지 않습니다.",
+     "later": {
+      "text": "제3국 탄소가격 차감 규칙을 정한 이행규정 (EU) 2026/2498이 2026년 11월 16일 유럽연합 관보에 게재되었고, 2026년 1월 1일부터 적용됩니다.",
+      "href": "#rules-ir-carbon-price",
+      "name": "제3국 탄소가격 차감 이행규정"
+     }
+    },
+    {
+     "id": "1-6",
+     "no": "1.6",
+     "q": "CBAM은 모든 생산자가 공정하게 대우받도록 어떻게 보장하는가?",
+     "en": "How is the CBAM ensuring that all producers are treated fairly?",
+     "roles": [
+      "operator",
+      "importer"
+     ],
+     "sectors": [],
+     "short": "실제값을 고려하고, 무상할당과 제3국에서 지불된 탄소가격을 차감하며, 인증서 가격을 EU 생산자가 부담하는 가격과 같게 하여 보장합니다."
+    },
+    {
+     "id": "1-7",
+     "no": "1.7",
+     "q": "새 제도는 어떤 부문을 대상으로 하며, 그 부문은 왜 선정되었는가?",
+     "en": "Which sectors does the new mechanism cover and why were they chosen?",
+     "roles": [],
+     "sectors": [],
+     "short": "시멘트, 철강, 알루미늄, 비료, 수소, 전력 부문이 대상이며, 탄소누출 위험과 배출집약도가 높다는 기준에 따라 선정되었습니다.",
+     "later": {
+      "text": "유럽의회와 EU 이사회가 합의한 개정안은 2028년 1월 1일부터 철강과 알루미늄을 많이 쓰는 하류제품을 대상에 더하는 내용이며, 공식 채택을 기다리고 있습니다.",
+      "href": "#rules-cbam-downstream",
+      "name": "CBAM 하류제품 확대·우회방지 개정안"
+     }
+    },
+    {
+     "id": "1-8",
+     "no": "1.8",
+     "q": "CBAM은 마요트나 레위니옹과 같은 EU 최외곽 지역에서 생산된 제품에 적용되는가?",
+     "en": "Does the CBAM apply to goods produced in EU outermost regions, such as Mayotte or La Réunion?",
+     "roles": [
+      "importer"
+     ],
+     "sectors": [],
+     "short": "적용되지 않습니다. 최외곽 지역은 EU 관세영역의 일부이기 때문이며, 뉴칼레도니아처럼 관세영역에 속하지 않는 곳의 제품에는 적용됩니다."
+    },
+    {
+     "id": "1-9",
+     "no": "1.9",
+     "q": "어느 제3국이 CBAM의 적용 범위에 드는가?",
+     "en": "Which third countries fall under the scope of the CBAM?",
+     "roles": [
+      "operator",
+      "importer"
+     ],
+     "sectors": [],
+     "short": "원산지와 관계없이 모든 제3국의 대상 품목에 적용됩니다. 다만 아이슬란드, 리히텐슈타인, 노르웨이, 스위스를 원산지로 하는 제품은 제외됩니다.",
+     "later": {
+      "text": "노르웨이와 아이슬란드 제품은 계속 제외되지만, 2027년 1월 1일부터 두 나라의 관세영역으로 수입되는 제3국 제품에는 CBAM이 적용됩니다.",
+      "href": "#rules-eea",
+      "name": "CBAM의 EEA 협정 편입(노르웨이·아이슬란드)"
+     }
+    },
+    {
+     "id": "1-10",
+     "no": "1.10",
+     "q": "국가 관할당국(NCA)이란 무엇인가?",
+     "en": "What is a national competent authority (NCA)?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "각 회원국이 지정한 기관으로, 승인된 CBAM 신고인의 지위를 부여하며 CBAM 신고서를 검토하고 과징금을 부과할 수 있습니다."
+    },
+    {
+     "id": "1-11",
+     "no": "1.11",
+     "q": "CBAM은 ‘중고’ 제품에 적용되는가?",
+     "en": "Does the CBAM apply to ‘second hand’ goods?",
+     "roles": [
+      "importer",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "적용됩니다. 중고 여부와 관계없이 CBAM 규정 부속서 I에 포함되고 EU에서 자유유통을 위해 반출되는 모든 제품이 대상입니다."
+    },
+    {
+     "id": "1-12",
+     "no": "1.12",
+     "q": "CBAM은 포장재에 적용되는가?",
+     "en": "Does the CBAM apply to packaging?",
+     "roles": [
+      "importer",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "세관신고에 포장재의 CN 코드가 기재되고 그 코드가 CBAM 규정 부속서 I의 대상이면 적용됩니다."
+    },
+    {
+     "id": "1-13",
+     "no": "1.13",
+     "q": "CBAM은 군용 제품에 적용되는가?",
+     "en": "Does the CBAM apply to military goods?",
+     "roles": [
+      "importer",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "군사 활동을 위해 이동되거나 사용되는 제품에는 적용되지 않습니다. 다만 기업이 EU 군대에 판매하는 상업용 제품을 수입할 때에는 적용됩니다."
+    },
+    {
+     "id": "1-14",
+     "no": "1.14",
+     "q": "내재배출량의 산정 방법에 관한 상세한 정보는 어디에서 찾을 수 있는가?",
+     "en": "Where can I find detailed information on how to calculate embedded emissions?",
+     "roles": [
+      "operator"
+     ],
+     "sectors": [],
+     "short": "산정에 필요한 정보는 모두 이행규정 (EU) 2025/2547에 규정되어 있고, 가이던스와 커뮤니케이션 템플릿은 CBAM 웹페이지에서 찾을 수 있습니다."
+    },
+    {
+     "id": "1-15",
+     "no": "1.15",
+     "q": "배출량 보고서 서식이 담긴 Excel 파일을 반드시 사용해야 하는가?",
+     "en": "Is it mandatory to use the Excel file containing the emissions report template?",
+     "roles": [
+      "operator",
+      "importer"
+     ],
+     "sectors": [],
+     "short": "의무는 아니지만 권장됩니다. 사업자가 내재배출량을 결정하고 수입자와 정보를 주고받는 일을 돕는 도구입니다.",
+     "later": {
+      "text": "확정기간용 사업자 배출량 보고서 양식이 2026년 12월 18일에 공개되었습니다. EU 집행위원회의 가이던스 2는 이행규정 (EU) 2025/2547 제10조에 따라 이 양식의 사용이 의무라고 설명합니다.",
+      "href": "#rules-ir-methodology",
+      "name": "내재배출량 산정 방법 이행규정"
+     }
+    },
+    {
+     "id": "1-16",
+     "no": "1.16",
+     "q": "CBAM 신고서에 부정확하거나 불충분한 정보가 제출된 경우 누가 책임을 지는가?",
+     "en": "Who is liable in cases where incorrect or insufficient information is submitted in a CBAM declaration?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "승인된 CBAM 신고인이 책임을 집니다. 수입자나 간접 세관 대리인이 이에 해당하며, 국가 관할당국은 과징금을 부과할 수 있습니다."
+    },
+    {
+     "id": "1-17",
+     "no": "1.17",
+     "q": "더 구체적인 추가 질문이 있으면 누구에게 연락할 수 있는가?",
+     "en": "Who can I contact if I have further, more specific questions?",
+     "roles": [],
+     "sectors": [],
+     "short": "관련 국가 관할당국에 문의할 수 있으며, 최종적으로는 EU 집행위원회에도 문의할 수 있습니다."
+    },
+    {
+     "id": "1-18",
+     "no": "1.18",
+     "q": "CBAM 신고서에 대하여 누가 책임을 지는가?",
+     "en": "Who is responsible for the CBAM declaration?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "세관신고에 CBAM 계정 번호를 기재하는 수입자 또는 간접 세관 대리인입니다. 수입자가 EU 밖에 설립된 경우에는 간접 세관 대리인이 책임을 집니다."
+    },
+    {
+     "id": "1-19",
+     "no": "1.19",
+     "q": "수입자가 여러 간접 세관 대리인을 둘 수 있는가, 그리고 그 반대도 가능한가?",
+     "en": "Can an importer have several indirect customs representatives, and vice versa?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "둘 다 가능합니다. 다만 간접 세관 대리인은 여러 수입자를 대리하더라도 같은 연도의 연간 CBAM 신고서를 하나만 제출해야 합니다."
+    },
+    {
+     "id": "1-20",
+     "no": "1.20",
+     "q": "EORI 번호란 무엇이며, CBAM 의무에서 EORI 번호는 어떤 역할을 하는가?",
+     "en": "What is an EORI number and what is the role of EORI numbers for the CBAM obligations?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "세관당국이 경제운영자 등에게 부여하는 EU 관세영역의 고유 식별번호이며, CBAM 신고서는 세관신고 때와 같은 EORI 번호로 제출해야 합니다."
+    },
+    {
+     "id": "1-21",
+     "no": "1.21",
+     "q": "여러 회원국에 있는 자회사들이 서로 다른 경제운영자 등록 및 식별(EORI) 번호를 가진 경우, 기업이 중앙 단위에서 신고하는 것이 허용되는가?",
+     "en": "Are companies allowed to declare at centralised level if subsidiaries in the different Member States have different Economic Operators Registration and Identification (EORI) numbers?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "원칙적으로 EORI 번호가 다른 자회사는 따로 신고합니다. 다만 그룹이 하나의 간접 세관 대리인을 지정하면 중앙 단위로 신고할 수 있습니다."
+    }
+   ]
+  },
+  {
+   "no": "2",
+   "key": "s2",
+   "name": "신고서와 등록부",
+   "items": [
+    {
+     "id": "2-1",
+     "no": "2.1",
+     "q": "어떻게 ‘승인된 CBAM 신고인’이 될 수 있는가?",
+     "en": "How can I become an “authorised CBAM declarant”?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "CBAM 등록부를 통해 전자적으로 신청하면, 신청인이 설립된 회원국의 국가 관할당국이 조건 충족 여부를 평가해 지위 부여를 결정합니다."
+    },
+    {
+     "id": "2-2",
+     "no": "2.2",
+     "q": "CBAM 신고인은 어떻게 ‘승인’을 받을 수 있으며, 확정기간 동안 승인의 일정은 어떠한가?",
+     "en": "How can a CBAM declarant become ‘authorised’ and what is the timeline for its authorisation during the definitive period?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "설립된 회원국의 국가 관할당국이 위반 이력, 재정 및 운영 능력, 설립지, EORI 번호를 확인해 승인하며, 승인 전 협의는 15영업일을 넘지 않는 것이 바람직합니다.",
+     "later": {
+      "text": "이행규정 (EU) 2025/486에 따라 원칙적으로 신청 평가는 접수일부터 120일, 승인 전 협의는 15일(휴일 포함) 이내에 마쳐야 하며, 협의는 의무가 아닙니다.",
+      "href": "#rules-ir-declarant",
+      "name": "승인된 CBAM 신고인 지위 이행규정"
+     }
+    },
+    {
+     "id": "2-3",
+     "no": "2.3",
+     "q": "2026년 이후 EU 수입자가 승인된 CBAM 신고인이 아니면 CBAM 대상 품목의 수입을 금지할 것인가?",
+     "en": "After 2026, are you going to prohibit the import of CBAM items if the EU importers is not an authorised CBAM declarant?",
+     "roles": [
+      "importer"
+     ],
+     "sectors": [],
+     "short": "금지됩니다. CBAM 규정 제25조에 따라 세관당국은 승인된 CBAM 신고인이 아닌 자의 제품 수입을 허용하지 않습니다.",
+     "later": {
+      "text": "규정 (EU) 2025/2083의 개정으로, EU에 설립된 수입자가 수소와 전력을 뺀 제품을 연간 50톤 이하로 수입하면 승인된 CBAM 신고인이 아니어도 됩니다.",
+      "href": "#rules-cbam-simplification",
+      "name": "CBAM 간소화·강화 개정 규정"
+     }
+    },
+    {
+     "id": "2-4",
+     "no": "2.4",
+     "q": "확정기간 동안 CBAM 신고서는 어떻게 제출할 수 있는가?",
+     "en": "How can the CBAM declaration be submitted during the definitive period?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "승인된 CBAM 신고인이 CBAM 등록부를 통해 연간 CBAM 신고서를 제출해야 합니다."
+    },
+    {
+     "id": "2-5",
+     "no": "2.5",
+     "q": "CBAM 신고서는 언제 제출해야 하는가?",
+     "en": "When do I have to submit the CBAM declaration?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "제품을 수입한 연도의 다음 해 9월 30일까지 연간 CBAM 신고서를 제출해야 합니다."
+    },
+    {
+     "id": "2-6",
+     "no": "2.6",
+     "q": "CBAM 등록부에는 어떻게 접근하게 되는가?",
+     "en": "How will I get access to the CBAM Registry?",
+     "roles": [
+      "importer",
+      "agent",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "승인된 CBAM 신고인은 CBAM 계정 번호를 부여받아 UUM&DS를 통해 접근하고, 제3국 사업자는 EU-Access 플랫폼을 통해 접근합니다."
+    },
+    {
+     "id": "2-7",
+     "no": "2.7",
+     "q": "EU 집행위원회의 역할은 무엇인가?",
+     "en": "What is the role of the European Commission?",
+     "roles": [],
+     "sectors": [],
+     "short": "CBAM 등록부와 인증서 판매용 중앙 플랫폼을 관리하고, CBAM 신고서를 검토하며, CBAM의 이행과 우회 위험을 감시합니다."
+    },
+    {
+     "id": "2-8",
+     "no": "2.8",
+     "q": "인증서를 구매하려면 CBAM 등록부에 대한 접근이 필요할 것으로 이해하고 있다. 이 해석이 맞는지 확인해 줄 수 있는가?",
+     "en": "My understanding is that access to the CBAM Registry will be required in order to purchase certificates. Could you please confirm if this interpretation is correct?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "필요합니다. 승인된 CBAM 신고인만 CBAM 등록부에 접근해 구매할 인증서 수를 선택하고 공통 중앙 플랫폼에서 결제할 수 있습니다."
+    }
+   ]
+  },
+  {
+   "no": "3",
+   "key": "s3",
+   "name": "인증서와 부담",
+   "items": [
+    {
+     "id": "3-1",
+     "no": "3.1",
+     "q": "신고인은 언제 CBAM 인증서를 구매하는가?",
+     "en": "When will declarants buy CBAM certificates?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "2027년 2월부터 언제든지 구매할 수 있으며, 2027년부터는 분기마다 최소 수량을 구매해야 합니다."
+    },
+    {
+     "id": "3-2",
+     "no": "3.2",
+     "q": "신고인은 어떻게 CBAM 인증서를 구매하는가?",
+     "en": "How will declarants buy CBAM certificates?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "신고인이 설립된 회원국으로부터 구매하며, 모든 구매는 2027년 2월 1일에 운영을 시작하는 공통 중앙 플랫폼에서 이루어집니다."
+    },
+    {
+     "id": "3-3",
+     "no": "3.3",
+     "q": "신고인은 2026년 수입분에 대한 CBAM 인증서를 어떻게 구매하는가?",
+     "en": "How will declarants buy CBAM certificates for 2026 imports?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "공통 중앙 플랫폼에서 2027년 2월부터 9월 30일 전까지, 2026년 수입분의 내재배출량에 해당하는 수만큼 구매합니다."
+    },
+    {
+     "id": "3-4",
+     "no": "3.4",
+     "q": "CBAM 인증서를 다른 자에게 이전하거나 판매할 수 있는가?",
+     "en": "Can CBAM certificates be transferred or sold to another person?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "이전하거나 판매할 수 없으며, 상대가 같은 그룹에 속하는 법인이라도 마찬가지입니다."
+    },
+    {
+     "id": "3-5",
+     "no": "3.5",
+     "q": "CBAM 인증서 가격은 얼마인가?",
+     "en": "What will be the price of CBAM certificates?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "EU 배출권 경매 가격을 경매 물량으로 가중평균한 값이며, 2026년에는 분기마다, 2027년부터는 매주 산정합니다."
+    },
+    {
+     "id": "3-6",
+     "no": "3.6",
+     "q": "신고인은 어떻게 CBAM 인증서를 제출하는가?",
+     "en": "How will declarants surrender CBAM certificates?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "CBAM 등록부의 자기 계정에 있는 인증서 가운데 연간 신고서에 신고한 수만큼 선택해 매년 9월 30일까지 제출합니다."
+    },
+    {
+     "id": "3-7",
+     "no": "3.7",
+     "q": "제출해야 하는 CBAM 인증서의 수는 어떻게 산정하는가?",
+     "en": "How is the number of CBAM certificates to be surrendered calculated?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "수입량과 고유 내재배출량으로 정하되, 고유 내재무상할당량과 제3국에서 실질적으로 지불된 탄소가격으로 이미 충당된 배출량을 뺍니다."
+    },
+    {
+     "id": "3-8",
+     "no": "3.8",
+     "q": "지불해야 하는 CBAM 의무의 산정에서 무상할당은 어떻게 반영되는가?",
+     "en": "How is free allocation accounted for in the calculation of the CBAM obligation to be paid?",
+     "roles": [
+      "importer",
+      "agent",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "EU 생산자가 같은 제품을 생산할 때 받을 무상할당만큼 내재배출량에서 빼며, 전력 수입에는 이 조정이 없습니다."
+    },
+    {
+     "id": "3-9",
+     "no": "3.9",
+     "q": "CBAM 벤치마크는 어떻게 정의되었는가?",
+     "en": "How have the CBAM benchmarks been defined?",
+     "roles": [
+      "importer",
+      "agent",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "EU 배출권거래제 벤치마크를 조합하고 그 제도의 무상할당 규칙을 그대로 반영하는 원칙에 따라 CN 코드별로 정했습니다."
+    },
+    {
+     "id": "3-10",
+     "no": "3.10",
+     "q": "제3국에서 지불한 탄소가격은 CBAM에서 어떻게 차감되는가?",
+     "en": "How will the carbon price paid in a third country be discounted from the CBAM?",
+     "roles": [
+      "importer",
+      "agent",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "원산지에서 실질적으로 지불된 탄소가격에 상응하는 만큼, 승인된 CBAM 신고인이 제출할 인증서 수의 차감을 청구할 수 있습니다.",
+     "later": {
+      "text": "규정 (EU) 2025/2083의 개정으로 원산지가 아닌 제3국에서 실질적으로 지불된 탄소가격도 차감 대상이 되었습니다. 다만 내재배출량을 기본값으로 신고하면 연간 기본 탄소가격을 참조해서만 차감을 청구할 수 있습니다.",
+      "href": "#rules-ir-carbon-price",
+      "name": "제3국 탄소가격 차감 이행규정"
+     }
+    },
+    {
+     "id": "3-11",
+     "no": "3.11",
+     "q": "CBAM은 수입을 창출하는가, 그렇다면 그 수입은 어떻게 사용되는가?",
+     "en": "Will CBAM generate revenues and, if so, how will they be used?",
+     "roles": [],
+     "sectors": [],
+     "short": "예산 수입을 창출하도록 설계된 제도는 아니며, 그런 수입이 생기면 EU 예산의 자체 재원이 될 예정입니다."
+    }
+   ]
+  },
+  {
+   "no": "4",
+   "key": "s4",
+   "name": "산정 방법",
+   "items": [
+    {
+     "id": "4-1",
+     "no": "4.1",
+     "q": "기능단위란 무엇인가? 비료와 시멘트 제품의 기능단위는 왜 다르게 정의되는가?",
+     "en": "What is a functional unit? Why is the functional unit of fertilisers and cement goods defined differently?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [
+      "fertilisers",
+      "cement"
+     ],
+     "short": "같은 CN 코드 제품의 톤 단위 수량이 기본이며, 비료와 시멘트는 질소와 클링커 함량이 제품의 성능을 정하므로 그 함량으로 정의합니다."
+    },
+    {
+     "id": "4-2",
+     "no": "4.2",
+     "q": "규정 (EU) 2023/956 부속서 I에 ‘철강’ 제72류가 그렇게 열거되어 있으므로, 그 류에 속하는 모든 제품에 단일한 기능단위를 적용할 수 있는가?",
+     "en": "Can a unique functional unit be applied to all goods under the chapter 72 ‘Iron and Steel’, as it is listed like this in Annex I to Regulation (EU) 2023/956?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [
+      "steel"
+     ],
+     "short": "적용할 수 없으며, 고유 내재배출량은 8자리 CN 코드별로 따로 계산해야 합니다. 다만 CN 코드를 같은 생산공정으로 묶어야 하는 경우가 있습니다."
+    },
+    {
+     "id": "4-3",
+     "no": "4.3",
+     "q": "사업장의 정의는 무엇인가? 사업장은 현장의 법인에 따라 정해지는가? 같은 물리적 현장에 여러 사업장을 둘 수 있는가?",
+     "en": "What is the definition of an installation? Is it determined by the legal entities on site? On the same physical site can I have multiple installations?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "생산공정이 수행되는 고정된 기술 단위이며, 같은 CN 코드 제품의 생산으로 이어지는 모든 공정을 포괄하는 현장을 뜻합니다."
+    },
+    {
+     "id": "4-4",
+     "no": "4.4",
+     "q": "조강, 철강 제품, 미가공 알루미늄 및 알루미늄 제품 범주에 속하는 제품은 언제 단일한 다기능 생산공정으로 묶어야 하는가?",
+     "en": "For products under the categories: crude steel, iron and steel products, unwrought aluminium and aluminium products, when is it mandatory to group them in a unique multifunctional production process?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [
+      "steel",
+      "aluminium"
+     ],
+     "short": "같은 품목군의 CN 코드가 크기나 모양만 다르고, 종류와 수량, 비율이 같은 전구물질로 생산되는 경우에 묶어야 합니다."
+    },
+    {
+     "id": "4-5",
+     "no": "4.5",
+     "q": "비료 범주에 속하는 제품은 언제 단일한 다기능 생산공정으로 묶어야 하는가?",
+     "en": "For products under the fertilisers categories, when is it mandatory to group them in a unique multifunctional production process?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [
+      "fertilisers"
+     ],
+     "short": "농도만 다르고, 종류와 수량, 비율이 같은 전구물질로 생산되거나 같은 물질로 구성되는 경우에 묶어야 합니다."
+    },
+    {
+     "id": "4-6",
+     "no": "4.6",
+     "q": "CBAM 대상 품목이 사업장에서 여러 생산경로를 거쳐 생산되는 경우 내재배출량은 어떻게 산정해야 하는가?",
+     "en": "How should embedded emissions be calculated when a CBAM good is being produced in an installation through multiple production routes?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "모든 생산경로를 포괄하는 단일한 생산공정을 사용해 산정해야 합니다."
+    },
+    {
+     "id": "4-7",
+     "no": "4.7",
+     "q": "같은 CN 코드에 속하는 제품에 대하여 별개의 생산공정 두 개를 만들 수 있는가?",
+     "en": "Can two separate production processes be created for goods under the same CN code?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "만들 수 없습니다. 한 사업장 안에서 CN 코드 하나당 생산공정은 하나를 넘을 수 없습니다."
+    },
+    {
+     "id": "4-8",
+     "no": "4.8",
+     "q": "한 사업장 안에서 같은 CBAM 대상 품목에 대하여 EU행 생산 로트와 비EU행 생산 로트의 내재배출량을 따로 산정할 수 있는가?",
+     "en": "Within an installation and for a same CBAM good, can embedded emissions be calculated separately for EU-bound production lots and non-EU bound production lots?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "따로 산정할 수 없습니다. 생산공정을 목적지에 따라 인위적으로 나눌 수 없기 때문입니다."
+    },
+    {
+     "id": "4-9",
+     "no": "4.9",
+     "q": "부속서 II에 열거되지 않은 전구물질을 사용하여 부속서 II에 열거된 복합제품을 생산하는 경우, 전구물질의 간접배출량을 복합제품의 내재배출량에 포함해야 하는가?",
+     "en": "When producing a complex good listed in Annex II using a precursor not listed in Annex II, should indirect emissions of the precursor be included in embedded emissions of the complex good?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "포함해야 합니다. 부속서 II에 없는 전구물질의 간접배출량도 부속서 II에 열거된 복합제품의 내재배출량 산정에 들어갑니다."
+    },
+    {
+     "id": "4-10",
+     "no": "4.10",
+     "q": "서로 다른 사업장에서 온 같은 전구물질을 사용하여 복합제품을 생산하는 경우, 전구물질의 내재배출량은 어떻게 산정해야 하는가? 이행규정 (EU) 2025/2547 제14조(3)은 언제 적용할 수 있는가?",
+     "en": "When producing a complex good by using the same precursor coming from different installations, how should embedded emissions of the precursors be calculated? When can article 14(3) of Implementing Regulation (EU) 2025/2547 be applied?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "기본은 여러 사업장 값의 가중평균이며, 생산공정에 단일 또는 일부 사업장의 전구물질만 쓴다는 충분한 증거를 검증기관에 제공하면 제14조(3)을 적용할 수 있습니다."
+    },
+    {
+     "id": "4-11",
+     "no": "4.11",
+     "q": "전구물질을 사용하는 철강 제품 생산자는 최종 철강 제품의 내재배출량을 계산하기 위하여 절단 공정에 투입되는 전구물질의 질량 대신 절단 후 남은 전구물질의 질량을 사용할 수 있는가?",
+     "en": "For producers of steel products using precursors, can the mass of the precursor remaining after cutting be used instead of the mass of the precursor entering the cutting process in order to compute embedded emissions of the final steel product?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [
+      "steel"
+     ],
+     "short": "사용할 수 없습니다. 절단 활동의 배출량이 산입되지 않더라도 생산공정에 투입되는 절단 전 전구물질의 질량을 사용해야 합니다."
+    },
+    {
+     "id": "4-12",
+     "no": "4.12",
+     "q": "부분산화나 자열개질로 생산되는 수소의 경우, 산소 생산에서 발생하는 배출량이 수소의 내재배출량에 포함되는가?",
+     "en": "For hydrogen being produced through partial oxidation or autothermal reforming, are emissions from oxygen production included in the embedded emissions of hydrogen?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [
+      "hydrogen"
+     ],
+     "short": "포함되지 않습니다. 산소는 CBAM 규정 부속서 I에 없어 수소의 전구물질로 보지 않으므로 그 내재배출량을 고려하지 않습니다."
+    },
+    {
+     "id": "4-13",
+     "no": "4.13",
+     "q": "서로 다른 사업장에서 나온 액체 비료의 생산 배치 둘 이상이 혼합되어 같은 탱크에 저장되는 경우 내재배출량은 어떻게 계산해야 하는가? 물질수지 관리연속성 모델을 계산에 사용할 수 있는가?",
+     "en": "If two or more production batches of liquid fertilisers from different installations are blended and stored in the same tank, how should embedded emissions be computed? Can the mass balance chain of custody model be used in calculations?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [
+      "fertilisers"
+     ],
+     "short": "같은 CN 코드 제품이면 배치들의 배출량을 가중평균하여 보고해야 하며, 물질수지 관리연속성 모델은 추적성의 증거로 사용할 수 없습니다."
+    },
+    {
+     "id": "4-14",
+     "no": "4.14",
+     "q": "내재배출량을 산정하기 위한 해당 기간은 언제인가? 이전 연도의 데이터를 사용할 수 있는가?",
+     "en": "What is the relevant time period for calculating embedded emissions? Can data from previous years be used?",
+     "roles": [
+      "operator",
+      "importer",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "기본 기준 기간은 역년(달력상 연도) 전체이며, 2026년보다 앞선 기간은 보고기간이 될 수 없습니다. 이전 연도 데이터는 해당 기간의 데이터가 없고 생산 조건을 계속 대표할 때만 사용할 수 있습니다."
+    },
+    {
+     "id": "4-15",
+     "no": "4.15",
+     "q": "단순제품과 복합제품이란 무엇인가?",
+     "en": "What are simple and complex goods?",
+     "roles": [],
+     "sectors": [],
+     "short": "단순제품은 내재배출량을 0으로 보는 투입 물질로 생산한 제품이고, 복합제품은 그 자체가 CBAM 대상 품목인 전구물질을 사용하여 생산한 제품입니다."
+    },
+    {
+     "id": "4-16",
+     "no": "4.16",
+     "q": "직접배출량과 간접배출량이란 무엇인가?",
+     "en": "What are direct and indirect emissions?",
+     "roles": [],
+     "sectors": [],
+     "short": "직접배출량은 열과 냉기의 생산을 포함한 생산공정의 배출량이고, 간접배출량은 생산 중에 소비되는 전력의 생산에서 나오는 배출량입니다."
+    },
+    {
+     "id": "4-17",
+     "no": "4.17",
+     "q": "‘버블접근법’이란 무엇이며 어떻게 작동하는가?",
+     "en": "What is the ‘bubble approach’ and how does it work?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "한 사업장이 복합제품과 그 전구물질을 생산하고 전구물질을 그 복합제품에 전부 사용하는 경우, 하나의 공동 생산공정으로 정의하는 방법입니다."
+    },
+    {
+     "id": "4-18",
+     "no": "4.18",
+     "q": "수입된 CBAM 대상 품목이 EU산 전구물질(예: 선철)을 사용하여 생산된 경우, 이를 산정에서 고려해야 하는가?",
+     "en": "If an imported CBAM good was produced using precursors from the EU (e.g. pig iron) – would this have to be considered in the calculation?",
+     "roles": [
+      "operator",
+      "importer",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "EU에서 생산된 전구물질의 고유 내재배출량은 0으로 계산합니다. 다만 사용한 전구물질의 수량은 보고해야 합니다."
+    },
+    {
+     "id": "4-19",
+     "no": "4.19",
+     "q": "복합 재료 제품(composite goods)의 내재배출량 산정에 흡수 규칙을 적용할 수 있는가?",
+     "en": "Can the absorption rule be applied for the calculation of embedded emissions of composite goods?",
+     "roles": [
+      "operator",
+      "importer"
+     ],
+     "sectors": [],
+     "short": "적용할 수 없습니다. 흡수 규칙은 제품의 원산지 결정에 쓰는 개념이며, 내재배출량 산정은 완전히 다른 규칙을 따릅니다."
+    },
+    {
+     "id": "4-20",
+     "no": "4.20",
+     "q": "CBAM 대상 품목의 생산에 대한 간접배출량은 어떻게 결정되는가?",
+     "en": "How are indirect emissions for the production of CBAM goods determined?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "생산 중에 소비된 전력량에 적용되는 전력배출계수를 곱하여 결정하며, 시멘트, 비료, 괴성화 철광석에 대해서만 고려합니다."
+    },
+    {
+     "id": "4-21",
+     "no": "4.21",
+     "q": "현장 내 운송에서 발생하는 배출량을 산정에 포함해야 하는가?",
+     "en": "Should emissions from on-site transportation be included in the calculation?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "컨베이어 벨트, 배관 등 고정 설비를 이용한 운송의 배출량은 포함되고, 트럭, 지게차 등 이동식 기계의 배출량은 제외됩니다."
+    },
+    {
+     "id": "4-22",
+     "no": "4.22",
+     "q": "내재배출량을 결정할 때 배출량을 줄이기 위하여 탄소 포집·활용(CCU)/탄소 포집·저장(CCS)을 사용할 수 있는가?",
+     "en": "Can carbon capture and use (CCU) / carbon capture and storage (CCS) be used to reduce emissions for the purpose of determining embedded emissions?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "특정 기준을 충족하면 반영할 수 있습니다. 포집한 이산화탄소가 제품에 영구적으로 화학적으로 결합되거나 장기 지질 저장소로 이송되어야 합니다."
+    },
+    {
+     "id": "4-23",
+     "no": "4.23",
+     "q": "석유회수증진(EOR)은 내재배출량 산정에서 차감 대상이 될 수 있는가?",
+     "en": "Is enhanced oil recovery (EOR) eligible for deduction in the calculation of embedded emissions?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "석유 채굴 현장이 장기 지질 저장소를 제공하고 탄소 포집·저장에 적용되는 것과 동일한 조건을 충족하면, 주입된 이산화탄소는 이론적으로 차감 대상이 될 수 있습니다."
+    },
+    {
+     "id": "4-24",
+     "no": "4.24",
+     "q": "전과정평가(LCA)/전과정 목록 데이터베이스의 배출계수는 인정되는가?",
+     "en": "Are emission factors from life-cycle assessments (LCA) / life-cycle inventory databases accepted?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "인정되지 않습니다. 전과정평가나 전과정 목록 데이터베이스의 배출계수는 내재배출량 산정에 사용할 수 없습니다."
+    },
+    {
+     "id": "4-25",
+     "no": "4.25",
+     "q": "기본값이란 무엇인가? 어떻게 작동하는가?",
+     "en": "What are the default values? How does this work?",
+     "roles": [
+      "importer",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "전력 외 품목에 검증된 실제 데이터가 없을 때 쓰는 국가·연도별 값이며, 마크업은 비료 1%, 그 밖은 2026년 10%, 2027년 20%, 2028년부터 30%입니다."
+    },
+    {
+     "id": "4-26",
+     "no": "4.26",
+     "q": "기본값은 어떻게 정해졌는가?",
+     "en": "How were the default values determined?",
+     "roles": [
+      "importer",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "공동연구센터가 2023년에 수립한 방법론을 바탕으로, 공개된 최선의 데이터와 전환기간에 제3국 생산자가 제공한 데이터를 사용하여 정했습니다."
+    },
+    {
+     "id": "4-27",
+     "no": "4.27",
+     "q": "바이오매스 사용에서 발생하는 배출량은 어떻게 계산해야 하는가?",
+     "en": "How should emissions resulting from the use of biomass be accounted for?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "공정 투입물로 쓰면 배출량을 계산하지 않고, 연료로 쓰면 재생에너지 지침의 관련 기준을 충족하지 않는 한 배출량을 계산합니다."
+    },
+    {
+     "id": "4-28",
+     "no": "4.28",
+     "q": "한 설비를 여러 생산공정이 동시에 사용하는 경우, 그 설비의 배출량을 각 생산공정에 어떻게 귀속시키는가?",
+     "en": "If a facility is used simultaneously by multiple production processes, how do you attribute the emissions from that facility to each production process?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "공유 설비의 투입물, 산출물, 배출량은 이행규정 (EU) 2025/2547 부속서 III의 원칙과 규칙에 따라 적절한 몫으로 각 생산공정에 귀속합니다."
+    },
+    {
+     "id": "4-29",
+     "no": "4.29",
+     "q": "판매 가능한 규격 외 제품을 활동수준의 결정에 고려해야 하는가?",
+     "en": "Should saleable off-spec products be considered for the determination of the activity level?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "활동수준에 포함합니다. 다만 그 제품이 규정 (EU) 2023/956 부속서 I에 열거되어 있어야 합니다."
+    },
+    {
+     "id": "4-30",
+     "no": "4.30",
+     "q": "CBAM 대상 품목으로 분류되는 최종 제품이 실제로는 금속 부품(CBAM 대상 품목)과 다른 재료(CBAM 대상 품목으로 보지 않음)를 함께 조립한 것으로 이루어진 경우, 소량 임계값의 충족 여부를 평가할 때 어떤 질량을 계산해야 하는가? 그 최종 제품의 내재배출량은 어떻게 계산해야 하는가?",
+     "en": "If a final good classified as a CBAM good is in fact consisting of a metal part (a CBAM good) and another material (not considered as a CBAM good) assembled together: what mass should be accounted for when evaluating whether the de minimis threshold is met? How should the embedded emissions of that final good be computed?",
+     "roles": [
+      "importer",
+      "operator"
+     ],
+     "sectors": [
+      "steel",
+      "aluminium"
+     ],
+     "short": "임계값은 세관신고에 기재된 해당 CN 코드의 순중량으로 평가하고, 실제값에 근거한 내재배출량은 금속 부품의 내재배출량만으로 계산합니다."
+    },
+    {
+     "id": "4-31",
+     "no": "4.31",
+     "q": "내재배출량을 결정할 때 철강 및 알루미늄 제품의 어떤 가공 공정을 고려해야 하는가?",
+     "en": "Which transformation processes of iron and steel and aluminium products need to be taken into account for determining the embedded emissions?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [
+      "steel",
+      "aluminium"
+     ],
+     "short": "생산공정과 직접 또는 간접으로 연결된 모든 공정을 고려하며, 절단, 용접, 마무리와 철강 제품의 도금은 제외합니다. 다만 철강 제품의 아연도금은 포함합니다."
+    },
+    {
+     "id": "4-32",
+     "no": "4.32",
+     "q": "산정 결과 CBAM 의무가 음수가 되면 어떻게 되는가?",
+     "en": "What happens if the calculation results in a negative CBAM obligation?",
+     "roles": [
+      "importer"
+     ],
+     "sectors": [],
+     "short": "그 제품의 CBAM 의무는 0으로 정하며, 음수 값은 같은 신고인의 다른 CBAM 대상 품목에 대한 CBAM 의무에서 차감할 수 없습니다."
+    }
+   ]
+  },
+  {
+   "no": "5",
+   "key": "s5",
+   "name": "인정과 검증",
+   "items": [
+    {
+     "id": "5-1",
+     "no": "5.1",
+     "q": "인정받은 CBAM 검증기관이 되려면 어떤 적격성이 필요한가?",
+     "en": "What competence is required to qualify as an accredited CBAM verifier?",
+     "roles": [
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "EN ISO 14065와 17029, 데이터와 정보의 심사, 인정·검증·배출량 산정 규칙에 관한 지식을 입증하고 독립성과 공평성을 갖추어야 합니다."
+    },
+    {
+     "id": "5-2",
+     "no": "5.2",
+     "q": "인정받은 CBAM 검증기관이 되려면 어디에 신청할 수 있는가?",
+     "en": "Where can I apply to become an accredited CBAM verifier?",
+     "roles": [
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "CBAM 인정을 제공하는 EU 회원국의 국가인정기구에 신청하며, 제3국에 설립된 회사는 그중 어느 곳에나 신청할 수 있습니다.",
+     "later": {
+      "text": "CBAM 규정의 EEA 협정 편입이 2026년 11월 18일에 발효했고, EU 집행위원회는 노르웨이와 아이슬란드가 인정한 검증기관의 등록을 2026년 12월 1일부터 시작한다고 안내했습니다.",
+      "href": "#rules-eea",
+      "name": "CBAM의 EEA 협정 편입(노르웨이·아이슬란드)"
+     }
+    },
+    {
+     "id": "5-3",
+     "no": "5.3",
+     "q": "CBAM 인정 신청에 수수료가 있는가?",
+     "en": "Is there a fee for applying for CBAM accreditation?",
+     "roles": [
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "있습니다. 수수료는 각 회원국의 국가인정기구가 정하며, 인정 비용은 신청인의 규모와 소재지, 활동 그룹의 수 등에 따라 달라집니다."
+    },
+    {
+     "id": "5-4",
+     "no": "5.4",
+     "q": "EU 국가인정기구는 인정 신청을 어떻게 처리하는가?",
+     "en": "How will the EU national accreditation body process the application for accreditation?",
+     "roles": [
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "제출된 정보를 검토하고, 신청인의 시설을 방문해 내부 검증 문서 등을 평가하며, 직원의 검증 업무 수행과 적격성을 참관합니다."
+    },
+    {
+     "id": "5-5",
+     "no": "5.5",
+     "q": "CBAM 인정은 영구히 유지되는가?",
+     "en": "Does CBAM accreditation last forever?",
+     "roles": [
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "영구히 유지되지 않습니다. 5년 동안만 유효하며, 국가인정기구의 재평가를 거쳐 같은 기간으로 다시 인정받을 수 있습니다."
+    },
+    {
+     "id": "5-6",
+     "no": "5.6",
+     "q": "인정을 받은 CBAM 검증기관은 어느 사업장이든 검증할 수 있는가?",
+     "en": "Once accredited, can a CBAM verifier verify any installation?",
+     "roles": [
+      "verifier",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "전 세계 어디에서나 검증할 수 있습니다. 다만 사업장이 인정받지 않은 범위의 품목을 생산하면 그 사업장을 검증할 자격이 없을 수 있습니다."
+    },
+    {
+     "id": "5-7",
+     "no": "5.7",
+     "q": "CBAM 검증기관은 어떤 국제표준화기구 표준을 충족해야 하는가?",
+     "en": "Which ISO standards must be met by CBAM verifiers?",
+     "roles": [
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "EN ISO 17029와, 그 관련 부문 적용 표준인 EN ISO 14065의 준수를 모두 입증해야 합니다."
+    },
+    {
+     "id": "5-8",
+     "no": "5.8",
+     "q": "인정받은 CBAM 검증기관은 검증 업무를 제3국에 있는 현지 지점이나 자회사에 외주할 수 있는가? 이 현지 지점이나 자회사는 별도의 CBAM 인정을 받아야 하는가?",
+     "en": "Can an accredited CBAM verifier outsource the verification work to a local branch or subsidiary company located in a third country? Would this local branch or subsidiary need to obtain a separate CBAM accreditation?",
+     "roles": [
+      "verifier",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "일부 검증 활동은 다른 검증기관에 외주할 수 있습니다. 다만 사업자의 동의가 필요하며, 검증보고서의 발행과 기술 검토는 외주할 수 없습니다."
+    },
+    {
+     "id": "5-9",
+     "no": "5.9",
+     "q": "보고된 CBAM 배출량 정보의 신뢰성은 어떻게 보장되는가?",
+     "en": "How will the reliability of the reported information on CBAM emissions be ensured?",
+     "roles": [
+      "importer",
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "2026년 1월 1일부터 수입된 제품의 신고된 실제배출량은 인정받은 검증기관이 검증하고, CBAM 신고서는 집행위원회와 국가 관할당국이 검토합니다."
+    },
+    {
+     "id": "5-10",
+     "no": "5.10",
+     "q": "수입한 CBAM 대상 품목의 내재배출량을 검증받으려면 누구에게 연락할 수 있는가?",
+     "en": "Who can I contact to verify the embedded emissions in my imported CBAM goods?",
+     "roles": [
+      "importer",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "검증은 제품을 생산한 제3국 사업자만 받기로 결정할 수 있으며, 사업자는 CBAM 인정을 받은 어느 검증기관이든 이용할 수 있습니다."
+    },
+    {
+     "id": "5-11",
+     "no": "5.11",
+     "q": "나는 수입자이다. 민간 기관이 유료 검증 서비스를 제안하며 연락해 오고 있다. 이것은 정당한가?",
+     "en": "I am an importer. Private organisations are contacting me to offer a paid verification services. Is this legit?",
+     "roles": [
+      "importer",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "제품을 생산한 제3국 사업자가 아닌 곳에서 검증보고서를 제공하겠다고 연락했다면 사기일 가능성이 높습니다."
+    },
+    {
+     "id": "5-12",
+     "no": "5.12",
+     "q": "나는 CBAM 대상 품목을 수입한다. 2027년 9월 30일까지 제출해야 하는 첫 CBAM 신고서에 검증된 실제배출량을 사용할 수 있도록 하려면 어떻게 해야 하는가?",
+     "en": "I import CBAM goods. How can I make sure that I will be able to use actual verified emissions for my first CBAM declaration due by 30 September 2027?",
+     "roles": [
+      "importer",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "첫 단계는 제품을 생산한 사업자에게 연락하여 검증된 실제배출량을 제공할 의향이 있는지 문의하는 것입니다."
+    },
+    {
+     "id": "5-13",
+     "no": "5.13",
+     "q": "나는 수입자이다. 내 검증보고서의 잘못에 대하여 내가 책임을 지는가?",
+     "en": "I am an importer. Am I responsible for a mistake in my verification report?",
+     "roles": [
+      "importer"
+     ],
+     "sectors": [],
+     "short": "책임을 집니다. 검증보고서를 포함한 CBAM 신고서 내용의 법적 책임은 신고인만 지며, 제3자의 잘못된 정보로 생긴 오류라면 관할당국이 과징금을 줄일 수 있습니다."
+    },
+    {
+     "id": "5-14",
+     "no": "5.14",
+     "q": "집행위원회는 검증에 관한 가이던스와 교육을 제공하는가?",
+     "en": "Will the Commission provide guidance documents and trainings on verification?",
+     "roles": [],
+     "sectors": [],
+     "short": "제공합니다. 조세총국의 CBAM 웹페이지에서 정보와 교육 자료를 정기적으로 제공하며, 산정과 인정, 검증 규칙을 설명하는 가이던스도 공개합니다."
+    },
+    {
+     "id": "5-15",
+     "no": "5.15",
+     "q": "나는 사업자이다. 인정받은 검증기관과 매년 현장검증 일정을 잡아야 하는가?",
+     "en": "I am operator. Do I need to set up a site visit with the accredited verifier every year?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "원칙적으로 대면 현장검증이 필요합니다. 엄격한 조건에서, 직전 보고기간에 대면 현장검증을 했으면 원격으로 대체하고 앞선 두 보고기간에 모두 했으면 면제할 수 있습니다."
+    },
+    {
+     "id": "5-16",
+     "no": "5.16",
+     "q": "러시아의 침략 전쟁이라는 어려운 상황에도 불구하고 검증기관은 우크라이나에 있는 사업장의 대면 현장검증을 수행해야 하는가?",
+     "en": "Will verifiers be required to carry out a physical site visit of installations in Ukraine, despite the challenging situation of Russia’s war of aggression?",
+     "roles": [
+      "verifier",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "원격 현장검증으로 대신할 수 있습니다. 다만 검증기관은 그 상황을 극복할 수 없음을 확인하고 합리적 보증을 얻을 조치를 해야 합니다."
+    },
+    {
+     "id": "5-17",
+     "no": "5.17",
+     "q": "나는 신고인이다. 특정 제품에 대한 검증된 실제배출량을 제공하려면 어느 검증보고서를 사용해야 하는가?",
+     "en": "I am a declarant. Which verification report should I use to provide actual verified emissions for a given good?",
+     "roles": [
+      "importer"
+     ],
+     "sectors": [],
+     "short": "제품의 생산 연도에 해당하는 보고서를 사용합니다. 생산 연도는 수입 연도로 추정하되 증거로 달리 입증할 수 있으며, 2026년 수입분의 보고기간은 2026년입니다."
+    },
+    {
+     "id": "5-18",
+     "no": "5.18",
+     "q": "나는 사업자이다. 내 사업장에서 사용되었지만 생산되지 않은 전구물질에 대하여 검증된 실제배출량에 의존할 수 있는가?",
+     "en": "I am an operator. Can I rely on actual verified emissions for precursors used but not produced in my installation?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "사용할 수 있습니다. 이때 전구물질을 생산하는 사업장의 사업자가 검증된 실제배출량을 제공해야 하며, 기본값을 사용할 수도 있습니다."
+    },
+    {
+     "id": "5-19",
+     "no": "5.19",
+     "q": "검증 인력(검증팀장 및 기술 검토자)에게 영어 능력 증명이 요구되는가?",
+     "en": "Is proof of English language proficiency required for verification personnel (lead verifiers and technical reviewers)?",
+     "roles": [
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "검증팀장은 영어로 효과적으로 의사소통할 적격성을 입증해야 하며, 독립 검토자도 영어로 효과적으로 의사소통할 수 있어야 합니다."
+    },
+    {
+     "id": "5-20",
+     "no": "5.20",
+     "q": "2025년에 생산되었지만 2026년에 수입된 제품은 생산 연도와 관계없이 CBAM의 적용을 받는가?",
+     "en": "Are goods produced in 2025 but imported in 2026 subject to CBAM, irrespective of the production year?",
+     "roles": [
+      "importer",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "적용됩니다. 제품의 생산 시기와 관계없이, 자유유통을 위한 반출의 세관신고가 EU 회원국 세관당국에 수리되는 시점이 기준입니다."
+    },
+    {
+     "id": "5-21",
+     "no": "5.21",
+     "q": "다른 사업장에서 생산된 전구물질의 배출량은 어떻게 반영해야 하는가?",
+     "en": "How should emissions from precursors produced at another installation be accounted for?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [],
+     "short": "기본값을 사용하거나, 전구물질의 사업장에 해당하는 검증보고서가 있으면 검증된 실제배출량을 반영할 수 있습니다."
+    }
+   ]
+  },
+  {
+   "no": "6",
+   "key": "s6",
+   "name": "부문별 규칙",
+   "items": [
+    {
+     "id": "6-1",
+     "no": "6.1",
+     "q": "시멘트는 CBAM의 범위에서 복합제품으로 정의되는가?",
+     "en": "Is cement defined as a complex good in the scope of the CBAM?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [
+      "cement"
+     ],
+     "short": "복합제품으로 정의됩니다. 시멘트의 전구물질인 클링커 자체가 CBAM의 범위에 속하기 때문입니다."
+    },
+    {
+     "id": "6-2",
+     "no": "6.2",
+     "q": "비료 생산에 수반되는 발열 화학반응은 직접배출량으로 계산되는가?",
+     "en": "Are the exothermic chemical reactions involved in fertiliser production accounted for as direct emissions?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [
+      "fertilisers"
+     ],
+     "short": "반응으로 생성된 CO2가 배출되면 직접배출량으로 계산하며, 천연가스를 수소로 전환할 때 나오는 배출량도 마찬가지입니다."
+    },
+    {
+     "id": "6-3",
+     "no": "6.3",
+     "q": "요소에 결합된 CO2를 음의 배출량으로 계산할 수 있는가?",
+     "en": "Can CO2 bound in urea be counted as negative emissions?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [
+      "fertilisers"
+     ],
+     "short": "계산할 수 없습니다. 암모니아 생산에서 생성되어 요소 생산으로 이전된 CO2는 암모니아 생산의 배출량으로 계산됩니다."
+    },
+    {
+     "id": "6-4",
+     "no": "6.4",
+     "q": "철강 제품의 내재배출량을 산정할 때 석회 소성로나 코크스로 설비와 같은 보조 공정이 경계 산정에 포함되는가?",
+     "en": "When calculating the embedded emission of steel products, are auxiliary processes such as lime kilns or coke oven plants included in the boundary calculation?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [
+      "steel"
+     ],
+     "short": "포함되지 않습니다. 산출물인 석회와 코크스가 CBAM 대상 품목이 아니기 때문이며, 전구물질로도 보지 않습니다."
+    },
+    {
+     "id": "6-5",
+     "no": "6.5",
+     "q": "철광석 펠렛은 CBAM의 범위에 속하는가?",
+     "en": "Do iron ore pellets fall within the scope of CBAM?",
+     "roles": [
+      "operator",
+      "importer",
+      "agent"
+     ],
+     "sectors": [
+      "steel"
+     ],
+     "short": "CBAM의 범위에 속하며, CN 코드 2601 12 00에 해당합니다."
+    },
+    {
+     "id": "6-6",
+     "no": "6.6",
+     "q": "알루미늄/철강 제품의 내재배출량은 합금 등급별로 따로 결정해야 하는가?",
+     "en": "Should embedded emissions of aluminium/steel goods be determined separately for different alloy grades?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [
+      "steel",
+      "aluminium"
+     ],
+     "short": "합금 등급별로 따로 결정하지 않으며, 합금 원소의 함량이 달라도 CN 코드별로 계산해 보고해야 합니다."
+    },
+    {
+     "id": "6-7",
+     "no": "6.7",
+     "q": "CBAM은 EU 회원국의 배타적 경제수역(EEZ)에서 생산된 전력에 적용되는가?",
+     "en": "Does CBAM apply to electricity generated in the Exclusive Economic Zone (EEZ) of EU Member States?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [
+      "electricity"
+     ],
+     "short": "적용되지 않으며, 이 전력에 대해서는 승인된 CBAM 신고인 지위를 신청할 의무도 없습니다."
+    },
+    {
+     "id": "6-8",
+     "no": "6.8",
+     "q": "확정기간에 전력 수입에 대한 승인된 CBAM 신고인은 누구인가?",
+     "en": "Who is the CBAM authorised declarant for electricity imports in the definitive period?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [
+      "electricity"
+     ],
+     "short": "세관신고에 자신의 CBAM 계정 번호를 기재하는 수입자 또는 간접 세관 대리인이며, EU 밖에 설립된 수입자는 간접 세관 대리인을 지정해야 합니다."
+    },
+    {
+     "id": "6-9",
+     "no": "6.9",
+     "q": "확정기간에 전력 수입에 대하여 누가 ‘승인된 CBAM 신고인’이 되기 위하여 신청해야 하는가?",
+     "en": "Who should apply to become an “authorised CBAM declarant” for electricity imports in the definitive period?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [
+      "electricity"
+     ],
+     "short": "전력 수입자나 그 간접 세관 대리인이 신청할 수 있으며, 송전 용량이 명시적 용량 할당으로 배분되면 승인 절차에 특별 제도가 있습니다."
+    },
+    {
+     "id": "6-10",
+     "no": "6.10",
+     "q": "수입 전력의 내재배출량을 결정하는 데 어떤 CO2 배출계수를 사용해야 하는가?",
+     "en": "Which CO2 emission factors should be used to determine the embedded emissions for imported electricity?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [
+      "electricity"
+     ],
+     "short": "이행규정 (EU) 2025/2621 부속서 III의 국가별 기본값을 사용하고, 생산국의 특정 기본값이 없으면 EU의 CO2 배출계수를 사용합니다.",
+     "later": {
+      "text": "유럽의회와 EU 이사회가 합의한 개정안은 전력의 배출계수를 모든 발전원의 평균으로 바꾸어 2026년 1월 1일 이후 수입분부터 적용하도록 하며, 공식 채택을 기다리고 있습니다.",
+      "href": "#rules-cbam-downstream",
+      "name": "CBAM 하류제품 확대·우회방지 개정안"
+     }
+    },
+    {
+     "id": "6-11",
+     "no": "6.11",
+     "q": "CBAM은 경유 전력에 어떻게 적용되는가?",
+     "en": "How does CBAM apply to electricity in transit?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [
+      "electricity"
+     ],
+     "short": "제3국에서 생산되어 EU로 수입되는 전력에는 적용되고, EU에서 생산되었거나 EU를 통과만 하는 전력에는 적용되지 않습니다."
+    },
+    {
+     "id": "6-12",
+     "no": "6.12",
+     "q": "전력의 실제 내재배출량을 신고하기 위한 요건, 이른바 ‘조건성’은 무엇인가?",
+     "en": "What are the requirements to declare actual embedded emissions of electricity, the so called “conditionality”?",
+     "roles": [
+      "importer",
+      "agent",
+      "operator"
+     ],
+     "sectors": [
+      "electricity"
+     ],
+     "short": "전력구매계약이 있고, EU 송전망에 직접 연결되었거나 송전 혼잡이 없었으며, 화석연료 CO2 배출이 kWh당 550그램 이하이고, 연계선 용량이 확정적으로 지정되어야 합니다.",
+     "later": {
+      "text": "유럽의회와 EU 이사회가 합의한 개정안은 송전망 직접 연결 또는 혼잡 부재 조건을 없애는 등 요건을 고쳐 2026년 1월 1일 이후 수입분부터 적용하도록 하며, 공식 채택을 기다리고 있습니다.",
+      "href": "#rules-cbam-downstream",
+      "name": "CBAM 하류제품 확대·우회방지 개정안"
+     }
+    },
+    {
+     "id": "6-13",
+     "no": "6.13",
+     "q": "전력의 내재배출량을 결정하기 위한 시스템 경계는 무엇인가?",
+     "en": "Which are the system boundaries to determine the embedded emissions of electricity?",
+     "roles": [
+      "operator",
+      "verifier"
+     ],
+     "sectors": [
+      "electricity"
+     ],
+     "short": "전력 생산 중의 직접 CO2 배출량만 포함하며, 풍력 터빈의 생산과 설치 같은 상류 배출량은 고려하지 않습니다."
+    }
+   ]
+  },
+  {
+   "no": "7",
+   "key": "s7",
+   "name": "세관",
+   "items": [
+    {
+     "id": "7-1",
+     "no": "7.1",
+     "q": "수입자는 세관신고와 CBAM 신고서에 대하여 서로 다른 세관 대리인을 이용할 수 있는가?",
+     "en": "Can an importer use different customs representatives for the customs declaration and the CBAM declaration?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "이용할 수 있고 신고서의 기술적 제출도 위임할 수 있으나, 법적 책임은 승인된 CBAM 신고인에게 남습니다. 수입자가 EU 밖에 설립된 경우에는 간접 세관 대리인이 승인된 CBAM 신고인이 되어야 합니다.",
+     "later": {
+      "text": "2027년 1월 1일부터 CBAM을 전면 적용하는 노르웨이와 아이슬란드에 설립된 수입자는 EU로 수입할 때 CBAM 목적의 간접 세관 대리인을 두지 않아도 됩니다.",
+      "href": "#rules-eea",
+      "name": "CBAM의 EEA 협정 편입(노르웨이·아이슬란드)"
+     }
+    },
+    {
+     "id": "7-2",
+     "no": "7.2",
+     "q": "간접 세관 대리인이 CBAM 신고서 제출을 수행하는 데 동의하지 않으면 어떻게 되는가?",
+     "en": "What happens if an indirect customs representative does not agree to carry out CBAM declaration?",
+     "roles": [
+      "agent",
+      "importer"
+     ],
+     "sectors": [],
+     "short": "거부는 수입자가 EU에 설립된 경우에만 가능하며, 이때 간접 세관 대리인은 수입자에게 CBAM 요건을 준수할 의무가 있음을 알려야 합니다.",
+     "later": {
+      "text": "2027년 1월 1일부터 CBAM을 전면 적용하는 노르웨이와 아이슬란드에 설립된 수입자는 EU로 수입할 때 CBAM 목적의 간접 세관 대리인을 두지 않아도 됩니다.",
+      "href": "#rules-eea",
+      "name": "CBAM의 EEA 협정 편입(노르웨이·아이슬란드)"
+     }
+    },
+    {
+     "id": "7-3",
+     "no": "7.3",
+     "q": "직접 세관 대리인은 EU 영역에 설립된 회사를 위하여 승인된 CBAM 신고인으로 행동할 수 있는가?",
+     "en": "Can a direct customs representative act as a CBAM authorised declarant for companies established in the territory of the EU?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "직접 세관 대리인을 지정해도 CBAM 목적상 신고인은 수입자이며, CBAM 의무에 대한 책임도 계속 수입자가 집니다."
+    },
+    {
+     "id": "7-4",
+     "no": "7.4",
+     "q": "수입자가 제3국에 등록된 회사의 지점이고 둘이 같은 EORI 번호를 공유하는 경우, 관련 국가 관할당국은 어디인가?",
+     "en": "Which is the relevant NCA in case an importer is a branch of a company registered in a third country, and both share the same EORI number?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "지점이 CBAM 규정 제3조(18)의 정의를 충족하면 지점이 설립된 회원국의 관할당국이고, 그렇지 않으면 간접 세관 대리인이 대리해야 합니다."
+    },
+    {
+     "id": "7-5",
+     "no": "7.5",
+     "q": "EU를 통과하는 제품을 CBAM에 따라 신고해야 하는가?",
+     "en": "Must goods transiting in the EU be declared under CBAM?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "신고 대상이 아닙니다. CBAM은 EU로 자유유통을 위하여 반출되는 제품에만 적용되며, 임시수입으로 신고된 제품에는 적용되지 않습니다."
+    },
+    {
+     "id": "7-6",
+     "no": "7.6",
+     "q": "수입 이외의 세관 절차(예: 임시수입)를 준수하지 않아 EU 안에서 자유유통에 들어갔고, 그 불이행 절차를 통하여 모든 관세와 세금이 이미 납부된 CBAM 대상 품목에도 CBAM 의무가 적용되는가?",
+     "en": "Will the CBAM obligation apply to CBAM goods that have entered free circulation within the EU due to non-compliance with a customs procedure other than import (e.g., temporary admission), and for which all duties and taxes have already been paid through the said non-compliance procedure?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "자유유통을 위하여 반출하려면 CBAM 요건이 충족되어야 하며, 충족되지 않은 제품에는 세관당국이 몰수와 매각 또는 폐기 등의 조치를 합니다."
+    },
+    {
+     "id": "7-7",
+     "no": "7.7",
+     "q": "역내가공 제도에 놓인 CBAM 대상 품목을 신고해야 하는가?",
+     "en": "Do I need to declare CBAM goods that are placed under the inward processing regime?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "역내가공에 놓인 동안에는 CBAM 의무가 발생하지 않습니다. 다만 그 제품이나 가공된 제품이 자유유통을 위하여 반출되면 의무가 적용됩니다."
+    },
+    {
+     "id": "7-8",
+     "no": "7.8",
+     "q": "내가 수입한 CBAM 대상 품목에 관세 유예가 적용된다. 나는 CBAM에서 면제되는가?",
+     "en": "There is a tariff suspension on the CBAM good that I have imported. Am I exempt from the CBAM?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "면제되지 않습니다. 관세 유예는 CBAM 의무에 아무런 영향을 주지 않으며, 의무는 그대로 적용됩니다."
+    },
+    {
+     "id": "7-9",
+     "no": "7.9",
+     "q": "간접 세관 대리인이 일부 제품에 대해서만 CBAM 신고인으로 활동하고 다른 제품에 대해서는 활동하지 않기로 동의하면 어떻게 되는가? 그들은 CBAM 신고인으로 활동하는 제품에 대한 세관신고와 그렇지 않은 제품에 대한 세관신고, 두 가지 서로 다른 세관신고를 제출해야 하는가?",
+     "en": "What happens if indirect customs representatives agree to act as CBAM declarants only for some goods but not for others? Do they need to submit two different customs declarations, one for the goods for which they act as CBAM declarant and one for which they do not?",
+     "roles": [
+      "agent"
+     ],
+     "sectors": [],
+     "short": "간접 세관 대리인은 자신이 CBAM 신고인을 맡는 제품과 맡지 않는 제품을 나누어 세관신고를 두 건으로 제출해야 합니다."
+    },
+    {
+     "id": "7-10",
+     "no": "7.10",
+     "q": "‘신고인 기록 기재’(EIDR 승인)를 보유한 간접 세관 대리인은 세관 목적상 EU 수입자를 대신하여 행동하는 경우에도 CBAM 신고인으로 행동하는 것을 거부할 수 있는가?",
+     "en": "Can an indirect customs representative holding an “Entry into the Declarants Records” (EIDR authorisation) also refuse to act as CBAM declarant if acting on behalf of an EU-importer for customs purposes?",
+     "roles": [
+      "agent"
+     ],
+     "sectors": [],
+     "short": "거부할 수 있습니다. 간접 세관 대리인의 거부에 관한 일반 규정이 신고인 기록 기재(EIDR) 승인을 보유한 자에게도 적용됩니다."
+    },
+    {
+     "id": "7-11",
+     "no": "7.11",
+     "q": "CBAM 의무의 면제는 TORO가 사용되는 경우를 포함하여 역내가공 EX/IM(사전 수출)에도 적용되는가?",
+     "en": "Does the exemption from the CBAM obligations apply to inward processing EX/IM (prior exportation), including where a TORO is used?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "면제가 적용됩니다. 역내가공으로 신고된 비EU 원재료는 자유유통을 위하여 반출되지 않아 CBAM 대상이 아니며, 권리 및 의무의 이전(TORO)을 사용해도 같습니다."
+    },
+    {
+     "id": "7-12",
+     "no": "7.12",
+     "q": "EU 관세영역과 CBAM의 적용에 관하여 북아일랜드의 현재 지위는 어떠한가?",
+     "en": "What is the current status of Northern Ireland with respect to the Customs territory of the EU and the application of CBAM?",
+     "roles": [
+      "importer"
+     ],
+     "sectors": [],
+     "short": "북아일랜드에는 CBAM이 적용되지 않습니다. CBAM이 윈저 프레임워크 부속서 2에 열거되어 있지 않기 때문입니다."
+    },
+    {
+     "id": "7-13",
+     "no": "7.13",
+     "q": "북아일랜드는 EU 관세영역의 일부인가?",
+     "en": "Is Northern Ireland part of the customs territory of the EU?",
+     "roles": [
+      "importer"
+     ],
+     "sectors": [],
+     "short": "EU 관세영역의 일부가 아닙니다. 다만 윈저 프레임워크에 따라 북아일랜드와 관련하여 EU 관세법이 적용됩니다."
+    },
+    {
+     "id": "7-14",
+     "no": "7.14",
+     "q": "북아일랜드 이외의 영국 지역이나 제3국을 원산지로 하여 북아일랜드를 거쳐 EU로 들어오는 제품은 CBAM의 적용을 받는가?",
+     "en": "Are goods originating from parts of the United Kingdom other than Northern Ireland or third countries transiting via Northern Ireland to the EU subject to CBAM?",
+     "roles": [
+      "importer"
+     ],
+     "sectors": [],
+     "short": "EU에서 자유유통을 위하여 반출되면 적용됩니다. 다만 북아일랜드에서 생산되거나 자유유통을 위하여 반출된 제품에는 적용되지 않습니다."
+    },
+    {
+     "id": "7-15",
+     "no": "7.15",
+     "q": "EU 원산지는 어떻게 증빙해야 하는가?",
+     "en": "How should EU origin be documented?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "코드 Y237을 사용합니다. 원산지는 다른 비특혜원산지와 같이, 형식이 정해지지 않은 증거로 입증합니다."
+    },
+    {
+     "id": "7-16",
+     "no": "7.16",
+     "q": "부속서 III에 열거된 국가와 영역에 대해서는 신고서에 데이터를 제공하고 CBAM 대상 품목의 원산지를 증빙하는 데 어떤 규칙을 사용해야 하는가?",
+     "en": "Which rules for providing data in the declaration and for documenting the country of origin of the CBAM goods shall be used for the countries and territories listed in Annex III?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "데이터 제공과 원산지 증빙에 표준 규칙을 적용하며 별도의 서류 코드는 없습니다. 다만 뷔징겐, 헬골란트, 리비뇨에는 코드 Y134가 적용됩니다.",
+     "later": {
+      "text": "노르웨이와 아이슬란드는 2027년 1월 1일부터 CBAM을 전면 적용하며, 부속서 III의 목록에서 삭제될 예정입니다.",
+      "href": "#rules-eea",
+      "name": "CBAM의 EEA 협정 편입(노르웨이·아이슬란드)"
+     }
+    },
+    {
+     "id": "7-17",
+     "no": "7.17",
+     "q": "스위스에서 EU 관세영역으로 반입되는 CBAM 대상 품목의 경우, 비특혜원산지를 증명할 목적으로 특혜원산지 증명을 사용할 수 있는가?",
+     "en": "In case of CBAM goods brought to the customs territory of the Union from Switzerland, may preferential origin proofs be used for the purpose of proving non-preferential origin?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "원칙적으로 사용할 수 없습니다. 다만 특혜 규칙이 비특혜 규칙과 같거나 더 엄격하고 누적을 적용하지 않았다고 적힌 범유럽·지중해(PEM) 원산지 증명은 사용할 수 있습니다."
+    },
+    {
+     "id": "7-18",
+     "no": "7.18",
+     "q": "CBAM과 관련하여 현재 노르웨이와 아이슬란드는 왜 스위스와 다르게 취급되는가?",
+     "en": "Why are Norway and Iceland currently treated differently than Switzerland in the context of the CBAM?",
+     "roles": [
+      "importer",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "현재는 다르게 취급되지 않습니다. 노르웨이, 아이슬란드, 스위스를 원산지로 하는 제품은 모두 CBAM에서 면제됩니다.",
+     "later": {
+      "text": "EEA 공동위원회의 편입 결정이 2026년 11월 18일에 발효하여, 노르웨이와 아이슬란드는 2027년 1월 1일부터 CBAM을 전면 적용합니다.",
+      "href": "#rules-eea",
+      "name": "CBAM의 EEA 협정 편입(노르웨이·아이슬란드)"
+     }
+    },
+    {
+     "id": "7-19",
+     "no": "7.19",
+     "q": "CBAM은 ‘재수입 물품’에 적용되는가?",
+     "en": "Does the CBAM apply to ‘returned goods’?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "비EU 원산이면 적용됩니다. EU 관세법 제203조의 재수입 물품은 내재배출량을 0으로 신고하며, EU 원산이면 적용되지 않습니다."
+    },
+    {
+     "id": "7-20",
+     "no": "7.20",
+     "q": "CBAM 대상 품목의 원산지는 어떻게 결정해야 하는가?",
+     "en": "How shall the country of origin of a CBAM good be determined?",
+     "roles": [
+      "importer",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "EU 관세법에 규정된 EU의 비특혜원산지 규칙에 근거하여 결정합니다."
+    },
+    {
+     "id": "7-21",
+     "no": "7.21",
+     "q": "CBAM 대상 품목의 ‘원산지’와 ‘생산국’은 어떻게 다른가?",
+     "en": "What is the difference between \"country of origin\" and \"country of production\" of a CBAM good?",
+     "roles": [
+      "importer",
+      "operator"
+     ],
+     "sectors": [],
+     "short": "원산지는 비특혜원산지 규칙에 따라 결정하고, 생산국은 포장을 제외한 마지막 물리적 가공이 이루어진 국가입니다."
+    },
+    {
+     "id": "7-22",
+     "no": "7.22",
+     "q": "수입자가 이미 승인된 CBAM 신고인의 지위를 보유하고 있지만 아직 50톤 임계값을 넘지 않은 경우 어떤 TARIC 서류 코드를 사용해야 하는가?",
+     "en": "Which TARIC document code should be used when an importer already holds authorised CBAM declarant status but has not yet exceeded the 50-tonne threshold?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "50톤 임계값을 넘을 것을 알게 된 때부터 CBAM 계정 번호와 함께 Y128을 사용하며, Y137은 넘지 않을 것으로 예상하는 경우에만 적절합니다."
+    },
+    {
+     "id": "7-23",
+     "no": "7.23",
+     "q": "이전에 역내가공에 놓였던 CBAM 대상 품목이 자유유통을 위하여 반출되거나 배타적 경제수역(EEZ)에 반입되는 경우 세관신고에 어떤 Y 코드를 기재해야 하는가? Y422와 Y128을 모두 신고해야 하는가?",
+     "en": "Which Y code(s) should be indicated in the customs declaration when CBAM goods previously placed under inward processing are released for free circulation or introduced into an EEZ? Should both Y422 and Y128 be declared?",
+     "roles": [
+      "importer",
+      "agent"
+     ],
+     "sectors": [],
+     "short": "Y422는 항상 기재해야 하며, 수입자가 이미 CBAM 계정 번호를 보유한 경우에는 Y128도 함께 신고해야 합니다."
+    }
+   ]
+  }
+ ]
+}

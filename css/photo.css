@@ -1,0 +1,14 @@
+/* 실제 사진(js/ui/photo.js). 사진 파일은 고치지 않고, 글씨가 읽히게 하는 일은 여기에서 짙은 남색 면을 덮어서 한다(첫 화면의 큰 머리는 hero.css).
+   덮는 면의 짙기는 글씨가 놓이는 자리마다 실제 사진으로 셈해 정했다(python3 -m tools.photos.veil, 시험은 tests/test_photo_veil.py). */
+.photo { display: block; overflow: hidden; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ── 화면 머리 띠 ── 띠 전체에 사진을 깔고, 글이 놓이는 왼쪽일수록 짙은 면을 덮는다. 어느 색 변형에서도 남색 위의 흰 글씨다 */
+.view-head[data-photo] { --on-deep: #ffffff; --on-deep-2: #dfe5ee; --on-deep-3: #dfe5ee; --glass-line: rgba(255, 255, 255, 0.26); background: rgb(var(--photo-veil)); }
+.band-photo { position: absolute; inset: 0; }
+.band-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--photo-veil) / 0.88), rgb(var(--photo-veil) / 0.74) 62%, rgb(var(--photo-veil) / 0.28) 84%, rgb(var(--photo-veil) / 0.16)); }
+@media (min-width: 1024px) {
+  .view-head[data-photo] .band-inner { min-height: 292px; align-content: end; }
+  .view-head[data-photo] .band-inner > * { max-width: 62%; }
+}
+@media (max-width: 1023px) { .band-photo::after { background: linear-gradient(100deg, rgb(var(--photo-veil) / 0.9) 30%, rgb(var(--photo-veil) / 0.76)); } }

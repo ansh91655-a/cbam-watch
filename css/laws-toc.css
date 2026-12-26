@@ -1,0 +1,32 @@
+/* 규정 원문의 목차(js/views/law/toc.js). 넓은 화면에서는 왼쪽에 붙어 지금 읽는 조를 표시하고, 좁은 화면에서는 접어 둔다 */
+.law-toc { font-size: var(--fs-s); }
+.law-toc ul { display: grid; gap: 1px; padding: 0; list-style: none; }
+.law-toc a { display: block; padding: 5px 10px; border-left: 2px solid transparent; border-radius: 0 var(--radius) var(--radius) 0; color: var(--ink-2); line-height: 1.45; text-decoration: none; }
+.law-toc a b { font-weight: 650; }
+.law-toc a:hover { background: var(--pane-2); color: var(--ink); }
+.law-toc a[aria-current] { border-left-color: var(--brand-bright); background: var(--brand-soft); color: var(--brand); font-weight: 650; }
+.law-toc li[data-kind="division"] > a { margin-top: 10px; font-weight: 700; color: var(--ink); }
+.law-toc li:is([data-kind="front"], [data-kind="recitals"], [data-kind="closing"], [data-kind="notes"], [data-kind="cover"]) > a:not([aria-current]) { color: var(--ink-3); }
+.law-toc details > ul > li[data-level="1"]:not([data-kind="appendix"]) > a { margin-top: 6px; font-weight: 700; }
+.law-toc li[data-level="1"]:not([data-kind="appendix"]) > a:not([aria-current]) { color: var(--ink); }
+.law-toc details > ul > li[data-level="3"] > a { padding-left: 22px; }
+.law-toc details > ul > li:is([data-level="4"], [data-level="5"]) > a { padding-left: 34px; }
+.law-toc-en { display: block; font-size: 0.78rem; color: var(--ink-3); }
+/* 조각 안의 항목(개정 조문이 고치는 조, 부속서의 작은 제목): 지금 읽는 조각의 것만 펼친다 */
+.law-toc .law-toc-sub { display: none; margin: 2px 0 6px 12px; border-left: 1px solid var(--line); }
+.law-toc li[data-open] > .law-toc-sub { display: grid; }
+.law-toc .law-toc-sub a { margin: 0; padding: 3px 8px 3px 11px; font-size: 0.8rem; font-weight: 400; color: var(--ink-3); }
+.law-toc .law-toc-sub li[data-level="2"] a { padding-left: 22px; }
+.law-toc .law-toc-sub a span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.law-toc .law-toc-sub a[aria-current] { color: var(--brand); font-weight: 650; }
+@media (min-width: 1000px) {
+  .law-toc { position: sticky; top: 88px; max-height: calc(100vh - 108px); overflow-y: auto; scrollbar-width: thin; }
+  .law-toc summary { display: none; }
+}
+@media (max-width: 999px) {
+  .law-toc { border: 1px solid var(--pane-line); border-radius: var(--radius); background: var(--pane); }
+  .law-toc summary { display: flex; align-items: center; gap: 10px; padding: 11px 16px; font-weight: 650; cursor: pointer; }
+  .law-toc details[open] > summary { border-bottom: 1px solid var(--line-2); }
+  .law-toc details > ul { max-height: 52vh; padding: 8px; overflow-y: auto; }
+}
+@media print { .law-toc { display: none; } }

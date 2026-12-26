@@ -1,0 +1,62 @@
+/* 원문 대장(views/docs.js, views/docs/row.js): 문서마다 한 줄인 표. 표가 여럿이라 열의 너비를 정해 두어 서로 맞춘다 */
+@media (min-width: 641px) {   /* 휴대폰에서는 줄마다 쌓으므로 너비를 두지 않는다 */
+  .doc-table table { table-layout: fixed; }
+  .doc-table th:nth-child(2) { width: 78px; }
+  .doc-table th:nth-child(3) { width: 138px; }
+  .doc-table th:nth-child(4), .doc-table th:nth-child(5) { width: 118px; }
+  .doc-table th:nth-child(6) { width: 104px; }
+  .doc-table th:nth-child(7) { width: 94px; }
+}
+.doc-table td:nth-child(n+2) { font-size: var(--fs-s); white-space: nowrap; }
+.doc-table td:nth-child(5) { color: var(--ink-3); }   /* 수집일은 문서 날짜보다 옅게 */
+.doc-title { display: block; width: fit-content; color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+a.doc-title:is(:hover, :focus-visible) { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.doc-en { display: block; font-size: var(--fs-s); font-weight: 400; color: var(--ink-2); overflow-wrap: anywhere; }
+.doc-file { display: block; font-size: 0.8rem; font-weight: 400; color: var(--ink-3); overflow-wrap: anywhere; }
+.doc-save { display: inline-grid; place-items: center; width: 34px; height: 34px; margin: -5px 0 -5px 4px; border-radius: var(--radius); color: var(--ink-3); }
+.doc-save:hover { background: var(--brand-soft); color: var(--link); }
+.doc-extra { margin-top: 6px; color: var(--ink-3); font-weight: 400; }
+.doc-extra .btn { padding: 2px 12px; font-size: 0.8rem; }
+/* 태블릿: 짧은 칸을 좁혀 문서 이름이 낱말 가운데에서 끊기지 않게 한다 */
+@media (max-width: 1023px) and (min-width: 641px) {
+  .doc-table th, .doc-table td { padding-inline: 10px; }
+  .doc-table th:nth-child(2) { width: 60px; }
+  .doc-table th:nth-child(3) { width: 74px; }
+  .doc-table th:nth-child(4), .doc-table th:nth-child(5) { width: 98px; }
+  .doc-table th:nth-child(6) { width: 74px; }
+  .doc-table th:nth-child(7) { width: 70px; }
+  .doc-table td:nth-child(3) { white-space: normal; }
+}
+@media (max-width: 640px) {
+  /* 이름과 받기 단추를 첫 줄에, 형식·분량·문서 날짜를 한 줄에, 수집일은 그 아래에 적는다 */
+  .doc-table.table-stack tr { grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 5px 14px; padding: 14px 16px; }
+  .doc-table.table-stack tr[hidden] { display: none; }
+  .doc-table.table-stack td::before { display: none; }
+  .doc-table.table-stack td:is(:nth-child(4), :nth-child(5)):not(:empty)::before { display: inline; content: attr(data-label) " "; font-weight: 400; }   /* 열 이름이 보이지 않으므로 무슨 날짜인지 적는다 */
+  .doc-table.table-stack td:first-child { grid-column: 1 / 4; }
+  .doc-table.table-stack td:last-child { grid-area: 1 / 4; }
+  .doc-table.table-stack td:is(:nth-child(5), :nth-child(6)) { grid-column: 1 / -1; }
+}
+@media (max-width: 340px) { .doc-table.table-stack td:nth-child(4):not(:empty) { grid-column: 1 / -1; } }
+/* 문서를 화면에서 바로 보는 창 */
+.viewer { width: min(1120px, 96vw); height: 92vh; max-width: none; max-height: none; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; background: #525659; box-shadow: 0 40px 120px -20px rgb(12 22 38 / 0.6); }
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.viewer::backdrop { background: rgb(12 22 38 / 0.66); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.viewer-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 11px 12px 11px 20px; background: #14253e; color: #fff; }
+.viewer-title { display: grid; min-width: 0; }
+.viewer-title strong { overflow: hidden; font-size: 0.98rem; white-space: nowrap; text-overflow: ellipsis; }
+.viewer-title span { overflow: hidden; font-size: 0.78rem; color: #bcc7d6; white-space: nowrap; text-overflow: ellipsis; }
+.viewer-actions { display: flex; flex: none; gap: 6px; }
+.viewer-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid rgb(255 255 255 / 0.22); border-radius: var(--radius); background: rgb(255 255 255 / 0.06); color: #fff; font: inherit; font-size: 0.84rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+.viewer-btn:hover { background: rgb(255 255 255 / 0.16); }
+.viewer-close { background: #fff; color: #14253e; border-color: #fff; }
+.viewer-close:hover { background: #dfe6ef; }
+.viewer-frame { width: 100%; height: 100%; border: 0; background: #525659; }
+/* 이전 판과 달라진 곳 */
+.diff { display: grid; gap: 8px; margin-top: 10px; padding: 14px 16px; border-radius: var(--radius); font-weight: 400; background: var(--surface-2); font-size: var(--fs-s); }
+.diff-block { display: grid; gap: 4px; padding-left: 10px; border-left: 3px solid var(--line); }
+.diff-block[data-op="added"] { border-left-color: var(--ok); }
+.diff-block[data-op="removed"] { border-left-color: var(--bad); }
+.diff-block[data-op="changed"] { border-left-color: var(--accent-strong); }
+.diff-label { font-weight: 700; color: var(--ink-2); }
+.diff-old { color: var(--ink-3); text-decoration: line-through; }

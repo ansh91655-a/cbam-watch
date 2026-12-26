@@ -1,0 +1,5094 @@
+{
+ "sectors": [
+  [
+   "cement",
+   "시멘트"
+  ],
+  [
+   "hydrogen",
+   "수소"
+  ],
+  [
+   "fertilisers",
+   "비료"
+  ],
+  [
+   "steel",
+   "철강"
+  ],
+  [
+   "aluminium",
+   "알루미늄"
+  ],
+  [
+   "electricity",
+   "전력"
+  ]
+ ],
+ "categories": {
+  "Alloys (FeCr)": {
+   "ko": "페로크롬",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": [
+    [
+     "크롬 함량(%)",
+     "% Cr"
+    ],
+    [
+     "탄소 함량(%)",
+     "% carbon"
+    ]
+   ]
+  },
+  "Alloys (FeMn)": {
+   "ko": "페로망간",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": [
+    [
+     "망간 함량(%)",
+     "% Mn"
+    ],
+    [
+     "탄소 함량(%)",
+     "% carbon"
+    ]
+   ]
+  },
+  "Alloys (FeNi)": {
+   "ko": "페로니켈",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": [
+    [
+     "니켈 함량(%)",
+     "% Ni"
+    ],
+    [
+     "탄소 함량(%)",
+     "% carbon"
+    ]
+   ]
+  },
+  "Aluminium products": {
+   "ko": "알루미늄 제품",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": [
+    [
+     "스크랩 중 소비 전 스크랩의 비율(%)",
+     "% pre-consumer scrap"
+    ],
+    [
+     "알루미늄 1 t당 스크랩 사용량(t)",
+     "t scrap per t aluminium"
+    ],
+    [
+     "알루미늄 외 원소의 함량(%)",
+     "% non-aluminium elements"
+    ]
+   ]
+  },
+  "Aluminous cement": {
+   "ko": "알루미나 시멘트",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": []
+  },
+  "Ammonia": {
+   "ko": "암모니아",
+   "routes": [
+    [
+     "천연가스 또는 바이오가스의 수증기 개질을 이용한 하버-보슈 공정",
+     "Haber-Bosch process with steam reforming of natural gas or biogas"
+    ],
+    [
+     "석탄 또는 그 밖의 연료의 가스화를 이용한 하버-보슈 공정",
+     "Haber-Bosch process with gasification of coal or other fuels"
+    ],
+    [
+     "그 밖의 생산경로",
+     "Other production routes"
+    ],
+    [
+     "알 수 없는 생산경로",
+     "Unknown production routes"
+    ]
+   ],
+   "params": [
+    [
+     "농도(%, 수용액인 경우)",
+     "Conc. (%), if hydrous solution"
+    ],
+    [
+     "질소 함량(%, 전체)",
+     "% N contained (total)"
+    ]
+   ]
+  },
+  "Calcined clays": {
+   "ko": "소성점토",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": []
+  },
+  "Cement": {
+   "ko": "시멘트",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": [
+    [
+     "클링커 계수",
+     "Clinker factor",
+     "auto"
+    ]
+   ]
+  },
+  "Cement clinker": {
+   "ko": "시멘트 클링커",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": [
+    [
+     "클링커 계수",
+     "Clinker factor",
+     "auto"
+    ]
+   ]
+  },
+  "Crude steel": {
+   "ko": "조강",
+   "routes": [
+    [
+     "전로 제강",
+     "Basic oxygen steelmaking"
+    ],
+    [
+     "전기로",
+     "Electric arc furnace"
+    ],
+    [
+     "그 밖의 생산경로",
+     "Other production routes"
+    ],
+    [
+     "알 수 없는 생산경로",
+     "Unknown production routes"
+    ]
+   ],
+   "params": [
+    [
+     "주 환원제",
+     "Main reducing agent"
+    ],
+    [
+     "망간 함량(%)",
+     "% Mn"
+    ],
+    [
+     "크롬 함량(%)",
+     "% Cr"
+    ],
+    [
+     "니켈 함량(%)",
+     "% Ni"
+    ],
+    [
+     "그 밖의 합금 원소 함량(%)",
+     "% other alloys"
+    ],
+    [
+     "강 1 t당 스크랩 사용량(t)",
+     "t scrap per t steel"
+    ],
+    [
+     "스크랩 중 소비 전 스크랩의 비율(%)",
+     "% pre-consumer scrap"
+    ]
+   ]
+  },
+  "Direct reduced iron": {
+   "ko": "직접환원철",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": [
+    [
+     "주 환원제",
+     "Main reducing agent"
+    ],
+    [
+     "망간 함량(%)",
+     "% Mn"
+    ],
+    [
+     "크롬 함량(%)",
+     "% Cr"
+    ],
+    [
+     "니켈 함량(%)",
+     "% Ni"
+    ],
+    [
+     "그 밖의 합금 원소 함량(%)",
+     "% other alloys"
+    ]
+   ]
+  },
+  "Electricity": {
+   "ko": "전력",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": []
+  },
+  "Hydrogen": {
+   "ko": "수소",
+   "routes": [
+    [
+     "수증기 개질",
+     "Steam reforming"
+    ],
+    [
+     "부분산화",
+     "Partial Oxidation"
+    ],
+    [
+     "스팀 크래킹",
+     "Steam Cracking"
+    ],
+    [
+     "수전해",
+     "Electrolysis of water"
+    ],
+    [
+     "염소·알칼리 전기분해와 염소산염 생산",
+     "Chlor-Alkali electrolysis and production of chlorates"
+    ],
+    [
+     "그 밖의 생산경로",
+     "Other production routes"
+    ],
+    [
+     "알 수 없는 생산경로",
+     "Unknown production routes"
+    ]
+   ],
+   "params": []
+  },
+  "Iron or steel products": {
+   "ko": "철 또는 강 제품",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": [
+    [
+     "주 환원제",
+     "Main reducing agent"
+    ],
+    [
+     "망간 함량(%)",
+     "% Mn"
+    ],
+    [
+     "크롬 함량(%)",
+     "% Cr"
+    ],
+    [
+     "니켈 함량(%)",
+     "% Ni"
+    ],
+    [
+     "그 밖의 합금 원소 함량(%)",
+     "% other alloys"
+    ],
+    [
+     "강 1 t당 스크랩 사용량(t)",
+     "t scrap per t steel"
+    ],
+    [
+     "스크랩 중 소비 전 스크랩의 비율(%)",
+     "% pre-consumer scrap"
+    ]
+   ]
+  },
+  "Mixed fertilisers": {
+   "ko": "복합비료",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": [
+    [
+     "질소 함량(%, 전체)",
+     "% N contained (total)"
+    ],
+    [
+     "암모늄 형태의 질소(%)",
+     "% N as ammonium (NH4+)"
+    ],
+    [
+     "질산염 형태의 질소(%)",
+     "% N as nitrate (NO3–)"
+    ],
+    [
+     "요소 형태의 질소(%)",
+     "% N as Urea"
+    ],
+    [
+     "그 밖의(유기) 형태의 질소(%)",
+     "% N in other (organic) forms"
+    ]
+   ]
+  },
+  "Nitric acid": {
+   "ko": "질산",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": [
+    [
+     "질산 농도(%)",
+     "% nitric acid"
+    ],
+    [
+     "질소 함량(%, 전체)",
+     "% N contained (total)"
+    ]
+   ]
+  },
+  "Pig iron": {
+   "ko": "선철",
+   "routes": [
+    [
+     "고로",
+     "Blast furnace route"
+    ],
+    [
+     "용융환원",
+     "Smelting reduction"
+    ],
+    [
+     "그 밖의 생산경로",
+     "Other production routes"
+    ],
+    [
+     "알 수 없는 생산경로",
+     "Unknown production routes"
+    ]
+   ],
+   "params": [
+    [
+     "주 환원제",
+     "Main reducing agent"
+    ],
+    [
+     "망간 함량(%)",
+     "% Mn"
+    ],
+    [
+     "크롬 함량(%)",
+     "% Cr"
+    ],
+    [
+     "니켈 함량(%)",
+     "% Ni"
+    ],
+    [
+     "그 밖의 합금 원소 함량(%)",
+     "% other alloys"
+    ]
+   ]
+  },
+  "Sintered Ore": {
+   "ko": "소결광",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": []
+  },
+  "Unwrought aluminium": {
+   "ko": "미가공 알루미늄",
+   "routes": [
+    [
+     "1차(전해) 제련",
+     "Primary (electrolytic) smelting"
+    ],
+    [
+     "2차 용해(재활용)",
+     "Secondary melting (recycling)"
+    ],
+    [
+     "그 밖의 생산경로",
+     "Other production routes"
+    ],
+    [
+     "알 수 없는 생산경로",
+     "Unknown production routes"
+    ]
+   ],
+   "params": [
+    [
+     "스크랩 중 소비 전 스크랩의 비율(%)",
+     "% pre-consumer scrap"
+    ],
+    [
+     "알루미늄 1 t당 스크랩 사용량(t)",
+     "t scrap per t aluminium"
+    ],
+    [
+     "알루미늄 외 원소의 함량(%)",
+     "% non-aluminium elements"
+    ]
+   ]
+  },
+  "Urea": {
+   "ko": "요소",
+   "routes": [
+    [
+     "일반 생산경로",
+     "Generic Production Route"
+    ]
+   ],
+   "params": [
+    [
+     "요소 함량(%)",
+     "% urea"
+    ],
+    [
+     "질소 함량(%, 전체)",
+     "% N contained (total)"
+    ]
+   ]
+  }
+ },
+ "groups": [
+  {
+   "sector": "cement",
+   "category": "Calcined clays",
+   "en": "Calcined clays",
+   "ko": "소성점토",
+   "indirect": "yes",
+   "gases": [],
+   "bubble": "시멘트",
+   "unit": ""
+  },
+  {
+   "sector": "cement",
+   "category": "Cement clinker",
+   "en": "Clinker white",
+   "ko": "백색 클링커",
+   "indirect": "yes",
+   "gases": [],
+   "bubble": "시멘트",
+   "unit": "클링커 1 t"
+  },
+  {
+   "sector": "cement",
+   "category": "Cement clinker",
+   "en": "Clinker grey",
+   "ko": "회색 클링커",
+   "indirect": "yes",
+   "gases": [],
+   "bubble": "시멘트",
+   "unit": "클링커 1 t"
+  },
+  {
+   "sector": "cement",
+   "category": "Cement",
+   "en": "Cement white",
+   "ko": "백색 시멘트",
+   "indirect": "yes",
+   "gases": [],
+   "bubble": "시멘트",
+   "unit": "클링커 1 t"
+  },
+  {
+   "sector": "cement",
+   "category": "Cement",
+   "en": "Cement grey",
+   "ko": "회색 시멘트",
+   "indirect": "yes",
+   "gases": [],
+   "bubble": "시멘트",
+   "unit": "클링커 1 t"
+  },
+  {
+   "sector": "cement",
+   "category": "Aluminous cement",
+   "en": "Aluminous cement",
+   "ko": "알루미나 시멘트",
+   "indirect": "yes",
+   "gases": [],
+   "bubble": "",
+   "unit": ""
+  },
+  {
+   "sector": "hydrogen",
+   "category": "Hydrogen",
+   "en": "Hydrogen",
+   "ko": "수소",
+   "indirect": "no",
+   "gases": [],
+   "bubble": "",
+   "unit": ""
+  },
+  {
+   "sector": "fertilisers",
+   "category": "Nitric acid",
+   "en": "Nitric acid",
+   "ko": "질산",
+   "indirect": "yes",
+   "gases": [
+    "n2o"
+   ],
+   "bubble": "비료",
+   "unit": "질소 1 kg"
+  },
+  {
+   "sector": "fertilisers",
+   "category": "Ammonia",
+   "en": "Ammonia",
+   "ko": "암모니아",
+   "indirect": "yes",
+   "gases": [],
+   "bubble": "비료",
+   "unit": "질소 1 kg"
+  },
+  {
+   "sector": "fertilisers",
+   "category": "Mixed fertilisers",
+   "en": "Fertilisers - nitrates",
+   "ko": "질산염 비료",
+   "indirect": "yes",
+   "gases": [],
+   "bubble": "비료",
+   "unit": "질소 1 kg"
+  },
+  {
+   "sector": "fertilisers",
+   "category": "Urea",
+   "en": "Urea",
+   "ko": "요소",
+   "indirect": "yes",
+   "gases": [],
+   "bubble": "비료",
+   "unit": "질소 1 kg"
+  },
+  {
+   "sector": "fertilisers",
+   "category": "Mixed fertilisers",
+   "en": "Fertilisers - ammonium",
+   "ko": "암모늄 비료",
+   "indirect": "yes",
+   "gases": [],
+   "bubble": "비료",
+   "unit": "질소 1 kg"
+  },
+  {
+   "sector": "fertilisers",
+   "category": "Mixed fertilisers",
+   "en": "Fertilisers - ammonium nitrate",
+   "ko": "질산암모늄 비료",
+   "indirect": "yes",
+   "gases": [],
+   "bubble": "비료",
+   "unit": "질소 1 kg"
+  },
+  {
+   "sector": "fertilisers",
+   "category": "Mixed fertilisers",
+   "en": "Fertilisers - UAN",
+   "ko": "요소질산암모늄 용액(UAN)",
+   "indirect": "yes",
+   "gases": [],
+   "bubble": "비료",
+   "unit": "질소 1 kg"
+  },
+  {
+   "sector": "fertilisers",
+   "category": "Mixed fertilisers",
+   "en": "Fertilisers - mixed",
+   "ko": "혼합 비료",
+   "indirect": "yes",
+   "gases": [],
+   "bubble": "비료",
+   "unit": "질소 1 kg"
+  },
+  {
+   "sector": "steel",
+   "category": "Sintered Ore",
+   "en": "Sintered Ore",
+   "ko": "소결광",
+   "indirect": "yes",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Pig iron",
+   "en": "Pig iron",
+   "ko": "선철",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Alloys (FeMn)",
+   "en": "FeMn",
+   "ko": "페로망간",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Alloys (FeCr)",
+   "en": "FeCr",
+   "ko": "페로크롬",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Alloys (FeNi)",
+   "en": "FeNi",
+   "ko": "페로니켈",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Direct reduced iron",
+   "en": "DRI",
+   "ko": "직접환원철",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Granules or powders of iron or steel",
+   "ko": "철 또는 강의 입자와 분말",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Crude steel",
+   "en": "Iron or non alloy steel, primary forms",
+   "ko": "철 또는 비합금강의 1차 형태",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Crude steel",
+   "en": "Non-alloy free-cutting steel",
+   "ko": "비합금 쾌삭강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Crude steel",
+   "en": "Iron or non-alloy steel",
+   "ko": "철 또는 비합금강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Iron or non-alloy steel",
+   "ko": "철 또는 비합금강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Tinplate",
+   "ko": "주석 도금 강판",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Non-alloy free-cutting steel",
+   "ko": "비합금 쾌삭강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Crude steel",
+   "en": "Stainless steel",
+   "ko": "스테인리스강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Crude steel",
+   "en": "Stainless steel >=2,5% Ni",
+   "ko": "스테인리스강(니켈 2.5% 이상)",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Crude steel",
+   "en": "Stainless steel <2,5% Ni",
+   "ko": "스테인리스강(니켈 2.5% 미만)",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Stainless steel",
+   "ko": "스테인리스강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Stainless steel >=2,5% Ni",
+   "ko": "스테인리스강(니켈 2.5% 이상)",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Stainless steel <2,5% Ni",
+   "ko": "스테인리스강(니켈 2.5% 미만)",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Crude steel",
+   "en": "Tool steel",
+   "ko": "공구강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Crude steel",
+   "en": "Other alloys (not tool steel)",
+   "ko": "그 밖의 합금강(공구강 제외)",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Crude steel",
+   "en": "High-speed steel",
+   "ko": "고속도강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Crude steel",
+   "en": "Low alloy steel",
+   "ko": "저합금강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Crude steel",
+   "en": "Alloy steel, not stainless",
+   "ko": "합금강(스테인리스강 제외)",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Silicon-electrical steel",
+   "ko": "규소전기강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Tool steel",
+   "ko": "공구강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "High-speed steel",
+   "ko": "고속도강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Alloy steel, not stainless",
+   "ko": "합금강(스테인리스강 제외)",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Silico-manganese steel",
+   "ko": "실리코망간강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Low alloy steel",
+   "ko": "저합금강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Alloy or non-alloy steel",
+   "ko": "합금강 또는 비합금강",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Articles of iron or steel",
+   "ko": "철 또는 강의 제품",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Cast iron",
+   "ko": "주철",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Articles of stainless steel",
+   "ko": "스테인리스강의 제품",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Articles of iron or steel, not stainless",
+   "ko": "철 또는 강의 제품(스테인리스강 제외)",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Articles of iron or non-alloy steel",
+   "ko": "철 또는 비합금강의 제품",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Articles of alloy steel, not stainless",
+   "ko": "합금강의 제품(스테인리스강 제외)",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "steel",
+   "category": "Iron or steel products",
+   "en": "Articles of steel",
+   "ko": "강의 제품",
+   "indirect": "precursor",
+   "gases": [],
+   "bubble": "철강",
+   "unit": ""
+  },
+  {
+   "sector": "aluminium",
+   "category": "Unwrought aluminium",
+   "en": "Unwrought aluminium",
+   "ko": "미가공 알루미늄",
+   "indirect": "no",
+   "gases": [
+    "pfc"
+   ],
+   "bubble": "알루미늄",
+   "unit": ""
+  },
+  {
+   "sector": "aluminium",
+   "category": "Aluminium products",
+   "en": "Aluminium products",
+   "ko": "알루미늄 제품",
+   "indirect": "no",
+   "gases": [],
+   "bubble": "알루미늄",
+   "unit": ""
+  },
+  {
+   "sector": "electricity",
+   "category": "Electricity",
+   "en": "Electricity",
+   "ko": "전력",
+   "indirect": "no",
+   "gases": [],
+   "bubble": "",
+   "unit": "전력 1 kWh"
+  }
+ ],
+ "codes": [
+  [
+   "2507008080",
+   "2507 00 80 80",
+   0,
+   "Calcined clay",
+   ""
+  ],
+  [
+   "2523100010",
+   "2523 10 00 10",
+   1,
+   "White clinker",
+   "B"
+  ],
+  [
+   "2523100090",
+   "2523 10 00 90",
+   2,
+   "Other clinker including grey clinker",
+   "A"
+  ],
+  [
+   "25232100",
+   "2523 21 00",
+   3,
+   "White portland cement, whether or not artificially coloured",
+   "B"
+  ],
+  [
+   "25232900",
+   "2523 29 00",
+   4,
+   "Portland cement (excl. white, whether or not artificially coloured)",
+   "A"
+  ],
+  [
+   "25233000",
+   "2523 30 00",
+   5,
+   "Aluminous cement",
+   ""
+  ],
+  [
+   "2523900010",
+   "2523 90 00 10",
+   3,
+   "White hydraulic cement",
+   "B"
+  ],
+  [
+   "2523900090",
+   "2523 90 00 90",
+   4,
+   "Other hydraulic cements including grey hydraulic cements",
+   "A"
+  ],
+  [
+   "28041000",
+   "2804 10 00",
+   6,
+   "Hydrogen",
+   ""
+  ],
+  [
+   "28080000",
+   "2808 00 00",
+   7,
+   "Nitric acid; sulphonitric acids",
+   ""
+  ],
+  [
+   "28141000",
+   "2814 10 00",
+   8,
+   "Anhydrous ammonia",
+   ""
+  ],
+  [
+   "28142000",
+   "2814 20 00",
+   8,
+   "Ammonia in aqueous solution",
+   ""
+  ],
+  [
+   "28342100",
+   "2834 21 00",
+   9,
+   "Nitrate of potassium",
+   ""
+  ],
+  [
+   "31021012",
+   "3102 10 12",
+   10,
+   "Urea in aqueous solution, containing >45% nitrogen in relation to the weight of the dry product and containing =>31,8% but <=33,2 % by weight of urea (excl. that in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31021015",
+   "3102 10 15",
+   10,
+   "Urea in aqueous solution, containing >45% nitrogen in relation to the weight of the dry product and containing >33,2% but <=55% by weight of urea (excl. that in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31021019",
+   "3102 10 19",
+   10,
+   "Urea, whether or not in aqueous solution, containing >45% nitrogen in relation to the weight of the dry product (excl. that in tablets or similar forms, or in packages with a gross weight of <= 10 kg, or in aqueous solution containing =>31,8% but <=55% by weight of urea)",
+   ""
+  ],
+  [
+   "31021090",
+   "3102 10 90",
+   10,
+   "Urea, whether or not in aqueous solution, containing <= 45% by weight of nitrogen on the dry anhydrous product (excl. goods of this chapter in tablets or similar forms or in packages of a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31022100",
+   "3102 21 00",
+   11,
+   "Ammonium sulphate (excl. that in tablets or similar forms, or in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31022900",
+   "3102 29 00",
+   12,
+   "Double salts and mixtures of ammonium sulphate and ammonium nitrate (excl. goods of this chapter in tablets or similar forms or in packages of a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31023010",
+   "3102 30 10",
+   12,
+   "Ammonium nitrate in aqueous solution (excl. that in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31023090",
+   "3102 30 90",
+   12,
+   "Ammonium nitrate (excl. that in aqueous solution, in tablets or similar forms, or in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31024010",
+   "3102 40 10",
+   12,
+   "Mixtures of ammonium nitrate with calcium carbonate or other inorganic non-fertilising substances, for use as fertilisers, containing <= 28% nitrogen by weight (excl. those in tablets or similar forms, or in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31024090",
+   "3102 40 90",
+   12,
+   "Mixtures of ammonium nitrate with calcium carbonate or other inorganic non-fertilising substances, for use as fertilisers, containing > 28% nitrogen by weight (excl. those in tablets or similar forms, or in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31025000",
+   "3102 50 00",
+   9,
+   "Sodium nitrate (excl. that in tablets or similar forms, or in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31026000",
+   "3102 60 00",
+   12,
+   "Double salts and mixtures of calcium nitrate and ammonium nitrate (excl. those in tablets or similar forms, or in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31028000",
+   "3102 80 00",
+   13,
+   "Mixtures of urea and ammonium nitrate in aqueous or ammoniacal solution (excl. those in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31029000",
+   "3102 90 00",
+   14,
+   "Mineral or chemical nitrogen fertilisers (excl. urea; ammonium sulphate; ammonium nitrate; sodium nitrate; double salts and mixtures of ammonium nitrate with ammonium sulphate or calcium; mixtures of urea and ammonium nitrate in aqueous or ammoniacal solution; mixtures of ammonium nitrate and calcium carbonate or other non-fertilising inorganic elements; in tablets or similar in packages <= 10 kg)",
+   ""
+  ],
+  [
+   "31051000",
+   "3105 10 00",
+   14,
+   "Mineral or chemical fertilisers of animal or vegetable origin, in tablets or similar forms, or in packages with a gross weight of <= 10 kg",
+   ""
+  ],
+  [
+   "31052010",
+   "3105 20 10",
+   14,
+   "Mineral or chemical fertilisers containing phosphorus and potassium, with a nitrogen content > 10 % by weight on the dry anhydrous product (excl. those in tablets or similar forms, or in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31052090",
+   "3105 20 90",
+   14,
+   "Mineral or chemical fertilisers containing nitrogen, phosphorus and potassium, with a nitrogen content <= 10 % by weight on the dry anhydrous product (excl. those in tablets or similar forms, or in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31053000",
+   "3105 30 00",
+   11,
+   "Diammonium hydrogenorthophosphate \"diammonium phosphate\" (excl. that in tablets or similar forms, or in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31054000",
+   "3105 40 00",
+   11,
+   "Ammonium dihydrogenorthophosphate \"monoammonium phosphate\", whether or not mixed with diammonium hydrogenorthophosphate \"diammonium phosphate\" (excl. that in tablets or similar forms, or in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31055100",
+   "3105 51 00",
+   14,
+   "Mineral or chemical fertilisers containing nitrates and phosphates (excl. ammonium dihydrogenorthophosphate \"Monoammonium phosphate\", diammonium hydrogenorthophosphate \"Diammonium phosphate\", and those in tablets or similar forms, or in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31055900",
+   "3105 59 00",
+   14,
+   "Mineral or chemical fertilisers containing the two fertilising elements nitrogen (excl. nitrate) and phosphorus but not nitrates (excl. ammonium dihydrogenorthophosphate \"monoammonium phosphate\", diammonium hydrogenorthophosphate \"diammonium phosphate\" in tablets or similar forms, or in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31059020",
+   "3105 90 20",
+   14,
+   "Mineral or chemical fertilisers containing the two fertilising elements nitrogen and potassium, or one principal fertilising substance only, incl. mixtures of animal or vegetable fertilisers with chemical or mineral fertilisers, containing > 10% nitrogen by weight (excl. in tablets or similar forms, or in packages with a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "31059080",
+   "3105 90 80",
+   14,
+   "Mineral or chemical fertilisers containing the two fertilising elements nitrogen and potassium, or one main fertilising element, incl. mixtures of animal or vegetable fertilisers with chemical or mineral fertilisers, not containing nitrogen or with a nitrogen content, by weight, of <= 10% (excl. in tablets or similar forms or in packages of a gross weight of <= 10 kg)",
+   ""
+  ],
+  [
+   "26011200",
+   "2601 12 00",
+   15,
+   "Agglomerated iron ores and concentrates (excl. roasted iron pyrites)",
+   ""
+  ],
+  [
+   "72011011",
+   "7201 10 11",
+   16,
+   "Non-alloy pig iron in pigs, blocks or other primary forms, containing by weight <= 0,5% phosphorus, >= 0,4% manganese and <= 1% silicon",
+   ""
+  ],
+  [
+   "72011019",
+   "7201 10 19",
+   16,
+   "Non-alloy pig iron in pigs, blocks or other primary forms, containing by weight <= 0,5% phosphorus, >= 0,4% manganese and > 1% silicon",
+   ""
+  ],
+  [
+   "72011030",
+   "7201 10 30",
+   16,
+   "Non-alloy pig iron in pigs, blocks or other primary forms, containing by weight <= 0,5% phosphorus, and >= 0,1% but < 0,4% manganese",
+   ""
+  ],
+  [
+   "72011090",
+   "7201 10 90",
+   16,
+   "Non-alloy pig iron in pigs, blocks or other primary forms, containing by weight <= 0,5% phosphorus, and <= 0,1% manganese",
+   ""
+  ],
+  [
+   "72012000",
+   "7201 20 00",
+   16,
+   "Non-alloy pig iron in pigs, blocks or other primary forms, containing by weight >= 0,5% phosphorus",
+   ""
+  ],
+  [
+   "72015010",
+   "7201 50 10",
+   16,
+   "Alloy pig iron in pigs, blocks or other primary forms, containing by weight >= 0,3% but <= 1% titanium and >= 0,5% but <= 1% vanadium",
+   ""
+  ],
+  [
+   "72015090",
+   "7201 50 90",
+   16,
+   "Alloy pig iron and spiegeleisen, in pigs, blocks or other primary forms (excl. alloy iron containing, by weight, >= 0,3% but <= 1% titanium and >= 0,5% but <= 1% vanadium)",
+   ""
+  ],
+  [
+   "72021120",
+   "7202 11 20",
+   17,
+   "Ferro-manganese, containing by weight > 2% carbon, with a granulometry <= 5 mm and a manganese content by weight > 65%",
+   ""
+  ],
+  [
+   "72021180",
+   "7202 11 80",
+   17,
+   "Ferro-manganese, containing by weight > 2% carbon (excl. ferro-manganese with a granulometry of <= 5 mm and containing by weight > 65% manganese)",
+   ""
+  ],
+  [
+   "72021900",
+   "7202 19 00",
+   17,
+   "Ferro-manganese, containing by weight <= 2% carbon",
+   ""
+  ],
+  [
+   "72024110",
+   "7202 41 10",
+   18,
+   "Ferro-chromium, containing by weight > 4% but <= 6% carbon",
+   ""
+  ],
+  [
+   "72024190",
+   "7202 41 90",
+   18,
+   "Ferro-chromium, containing by weight > 6% carbon",
+   ""
+  ],
+  [
+   "72024910",
+   "7202 49 10",
+   18,
+   "Ferro-chromium, containing by weight <= 0,05% carbon",
+   ""
+  ],
+  [
+   "72024950",
+   "7202 49 50",
+   18,
+   "Ferro-chromium, containing by weight > 0,05% but <= 0,5% carbon",
+   ""
+  ],
+  [
+   "72024990",
+   "7202 49 90",
+   18,
+   "Ferro-chromium, containing by weight > 0,5% but <= 4% carbon",
+   ""
+  ],
+  [
+   "72026000",
+   "7202 60 00",
+   19,
+   "Ferro-nickel",
+   ""
+  ],
+  [
+   "72031000",
+   "7203 10 00",
+   20,
+   "Ferrous products obtained by direct reduction of iron ore, in lumps, pellets or similar forms",
+   ""
+  ],
+  [
+   "72039000",
+   "7203 90 00",
+   20,
+   "Spongy ferrous products, obtained from molten pig iron by atomisation, iron of a purity of >= 99,94%, in lumps, pellets or similar forms",
+   ""
+  ],
+  [
+   "72051000",
+   "7205 10 00",
+   21,
+   "Granules, of pig iron, spiegeleisen, iron or steel (excl. granules of ferro-alloys, turnings and filings of iron or steel, certain small calibre items, defective balls for ball-bearings)",
+   "CDE"
+  ],
+  [
+   "72052100",
+   "7205 21 00",
+   21,
+   "Powders, of alloy steel (excl. powders of ferro-alloys and radioactive iron powders \"isotopes\")",
+   "FGHJ"
+  ],
+  [
+   "72052900",
+   "7205 29 00",
+   21,
+   "Powders, of pig iron, spiegeleisen, iron or non-alloy steel (excl. powders of ferro-alloys and radioactive iron powders \"isotopes\")",
+   "CDE"
+  ],
+  [
+   "72061000",
+   "7206 10 00",
+   22,
+   "Ingots, of iron and non-alloy steel (excl. remelted scrap ingots, continuous cast products, iron of heading 7203)",
+   "CDE"
+  ],
+  [
+   "72069000",
+   "7206 90 00",
+   22,
+   "Iron and non-alloy steel, in puddled bars or other primary forms (excl. ingots, remelted scrap ingots, continuous cast products, iron of heading 7203)",
+   "CDE"
+  ],
+  [
+   "72071111",
+   "7207 11 11",
+   23,
+   "Semi-finished products, of non-alloy free-cutting steel, containing by weight < 0,25% carbon, of square or rectangular cross-section, the width < twice the thickness, rolled or obtained by continuous casting",
+   "CDE"
+  ],
+  [
+   "72071114",
+   "7207 11 14",
+   24,
+   "Semi-finished products, of iron or non-alloy steel, containing by weight < 0,25% carbon, of square or rectangular cross-section, the width < twice the thickness of <= 130 mm, rolled or obtained by continuous casting (excl. free-cutting steel)",
+   "CDE"
+  ],
+  [
+   "72071116",
+   "7207 11 16",
+   24,
+   "Semi-finished products, of iron or non-alloy steel, containing by weight < 0,25% carbon, of square or rectangular cross-section, the width < twice the thickness of > 130 mm, rolled or obtained by continuous casting (excl. free-cutting steel)",
+   "CDE"
+  ],
+  [
+   "72071190",
+   "7207 11 90",
+   24,
+   "Semi-finished products of iron or non-alloy steel, containing by weight < 0,25% carbon, of rectangular cross-section, the width < twice the thickness, forged",
+   "CDE"
+  ],
+  [
+   "72071210",
+   "7207 12 10",
+   24,
+   "Semi-finished products of iron or non-alloy steel, containing by weight < 0,25 of carbon, of rectangular \"other than square\" cross-section, the width measuring >= twice the thickness, rolled or obtained by continuous casting",
+   "CDE"
+  ],
+  [
+   "72071290",
+   "7207 12 90",
+   24,
+   "Semi-finished products of iron or non-alloy steel, containing by weight < 0,25% carbon, of rectangular \"other than square\" cross-section, the width >= twice the thickness, forged",
+   "CDE"
+  ],
+  [
+   "72071912",
+   "7207 19 12",
+   24,
+   "Semi-finished products, of iron or non-alloy steel, containing by weight < 0,25% carbon, of circular or polygonal cross-section, rolled or obtained by continuous casting",
+   "CDE"
+  ],
+  [
+   "72071919",
+   "7207 19 19",
+   24,
+   "Semi-finished products of iron or non-alloy steel, containing by weight < 0,25% carbon, of circular or polygonal cross-section, forged",
+   "CDE"
+  ],
+  [
+   "72071980",
+   "7207 19 80",
+   24,
+   "Semi-finished products of iron or non-alloy steel, containing by weight < 0,25% carbon (excl. semi-products, of square, rectangular, circular or polygonal cross-section)",
+   "CDE"
+  ],
+  [
+   "72072011",
+   "7207 20 11",
+   23,
+   "Semi-finished products, of non-alloy free-cutting steel, containing by weight >= 0,25% carbon, of square or rectangular cross-section, the width < twice the thickness, rolled or obtained by continuous casting",
+   "CDE"
+  ],
+  [
+   "72072015",
+   "7207 20 15",
+   24,
+   "Semi-finished products of iron or non-alloy steel, containing by weight >= 0,25% but < 0,6% carbon, of square or rectangular cross-section, the width < twice the thickness, rolled or obtained by continuous casting (excl. free-cutting steel)",
+   "CDE"
+  ],
+  [
+   "72072017",
+   "7207 20 17",
+   24,
+   "Semi-finished products of iron or non-alloy steel, containing by weight >= 0,6% carbon, of square or rectangular cross-section, the width < twice the thickness, rolled or obtained by continuous casting (excl. free-cutting steel)",
+   "CDE"
+  ],
+  [
+   "72072019",
+   "7207 20 19",
+   24,
+   "Semi-finished products of iron or non-alloy steel, containing by weight >= 0,25% carbon, of square or rectangular cross-section, the width < twice the thickness, forged",
+   "CDE"
+  ],
+  [
+   "72072032",
+   "7207 20 32",
+   24,
+   "Semi-finished products of iron or non-alloy steel, containing by weight >= 0,25 of carbon, of rectangular \"other than square\" cross-section, the width measuring >= twice the thickness, rolled or obtained by continuous casting",
+   "CDE"
+  ],
+  [
+   "72072039",
+   "7207 20 39",
+   24,
+   "Semi-finished products of iron or non-alloy steel, containing by weight >= 0,25% carbon, of rectangular \"other than square\" cross-section and the width >= twice the thickness, forged",
+   "CDE"
+  ],
+  [
+   "72072052",
+   "7207 20 52",
+   24,
+   "Semi-finished products of iron or non-alloy steel, containing by weight >= 0,25% carbon, of circular or polygonal cross-section, rolled or obtained by continuous casting",
+   "CDE"
+  ],
+  [
+   "72072059",
+   "7207 20 59",
+   24,
+   "Semi-finished products of iron or non-alloy steel, containing by weight >= 0,6% carbon, of circular or polygonal cross-section, forged",
+   "CDE"
+  ],
+  [
+   "72072080",
+   "7207 20 80",
+   24,
+   "Semi-finished products of iron or non-alloy steel, containing by weight >= 0,25% carbon (excl. those of square, rectangular, circular or polygonal cross-section)",
+   "CDE"
+  ],
+  [
+   "72081000",
+   "7208 10 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply hot-rolled, not clad, plated or coated, with patterns in relief directly due to the rolling process",
+   "CDE"
+  ],
+  [
+   "72082500",
+   "7208 25 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply hot-rolled, not clad, plated or coated, of a thickness of >= 4,75 mm, pickled, without patterns in relief",
+   "CDE"
+  ],
+  [
+   "72082600",
+   "7208 26 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply hot-rolled, not clad, plated or coated, of a thickness of >= 3 mm but < 4,75 mm, pickled, without patterns in relief",
+   "CDE"
+  ],
+  [
+   "72082700",
+   "7208 27 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply hot-rolled, not clad, plated or coated, of a thickness of < 3 mm, pickled, without patterns in relief",
+   "CDE"
+  ],
+  [
+   "72083600",
+   "7208 36 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply hot-rolled, not clad, plated or coated, of a thickness of >= 10 mm, not pickled, without patterns in relief",
+   "CDE"
+  ],
+  [
+   "72083700",
+   "7208 37 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply hot-rolled, not clad, plated or coated, of a thickness of >= 4,75 mm but < 10 mm, not pickled, without patterns in relief",
+   "CDE"
+  ],
+  [
+   "72083800",
+   "7208 38 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply hot-rolled, not clad, plated or coated, of a thickness of >= 3 mm but < 4,75 mm, not pickled, without patterns in relief",
+   "CDE"
+  ],
+  [
+   "72083900",
+   "7208 39 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply hot-rolled, not clad, plated or coated, of a thickness of < 3 mm, not pickled, without patterns in relief",
+   "CDE"
+  ],
+  [
+   "72084000",
+   "7208 40 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, not in coils, simply hot-rolled, not clad, plated or coated, with patterns in relief directly due to the rolling process",
+   "CDE"
+  ],
+  [
+   "72085120",
+   "7208 51 20",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, not in coils, simply hot-rolled, not clad, plated or coated, of a thickness of > 15 mm, without patterns in relief",
+   "CDE"
+  ],
+  [
+   "72085191",
+   "7208 51 91",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 2.050 mm, not in coils, simply hot-rolled, not clad, plated or coated, of a thickness of > 10 mm but <= 15 mm, without patterns in relief (excl. \"wide flats\")",
+   "CDE"
+  ],
+  [
+   "72085198",
+   "7208 51 98",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 2.050 mm but >= 600 mm, not in coils, simply hot-rolled, not clad, plated or coated, of a thickness of > 10 mm but <= 15 mm, without patterns in relief",
+   "CDE"
+  ],
+  [
+   "72085210",
+   "7208 52 10",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of <= 1.250 mm, not in coils, simply hot-rolled on four faces or in a closed box pass, not clad, plated or coated, of a thickness of >= 4,75 mm but <= 10 mm, without patterns in relief",
+   "CDE"
+  ],
+  [
+   "72085291",
+   "7208 52 91",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 2.050 mm, not in coils, simply hot-rolled, not clad, plated or coated, of a thickness of >= 4,75 mm but <= 10 mm, without patterns in relief",
+   "CDE"
+  ],
+  [
+   "72085299",
+   "7208 52 99",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 2.050 mm but >= 600 mm, not in coils, simply hot-rolled, not clad, plated or coated, of a thickness of >= 4,75 mm but <= 10 mm, without patterns in relief (excl. rolled on four faces or in a closed bow pass of a width <= 1.250 mm)",
+   "CDE"
+  ],
+  [
+   "72085310",
+   "7208 53 10",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of <= 1.250 mm, not in coils, simply hot-rolled on four faces or in a closed box pass, not clad, plated or coated, of a thickness of >= 4 mm but < 4,75 mm, without patterns in relief",
+   "CDE"
+  ],
+  [
+   "72085390",
+   "7208 53 90",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, not in coils, simply hot-rolled, not clad, plated or coated, of a thickness of >= 3 mm but < 4,75 mm, without patterns in relief (excl. rolled on four faces or in a closed bow pass of a width <= 1.250 mm and of a thickness of >= 4 mm)",
+   "CDE"
+  ],
+  [
+   "72085400",
+   "7208 54 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, not in coils, simply hot-rolled, not clad, plated or coated, of a thickness of < 3 mm, without patterns in relief",
+   "CDE"
+  ],
+  [
+   "72089020",
+   "7208 90 20",
+   25,
+   "Flat-rolled products of iron or steel, of a width >= 600 mm, hot-rolled and further worked, but not clad, plated or coated, perforated",
+   "CDE"
+  ],
+  [
+   "72089080",
+   "7208 90 80",
+   25,
+   "Flat-rolled products of iron or steel, of a width >= 600 mm, hot-rolled and further worked, but not clad, plated or coated, non-perforated",
+   "CDE"
+  ],
+  [
+   "72091500",
+   "7209 15 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply cold-rolled \"cold-reduced\", not clad, plated or coated, of a thickness of >= 3 mm",
+   "CDE"
+  ],
+  [
+   "72091610",
+   "7209 16 10",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply cold-rolled \"cold-reduced\", of a thickness of > 1 mm but < 3 mm \"electrical\"",
+   "CDE"
+  ],
+  [
+   "72091690",
+   "7209 16 90",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply cold-rolled \"cold-reduced\", of a thickness of > 1 mm but < 3 mm \"electrical\"",
+   "CDE"
+  ],
+  [
+   "72091710",
+   "7209 17 10",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply cold-rolled \"cold-reduced\", of a thickness of >= 0,5 mm but <= 1 mm \"electrical\"",
+   "CDE"
+  ],
+  [
+   "72091790",
+   "7209 17 90",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply cold-rolled \"cold-reduced\", not clad, plated or coated, of a thickness of >= 0,5 mm but <= 1 mm (excl. electrical)",
+   "CDE"
+  ],
+  [
+   "72091810",
+   "7209 18 10",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply cold-rolled \"cold-reduced\", of a thickness of < 0,5 mm \"electrical\"",
+   "CDE"
+  ],
+  [
+   "72091891",
+   "7209 18 91",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply cold-rolled \"cold-reduced\", not clad, plated or coated, of a thickness of >= 0,35 mm but < 0,5 mm (excl. electrical)",
+   "CDE"
+  ],
+  [
+   "72091899",
+   "7209 18 99",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, in coils, simply cold-rolled \"cold-reduced\", not clad, plated or coated, of a thickness of < 0,35 mm (excl. electrical)",
+   "CDE"
+  ],
+  [
+   "72092500",
+   "7209 25 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, not in coils, simply cold-rolled \"cold-reduced\", not clad, plated or coated, of a thickness of >= 3 mm",
+   "CDE"
+  ],
+  [
+   "72092610",
+   "7209 26 10",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, not in coils, simply cold-rolled \"cold-reduced\", of a thickness of > 1 mm but < 3 mm \"electrical\"",
+   "CDE"
+  ],
+  [
+   "72092690",
+   "7209 26 90",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, not in coils, simply cold-rolled \"cold-reduced\", not clad, plated or coated, of a thickness of > 1 mm but < 3 mm (excl. electrical)",
+   "CDE"
+  ],
+  [
+   "72092710",
+   "7209 27 10",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, not in coils, simply cold-rolled \"cold-reduced\", of a thickness of >= 0,5 mm but <= 1 mm \"electrical\"",
+   "CDE"
+  ],
+  [
+   "72092790",
+   "7209 27 90",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, not in coils, simply cold-rolled \"cold-reduced\", not clad, plated or coated, of a thickness of >= 0,5 mm but <= 1 mm (excl. electrical)",
+   "CDE"
+  ],
+  [
+   "72092810",
+   "7209 28 10",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, not in coils, simply cold-rolled \"cold-reduced\", of a thickness of < 0,5 mm \"electrical\"",
+   "CDE"
+  ],
+  [
+   "72092890",
+   "7209 28 90",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, not in coils, simply cold-rolled \"cold-reduced\", not clad, plated or coated, of a thickness of < 0,5 mm (excl. electrical)",
+   "CDE"
+  ],
+  [
+   "72099020",
+   "7209 90 20",
+   25,
+   "Flat-rolled products of iron or steel, of a width of >= 600 mm, cold-rolled \"cold-reduced\" and further worked, but not clad, plated or coated, perforated",
+   "CDE"
+  ],
+  [
+   "72099080",
+   "7209 90 80",
+   25,
+   "Flat-rolled products of iron or steel, of a width of >= 600 mm, cold-rolled \"cold-reduced\" and further worked, but not clad, plated or coated, non-perforated",
+   "CDE"
+  ],
+  [
+   "72101100",
+   "7210 11 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\", tinned, of a thickness of >= 0,5 mm",
+   "CDE"
+  ],
+  [
+   "72101220",
+   "7210 12 20",
+   25,
+   "Tinplate of iron or non-alloy steel, of a width of >= 600 mm and of a thickness of < 0,5 mm, tinned [coated with a layer of metal containing, by weight, >= 97% of tin], not further worked than surface-treated",
+   "CDE"
+  ],
+  [
+   "72101280",
+   "7210 12 80",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\", plated or coated with tin, of a thickness of < 0,5 mm (excl. tinplate)",
+   "CDE"
+  ],
+  [
+   "72102000",
+   "7210 20 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\", plated or coated with lead, incl. terne-plate",
+   "CDE"
+  ],
+  [
+   "72103000",
+   "7210 30 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\", electrolytically plated or coated with zinc",
+   "CDE"
+  ],
+  [
+   "72104100",
+   "7210 41 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\", corrugated, plated or coated with zinc (excl. electrolytically plated or coated with zinc)",
+   "CDE"
+  ],
+  [
+   "72104900",
+   "7210 49 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\", not corrugated, plated or coated with zinc (excl. electrolytically plated or coated with zinc)",
+   "CDE"
+  ],
+  [
+   "72105000",
+   "7210 50 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\", plated or coated with chromium oxides or with chromium and chromium oxides",
+   "CDE"
+  ],
+  [
+   "72106100",
+   "7210 61 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\", plated or coated with aluminium-zinc alloys",
+   "CDE"
+  ],
+  [
+   "72106900",
+   "7210 69 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\", plated or coated with aluminium (excl. products plated or coated with aluminium-zinc alloys)",
+   "CDE"
+  ],
+  [
+   "72107010",
+   "7210 70 10",
+   26,
+   "Tinplate of a width of >= 600 mm and of a thickness of < 0,5 mm, tinned [coated with a layer of metal containing, by weight, >= 97% of tin], not further worked than varnished, and flat products plated or coated with chromium oxides or with chromium and chromium oxides, of iron or non-alloy steel, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\", varnished",
+   "CDE"
+  ],
+  [
+   "72107080",
+   "7210 70 80",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\", painted, varnished or plastic coated (excl. tinplate and products electrolytically plated or coated with chrome, varnished)",
+   "CDE"
+  ],
+  [
+   "72109030",
+   "7210 90 30",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\", clad",
+   "CDE"
+  ],
+  [
+   "72109040",
+   "7210 90 40",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, tinned and printed, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\"",
+   "CDE"
+  ],
+  [
+   "72109080",
+   "7210 90 80",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, hot-rolled or cold-rolled \"cold-reduced\", of a width of >= 600 mm, plated or coated (excl. plated or coated with thin, lead \"incl. terne-plate\", zinc, aluminium, chromium, chromium oxides, plastics, platinum, painted or varnished, clad and tinned and printed)",
+   "CDE"
+  ],
+  [
+   "72111300",
+   "7211 13 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, simply hot-rolled on four faces or in a closed box pass, not clad, plated or coated, of a width of > 150 mm but < 600 mm and a thickness of >= 4 mm, not in coils, without patterns in relief, commonly known as \"wide flats\"",
+   "CDE"
+  ],
+  [
+   "72111400",
+   "7211 14 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width < 600 mm, not further worked than hot-rolled, not clad, plated or coated, of a thickness of >= 4,75 mm (excl. \"wide flats\")",
+   "CDE"
+  ],
+  [
+   "72111900",
+   "7211 19 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width < 600 mm, simply hot-rolled, not clad, plated or coated, of a thickness < 4,75 mm (excl. \"wide flats\")",
+   "CDE"
+  ],
+  [
+   "72112320",
+   "7211 23 20",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm, simply cold-rolled \"cold-reduced\", not clad, plated or coated, containing by weight < 0,25% of carbon \"electrical\"",
+   "CDE"
+  ],
+  [
+   "72112330",
+   "7211 23 30",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm and of a thickness of >= 0,35 mm, simply cold-rolled \"cold-reduced\", not clad, plated or coated, containing by weight < 0,25% of carbon (excl. electrical plate)",
+   "CDE"
+  ],
+  [
+   "72112380",
+   "7211 23 80",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm and of a thickness of < 0,35 mm, simply cold-rolled \"cold-reduced\", not clad, plated or coated, containing by weight < 0,25% of carbon (excl. electrical plate)",
+   "CDE"
+  ],
+  [
+   "72112900",
+   "7211 29 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm, simply cold-rolled \"cold-reduced\", not clad, plated or coated, containing by weight >= 0,25% of carbon",
+   "CDE"
+  ],
+  [
+   "72119020",
+   "7211 90 20",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\" and further worked, but not clad, plated or coated, perforated",
+   "CDE"
+  ],
+  [
+   "72119080",
+   "7211 90 80",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\" and further worked, but not clad, plated or coatednon-perforated",
+   "CDE"
+  ],
+  [
+   "72121010",
+   "7212 10 10",
+   25,
+   "Tinplate of iron or non-alloy steel, of a width of < 600 mm and of a thickness of < 0,5 mm, tinned [coated with a layer of metal containing, by weight, >= 97% of tin], not further worked than surface-treated",
+   "CDE"
+  ],
+  [
+   "72121090",
+   "7212 10 90",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, hot-rolled or cold-rolled \"cold-reduced\", of a width of < 600 mm, tinned (excl. tinplate, not further worked than surface-treated)",
+   "CDE"
+  ],
+  [
+   "72122000",
+   "7212 20 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\", electrolytically plated or coated with zinc",
+   "CDE"
+  ],
+  [
+   "72123000",
+   "7212 30 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\", tinned (excl. electrolytically plated or coated with zinc)",
+   "CDE"
+  ],
+  [
+   "72124020",
+   "7212 40 20",
+   26,
+   "Tinplate of a width of < 600 mm and of a thickness of < 0,5 mm, tinned [coated with a layer of metal containing, by weight, >= 97% of tin], not further worked than varnished, and flat products plated or coated with chromium oxides or with chromium and chromium oxides, of iron or non-alloy steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\", varnished",
+   "CDE"
+  ],
+  [
+   "72124080",
+   "7212 40 80",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\", painted, varnished or plastic coated (excl. tinplate, not further worked than varnished, and products plated or coated with chromium oxides or with chromium and chromium oxides, varnished)",
+   "CDE"
+  ],
+  [
+   "72125020",
+   "7212 50 20",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\", plated or coated with chromium oxides or with chromium and chromium oxides (excl. varnished)",
+   "CDE"
+  ],
+  [
+   "72125030",
+   "7212 50 30",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\", plated or coated with chromium or nickel",
+   "CDE"
+  ],
+  [
+   "72125040",
+   "7212 50 40",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\", plated or coated with copper",
+   "CDE"
+  ],
+  [
+   "72125061",
+   "7212 50 61",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\", plated or coated with aluminium-zinc alloys",
+   "CDE"
+  ],
+  [
+   "72125069",
+   "7212 50 69",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\", plated or coated with aluminium (excl. products plated or coated with aluminium-zinc alloys)",
+   "CDE"
+  ],
+  [
+   "72125090",
+   "7212 50 90",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\", clad (excl. products plated or coated with tin or zinc, copper, with chromium oxides or with chromium and chromium oxides, chromium, nickel or aluminium, painted or varnished, and plastic-coated)",
+   "CDE"
+  ],
+  [
+   "72126000",
+   "7212 60 00",
+   25,
+   "Flat-rolled products of iron or non-alloy steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\", clad",
+   "CDE"
+  ],
+  [
+   "72131000",
+   "7213 10 00",
+   25,
+   "Bars and rods, hot-rolled, in irregularly wound coils of iron or non-alloy steel, with indentations, ribs, grooves or other deformations produced during the rolling process",
+   "CDE"
+  ],
+  [
+   "72132000",
+   "7213 20 00",
+   27,
+   "Bars and rods, hot-rolled, in irregularly wound coils, of non-alloy free-cutting steel (excl. bars and rods containing indentations, ribs, grooves or other deformations produced during the rolling process)",
+   "CDE"
+  ],
+  [
+   "72139110",
+   "7213 91 10",
+   25,
+   "Bars and rods, hot-rolled, of the type used for concrete reinforcement, smooth, of iron or non-alloy steel, in irregularly wound coils, of circular cross-section measuring < 14 mm in diameter",
+   "CDE"
+  ],
+  [
+   "72139120",
+   "7213 91 20",
+   25,
+   "Bars and rods, hot-rolled, of the type used for tyre cord, smooth, of iron or non-alloy steel, in irregularly wound coils",
+   "CDE"
+  ],
+  [
+   "72139141",
+   "7213 91 41",
+   25,
+   "Bars and rods, hot-rolled, of iron or non-alloy steel, in irregularly wound coils, containing by weight <= 0,06% of carbon, of circular cross-section measuring < 14 mm in diameter (excl. free-cutting steel, bars and rods, hot-rolled, for concrete reinforcement and tyre cord, and bars and rods, hot-rolled, containing indentations, ribs, grooves or other deformations produced during the rolling process)",
+   "CDE"
+  ],
+  [
+   "72139149",
+   "7213 91 49",
+   25,
+   "Bars and rods, hot-rolled, of iron or non-alloy steel, in irregularly wound coils, containing by weight > 0,06% and < 0,25% of carbon, of circular cross-section, measuring < 14 mm in diameter (excl. of free-cutting steel, bars and rods, hot-rolled, for concrete reinforcement and tyre cord and bars and rods, hot-rolled, containing indentations, ribs, grooves or other deformations produced during the rolling process)",
+   "CDE"
+  ],
+  [
+   "72139170",
+   "7213 91 70",
+   25,
+   "Bars and rods, hot-rolled, in irregularly wound coils, of iron or non-alloy steel, containing by weight >= 0,25% but <= 0,75% carbon, of circular cross-section measuring < 14 mm in diameter (excl. of free-cutting steel, and bars and rods, smooth, for concrete reinforcement and tyre cord, and bars and rods with indentations, ribs, grooves or other deformations produced during the rolling process)",
+   "CDE"
+  ],
+  [
+   "72139190",
+   "7213 91 90",
+   25,
+   "Bars and rods, hot-rolled, of iron or non-alloy steel, in irregularly wound coils, containing by weight > 0,75% of carbon, of circular cross-section measuring < 14 mm in diameter (excl. of free-cutting steel, bars and rods, smooth, for tyre cord and bars and rods with indentations, ribs, grooves and other deformations produced during the rolling process)",
+   "CDE"
+  ],
+  [
+   "72139910",
+   "7213 99 10",
+   25,
+   "Bars and rods, of iron or non-alloy steel, hot-rolled, in irregularly wound coils, containing by weight < 0,25% carbon (excl. products of circular cross-section measuring < 14 mm in diameter, bars and rods of free-cutting steel, and bars and rods with indentations, ribs, grooves or other deformations produced during the rolling process)",
+   "CDE"
+  ],
+  [
+   "72139990",
+   "7213 99 90",
+   25,
+   "Bars and rods, hot-rolled, in irregularly wound coils, of iron or non-alloy steel, containing by weight >= 0,25% carbon (excl. products of circular cross-section measuring < 14 mm diameter, bars and rods of free-cutting steel, and bars and rods with indentations, ribs, grooves or other deformations produced during the rolling process)",
+   "CDE"
+  ],
+  [
+   "72141000",
+   "7214 10 00",
+   25,
+   "Bars and rods, of iron or non-alloy steel, not further worked than forged (excl. in irregularly wound coils)",
+   "CDE"
+  ],
+  [
+   "72142000",
+   "7214 20 00",
+   25,
+   "Bars and rods, of iron or non-alloy steel, with indentations, ribs, groves or other deformations produced during the rolling process",
+   "CDE"
+  ],
+  [
+   "72143000",
+   "7214 30 00",
+   27,
+   "Bars and rods, of non-alloy free-cutting steel, not further worked than hot-rolled, hot-drawn or hot-extruded (excl. containing indentations, ribs, grooves or other deformations produced during the rolling process or twisted after rolling)",
+   "CDE"
+  ],
+  [
+   "72149110",
+   "7214 91 10",
+   25,
+   "Bars and rods of iron or non-alloy steel, not further worked than hot-rolled, hot-drawn or hot-extruded, containing by weight < 0,25% of carbon, of rectangular \"other than square\" cross-section (excl. those with indentations, ribs, grooves or other deformations produced during the rolling process, bars and rods twisted after rolling, and free-cutting steel)",
+   "CDE"
+  ],
+  [
+   "72149190",
+   "7214 91 90",
+   25,
+   "Other bars and rods of iron or non-alloy steel, only hot-rolled, only hot-drawn or only hot-extruded, containing by weight >= 0,25% of carbon, of rectangular \"other than square\" cross-section (excl. those with indentations, ribs, grooves or other deformations produced during the rolling process, bars and rods twisted after rolling, and free-cutting steel)",
+   "CDE"
+  ],
+  [
+   "72149910",
+   "7214 99 10",
+   25,
+   "Bars and rods of the type used for concrete reinforcement, smooth, of iron or non-alloy steel, only hot-rolled, only hot-drawn or only hot-extruded, containing < 0,25% of carbon, of square cross-section or of a cross-section other than rectangular",
+   "CDE"
+  ],
+  [
+   "72149931",
+   "7214 99 31",
+   25,
+   "Bars and rods of iron or non-alloy steel, only hot-rolled, hot-drawn or hot-extruded, containing < 0,25% of carbon, of circular cross-section, of a maximum diameter of >= 80 mm (other than of free-cutting steel, smooth bars and rods, for reinfoced concrete, or bars and rods containing indentations, ribs, grooves or other deformations produced during the rolling process, or wound after rolling)",
+   "CDE"
+  ],
+  [
+   "72149939",
+   "7214 99 39",
+   25,
+   "Bars and rods of iron or non-alloy steel, only hot-rolled, hot-drawn or hot-extruded, containing < 0,25% of carbon, of circular cross-section of a maximum diameter of < 80 mm (other than of free-cutting steel, smooth bars and rods, for reinforced concrete, or bars and rods containing indentations, ribs, grooves or other deformations produced during the rolling process, or wound after rolling)",
+   "CDE"
+  ],
+  [
+   "72149950",
+   "7214 99 50",
+   25,
+   "Bars and rods of iron or non-alloy steel, only hot-rolled, hot-drawn or hot-extruded, containing by weight < 0,25% of carbon, of square cross-section or of a cross-section other than square or circular (other than of free-cutting steel, smooth bars and rods, for reinforced concrete, or bars and rods containing indentations, ribs, grooves or other deformations produced during the rolling process, or wound after rolling)",
+   "CDE"
+  ],
+  [
+   "72149971",
+   "7214 99 71",
+   25,
+   "Bars and rods of iron or non-alloy steel, only hot-rolled, only hot-drawn or only hot-extruded, containing by weight >= 0,25% carbon, of circular cross-section measuring >= 80 mm in diameter (excl. bars and rods with indentations, ribs, grooves or other deformations produced during the rolling process, twisted after rolling, and of free-cutting steel)",
+   "CDE"
+  ],
+  [
+   "72149979",
+   "7214 99 79",
+   25,
+   "Bars and rods of iron or non-alloy steel, only hot-rolled, only hot-drawn or only hot-extruded, containing by weight >= 0,25% carbon, of circular cross-section measuring < 80 mm in diameter (excl. bars and rods with indentations, ribs, grooves or other deformations produced during the rolling process, twisted after rolling, and of free-cutting steel)",
+   "CDE"
+  ],
+  [
+   "72149995",
+   "7214 99 95",
+   25,
+   "Bars and rods of iron or non-alloy steel, only hot-rolled, only hot-drawn or only hot-extruded, containing by weight >= 0,25% carbon, of square or of other than rectangular or circular cross-section (excl. indentations, ribs, grooves or other deformations produced during the rolling process, twisted fter rolling, and of free-cutting steel)",
+   "CDE"
+  ],
+  [
+   "72151000",
+   "7215 10 00",
+   27,
+   "Bars and rods, of non-alloy free-cutting steel, not further worked than cold-formed or cold-finished",
+   "CDE"
+  ],
+  [
+   "72155011",
+   "7215 50 11",
+   25,
+   "Other bars and rods of iron or non-alloy steel, not further worked than cold-formed or cold-finished, containing by weight < 0,25% of carbon of rectangular \"other than square\" cross-section (excl. those of free-cutting steel)",
+   "CDE"
+  ],
+  [
+   "72155019",
+   "7215 50 19",
+   25,
+   "Other bars and rods of iron or non-alloy steel, not further worked than cold-formed or cold-finished, containing by weight < 0,25% of carbon, of square or other than rectangular cross-section (excl. those of free-cutting steel)",
+   "CDE"
+  ],
+  [
+   "72155080",
+   "7215 50 80",
+   25,
+   "Other bars and rods of iron or non-alloy steel, not further worked than cold-formed or cold-finished, containing by weight >= 0,25% of carbon (excl. those of free-cutting steel)",
+   "CDE"
+  ],
+  [
+   "72159000",
+   "7215 90 00",
+   25,
+   "Bars or rods, of iron or non-alloy steel, cold-formed or cold-finished and further worked or hot-formed and further worked, n.e.s.",
+   "CDE"
+  ],
+  [
+   "72161000",
+   "7216 10 00",
+   25,
+   "U, I or H sections of iron or non-alloy steel, not further worked than hot-rolled, hot-drawn or extruded, of a height of < 80 mm",
+   "CDE"
+  ],
+  [
+   "72162100",
+   "7216 21 00",
+   25,
+   "L sections of iron or non-alloy steel, not further worked than hot-rolled, hot-drawn or extruded, of a height of < 80 mm",
+   "CDE"
+  ],
+  [
+   "72162200",
+   "7216 22 00",
+   25,
+   "T sections of iron or non-alloy steel, not further worked than hot-rolled, hot-drawn or extruded, of a height of < 80 mm",
+   "CDE"
+  ],
+  [
+   "72163110",
+   "7216 31 10",
+   25,
+   "U sections of iron or non-alloy steel, simply hot-rolled, hot-drawn or extruded, of a height >= 80 mm but <= 220 mm",
+   "CDE"
+  ],
+  [
+   "72163190",
+   "7216 31 90",
+   25,
+   "U sections of iron or non-alloy steel, simply hot-rolled, hot-drawn or extruded, of a height > 220 mm",
+   "CDE"
+  ],
+  [
+   "72163211",
+   "7216 32 11",
+   25,
+   "I sections with parallel flange faces, of iron or non-alloy steel, simply hot-rolled, hot-drawn or extruded, of a height >= 80 mm but <= 220 mm",
+   "CDE"
+  ],
+  [
+   "72163219",
+   "7216 32 19",
+   25,
+   "I sections of iron or non-alloy steel, simply hot-rolled, hot-drawn or extruded, of a height >= 80 mm but <= 220 mm (excl. 7216.32.11)",
+   "CDE"
+  ],
+  [
+   "72163291",
+   "7216 32 91",
+   25,
+   "I sections with parallel flange faces, of iron or non-alloy steel, simply hot-rolled, hot-drawn or extruded, of a height > 220 mm",
+   "CDE"
+  ],
+  [
+   "72163299",
+   "7216 32 99",
+   25,
+   "I sections of iron or non-alloy steel, simply hot-rolled, hot-drawn or extruded, of a height > 220 mm (excl. 7216.32.91)",
+   "CDE"
+  ],
+  [
+   "72163310",
+   "7216 33 10",
+   25,
+   "H sections of iron or non-alloy steel, simply hot-rolled, hot-drawn or extruded, of a height >= 80 mm but <= 180 mm",
+   "CDE"
+  ],
+  [
+   "72163390",
+   "7216 33 90",
+   25,
+   "H sections of iron or non-alloy steel, simply hot-rolled, hot-drawn or extruded, of a height > 180 mm",
+   "CDE"
+  ],
+  [
+   "72164010",
+   "7216 40 10",
+   25,
+   "L sections of iron or non-alloy steel, not further worked than hot-rolled, hot-drawn or extruded, of a height of >= 80 mm",
+   "CDE"
+  ],
+  [
+   "72164090",
+   "7216 40 90",
+   25,
+   "T sections of iron or non-alloy steel, not further worked than hot-rolled, hot-drawn or extruded, of a height of >= 80 mm",
+   "CDE"
+  ],
+  [
+   "72165010",
+   "7216 50 10",
+   25,
+   "Sections of iron or non-alloy steel, not further worked than hot-rolled, hot-drawn or hot-extruded, with a cross-section which is capable of being enclosed in a square the side of which is <= 80 mm (excl. U, I, H, L or T sections)",
+   "CDE"
+  ],
+  [
+   "72165091",
+   "7216 50 91",
+   25,
+   "Bulb sections \"bulb flat\", only hot-rolled, hot-drawn or hot-extruded",
+   "CDE"
+  ],
+  [
+   "72165099",
+   "7216 50 99",
+   25,
+   "Profile of iron or non-alloy steel, only hot-rolled, hot-drawn or hot-extruded (other than with a cross-section which is capable of being enclosed in a square the side of which is <= 80 mm, and U-, I-, H-, L- or T-sections and ribbed sections [ribbed steel])",
+   "CDE"
+  ],
+  [
+   "72166110",
+   "7216 61 10",
+   25,
+   "c, l, u, z, omega or open-ended sections of iron or non-alloy steel, simply cold-formed or cold-finished, obtained from flat-rolled products",
+   "CDE"
+  ],
+  [
+   "72166190",
+   "7216 61 90",
+   25,
+   "Angles, shapes and sections (other than c, l, u, z, omega or open-ended sections) of iron or non-alloy steel, simply cold-formed or cold-finished, obtained from flat-rolled products",
+   "CDE"
+  ],
+  [
+   "72166900",
+   "7216 69 00",
+   25,
+   "Angles, shapes and sections, of iron or non-alloy steel, not further worked than cold-formed or cold-finished (excl. profiled sheet)",
+   "CDE"
+  ],
+  [
+   "72169110",
+   "7216 91 10",
+   25,
+   "Sheets sheets of iron or non-alloy steel, cold-formed or cold finished, profiled \"ribbed\"",
+   "CDE"
+  ],
+  [
+   "72169180",
+   "7216 91 80",
+   25,
+   "Angles, shapes and sections, of iron or non-alloy steel, cold-formed or cold-finished from flat-rolled products and further worked (excl. profiled sheet)",
+   "CDE"
+  ],
+  [
+   "72169900",
+   "7216 99 00",
+   25,
+   "Angles, shapes and sections, of iron or non-alloy steel, cold-formed or cold-finished and further worked, or hot-forged, or hot-formed by other means and further worked, n.e.s. (excl. from flat-rolled products)",
+   "CDE"
+  ],
+  [
+   "72171010",
+   "7217 10 10",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight < 0,25% carbon, not plated or coated, whether or not polished, with a maximum cross-sectional dimension of < 0,8 mm",
+   "CDE"
+  ],
+  [
+   "72171031",
+   "7217 10 31",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight < 0,25% carbon, with indentations, ribs, grooves or other deformations produced during the rolling process, not plated or coated, with a maximum cross-sectional dimension of >= 0,8 mm",
+   "CDE"
+  ],
+  [
+   "72171039",
+   "7217 10 39",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight < 0,25% carbon, not plated or coated, with a maximum cross-sectional dimension of >= 0,8 mm (without indentations, ribs, grooves or other deformations produced during the rolling process)",
+   "CDE"
+  ],
+  [
+   "72171050",
+   "7217 10 50",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight >= 0,25% but < 0,6% carbon, not plated or coated, whether or not polished (excl. hot-rolled bars and rods)",
+   "CDE"
+  ],
+  [
+   "72171090",
+   "7217 10 90",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight >= 0,6% carbon, not plated or coated, whether or not polished (excl. hot-rolled bars and rods)",
+   "CDE"
+  ],
+  [
+   "72172010",
+   "7217 20 10",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight < 0,25% carbon, plated or coated with zinc, with a maximum cross-sectional dimension of < 0,8 mm",
+   "CDE"
+  ],
+  [
+   "72172030",
+   "7217 20 30",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight < 0,25% carbon, plated or coated with zinc, with a maximum cross-sectional dimension of < 0,8 mm (excl. bars and rods)",
+   "CDE"
+  ],
+  [
+   "72172050",
+   "7217 20 50",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight >= 0,25% but < 0,6% carbon, plated or coated with zinc (excl. bars and rods)",
+   "CDE"
+  ],
+  [
+   "72172090",
+   "7217 20 90",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight >= 0,6% carbon, plated or coated with zinc (excl. bars and rods)",
+   "CDE"
+  ],
+  [
+   "72173041",
+   "7217 30 41",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight < 0,25% carbon, copper-coated (excl. bars and rods)",
+   "CDE"
+  ],
+  [
+   "72173049",
+   "7217 30 49",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight < 0,25% carbon, plated or coated with base metals (excl. products plated or coated with zinc or copper and bars and rods)",
+   "CDE"
+  ],
+  [
+   "72173050",
+   "7217 30 50",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight >= 0,25% but < 0,6% carbon, plated or coated with base metals (excl. products plated or coated with zinc, and bars and rods)",
+   "CDE"
+  ],
+  [
+   "72173090",
+   "7217 30 90",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight >= 0,6% carbon, plated or coated with base metals (excl. products plated or coated with zinc, and bars and rods)",
+   "CDE"
+  ],
+  [
+   "72179020",
+   "7217 90 20",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight < 0,25% carbon, plated or coated (excl. products plated or coated with base metals and bars and rods)",
+   "CDE"
+  ],
+  [
+   "72179050",
+   "7217 90 50",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight >= 0,25% but < 0,6% carbon, plated or coated (excl. products plated or coated with with base metals, and bars and rods)",
+   "CDE"
+  ],
+  [
+   "72179090",
+   "7217 90 90",
+   25,
+   "Wire of iron or non-alloy steel, in coils, containing by weight >= 0,6% carbon, plated or coated (excl. products plated or coated with base metals, and bars and rods)",
+   "CDE"
+  ],
+  [
+   "72181000",
+   "7218 10 00",
+   28,
+   "Steel, stainless, in ingots and other primary forms (excl. waste and scrap in ingot form, and products obtained by continuous casting)",
+   ""
+  ],
+  [
+   "72189110",
+   "7218 91 10",
+   29,
+   "Semi-finished products of stainless steel, of rectangular \"other than square\" cross-section, containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72189180",
+   "7218 91 80",
+   30,
+   "Semi-finished products of stainless steel, of rectangular \"other than square\" cross-section, containing by weight < 2,5 nickel",
+   ""
+  ],
+  [
+   "72189911",
+   "7218 99 11",
+   28,
+   "Semi-finished products of stainless steel, of square cross-section, rolled or obtained by continuous casting",
+   ""
+  ],
+  [
+   "72189919",
+   "7218 99 19",
+   28,
+   "Semi-finished products of stainless steel, of square cross-section, forged",
+   ""
+  ],
+  [
+   "72189920",
+   "7218 99 20",
+   28,
+   "Semi-finished products of stainless steel, of circular cross-section or of cross-section other than square or rectangular, rolled or obtained by continuous casting",
+   ""
+  ],
+  [
+   "72189980",
+   "7218 99 80",
+   28,
+   "Semi-finished products of stainless steel, forged (excl. products of square or rectangular cross-section)",
+   ""
+  ],
+  [
+   "72191100",
+   "7219 11 00",
+   31,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than hot-rolled, in coils, of a thickness of > 10 mm",
+   ""
+  ],
+  [
+   "72191210",
+   "7219 12 10",
+   32,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than hot-rolled, in coils, of a thickness of >= 4,75 mm but <= 10 mm, containing by weight >= 2,5 nickel",
+   ""
+  ],
+  [
+   "72191290",
+   "7219 12 90",
+   33,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than hot-rolled, in coils, of a thickness of >= 4,75 mm but <= 10 mm, containing by weight < 2,5 nickel",
+   ""
+  ],
+  [
+   "72191310",
+   "7219 13 10",
+   32,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than hot-rolled, in coils, of a thickness of >= 3 mm but <= 4,75 mm, containing by weight >= 2,5 nickel",
+   ""
+  ],
+  [
+   "72191390",
+   "7219 13 90",
+   33,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than hot-rolled, in coils, of a thickness of >= 3 mm but <= 4,75 mm, containing by weight < 2,5 nickel",
+   ""
+  ],
+  [
+   "72191410",
+   "7219 14 10",
+   32,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than hot-rolled, in coils, of a thickness of < 3 mm, containing by weight >= 2,5 nickel",
+   ""
+  ],
+  [
+   "72191490",
+   "7219 14 90",
+   33,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than hot-rolled, in coils, of a thickness of < 3 mm, containing by weight < 2,5 nickel",
+   ""
+  ],
+  [
+   "72192110",
+   "7219 21 10",
+   32,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than hot-rolled, not in coils, of a thickness of > 10 mm, containing by weight >= 2,5 nickel",
+   ""
+  ],
+  [
+   "72192190",
+   "7219 21 90",
+   33,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than hot-rolled, not in coils, of a thickness of > 10 mm, containing by weight < 2,5 nickel",
+   ""
+  ],
+  [
+   "72192210",
+   "7219 22 10",
+   32,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than hot-rolled, not in coils, of a thickness of >= 4,75 mm but <= 10 mm, containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72192290",
+   "7219 22 90",
+   33,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than hot-rolled, not in coils, of a thickness of >= 4,75 mm but <= 10 mm, containing by weight < 2,5% nickel",
+   ""
+  ],
+  [
+   "72192300",
+   "7219 23 00",
+   31,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than hot-rolled, not in coils, of a thickness of >= 3 mm and < 4,75 mm",
+   ""
+  ],
+  [
+   "72192400",
+   "7219 24 00",
+   31,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than hot-rolled, not in coils, of a thickness of < 3 mm",
+   ""
+  ],
+  [
+   "72193100",
+   "7219 31 00",
+   31,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of >= 4,75 mm",
+   ""
+  ],
+  [
+   "72193210",
+   "7219 32 10",
+   32,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of >= 3 mm but <= 4,75 mm, containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72193290",
+   "7219 32 90",
+   33,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of >= 3 mm but <= 4,75 mm, containing by weight < 2,5% nickel",
+   ""
+  ],
+  [
+   "72193310",
+   "7219 33 10",
+   32,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of > 1 mm but < 3 mm, containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72193390",
+   "7219 33 90",
+   33,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of > 1 mm but < 3 mm, containing by weight < 2,5% nickel",
+   ""
+  ],
+  [
+   "72193410",
+   "7219 34 10",
+   32,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of >= 0,5 mm but <= 1 mm, containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72193490",
+   "7219 34 90",
+   33,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of >= 0,5 mm but <= 1 mm, containing by weight < 2,5% nickel",
+   ""
+  ],
+  [
+   "72193510",
+   "7219 35 10",
+   32,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of < 0,5 mm, containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72193590",
+   "7219 35 90",
+   33,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of < 0,5 mm, containing by weight < 2,5% nickel",
+   ""
+  ],
+  [
+   "72199020",
+   "7219 90 20",
+   31,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\" and further worked, perforated",
+   ""
+  ],
+  [
+   "72199080",
+   "7219 90 80",
+   31,
+   "Flat-rolled products of stainless steel, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\" and further worked, non-perforated",
+   ""
+  ],
+  [
+   "72201100",
+   "7220 11 00",
+   31,
+   "Flat-rolled products of stainless steel, of a width of < 600 mm, not further worked than hot-rolled, of a thickness of >= 4,75 mm",
+   ""
+  ],
+  [
+   "72201200",
+   "7220 12 00",
+   31,
+   "Flat-rolled products of stainless steel, of a width of < 600 mm, not further worked than hot-rolled, of a thickness of < 4,75 mm",
+   ""
+  ],
+  [
+   "72202021",
+   "7220 20 21",
+   32,
+   "Flat-rolled products of stainless steel, of a width of < 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of >= 3 mm and containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72202029",
+   "7220 20 29",
+   33,
+   "Flat-rolled products of stainless steel, of a width of < 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of >= 3 mm and containing by weight < 2,5% nickel",
+   ""
+  ],
+  [
+   "72202041",
+   "7220 20 41",
+   32,
+   "Flat-rolled products of stainless steel, of a width of < 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of > 0,35 mm but < 3 mm, and containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72202049",
+   "7220 20 49",
+   33,
+   "Flat-rolled products of stainless steel, of a width of < 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of > 0,35 mm but < 3 mm, and containing by weight < 2,5% nickel",
+   ""
+  ],
+  [
+   "72202081",
+   "7220 20 81",
+   32,
+   "Flat-rolled products of stainless steel, of a width of < 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of <= 0,35 mm and containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72202089",
+   "7220 20 89",
+   33,
+   "Flat-rolled products of stainless steel, of a width of < 600 mm, not further worked than cold-rolled \"cold-reduced\", of a thickness of <= 0,35 mm and containing by weight < 2,5% nickel",
+   ""
+  ],
+  [
+   "72209020",
+   "7220 90 20",
+   31,
+   "Flat-rolled products of stainless steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\" and further worked, perforated",
+   ""
+  ],
+  [
+   "72209080",
+   "7220 90 80",
+   31,
+   "Flat-rolled products of stainless steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\" and further worked, non-perforated",
+   ""
+  ],
+  [
+   "72210010",
+   "7221 00 10",
+   32,
+   "Bars and rods of stainless steel, hot-rolled, in irregularly wound coils, containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72210090",
+   "7221 00 90",
+   33,
+   "Bars and rods of stainless steel, hot-rolled, in irregularly wound coils, containing by weight < 2,5% nickel",
+   ""
+  ],
+  [
+   "72221111",
+   "7222 11 11",
+   32,
+   "Bars and rods of stainless steel, not further worked than hot-rolled, hot-drawn or extruded, of circular cross-section of a diameter of >= 800 mm, containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72221119",
+   "7222 11 19",
+   33,
+   "Bars and rods of stainless steel, not further worked than hot-rolled, hot-drawn or extruded, of circular cross-section of a diameter of >= 800 mm, containing by weight < 2,5% nickel",
+   ""
+  ],
+  [
+   "72221181",
+   "7222 11 81",
+   32,
+   "Bars and rods of stainless steel, not further worked than hot-rolled, hot-drawn or extruded, of circular cross-section measuring < 80 mm and containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72221189",
+   "7222 11 89",
+   33,
+   "Bars and rods of stainless steel, not further worked than hot-rolled, hot-drawn or extruded, of circular cross-section measuring < 80 mm and containing by weight < 2,5% nickel",
+   ""
+  ],
+  [
+   "72221910",
+   "7222 19 10",
+   32,
+   "Bars and rods of stainless steel, not further worked than hot-rolled, hot-drawn or extruded, containing by weight >= 2,5% nickel (excl. such products of circular cross-section)",
+   ""
+  ],
+  [
+   "72221990",
+   "7222 19 90",
+   33,
+   "Bars and rods of stainless steel, not further worked than hot-rolled, hot-drawn or extruded, containing by weight < 2,5% nickel (excl. such products of circular cross-section)",
+   ""
+  ],
+  [
+   "72222011",
+   "7222 20 11",
+   32,
+   "Bars and rods of stainless steel, of circular cross-section of a diameter >= 80 mm, simply cold-formed or cold-finished, containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72222019",
+   "7222 20 19",
+   33,
+   "Bars and rods of stainless steel, of circular cross-section of a diameter >= 80 mm, simply cold-formed or cold-finished, containing by weight < 2,5% nickel",
+   ""
+  ],
+  [
+   "72222021",
+   "7222 20 21",
+   32,
+   "Bars and rods of stainless steel, not further worked than cold-formed or cold-finished, of circular cross-section measuring >= 25 mm but < 80 mm and containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72222029",
+   "7222 20 29",
+   33,
+   "Bars and rods of stainless steel, not further worked than cold-formed or cold-finished, of circular cross-section measuring >= 25 mm but < 80 mm and containing by weight < 2,5% nickel",
+   ""
+  ],
+  [
+   "72222031",
+   "7222 20 31",
+   32,
+   "Bars and rods of stainless steel, not further worked than cold-formed or cold-finished, of circular cross-section measuring < 25 mm and containing by weight >= 2,5% nickel",
+   ""
+  ],
+  [
+   "72222039",
+   "7222 20 39",
+   33,
+   "Bars and rods of stainless steel, not further worked than cold-formed or cold-finished, of circular cross-section measuring < 25 mm and containing by weight < 2,5% nickel",
+   ""
+  ],
+  [
+   "72222081",
+   "7222 20 81",
+   32,
+   "Bars and rods of stainless steel, not further worked than cold-formed or cold-finished, containing by weight >= 2,5% nickel (excl. such products of circular cross-section)",
+   ""
+  ],
+  [
+   "72222089",
+   "7222 20 89",
+   33,
+   "Bars and rods of stainless steel, not further worked than cold-formed or cold-finished, containing by weight < 2,5% nickel (excl. such products of circular cross-section)",
+   ""
+  ],
+  [
+   "72223051",
+   "7222 30 51",
+   32,
+   "Other bars and rods of stainless steel, containing by weight >= 2,5% of nickel, forged",
+   ""
+  ],
+  [
+   "72223091",
+   "7222 30 91",
+   33,
+   "Other bars and rods of stainless steel, containing by weight < 2,5% of nickel, forged",
+   ""
+  ],
+  [
+   "72223097",
+   "7222 30 97",
+   31,
+   "Bars and rods of stainless steel, cold-formed or cold-finished and further worked, or hot-formed and further worked, n.e.s. (excl. forged products)",
+   ""
+  ],
+  [
+   "72224010",
+   "7222 40 10",
+   31,
+   "Angles, shapes and sections of stainless steel, only hot-rolled, only hot-drawn or only extruded",
+   ""
+  ],
+  [
+   "72224050",
+   "7222 40 50",
+   31,
+   "Angles, shapes and sections of stainless steel, not further worked than cold-formed or cold-finished",
+   ""
+  ],
+  [
+   "72224090",
+   "7222 40 90",
+   31,
+   "Angles, shapes and sections of stainless steel, cold-formed or cold-finished and further worked, or not further worked than forged, or forged, or hot-formed by other means and further worked, n.e.s.",
+   ""
+  ],
+  [
+   "72230011",
+   "7223 00 11",
+   31,
+   "Wire of stainless steel, in coils, containing by weight 28% to 31% nickel and 20% to 22% chromium (excl. bars and rods)",
+   ""
+  ],
+  [
+   "72230019",
+   "7223 00 19",
+   32,
+   "Wire of stainless steel, in coils, containing by weight >= 2,5% nickel (excl. such products containing 28% to 31% nickel and 20% to 22% chromium, and bars and rods)",
+   ""
+  ],
+  [
+   "72230091",
+   "7223 00 91",
+   33,
+   "Wire of stainless steel, in coils, containing by weight < 2,5% nickel, 13% to 25% chromium and 3,5% to 6% aluminium (excl. bars and rods)",
+   ""
+  ],
+  [
+   "72230099",
+   "7223 00 99",
+   33,
+   "Wire of stainless steel, in coils, containing by weight < 2,5% nickel (excl. such products containing 13% to 25% chromium and 3,5% to 6% aluminium, and bars and rods)",
+   ""
+  ],
+  [
+   "72241010",
+   "7224 10 10",
+   34,
+   "Ingots and other primary forms, of tool steel",
+   "FGHJ"
+  ],
+  [
+   "72241090",
+   "7224 10 90",
+   35,
+   "Steel, alloy, other than stainless, in ingots or other primary forms (excl. of tool steel, waste and scrap in ingot form and products obtained by continuous casting)",
+   "FGHJ"
+  ],
+  [
+   "72249002",
+   "7224 90 02",
+   34,
+   "Semi-finished products of tool steel",
+   "FGHJ"
+  ],
+  [
+   "72249003",
+   "7224 90 03",
+   36,
+   "Semi-finished products of high-speed steel, of square or rectangular cross-section, hot-rolled or obtained by continuous casting the width measuring < twice the thickness",
+   "FGHJ"
+  ],
+  [
+   "72249005",
+   "7224 90 05",
+   37,
+   "Semi-finished products of steel containing by weight <= 0,7% of carbon, 0,5% to 1,2% of manganese, 0,6% to 2,3% of silicon, or of steel containing by weight >= 0,0008% of boron with any other element < the minimum content referred to in Note 1 f to chapter 72, of square or rectangular cross-section, hot rolled or obtained by continuous casting, the width measuring < twice the thickness",
+   "FGHJ"
+  ],
+  [
+   "72249007",
+   "7224 90 07",
+   38,
+   "Semi-finished products of alloy steel other than stainless steel, of square or rectangular cross-section, hot-rolled or obtained by continuous casting, the width measuring < twice the thickness (excl. of tool steel, high-speed steel and articles of subheading 7224.90.05)",
+   "FGHJ"
+  ],
+  [
+   "72249014",
+   "7224 90 14",
+   38,
+   "Semi-finished products of alloy steel other than stainless steel, of square or rectangular cross-section, hot-rolled or obtained by continuous casting, the width measuring >= twice the thickness (excl. of tool steel)",
+   "FGHJ"
+  ],
+  [
+   "72249018",
+   "7224 90 18",
+   38,
+   "Semi-finished products of alloy steel other than stainless steel, of square or rectangular cross-section, forged (excl. of tool steel)",
+   "FGHJ"
+  ],
+  [
+   "72249031",
+   "7224 90 31",
+   37,
+   "Semi-finished products of steel containing by weight 0,9% to 1,15% carbon, 0,5% to 2% of chromium and, if present, <= 0,5% of molybdenum, cut into shapes other than square or rectangular, hot-rolled or obtained by continuous casting",
+   "FGHJ"
+  ],
+  [
+   "72249038",
+   "7224 90 38",
+   38,
+   "Semi-finished products of alloy steel, other than stainless steel, cut into shapes other than square or rectangular, hot-rolled or obtained by continuous casting (excl. of tool steel and products containing by weight 0,9% to 1,15% of carbon, 0,5% to 2% of chromium and, if present, <= 0,5% of molybdenum)",
+   "FGHJ"
+  ],
+  [
+   "72249090",
+   "7224 90 90",
+   38,
+   "Semi-finished products of alloy steel, other than stainless steel, forged (excl. of tool steel and products of square or rectangular, circular or polygamol cross-section)",
+   "FGHJ"
+  ],
+  [
+   "72251100",
+   "7225 11 00",
+   39,
+   "Flat-rolled products of silicon-electrical steel, of a width of >= 600 mm, grain-oriented",
+   "CDE"
+  ],
+  [
+   "72251910",
+   "7225 19 10",
+   39,
+   "Flat-rolled products of silicon-electrical steel, of a width of >= 600 mm, hot-rolled",
+   "CDE"
+  ],
+  [
+   "72251990",
+   "7225 19 90",
+   39,
+   "Flat-rolled products of silicon-electrical steel, of a width of >= 600 mm, cold-rolled \"cold-reduced\", non-grain-oriented",
+   "CDE"
+  ],
+  [
+   "72253010",
+   "7225 30 10",
+   40,
+   "Flat-rolled products of tool steel, of a width of >= 600 mm, not further worked than hot-rolled, in coils",
+   "FGHJ"
+  ],
+  [
+   "72253030",
+   "7225 30 30",
+   41,
+   "Flat-rolled products of high-speed steel, of a width of >= 600 mm, not further worked than hot-rolled, in coils",
+   "FGHJ"
+  ],
+  [
+   "72253090",
+   "7225 30 90",
+   42,
+   "Flat-rolled products of alloy steel other than stainless, of a width of >= 600 mm, not further worked than hot-rolled, in coils (excl. products of tool steel, high-speed steel or silicon-electrical steel)",
+   "FGHJ"
+  ],
+  [
+   "72254012",
+   "7225 40 12",
+   40,
+   "Flat-rolled products of tool steel, of a width of >= 600 mm, not further worked than hot-rolled, not in coils",
+   "FGHJ"
+  ],
+  [
+   "72254015",
+   "7225 40 15",
+   41,
+   "Flat-rolled products of high-speed steel, of a width of >= 600 mm, not further worked than hot-rolled, not in coils",
+   "FGHJ"
+  ],
+  [
+   "72254040",
+   "7225 40 40",
+   42,
+   "Flat-rolled products of alloy steel other than stainless, of a width of >= 600 mm, not further worked than hot-rolled, not in coils, of a thickness of > 10 mm (excl. products of tool steel, high-speed steel or silicon-electrical steel)",
+   "FGHJ"
+  ],
+  [
+   "72254060",
+   "7225 40 60",
+   42,
+   "Flat-rolled products of alloy steel other than stainless, of a width of >= 600 mm, not further worked than hot-rolled, not in coils, of a thickness of >= 4,75 mm but <= 10 mm (excl. products of tool steel, high-speed steel or silicon-electrical steel)",
+   "FGHJ"
+  ],
+  [
+   "72254090",
+   "7225 40 90",
+   42,
+   "Flat-rolled products of alloy steel other than stainless, of a width of >= 600 mm, not further worked than hot-rolled, not in coils, of a thickness of < 4,75 mm (excl. products of tool steel, high-speed steel or silicon-electrical steel)",
+   "FGHJ"
+  ],
+  [
+   "72255020",
+   "7225 50 20",
+   41,
+   "Flat-rolled products of high-speed steel, of a width of >= 600 mm, not further worked than cold-rolled \"cold-reduced\"",
+   "FGHJ"
+  ],
+  [
+   "72255080",
+   "7225 50 80",
+   42,
+   "Flat-rolled products of alloy steel other than stainless, of a width of >= 600 mm, not further worked than cold-rolled \"cold-reduced\" (excl. products of high-speed steel or silicon-electrical steel)",
+   "FGHJ"
+  ],
+  [
+   "72259100",
+   "7225 91 00",
+   42,
+   "Flat-rolled products of alloy steel other than stainless, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\" and electrolytically plated or coated with zinc (excl. products of silicon-electrical steel)",
+   "FGHJ"
+  ],
+  [
+   "72259200",
+   "7225 92 00",
+   42,
+   "Flat-rolled products of alloy steel other than stainless, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\" and plated or coated with zinc (excl. electrolytically plated or coated and products of silicon-electrical steel)",
+   "FGHJ"
+  ],
+  [
+   "72259900",
+   "7225 99 00",
+   42,
+   "Flat-rolled products of alloy steel other than stainless, of a width of >= 600 mm, hot-rolled or cold-rolled \"cold-reduced\" and further worked (excl. plated or coated with zinc and products of silicon-electrical steel)",
+   "FGHJ"
+  ],
+  [
+   "72261100",
+   "7226 11 00",
+   39,
+   "Flat-rolled products of silicon-electrical steel, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\", grain-oriented",
+   "CDE"
+  ],
+  [
+   "72261910",
+   "7226 19 10",
+   39,
+   "Flat-rolled products of silicon-electrical steel, of a width of < 600 mm, not further worked than hot-rolled",
+   "CDE"
+  ],
+  [
+   "72261980",
+   "7226 19 80",
+   39,
+   "Flat-rolled products of silicon-electrical steel, of a width of < 600 mm, cold-rolled \"cold-reduced\", whether or not further worked, or hot-rolled and further worked, non-grain-oriented",
+   "CDE"
+  ],
+  [
+   "72262000",
+   "7226 20 00",
+   41,
+   "Flat-rolled products of high-speed steel, of a width of <= 600 mm, hot-rolled or cold-rolled \"cold-reduced\"",
+   "FGHJ"
+  ],
+  [
+   "72269120",
+   "7226 91 20",
+   40,
+   "Flat-rolled products of tool steel, of a width of < 600 mm, simply hot-rolled",
+   "FGHJ"
+  ],
+  [
+   "72269191",
+   "7226 91 91",
+   42,
+   "Flat-rolled products of alloy steel other than stainless steel, simply hot-rolled, of a thickness of >= 4,75 mm, of a width of < 600 mm (excl. of tool steel, silicon-electrical steel or high speed steel)",
+   "FGHJ"
+  ],
+  [
+   "72269199",
+   "7226 91 99",
+   42,
+   "Flat-rolled products of alloy steel other than stainless steel, simply hot-rolled, of a thickness of < 4,75 mm, of a width of < 600 mm (excl. of tool steel, silicon-electrical steel or high speed steel)",
+   "FGHJ"
+  ],
+  [
+   "72269200",
+   "7226 92 00",
+   42,
+   "Flat-rolled products of alloy steel other than stainless, of a width of < 600 mm, not further worked than cold-rolled \"cold-reduced\" (excl. products of high-speed steel or silicon-electrical steel)",
+   "FGHJ"
+  ],
+  [
+   "72269910",
+   "7226 99 10",
+   42,
+   "Flat-rolled products of alloy steel other than stainless, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\" and electrolytically plated or coated with zinc (excl. products of high-speed steel or silicon-electrical steel)",
+   "FGHJ"
+  ],
+  [
+   "72269930",
+   "7226 99 30",
+   42,
+   "Flat-rolled products of alloy steel other than stainless, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\" and plated or coated with zinc (excl. electrolytically plated or coated, and products of high-speed steel or silicon-electrical steel)",
+   "FGHJ"
+  ],
+  [
+   "72269970",
+   "7226 99 70",
+   42,
+   "Flat-rolled products of alloy steel other than stainless, of a width of < 600 mm, hot-rolled or cold-rolled \"cold-reduced\" and further worked (excl. plated or coated with zinc, and products of high-speed steel or silicon-electrical steel)",
+   "FGHJ"
+  ],
+  [
+   "72271000",
+   "7227 10 00",
+   41,
+   "Bars and rods of high-speed steel, hot-rolled, in irregularly wound coils",
+   "FGHJ"
+  ],
+  [
+   "72272000",
+   "7227 20 00",
+   43,
+   "Bars and rods of silico-manganese steel, hot-rolled, in irregularly wound coils",
+   "FGHJ"
+  ],
+  [
+   "72279010",
+   "7227 90 10",
+   44,
+   "Bars and rods, hot-rolled, of steel containing by weight >= 0,0008% of boron with any other element < the minimum content referred to in Note 1 f to this chapter, in irregularly wound coils",
+   "CDE"
+  ],
+  [
+   "72279050",
+   "7227 90 50",
+   44,
+   "Bars and rods, hot-rolled, of steel containing by weight 0,9% to 1,15% carbon, 0,5% to 2% of chromium and, if present, <= 0,5 of molybdenum, in irregularly wound coils",
+   "CDE"
+  ],
+  [
+   "72279095",
+   "7227 90 95",
+   42,
+   "Bars and rods, hot-rolled, in irregularly wound coils of alloy steel other than stainless (excl. of high-speed steel or silico-manganese steel and bars and rods of subheadings 7227.90.10 and 7227.90.50)",
+   "FGHJ"
+  ],
+  [
+   "72281020",
+   "7228 10 20",
+   41,
+   "Bars and rods of high-speed steel, not further worked than hot-rolled, hot-drawn or extruded, and hot-rolled, hot-drawn or extruded, not further worked than clad (excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72281050",
+   "7228 10 50",
+   41,
+   "Bars and rods of high-speed steel, forged (excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72281090",
+   "7228 10 90",
+   41,
+   "Bars and rods of high-speed steel, not further worked than cold-formed or cold-finished, whether or not further worked, or hot-formed and further worked (excl. forged products, semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72282010",
+   "7228 20 10",
+   43,
+   "Bars and rods of silico-manganese steel, of rectangular \"other than square\" cross-section, hot-rolled on four faces (excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72282091",
+   "7228 20 91",
+   43,
+   "Bars and rods of silico-manganese steel, of square or other than rectangular cross-section, not further worked than hot-rolled, hot-drawn or extruded, and hot-rolled, hot-drawn or extruded, not further worked than clad (excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72282099",
+   "7228 20 99",
+   43,
+   "Bars and rods of silico-manganese stee, of square or other than rectangular cross-section, only cold-formed or cold-finished, incl. further worked, or hot-rolled and further worked (excl. hot-rolled, hot drawn or extruded, not further worked than clad, semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72283020",
+   "7228 30 20",
+   40,
+   "Bars and rods of tool steel, only hot-rolled, only hot-drawn or only extruded (excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72283041",
+   "7228 30 41",
+   44,
+   "Bars and rods of steel containing by weight 0,9 to 1,15% of carbon and 0,5 to 2% of chromium, and, if present, <= 0,5% of molybdenum, only hot-rolled, hot-drawn or hot-extruded, of a circular cross-section of a diameter of >= 80 mm (excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "CDE"
+  ],
+  [
+   "72283049",
+   "7228 30 49",
+   44,
+   "Bars and rods of steel containing by weight 0,9 to 1,15% of carbon and 0,5 to 2% of chromium, and, if present, <= 0,5% of molybdenum, only hot-rolled, only hot-drawn or hot-extruded (other than of circular cross-section, of a diameter of >= 80 mm and excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "CDE"
+  ],
+  [
+   "72283061",
+   "7228 30 61",
+   42,
+   "Bars and rods of alloy steel other than stainless steel, only hot-rolled, hot-drawn or hot-extruded, of circular cross-section, of a diameter of >= 80 mm (other than of high-speed steel, silico-manganese steel, tool steel, articles of subheading 7228.30.41 and excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72283069",
+   "7228 30 69",
+   42,
+   "Bars and rods or alloy steel other than stainless steel, only hot-rolled, hot-drawn or hot-extruded, of circular cross-section, of a diameter of < 80 mm (other than of high-speed steel, silico-manganese steel, tool steel and articles of subheading 7228.30.49 and excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72283070",
+   "7228 30 70",
+   42,
+   "Bars and rods of alloy steel other than stainless steel, of rectangular \"other than square\" cross-section, hot-rolled on four faces (other than of high-speed steel, silico-manganese steel, tool steel, articles of subheading 7228.30.41 and 7228.30.49 and excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72283089",
+   "7228 30 89",
+   42,
+   "Bars and rods of alloy steel other than stainless steel, only hot-rolled, hot-drawn or hot-extruded, of other than rectangular [other than square] cross-section, rolled on four faces, or of circular cross-section (other than of high-speed steel, silico-manganese steel, tool steel, articles of subheading 7228.30.49 and excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72284010",
+   "7228 40 10",
+   40,
+   "Bars and rods of tool steel, only forged (excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72284090",
+   "7228 40 90",
+   42,
+   "Bars and rods of alloy steel, other than stainless steel, only forged (excl. of high-speed steel, silico-manganese steel, tool steel, semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72285020",
+   "7228 50 20",
+   40,
+   "Bars and rods of tool steel, only cold-formed or cold-finished (excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72285040",
+   "7228 50 40",
+   44,
+   "Bars and rods of steel containing 0,9% to 1,15% of carbon, 0,5% to 2% of chromium and, if present <= 0,5% of molybdenum, only cold-formed or cold-finished (excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "CDE"
+  ],
+  [
+   "72285061",
+   "7228 50 61",
+   42,
+   "Bars and rods of alloy steel, other than stainless steel, not further worked than cold-formed or cold-finished, of circular cross-section, of a diameter of >= 80 mm (excl. of high-speed steel, silico-manganese steel, tool steel, articles of subheading 7228.50.40, semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72285069",
+   "7228 50 69",
+   42,
+   "Bars and rods of alloy steel, other than stainless steel, not further worked than cold-formed or cold-finished, of circular cross-section, of a diameter of < 80 mm (excl. of high-speed steel, silico-manganese steel, tool steel, articles of subheading 7228.50.40, semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72285080",
+   "7228 50 80",
+   42,
+   "Bars and rods of alloy steel, other than stainless steel, not further worked than cold-formed or cold-finished (excl. of circular cross-section and products of high-speed steel, silico-manganese steel, tool steel, articles of subheading 7228.50.40, semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72286020",
+   "7228 60 20",
+   40,
+   "Bars and rods of tool steel, cold-formed or cold-finished and further worked or hot-formed and further worked (excl. semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72286080",
+   "7228 60 80",
+   42,
+   "Bars and rods of alloy steel, other than stainless steel, cold-formed or cold-finished and further worked or hot-formed and further worked (excl. bars and rods of high-speed steel, silico-manganese steel or tool steel, semi-finished products, flat-rolled products and hot-rolled bars and rods in irregularly wound coils)",
+   "FGHJ"
+  ],
+  [
+   "72287010",
+   "7228 70 10",
+   42,
+   "Angles, shapes and sections of alloy steel other than stainless, not further worked than hot-rolled, hot-drawn or extruded",
+   "FGHJ"
+  ],
+  [
+   "72287090",
+   "7228 70 90",
+   42,
+   "Angles, shapes and sections of alloy steel other than stainless, n.e.s. (excl. products not further worked than hot-rolled, hot-drawn or extruded)",
+   "FGHJ"
+  ],
+  [
+   "72288000",
+   "7228 80 00",
+   45,
+   "Hollow drill bars and rods, of alloy or non-alloy steel",
+   "FGHJ"
+  ],
+  [
+   "72292000",
+   "7229 20 00",
+   43,
+   "Wire of silico-manganese steel, in coils (excl. bars and rods)",
+   "FGHJ"
+  ],
+  [
+   "72299020",
+   "7229 90 20",
+   41,
+   "Wire of high-speed steel, in coils (excl. bars and rods)",
+   "FGHJ"
+  ],
+  [
+   "72299050",
+   "7229 90 50",
+   44,
+   "Wire of steel containing by weight 0,9% to 1,1% of carbon, 0,5% to 2% of chromium and, if present, <= 0,5% of molybdenum, in coils (excl. rolled bars and rods)",
+   "CDE"
+  ],
+  [
+   "72299090",
+   "7229 90 90",
+   42,
+   "Wire of alloy steel other than stainless, in coils (excl. rolled bars and rods, wire of high-speed steel or silico-manganese steel and articles of subheading 7229.90.50)",
+   "FGHJ"
+  ],
+  [
+   "73011000",
+   "7301 10 00",
+   46,
+   "Sheet piling of iron or steel, whether or not drilled, punched or made from assembled elements",
+   "CDE"
+  ],
+  [
+   "73012000",
+   "7301 20 00",
+   46,
+   "Angles, shapes and sections, of iron or steel, welded",
+   "CDE"
+  ],
+  [
+   "73021010",
+   "7302 10 10",
+   46,
+   "Current-conducting rails of iron or steel, with parts of non-ferrous metal, for railway or tramway track (excl. check-rails)",
+   "CDE"
+  ],
+  [
+   "73021022",
+   "7302 10 22",
+   46,
+   "Vignole rails of iron or steel, for railway or tramway track, new, of a weight of >= 36 kg/m",
+   "CDE"
+  ],
+  [
+   "73021028",
+   "7302 10 28",
+   46,
+   "Vignole rails of iron or steel, for railway or tramway track, new, of a weight of < 36 kg/m",
+   "CDE"
+  ],
+  [
+   "73021040",
+   "7302 10 40",
+   46,
+   "Grooved rails of iron or steel, for railway or tramway track, new",
+   "CDE"
+  ],
+  [
+   "73021050",
+   "7302 10 50",
+   46,
+   "Rails of iron or steel, for railway or tramway track, new (excl. vignole rails, grooved rails, and current-conducting rails with parts of non-ferrous metal)",
+   "CDE"
+  ],
+  [
+   "73021090",
+   "7302 10 90",
+   46,
+   "Rails of iron or steel, for railway or tramway track, used (excl. current-conducting rails with parts of non-ferrous metal)",
+   "CDE"
+  ],
+  [
+   "73023000",
+   "7302 30 00",
+   46,
+   "Switch blades, crossing frogs, point rods and other crossing pieces, for railway or tramway track, of iron or steel",
+   "CDE"
+  ],
+  [
+   "73024000",
+   "7302 40 00",
+   46,
+   "Fish-plates and sole plates of iron or steel, for railways or tramways",
+   "CDE"
+  ],
+  [
+   "73029000",
+   "7302 90 00",
+   46,
+   "Sleepers \"cross-ties\", check-rails, rack rails, chairs, chair wedges, rail clips, bedplates and ties and other specialised material for the jointing or fixing of railway or tramway track, of iron or steel (excl. rails, switch blades, crossing frogs, point rods and other crossing pieces, and fish-plates and sole plates)",
+   "CDE"
+  ],
+  [
+   "73030010",
+   "7303 00 10",
+   47,
+   "Tubes and pipes of a kind used in pressure systems, of cast iron",
+   ""
+  ],
+  [
+   "73030090",
+   "7303 00 90",
+   47,
+   "Tubes, pipes and hollow profiles, of cast iron (excl. products of a kind used in pressure systems)",
+   ""
+  ],
+  [
+   "73041100",
+   "7304 11 00",
+   48,
+   "Line pipe of a kind used for oil or gas pipelines, seamless, of stainless steel",
+   ""
+  ],
+  [
+   "73041910",
+   "7304 19 10",
+   49,
+   "Line pipe of a kind used for oil or gas pipelines, seamless, of iron or steel, of an external diameter of <= 168,3 mm (excl. products of stainless steel or of cast iron)",
+   "CDE"
+  ],
+  [
+   "73041930",
+   "7304 19 30",
+   49,
+   "Line pipe of a kind used for oil or gas pipelines, seamless, of iron or steel, of an external diameter of > 168,3 mm but <= 406,4 mm (excl. products of stainless steel or of cast iron)",
+   "CDE"
+  ],
+  [
+   "73041990",
+   "7304 19 90",
+   49,
+   "Line pipe of a kind used for oil or gas pipelines, seamless, of iron or steel, of an external diameter of > 406,4 mm (excl. products of stainless steel or of cast iron)",
+   "CDE"
+  ],
+  [
+   "73042200",
+   "7304 22 00",
+   48,
+   "Drill pipe, seamless, of stainless steel, of a kind used in drilling for oil or gas",
+   ""
+  ],
+  [
+   "73042300",
+   "7304 23 00",
+   48,
+   "Drill pipe, seamless, of a kind used in drilling for oil or gas, of iron or steel (excl. products of stainless steel or of cast iron)",
+   "CDE"
+  ],
+  [
+   "73042400",
+   "7304 24 00",
+   48,
+   "Casing and tubing, seamless, of a kind used for drilling for oil or gas, of stainless steel",
+   ""
+  ],
+  [
+   "73042910",
+   "7304 29 10",
+   46,
+   "Casing and tubing of a kind used for drilling for oil or gas, seamless, of iron or steel, of an external diameter <= 168,3 mm (excl. products of cast iron)",
+   "CDE"
+  ],
+  [
+   "73042930",
+   "7304 29 30",
+   46,
+   "Casing and tubing of a kind used for drilling for oil or gas, seamless, of iron or steel, of an external diameter > 168,3 mm, but <= 406,4 mm (excl. products of cast iron)",
+   "CDE"
+  ],
+  [
+   "73042990",
+   "7304 29 90",
+   46,
+   "Casing and tubing of a kind used for drilling for oil or gas, seamless, of iron or steel, of an external diameter > 406,4 mm (excl. products of cast iron)",
+   "CDE"
+  ],
+  [
+   "73043120",
+   "7304 31 20",
+   50,
+   "Precision tubes, seamless, of circular cross-section, of iron or non-alloy steel, cold-drawn or cold-rolled \"cold-reduced\" (excl. line pipe of a kind used for oil or gas pipelines or casing and tubing of a kind used for drilling for oil or gas)",
+   "CDE"
+  ],
+  [
+   "73043180",
+   "7304 31 80",
+   50,
+   "Tubes, pipes and hollow profiles, seamless, of circular cross-section, of iron or non-alloy steel, cold-drawn or cold-rolled \"cold-reduced\" (excl. cast iron products, line pipe of a kind used for oil or gas pipelines, casing and tubing of a kind used for drilling for oil or gas and precision tubes)",
+   "CDE"
+  ],
+  [
+   "73043950",
+   "7304 39 50",
+   50,
+   "Threaded or threadable tubes \"gas pipe\", seamless, of iron or non-alloy steel (excl. of cast iron)",
+   "CDE"
+  ],
+  [
+   "73043982",
+   "7304 39 82",
+   50,
+   "Tubes, pipes and hollow profiles, seamless, of circular cross-section, of iron or non-alloy steel, of an external diameter of <= 168,3 mm (excl. cold-drawn or cold-rolled, of cast iron, line pipe of a kind used for oil or gas pipelines, casing, tubing and drill pipe of a kind used in drilling for oil or gas and tubes, and gas pipes of subheading 7304 39 50)",
+   "CDE"
+  ],
+  [
+   "73043983",
+   "7304 39 83",
+   50,
+   "Tubes, pipes and hollow profiles, seamless, of circular cross-section, of iron or non-alloy steel, of an external diameter of > 168,3 mm but <= 406,4 mm (excl. cold-drawn or cold-rolled, of cast iron, line pipe of a kind used for oil or gas pipelines, casing, tubing and drill pipe of a kind used in drilling for oil or gas and tubes, and gas pipes of subheading 7304 39 50)",
+   "CDE"
+  ],
+  [
+   "73043988",
+   "7304 39 88",
+   50,
+   "Tubes, pipes and hollow profiles, seamless, of circular cross-section, of iron or non-alloy steel, of an external diameter of > 406,4 mm (excl. cold-drawn or cold-rolled, of cast iron, line pipe of a kind used for oil or gas pipelines, casing, tubing and drill pipe of a kind used in drilling for oil or gas and tubes, and gas pipes of subheading 7304 39 50)",
+   "CDE"
+  ],
+  [
+   "73044100",
+   "7304 41 00",
+   48,
+   "Tubes, pipes and hollow profiles, seamless, of circular cross-section, of stainless steel, cold-drawn or cold-rolled \"cold-reduced\" (excl. line pipe of a kind used for oil or gas pipelines, casing and tubing of a kind used for drilling for oil or gas)",
+   ""
+  ],
+  [
+   "73044983",
+   "7304 49 83",
+   48,
+   "Tubes, pipes and hollow profiles, seamless, of circular cross-section, of stainless steel, of an external diameter of <= 168,3 mm (excl. cold-drawn or cold-rolled, line pipe of a kind used for oil or gas pipelines, and casing and tubing of a kind used for drilling for oil or gas and tubes)",
+   ""
+  ],
+  [
+   "73044985",
+   "7304 49 85",
+   48,
+   "Tubes, pipes and hollow profiles, seamless, of circular cross-section, of stainless steel, of an external diameter of > 168,3 mm but <= 406,4 mm (excl. cold-drawn or cold-rolled, line pipe of a kind used for oil or gas pipelines, and casing and tubing of a kind used for drilling for oil or gas and tubes)",
+   ""
+  ],
+  [
+   "73044989",
+   "7304 49 89",
+   48,
+   "Tubes, pipes and hollow profiles, seamless, of circular cross-section, of stainless steel, of an external diameter of > 406,4 mm (excl. cold-drawn or cold-rolled, line pipe of a kind used for oil or gas pipelines, and casing and tubing of a kind used for drilling for oil or gas and tubes)",
+   ""
+  ],
+  [
+   "73045110",
+   "7304 51 10",
+   51,
+   "Tubes, pipes and hollow profiles, seamless, of circular cross-section, of alloy steel other than stainless, cold-drawn or cold-rolled \"cold-reduced\", straight and of uniform wall-thickness, containing by weight >= 0,9% but <= 1,15% carbon and >= 0,5% but <= 2% chromium, whether or not containing by weight <= 0,5% molybdenum (excl. tubes, pipes and hollow profiles of subheadings 7304 19 to 7304 29)",
+   "FGHJ"
+  ],
+  [
+   "73045181",
+   "7304 51 81",
+   51,
+   "Precision tubes, seamless, of circular cross-section, of alloy steel other than stainless, cold-drawn or cold-rolled \"cold-reduced\" (excl. line pipe of a kind used for oil or gas pipelines, casing and tubing of a kind used for drilling for oil and tubes, and pipes and hollow profiles, straight and of uniform wall-thickness, containing by weight >= 0,9% but <= 1,15% carbon and >= 0,5% but <= 2% chrome, whether or not containing by weight <= 0,5% molybdenum)",
+   "FGHJ"
+  ],
+  [
+   "73045189",
+   "7304 51 89",
+   51,
+   "Tubes, pipes and hollow profiles, seamless, of circular cross-section, of alloy steel other than stainless, not cold-drawn or cold-rolled \"cold-reduced\" (excl. line pipe of a kind used for oil or gas pipelines, casing and tubing of a kind used for drilling for oil, precision tubes, and , pipes and hollow profiles, straight and of uniform wall-thickness, containing by weight >= 0,9% but <= 1,15% carbon and >= 0,5% but <= 2% chrome, whether or not containing by weight <= 0,5% molybdenum)",
+   "FGHJ"
+  ],
+  [
+   "73045930",
+   "7304 59 30",
+   51,
+   "Tubes, pipes and hollow profiles of alloy steel (excl. stainless), seamless, of circular cross-section (not cold-drawn or cold-rolled), straight and of uniform wall-thickness, containing by weight >= 0,9% but <= 1,15% carbon and >= 0,5% but <= 2% chromium, whether or not containing by weight <= 0,5% molybdenum (excl. tubes, pipes and hollow profiles of subheadings 7304 19 to 7304 29)",
+   "CDE"
+  ],
+  [
+   "73045982",
+   "7304 59 82",
+   51,
+   "Tubes, pipes and hollow profiles, seamless, of circular cross-section, of alloy steel other than stainless, of an external diameter of <= 168,3 mm (excl. cold-drawn or cold-rolled, line pipe of a kind used for oil or gas pipelines, casing and tubing of a kind used for drilling for oil or gas, and products of subheading 7304 59 30)",
+   "FGHJ"
+  ],
+  [
+   "73045983",
+   "7304 59 83",
+   51,
+   "Tubes, pipes and hollow profiles, seamless, of circular cross-section, of alloy steel other than stainless, of an external diameter of > 168,3 mm but <= 406,4 mm (excl. cold-drawn or cold-rolled, line pipe of a kind used for oil or gas pipelines, casing and tubing of a kind used for drilling for oil or gas, and products of subheading 7304 59 30)",
+   "FGHJ"
+  ],
+  [
+   "73045989",
+   "7304 59 89",
+   51,
+   "Tubes, pipes and hollow profiles, seamless, of circular cross-section, of alloy steel other than stainless, of an external diameter of > 406,4 mm (excl. cold-drawn or cold-rolled, line pipe of a kind used for oil or gas pipelines, casing and tubing of a kind used for drilling for oil or gas, and products of subheading 7304 59 30)",
+   "FGHJ"
+  ],
+  [
+   "73049000",
+   "7304 90 00",
+   46,
+   "Tubes, pipes and hollow profiles, seamless, of non-circular cross-section, of iron or steel (excl. products of cast iron)",
+   "CDE"
+  ],
+  [
+   "73051100",
+   "7305 11 00",
+   46,
+   "Line pipe of a kind used for oil or gas pipelines, having circular cross-sections and an external diameter of > 406,4 mm, of iron or steel, longitudinally submerged arc welded",
+   "CDE"
+  ],
+  [
+   "73051200",
+   "7305 12 00",
+   46,
+   "Line pipe of a kind used for oil or gas pipelines, having circular cross-sections and an external diameter of > 406,4 mm, of iron or steel, longitudinally arc welded (excl. products longitudinally submerged arc welded)",
+   "CDE"
+  ],
+  [
+   "73051900",
+   "7305 19 00",
+   46,
+   "Line pipe of a kind used for oil or gas pipelines, having circular cross-sections and an external diameter of > 406,4 mm, of flat-rolled products of iron or steel (excl. products longitudinally arc welded)",
+   "CDE"
+  ],
+  [
+   "73052000",
+   "7305 20 00",
+   46,
+   "Casing of a kind used in drilling for oil or gas, having circular cross-sections and an external diameter of > 406,4 mm, of flat-rolled products of iron or steel",
+   "CDE"
+  ],
+  [
+   "73053100",
+   "7305 31 00",
+   46,
+   "Tubes and pipes having circular cross-sections and an external diameter of > 406,4 mm, of iron or steel, longitudinally welded (excl. products of a kind used for oil or gas pipelines or of a kind used in drilling for oil or gas)",
+   "CDE"
+  ],
+  [
+   "73053900",
+   "7305 39 00",
+   46,
+   "Tubes and pipes having circular cross-sections and an external diameter of > 406,4 mm, of iron or steel, welded (excl. products longitudinally welded or of a kind used for oil or gas pipelines or of a kind used in drilling for oil or gas)",
+   "CDE"
+  ],
+  [
+   "73059000",
+   "7305 90 00",
+   46,
+   "Tubes and pipes having circular cross-sections and an external diameter of > 406,4 mm, of flat-rolled products of iron or steel, welded (excl. welded products or products of a kind used for oil or gas pipelines or of a kind used in drilling for oil or gas)",
+   "CDE"
+  ],
+  [
+   "73061100",
+   "7306 11 00",
+   48,
+   "Line pipe of a kind used for oil or gas pipelines, welded, of flat-rolled products of stainless steel, of an external diameter of <= 406,4 mm",
+   ""
+  ],
+  [
+   "73061900",
+   "7306 19 00",
+   49,
+   "Line pipe of a kind used for oil or gas pipelines, welded, of flat-rolled products of iron or steel, of an external diameter of <= 406,4 mm (excl. products of stainless steel or of cast iron)",
+   "CDE"
+  ],
+  [
+   "73062100",
+   "7306 21 00",
+   48,
+   "Casing and tubing of a kind used in drilling for oil or gas, welded, of flat-rolled products of stainless steel, of an external diameter of <= 406,4 mm",
+   ""
+  ],
+  [
+   "73062900",
+   "7306 29 00",
+   49,
+   "Casing and tubing of a kind used in drilling for oil or gas, welded, of flat-rolled products of iron or steel, of an external diameter of <= 406,4 mm (excl. products of stainless steel or of cast iron)",
+   "CDE"
+  ],
+  [
+   "73063012",
+   "7306 30 12",
+   50,
+   "Precision tubes, welded, of circular cross-section, of iron or non-alloy steel, cold-drawn or cold-rolled \"cold-reduced\"",
+   "CDE"
+  ],
+  [
+   "73063018",
+   "7306 30 18",
+   50,
+   "Precision tubes, welded, of circular cross-section, of iron or non-alloy steel (excl. cold-drawn or cold-rolled)",
+   "CDE"
+  ],
+  [
+   "73063041",
+   "7306 30 41",
+   50,
+   "Threaded or threadable tubes \"gas pipe\", welded, of circular cross-section, of iron or non-alloy steel, plated or coated with zinc",
+   "CDE"
+  ],
+  [
+   "73063049",
+   "7306 30 49",
+   50,
+   "Threaded or threadable tubes \"gas pipe\", welded, of circular cross-section, of iron or non-alloy steel (excl. products plated or coated with zinc)",
+   "CDE"
+  ],
+  [
+   "73063072",
+   "7306 30 72",
+   50,
+   "Other tubes, pipes and hollow profiles, welded, of circular cross-section, of iron or non-alloy steel, of an external diameter of <= 168,3 mm, plated or coated with zinc (excl. line pipe of a kind used for oil or gas pipelines or casing and tubingof a kind used in drilling for oil or gas)",
+   "CDE"
+  ],
+  [
+   "73063077",
+   "7306 30 77",
+   50,
+   "Other tubes, pipes and hollow profiles, welded, of circular cross-section, of iron or non-alloy steel of an external diameter of <= 168,3 mm (excl. plated or coated with zinc and line pipe of a kind used for oil or gas pipelines, casing and tubing of a kind used in drilling for oil or gas, precision tubes and threaded or threadable tubes \"gas pipe\")",
+   "CDE"
+  ],
+  [
+   "73063080",
+   "7306 30 80",
+   46,
+   "Tubes, pipes and hollow profiles, welded, having a circular cross-section, of iron or steel, of an external diameter of > 168,3 mm but <= 406,4 mm (excl. line pipe of a kind used for oil or gas pipelines or casing and tubing of a kind used in drilling for oil or gas, or precision steel tubes, electrical conduit tubes or threaded or threadable tubes \"gas pipe\")",
+   "CDE"
+  ],
+  [
+   "73064020",
+   "7306 40 20",
+   48,
+   "Tubes, pipes and hollow profiles, welded, of circular cross-section, of stainless steel, cold-drawn or cold-rolled \"cold-reduced\" (excl. products having internal and external circular cross-sections and an external diameter of > 406,4 mm, and line pipe of a kind used for oil or gas pipelines or casing and tubing of a kind used in drilling for oil or gas)",
+   ""
+  ],
+  [
+   "73064080",
+   "7306 40 80",
+   48,
+   "Tubes, pipes and hollow profiles, welded, of circular cross-section, of stainless steel (excl. products cold-drawn or cold-rolled \"cold-reduced\", tubes and pipes having internal and external circular cross-sections and an external diameter of > 406,4 mm, and line pipe of a kind used for oil or gas pipelines or casing and tubing of a kind used in drilling for oil or gas)",
+   ""
+  ],
+  [
+   "73065021",
+   "7306 50 21",
+   51,
+   "Precision steel tubes, welded, of circular cross-section, of alloy steel other than stainless, cold-drawn or cold-rolled \"cold-reduced\"",
+   "FGHJ"
+  ],
+  [
+   "73065029",
+   "7306 50 29",
+   51,
+   "Precision steel tubes, welded, of circular cross-section, of alloy steel other than stainless (excl. cold-drawn or cold-rolled)",
+   "FGHJ"
+  ],
+  [
+   "73065080",
+   "7306 50 80",
+   51,
+   "Tubes, pipes and hollow profiles, welded, of circular cross-section, of alloy steel other than stainless (excl. tubes and pipes having internal and external circular cross-sections and an external diameter of > 406,4 mm, and line pipe of a kind used for oil or gas pipelines or casing and tubing of a kind used in drilling for oil or gas, and precision steel tubes)",
+   "FGHJ"
+  ],
+  [
+   "73066110",
+   "7306 61 10",
+   48,
+   "Tubes and pipes and hollow profiles, welded, of square or rectangular cross-section, of stainless steel",
+   ""
+  ],
+  [
+   "73066192",
+   "7306 61 92",
+   49,
+   "Tubes and pipes and hollow profiles, welded, of square or rectangular cross-section, of iron or steel other than stainless steel, with a wall thickness of <= 2 mm",
+   "CDE"
+  ],
+  [
+   "73066199",
+   "7306 61 99",
+   49,
+   "Tubes and pipes and hollow profiles, welded, of square or rectangular cross-section, of iron or steel other than stainless steel, with a wall thickness of > 2 mm",
+   "CDE"
+  ],
+  [
+   "73066910",
+   "7306 69 10",
+   48,
+   "Tubes, pipes and hollow profiles, welded, of non-circular cross-section, of stainless steel (excl. tubes and pipes having internal and external circular cross-sections and an external diameter of > 406,4 mm, line pipe of a kind used for oil or gas pipelines or casing and tubing of a kind used in drilling for oil or gas, and tubes and pipes and hollow profiles of square or rectangular cross-section)",
+   ""
+  ],
+  [
+   "73066990",
+   "7306 69 90",
+   49,
+   "Tubes, pipes and hollow profiles, welded, of non-circular cross-section, of iron or steel other than stainless steel (excl. tubes and pipes having internal and external circular cross-sections and an external diameter of > 406,4 mm, line pipe of a kind used for oil or gas pipelines or casing and tubing of a kind used in drilling for oil or gas, and tubes and pipes and hollow profiles of square or rectangular cross-section)",
+   "CDE"
+  ],
+  [
+   "73069000",
+   "7306 90 00",
+   46,
+   "Tubes, pipes and hollow profiles \"e.g., open seam, riveted or similarly closed\", of iron or steel (excl. of cast iron, seamless or welded tubes and pipes and tubes and pipes having internal and external circular cross-sections and an external diameter of > 406,4 mm)",
+   "CDE"
+  ],
+  [
+   "73071110",
+   "7307 11 10",
+   47,
+   "Tube or pipe fittings of non-malleable cast iron, of a kind used in pressure systems",
+   ""
+  ],
+  [
+   "73071190",
+   "7307 11 90",
+   47,
+   "Tube or pipe fittings of non-malleable cast iron (excl. products of a kind used in pressure systems)",
+   ""
+  ],
+  [
+   "73071910",
+   "7307 19 10",
+   47,
+   "Tube or pipe fittings of cast iron (excl. of non-malleable)",
+   ""
+  ],
+  [
+   "73071990",
+   "7307 19 90",
+   52,
+   "Cast tube or pipe fittings of steel",
+   "CDE"
+  ],
+  [
+   "73072100",
+   "7307 21 00",
+   48,
+   "Flanges of stainless steel (excl. cast products)",
+   ""
+  ],
+  [
+   "73072210",
+   "7307 22 10",
+   48,
+   "Sleeves, of stainless steel, threaded (excl. cast products)",
+   ""
+  ],
+  [
+   "73072290",
+   "7307 22 90",
+   48,
+   "Elbows and bends, of stainless steel, threaded (excl. cast products)",
+   ""
+  ],
+  [
+   "73072310",
+   "7307 23 10",
+   48,
+   "Butt welding elbows and bends of stainless steel (excl. cast products)",
+   ""
+  ],
+  [
+   "73072390",
+   "7307 23 90",
+   48,
+   "Butt welding tube or pipe fittings of stainless steel (excl. cast products and elbows and bends)",
+   ""
+  ],
+  [
+   "73072910",
+   "7307 29 10",
+   48,
+   "Threaded tube or pipe fittings of stainless steel (excl. cast products, flanges, elbows, bends and sleeves)",
+   ""
+  ],
+  [
+   "73072980",
+   "7307 29 80",
+   48,
+   "Tube or pipe fittings of stainless steel (excl. cast, threaded, butt welding fittings and flanges)",
+   ""
+  ],
+  [
+   "73079100",
+   "7307 91 00",
+   49,
+   "Flanges of iron or steel (excl. cast or stainless products)",
+   "CDE"
+  ],
+  [
+   "73079210",
+   "7307 92 10",
+   49,
+   "Sleeves of iron or steel, threaded (excl. cast or of stainless steel)",
+   "CDE"
+  ],
+  [
+   "73079290",
+   "7307 92 90",
+   49,
+   "Elbows and bends, of iron or steel, threaded (excl. cast or of stainless steel)",
+   "CDE"
+  ],
+  [
+   "73079311",
+   "7307 93 11",
+   49,
+   "Butt welding elbows and bends, of iron or steel, with greatest external diameter <= 609,6 mm (excl. cast iron or stainless steel products)",
+   "CDE"
+  ],
+  [
+   "73079319",
+   "7307 93 19",
+   49,
+   "Butt welding fittings of iron or steel, with greatest external diameter <= 609,6 mm (excl. cast iron or stainless steel products, elbows, bends and flanges)",
+   "CDE"
+  ],
+  [
+   "73079391",
+   "7307 93 91",
+   49,
+   "Butt welding elbows and bends, of iron or steel, with greatest external diameter > 609,6 mm (excl. cast iron or stainless steel products)",
+   "CDE"
+  ],
+  [
+   "73079399",
+   "7307 93 99",
+   49,
+   "Butt welding fittings of iron or steel, with greatest external diameter > 609,6 mm (excl. cast iron or stainless steel products, elbows, bends and flanges)",
+   "CDE"
+  ],
+  [
+   "73079910",
+   "7307 99 10",
+   49,
+   "Threaded tube or pipe fittings, of iron or steel (excl. cast iron or stainless steel products, flanges, elbows, bends and sleeves)",
+   "CDE"
+  ],
+  [
+   "73079980",
+   "7307 99 80",
+   49,
+   "Tube or pipe fittings, of iron or steel (excl. of cast iron or stainless steel, threaded, butt welding fittings, and flanges)",
+   "CDE"
+  ],
+  [
+   "73081000",
+   "7308 10 00",
+   46,
+   "Bridges and bridge-sections, of iron or steel",
+   "CDE"
+  ],
+  [
+   "73082000",
+   "7308 20 00",
+   46,
+   "Towers and lattice masts, of iron or steel",
+   "CDE"
+  ],
+  [
+   "73083000",
+   "7308 30 00",
+   46,
+   "Doors, windows and their frames and thresholds for doors, of iron or steel",
+   "CDE"
+  ],
+  [
+   "73084000",
+   "7308 40 00",
+   46,
+   "Equipment for scaffolding, shuttering, propping or pit-propping (excl. composite sheetpiling products and formwork panels for poured-in-place concrete, which have the characteristics of moulds)",
+   "CDE"
+  ],
+  [
+   "73089051",
+   "7308 90 51",
+   46,
+   "Panels comprising two walls of profiled \"ribbed\" sheet, of iron or steel, with an insulating core",
+   "CDE"
+  ],
+  [
+   "73089059",
+   "7308 90 59",
+   46,
+   "Structures and parts of structures, of iron or steel, solely or principally of sheet, n.e.s. (excl. doors and windows and their frames, and panels comprising two walls of profiled \"ribbed\" sheet, of iron or steel, with an insulating core)",
+   "CDE"
+  ],
+  [
+   "73089098",
+   "7308 90 98",
+   46,
+   "Structures and parts of structures of iron or steel, n.e.s. (excl. bridges and bridge-sections; towers; lattice masts; doors, windows and their frames and thresholds; equipment for scaffolding, shuttering, propping or pit-propping, and products made principally of sheet)",
+   "CDE"
+  ],
+  [
+   "73090010",
+   "7309 00 10",
+   46,
+   "Reservoirs, tanks, vats and similar containers, of iron or steel, for gases other than compressed or liquefied gas, of a capacity of > 300 l (excl. containers fitted with mechanical or thermal equipment and containers specifically constructed or equipped for one or more types of transport)",
+   "CDE"
+  ],
+  [
+   "73090030",
+   "7309 00 30",
+   46,
+   "Reservoirs, tanks, vats and similar containers, of iron or steel, for liquids, lined or heat-insulated and of a capacity of > 300 l (excl. containers fitted with mechanical or thermal equipment and containers specifically constructed or equipped for one or more types of transport)",
+   "CDE"
+  ],
+  [
+   "73090051",
+   "7309 00 51",
+   46,
+   "Reservoirs, tanks, vats and similar containers, of iron or steel, for liquids, of a capacity of > 100.000 l (excl. containers lined or heat-insulated or fitted with mechanical or thermal equipment and containers specifically constructed or equipped for one or more types of transport)",
+   "CDE"
+  ],
+  [
+   "73090059",
+   "7309 00 59",
+   46,
+   "Reservoirs, tanks, vats and similar containers, of iron or steel, for liquids, of a capacity of <= 100.000 l but > 300 l (excl. containers lined or heat-insulated or fitted with mechanical or thermal equipment and containers specifically constructed or equipped for one or more types of transport)",
+   "CDE"
+  ],
+  [
+   "73090090",
+   "7309 00 90",
+   46,
+   "Reservoirs, tanks, vats and similar containers, of iron or steel, for solids, of a capacity of > 300 l (excl. containers lined or heat-insulated or fitted with mechanical or thermal equipment and containers specifically constructed or equipped for one or more types of transport)",
+   "CDE"
+  ],
+  [
+   "73101000",
+   "7310 10 00",
+   46,
+   "Tanks, casks, drums, cans, boxes and similar containers, of iron or steel, for any material, of a capacity of >= 50 l but <= 300 l, n.e.s. (excl. containers for compressed or liquefied gas, or containers fitted with mechanical or thermal equipment)",
+   "CDE"
+  ],
+  [
+   "73102111",
+   "7310 21 11",
+   46,
+   "Cans of iron or steel, of a capacity of < 50 l, which are to be closed by soldering or crimping, of a kind used for preserving food",
+   "CDE"
+  ],
+  [
+   "73102119",
+   "7310 21 19",
+   46,
+   "Cans of iron or steel, of a capacity of < 50 l, which are to be closed by soldering or crimping, of a kind used for preserving drink",
+   "CDE"
+  ],
+  [
+   "73102191",
+   "7310 21 91",
+   46,
+   "Cans of iron or steel, of a capacity of < 50 l, which are to be closed by soldering or crimping, of a wall thickness of < 0,5 mm (excl. cans for compressed or liquefied gas, and cans of a kind used for preserving food and drink)",
+   "CDE"
+  ],
+  [
+   "73102199",
+   "7310 21 99",
+   46,
+   "Cans of iron or steel, of a capacity of < 50 l, which are to be closed by soldering or crimping, of a wall thickness of >= 0,5 mm (excl. cans for compressed or liquefied gas, and cans of a kind used for preserving food and drink)",
+   "CDE"
+  ],
+  [
+   "73102910",
+   "7310 29 10",
+   46,
+   "Tanks, casks, drums, cans, boxes and similar containers, of iron or steel, for any material, of a capacity of < 50 l and of a wall thickness of < 0,5 mm, n.e.s. (excl. containers for compressed or liquefied gas, or containers fitted with mechanical or thermal equipment, and cans which are to be closed by soldering or crimping)",
+   "CDE"
+  ],
+  [
+   "73102990",
+   "7310 29 90",
+   46,
+   "Tanks, casks, drums, cans, boxes and similar containers, of iron or steel, for any material, of a capacity of < 50 l and of a wall thickness of >= 0,5 mm, n.e.s. (excl. containers for compressed or liquefied gas, or containers fitted with mechanical or thermal equipment, and cans which are to be closed by soldering or crimping)",
+   "CDE"
+  ],
+  [
+   "73110011",
+   "7311 00 11",
+   46,
+   "Containers of iron or steel, seamless, for compressed or liquefied gas, for a pressure >= 165 bar, of a capacity < 20 l (excl. containers specifically constructed or equipped for one or more types of transport)",
+   "CDE"
+  ],
+  [
+   "73110013",
+   "7311 00 13",
+   46,
+   "Containers of iron or steel, seamless, for compressed or liquefied gas, for a pressure >= 165 bar, of a capacity >= 20 l to <= 50 l (excl. containers specifically constructed or equipped for one or more types of transport)",
+   "CDE"
+  ],
+  [
+   "73110019",
+   "7311 00 19",
+   46,
+   "Containers of iron or steel, seamless, for compressed or liquefied gas, for a pressure >= 165 bar, of a capacity > 50 l (excl. containers specifically constructed or equipped for one or more types of transport)",
+   "CDE"
+  ],
+  [
+   "73110030",
+   "7311 00 30",
+   46,
+   "Containers of iron or steel, seamless, for compressed or liquefied gas, for a pressure < 165 bar (excl. containers specifically constructed or equipped for one or more types of transport)",
+   "CDE"
+  ],
+  [
+   "73110091",
+   "7311 00 91",
+   46,
+   "Containers of iron or steel, seamless, for compressed or liquefied gas, of a capacity of < 1.000 l (excl. seamless containers and containers specifically constructed or equipped for one or more types of transport)",
+   "CDE"
+  ],
+  [
+   "73110099",
+   "7311 00 99",
+   46,
+   "Containers of iron or steel, seamless, for compressed or liquefied gas, of a capacity of >= 1.000 l (excl. seamless containers and containers specifically constructed or equipped for one or more types of transport)",
+   "CDE"
+  ],
+  [
+   "73181100",
+   "7318 11 00",
+   46,
+   "Coach screws of iron or steel",
+   "CDE"
+  ],
+  [
+   "73181210",
+   "7318 12 10",
+   48,
+   "Wood screws of stainless steel (excl. coach screws)",
+   ""
+  ],
+  [
+   "73181290",
+   "7318 12 90",
+   49,
+   "Wood screws of iron or steel other than stainless (excl. coach screws)",
+   "CDE"
+  ],
+  [
+   "73181300",
+   "7318 13 00",
+   46,
+   "Screw hooks and screw rings, of iron or steel",
+   "CDE"
+  ],
+  [
+   "73181410",
+   "7318 14 10",
+   48,
+   "Self-tapping screws, of stainless steel (excl. wood screws)",
+   ""
+  ],
+  [
+   "73181491",
+   "7318 14 91",
+   49,
+   "Spaced-thread screws of iron or steel other than stainless",
+   "CDE"
+  ],
+  [
+   "73181499",
+   "7318 14 99",
+   49,
+   "Self-tapping screws of iron or steel other than stainless (excl. spaced-thread screws and wood screws)",
+   "CDE"
+  ],
+  [
+   "73181520",
+   "7318 15 20",
+   46,
+   "Screws and bolts, of iron or steel \"whether or not with their nuts and washers\", for fixing railway track construction material (excl. coach screws)",
+   "CDE"
+  ],
+  [
+   "73181535",
+   "7318 15 35",
+   48,
+   "Screws and bolts, of stainless steel \"whether or not with their nuts and washers\", without heads (excl. screws and bolts for fixing railway track construction material)",
+   ""
+  ],
+  [
+   "73181542",
+   "7318 15 42",
+   49,
+   "Screws and bolts, of iron or steel other than stainless \"whether or not with their nuts and washers\", without heads, with a tensile strength of < 800 MPa (excl. screws and bolts for fixing railway track construction material)",
+   "CDE"
+  ],
+  [
+   "73181548",
+   "7318 15 48",
+   49,
+   "Screws and bolts, of iron or steel other than stainless \"whether or not with their nuts and washers\", without heads, with a tensile strength of >= 800 MPa (excl. screws and bolts for fixing railway track construction material)",
+   "CDE"
+  ],
+  [
+   "73181552",
+   "7318 15 52",
+   48,
+   "Screws and bolts, of stainless steel \"whether or not with their nuts and washers\", with slotted or cross-recessed heads (excl. wood screws and self-tapping screws)",
+   ""
+  ],
+  [
+   "73181558",
+   "7318 15 58",
+   49,
+   "Screws and bolts, of iron or steel other than stainless \"whether or not with their nuts and washers\", with slotted or cross-recessed heads (excl. wood screws and self-tapping screws)",
+   "CDE"
+  ],
+  [
+   "73181562",
+   "7318 15 62",
+   48,
+   "Hexagonal-socket head screws and bolts, of stainless steel \"whether or not with their nuts and washers\" (excl. wood screws, self-tapping screws and screws and bolts for fixing railway track construction material)",
+   ""
+  ],
+  [
+   "73181568",
+   "7318 15 68",
+   49,
+   "Hexagonal-socket head screws and bolts, of iron or steel other than stainless \"whether or not with their nuts and washers\" (excl. wood screws, self-tapping screws and screws and bolts for fixing railway track construction material)",
+   "CDE"
+  ],
+  [
+   "73181575",
+   "7318 15 75",
+   48,
+   "Hexagon screws and bolts, of stainless steel \"whether or not with their nuts and washers\" (excl. with socket head, wood screws, self-tapping screws and screws and bolts for fixing railway track construction material)",
+   ""
+  ],
+  [
+   "73181582",
+   "7318 15 82",
+   49,
+   "Hexagon screws and bolts, of iron or steel other than stainless \"whether or not with their nuts and washers\", with a tensile strength of < 800 MPa (excl. with socket head, wood screws, self-tapping screws and screws and bolts for fixing railway track construction material)",
+   "CDE"
+  ],
+  [
+   "73181588",
+   "7318 15 88",
+   49,
+   "Hexagon screws and bolts, of iron or steel other than stainless \"whether or not with their nuts and washers\", with a tensile strength of => 800 MPa (excl. with socket head, wood screws, self-tapping screws and screws and bolts for fixing railway track construction material)",
+   "CDE"
+  ],
+  [
+   "73181595",
+   "7318 15 95",
+   46,
+   "Screws and bolts, of iron or steel \"whether or not with their nuts and washers\", with heads (excl. with slotted, cross-recessed or hexagonal head; wood screws, self-tapping screws and screws and bolts for fixing railway track construction material, screw hooks and screw rings)",
+   "CDE"
+  ],
+  [
+   "73181631",
+   "7318 16 31",
+   48,
+   "Blind rivet nuts of stainless steel",
+   ""
+  ],
+  [
+   "73181639",
+   "7318 16 39",
+   48,
+   "Nuts of stainless steel (excl. blind rivet nuts)",
+   ""
+  ],
+  [
+   "73181640",
+   "7318 16 40",
+   49,
+   "Blind rivet nuts of iron or steel other than stainless",
+   "CDE"
+  ],
+  [
+   "73181660",
+   "7318 16 60",
+   49,
+   "Self-locking nuts of iron or steel other than stainless",
+   "CDE"
+  ],
+  [
+   "73181692",
+   "7318 16 92",
+   49,
+   "Nuts of iron or steel other than stainless, with an inside diameter <= 12 mm (excl. blind rivet nuts and self-locking nuts)",
+   "CDE"
+  ],
+  [
+   "73181699",
+   "7318 16 99",
+   49,
+   "Nuts of iron or steel other than stainless, with an inside diameter > 12 mm (excl. blind rivet nuts and self-locking nuts)",
+   "CDE"
+  ],
+  [
+   "73181900",
+   "7318 19 00",
+   46,
+   "Threaded articles, of iron or steel, n.e.s.",
+   "CDE"
+  ],
+  [
+   "73182100",
+   "7318 21 00",
+   46,
+   "Spring washers and other lock washers, of iron or steel",
+   "CDE"
+  ],
+  [
+   "73182200",
+   "7318 22 00",
+   46,
+   "Washers of iron or steel (excl. spring washers and other lock washers)",
+   "CDE"
+  ],
+  [
+   "73182300",
+   "7318 23 00",
+   46,
+   "Rivets of iron or steel (excl. tubular and bifurcated rivets for particular uses)",
+   "CDE"
+  ],
+  [
+   "73182400",
+   "7318 24 00",
+   46,
+   "Cotters and cotter pins, of iron or steel",
+   "CDE"
+  ],
+  [
+   "73182900",
+   "7318 29 00",
+   46,
+   "Non-threaded articles, of iron or steel",
+   "CDE"
+  ],
+  [
+   "73261100",
+   "7326 11 00",
+   46,
+   "Grinding balls and similar articles for mills, of iron or steel, forged or stamped, but not further worked",
+   "CDE"
+  ],
+  [
+   "73261910",
+   "7326 19 10",
+   46,
+   "Articles of iron or steel, open-die forged, but not further worked, n.e.s. (excl. grinding balls and similar articles for mills)",
+   "CDE"
+  ],
+  [
+   "73261990",
+   "7326 19 90",
+   46,
+   "Articles of iron or steel, closed-die forged or stamped, but not further worked, n.e.s. (excl. grinding balls and similar articles for mills)",
+   "CDE"
+  ],
+  [
+   "73262000",
+   "7326 20 00",
+   46,
+   "Articles of iron or steel wire, n.e.s.",
+   "CDE"
+  ],
+  [
+   "73269030",
+   "7326 90 30",
+   46,
+   "Ladders and steps, of iron or steel",
+   "CDE"
+  ],
+  [
+   "73269040",
+   "7326 90 40",
+   46,
+   "Pallets and similar platforms for handling goods, of iron or steel",
+   "CDE"
+  ],
+  [
+   "73269050",
+   "7326 90 50",
+   46,
+   "Reels for cables, piping and the like, of iron or steel",
+   "CDE"
+  ],
+  [
+   "73269060",
+   "7326 90 60",
+   46,
+   "Ventilators, non-mechanical, guttering, hooks and like articles used in the building industry, n.e.s., of iron or steel",
+   "CDE"
+  ],
+  [
+   "73269092",
+   "7326 90 92",
+   46,
+   "Articles of iron or steel, open-die forged, n.e.s.",
+   "CDE"
+  ],
+  [
+   "73269094",
+   "7326 90 94",
+   46,
+   "Articles of iron or steel, closed-die forged, n.e.s.",
+   "CDE"
+  ],
+  [
+   "73269096",
+   "7326 90 96",
+   46,
+   "Sintered articles of iron or steel, n.e.s.",
+   "CDE"
+  ],
+  [
+   "73269098",
+   "7326 90 98",
+   46,
+   "Articles of iron or steel, n.e.s.",
+   "CDE"
+  ],
+  [
+   "76011010",
+   "7601 10 10",
+   53,
+   "Aluminium slabs, not alloyed, unwrought",
+   "KL"
+  ],
+  [
+   "76011090",
+   "7601 10 90",
+   53,
+   "Aluminium, not alloyed, unwrought (excl. slabs)",
+   "KL"
+  ],
+  [
+   "76012030",
+   "7601 20 30",
+   53,
+   "Unwrought aluminium alloys in the form of slabs",
+   "KL"
+  ],
+  [
+   "76012040",
+   "7601 20 40",
+   53,
+   "Unwrought aluminium alloys in the form of billets",
+   "KL"
+  ],
+  [
+   "76012080",
+   "7601 20 80",
+   53,
+   "Unwrought aluminium alloys (excl. slabs and billets)",
+   "KL"
+  ],
+  [
+   "76031000",
+   "7603 10 00",
+   54,
+   "Powders of aluminium, of non-lamellar structure (excl. pellets of aluminium)",
+   "KL"
+  ],
+  [
+   "76032000",
+   "7603 20 00",
+   54,
+   "Powders of aluminium, of lamellar structure, and flakes of aluminium (excl. pellets of aluminium, and spangles)",
+   "KL"
+  ],
+  [
+   "76041010",
+   "7604 10 10",
+   54,
+   "Bars, rods and profiles, of non-alloy aluminium",
+   "KL"
+  ],
+  [
+   "76041090",
+   "7604 10 90",
+   54,
+   "Profiles of non-alloy aluminium, n.e.s.",
+   "KL"
+  ],
+  [
+   "76042100",
+   "7604 21 00",
+   54,
+   "Hollow profiles of aluminium alloys, n.e.s.",
+   "KL"
+  ],
+  [
+   "76042910",
+   "7604 29 10",
+   54,
+   "Bars and rods of aluminium alloys",
+   "KL"
+  ],
+  [
+   "76042990",
+   "7604 29 90",
+   54,
+   "Solid profiles, of aluminium alloys, n.e.s.",
+   "KL"
+  ],
+  [
+   "76051100",
+   "7605 11 00",
+   54,
+   "Wire of non-alloy aluminium, with a maximum cross-sectional dimension of > 7 mm (excl. stranded wire, cables, plaited bands and the like and other articles of heading 7614, and electrically insulated wires)",
+   "KL"
+  ],
+  [
+   "76051900",
+   "7605 19 00",
+   54,
+   "Wire of non-alloy aluminium, with a maximum cross-sectional dimension of <= 7 mm (other than stranded wires, cables, ropes and other articles of heading 7614, electrically insulated wires, strings for musical instruments)",
+   "KL"
+  ],
+  [
+   "76052100",
+   "7605 21 00",
+   54,
+   "Wire of aluminium alloys, with a maximum cross-sectional dimension of > 7 mm (excl. stranded wire, cables, plaited bands and the like and other articles of heading 7614, and electrically insulated wires)",
+   "KL"
+  ],
+  [
+   "76052900",
+   "7605 29 00",
+   54,
+   "Wire, of aluminium alloys, having a maximum cross-sectional dimension of <= 7 mm (other than stranded wires, cables, ropes and other articles of heading 7614, electrically insulated wires, strings for musical instruments)",
+   "KL"
+  ],
+  [
+   "76061130",
+   "7606 11 30",
+   54,
+   "Aluminium Composite Panel, of non-alloy aluminium, of a thickness of > 0,2 mm",
+   "KL"
+  ],
+  [
+   "76061150",
+   "7606 11 50",
+   54,
+   "Plates, sheets and strip, of non-alloy aluminium, of a thickness of > 0,2 mm, square or rectangular, painted, varnished or coated with plastics (excl. Aluminium Composite Panel)",
+   "KL"
+  ],
+  [
+   "76061191",
+   "7606 11 91",
+   54,
+   "Plates, sheets and strip, of non-alloy aluminium, of a thickness of > 0,2 mm but < 3 mm, square or rectangular (excl. such products painted, varnished or coated with plastics, and expanded plates, sheets and strip)",
+   "KL"
+  ],
+  [
+   "76061193",
+   "7606 11 93",
+   54,
+   "Plates, sheets and strip, of non-alloy aluminium, of a thickness of >= 3 mm but < 6 mm, square or rectangular (excl. such products painted, varnished or coated with plastics)",
+   "KL"
+  ],
+  [
+   "76061199",
+   "7606 11 99",
+   54,
+   "Plates, sheets and strip, of non-alloy aluminium, of a thickness of >= 6 mm, square or rectangular (excl. such products painted, varnished or coated with plastics)",
+   "KL"
+  ],
+  [
+   "76061211",
+   "7606 12 11",
+   54,
+   "Beverage can body stock, of aluminium alloys, of a thickness of > 0,2 mm",
+   "KL"
+  ],
+  [
+   "76061219",
+   "7606 12 19",
+   54,
+   "Beverage can end stock and tab stock, of aluminium alloys, of a thickness of > 0,2 mm",
+   "KL"
+  ],
+  [
+   "76061230",
+   "7606 12 30",
+   54,
+   "Aluminium Composite Panel, of aluminium alloys, of a thickness of > 0,2 mm",
+   "KL"
+  ],
+  [
+   "76061250",
+   "7606 12 50",
+   54,
+   "Plates, sheets and strip, of aluminium alloys, of a thickness of > 0,2 mm, square or rectangular, painted, varnished or coated with plastics (excl. beverage can body stock, end stock and tab stock, and Aluminium Composite Panel)",
+   "KL"
+  ],
+  [
+   "76061292",
+   "7606 12 92",
+   54,
+   "Plates, sheets and strip, of aluminium alloys, of a thickness of > 0,2 mm but < 3 mm, square or rectangular (excl. painted, varnished or coated with plastics, expanded plates, sheets and strip, beverage can body stock, end stock and tab stock)",
+   "KL"
+  ],
+  [
+   "76061293",
+   "7606 12 93",
+   54,
+   "Plates, sheets and strip, of aluminium alloys, of a thickness of >= 3 mm but < 6 mm, square or rectangular (excl. such products painted, varnished or coated with plastics)",
+   "KL"
+  ],
+  [
+   "76061299",
+   "7606 12 99",
+   54,
+   "Plates, sheets and strip, of aluminium alloys, of a thickness of >= 6 mm, square or rectangular (excl. such products painted, varnished or coated with plastics)",
+   "KL"
+  ],
+  [
+   "76069100",
+   "7606 91 00",
+   54,
+   "Plates, sheets and strip, of non-alloy aluminium, of a thickness of > 0,2 mm (other than square or rectangular)",
+   "KL"
+  ],
+  [
+   "76069200",
+   "7606 92 00",
+   54,
+   "Plates, sheets and strip, of aluminium alloys, of a thickness of > 0,2 mm (other than square or rectangular)",
+   "KL"
+  ],
+  [
+   "76071111",
+   "7607 11 11",
+   54,
+   "Aluminium foil, not backed, rolled but not further worked, of a thickness of < 0,021 mm, in rolls of a weight of <= 10 kg (excl. stamping foils of heading 3212, and foil made up as christmas tree decorating material)",
+   "KL"
+  ],
+  [
+   "76071119",
+   "7607 11 19",
+   54,
+   "Aluminium foil, not backed, rolled but not further worked, of a thickness of < 0,021 mm (excl. stamping foils of heading 3212, and foil made up as christmas tree decorating material and in rolls of a weight <= 10 kg)",
+   "KL"
+  ],
+  [
+   "76071190",
+   "7607 11 90",
+   54,
+   "Aluminium foil, not backed, rolled but not further worked, of a thickness of >= 0,021 mm but <= 2 mm (excl. stamping foils of heading 3212, and foil made up as christmas tree decorating material)",
+   "KL"
+  ],
+  [
+   "76071910",
+   "7607 19 10",
+   54,
+   "Aluminium foil, not backed, rolled and further worked, of a thickness of < 0,021 mm (excl. stamping foils of heading 3212, and foil made up as christmas tree decorating material)",
+   "KL"
+  ],
+  [
+   "76071990",
+   "7607 19 90",
+   54,
+   "Aluminium foil, not backed, rolled and further worked, of a thickness (excl. any backing) from 0,021 mm to 0,2 mm (excl. stamping foils of heading 3212, and foil made up as christmas tree decorating material)",
+   "KL"
+  ],
+  [
+   "76072010",
+   "7607 20 10",
+   54,
+   "Aluminium foil, backed, of a thickness (excl. any backing) of < 0,021 mm (excl. stamping foils of heading 3212, and foil made up as christmas tree decorating material)",
+   "KL"
+  ],
+  [
+   "76072091",
+   "7607 20 91",
+   54,
+   "Aluminium Composite Panel, of a thickness <= 0,2 mm",
+   "KL"
+  ],
+  [
+   "76072099",
+   "7607 20 99",
+   54,
+   "Aluminium foil, backed, of a thickness (excl. any backing) of >= 0,021 mm but <= 0,2 mm (excl. stamping foils of heading 3212, foil made up as christmas tree decorating material, and Aluminium Composite Panel)",
+   "KL"
+  ],
+  [
+   "76081000",
+   "7608 10 00",
+   54,
+   "Tubes and pipes of non-alloy aluminium (excl. hollow profiles)",
+   "KL"
+  ],
+  [
+   "76082020",
+   "7608 20 20",
+   54,
+   "Tubes and pipes of aluminium alloys, welded (excl. hollow profiles)",
+   "KL"
+  ],
+  [
+   "76082081",
+   "7608 20 81",
+   54,
+   "Tubes and pipes of aluminium alloys, not further worked than extruded (excl. hollow profiles)",
+   "KL"
+  ],
+  [
+   "76082089",
+   "7608 20 89",
+   54,
+   "Tubes and pipes of aluminium alloys (excl. such products welded or not further worked than extruded, and hollow profiles)",
+   "KL"
+  ],
+  [
+   "76090000",
+   "7609 00 00",
+   54,
+   "Aluminium tube or pipe fittings \"e.g., couplings, elbows, sleeves\"",
+   "KL"
+  ],
+  [
+   "76101000",
+   "7610 10 00",
+   54,
+   "Doors, windows and their frames and thresholds for door, of aluminium (excl. door furniture)",
+   "KL"
+  ],
+  [
+   "76109010",
+   "7610 90 10",
+   54,
+   "Bridges and bridge-sections, towers and lattice masts, of aluminium",
+   "KL"
+  ],
+  [
+   "76109090",
+   "7610 90 90",
+   54,
+   "Structures and parts of structures, of aluminium, n.e.s., and plates, rods, profiles, tubes and the like, prepared for use in structures, of aluminium, n.e.s. (excl. prefabricated buildings of heading 9406, doors and windows and their frames and thresholds for doors, bridges and bridge-sections, towers and lattice masts)",
+   "KL"
+  ],
+  [
+   "76110000",
+   "7611 00 00",
+   54,
+   "Reservoirs, tanks, vats and similar containers, of aluminium, for any material (other than compressed or liquefied gas), of a capacity of > 300 l, not fitted with mechanical or thermal equipment, whether or not lined or heat-insulated (excl. containers specifically constructed or equipped for one or more types of transport)",
+   "KL"
+  ],
+  [
+   "76121000",
+   "7612 10 00",
+   54,
+   "Collapsible tubular containers, of aluminium",
+   "KL"
+  ],
+  [
+   "76129020",
+   "7612 90 20",
+   54,
+   "Containers of a kind used for aerosols, of aluminium",
+   "KL"
+  ],
+  [
+   "76129030",
+   "7612 90 30",
+   54,
+   "Casks, drums, cans, boxes and similar containers, of aluminium, manufactured from foil of a thickness <= 0,2 mm",
+   "KL"
+  ],
+  [
+   "76129080",
+   "7612 90 80",
+   54,
+   "Casks, drums, cans, boxes and similar containers <= 300 l, of aluminium, for any material (other than compressed or liquefied gas), n.e.s. (other than collapsible tubular containers, containers for aerosols and containers manufactured from foil of a thickness <= 0,2 mm",
+   "KL"
+  ],
+  [
+   "76130000",
+   "7613 00 00",
+   54,
+   "Aluminium containers for compressed or liquefied gas",
+   "KL"
+  ],
+  [
+   "76141000",
+   "7614 10 00",
+   54,
+   "Stranded wire, cables, plaited bands and the like, of aluminium, with steel core (excl. such products electrically insulated)",
+   "KL"
+  ],
+  [
+   "76149000",
+   "7614 90 00",
+   54,
+   "Stranded wires, cables, ropes and similar articles, of aluminium (other than with steel core and electrically insulated products)",
+   "KL"
+  ],
+  [
+   "76161000",
+   "7616 10 00",
+   54,
+   "Nails, tacks, staples, screws, bolts, nuts, screw hooks, rivets, cotters, cotter pins, washers and similar articles, of aluminium (excl. staples in strips, plugs, bungs and the like, threaded)",
+   "KL"
+  ],
+  [
+   "76169100",
+   "7616 91 00",
+   54,
+   "Cloth, grill, netting and fencing, of aluminium wire (excl. cloth of metal fibres for clothing, lining and similar uses, and cloth, grill and netting made into hand sieves or machine parts)",
+   "KL"
+  ],
+  [
+   "76169910",
+   "7616 99 10",
+   54,
+   "Articles of aluminium, cast, n.e.s.",
+   "KL"
+  ],
+  [
+   "76169990",
+   "7616 99 90",
+   54,
+   "Articles of aluminium, uncast, n.e.s.",
+   "KL"
+  ],
+  [
+   "27160000",
+   "2716 00 00",
+   55,
+   "Electrical energy",
+   ""
+  ]
+ ]
+}

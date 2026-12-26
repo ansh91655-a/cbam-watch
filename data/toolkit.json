@@ -1,0 +1,177 @@
+{
+ "uses": [
+  {
+   "code": "support",
+   "name": "지원사업·상담",
+   "about": "배출량 산정 컨설팅, 계측설비와 검증비 지원, 상담 안내"
+  },
+  {
+   "code": "training",
+   "name": "설명회·교육",
+   "about": "정부 합동 설명회와 배출량 산정 실무 교육 안내"
+  },
+  {
+   "code": "manual",
+   "name": "매뉴얼·해설서",
+   "about": "배출량 산정, 검증, 포털 이용에 활용하는 공식 안내서"
+  },
+  {
+   "code": "form",
+   "name": "서식·도구",
+   "about": "배출량 보고서 양식, 기본값과 벤치마크 표, 품목번호 연계표"
+  },
+  {
+   "code": "slides",
+   "name": "발표자료·녹화본",
+   "about": "정부 합동 설명회 발표자료집과 EU·영국 정부의 웨비나 녹화본"
+  },
+  {
+   "code": "monthly",
+   "name": "월간 동향",
+   "about": "한국환경공단 CBAM 헬프데스크가 매달 발행하는 동향과 주요 질의응답"
+  },
+  {
+   "code": "lawko",
+   "name": "법령 번역·분석",
+   "about": "국내 기관이 배포한 CBAM 법령의 국문 번역본과 분석 자료"
+  }
+ ],
+ "contacts": [
+  {
+   "name": "정부 합동 EU CBAM 헬프데스크",
+   "org": "한국환경공단",
+   "about": "배출량 산정 방법과 제도 전반의 상담",
+   "phone": "1551-3213",
+   "link": "https://www.keco.or.kr/web/lay1/bbs/S1T165C1421/A/279/list.do",
+   "linkName": "헬프데스크 게시판",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "name": "헬프데스크 자료실",
+   "org": "COMPASS",
+   "about": "국제환경규제 사전대응 지원시스템의 매뉴얼, 번역본, 발표자료 내려받기",
+   "link": "https://www.compass.or.kr/eucbam/data/list",
+   "linkName": "자료실 바로가기",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "name": "중소기업 인프라구축 사업",
+   "org": "중소벤처기업진흥공단",
+   "about": "계측설비, 모니터링 시스템, 검증비 지원 신청",
+   "link": "https://kdoctor.kosmes.or.kr/esgplatform/board/board13.do",
+   "linkName": "ESG 통합플랫폼 공지",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "name": "국내 CBAM 검증기관",
+   "org": "한국표준협회 기후환경센터",
+   "about": "국내에서 처음으로 인정받은 CBAM 검증기관의 검증 문의",
+   "phone": "02-6240-4692",
+   "link": "https://ksa.or.kr/ksa_kr/16254/subview.do",
+   "linkName": "검증 안내",
+   "checkedAt": "2026-12-22"
+  }
+ ],
+ "path": [
+  {
+   "code": "target",
+   "name": "대상 확인",
+   "about": "수출 제품의 품목 코드와 CBAM 적용 여부",
+   "photo": "yard",
+   "links": [
+    {
+     "href": "#cn",
+     "text": "품목 코드 조회"
+    },
+    {
+     "item": "20260210-compass-384eb2",
+     "text": "확대 예정 품목 한-EU 연계표"
+    },
+    {
+     "item": "20260626-compass-e58b5d",
+     "text": "EU 품목분류 사전심사 가이드북"
+    }
+   ]
+  },
+  {
+   "code": "emissions",
+   "name": "배출량 산정",
+   "about": "사업장 모니터링과 제품별 내재배출량 산정",
+   "photo": "chimneys",
+   "links": [
+    {
+     "item": "20260616-keco-cbam-2abaaa",
+     "text": "배출량 산정 실무 핸드북"
+    },
+    {
+     "href": "#handbook-embedded",
+     "text": "해설서: 내재배출량"
+    },
+    {
+     "href": "#countries",
+     "text": "국가별 기본값 비교"
+    }
+   ]
+  },
+  {
+   "code": "report",
+   "name": "보고서 작성",
+   "about": "EU 공식 양식의 작성과 제3국 사업자 포털 등록",
+   "photo": "paperform",
+   "links": [
+    {
+     "item": "20261222-ec-news-80320d",
+     "text": "배출량 보고서 양식"
+    },
+    {
+     "href": "#report",
+     "text": "시트별 작성 안내"
+    },
+    {
+     "item": "20260303-compass-8afa5b",
+     "text": "포털 접근 권한 신청 가이드"
+    }
+   ]
+  },
+  {
+   "code": "verify",
+   "name": "검증",
+   "about": "인정받은 검증기관의 배출량 보고서 검증",
+   "photo": "files",
+   "links": [
+    {
+     "item": "20260824-ec-news-b4b73d",
+     "text": "검증·인정 가이던스"
+    },
+    {
+     "href": "#handbook-verification",
+     "text": "해설서: 검증"
+    },
+    {
+     "href": "#prepare-verifier",
+     "text": "검증기관 준비 목록"
+    }
+   ]
+  },
+  {
+   "code": "cost",
+   "name": "비용과 지원",
+   "about": "인증서 비용 추정과 국내 지원사업 신청",
+   "photo": "euro",
+   "links": [
+    {
+     "href": "#calc",
+     "text": "EU 비용 추정"
+    },
+    {
+     "href": "#toolkit-support",
+     "text": "지원사업 공고"
+    },
+    {
+     "href": "#price",
+     "text": "인증서 가격"
+    }
+   ]
+  }
+ ]
+}

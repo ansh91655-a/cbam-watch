@@ -1,0 +1,26 @@
+{
+ "stats": {
+  "added": 0,
+  "removed": 0,
+  "changed": 2,
+  "same": 125
+ },
+ "blocks": [
+  {
+   "op": "changed",
+   "old": "No",
+   "new": "Yes"
+  },
+  {
+   "op": "changed",
+   "old": "N/A",
+   "new": "Yes"
+  }
+ ],
+ "truncated": false,
+ "doc": "a782dacf-ab68-44cc-986c-28fd1b4daa94",
+ "from": "f7cf16cf2504",
+ "to": "3b5ed8c15071",
+ "fromDate": "2026-11-16",
+ "toDate": "2026-12-22"
+}

@@ -1,0 +1,84 @@
+/* 입법 절차 화면의 목록: 진행 중인 규제(.board, 표), 기관(.who-list), 법령의 종류(.act-list). */
+
+/* 진행 중인 규제의 현재 단계 */
+.board tbody th a { color: var(--ink); text-decoration: none; }
+.board tbody th a:hover { color: var(--link); text-decoration: underline; }
+.board td { font-size: var(--fs-s); }
+.board-kind { color: var(--ink-2); text-decoration-color: var(--ref-line); }
+.board-kind:hover { color: var(--link); text-decoration-color: currentColor; }
+.board-track { display: flex; align-items: center; gap: 9px; margin-top: 4px; }
+.board-track .ps-track { gap: 3px; }
+.board-track .ps-pt { width: 9px; height: 9px; }
+.board-count { font-size: 0.8rem; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.board-now em { display: block; font-style: normal; font-size: 0.8rem; font-weight: 600; color: var(--brand); }
+.board-now span { color: var(--ink); font-weight: 600; }
+.board-next time { font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
+@media (min-width: 641px) {
+  .board table { table-layout: fixed; }
+  .board :is(th, td) { padding: 13px 14px; }
+  .board :is(th, td):first-child { padding-left: 20px; }
+  .board thead th:nth-child(1) { width: 26%; }
+  .board thead th:nth-child(2) { width: 27.5%; }
+  .board thead th:nth-child(3) { width: 19%; }
+  .board tbody th { white-space: normal; }
+}
+/* 표가 좁은 너비(왼쪽 차례가 붙는 960px 언저리 포함): 점을 작게 하고 건수를 아래로 내린다 */
+@media (min-width: 641px) and (max-width: 860px), (min-width: 960px) and (max-width: 1120px) {
+  .board tbody th .nb { white-space: normal; }
+  .board-track { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .board-track .ps-track { gap: 2px; }
+  .board-track .ps-pt { width: 7px; height: 7px; border-width: 1.5px; }
+}
+/* 좁은 화면: 현재 단계의 줄에는 열의 이름 대신 '현재'나 '다음'을 왼쪽에 적는다 */
+@media (max-width: 640px) {
+  .board.table-stack .board-now::before { display: none; }
+  .board .board-now p { display: contents; }
+  .board .board-now em { grid-column: 1; font-size: 0.74rem; font-weight: 700; line-height: 1.95; }
+  .board .board-now span { grid-column: 2; }
+  .board-track { margin-top: 1px; }
+}
+
+/* 기관: 표처럼 기관마다 한 줄. 왼쪽에 이름, 오른쪽에 한 줄 정의. 역할과 최근 활동은 펼치면 나온다 */
+.who-list { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 2px solid var(--table-head); border-bottom: 1px solid var(--line); }
+.who-row { display: grid; align-content: start; gap: 8px; padding: 18px 4px 19px; scroll-margin-top: 92px; }
+.who-row + .who-row { border-top: 1px solid var(--line); }
+.who-row:focus, .act:focus { outline: none; }
+/* 주소로 바로 왔을 때: 그 이름만 잠깐 표시한다 */
+:is(.who-row, .act)[data-flash="true"] :is(h3, dt > span:first-child) { width: fit-content; border-radius: 2px; background: var(--accent-soft); box-shadow: 0 0 0 5px var(--accent-soft); }
+.who-head { display: grid; align-content: start; }
+.who-head h3 { font-size: 1.08rem; line-height: 1.5; letter-spacing: -0.02em; }
+.who-en { font-size: 0.8rem; line-height: 1.5; color: var(--ink-3); }
+.who-main { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.who-role { color: var(--ink); font-size: 0.95rem; line-height: 1.65; text-wrap: pretty; }
+.who-more > summary { width: fit-content; color: var(--link); font-size: var(--fs-s); font-weight: 600; cursor: pointer; }
+.who-points { display: grid; margin: 8px 0 0; padding: 0; list-style: none; }
+.who-points > li { padding: 10px 0; border-top: 1px solid var(--line-2); }
+.who-points p { font-size: 0.94rem; color: var(--ink-2); max-width: 64ch; }
+/* 넓은 화면: 왼쪽에 이름, 오른쪽에 정의. 펼쳐도 칸이 제자리에서 아래로만 길어진다 */
+@media (min-width: 720px) { .who-row { grid-template-columns: 250px minmax(0, 1fr); gap: 10px 32px; } }
+/* 최근 활동: 날짜, 단계, 규제를 열로 맞춘다 */
+.who-seen { padding-top: 10px; border-top: 1px solid var(--line-2); }
+.who-seen h4 { font-size: 0.8rem; font-weight: 600; line-height: 1.7; color: var(--ink-3); }
+.who-seen ul { margin: 0; padding: 0; list-style: none; }
+.who-seen li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 0 10px; padding: 3px 0; font-size: 0.84rem; line-height: 1.55; }
+.who-seen time { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.who-seen p > span { display: block; color: var(--ink-3); }
+.who-seen a { color: var(--ink-2); font-weight: 600; text-decoration: none; }
+.who-seen a:hover { color: var(--link); text-decoration: underline; }
+@media (min-width: 720px) { .who-seen p { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 0 10px; } }
+
+/* 법령의 종류: 두 갈래(형식, 제정 방식)로 나누어 한 판에 칸으로 놓는다 */
+.act-group h3, .code-guide h3 { font-size: 1.05rem; }
+.act-list { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; overflow: hidden; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+@media (min-width: 640px) { .act-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 1099px) { .act-list[data-n="3"] > .act:last-child { grid-column: 1 / -1; } }   /* 셋이면 마지막 칸이 둘째 줄을 다 쓴다 */
+@media (min-width: 1100px) { .act-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } .act-list[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1500px) { .act-list[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.act { display: grid; align-content: start; gap: 6px; padding: 18px 20px; box-shadow: -1px -1px 0 var(--line-2); scroll-margin-top: 92px; }
+.act dt { display: grid; font-size: 1.08rem; font-weight: 700; line-height: 1.5; letter-spacing: -0.02em; }
+.act dd { margin: 0; }
+.act dd > p { font-size: 0.94rem; line-height: 1.65; color: var(--ink-2); text-wrap: pretty; }
+.code-guide { margin-top: 12px; }
+.code-guide code { font-size: 0.86rem; white-space: nowrap; }
+.code-guide td p { max-width: 64ch; }
+@media (max-width: 640px) { .code-guide .table-stack td::before { display: none; } }   /* 값이 하나뿐이라 열의 이름을 되풀이하지 않는다 */

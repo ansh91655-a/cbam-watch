@@ -1,0 +1,1447 @@
+{
+ "asOf": "2026-12-25",
+ "law": {
+  "name": "규정 (EU) 2023/956 부속서 I·II(2025년 10월 20일 통합본)",
+  "celex": "02023R0956-20251020",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023R0956-20251020",
+  "fetched": "http://publications.europa.eu/resource/celex/02023R0956-20251020"
+ },
+ "common": [
+  {
+   "id": "32023R0956",
+   "name": "CBAM 규정",
+   "group": "act"
+  },
+  {
+   "id": "32025R2547",
+   "name": "내재배출량 산정 방법 이행규정",
+   "group": "act"
+  },
+  {
+   "id": "32025R2621",
+   "name": "기본값 이행규정",
+   "group": "act"
+  },
+  {
+   "id": "32025R2620",
+   "name": "무상할당 조정 이행규정",
+   "group": "act"
+  },
+  {
+   "id": "guide-2",
+   "name": "가이던스 2: 비EU 사업자를 위한 CBAM 이행 요약 안내",
+   "group": "guide"
+  },
+  {
+   "id": "guide-3",
+   "name": "가이던스 3: 제품의 내재배출량 산정 방법",
+   "group": "guide"
+  },
+  {
+   "id": "guide-4",
+   "name": "가이던스 4: 무상할당 조정 산정",
+   "group": "guide"
+  },
+  {
+   "id": "info-scope",
+   "name": "CBAM 대상 제품의 수입 여부 확인 안내 자료",
+   "group": "paper"
+  },
+  {
+   "id": "info-values",
+   "name": "CBAM 신고서의 실제값과 기본값 안내 자료",
+   "group": "paper"
+  },
+  {
+   "id": "info-certificates",
+   "name": "CBAM 인증서의 운용 방식 안내 자료",
+   "group": "paper"
+  }
+ ],
+ "sectors": [
+  {
+   "key": "steel",
+   "name": "철강",
+   "cn": [
+    "steel"
+   ],
+   "words": [
+    "철강"
+   ],
+   "goods": {
+    "rows": [
+     {
+      "shown": "72",
+      "text": "Iron and steel",
+      "ko": "철강",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "72"
+      ],
+      "calc": "72011011"
+     },
+     {
+      "shown": "2601 12 00",
+      "text": "Agglomerated iron ores and concentrates, other than roasted iron pyrites",
+      "ko": "괴성화 철광석과 그 정광(배소한 황화철광은 제외한다)",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": false,
+      "codes": [
+       "26011200"
+      ],
+      "calc": "26011200"
+     },
+     {
+      "shown": "7301",
+      "text": "Sheet piling of iron or steel, whether or not drilled, punched or made from assembled elements; welded angles, shapes and sections, of iron or steel",
+      "ko": "철강으로 만든 널말뚝(구멍을 뚫었는지 또는 조립된 부분품으로 만들었는지에 상관없다), 용접된 철강으로 만든 앵글·셰이프·섹션",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7301"
+      ],
+      "calc": "73011000"
+     },
+     {
+      "shown": "7302",
+      "text": "Railway or tramway track construction material of iron or steel, the following: rails, check-rails and rack rails, switch blades, crossing frogs, point rods and other crossing pieces, sleepers (cross-ties), fish- plates, chairs, chair wedges, sole plates (base plates), rail clips, bedplates, ties and other material specialised for jointing or fixing rails",
+      "ko": "철강으로 만든 철도용이나 궤도용 선로의 건설재료 중 다음의 것: 레일·첵레일·랙레일·스위치블레이드·교차구·전철봉과 그 밖의 크로싱피스·침목·이음매판·좌철·좌철쐐기·밑판·레일클립·받침판·격재와 레일의 접속이나 고착에 전용되는 그 밖의 재료",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7302"
+      ],
+      "calc": "73021010"
+     },
+     {
+      "shown": "7303 00",
+      "text": "Tubes, pipes and hollow profiles, of cast iron",
+      "ko": "주철로 만든 관과 중공 프로파일",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "730300"
+      ],
+      "calc": "73030010"
+     },
+     {
+      "shown": "7304",
+      "text": "Tubes, pipes and hollow profiles, seamless, of iron (other than cast iron) or steel",
+      "ko": "철(주철은 제외한다)이나 강으로 만든 관과 중공 프로파일(이음매가 없는 것으로 한정한다)",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7304"
+      ],
+      "calc": "73041100"
+     },
+     {
+      "shown": "7305",
+      "text": "Other tubes and pipes (for example, welded, riveted or similarly closed), having circular cross-sections, the external diameter of which exceeds 406,4 mm, of iron or steel",
+      "ko": "그 밖의 관(예: 용접한 것, 리벳을 박은 것과 이와 유사하게 접합한 것)으로서 횡단면이 원형이고 바깥지름이 406.4 mm를 초과하는 것(철강으로 만든 것으로 한정한다)",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7305"
+      ],
+      "calc": "73051100"
+     },
+     {
+      "shown": "7306",
+      "text": "Other tubes, pipes and hollow profiles (for example, open seam or welded, riveted or similarly closed), of iron or steel",
+      "ko": "그 밖의 관과 중공 프로파일(예: 오픈심 또는 용접한 것, 리벳을 박은 것과 이와 유사하게 접합한 것)(철강으로 만든 것으로 한정한다)",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7306"
+      ],
+      "calc": "73061100"
+     },
+     {
+      "shown": "7307",
+      "text": "Tube or pipe fittings (for example, couplings, elbows, sleeves), of iron or steel",
+      "ko": "철강으로 만든 관 연결구류(예: 커플링·엘보·슬리브)",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7307"
+      ],
+      "calc": "73071110"
+     },
+     {
+      "shown": "7308",
+      "text": "Structures (excluding prefabricated buildings of heading 9406 ) and parts of structures (for example, bridges and bridge-sections, lock- gates, towers, lattice masts, roofs, roofing frameworks, doors and windows and their frames and thresholds for doors, shutters, balustrades, pillars and columns), of iron or steel; plates, rods, angles, shapes, sections, tubes and the like, prepared for use in structures, of iron or steel",
+      "ko": "철강으로 만든 구조물(제9406호의 조립식 건축물은 제외한다)과 그 부분품(예: 교량과 교량의 구성부분·수문·탑·격자주·지붕·지붕틀·문과 창 및 이들의 틀과 문지방·셔터·난간·기둥), 구조물용으로 가공한 철강으로 만든 판·대·앵글·셰이프·섹션·관과 이와 유사한 것",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7308"
+      ],
+      "calc": "73081000"
+     },
+     {
+      "shown": "7309 00",
+      "text": "Reservoirs, tanks, vats and similar containers for any material (other than compressed or liquefied gas), of iron or steel, of a capacity exceeding 300 l, whether or not lined or heat-insulated, but not fitted with mechanical or thermal equipment",
+      "ko": "각종 재료용 저장조·탱크·통과 이와 유사한 용기(압축용이나 액화가스용은 제외하며, 용량이 300 l를 초과하고, 내장하거나 열절연을 하였는지에 상관없으나 기계장치나 가열·냉각장치를 갖추지 않은 것으로 한정한다)(철강으로 만든 것으로 한정한다)",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "730900"
+      ],
+      "calc": "73090010"
+     },
+     {
+      "shown": "7310",
+      "text": "Tanks, casks, drums, cans, boxes and similar containers, for any material (other than compressed or liquefied gas), of iron or steel, of a capacity not exceeding 300 l, whether or not lined or heat-insulated, but not fitted with mechanical or thermal equipment",
+      "ko": "각종 재료용 탱크·통·드럼·캔·상자와 이와 유사한 용기(압축용이나 액화가스용은 제외하며, 용량이 300 l 이하이고, 내장하거나 열절연을 하였는지에 상관없으나 기계장치나 가열·냉각장치를 갖추지 않은 것으로 한정한다)(철강으로 만든 것으로 한정한다)",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7310"
+      ],
+      "calc": "73101000"
+     },
+     {
+      "shown": "7311 00",
+      "text": "Containers for compressed or liquefied gas, of iron or steel",
+      "ko": "철강으로 만든 압축용이나 액화가스용 용기",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "731100"
+      ],
+      "calc": "73110011"
+     },
+     {
+      "shown": "7318",
+      "text": "Screws, bolts, nuts, coach screws, screw hooks, rivets, cotters, cotter pins, washers (including spring washers) and similar articles, of iron or steel",
+      "ko": "철강으로 만든 스크루·볼트·너트·코치스크루·스크루훅·리벳·코터·코터핀·와셔(스프링와셔를 포함한다)와 이와 유사한 물품",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7318"
+      ],
+      "calc": "73181100"
+     },
+     {
+      "shown": "7326",
+      "text": "Other articles of iron or steel",
+      "ko": "철강으로 만든 그 밖의 제품",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7326"
+      ],
+      "calc": "73261100"
+     }
+    ],
+    "gases": [
+     "co2"
+    ],
+    "directOnly": 14,
+    "both": 1
+   },
+   "proposed": {
+    "own": 41,
+    "combined": 306,
+    "name": "하류제품 확대 개정안의 합의 문안 부속서 I(EU 이사회 문서 16912/26, 2026년 12월 9일)",
+    "stage": "잠정 합의, 공식 채택 대기"
+   },
+   "docs": [
+    {
+     "id": "guide-5d",
+     "name": "가이던스 5d: 철강",
+     "group": "guide",
+     "official": "Guidance document 5d: Sector-specific guidance document on iron and steel",
+     "pages": 65,
+     "issued": "2026-08-14",
+     "received": "2026-11-10",
+     "remark": "",
+     "pdf": true,
+     "sections": [
+      {
+       "id": "sec-1",
+       "ko": "1",
+       "titleKo": "서문",
+       "title": "PREFACE"
+      },
+      {
+       "id": "sec-2",
+       "ko": "2",
+       "titleKo": "CBAM 대상 품목과 생산경로",
+       "title": "CBAM GOODS AND PRODUCTION ROUTES"
+      },
+      {
+       "id": "sec-3",
+       "ko": "3",
+       "titleKo": "철강 부문 – 고유 요건",
+       "title": "IRON AND STEEL SECTOR - SPECIFIC REQUIREMENTS"
+      },
+      {
+       "id": "sec-4",
+       "ko": "4",
+       "titleKo": "철강 부문의 계산 예시",
+       "title": "WORKED EXAMPLES FOR THE IRON AND STEEL SECTORS"
+      }
+     ],
+     "more": 0
+    },
+    {
+     "id": "fact-steel",
+     "name": "EU로 수출하는 철강 생산자 안내 자료(전환기간용)",
+     "group": "paper",
+     "official": "Carbon Border Adjustment Mechanism: Information for producers of iron and steel goods that are exported to the EU",
+     "pages": 2,
+     "issued": "",
+     "received": "2026-11-14",
+     "remark": "전환기간(2023년 10월~2025년 12월)의 보고 의무를 설명한 자료입니다. 2026년에 시작된 확정기간의 제도와 다른 내용이 있습니다. 그림 위주의 자료라 글의 순서가 원문과 다를 수 있으니 원문 PDF와 함께 확인해 주세요.",
+     "pdf": true,
+     "sections": [],
+     "more": 0
+    },
+    {
+     "id": "imp-steel",
+     "name": "철강 수입자 안내 자료(전환기간용)",
+     "group": "paper",
+     "official": "Carbon Border Adjustment Mechanism: Information for importers of iron and steel",
+     "pages": 2,
+     "issued": "",
+     "received": "2026-11-14",
+     "remark": "전환기간(2023년 10월~2025년 12월)의 보고 의무를 설명한 자료입니다. 2026년에 시작된 확정기간의 제도와 다른 내용이 있습니다. 그림 위주의 자료라 글의 순서가 원문과 다를 수 있으니 원문 PDF와 함께 확인해 주세요.",
+     "pdf": true,
+     "sections": [],
+     "more": 0
+    }
+   ],
+   "calc": {
+    "goods": 478,
+    "first": "26011200",
+    "markups": {
+     "2026": 10,
+     "2027": 20,
+     "2028": 30
+    }
+   },
+   "items": [
+    {
+     "id": "20261222-snmnews-12f0b8",
+     "title": "충청남도, 전국 첫 수출기업 탄소국경조정제도 대응 지원 조례 제정",
+     "date": "2026-12-22"
+    },
+    {
+     "id": "20261222-uk-govuk-3a7e3d",
+     "title": "영국, 2027년 1분기 CBAM 요율 공표: 철강 10.33파운드, 알루미늄 10.43파운드",
+     "date": "2026-12-17"
+    },
+    {
+     "id": "20261203-ec-press-49a48d",
+     "title": "CBAM 강화 개정안 정치적 합의: 2028년부터 하류제품 417개 추가",
+     "date": "2026-12-01"
+    },
+    {
+     "id": "20261125-uk-govuk-d01e8a",
+     "title": "영국 CBAM 기본값 자료, 철강 CN 코드 72172030의 품목 설명 수정",
+     "date": "2026-11-19"
+    },
+    {
+     "id": "20261119-ec-press-11a405",
+     "title": "아이슬란드와 노르웨이로 CBAM 적용 지역 확대, 2027년 1월 1일부터 적용",
+     "date": "2026-11-18"
+    },
+    {
+     "id": "20261023-motir-8bf87c",
+     "title": "EU CBAM 하류재 확대 시행 대비 수출기업 맞춤형 설명회 개최",
+     "date": "2026-10-23"
+    }
+   ],
+   "itemCount": 28
+  },
+  {
+   "key": "aluminium",
+   "name": "알루미늄",
+   "cn": [
+    "aluminium"
+   ],
+   "words": [
+    "알루미늄"
+   ],
+   "goods": {
+    "rows": [
+     {
+      "shown": "7601",
+      "text": "Unwrought aluminium",
+      "ko": "미가공 알루미늄",
+      "ex": false,
+      "gases": [
+       "co2",
+       "pfc"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7601"
+      ],
+      "calc": "76011010"
+     },
+     {
+      "shown": "7603",
+      "text": "Aluminium powders and flakes",
+      "ko": "알루미늄의 가루와 플레이크",
+      "ex": false,
+      "gases": [
+       "co2",
+       "pfc"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7603"
+      ],
+      "calc": "76031000"
+     },
+     {
+      "shown": "7604",
+      "text": "Aluminium bars, rods and profiles",
+      "ko": "알루미늄의 막대·봉·프로파일",
+      "ex": false,
+      "gases": [
+       "co2",
+       "pfc"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7604"
+      ],
+      "calc": "76041010"
+     },
+     {
+      "shown": "7605",
+      "text": "Aluminium wire",
+      "ko": "알루미늄의 선",
+      "ex": false,
+      "gases": [
+       "co2",
+       "pfc"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7605"
+      ],
+      "calc": "76051100"
+     },
+     {
+      "shown": "7606",
+      "text": "Aluminium plates, sheets and strip, of a thickness exceeding 0,2 mm",
+      "ko": "알루미늄의 판·시트·스트립(두께가 0.2 mm를 초과하는 것으로 한정한다)",
+      "ex": false,
+      "gases": [
+       "co2",
+       "pfc"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7606"
+      ],
+      "calc": "76061130"
+     },
+     {
+      "shown": "7607",
+      "text": "Aluminium foil (whether or not printed or backed with paper, paper-board, plastics or similar backing materials) of a thickness (excluding any backing) not exceeding 0,2 mm",
+      "ko": "알루미늄의 박(인쇄한 것인지 또는 종이·판지·플라스틱이나 이와 유사한 보강재로 뒷면을 붙인 것인지에 상관없으며, 두께(보강재는 제외한다)가 0.2 mm 이하인 것으로 한정한다)",
+      "ex": false,
+      "gases": [
+       "co2",
+       "pfc"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7607"
+      ],
+      "calc": "76071111"
+     },
+     {
+      "shown": "7608",
+      "text": "Aluminium tubes and pipes",
+      "ko": "알루미늄으로 만든 관",
+      "ex": false,
+      "gases": [
+       "co2",
+       "pfc"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7608"
+      ],
+      "calc": "76081000"
+     },
+     {
+      "shown": "7609 00 00",
+      "text": "Aluminium tube or pipe fittings (for example, couplings, elbows, sleeves)",
+      "ko": "알루미늄으로 만든 관 연결구류(예: 커플링·엘보·슬리브)",
+      "ex": false,
+      "gases": [
+       "co2",
+       "pfc"
+      ],
+      "directOnly": true,
+      "codes": [
+       "76090000"
+      ],
+      "calc": "76090000"
+     },
+     {
+      "shown": "7610",
+      "text": "Aluminium structures (excluding prefabricated buildings of heading 9406 ) and parts of structures (for example, bridges and bridge-sections, towers, lattice masts, roofs, roofing frameworks, doors and windows and their frames and thresholds for doors, balustrades, pillars and columns); aluminium plates, rods, profiles, tubes and the like, prepared for use in structures",
+      "ko": "알루미늄으로 만든 구조물(제9406호의 조립식 건축물은 제외한다)과 그 부분품(예: 교량과 교량의 구성부분·탑·격자주·지붕·지붕틀·문과 창 및 이들의 틀과 문지방·난간·기둥), 구조물용으로 가공한 알루미늄으로 만든 판·봉·프로파일·관과 이와 유사한 것",
+      "ex": false,
+      "gases": [
+       "co2",
+       "pfc"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7610"
+      ],
+      "calc": "76101000"
+     },
+     {
+      "shown": "7611 00 00",
+      "text": "Aluminium reservoirs, tanks, vats and similar containers, for any material (other than compressed or liquefied gas), of a capacity exceeding 300 litres, whether or not lined or heat-insulated, but not fitted with mechanical or thermal equipment",
+      "ko": "알루미늄으로 만든 각종 재료용 저장조·탱크·통과 이와 유사한 용기(압축용이나 액화가스용은 제외하며, 용량이 300리터를 초과하고, 내장하거나 열절연을 하였는지에 상관없으나 기계장치나 가열·냉각장치를 갖추지 않은 것으로 한정한다)",
+      "ex": false,
+      "gases": [
+       "co2",
+       "pfc"
+      ],
+      "directOnly": true,
+      "codes": [
+       "76110000"
+      ],
+      "calc": "76110000"
+     },
+     {
+      "shown": "7612",
+      "text": "Aluminium casks, drums, cans, boxes and similar containers (including rigid or collapsible tubular containers), for any material (other than compressed or liquefied gas), of a capacity not exceeding 300 litres, whether or not lined or heat-insulated, but not fitted with mechanical or thermal equipment",
+      "ko": "알루미늄으로 만든 각종 재료용 통·드럼·캔·상자와 이와 유사한 용기(경질이나 접을 수 있는 관 모양 용기를 포함하며, 압축용이나 액화가스용은 제외하고, 용량이 300리터 이하이며, 내장하거나 열절연을 하였는지에 상관없으나 기계장치나 가열·냉각장치를 갖추지 않은 것으로 한정한다)",
+      "ex": false,
+      "gases": [
+       "co2",
+       "pfc"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7612"
+      ],
+      "calc": "76121000"
+     },
+     {
+      "shown": "7613 00 00",
+      "text": "Aluminium containers for compressed or liquefied gas",
+      "ko": "알루미늄으로 만든 압축용이나 액화가스용 용기",
+      "ex": false,
+      "gases": [
+       "co2",
+       "pfc"
+      ],
+      "directOnly": true,
+      "codes": [
+       "76130000"
+      ],
+      "calc": "76130000"
+     },
+     {
+      "shown": "7614",
+      "text": "Stranded wire, cables, plaited bands and the like, of aluminium, not electrically insulated",
+      "ko": "알루미늄으로 만든 연선·케이블·엮은 밴드와 이와 유사한 것(전기절연한 것은 제외한다)",
+      "ex": false,
+      "gases": [
+       "co2",
+       "pfc"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7614"
+      ],
+      "calc": "76141000"
+     },
+     {
+      "shown": "7616",
+      "text": "Other articles of aluminium",
+      "ko": "알루미늄으로 만든 그 밖의 제품",
+      "ex": false,
+      "gases": [
+       "co2",
+       "pfc"
+      ],
+      "directOnly": true,
+      "codes": [
+       "7616"
+      ],
+      "calc": "76161000"
+     }
+    ],
+    "gases": [
+     "co2",
+     "pfc"
+    ],
+    "directOnly": 14,
+    "both": 0
+   },
+   "proposed": {
+    "own": 4,
+    "combined": 306,
+    "name": "하류제품 확대 개정안의 합의 문안 부속서 I(EU 이사회 문서 16912/26, 2026년 12월 9일)",
+    "stage": "잠정 합의, 공식 채택 대기"
+   },
+   "docs": [
+    {
+     "id": "guide-5e",
+     "name": "가이던스 5e: 알루미늄",
+     "group": "guide",
+     "official": "Guidance document 5e: Sector-specific guidance document on aluminium",
+     "pages": 39,
+     "issued": "2026-08-14",
+     "received": "2026-11-10",
+     "remark": "",
+     "pdf": true,
+     "sections": [
+      {
+       "id": "sec-1",
+       "ko": "1",
+       "titleKo": "서문",
+       "title": "PREFACE"
+      },
+      {
+       "id": "sec-2",
+       "ko": "2",
+       "titleKo": "CBAM 대상 품목과 생산경로",
+       "title": "CBAM GOODS AND PRODUCTION ROUTES"
+      },
+      {
+       "id": "sec-3",
+       "ko": "3",
+       "titleKo": "알루미늄 부문 – 고유 요건",
+       "title": "ALUMINIUM SECTOR-SPECIFIC REQUIREMENTS"
+      },
+      {
+       "id": "sec-4",
+       "ko": "4",
+       "titleKo": "알루미늄 부문의 계산 예시",
+       "title": "WORKED EXAMPLE FOR THE ALUMINIUM SECTOR"
+      }
+     ],
+     "more": 0
+    },
+    {
+     "id": "fact-aluminium",
+     "name": "EU로 수출하는 알루미늄 생산자 안내 자료(전환기간용)",
+     "group": "paper",
+     "official": "Carbon Border Adjustment Mechanism: Information for producers of aluminium goods exported to the EU",
+     "pages": 2,
+     "issued": "",
+     "received": "2026-11-10",
+     "remark": "전환기간(2023년 10월~2025년 12월)의 보고 의무를 설명한 자료입니다. 2026년에 시작된 확정기간의 제도와 다른 내용이 있습니다. 그림 위주의 자료라 글의 순서가 원문과 다를 수 있으니 원문 PDF와 함께 확인해 주세요.",
+     "pdf": true,
+     "sections": [],
+     "more": 0
+    },
+    {
+     "id": "imp-aluminium",
+     "name": "알루미늄 수입자 안내 자료(전환기간용)",
+     "group": "paper",
+     "official": "Carbon Border Adjustment Mechanism: Information for importers of aluminium",
+     "pages": 2,
+     "issued": "",
+     "received": "2026-11-14",
+     "remark": "전환기간(2023년 10월~2025년 12월)의 보고 의무를 설명한 자료입니다. 2026년에 시작된 확정기간의 제도와 다른 내용이 있습니다. 그림 위주의 자료라 글의 순서가 원문과 다를 수 있으니 원문 PDF와 함께 확인해 주세요.",
+     "pdf": true,
+     "sections": [],
+     "more": 0
+    }
+   ],
+   "calc": {
+    "goods": 58,
+    "first": "76011010",
+    "markups": {
+     "2026": 10,
+     "2027": 20,
+     "2028": 30
+    }
+   },
+   "items": [
+    {
+     "id": "20261224-impacton-98d41f",
+     "title": "재생 알루미늄, 2028년부터 스크랩 출처에 따라 CBAM 비용이 커질 수 있다는 기사",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "20261222-uk-govuk-3a7e3d",
+     "title": "영국, 2027년 1분기 CBAM 요율 공표: 철강 10.33파운드, 알루미늄 10.43파운드",
+     "date": "2026-12-17"
+    },
+    {
+     "id": "20261203-ec-press-49a48d",
+     "title": "CBAM 강화 개정안 정치적 합의: 2028년부터 하류제품 417개 추가",
+     "date": "2026-12-01"
+    },
+    {
+     "id": "20261119-ec-press-11a405",
+     "title": "아이슬란드와 노르웨이로 CBAM 적용 지역 확대, 2027년 1월 1일부터 적용",
+     "date": "2026-11-18"
+    },
+    {
+     "id": "20261023-motir-8bf87c",
+     "title": "EU CBAM 하류재 확대 시행 대비 수출기업 맞춤형 설명회 개최",
+     "date": "2026-10-23"
+    },
+    {
+     "id": "20261014-ec-press-fe15a0",
+     "title": "EU 집행위원회, CBAM 이행 대화 개최와 2027년 CBAM 종합 검토 예고",
+     "date": "2026-10-14"
+    }
+   ],
+   "itemCount": 24
+  },
+  {
+   "key": "cement",
+   "name": "시멘트",
+   "cn": [
+    "cement"
+   ],
+   "words": [
+    "시멘트",
+    "클링커"
+   ],
+   "goods": {
+    "rows": [
+     {
+      "shown": "ex 2507 00 80",
+      "text": "Other kaolinic clays except non-calcined kaolinic clays",
+      "ko": "그 밖의 고령토질 점토(소성하지 않은 고령토질 점토는 제외한다)",
+      "ex": true,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": false,
+      "codes": [
+       "25070080"
+      ],
+      "calc": "25070080"
+     },
+     {
+      "shown": "2523 10 00",
+      "text": "Cement clinkers",
+      "ko": "시멘트 클링커",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": false,
+      "codes": [
+       "25231000"
+      ],
+      "calc": "25231000"
+     },
+     {
+      "shown": "2523 21 00",
+      "text": "White Portland cement, whether or not artificially coloured",
+      "ko": "백색 포틀랜드 시멘트(인공적으로 착색한 것인지에 상관없다)",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": false,
+      "codes": [
+       "25232100"
+      ],
+      "calc": "25232100"
+     },
+     {
+      "shown": "2523 29 00",
+      "text": "Other Portland cement",
+      "ko": "그 밖의 포틀랜드 시멘트",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": false,
+      "codes": [
+       "25232900"
+      ],
+      "calc": "25232900"
+     },
+     {
+      "shown": "2523 30 00",
+      "text": "Aluminous cement",
+      "ko": "알루미나 시멘트",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": false,
+      "codes": [
+       "25233000"
+      ],
+      "calc": "25233000"
+     },
+     {
+      "shown": "2523 90 00",
+      "text": "Other hydraulic cements",
+      "ko": "그 밖의 수경성 시멘트",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": false,
+      "codes": [
+       "25239000"
+      ],
+      "calc": "25239000"
+     }
+    ],
+    "gases": [
+     "co2"
+    ],
+    "directOnly": 0,
+    "both": 6
+   },
+   "proposed": null,
+   "docs": [
+    {
+     "id": "guide-5a",
+     "name": "가이던스 5a: 시멘트",
+     "group": "guide",
+     "official": "Guidance document 5a: Sector-specific guidance document on cement",
+     "pages": 40,
+     "issued": "2026-08-14",
+     "received": "2026-11-10",
+     "remark": "",
+     "pdf": true,
+     "sections": [
+      {
+       "id": "sec-1",
+       "ko": "1",
+       "titleKo": "서문",
+       "title": "PREFACE"
+      },
+      {
+       "id": "sec-2",
+       "ko": "2",
+       "titleKo": "CBAM 대상 품목과 생산경로",
+       "title": "CBAM GOODS AND PRODUCTION ROUTES"
+      },
+      {
+       "id": "sec-3",
+       "ko": "3",
+       "titleKo": "시멘트 부문별 요건",
+       "title": "CEMENT SECTOR-SPECIFIC REQUIREMENTS"
+      },
+      {
+       "id": "sec-4",
+       "ko": "4",
+       "titleKo": "시멘트 부문의 계산 예시",
+       "title": "WORKED EXAMPLE FOR THE CEMENT SECTOR"
+      }
+     ],
+     "more": 0
+    },
+    {
+     "id": "fact-cement",
+     "name": "EU로 수출하는 시멘트 생산자 안내 자료(전환기간용)",
+     "group": "paper",
+     "official": "Carbon Border Adjustment Mechanism: Information for producers of cement goods exported to the EU",
+     "pages": 2,
+     "issued": "",
+     "received": "2026-11-10",
+     "remark": "전환기간(2023년 10월~2025년 12월)의 보고 의무를 설명한 자료입니다. 2026년에 시작된 확정기간의 제도와 다른 내용이 있습니다. 그림 위주의 자료라 글의 순서가 원문과 다를 수 있으니 원문 PDF와 함께 확인해 주세요.",
+     "pdf": true,
+     "sections": [],
+     "more": 0
+    },
+    {
+     "id": "imp-cement",
+     "name": "시멘트 수입자 안내 자료(전환기간용)",
+     "group": "paper",
+     "official": "Carbon Border Adjustment Mechanism: Information for importers of cement",
+     "pages": 2,
+     "issued": "",
+     "received": "2026-11-14",
+     "remark": "전환기간(2023년 10월~2025년 12월)의 보고 의무를 설명한 자료입니다. 2026년에 시작된 확정기간의 제도와 다른 내용이 있습니다. 그림 위주의 자료라 글의 순서가 원문과 다를 수 있으니 원문 PDF와 함께 확인해 주세요.",
+     "pdf": true,
+     "sections": [],
+     "more": 0
+    }
+   ],
+   "calc": {
+    "goods": 6,
+    "first": "25070080",
+    "markups": {
+     "2026": 10,
+     "2027": 20,
+     "2028": 30
+    }
+   },
+   "items": [
+    {
+     "id": "20261222-uk-govuk-3a7e3d",
+     "title": "영국, 2027년 1분기 CBAM 요율 공표: 철강 10.33파운드, 알루미늄 10.43파운드",
+     "date": "2026-12-17"
+    },
+    {
+     "id": "20261119-ec-press-11a405",
+     "title": "아이슬란드와 노르웨이로 CBAM 적용 지역 확대, 2027년 1월 1일부터 적용",
+     "date": "2026-11-18"
+    },
+    {
+     "id": "20261014-ec-press-fe15a0",
+     "title": "EU 집행위원회, CBAM 이행 대화 개최와 2027년 CBAM 종합 검토 예고",
+     "date": "2026-10-14"
+    },
+    {
+     "id": "20260831-ec-newsletter-82eeb2",
+     "title": "CBAM 소식지 3호: 시멘트 품목의 새 TARIC 코드와 웹사이트 개편",
+     "date": "2026-08-31"
+    },
+    {
+     "id": "20260814-ec-news-694c66",
+     "title": "확정기간 CBAM 이행을 위한 가이던스 10종 공개",
+     "date": "2026-08-14"
+    },
+    {
+     "id": "20260616-keco-cbam-b97090",
+     "title": "알기쉽게 풀어쓰는 CBAM 해설서 3권 개정본_v4",
+     "date": "2026-06-16"
+    }
+   ],
+   "itemCount": 11
+  },
+  {
+   "key": "fertilisers",
+   "name": "비료",
+   "cn": [
+    "fertilisers"
+   ],
+   "words": [
+    "비료"
+   ],
+   "goods": {
+    "rows": [
+     {
+      "shown": "2808 00 00",
+      "text": "Nitric acid; sulphonitric acids",
+      "ko": "질산, 황질산",
+      "ex": false,
+      "gases": [
+       "co2",
+       "n2o"
+      ],
+      "directOnly": false,
+      "codes": [
+       "28080000"
+      ],
+      "calc": "28080000"
+     },
+     {
+      "shown": "2814",
+      "text": "Ammonia, anhydrous or in aqueous solution",
+      "ko": "암모니아(무수물이나 수용액으로 한정한다)",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": false,
+      "codes": [
+       "2814"
+      ],
+      "calc": "28141000"
+     },
+     {
+      "shown": "2834 21 00",
+      "text": "Nitrates of potassium",
+      "ko": "질산칼륨",
+      "ex": false,
+      "gases": [
+       "co2",
+       "n2o"
+      ],
+      "directOnly": false,
+      "codes": [
+       "28342100"
+      ],
+      "calc": "28342100"
+     },
+     {
+      "shown": "3102",
+      "text": "Mineral or chemical fertilisers, nitrogenous",
+      "ko": "광물성 비료나 화학비료(질소질의 것으로 한정한다)",
+      "ex": false,
+      "gases": [
+       "co2",
+       "n2o"
+      ],
+      "directOnly": false,
+      "codes": [
+       "3102"
+      ],
+      "calc": "31021012"
+     },
+     {
+      "shown": "3105",
+      "text": "Mineral or chemical fertilisers containing two or three of the fertilising elements nitrogen, phosphorus and potassium; other fertilisers; goods of this chapter in tablets or similar forms or in packages of a gross weight not exceeding 10 kg",
+      "ko": "광물성 비료나 화학비료(질소·인·칼륨 중 두 가지나 세 가지 비료질 요소를 함유한 것으로 한정한다), 그 밖의 비료, 이 류의 제품으로서 정제 형태나 이와 유사한 형태이거나 총중량이 10 kg 이하인 포장 형태의 것",
+      "ex": false,
+      "gases": [
+       "co2",
+       "n2o"
+      ],
+      "directOnly": false,
+      "codes": [
+       "3105"
+      ],
+      "calc": "31051000"
+     }
+    ],
+    "gases": [
+     "co2",
+     "n2o"
+    ],
+    "directOnly": 0,
+    "both": 5
+   },
+   "proposed": null,
+   "docs": [
+    {
+     "id": "guide-5c",
+     "name": "가이던스 5c: 비료",
+     "group": "guide",
+     "official": "Guidance document 5c: Sector-specific guidance document on fertilisers",
+     "pages": 35,
+     "issued": "2026-08-14",
+     "received": "2026-11-10",
+     "remark": "",
+     "pdf": true,
+     "sections": [
+      {
+       "id": "sec-1",
+       "ko": "1",
+       "titleKo": "서문",
+       "title": "PREFACE"
+      },
+      {
+       "id": "sec-2",
+       "ko": "2",
+       "titleKo": "CBAM 대상 품목과 생산경로",
+       "title": "CBAM GOODS AND PRODUCTION ROUTES"
+      },
+      {
+       "id": "sec-3",
+       "ko": "3",
+       "titleKo": "비료 부문별 요건",
+       "title": "FERTILISERS SECTOR-SPECIFIC REQUIREMENTS"
+      },
+      {
+       "id": "sec-4",
+       "ko": "4",
+       "titleKo": "비료 부문의 계산 예시",
+       "title": "WORKED EXAMPLE FOR THE FERTILISER SECTOR"
+      }
+     ],
+     "more": 0
+    },
+    {
+     "id": "fact-fertilisers",
+     "name": "EU로 수출하는 비료 생산자 안내 자료(전환기간용)",
+     "group": "paper",
+     "official": "Carbon Border Adjustment Mechanism: Information for producers of fertilisers exported to the EU",
+     "pages": 2,
+     "issued": "",
+     "received": "2026-11-10",
+     "remark": "전환기간(2023년 10월~2025년 12월)의 보고 의무를 설명한 자료입니다. 2026년에 시작된 확정기간의 제도와 다른 내용이 있습니다. 그림 위주의 자료라 글의 순서가 원문과 다를 수 있으니 원문 PDF와 함께 확인해 주세요.",
+     "pdf": true,
+     "sections": [],
+     "more": 0
+    },
+    {
+     "id": "imp-fertilisers",
+     "name": "비료 수입자 안내 자료(전환기간용)",
+     "group": "paper",
+     "official": "Carbon Border Adjustment Mechanism: Information for importers of fertilisers",
+     "pages": 2,
+     "issued": "",
+     "received": "2026-11-14",
+     "remark": "전환기간(2023년 10월~2025년 12월)의 보고 의무를 설명한 자료입니다. 2026년에 시작된 확정기간의 제도와 다른 내용이 있습니다. 그림 위주의 자료라 글의 순서가 원문과 다를 수 있으니 원문 PDF와 함께 확인해 주세요.",
+     "pdf": true,
+     "sections": [],
+     "more": 0
+    }
+   ],
+   "calc": {
+    "goods": 27,
+    "first": "28080000",
+    "markups": {
+     "2026": 1
+    }
+   },
+   "items": [
+    {
+     "id": "20261222-uk-govuk-3a7e3d",
+     "title": "영국, 2027년 1분기 CBAM 요율 공표: 철강 10.33파운드, 알루미늄 10.43파운드",
+     "date": "2026-12-17"
+    },
+    {
+     "id": "20261119-ec-press-11a405",
+     "title": "아이슬란드와 노르웨이로 CBAM 적용 지역 확대, 2027년 1월 1일부터 적용",
+     "date": "2026-11-18"
+    },
+    {
+     "id": "20261014-ec-press-fe15a0",
+     "title": "EU 집행위원회, CBAM 이행 대화 개최와 2027년 CBAM 종합 검토 예고",
+     "date": "2026-10-14"
+    },
+    {
+     "id": "20260814-ec-news-694c66",
+     "title": "확정기간 CBAM 이행을 위한 가이던스 10종 공개",
+     "date": "2026-08-14"
+    },
+    {
+     "id": "20260616-keco-cbam-b97090",
+     "title": "알기쉽게 풀어쓰는 CBAM 해설서 3권 개정본_v4",
+     "date": "2026-06-16"
+    },
+    {
+     "id": "20260519-ec-press-6de1c5",
+     "title": "EU 비료 행동계획: CBAM·EU 배출권거래제 비용이 비료 가격에 얼마나 전가되는지 보고서 작성",
+     "date": "2026-05-19"
+    }
+   ],
+   "itemCount": 12
+  },
+  {
+   "key": "hydrogen",
+   "name": "수소",
+   "cn": [
+    "chemicals"
+   ],
+   "words": [
+    "수소"
+   ],
+   "goods": {
+    "rows": [
+     {
+      "shown": "2804 10 00",
+      "text": "Hydrogen",
+      "ko": "수소",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "28041000"
+      ],
+      "calc": "28041000"
+     }
+    ],
+    "gases": [
+     "co2"
+    ],
+    "directOnly": 1,
+    "both": 0
+   },
+   "proposed": null,
+   "docs": [
+    {
+     "id": "guide-5b",
+     "name": "가이던스 5b: 수소",
+     "group": "guide",
+     "official": "Guidance document 5b: Sector-specific guidance document on chemical sector - hydrogen",
+     "pages": 30,
+     "issued": "2026-08-14",
+     "received": "2026-11-10",
+     "remark": "",
+     "pdf": true,
+     "sections": [
+      {
+       "id": "sec-1",
+       "ko": "1",
+       "titleKo": "서문",
+       "title": "PREFACE"
+      },
+      {
+       "id": "sec-2",
+       "ko": "2",
+       "titleKo": "CBAM 대상 품목과 생산경로",
+       "title": "CBAM GOODS AND PRODUCTION ROUTES"
+      },
+      {
+       "id": "sec-3",
+       "ko": "3",
+       "titleKo": "화학 – 수소 부문별 모니터링 및 보고 요건",
+       "title": "CHEMICALS – HYDROGEN SECTOR-SPECIFIC REQUIREMENTS FOR MONITORING AND REPORTING"
+      },
+      {
+       "id": "sec-4",
+       "ko": "4",
+       "titleKo": "수소 부문의 계산 예시",
+       "title": "WORKED EXAMPLE FOR THE HYDROGEN SECTOR"
+      }
+     ],
+     "more": 0
+    },
+    {
+     "id": "fact-hydrogen",
+     "name": "EU로 수출하는 수소 생산자 안내 자료(전환기간용)",
+     "group": "paper",
+     "official": "Carbon Border Adjustment Mechanism: Information for producers of hydrogen exported to the EU",
+     "pages": 2,
+     "issued": "",
+     "received": "2026-11-10",
+     "remark": "전환기간(2023년 10월~2025년 12월)의 보고 의무를 설명한 자료입니다. 2026년에 시작된 확정기간의 제도와 다른 내용이 있습니다. 그림 위주의 자료라 글의 순서가 원문과 다를 수 있으니 원문 PDF와 함께 확인해 주세요.",
+     "pdf": true,
+     "sections": [],
+     "more": 0
+    },
+    {
+     "id": "imp-hydrogen",
+     "name": "수소 수입자 안내 자료(전환기간용)",
+     "group": "paper",
+     "official": "Carbon Border Adjustment Mechanism: Information for importers of hydrogen",
+     "pages": 2,
+     "issued": "",
+     "received": "2026-11-14",
+     "remark": "전환기간(2023년 10월~2025년 12월)의 보고 의무를 설명한 자료입니다. 2026년에 시작된 확정기간의 제도와 다른 내용이 있습니다. 그림 위주의 자료라 글의 순서가 원문과 다를 수 있으니 원문 PDF와 함께 확인해 주세요.",
+     "pdf": true,
+     "sections": [],
+     "more": 0
+    }
+   ],
+   "calc": {
+    "goods": 1,
+    "first": "28041000",
+    "markups": {
+     "2026": 10,
+     "2027": 20,
+     "2028": 30
+    }
+   },
+   "items": [
+    {
+     "id": "20261222-uk-govuk-3a7e3d",
+     "title": "영국, 2027년 1분기 CBAM 요율 공표: 철강 10.33파운드, 알루미늄 10.43파운드",
+     "date": "2026-12-17"
+    },
+    {
+     "id": "20261119-ec-press-11a405",
+     "title": "아이슬란드와 노르웨이로 CBAM 적용 지역 확대, 2027년 1월 1일부터 적용",
+     "date": "2026-11-18"
+    },
+    {
+     "id": "20260814-ec-news-694c66",
+     "title": "확정기간 CBAM 이행을 위한 가이던스 10종 공개",
+     "date": "2026-08-14"
+    },
+    {
+     "id": "20260616-keco-cbam-b97090",
+     "title": "알기쉽게 풀어쓰는 CBAM 해설서 3권 개정본_v4",
+     "date": "2026-06-16"
+    },
+    {
+     "id": "seed-definitive-period",
+     "title": "CBAM 확정기간 체제 적용",
+     "date": "2026-01-01"
+    },
+    {
+     "id": "20251223-ec-news-1aa8cc",
+     "title": "CBAM 2026년 1월 1일 시행 안내와 승인 신청 기한",
+     "date": "2025-12-23"
+    }
+   ],
+   "itemCount": 9
+  },
+  {
+   "key": "electricity",
+   "name": "전력",
+   "cn": [
+    "electricity"
+   ],
+   "words": [
+    "전력"
+   ],
+   "goods": {
+    "rows": [
+     {
+      "shown": "2716 00 00",
+      "text": "Electrical energy",
+      "ko": "전기에너지",
+      "ex": false,
+      "gases": [
+       "co2"
+      ],
+      "directOnly": true,
+      "codes": [
+       "27160000"
+      ],
+      "calc": ""
+     }
+    ],
+    "gases": [
+     "co2"
+    ],
+    "directOnly": 1,
+    "both": 0
+   },
+   "proposed": null,
+   "docs": [
+    {
+     "id": "guide-5f",
+     "name": "가이던스 5f: 전력",
+     "group": "guide",
+     "official": "Guidance document 5f: Sector-specific guidance document on electricity as a good",
+     "pages": 26,
+     "issued": "2026-08-14",
+     "received": "2026-11-10",
+     "remark": "",
+     "pdf": true,
+     "sections": [
+      {
+       "id": "sec-1",
+       "ko": "1",
+       "titleKo": "서문",
+       "title": "PREFACE"
+      },
+      {
+       "id": "sec-2",
+       "ko": "2",
+       "titleKo": "“제품으로서의” 전력(즉, EU로 수입되는 전력)",
+       "title": "ELECTRICITY “AS A GOOD” (I.E. IMPORTED INTO THE EU)"
+      },
+      {
+       "id": "sec-3",
+       "ko": "3",
+       "titleKo": "전력에 대한 계산 예시",
+       "title": "WORKED EXAMPLE FOR ELECTRICITY"
+      }
+     ],
+     "more": 0
+    },
+    {
+     "id": "faq-electricity",
+     "name": "CBAM과 전력에 관한 질의응답",
+     "group": "guide",
+     "official": "Frequently Asked Questions on CBAM and Electricity (version 18 March 2026)",
+     "pages": 3,
+     "issued": "2026-03-18",
+     "received": "2026-11-10",
+     "remark": "",
+     "pdf": true,
+     "sections": [],
+     "more": 0
+    },
+    {
+     "id": "fact-electricity",
+     "name": "EU로 수출하는 전력 생산자 안내 자료(전환기간용)",
+     "group": "paper",
+     "official": "Carbon Border Adjustment Mechanism: Information for producers of electricity exported to the EU",
+     "pages": 2,
+     "issued": "",
+     "received": "2026-11-10",
+     "remark": "전환기간(2023년 10월~2025년 12월)의 보고 의무를 설명한 자료입니다. 2026년에 시작된 확정기간의 제도와 다른 내용이 있습니다. 그림 위주의 자료라 글의 순서가 원문과 다를 수 있으니 원문 PDF와 함께 확인해 주세요.",
+     "pdf": true,
+     "sections": [],
+     "more": 0
+    },
+    {
+     "id": "imp-electricity",
+     "name": "전력 수입자 안내 자료(전환기간용)",
+     "group": "paper",
+     "official": "Carbon Border Adjustment Mechanism: Information for importers of electricity",
+     "pages": 2,
+     "issued": "",
+     "received": "2026-11-14",
+     "remark": "전환기간(2023년 10월~2025년 12월)의 보고 의무를 설명한 자료입니다. 2026년에 시작된 확정기간의 제도와 다른 내용이 있습니다. 그림 위주의 자료라 글의 순서가 원문과 다를 수 있으니 원문 PDF와 함께 확인해 주세요.",
+     "pdf": true,
+     "sections": [],
+     "more": 0
+    }
+   ],
+   "calc": null,
+   "items": [
+    {
+     "id": "20261119-ec-press-11a405",
+     "title": "아이슬란드와 노르웨이로 CBAM 적용 지역 확대, 2027년 1월 1일부터 적용",
+     "date": "2026-11-18"
+    },
+    {
+     "id": "20261106-ec-news-139ae7",
+     "title": "수입 통합통관(CCI)에 따른 전력 수입 가이던스 안내",
+     "date": "2026-11-06"
+    },
+    {
+     "id": "20261014-ec-press-fe15a0",
+     "title": "EU 집행위원회, CBAM 이행 대화 개최와 2027년 CBAM 종합 검토 예고",
+     "date": "2026-10-14"
+    },
+    {
+     "id": "20260814-ec-news-694c66",
+     "title": "확정기간 CBAM 이행을 위한 가이던스 10종 공개",
+     "date": "2026-08-14"
+    },
+    {
+     "id": "20260612-ec-news-607e3e",
+     "title": "EU 집행위원회, CBAM 강화에 관한 EU 이사회 합의 환영",
+     "date": "2026-06-12"
+    },
+    {
+     "id": "20260608-ec-news-c855b2",
+     "title": "CBAM 간접배출량에 관한 기술 연구 보고서 공개",
+     "date": "2026-06-08"
+    }
+   ],
+   "itemCount": 14
+  }
+ ]
+}

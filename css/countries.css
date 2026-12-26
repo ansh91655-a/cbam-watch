@@ -1,0 +1,99 @@
+/* 국가별 기본값 비교. 조건을 넣는 칸과 수치 칸의 모양은 비용 추정(calc.css)과 같고, 여기에는 이 화면에만 있는 것을 둔다.
+   색: 대한민국은 금색(--accent), 비교하는 나라는 그림의 파랑(--chart-line), 나머지는 회색. 색만으로 가리지 않고 이름과 수를 늘 함께 적는다. */
+.ct-out { --ct-one: var(--chart-line); --ct-home: var(--accent); --ct-rest: color-mix(in srgb, var(--ink-3) 42%, var(--surface)); }
+
+/* 비교할 국가: 고른 나라들과 나라를 더하는 칸 */
+.ct-picked { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ct-picked .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; background: var(--pane-2); font: inherit; font-size: var(--fs-s); font-weight: 600; line-height: 1.4; color: var(--ink); }
+.ct-picked .ct-home { border-color: var(--accent-strong); background: var(--accent-soft); color: var(--on-accent); }
+html[data-theme="midnight"] .ct-picked .ct-home { color: var(--accent); }   /* 어두운 색 변형에서는 바탕이 어두워진다 */
+.ct-drop { cursor: pointer; }
+.ct-drop .icon { color: var(--ink-3); }
+.ct-drop:hover { border-color: var(--brand-bright); color: var(--link); }
+.ct-add { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 6px; }
+.ct-add select { min-width: 200px; }
+.ct-add .btn { padding: 8px 16px; }
+
+/* 수치 칸: 단위가 수와 떨어져 줄이 갈리지 않게 한다 */
+.ct-stats .stat-value small { white-space: nowrap; }
+.ct-stats .stat-hero .stat-value { font-size: 2.7rem; }
+
+/* 그림의 표지 */
+.ct-panel { display: grid; gap: 14px; }
+.ct-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-s); color: var(--ink-2); }
+.ct-legend li { display: flex; align-items: center; gap: 8px; }
+.ct-key { flex: none; width: 16px; height: 12px; border-radius: 3px; background: var(--ct-one); }
+.ct-key-light { background: color-mix(in srgb, var(--ct-one) 26%, var(--surface)); }
+.ct-point { flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--ct-rest); }
+.ct-point-picked { background: var(--ct-one); }
+.ct-point-home { background: var(--ct-home); }
+
+/* 고른 나라들의 막대: 이름, 막대, 값. 막대는 연한 것(전체)을 깔고 그 위에 짙은 것(비교하는 값)을 놓는다 */
+.ct-bars { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.ct-bar { display: grid; grid-template-columns: minmax(132px, 210px) minmax(0, 1fr) minmax(104px, max-content); align-items: center; gap: 4px 18px; padding: 11px 0; border-top: 1px solid var(--line-2); }
+.ct-bar:first-child { border-top: 0; }
+.ct-name { display: grid; gap: 1px; min-width: 0; }
+.ct-name b { font-size: var(--fs-m); color: var(--ink); }
+.ct-name small { font-size: 0.78rem; line-height: 1.45; color: var(--ink-3); overflow-wrap: anywhere; }
+.ct-track { position: relative; height: 18px; }
+.ct-track i { position: absolute; inset: 0 auto 0 0; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--ct-one); transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ct-track .ct-all { background: color-mix(in srgb, var(--ct-one) 26%, var(--surface)); }
+.ct-bar[data-home] { --ct-one: var(--ct-home); }
+.ct-bar[data-home] .ct-track .ct-all { background: color-mix(in srgb, var(--ct-home) 38%, var(--surface)); }
+.ct-value { display: grid; gap: 1px; justify-items: end; font-variant-numeric: tabular-nums; }
+.ct-value b { font-size: var(--fs-l); line-height: 1.25; color: var(--ink); }
+.ct-value small { font-size: 0.78rem; color: var(--ink-3); }
+
+/* 전체 국가의 분포: 점 하나가 나라 하나 */
+.ct-swarm { min-height: 120px; }
+.ct-swarm .grid { stroke: var(--chart-grid); stroke-width: 1; }
+.ct-dot { fill: var(--ct-rest); stroke: var(--surface); stroke-width: 1.5; }
+.ct-dot-picked { fill: var(--ct-one); }
+.ct-dot-home { fill: var(--ct-home); }
+.ct-dot:hover { stroke: var(--ink); }
+.ct-other-line { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.ct-other-name { fill: var(--ink-2); font-size: 12px; font-weight: 600; }
+.ct-read { min-height: 1.6em; font-size: var(--fs-s); font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* 전체 국가의 표 */
+.ct-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 20px; }
+.ct-tools .field input { width: min(320px, 72vw); }
+.ct-list tbody th { background: none; font-size: var(--fs-m); font-weight: 600; color: var(--ink); text-align: left; white-space: normal; }
+.ct-list tbody th .pill { margin-left: 8px; font-size: 0.72rem; font-weight: 600; }
+.ct-list td b { font-variant-numeric: tabular-nums; }
+.ct-list tr.calc-now th { background: var(--brand-soft); box-shadow: inset 3px 0 0 var(--ct-home); font-weight: 700; }
+.ct-act { text-align: right; }
+.ct-toggle { gap: 5px; padding: 4px 12px; font-size: 0.8rem; white-space: nowrap; }
+.ct-toggle[aria-pressed="true"] { border-color: transparent; background: var(--brand-soft); color: var(--brand); }
+.ct-list > .btn { justify-self: start; }
+
+@media (max-width: 640px) {
+  .ct-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 12px 0; }
+  .ct-track { grid-column: 1 / -1; grid-row: 2; height: 14px; }
+  .ct-add { flex-wrap: nowrap; }
+  .ct-add > .field { flex: 1 1 auto; min-width: 0; }
+  .ct-add select { width: 100%; min-width: 0; }
+  .ct-add .btn { flex: none; }
+  /* 수치 칸: 대한민국과 순서는 한 줄씩, 가장 낮은 국가와 가장 높은 국가는 나란히 */
+  .ct-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ct-stats .stat { padding: 16px 18px 18px; }
+  .ct-stats .stat:nth-child(-n+2) { grid-column: 1 / -1; }
+  .ct-stats .stat:nth-child(n+3) .stat-value { font-size: 1.5rem; }
+  /* 표: 나라마다 이름과 단추를 첫 줄에, 수를 그 아래 한 줄에 나란히 놓는다 */
+  .ct-list .table-stack tr { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; padding: 12px 14px; margin-bottom: 8px; }
+  .ct-list .table-stack tbody th { display: block; order: 0; grid-column: 1 / 3; align-self: center; padding: 0; border: 0; font-size: 1.02rem; font-weight: 700; background: none; box-shadow: none; }
+  .ct-list .table-stack tbody th .pill { margin: 4px 0 0; }
+  .ct-list .table-stack .ct-act { order: 1; align-self: center; text-align: right; }
+  .ct-list .table-stack .ct-act::before { display: none; }
+  .ct-list .table-stack .ct-act:empty { display: block; }
+  .ct-list .table-stack td.num { order: 2; }
+  .ct-list .table-stack .ct-route { order: 3; grid-column: 1 / -1; font-size: 0.8rem; color: var(--ink-3); }
+  .ct-list .table-stack .ct-route::before { display: none; }
+  .ct-list .table-stack tr.calc-now { border-color: var(--accent-strong); background: var(--accent-soft); }
+  .ct-list .table-stack tr.calc-now td { background: none; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ct-track i { transition: none; } }
+
+/* 품목을 고르기 전의 예시 품목(아래의 값이 어느 품목의 것인지) */
+.ct-sample { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-top: 16px; border-top: 1px solid var(--line-2); font-size: var(--fs-s); color: var(--ink-2); }
+.ct-sample b { font-size: var(--fs-m); color: var(--ink); }

@@ -1,0 +1,103 @@
+/* 첫 화면의 큰 머리: 화면을 가득 채운 실제 사진, 제목, 네 장면(js/ui/stage.js), 맨 아래의 새 소식 한 줄.
+   어느 색 변형에서도 짙은 남색 위의 흰 글씨다. 사진 파일은 고치지 않고 면을 덮어 글씨가 읽히게 한다(덮는 면의 짙기는 tools/photos/veil.py가 셈한다). */
+.hero {
+  --hold: 7s;                                    /* 한 장면이 머무는 시간: 고른 단추의 선이 차는 시간 */
+  --on-deep: #ffffff; --on-deep-2: #dfe5ee; --on-deep-3: #b9c4d3; --glass-line: rgba(255, 255, 255, 0.26);
+  position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: clamp(620px, 100svh, 1080px); margin-top: calc(-1 * var(--head-h, 64px)); background: rgb(var(--photo-veil)); color: var(--on-deep); overflow: clip;
+}
+/* 큰 머리가 맨 위에 있는 동안 머리글은 사진 위에 비친다. 조금이라도 내려가면 제 바탕을 되찾는다 */
+html:not([data-scrolled], [data-theme="white"]):has(.hero) .site-head { border-bottom-color: rgba(255, 255, 255, 0.16); }
+html:not([data-scrolled], [data-theme="white"]):has(.hero) .site-head::before { background: linear-gradient(180deg, rgb(10 18 32 / 0.8), rgb(10 18 32 / 0.56)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:not([data-scrolled], [data-theme="white"]):has(.hero) .head-search kbd { color: #ffffff; }
+html[data-theme="white"] .hero { margin-top: 0; min-height: clamp(560px, calc(100svh - var(--head-h, 64px)), 1016px); }
+
+/* ── 사진 ── */
+.scenes { position: absolute; inset: 0; overflow: hidden; }
+.scenes::after { content: ""; position: absolute; inset: 0; z-index: 3; background: linear-gradient(90deg, rgb(var(--photo-veil) / 0.78), rgb(var(--photo-veil) / 0.72) 44%, rgb(var(--photo-veil) / 0.2) 78%, rgb(var(--photo-veil) / 0.08)), linear-gradient(180deg, transparent 36%, rgb(var(--photo-veil) / 0.7) 82%, rgb(var(--photo-veil) / 0.84)); }
+.scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.scene[data-out] { z-index: 1; visibility: visible; }
+.scene[data-on] { z-index: 2; visibility: visible; }
+.scene .photo { position: absolute; inset: 0; }
+.scene img { object-position: 60% 50%; }
+
+/* ── 글 ── */
+.hero-inner { position: relative; z-index: 4; display: grid; grid-template-rows: 1fr auto auto; width: 100%; padding-top: calc(var(--head-h, 64px) + 40px); }
+.hero h1 { align-self: end; font-size: clamp(2.35rem, 5.3vw, 4.9rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.14; }
+.h1-line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.h1-line > span { display: block; }
+.scene-notes { display: grid; margin-top: 34px; }
+.scene-note { grid-area: 1 / 1; display: grid; gap: 6px; align-content: start; justify-items: start; max-width: min(620px, 52vw); visibility: hidden; }
+.scene-note[data-on] { visibility: visible; }
+.sn-when { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 0.95rem; color: var(--on-deep-2); font-variant-numeric: tabular-nums; }
+.sn-when b { font-weight: 700; color: var(--on-deep); }
+.sn-when b::after { content: ""; display: inline-block; width: 28px; height: 1px; margin-left: 12px; background: currentColor; vertical-align: middle; opacity: 0.6; }
+.sn-title { font-size: clamp(1.15rem, 1.75vw, 1.55rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.45; text-wrap: balance; }
+.sn-note { color: var(--on-deep-2); font-variant-numeric: tabular-nums; }
+.sn-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 0 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.55); color: var(--on-deep); font-weight: 600; text-decoration: none; transition: border-color 0.2s, gap 0.2s; }
+.sn-more:hover { gap: 14px; border-color: #ffffff; }
+
+/* ── 장면을 고르는 단추 ── */
+.scene-bar { display: flex; gap: 28px; align-items: flex-start; margin-top: 52px; padding-bottom: 30px; }
+.scene-tab { position: relative; flex: 1 1 0; display: grid; gap: 2px; min-width: 0; padding: 16px 0 0; border: 0; background: none; color: var(--on-deep-2); text-align: left; }
+.st-line { position: absolute; inset: 0 0 auto; height: 2px; background: rgba(255, 255, 255, 0.3); overflow: hidden; transition: background 0.2s; }
+.st-line i { display: block; height: 100%; background: #ffffff; transform: scaleX(0); transform-origin: left center; }
+.scene-tab[aria-pressed="true"] .st-line i { transform: none; }
+.scene-tab:hover .st-line { background: rgba(255, 255, 255, 0.6); }
+.hero:is([data-paused], [data-held]) .scene-tab[aria-pressed="true"] .st-line { background: rgba(255, 255, 255, 0.75); }   /* 멈춘 동안에도 고른 장면이 보이게 */
+.st-name { font-size: 0.86rem; font-weight: 600; }
+.st-fact { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 0.98rem; font-weight: 600; text-wrap: balance; font-variant-numeric: tabular-nums; }
+.scene-tab[aria-pressed="true"], .scene-tab:hover { color: var(--on-deep); }
+.scene-pause { position: relative; flex: none; width: 40px; height: 40px; margin-top: 10px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 50%; background: none; transition: border-color 0.2s, background 0.2s; }
+.scene-pause::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 12px; transform: translate(-50%, -50%); background: linear-gradient(90deg, #ffffff 3px, transparent 3px 7px, #ffffff 7px); }
+.scene-pause[aria-pressed="true"]::before { width: 11px; margin-left: 1px; background: #ffffff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.scene-pause:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.12); }
+
+/* ── 맨 아래의 한 줄: 새 소식(home.css의 ticker)과 출처를 확인한 시각 ── */
+.hero-strip { position: relative; z-index: 4; border-top: 1px solid rgba(255, 255, 255, 0.16); background: rgb(12 22 38 / 0.82); }
+.strip-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: var(--maxw); min-height: 56px; margin-inline: auto; padding-inline: 20px; }
+.strip-inner .ticker { max-width: 760px; }
+.hero-fresh { display: inline-flex; align-items: center; gap: 8px; flex: none; font-size: 0.82rem; color: var(--on-deep-2); font-variant-numeric: tabular-nums; }
+.hero-fresh::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #7fb894; }
+.hero-fresh[data-state="stale"]::before, .hero-fresh[data-state="bad"]::before { background: var(--accent); }
+
+@media (max-width: 900px) {
+  .hero { min-height: clamp(600px, 100svh, 860px); }
+  .scenes::after { background: linear-gradient(180deg, rgb(var(--photo-veil) / 0.44), rgb(var(--photo-veil) / 0.72) 38%, rgb(var(--photo-veil) / 0.88)); }
+  .hero-inner { padding-top: calc(var(--head-h, 108px) + 28px); }
+  .scene-notes { margin-top: 24px; }
+  .scene-note { max-width: 620px; }
+  .scene-bar { gap: 10px; margin-top: 32px; padding-bottom: 20px; }
+  .scene-tab { padding: 12px 0 6px; }
+  .st-fact { display: none; }
+  .st-name { font-size: 0.82rem; }
+  .scene-pause { width: 34px; height: 34px; margin-top: 8px; }
+  .strip-inner:has(.hero-fresh:is([data-state="stale"], [data-state="bad"])) { flex-wrap: wrap; gap: 4px 24px; padding-block: 12px; }
+  .hero-fresh { flex: 0 1 auto; }
+  .hero-fresh:not([data-state="stale"], [data-state="bad"]) { display: none; }   /* 탈이 없을 때는 맨 아래의 바닥글에만 적고, 출처를 오래 확인하지 못했을 때는 여기에서도 알린다 */
+}
+
+/* ── 움직임 ── 새 장면이 오른쪽에서 밀려 들어오며 앞 장면을 덮고, 사진은 머무는 동안 천천히 당겨진다. 글은 한 줄씩 올라온다 */
+@media (prefers-reduced-motion: no-preference) {
+  .h1-line > span { animation: line-up 1s var(--ease) both; }
+  .h1-line:nth-child(2) > span { animation-delay: 0.12s; }
+  .scene[data-on] { animation: scene-in 1.25s var(--ease-move) both; }
+  .scene[data-on] .photo { animation: scene-shift 1.25s var(--ease-move) both; }
+  .scene[data-out] .photo { animation: scene-leave 1.25s var(--ease-move) both; }
+  .scene[data-on="first"], .scene[data-on="first"] .photo { animation: none; }
+  .scene:is([data-on], [data-out]) img { animation: drift-in calc(var(--hold) + 3s) linear both; }
+  .scene:is([data-key="price"], [data-key="filing"]):is([data-on], [data-out]) img { animation-name: drift-side; }
+  .scene-note[data-on] > * { animation: rise 0.7s var(--ease) 0.62s both; }
+  .scene-note[data-on] > :nth-child(2) { animation-delay: 0.7s; }
+  .scene-note[data-on] > :nth-child(3) { animation-delay: 0.78s; }
+  .scene-note[data-on] > :nth-child(4) { animation-delay: 0.86s; }
+  .scene-note[data-on="first"] > * { animation-delay: 0.34s; }
+  .scene-bar, .hero-strip { animation: fade-in 0.8s ease 0.5s both; }
+  .scene-tab[aria-pressed="true"] .st-line i { animation: grow-x var(--hold) linear both; }
+  .hero:is([data-paused], [data-held], [data-away]) :is(.st-line i, .scene img) { animation-play-state: paused; }
+}
+@keyframes line-up { from { transform: translateY(105%); } }
+@keyframes scene-in { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes scene-shift { from { transform: translateX(14%); } }
+@keyframes scene-leave { to { transform: translateX(-10%); } }
+@keyframes drift-in { from { transform: scale(1.01); } to { transform: scale(1.09); } }
+@keyframes drift-side { from { transform: scale(1.09) translateX(1.6%); } to { transform: scale(1.09) translateX(-1.6%); } }

@@ -1,0 +1,1516 @@
+{
+ "stats": {
+  "added": 233,
+  "removed": 120,
+  "changed": 399,
+  "same": 386
+ },
+ "blocks": [
+  {
+   "op": "changed",
+   "old": "User Interface Manual CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal",
+   "new": "User Interface Manual CBAM - Accredited Entities and Operators of 3rd Country Installations Portal"
+  },
+  {
+   "op": "changed",
+   "old": "16/07/2026",
+   "new": "17/11/2026"
+  },
+  {
+   "op": "changed",
+   "old": "4.00 EN",
+   "new": "5.00 EN"
+  },
+  {
+   "op": "changed",
+   "old": "DLV-1088-7.3-202-1-14",
+   "new": "DLV-1208-7.3-202-1-14"
+  },
+  {
+   "op": "changed",
+   "old": "Value User Interface Manual CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal SOFT-DEV Head of Unit of DG TAXUD Unit C2 CBAM, Energy and Green Taxation DG TAXUD Unit B2 Architecture & Digital Operations DG TAXUD Unit B2 Architecture & Digital Operations 4.00 EN Publicly available (PA)",
+   "new": "Value User Interface Manual CBAM - Accredited Entities and Operators of 3rd Country Installations Portal SOFT-DEV Head of Unit of DG TAXUD Unit C2 CBAM, Energy and Green Taxation DG TAXUD Unit B2 Architecture & Digital Operations DG TAXUD Unit B2 Architecture & Digital Operations 5.00 EN Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "16/07/2026",
+   "new": "17/11/2026"
+  },
+  {
+   "op": "changed",
+   "old": "Value TAXUD/2021/CC/162 SC35",
+   "new": "Value TAXUD/2021/CC/162 SC36"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "5.00"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "17/11/2026"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "4.10"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "03/11/2026"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Description Implementing review comments (QC61293) Document submitted for acceptance (SfA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Action1 Section I, R Where needed"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Updated for release 3.3. Document submitted for review (SfR)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "I, R"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "3.2, 3.3, 3.5.3, 3.5.5, 4, 4.2.1, 4.2.2, 4.3.3, 4.3.6, 4.5, 4.5.1, 4.5.2, 4.5.3, 4.5.4, 4.6.2, 4.6.3, 4.6.4, 4.6.5, 4.6.6, 4.6.7, 4.7, 4.7.1, 4.7.2, 4.7.3, 4.7.4, 4.7.5, 4.8, 4.8.1, 4.8.2, 4.8.3, 5.2, 5.3.1, 5.5, 5.5.1, 5.5.2, 5.5.3, 5.5.3.1, 5.5.3.2, 5.5.3.3, 5.5.3.4, 5.5.3.5, 5.5.3.6, 5.5.4, 5.5.5, 5.5.6, Page 2 / 157"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Version"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Date"
+  },
+  {
+   "op": "changed",
+   "old": "4.00",
+   "new": "Action1 Section"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "5.5.7, 5.5.8, 5.5.9, 5.5.10, 5.5.11, 5.5.12, 5.6, 5.6.1, 5.6.2, 5.6.3, 5.6.4, 5.6.5, 5.6.6, 5.7.2, 5.7.3, 5.7.4, 5.7.5, 5.7.6, 6.1 4.00"
+  },
+  {
+   "op": "removed",
+   "old": "Implementing review comments (QC60078) Document submitted for acceptance (SfA) Updated for release 3.2. Document submitted for review (SfR)",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "Action1 Section I, R Where needed I, R",
+   "new": "1.40"
+  },
+  {
+   "op": "changed",
+   "old": "1.3, 1.4, 1.6, 1.8, 2.1,",
+   "new": "11/04/2025"
+  },
+  {
+   "op": "changed",
+   "old": "2.2, 2.4, 3.2, 3.3, 3.5.2, 3.6.1, 3.6.5, 3.6.7, 4, 4.2.1, 4.2.2, 5, 6.1.",
+   "new": "1.30"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "01/04/2025"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "1.20"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "09/12/2024"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "1.10"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "21/11/2024"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "1.00"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "08/10/2024"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "0.10 27/09/2024 0.01 27/09/2024 1 Action: I=Insert R=Replace"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Implementing review comments (QC60078) Document submitted for acceptance (SfA) Updated for release 3.2. Document submitted for review (SfR)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "I, R"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Where needed"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "I, R"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "1.3, 1.4, 1.6, 1.8, 2.1, 2.2, 2.4, 3.2, 3.3, 3.5.2, 3.6.1, 3.6.5, 3.6.7, 4, 4.2.1, 4.2.2, 5, 6.1."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "1.3, 1.5, 1.6, 2.4, 3.2, 3.3, 3.5, 3.6, 3.7, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 5.1."
+  },
+  {
+   "op": "removed",
+   "old": "1.3, 1.5, 1.6, 2.4, 3.2, 3.3, 3.5, 3.6, 3.7, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 5.1. Page 2 / 146",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Version",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Date",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Description",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "1.40",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "11/04/2025",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "1.30",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "01/04/2025",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "1.20",
+   "new": "I, R"
+  },
+  {
+   "op": "changed",
+   "old": "09/12/2024",
+   "new": "As required"
+  },
+  {
+   "op": "changed",
+   "old": "1.10",
+   "new": "I, R"
+  },
+  {
+   "op": "changed",
+   "old": "21/11/2024",
+   "new": "1.3, 1.5, 1.6, 1.7, 3.5, 3.6.1.3, 3.6.2.1, 3.6.3, 3.6.4, 3.6.5, 3.7, 4.2, 4.3, 4.4, 4.5, 4.7."
+  },
+  {
+   "op": "removed",
+   "old": "1.00",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "08/10/2024",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "0.10 27/09/2024 0.01 27/09/2024 1 Action: I=Insert R=Replace",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Action1 Section I, R As required I, R",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "1.3, 1.5, 1.6, 1.7, 3.5, 3.6.1.3, 3.6.2.1, 3.6.3, 3.6.4, 3.6.5, 3.7, 4.2, 4.3, 4.4, 4.5, 4.7.",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "INTRODUCTION ........................................................................................................................... 13 Document purpose............................................................................................................................. 13 Target audience ................................................................................................................................. 13 Scope ................................................................................................................................................. 13 Reference documents ........................................................................................................................ 13 Structure ............................................................................................................................................ 13 Applicable documents ....................................................................................................................... 14 Abbreviations & acronyms ................................................................................................................ 14 Definitions ......................................................................................................................................... 15 GENERAL INFORMATION ........................................................................................................ 16 System Overview ...............................",
+   "new": "INTRODUCTION ....................................................................................................................... 18 Document purpose ......................................................................................................................... 18 Target audience ............................................................................................................................. 18 Scope ............................................................................................................................................ 18 Reference documents ..................................................................................................................... 18 Structure ........................................................................................................................................ 18 Applicable documents ................................................................................................................... 19 Abbreviations & acronyms ............................................................................................................ 19 Definitions..................................................................................................................................... 20 GENERAL INFORMATION ..................................................................................................... 21 System Overview ......................................................................"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "4.4 4.5",
+   "new": "4.4 4.5 4.6"
+  },
+  {
+   "op": "changed",
+   "old": "4.6 5 5.1",
+   "new": "5 5.1"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "5.5"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "4.3.2 New Admin user deletes the registration (registration request not yet submitted)................ 59 4.3.3 New user updates and submits a registration request .......................................................... 60 4.3.4 User views registration request rejected by the Commission and resubmits corrected registration request ............................................................................................................. 66 4.3.5 User views registration request accepted by the Commission ............................................. 71 4.3.6 User submits a request for change ...................................................................................... 72 4.3.7 User views rejected request for change & resubmits corrected request for change .............. 77 4.3.8 Registered user searches, exports List of Installations and views operator history............... 84 4.3.9 User searches and requests a collaboration with an Accredited verifier ............................... 87 4.3.10 User views and rejects a collaboration request from an Accredited verifier......................... 89 4.3.11 User views and accepts a collaboration request from an Accredited verifier ....................... 90 4.3.12 User unregisters (removes) a collaboration with an accredited entity .................................. 92 4.3.13 Deregistration request by Operator ..................................................................................... 93 4.3.14 Deregistratio"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "5.6"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "5.7"
+  },
+  {
+   "op": "changed",
+   "old": "4.3.2 New Admin user deletes the registration (registration request not yet submitted) ................ 53 4.3.3 New user updates and submits a registration request ............................................................ 54 4.3.4 User views registration request rejected by the Commission and resubmits corrected registration request ................................................................................................................ 60 4.3.5 User views registration request accepted by the Commission ............................................... 64 4.3.6 User submits a request for change ......................................................................................... 65 4.3.7 User views rejected request for change & resubmits corrected request for change ............... 71 4.3.8 Registered user searches, exports List of Installations and views operator history ............... 77 4.3.9 User searches and requests a collaboration with an Accredited verifier ................................ 80 4.3.10 User views and rejects a collaboration request from an Accredited verifier ......................... 82 4.3.11 User views and accepts a collaboration request from an Accredited verifier ........................ 83 4.3.12 User unregisters (removes) a collaboration with an accredited entity ................................... 86 4.3.13 Deregistration request by Operator ........................................................................................ 87 ",
+   "new": "5.5.4 Request Correction........................................................................................................... 147 5.5.5 Submit Verification Report .............................................................................................. 148 5.5.6 View previously submitted Verification Reports .............................................................. 149 5.5.7 Verification Report lifecycle notifications ........................................................................ 150 Verification Reports - Non-Registered Operators ......................................................................... 151 5.6.1 Overview of the flow for Non-Registered Operators......................................................... 151 5.6.2 Actions performed outside the system (by the Operator) .................................................. 152 5.6.3 Actions performed inside the system (by the Accredited Verifier on behalf of the Operator) 152 Verification Requests (Non-Registered Operators) ...................................................................... 152 5.7.1 Verification Requests (Non-Registered Operators) page ................................................... 152 5.7.2 Upload Emissions Report (Non-Registered Operators) ..................................................... 153 5.7.3 Start Verification.............................................................................................................. 154 5.7.4 Correction loop ........."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "List of tables Table 1: Reference documents .............................................................................................................................. 13 Table 2: Applicable documents ............................................................................................................................. 14 Table 3: Abbreviations and acronyms ................................................................................................................... 15 Table 4: Definitions .............................................................................................................................................. 15 Table 5: User roles in O3CI portal ........................................................................................................................ 18 Table 6: O3CI portal menu ................................................................................................................................... 20 Table 7: General error messages ........................................................................................................................... 25 Table 8: Operator user Role – UI menu options vs. rights .................................................................................... 37 Table 9: CBAM Operator - List of states .............................................................................................................. 38 Table 10: Operator state transitions ..............................",
+   "new": "List of tables Table 1: Reference documents .......................................................................................................................... 18 Table 2: Applicable documents ......................................................................................................................... 19 Table 3: Abbreviations and acronyms ............................................................................................................... 20 Table 4: Definitions .......................................................................................................................................... 20 Table 5: User roles in O3CI portal..................................................................................................................... 23 Table 6: O3CI portal menu................................................................................................................................ 25 Table 7: General error messages........................................................................................................................ 31 Table 8: Operator user Role – UI menu options vs. rights.................................................................................. 43 Table 9: CBAM Operator - List of states ........................................................................................................... 44 Table 10: Operator state transitions ................................................................"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "List of figures Figure 1: EU Login page ....................................................................................................................................... 17 Figure 2: Mandatory fields indication ................................................................................................................... 20 Figure 3: Maximum number of characters indication ........................................................................................... 21 Figure 4: Header.................................................................................................................................................... 21 Figure 5: User details ............................................................................................................................................ 21 Figure 6: Footer..................................................................................................................................................... 21 Figure 7: Tooltip ................................................................................................................................................... 22 Figure 8: Validation of a form .............................................................................................................................. 22 Figure 9: Text field in error due to syntactic validation ........................................................................................ 22 Figure 10: Text field in error due ",
+   "new": "List of figures Figure 1: EU Login page ................................................................................................................................... 22 Figure 2: Mandatory fields indication................................................................................................................ 25 Figure 3: Maximum number of characters indication......................................................................................... 26 Figure 4: Header ............................................................................................................................................... 26 Figure 5: User details ........................................................................................................................................ 26 Figure 6: Footer ................................................................................................................................................ 26 Figure 7: Tooltip ............................................................................................................................................... 27 Figure 8:Informative tooltip in the Activity groups section - Accreditation details tab ....................................... 27 Figure 9: Modal displayed upon click on the informative tab – Accreditation details tab ................................... 28 Figure 10: Validation of a form ..................................................................................."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 37: Left side menu options – Registered user ............................................................................................ 44 Figure 38: UI elements located at the top of the Operator Information page ........................................................ 44 Figure 39: Toggle button to switch between Request data and Request for change disabled ............................... 45 Figure 40: Toggle button to switch between Request data and Request for change enabled ................................ 45 Figure 41: Notification label ................................................................................................................................. 45 Figure 42: Latin character validation error............................................................................................................ 46 Figure 43: Phone number validation error ............................................................................................................ 46 Figure 44:Email format validation error ............................................................................................................... 46 Figure 45: Postcode validation error ..................................................................................................................... 47 Figure 46: Operator Tab ........................................................................................................................................ 47 Figure 47: Installation",
+   "new": "Figure 38: Left side menu options – New user................................................................................................... 47 Figure 39: O3CI Home Page – Registered user ................................................................................................. 48 Figure 40: Left side menu options – Registered user ......................................................................................... 49 Figure 41: UI elements located at the top of the Operator Information page ...................................................... 50 Figure 42: Toggle button to switch between Request data and Request for change disabled .............................. 50 Figure 43: Toggle button to switch between Request data and Request for change enabled ............................... 50 Figure 44: Notification label ............................................................................................................................. 51 Figure 45: Latin character validation error ........................................................................................................ 51 Figure 46: Phone number validation error ......................................................................................................... 51 Figure 47:Email format validation error ............................................................................................................ 52 Figure 48: Postcode validation error ...................................."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 76: User corrects and resubmits registration request - List of installations ............................................... 62 Figure 77: User corrects and resubmits registration request – Update installation details .................................... 63 Figure 78: Admin user corrects and resubmits registration request – Submit request .......................................... 64 Figure 79: User views accepted registration request – Received notification from Commission ......................... 64 Figure 80: User views accepted registration request – Operator Information ....................................................... 65 Figure 81: User submits request for change – State Information .......................................................................... 66 Figure 82: User submits request for change – Available actions .......................................................................... 66 Figure 83: User submits request for change – List of installations ....................................................................... 66 Figure 84: User submits request for change – Filtering list of installations .......................................................... 67 Figure 85: User submits request for change – Installation details (updated)......................................................... 67 Figure 86: User submits request for change – Select installation for deletion ...................................................... 68 Figure 87: User ",
+   "new": "Figure 77: User corrects and resubmits registration request - State information ................................................. 68 Figure 78: Admin user corrects and resubmits registration request – Edit registration request ........................... 68 Figure 79: Simple user corrects and resubmits registration request -Edit registration request ............................. 68 Figure 80: User corrects and resubmits registration request - List of installations .............................................. 69 Figure 81: User corrects and resubmits registration request – Update installation details ................................... 70 Figure 82: Admin user corrects and resubmits registration request – Submit request ......................................... 71 Figure 83: User views accepted registration request – Received notification from Commission......................... 71 Figure 84: User views accepted registration request – Operator Information ..................................................... 72 Figure 85: User submits request for change – State Information ........................................................................ 72 Figure 86: User submits request for change – Available actions ........................................................................ 73 Figure 87: User submits request for change – List of installations ..................................................................... 73 Figure 88: User submits request for change – Filtering"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 115: Closed Requests tab ........................................................................................................................... 84 Figure 116: Active state collaboration .................................................................................................................. 85 Figure 117: Message displayed upon attempt of another collaboration when an active collaboration exists ....... 85 Figure 118: Search Accredited Entities - Active collaboration ............................................................................. 86 Figure 119:Search Accredited entities - Unregister collaboration with verifier .................................................... 87 Figure 120: Deregistration request by Operator - Start Deregistration Request.................................................... 87 Figure 121: Deregistration request by Operator - Confirmation pop-up window ................................................. 88 Figure 122: Deregistration request by Operator - User fills in the justification .................................................... 88 Figure 123:Deregistration request by Operator - User confirms and submits the request..................................... 89 Figure 124: Deregistration request by Operator - Confirmation message ............................................................. 89 Figure 125: Deregistration request by Commission – Homepage .......................................................................",
+   "new": "Figure 116:Request details page ........................................................................................................................ 89 Figure 117:Reject collaboration request pop up window ................................................................................... 90 Figure 118: Collaboration requests sent from accredited entity towards operator ............................................... 90 Figure 119: Closed Requests tab ....................................................................................................................... 90 Figure 120: Active state collaboration ............................................................................................................... 91 Figure 121: Message displayed upon attempt of another collaboration when an active collaboration exists ....... 91 Figure 122: Search Accredited Entities - Active collaboration ........................................................................... 92 Figure 123:Search Accredited entities - Unregister collaboration with verifier .................................................. 93 Figure 124: Deregistration request by Operator - Start Deregistration Request .................................................. 93 Figure 125: Deregistration request by Operator - Confirmation pop-up window ................................................ 94 Figure 126: Deregistration request by Operator - User fills in the justification.................................."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 154: Cloning an emission information record – Select production year .................................................. 111 Figure 155: Cloning an emission information record – Confirm selection ......................................................... 111 Figure 156: Cloning an emission information record – Save new emission ....................................................... 112 Figure 157: User exports emissions information – List of emissions ................................................................. 112 Figure 158: User exports emissions information – Export confirmation ............................................................ 113 Figure 159: Access emissions information history ............................................................................................. 113 Figure 160: Emissions information history ......................................................................................................... 114 Figure 161: Admin user searches, views and edits Emission information – List of emissions ........................... 114 Figure 162: User searches, views and edits Emission information – Edit goods produced ................................ 115 Figure 163: User searches, views and edits Emission information – Emission qualifying parameters ............... 116 Figure 164: User searches, views and edits Emission information – Good produced confirmation ................... 117 Figure 165: Admin user searches, views and edits Emissio",
+   "new": "Figure 155: UI elements located at the top of Accredited entity Information page ........................................... 116 Figure 156:User initiates Registration request – Available actions* ................................................................. 116 Figure 157: User initiates registration request – Accredited entity company details tab ................................... 117 Figure 158: User initiates registration request – Close request confirmation message ...................................... 117 Figure 159: User initiates registration request – State after the confirmation message...................................... 118 Figure 160: User initiates registration request – Accreditation details tab ........................................................ 118 Figure 161: User (simple) initiates registration request – simple user available actions.................................... 119 Figure 162: Admin user submits registration request – Admin user available actions ...................................... 119 Figure 163: Admin user submits registration request – Admin user available actions after registration continue ....................................................................................................................................................................... 119 Figure 164:Admin user submits registration request – Admin user continues with registration request ............ 120 Figure 165: Admin user submits registration request – Ad"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 192: Admin user submits request for change – confirmation message for submission of request for change ............................................................................................................................................................................ 135 Figure 193: Admin user submits request for change – request for change sent .................................................. 136 Figure 194: User searches and requests collaboration – Search Operators page................................................. 136 Figure 195: User searches and requests collaboration – List of Operators for collaboration .............................. 137 Figure 196: User searches and requests collaboration – Collaboration request confirmation message .............. 137 Figure 197: User searches and requests collaboration – Pending collaboration with Operator .......................... 137 Figure 198: Active (State) collaboration between Accredited entity and Operator............................................. 138 Figure 199: Operator Collaboration Requests- Pending requests ....................................................................... 138 Figure 200: Collaboration request details-Accredited entity can cancel the collaboration request sent ............. 139 Figure 201:Collaboration request to Accredited Entity notification ................................................................... 139 Figure 202: Collaboration request to Accredited Entity notifi",
+   "new": "Figure 192Accredited Entity Information ........................................................................................................ 131 Figure 193:Deregistration pop up window....................................................................................................... 132 Figure 194: State update after deregistration requested from accredited entity ................................................. 132 Figure 195: Deregistration of accredited entity - Unread Notification – Homepage ......................................... 132 Figure 196:Accredited entity deregistration - Notifications - Received notifications list .................................. 133 Figure 197: State of accredited entity after deregistration ................................................................................ 133"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 198: Verification Requests page – Under Development tab .................................................................. 134 Figure 199: Version History page.................................................................................................................... 135 Figure 200: Verification report - Default view on the Operator Details tab ...................................................... 135"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 201: Verification Report editor............................................................................................................. 137 User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 202: Validation occurs upon missing mandatory information ............................................................... 138 Figure 203:CBAM Production tab - Verification Reports page ........................................................................ 140 Figure 204: Goods Information tab - Verification report.................................................................................. 141 Figure 205: Goods Information tab - Edited good - Verification Report .......................................................... 142 Figure 206: Completed indication - Goods information tab – Verification report ............................................. 143 Figure 207: Precursors tab - Verification Report ............................................................................................. 144 Figure 208: Precursors tab - bulk edit - verification report ............................................................................... 145 Figure 209: Information on Misstatements found section - Findings tab - Verification report .......................... 146 Figure 210: \"Request correction\" button – Verification Requests page ............................................................ 147"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 211: Request Correction dialog ............................................................................................................ 148"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 212: Submit Verification Report confirmation modal dialog ................................................................ 149"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 213: Verification Requests page – Submitted tab.................................................................................. 150 User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 214: Verification Requests (Non-Registered Operators) page ............................................................... 152"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 215: Upload Emissions Report modal dialog (non-registered operators) ............................................... 154"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 216: Confirm Corrected Upload dialog ................................................................................................ 155"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 217: Verification Requests (Non-Registered Operators) page – Submitted tab...................................... 156"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "1.3 SCOPE The scope of this document is to provide directions to operators of third countries on the effective utilisation of the CBAM Operators of 3rd Countries Installation Portal. The features described comply with CBAM release 3.2. The data displayed in various figures of this user manual are compatible with the data elements defined in CBAM-UCS-Use Cases-Operators of 3rd Countries Installation, section 4.1 CBAM O3CI Data elements [R01].",
+   "new": "1.3 SCOPE The scope of this document is to provide directions to operators of third countries on the effective utilisation of the CBAM Operators of 3rd Countries Installation Portal. The features described comply with CBAM release 3.3. The data displayed in various figures of this user manual are compatible with the data elements defined in CBAM-UCS-Use Cases-Operators of 3rd Countries Installation, section 4.1 CBAM O3CI Data elements [R01]."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "1.6 APPLICABLE DOCUMENTS The table below lists the documents to which the current document must be compliant (e.g. FWC, SC, RfA). Ref. Title Originator A01 SOFT-DEV Framework Quality Plan SOFT-DEV A02 SOFT-DEV Framework Contract, TAXUD/2021/CC/162 DG TAXUD A03 Specific Contract 35 DG TAXUD A04 COMMISSION IMPLEMENTING REGULATION (EU) European 2023/956 of 10 May 2023 Commission A05 CBAM Graphical User Interface Specification - Operators SOFT-DEV of 3rd Countries Installation - 3rd Countries Installation Portal",
+   "new": "1.6 APPLICABLE DOCUMENTS The table below lists the documents to which the current document must be compliant (e.g. FWC, SC, RfA). Ref. Title Originator A01 SOFT-DEV Framework Quality Plan SOFT-DEV A02 SOFT-DEV Framework Contract, TAXUD/2021/CC/162 DG TAXUD A03 Specific Contract 36, TAXUD/2026/DE/116 DG TAXUD A04 COMMISSION IMPLEMENTING REGULATION (EU) European 2023/956 of 10 May 2023 Commission A05 CBAM Graphical User Interface Specification - Operators SOFT-DEV of 3rd Countries Installation - 3rd Countries Installation Portal"
+  },
+  {
+   "op": "changed",
+   "old": "Version Date 1.00 18/06/2026 N/A 24/06/2021 N/A 13/03/2025 N/A 10/05/2023 5.00",
+   "new": "Version Date 1.00 18/06/2026 N/A 24/06/2021 N/A 09/04/2026 N/A 10/05/2023 5.00"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "This role is needed for any operator user connecting to the O3CI portal in order to perform the same actions as the “Admin Operator” except the submission of any request and the add/edit/delete emissions functions. In order to submit requests and manage emission information a user must have an Admin Operator role.",
+   "new": "This role is needed for any operator user connecting to the O3CI portal in order to perform the same actions as the “Admin Operator” except the submission of any request . In order to submit requests a user must have an Admin Operator role."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Action"
+  },
+  {
+   "op": "removed",
+   "old": "Action",
+   "new": ""
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "-"
+  },
+  {
+   "op": "changed",
+   "old": "Emissions Information",
+   "new": "Notifications"
+  },
+  {
+   "op": "removed",
+   "old": "Allows the user to add/ edit/ delete emission information as well as search and view specific emission information details.",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Information Accessible to the public",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Allows the user to edit and view operator’s data accessible to the public.",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Notifications -",
+   "new": ""
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Description"
+  },
+  {
+   "op": "changed",
+   "old": "Description",
+   "new": "Verification Reports Information Accessible to the public Search for Accredited Entities"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Allows the user to upload and view emissions report"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Allows the user to edit and view operator’s data accessible to the public. Allows the user to search for collaborating accredited entities"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Action Collaborating Requests"
+  },
+  {
+   "op": "changed",
+   "old": "Action",
+   "new": "Applicable rules"
+  },
+  {
+   "op": "removed",
+   "old": "Description",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Search for Accredited Entities",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Allows the user to search for collaborating accredited entities",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Collaborating Requests",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "Collaborating Requests -",
+   "new": "Collaborating Requests"
+  },
+  {
+   "op": "changed",
+   "old": "Applicable rules",
+   "new": "Verification Requests"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Allows the user to view and manage the Verification Requests."
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "-"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "-"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Description"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "3.5.3 Tooltips The tooltips are used to provide extra information on some elements. An info icon indicates the availability of a tooltip, and the tooltip text appears when the user hovers over it with its cursor. User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "3.5.3 Tooltips The tooltips are used to provide extra information on some elements. An info icon indicates the availability of a tooltip, and the tooltip text appears when the user hovers over it with its cursor."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 7: Tooltip",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 7: Tooltip Another important tooltip to note in the Accreditation details tab is that in the “Activity groups” section, an informative tooltip is displayed. When click on the tooltip, it will display a modal window with all the scopes of accreditation and the Activity Group that each one belongs."
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 8:Informative tooltip in the Activity groups section - Accreditation details tab"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 9: Modal displayed upon click on the informative tab – Accreditation details tab"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 8: Validation of a form 3.5.4.1",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 10: Validation of a form 3.5.4.1"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 9: Text field in error due to syntactic validation User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 11: Text field in error due to syntactic validation 3.5.4.2"
+  },
+  {
+   "op": "removed",
+   "old": "3.5.4.2",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "Figure 10: Text field in error due to semantic validation",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "3.5.5 Read-only and editable modes The system has two modes: read-only and editable. These modes control what users can do, ensuring that important information is protected while allowing necessary updates. In read-only mode, users can look at information but cannot make changes. This mode is useful for reviewing without the risk of accidentally changing anything. Examples of elements displayed in readonly mode: list pages (e.g. received notifications list, sent notifications list and view installations list), view pages (e.g. view operator information, view notification and view emissions information record).",
+   "new": "Figure 12: Text field in error due to semantic validation"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "3.5.5 Read-only and editable modes The system has two modes: read-only and editable. These modes control what users can do, ensuring that important information is protected while allowing necessary updates. In read-only mode, users can look at information but cannot make changes. This mode is useful for reviewing without the risk of accidentally changing anything. Examples of elements displayed in readonly mode: list pages (e.g. received notifications list, sent notifications list and view installations list), view pages (e.g. view operator information, view notification)."
+  },
+  {
+   "op": "changed",
+   "old": "3.5.6 Language The system is available in the different EU languages, which allows the user to use the system in their own language. Note that the translations are applied for each label and tooltip separately to provide a maximum of textual information in the language of the user. Hence, some labels might not be translated in the selected languages (in such cases, the English translation will be displayed). By default, the selected language is the one previously chosen in the header, or if none is specified, it defaults to the browser’s language.",
+   "new": "3.5.6 Language The system is available in the different EU languages, which allows the user to use the system in their own language. Note that the translations are applied for each label and tooltip separately to provide a maximum of textual information in the language of the user. Hence, some labels might not be translated in the selected languages (in such cases, the English translation will be displayed). By default, the selected language is the one previously chosen in the header, or if none is specified, it defaults to the browser’s language. The user can manually change the language of the system from the header. More information is provided in the section “Header”."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "3.5.7 Time zone Date fields and time limits are based on the Brussels Time Zone: Central European Time (UTC+01:00) for winter time or Central European Summer Time (UTC+02:00) for summer time. The system interprets this data as follows: User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "The user can manually change the language of the system from the header. More information is provided in the section “Header”.",
+   "new": "• •"
+  },
+  {
+   "op": "removed",
+   "old": "3.5.7 Time zone Date fields and time limits are based on the Brussels Time Zone: Central European Time (UTC+01:00) for winter time or Central European Summer Time (UTC+02:00) for summer time. The system interprets this data as follows: • •",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "Figure 11: Example of an error message The following error messages are displayed depending on the type of error that occurred: Error type Error message Generic technical A generic technical issue has occurred. Please try again later. If the issue persists, please contact the CBAM support (customsissue support@itsmtaxud.europa.eu) and provide the following: • a description of the situation where the error message appeared; • a screenshot of the page where the error message occurred; • the browser used and its version. Access denied. You do not have permission to access this resource. If you Access restriction believe this is an error, please contact the CBAM support (customssupport@itsmtaxud.europa.eu). User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 13: Example of an error message The following error messages are displayed depending on the type of error that occurred: Error type Generic technical issue"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Access restriction"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Error message A generic technical issue has occurred. Please try again later. If the issue persists, please contact the CBAM support (customssupport@itsmtaxud.europa.eu) and provide the following: • a description of the situation where the error message appeared; • a screenshot of the page where the error message occurred; • the browser used and its version. Access denied. You do not have permission to access this resource. If you believe this is an error, please contact the CBAM support (customssupport@itsmtaxud.europa.eu)."
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 12: Pagination of a list For data tables, the maximum number of entries shown is 5 per page of the data table. Users can navigate through the pages using a navigation bar with hyperlinks. This allows moving sequentially (e.g., from page 1 to 2, then 2 to 3, etc.) using the previous and next buttons. If the user is on the first or the last page, the corresponding link is not active. 3.6.2.2",
+   "new": "Figure 14: Pagination of a list For data tables, the maximum number of entries shown is 5 per page of the data table. Users can navigate through the pages using a navigation bar with hyperlinks. This allows moving sequentially (e.g., from page 1 to 2, then 2 to 3, etc.) using the previous and next buttons. If the user is on the first or the last page, the corresponding link is not active. 3.6.2.2"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 15: Sorting applied on the first column of a list 3.6.2.3"
+  },
+  {
+   "op": "removed",
+   "old": "Figure 13: Sorting applied on the first column of a list 3.6.2.3",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "The filtering capability can be available in edit and read only mode. When it is available, an editable field box is displayed below the column title and will allow the user to filter the results based on the entered value. The filtering is case insensitive.",
+   "new": "The filtering capability can be available in edit and read only mode. When it is available, an editable field box is displayed below the column title and will allow the user to filter the results based on the entered value. The filtering is case insensitive. User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 14: Filtering applied When wildcard search is activated, the user can search with the use of the percent (%) symbols to match any number of characters. Therefore, a query for which the installation name is Ce% will retrieve all installation names starting with \"Ce\". Wildcard search is activated on the following pages: • • • • •",
+   "new": "Figure 16: Filtering applied When wildcard search is activated, the user can search with the use of the percent (%) symbols to match any number of characters. Therefore, a query for which the installation name is Ce% will retrieve all installation names starting with \"Ce\". Wildcard search is activated on the following pages: • • • • •"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 15: Filtering applied with wildcard search",
+   "new": "Figure 17: Filtering applied with wildcard search"
+  },
+  {
+   "op": "changed",
+   "old": "3.6.3 Homepage When connecting to the GUI, after successful logging in,theuser is automatically directed to the homepage. However, to come back to this page, the user can click on the “Homepage” button of the CBAM O3CI Portal menu (see section “Navigation Map”). On this page, the user can see a set of widgets focusing on the elements requiring some attention.",
+   "new": "3.6.3 Homepage When connecting to the GUI, after successful logging in, the user is automatically directed to the homepage. However, to come back to this page, the user can click on the “Homepage” button of the CBAM O3CI Portal menu (see section “Navigation Map”). On this page, the user can see a set of widgets focusing on the elements requiring some attention. 3.6.3.1"
+  },
+  {
+   "op": "removed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "3.6.3.1",
+   "new": ""
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 16: Add new button Then, the upload attachment capability allows the user to select a file using the dedicated button or drag and drop a file into the delimited upload area. The maximum allowed file size is 20MB.",
+   "new": "Figure 18: Add new button Then, the upload attachment capability allows the user to select a file using the dedicated button or drag and drop a file into the delimited upload area. The maximum allowed file size is 20MB."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 17: Upload attachment area with drag and drop capability Once uploaded, the file information is displayed below the upload area, allowing to delete the file before adding the attachment in the user form. The user can also enter additional document information before inserting it in the form.",
+   "new": "Figure 19: Upload attachment area with drag and drop capability Once uploaded, the file information is displayed below the upload area, allowing to delete the file before adding the attachment in the user form. The user can also enter additional document information before inserting it in the form."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 20: Upload of an attachment The attached documents are displayed in a data table. In editable mode, the user can edit the document information, download the file and remove the document and its associated information. It is also possible to remove all documents by clicking on the “Remove all” button at the top of the table."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 18: Upload of an attachment The attached documents are displayed in a data table. In editable mode, the user can edit the document information, download the file and remove the document and its associated information. It is also possible to remove all documents by clicking on the “Remove all” button at the top of the table.",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 19: Editable view of the attachments In read-only mode, the user can download the attached document, but they have no possibility to update the table. User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 21: Editable view of the attachments In read-only mode, the user can download the attached document, but they have no possibility to update the table."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 20: Received notifications list button in the CBAM OC3I menu",
+   "new": "Figure 22: Received notifications list button in the CBAM OC3I menu"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 21: Received notifications list the CBAM OC3I Portal In particular, the list of received notifications can contain: • •",
+   "new": "Figure 23: Received notifications list the CBAM OC3I Portal In particular, the list of received notifications can contain: • • • • •"
+  },
+  {
+   "op": "removed",
+   "old": "The sender information (type and identifier). In the context of the O3CI Portal it essentially corresponds to the Commission; The reference number provides the reference number of the object (in the context of O3CI, it corresponds to the request ID) related to the notification;",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "• • •",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "The subject of the notification; The business context of the notification, e.g. “Operator’s of 3rd Countries Installations”; The information related to the request notifications: o A boolean indicating whether the notification is a request; o The expiry date for the task to be completed; o An answer status indicating whether the notification has been answered is pending or is obsolete. The reception time of the notification; The status of the notification: o Unread: specifies that the notification has not been read by the user; o Read: specifies that the notification has been read by the user. Note that as soon as the notification is opened, the notification is automatically marked as read. The priority of the notification, in case it has been indicated: “Low”, “Medium” or “High”.",
+   "new": "The sender information (type and identifier). In the context of the O3CI Portal it essentially corresponds to the Commission; The reference number provides the reference number of the object (in the context of O3CI, it corresponds to the request ID) related to the notification; The subject of the notification; The business context of the notification, e.g. “Operator’s of 3rd Countries Installations”; The information related to the request notifications: o A boolean indicating whether the notification is a request; o The expiry date for the task to be completed; o An answer status indicating whether the notification has been answered is pending or is obsolete. The reception time of the notification; The status of the notification: o Unread: specifies that the notification has not been read by the user; o Read: specifies that the notification has been read by the user. Note that as soon as the notification is opened, the notification is automatically marked as read. The priority of the notification, in case it has been indicated: “Low”, “Medium” or “High”."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 22: Columns button and column selection drop-down menu For each displayed notification, the user can click on the related “View received notification” button in the actions column of the table to view all the information of one specific notification.",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 23: View received notification button Notifications can be archived. By clicking on the “Archive” button, the notification will disappear from the received notifications list. If the consult archives toggle is activated, the archived notifications can User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 24: Columns button and column selection drop-down menu For each displayed notification, the user can click on the related “View received notification” button in the actions column of the table to view all the information of one specific notification."
+  },
+  {
+   "op": "changed",
+   "old": "be viewed. Notifications can be unarchived by clicking on the “Unarchive” button, returning to the initial received notifications list.",
+   "new": "Figure 25: View received notification button Notifications can be archived. By clicking on the “Archive” button, the notification will disappear from the received notifications list. If the consult archives toggle is activated, the archived notifications can be viewed. Notifications can be unarchived by clicking on the “Unarchive” button, returning to the initial received notifications list."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 24: Archive and Unarchive buttons",
+   "new": "Figure 26: Archive and Unarchive buttons"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 25: Sent notifications list button in the CBAM OC3I menu",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 27: Sent notifications list button in the CBAM OC3I menu"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 28: Sent notifications list in the CBAM OC3I Portal"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 26: Sent notifications list in the CBAM OC3I Portal",
+   "new": "The sent notification is related to a notification sent to another actor with some submitted information from the commission. In particular, the list of sent notifications contains: • • •"
+  },
+  {
+   "op": "changed",
+   "old": "The sent notification is related to a notification sent to another actor with some submitted information from the commission. In particular, the list of sent notifications contains: • • • • • • •",
+   "new": "The recipient information (type and identifier when applicable): the recipient to which the notification has been sent. In case of a country or the commission, the identifier is not applicable; The reference number corresponds to the reference number of the object (e.g. request ID) related to the sent notification; The subject of the sent notification;"
+  },
+  {
+   "op": "changed",
+   "old": "The recipient information (type and identifier when applicable): the recipient to which the notification has been sent. In case of a country or the commission, the identifier is not applicable; The reference number corresponds to the reference number of the object (e.g. request ID) related to the sent notification; The subject of the sent notification; The business context of the sent notification, e.g. “Operator’s of 3rd Countries Installations”; The sent time: the date and time at which the notification has been sent; The status of the sent notification, indicating if it has been successfully sent; The priority of the sent notification, in case it has been indicated: “Low”, “Medium” or “High”.",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "• • • •"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "The business context of the sent notification, e.g. “Operator’s of 3rd Countries Installations”; The sent time: the date and time at which the notification has been sent; The status of the sent notification, indicating if it has been successfully sent; The priority of the sent notification, in case it has been indicated: “Low”, “Medium” or “High”."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 27: View sent notification button",
+   "new": "Figure 29: View sent notification button"
+  },
+  {
+   "op": "changed",
+   "old": "Sent notifications can be archived. By clicking on the “Archive” button, the notification will disappear from the sent notifications list. If the consult archives toggle is activated, the archived sent notifications can be viewed. Sent notifications can be unarchived by clicking on the “Unarchive” button, returning to the initial sent notifications list. User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Sent notifications can be archived. By clicking on the “Archive” button, the notification will disappear from the sent notifications list. If the consult archives toggle is activated, the archived sent notifications can be viewed. Sent notifications can be unarchived by clicking on the “Unarchive” button, returning to the initial sent notifications list."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 28: Email preferences button in the CBAM O3CI menu On this page, the user can add one or more email preferences. Each preference is defined for a single email address, together with the email language, one or more business contexts, and the indication of whether email alerts for new notifications must be received with that address. To add a new email preference, click on \"Add\".",
+   "new": "Figure 30: Email preferences button in the CBAM O3CI menu"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 29: Add email preference Then, complete the information required, including the business context(s) for which the alerts must be received. Set \"Receive email alerts for new notifications\" as \"Yes\" to activate the functionality and click on \"Ok\". Two additional filters can be set for each address: \"Requests only\", to receive emails only for request notifications, and \"Minimum priority\", to receive emails only for notifications with a priority equal to or higher than the one selected (notifications with no priority are then not sent). For each address, the user must also select the email language.",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "On this page, the user can add one or more email preferences. Each preference is defined for a single email address, together with the email language, one or more business contexts, and the indication of whether email alerts for new notifications must be received with that address. To add a new email preference, click on \"Add\"."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 30: Email preference details page At the bottom of the page, save the new preferences.",
+   "new": "Figure 31: Add email preference Then, complete the information required, including the business context(s) for which the alerts must be received. Set \"Receive email alerts for new notifications\" as \"Yes\" to activate the functionality and click on \"Ok\". Two additional filters can be set for each address: \"Requests only\", to receive emails only for request notifications, and \"Minimum priority\", to receive emails only for notifications with a priority equal to or higher than the one selected (notifications with no priority are then not sent). For each address, the user must also select the email language."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 31: Save email preference Each email address must be verified before any email alert is sent to it. The email registered in UUM&DS is automatically verified. In the email preferences overview, an \"Email verified\" indicator is displayed for each address (a check icon when verified, a cross icon when not). When an address is added or updated, the user can trigger the verification by saving the preference: a dialog informs them that a confirmation link will be sent to the address and that it is valid for 24 hours. The verification email can also be resent at any time using the \"Send verification email\" action. As soon as the email is verified, all new filtered notifications relevant for the selected business context(s) received by the Member State will be notified by email with non-sensitive information. No email notifications are sent to an address that is not verified. When the recipient clicks the verification link in the confirmation email, they are redirected to the \"Email verification\" page, which confirms whether the verification succeeded. If the link is expired or invalid, the message \"The provided link is expired or has been invalidated.\" is displayed. The user must be logged in to open this page.",
+   "new": "Figure 32: Email preference details page At the bottom of the page, save the new preferences."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 32: Send validation email functionality",
+   "new": "Figure 33: Save email preference Each email address must be verified before any email alert is sent to it. The email registered in UUM&DS is automatically verified. In the email preferences overview, an \"Email verified\" indicator is displayed for each address (a check icon when verified, a cross icon when not). When an address is added or updated, the user can trigger the verification by saving the preference: a dialog informs them that a confirmation link will be sent to the address and that it is valid for 24 hours. The verification email can also be resent at any time using the \"Send verification email\" action. As soon as the email is verified, all new filtered notifications relevant for the selected business context(s) received by the Member State will be notified by email with non-sensitive information. No email notifications are sent to an address that is not verified. When the recipient clicks the verification link in the confirmation email, they are redirected to the \"Email verification\" page, which confirms whether the verification succeeded. If the link is expired or invalid, User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "the message \"The provided link is expired or has been invalidated.\" is displayed. The user must be logged in to open this page."
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 34: Send validation email functionality"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 33: Logout button",
+   "new": "Figure 35: Logout button"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "View Operator details Create/ Edit Operator details"
+  },
+  {
+   "op": "removed",
+   "old": "View Operator details Create/ Edit Operator details",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "Emissions Information • • •",
+   "new": "• • Parent Company details • •"
+  },
+  {
+   "op": "changed",
+   "old": "View list of Emission Information Search Emission Information View Emission Information details",
+   "new": "View Parent Company Details Edit Parent Company Details"
+  },
+  {
+   "op": "changed",
+   "old": "Emissions Information • • •",
+   "new": "Information Accessible to the Public • •"
+  },
+  {
+   "op": "changed",
+   "old": "Add Emission Information Edit Emission Information Delete Emission Information",
+   "new": "View data accessible to the public Edit data accessible to the public (toggle button)"
+  },
+  {
+   "op": "changed",
+   "old": "Admin Operator",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "All"
+  },
+  {
+   "op": "removed",
+   "old": "Parent Company details • •",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "All",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "View Parent Company Details Edit Parent Company Details",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Information Accessible to the Public • •",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "All",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "View data accessible to the public Edit data accessible to the public (toggle button)",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "4.1.1 States description The following table shows the list of states that an Operator can obtain through the evaluation cycle along with their respective descriptions. State New",
+   "new": "4.1.1 States description The following table shows the list of states that an Operator can obtain through the evaluation cycle along with their respective descriptions. State New Registration requested Registered Update Requested"
+  },
+  {
+   "op": "changed",
+   "old": "Description Not a CBAM Registered operator. To become a CBAM Registered Operator, the operator must complete and submit a \"Registration Request\" to the Commission via the \"Operator Information\" option.",
+   "new": "Description Not a CBAM Registered operator. To become a CBAM Registered Operator, the operator must complete and submit a \"Registration Request\" to the Commission via the \"Operator Information\" option. Registration request has been successfully submitted and is pending approval by the Commission. The user can view the request under the \"Operator Information\" section. A CBAM Registered Operator can create and send OR edit and send a \"Request for Change\" to update or correct any information related to the operator or the installations. A CBAM Registered Operator. A request for change has been successfully submitted and is pending approval by the Commission. The user can view the request in the \"Operator Information\" section."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Description Registration request has been successfully submitted and is pending Registration requested approval by the Commission. The user can view the request under the \"Operator Information\" section. A CBAM Registered Operator can create and send OR edit and send Registered a \"Request for Change\" to update or correct any information related to the operator or the installations. A CBAM Registered Operator. A request for change has been Update Requested successfully submitted and is pending approval by the Commission. The user can view the request in the \"Operator Information\" section. A CBAM Registered Operator who has submitted a \"Deregistration Request\" that is pending approval by the Commission. Until it is Deregistration requested approved, the user can view the \"Operator Information\" but cannot initiate any new requests for change. A CBAM Registered Operator. The Commission has submitted a request to deregister the operator and has received the details via notification and email. The user must follow the instructions Right to be heard provided in the notification to submit their feedback, allowing the Commission to determine whether the deregistration should be finalised. A CBAM Registered Operator who received a deregistration request Right to be heard provided initiated by the Commission has provided their position within the allocated time (i.e., 30 calendar days). Operator has been Deregistered from CBAM. In case the user needs Deregistered to register again the us",
+   "new": "Description A CBAM Registered Operator who has submitted a \"Deregistration Request\" that is pending approval by the Commission. Until it is Deregistration requested approved, the user can view the \"Operator Information\" but cannot initiate any new requests for change. A CBAM Registered Operator. The Commission has submitted a request to deregister the operator and has received the details via notification and email. The user must follow the instructions Right to be heard provided in the notification to submit their feedback, allowing the Commission to determine whether the deregistration should be finalised. A CBAM Registered Operator who received a deregistration request Right to be heard provided initiated by the Commission has provided their position within the allocated time (i.e., 30 calendar days). Operator has been Deregistered from CBAM. In case the user needs Deregistered to register again the user must submit a registration request from scratch. Table 9: CBAM Operator - List of states"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 34: Operator Transition Diagram The following table shows the initial state and the resulting state of the CBAM Operator, along with the action that triggers the state transition. Initial state",
+   "new": "Figure 36: Operator Transition Diagram The following table shows the initial state and the resulting state of the CBAM Operator, along with the action that triggers the state transition. Initial state"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "New"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Registration requested"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "• •"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Delete Registration request Save Changes in request Rejected by Commission"
+  },
+  {
+   "op": "changed",
+   "old": "Delete Registration request Save Changes in request",
+   "new": "Submit Registration request"
+  },
+  {
+   "op": "changed",
+   "old": "Triggered in Operator Information (see",
+   "new": "•"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Rejected by Commission"
+  },
+  {
+   "op": "removed",
+   "old": "Resulting state New",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Initial state",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Action •",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "Rejected by Commission",
+   "new": "Operator Information (see New Section: 4.3.1, 4.3.2) Operator Information (see Registration Section: 4.3.3, requested 4.3.4) Operator Information (see Section: 4.3.4)"
+  },
+  {
+   "op": "changed",
+   "old": "Section: 4.3.1, 4.3.2)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "•",
+   "new": "New"
+  },
+  {
+   "op": "changed",
+   "old": "Submit Registration request",
+   "new": "Initial state"
+  },
+  {
+   "op": "changed",
+   "old": "Operator Information (see Registration Section: 4.3.3, requested 4.3.4)",
+   "new": "Action"
+  },
+  {
+   "op": "changed",
+   "old": "Registration requested",
+   "new": "Triggered in"
+  },
+  {
+   "op": "changed",
+   "old": "•",
+   "new": "Resulting state"
+  },
+  {
+   "op": "removed",
+   "old": "Rejected by Commission",
+   "new": ""
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Operator Information (see Section: 4.3.5)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Registered"
+  },
+  {
+   "op": "changed",
+   "old": "New",
+   "new": "-"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Registered"
+  },
+  {
+   "op": "removed",
+   "old": "Operator Information (see Section: 4.3.4) Operator Information (see Section: 4.3.5) -",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "New Registered Registered Update requested Registered Deregistration requested Deregistered Right to be heard Registered Deregistered New",
+   "new": "Update requested Registered Deregistration requested Deregistered Right to be heard Registered Deregistered New"
+  },
+  {
+   "op": "changed",
+   "old": "4.2.1 Homepage View – Unregistered User When an unregistered user logs in the CBAM O3CI Portal, the homepage provides limited access and displays informative messages guiding the user through next steps. The layout is divided into nine distinct information boxes:",
+   "new": "4.2.1 Homepage View – Unregistered User When an unregistered user logs in the CBAM O3CI Portal, the homepage provides limited access and displays informative messages guiding the user through next steps. The layout is divided into nine distinct information boxes: 1. Unanswered notifications (see 3.6.3.1 Notifications widgets); 2. Unread notifications (see 3.6.3.1 Notifications widgets); 3. System Messages • Provides guidance on: o Configuring email notification preferences (Account → Email preferences); o How to request CBAM registration (via Operator Information → Registration Request); o Entering parent company information via the Parent Company Details section. 4. Operator Information • Displays read-only data: o Operator Corporate Register Number; o Operator Name; User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "o State (e.g. \"New\"). 5. Parent Company Details • Shows the message: “No data” 6. Operator History • Shows the message: “No data” 7. Information Accessible to Public • Message displayed: “In order to select the information that will be accessible to the public, you need to be a CBAM Registered Operator.” This layout restricts access to critical features and data entry until the operator is officially registered."
+  },
+  {
+   "op": "changed",
+   "old": "1. Unanswered notifications (see 3.6.3.1 Notifications widgets); 2. Unread notifications (see 3.6.3.1 Notifications widgets); 3. System Messages • Provides guidance on: o Configuring email notification preferences (Account → Email preferences); o How to request CBAM registration (via Operator Information → Registration Request); o Entering parent company information via the Parent Company Details section. 4. Operator Information • Displays read-only data: o Operator Corporate Register Number; o Operator Name; o State (e.g. \"New\"). 5. Parent Company Details • Shows the message: “No data” 6. Operator History • Shows the message: “No data” 7. Information Accessible to Public • Message displayed: “In order to select the information that will be accessible to the public, you need to be a CBAM Registered Operator.” 8. Emissions Information • Message displayed: “In order to fill in emission information you need to be a CBAM Registered Operator.” This layout restricts access to critical features and data entry until the operator is officially registered.",
+   "new": "Figure 37: O3CI Home page - New user In addition, the left menu displays the options available to the new user, as shown below."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 35: O3CI Home page - New user In addition, the left menu displays the options available to the new user, as shown below.",
+   "new": "Figure 38: Left side menu options – New user"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 36: Left side menu options – New user",
+   "new": "4.2.2 Homepage View – Registered User Once an operator is approved and registered under CBAM, the homepage layout remains visually consistent but now contains active content, links, and detailed records across all sections: 1. Unanswered notifications (see 3.6.3.1 Notifications widgets); 2. Unread notifications (see 3.6.3.1 Notifications widgets); 3. System Messages; •"
+  },
+  {
+   "op": "removed",
+   "old": "4.2.2 Homepage View – Registered User Once an operator is approved and registered under CBAM, the homepage layout remains visually consistent but now contains active content, links, and detailed records across all sections: User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "1. Unanswered notifications (see 3.6.3.1 Notifications widgets); 2. Unread notifications (see 3.6.3.1 Notifications widgets); 3. System Messages; •",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "o",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Add emissions data through the Emissions Information menu;",
+   "new": ""
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "8. Verification Reports."
+  },
+  {
+   "op": "changed",
+   "old": "8. Emissions Information; •",
+   "new": "Figure 39: O3CI Home Page – Registered user The left side menu is dynamically updated to show the options available to the registered user, as shown below."
+  },
+  {
+   "op": "changed",
+   "old": "•",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Now populated with emissions entries, including: o",
+   "new": "Figure 40: Left side menu options – Registered user"
+  },
+  {
+   "op": "changed",
+   "old": "Emissions Information ID;",
+   "new": "4.3 OPERATOR INFORMATION The “Operator Information” item is accessible to the Operator user role. Using the “Operator Information” functionality an operator can provide details of an installation including the company which belongs to and its location, corresponding contact persons, name economic activity and location of the installation as well as any supporting document information (such as registration certificates of the operator, location documents, maps etc). By clicking on the “Operator Information” item from the left menu, the user can see three separate tabs, i.e., “Operator”, “Installations” and “Supporting documents”. At the top of the “Operator Information” form, next to the page title, the UI elements presented below are provided: 1. State: this field is auto populated and shows the state of the Operator (e.g. “New”, “Registered”, etc), a complete description of the available states is provided in section 4.1 States Information; 2. Type of request: when no request has been initiated the field is not shown, but when a request has been initiated the field is auto populated with the type of request (i.e. “Registration Request” or “Request for Change”); 3. Type of action: the buttons which propose actions are dynamically generated depending on the state and type of request by the user. For more information see also the scenarios of operation, below (see Sections 4.3.1, 4.3.2, 4.3.3, 4.3.4, 4.3.5, 4.3.6, 4.3.7, 4.3.8, 4.3.13, 4.3.14). User Interface Manual - CBAM - Ac"
+  },
+  {
+   "op": "changed",
+   "old": "o",
+   "new": "Figure 41: UI elements located at the top of the Operator Information page When a user has saved a request for change, an information text is displayed with a toggle button on its right, below the aforementioned action buttons. This toggle button allows the user to switch between different sets of information displayed in the “Operator” and “Installations” tab. When the toggle button is disabled: • • • •"
+  },
+  {
+   "op": "removed",
+   "old": "Installation Name.",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Multiple years/entries per installation may appear.",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Figure 37: O3CI Home Page – Registered user The left side menu is dynamically updated to show the options available to the registered user, as shown below.",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Figure 38: Left side menu options – Registered user",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "4.3 OPERATOR INFORMATION The “Operator Information” item is accessible to the Operator user role. Using the “Operator Information” functionality an operator can provide details of an installation including the company which belongs to and its location, corresponding contact persons, name economic activity and location of the installation as well as any supporting document information (such as registration certificates of the operator, location documents, maps etc). By clicking on the “Operator Information” item from the left menu, the user can see three separate tabs, i.e., “Operator”, “Installations” and “Supporting documents”. At the top of the “Operator Information” form, next to the page title, the UI elements presented below are provided: 1. State: this field is auto populated and shows the state of the Operator (e.g. “New”, “Registered”, etc), a complete description of the available states is provided in section 4.1 States Information; 2. Type of request: when no request has been initiated the field is not shown, but when a request has been initiated the field is auto populated with the type of request (i.e. “Registration Request” or “Request for Change”); 3. Type of action: the buttons which propose actions are dynamically generated depending on the state and type of request by the user. For more information see also the scenarios of operation, below (see Sections 4.3.1, 4.3.2, 4.3.3, 4.3.4, 4.3.5, 4.3.6, 4.3.7, 4.3.8, 4.3.13, 4.3.14).",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Figure 39: UI elements located at the top of the Operator Information page When a user has saved a request for change, an information text is displayed with a toggle button on its right, below the aforementioned action buttons. This toggle button allows the user to switch between different sets of information displayed in the “Operator” and “Installations” tab. When the toggle button is disabled: User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "• • • •",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "Figure 40: Toggle button to switch between Request data and Request for change disabled When the toggle button is enabled: • • • •",
+   "new": "Figure 42: Toggle button to switch between Request data and Request for change disabled When the toggle button is enabled: • • • •"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 41: Toggle button to switch between Request data and Request for change enabled In the “Operator” tab the user can enter the operator details, under “Company name of installation” group including “Company Name” details which include “Operator Corporate Register Number” and “Operator name” - both fields are read-only, and their values are obtained from the EU Access. Next, the “Address” group of data includes: the “Country code” (a read only field obtained from EU Access), “Sub-division”, “City”, “Street”, “Street additional line”, “Street number”, “Postcode”, “P.O. Box”. The Operator tab is completed with the details of the contact persons under the “Contact details” group which include the “Name”, “Phone number” and “E-mail”. All text entries in the \"Address,\" and \"Contact details\" groups must be filled using Latin characters only. A clear notification label appears beneath each section header to remind users of this Latin character requirement, as shown below.",
+   "new": "Figure 43: Toggle button to switch between Request data and Request for change enabled In the “Operator” tab the user can enter the operator details, under “Company name of installation” group including “Company Name” details which include “Operator Corporate Register Number” and “Operator name” - both fields are read-only, and their values are obtained from the EU Access."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 42: Notification label User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "For Latin characters, the system accepts: • • • •",
+   "new": "Next, the “Address” group of data includes: the “Country code” (a read only field obtained from EU Access), “Sub-division”, “City”, “Street”, “Street additional line”, “Street number”, “Postcode”, “P.O. Box”. The Operator tab is completed with the details of the contact persons under the “Contact details” group which include the “Name”, “Phone number” and “E-mail”. All text entries in the \"Address,\" and \"Contact details\" groups must be filled using Latin characters only. A clear notification label appears beneath each section header to remind users of this Latin character requirement, as shown below."
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 44: Notification label For Latin characters, the system accepts: • • • •"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 43: Latin character validation error The system validates the contents of the “Phone number” field to ensure that the user has entered a valid information consisting of digits and spaces. Optionally the plus sign (“+”) can be used at the beginning of the field to indicate the use of international dialling code. In case the validation is not successful an error message is displayed.",
+   "new": "Figure 45: Latin character validation error The system validates the contents of the “Phone number” field to ensure that the user has entered a valid information consisting of digits and spaces. Optionally the plus sign (“+”) can be used at the beginning of the field to indicate the use of international dialling code. In case the validation is not successful an error message is displayed."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 44: Phone number validation error The system validates the contents of the “E-mail” field to ensure that the user has entered a valid email address that is • • •",
+   "new": "Figure 46: Phone number validation error The system validates the contents of the “E-mail” field to ensure that the user has entered a valid email address that is • • •"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 45:Email format validation error There can be up to nine (x9) contact persons per operator. Note: When adding the company details, in the case there is no street name or number, and only a P.O. Box is provided, the user will enter \"N/A\" and the P.O. Box in the address fields. For the installation address, the CBAM Regulation mandates a complete address, the same approach as above is applied. If the Country of the operator belongs to CL: “CountryWithoutZip” then Postcode is optional. Otherwise, Postcode is mandatory. When Postcode is mandatory, values are validated according to the postal code formatting rules and regular expressions for each country, as specified by the European Central Bank (see https://www.ecb.europa.eu/stats/money/aggregates/anacredit/shared/pdf/List_postal_code_formatting_ rules_and_regular_expressions.xlsx). This validation applies to both the operator address and User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "installation address zip codes. If a user enters an invalid postcode, an error message is displayed upon form submission, as illustrated below.",
+   "new": "Figure 47:Email format validation error There can be up to nine (x9) contact persons per operator. Note: When adding the company details, in the case there is no street name or number, and only a P.O. Box is provided, the user will enter \"N/A\" and the P.O. Box in the address fields. For the installation address, the CBAM Regulation mandates a complete address, the same approach as above is applied. If the Country of the operator belongs to CL: “CountryWithoutZip” then Postcode is optional. Otherwise, Postcode is mandatory. When Postcode is mandatory, values are validated according to the postal code formatting rules and regular expressions for each country, as specified by the European Central Bank (see https://www.ecb.europa.eu/stats/money/aggregates/anacredit/shared/pdf/List_postal_code_formatting_ rules_and_regular_expressions.xlsx). This validation applies to both the operator address and installation address zip codes. If a user enters an invalid postcode, an error message is displayed upon form submission, as illustrated below."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 46: Postcode validation error",
+   "new": "Figure 48: Postcode validation error"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 47: Operator Tab In the “Installations” tab the user can see the list of installations and enter the details of each installation. The list of installations is displayed in a table like view including the following information: “Installation ID”, “Installation name”, “County of establishment”, “City”, “Postcode”, “Actions”. The O3CI user views the list of Installations and depending on the case (see also scenarios of operation below) the following options are available: • • •",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 49: Operator Tab In the “Installations” tab the user can see the list of installations and enter the details of each installation. The list of installations is displayed in a table like view including the following information: “Installation ID”, “Installation name”, “County of establishment”, “City”, “Postcode”, “Actions”. The O3CI user views the list of Installations and depending on the case (see also scenarios of operation below) the following options are available: • • •"
+  },
+  {
+   "op": "removed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "Figure 48: Installations tab - List of Installations The details of the installation can be added / edited in the next screen (see also sections 4.3.3, 4.3.6 below). “General Info” data group includes the “Installation ID” (a read-only field that is filled by the system), Installation Name and Economic activity (containing one of the values: “Aluminium”, ”Cement”, “Chemicals”, “Electricity”, “Fertilizers”, “Iron & Steel”). “Address” data group includes location information for the installation, namely the “Country of establishment” (a read-only field obtained from EU Access), “Sub-division”, “City”, “Street”, “Street additional line”, “Street number”, “Postcode”, “P.O. Box”, “UNLOCODE”, “Latitude”, “Longitude”. Note: When adding the company details, in the case there is no street name or number, and only a P.O. Box is provided, the user will enter \"N/A\" and the P.O. Box in the address fields. For the installation address, the CBAM Regulation mandates a complete address, the same approach as above is applied. If the Country of establishment belongs to CL: “CountryWithoutZip” then Postcode is optional. Otherwise, Postcode is mandatory. “Authorised Representative” data group includes the “Name”, “Phone number” and “E-mail” of the representative. By clicking the “Add representative” button the user can create a new entry and link it to the current installation. The system permits between zero (x0) and nine (x9) representatives per installation. The system performs validation on t",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 50: Installations tab - List of Installations The details of the installation can be added / edited in the next screen (see also sections 4.3.3, 4.3.6 below). “General Info” data group includes the “Installation ID” (a read-only field that is filled by the system), Installation Name and Economic activity (containing one of the values: “Aluminium”, ”Cement”, “Chemicals”, “Electricity”, “Fertilizers”, “Iron & Steel”). “Address” data group includes location information for the installation, namely the “Country of establishment” (a read-only field obtained from EU Access), “Sub-division”, “City”, “Street”, “Street additional line”, “Street number”, “Postcode”, “P.O. Box”, “UNLOCODE”, “Latitude”, “Longitude”. Note: When adding the company details, in the case there is no street name or number, and only a P.O. Box is provided, the user will enter \"N/A\" and the P.O. Box in the address fields. For the installation address, the CBAM Regulation mandates a complete address, the same approach as above is applied. If the Country of establishment belongs to CL: “CountryWithoutZip” then Postcode is optional. Otherwise, Postcode is mandatory. “Authorised Representative” data group includes the “Name”, “Phone number” and “E-mail” of the representative. By clicking the “Add representative” button the user can create a new entry and link it to the current installation. The system permits between zero (x0) and nine (x9) representatives per installation. The system performs validation on t"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 49: Installations tab - Installation details The user using the “Supporting documents” tab can upload document information for the operator (e.g., registration certificates of the operator, location documents, maps etc). By clicking the “Add documents”, the user can select and upload a file to the system by selecting the option “Upload”. The user then enters a description of the supporting document in the “Description” field. In the “Document type” field they can enter the available types of the document required to be transmitted to the European Commission in order to validate the operator and installation details. Document types can be related to the operator or to the installations. The following type of documents are applicable to operators: • •",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Figure 51: Installations tab - Installation details The user using the “Supporting documents” tab can upload document information for the operator (e.g., registration certificates of the operator, location documents, maps etc). By clicking the “Add documents”, the user can select and upload a file to the system by selecting the option “Upload”. The user then enters a description of the supporting document in the “Description” field. In the “Document type” field they can enter the available types of the document required to be transmitted to the European Commission in order to validate the operator and installation details. Document types can be related to the operator or to the installations. The following type of documents are applicable to operators: • •"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 50: Supporting documents tab Below are the constraints for consideration when adding supporting documents: • • •",
+   "new": "Figure 52: Supporting documents tab Below are the constraints for consideration when adding supporting documents: • • •"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "4.3.1 New user creates and saves information (registration request not yet submitted) 1. User accesses the system for the first time and is redirected to the “Home page”. The available options are “Operator Information” and “Parent Company details” (see Figure 35: O3CI Home page - New user). The user selects the “Operator Information” option; 2. On the top of the “Operator Information” page, the field “State” contains the value “New” and on the right side the option “Start Registration Request” is displayed;",
+   "new": "4.3.1 New user creates and saves information (registration request not yet submitted) 1. User accesses the system for the first time and is redirected to the “Home page”. The available options are “Operator Information” and “Parent Company details” (see Figure 37: O3CI Home page - New user). The user selects the “Operator Information” option; 2. On the top of the “Operator Information” page, the field “State” contains the value “New” and on the right side the option “Start Registration Request” is displayed;"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 51: New user creates registration request – State information 3. The Admin user clicks the button “Start Registration Request” to start entering the operator information. The button “Start Registration Request” is hidden and the following buttons are activated on the top of page: “Close and Resume Later”, “Delete Request”, “Submit Request”;",
+   "new": "Figure 53: New user creates registration request – State information 3. The Admin user clicks the button “Start Registration Request” to start entering the operator information. The button “Start Registration Request” is hidden and the following buttons are activated on the top of page: “Close and Resume Later”, “Delete Request”, “Submit Request”;"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 52: Admin user creates registration request – Available actions",
+   "new": "Figure 54: Admin user creates registration request – Available actions"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 53: Simple user creates registration request – Available actions 4. User enters the details of the company, address, contact details in the “Operator” tab; 5. When user fills in all the mandatory fields in the “Operator” tab, the button “Save & Proceed” at the bottom of the page is activated. The user clicks this button to store the operator information and an informational text is displayed to inform the successfully saving. The user can navigate to the other tabs (“Installations”, “Supporting documents”) and fill the appropriate data;",
+   "new": "Figure 55: Simple user creates registration request – Available actions 4. User enters the details of the company, address, contact details in the “Operator” tab; 5. When user fills in all the mandatory fields in the “Operator” tab, the button “Save & Proceed” at the bottom of the page is activated. The user clicks this button to store the operator information and an informational text is displayed to inform the successfully saving. The user can navigate to the other tabs (“Installations”, “Supporting documents”) and fill the appropriate data;"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 54: New user creates registration request – Operator Tab 6. User clicks the “Close and Resume Later” button to exit the page without submitting the registration request. If there are any unsaved data, the system asks the user for a confirmation to notify that unsaved data will be lost, else no notification is provided;",
+   "new": "Figure 56: New user creates registration request – Operator Tab 6. User clicks the “Close and Resume Later” button to exit the page without submitting the registration request. If there are any unsaved data, the system asks the user for a confirmation to notify that unsaved data will be lost, else no notification is provided;"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 55: New user creates registration request - Close request confirmation",
+   "new": "Figure 57: New user creates registration request - Close request confirmation"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 56: New user creates registration request – Updated Operator tab",
+   "new": "Figure 58: New user creates registration request – Updated Operator tab"
+  },
+  {
+   "op": "changed",
+   "old": "4.3.2 New Admin user deletes the registration (registration request not yet submitted) As stated above, only the Admin user is able to delete the registration. Therefore, the following steps apply only for the Admin user. 1. The Admin user accesses the system and is redirected to the “Home page” (see Figure 35: O3CI Home page - New user). The user selects the “Operator Information” option; 2. The Admin user selects the “Operator Information” option from the menu. The field “State” on the top of the “Operator Information” page contains the value “New”, i.e., some data has been entered in the system but no registration request has been submitted to the Commission (via COM portal). The available action is “Continue Registration Request”;",
+   "new": "4.3.2 New Admin user deletes the registration (registration request not yet submitted) As stated above, only the Admin user is able to delete the registration. Therefore, the following steps apply only for the Admin user. 1. The Admin user accesses the system and is redirected to the “Home page” (see Figure 37: O3CI Home page - New user). The user selects the “Operator Information” option; 2. The Admin user selects the “Operator Information” option from the menu. The field “State” on the top of the “Operator Information” page contains the value “New”, i.e., some data has been entered in the system but no registration request has been submitted to the Commission (via COM portal). The available action is “Continue Registration Request”;"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 57: New user deletes registration request – State information User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 59: New user deletes registration request – State information 3. Admin user clicks the button “Continue Registration Request” to continue entering the operator’s values. The “Continue Registration Request” button is hidden and the following User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "3. Admin user clicks the button “Continue Registration Request” to continue entering the operator’s values. The “Continue Registration Request” button is hidden and the following buttons are activated at the top of page: “Close and Resume Later”, “Delete Request”, “Submit Request”. The field “Type of request” now contains the value “Registration Request”;",
+   "new": "buttons are activated at the top of page: “Close and Resume Later”, “Delete Request”, “Submit Request”. The field “Type of request” now contains the value “Registration Request”;"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 58: New user deletes registration request – Available actions 4. Admin user clicks the “Delete Request” button at the top of the page. The system displays a confirmation dialog asking the user to confirm. Upon the confirmation from the user all request data are deleted and the next time the user starts filling the request again all fields will be empty except those whose values are copied from EU Access (Operator Corporate Register Number, Operator Name, Country code). The operator state remains: “New”.",
+   "new": "Figure 60: New user deletes registration request – Available actions 4. Admin user clicks the “Delete Request” button at the top of the page. The system displays a confirmation dialog asking the user to confirm. Upon the confirmation from the user all request data are deleted and the next time the user starts filling the request again all fields will be empty except those whose values are copied from EU Access (Operator Corporate Register Number, Operator Name, Country code). The operator state remains: “New”."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 59: New user deletes registration request – Delete request confirmation",
+   "new": "Figure 61: New user deletes registration request – Delete request confirmation"
+  },
+  {
+   "op": "changed",
+   "old": "4.3.3 New user updates and submits a registration request 1. New user accesses the system, is redirected to the “Home page’ (see Figure 35: O3CI Home page - New user) and select the “Operator Information” option; 2. The field “State” on the top of the page contains the value “New”, some data has been entered in the system (see previous paragraph) but no registration request has been submitted to the Commission (via COM portal);",
+   "new": "4.3.3 New user updates and submits a registration request 1. New user accesses the system, is redirected to the “Home page’ (see Figure 37: O3CI Home page - New user) and select the “Operator Information” option; 2. The field “State” on the top of the page contains the value “New”, some data has been entered in the system (see previous paragraph) but no registration request has been submitted to the Commission (via COM portal);"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 60: New user updates and submits registration request – State information 3. The Admin user clicks the button “Continue Registration Request” to continue filling the operator’s information. The field “Type of request” contains now the value “Registration Request”. The “Continue Registration Request” button is hidden and the following buttons are activated at the top of page: “Close and Resume Later”, “Delete Request”, “Submit Request”.",
+   "new": "Figure 62: New user updates and submits registration request – State information 3. The Admin user clicks the button “Continue Registration Request” to continue filling the operator’s information. The field “Type of request” contains now the value “Registration Request”. The “Continue Registration Request” button is hidden and the following buttons are activated at the top of page: “Close and Resume Later”, “Delete Request”, “Submit Request”."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Accredited Verifiers and Operators of 3rd Country Installations Portal Document version 3.10 EN dated 26/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM - Accredited Entities and Operators of 3rd Country Installations Portal Document version 5.00 EN dated 16/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 61: New Admin user updates and submits registration request – Available actions The Simple user clicks the button “Continue Registration Request” to continue filling the operator’s information. The field “Type of request” contains now the value “Registration Request”. The “Continue Registration Request” button is hidden and the “Close and Resume Later” button is activated at the top of page;",
+   "new": "Figure 63: New Admin user updates and submits registration request – Available actions The Simple user clicks the button “Continue Registration Request” to continue filling the operator’s information. The field “Type of request” contains now the value “Registration Request”. The “Continue Registration Request” button is hidden and the “Close and Resume Later” button is activated at the top of page;"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 62: New Simple user updates and submits registration request – Available actions 4. User clicks on the “Installations” tab and fills the appropriate information. The system displays the contents of the “Installations” tab. If there are no added installations in the Registration request, the available action is: “Add installation”. If there are already added Installations in the List of Installations, the available actions are: “Add Installation”; “View Installation”; “Edit Installation” and “Delete Installation”. In this case there are no installations added;",
+   "new": "Figure 64: New Simple user updates and submits registration request – Available actions"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 63: New user updates and submits registration request – List of installations 5. User clicks on the “Add Installation” button to enter the details of an installation. When all the mandatory fields are completed then the button “Add installation” is activated at the bottom of the page and a confirmation message is displayed to the user;",
+   "new": "4. User clicks on the “Installations” tab and fills the appropriate information. The system displays the contents of the “Installations” tab. If there are no added installations in the Registration request, the available action is: “Add installation”. If there are already added Installations in the List of Installations, the available actions are: “Add Installation”; “View Installation”; “Edit Installation” and “Delete Installation”. In this case there are no installations added;"
+  }
+ ],
+ "truncated": true,
+ "doc": "fdefe841-6058-47fe-962b-0e6e8d904f69",
+ "from": "ffb786fe3be7",
+ "to": "aab9ab75b168",
+ "fromDate": "2026-11-10",
+ "toDate": "2026-12-07"
+}

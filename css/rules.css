@@ -1,0 +1,118 @@
+/* 규제 화면: 여러 자리가 함께 쓰는 조각(단계의 표시, 다음 단계, 단계 표시줄), 한 규제의 자세한 화면, 연혁. 전체 화면의 칸은 rule-overview.css, 한눈에 보기는 rule-glance.css, 분석 글은 rule-analysis.css에 있다. */
+.rule-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rule-kind { font-size: 0.8rem; color: var(--ink-3); }
+.rule-status { color: var(--ink-2); max-width: 70ch; }
+.rule-next { display: grid; gap: 2px; padding: 10px 14px; border-radius: var(--radius); background: var(--surface-2); font-size: var(--fs-s); color: var(--ink-2); }
+.rule-next strong { color: var(--ink-2); font-size: 0.8rem; }
+.rule-next time { color: var(--brand); font-weight: 700; font-variant-numeric: tabular-nums; }
+/* 다음 단계의 날짜를 알려 준 출처(언론 보도로만 아는 날짜처럼, 규제의 첫 링크에 그 날짜가 없을 때 적는다) */
+.rule-next-from { display: block; font-size: 0.8rem; color: var(--ink-3); }
+.rule-note { font-size: var(--fs-s); color: var(--ink-3); max-width: 76ch; }
+
+[data-tone="live"] { --rule-tone: var(--ok); }
+[data-tone="progress"] { --rule-tone: var(--brand-bright); }
+[data-tone="planned"] { --rule-tone: var(--t-price); }
+[data-tone="adopted"] { --rule-tone: var(--t-legis); }
+[data-tone="dispute"] { --rule-tone: var(--t-korea); }
+[data-tone="ended"] { --rule-tone: var(--ink-3); }
+
+/* 현재 단계의 표시: 점과 글(js/views/rules/parts.js) */
+.stage-mark { display: inline-flex; align-items: baseline; gap: 7px; font-size: 0.84rem; font-weight: 700; line-height: 1.5; color: color-mix(in srgb, var(--rule-tone, var(--brand)) 80%, var(--ink)); }
+.stage-mark::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--rule-tone, var(--brand)); transform: translateY(-1px); }
+/* 짧은 정보를 가는 세로선으로 나누어 한 줄에 적는다(법령의 종류, 최근 변경). 줄이 바뀌면 줄 앞에 남는 선은 왼쪽 바깥으로 내어 잘라 낸다 */
+.meta-line { display: flex; flex-wrap: wrap; margin-left: -9px; clip-path: inset(0 0 0 9px); font-size: 0.8rem; font-weight: 400; line-height: 1.6; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.meta-line > * { position: relative; padding: 0 8px 0 9px; }
+.meta-line > *::before { content: ""; position: absolute; left: 0; top: 0.4em; width: 1px; height: 0.85em; background: var(--line); }
+
+/* 단계 표시 */
+.stepper { display: flex; align-items: flex-start; gap: 0; margin: 4px 0; padding: 0; list-style: none; }
+.stepper li { position: relative; flex: 1 1 0; display: grid; justify-items: center; gap: 6px; min-width: 0; text-align: center; font-size: 0.8rem; color: var(--ink-3); }
+/* 단계 사이의 선은 두 겹이다: 바탕의 옅은 선(::before)과, 지나온 단계까지 칠한 선(::after). 칠한 선은 화면에 들어올 때 왼쪽에서 차오른다(motion.css). */
+.stepper li::before, .stepper li::after { content: ""; position: absolute; top: 6px; left: -50%; width: 100%; height: 2px; }
+.stepper li::before { background: var(--line); }
+.stepper li::after { background: var(--rule-tone, var(--brand-bright)); transform-origin: left center; }
+.stepper li:first-child::before, .stepper li:first-child::after, .stepper li[data-state="todo"]::after { display: none; }
+.stepper .dot { position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); }
+.stepper li[data-state="done"] .dot { border-color: var(--rule-tone, var(--brand-bright)); background: var(--rule-tone, var(--brand-bright)); }
+.stepper li[data-state="now"] .dot { border-color: var(--rule-tone, var(--brand-bright)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--rule-tone, var(--brand-bright)) 22%, transparent); }
+.stepper li[data-state="now"] { color: var(--ink); font-weight: 700; }
+.stepper .name { padding: 0 2px; overflow-wrap: anywhere; }
+.stepper.compact { margin: 5px 0 0; }
+.stepper.compact li { grid-template-columns: 100%; justify-items: end; gap: 5px; }
+.stepper.compact li:first-child { flex: 0 0 12px; justify-items: start; }
+.stepper.compact li::before, .stepper.compact li::after { top: 5px; left: 0; }
+.stepper.compact .dot { width: 12px; height: 12px; }
+.stepper.compact li[data-state="now"] .dot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--rule-tone, var(--brand-bright)) 22%, transparent); }
+.stepper.compact .name { padding: 0; white-space: nowrap; }
+.stepper.compact li:not(:first-child, :last-child) .name { transform: translateX(calc(50% - 6px)); }
+.stepper.compact li:not([data-state="now"]) .name { display: none; }
+@media (max-width: 520px) { .stepper:not(.compact) li[data-state="done"] .name, .stepper:not(.compact) li[data-state="todo"] .name { font-size: 0.72rem; } }
+
+/* 한 규제의 자세한 화면 */
+/* 글 폭은 860px로 묶는다. 칸의 폭을 minmax(0, 1fr)로 적어 두어야, 본문 폭을 다 쓰는 비교표(.pos-wide)가 있어도 다른 절들이 따라 넓어지지 않는다. */
+.rule-detail { max-width: 860px; grid-template-columns: minmax(0, 1fr); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--fs-s); color: var(--ink-3); }
+.rule-summary { max-width: 72ch; font-size: 1.06rem; color: var(--ink); }
+.rule-links { display: grid; gap: 8px; padding: 0; list-style: none; }
+.rule-links a { font-weight: 600; }
+
+/* 연혁과 최근 변경 사항: 한 판에 가는 선으로 나누고, 날짜는 왼쪽의 정해진 자리에 놓는다 */
+.tl { display: grid; margin: 0; padding: 4px 24px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); list-style: none; }
+.tl > li { display: grid; grid-template-columns: 138px minmax(0, 1fr); column-gap: 20px; align-content: start; padding: 15px 0 16px; }
+.tl > li + li { border-top: 1px solid var(--line-2); }
+.tl > li > * { grid-column: 2; }
+.tl > li > time { grid-column: 1; grid-row: 1 / span 3; padding-top: 1px; font-size: var(--fs-s); font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tl p { max-width: 72ch; }
+.tl > li > p { color: var(--ink-2); }
+.tl-rule { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 14px; margin-bottom: 3px; }
+.tl-rule a { font-weight: 700; color: var(--ink); text-decoration: none; }
+.tl-rule a:hover { color: var(--link); text-decoration: underline; }
+/* 최근 변경 사항의 머리: 왼쪽에 기간, 오른쪽에 건수 */
+.tl-pick { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: calc(14px - var(--gap-6)); }
+@media (max-width: 640px) {
+  .tl { padding: 2px 18px; }
+  .tl > li { grid-template-columns: minmax(0, 1fr); padding: 13px 0 14px; }
+  .tl > li > *, .tl > li > time { grid-column: 1; grid-row: auto; }
+}
+.tl-src { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: var(--fs-s); }
+.tl-press { padding: 0 8px; border: 1px solid currentColor; border-radius: var(--radius-pill); color: var(--warn); font-size: 0.76rem; font-weight: 700; line-height: 1.6; }
+
+/* 기관별 입장 비교표. 칸이 넷이라 글 폭(860px)에 가두지 않고 본문 폭을 다 쓴다.
+   표가 오른쪽 칸(규정에서 찾기)의 자리까지 넓어지므로, 이 표가 있는 화면에서는 오른쪽 칸이 따라 내려오지 않게 한다(laws.css의 .rule-page:has(.pos-wide)). */
+.pos-wide { width: calc(min(var(--maxw), 100vw) - 40px); }
+.pos-past { max-width: 86ch; color: var(--ink-2); }
+.pos-table table { table-layout: fixed; }
+.pos-table th[scope="col"]:first-child { width: 21%; }
+.pos-table td, .pos-table th { vertical-align: top; }
+.pos-table tbody th { font-size: 0.92rem; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; white-space: normal; text-transform: none; color: var(--ink); text-align: left; }
+.pos-table td { color: var(--ink-2); line-height: 1.6; }
+.pos-table td.agreed { background: var(--surface-2); color: var(--ink); font-weight: 500; }  /* 합의 문안의 칸 */
+.pos-table td.blank { color: var(--ink-3); font-size: var(--fs-s); }
+.pos-sources { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-s); color: var(--ink-3); }
+.pos-sources li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.pos-sources strong { color: var(--ink-2); }
+.pos-sources a { font-weight: 600; }
+.pos-note { max-width: 86ch; font-size: var(--fs-s); color: var(--ink-3); }
+@media (max-width: 640px) {
+  /* 좁은 화면: 쟁점을 카드의 제목으로 두고 기관의 칸을 아래로 쌓는다 */
+  .pos-table.table-stack tr { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pos-table.table-stack tbody th { display: block; padding: 0 0 2px; border: 0; background: none; font-size: 1.04rem; }
+  .pos-table.table-stack td.agreed { margin-inline: -10px; padding: 8px 10px; border-radius: var(--radius); }
+}
+
+/* 규제에 이어 주는 도구(인증서 비용 추정). 한 줄짜리 링크 칸이다. */
+.rule-tool { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; padding: 16px 20px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); color: var(--ink); text-decoration: none; }
+.rule-tool:hover { border-color: var(--brand-bright); }
+.rule-tool-body { display: grid; gap: 1px; min-width: 0; }
+.rule-tool-body strong { font-size: var(--fs-l); }
+.rule-tool-body span { font-size: var(--fs-s); color: var(--ink-2); }
+.rule-tool > .icon:last-child { color: var(--ink-3); }
+
+/* 긴 목록의 뒤쪽을 접어 두는 줄(연혁, 관련 소식) */
+.more-fold > summary { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--pane); color: var(--link); font-size: var(--fs-s); font-weight: 700; cursor: pointer; list-style: none; }
+.more-fold > summary::-webkit-details-marker { display: none; }
+.more-fold > summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.2s; }
+.more-fold[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.more-fold > summary:hover { border-color: var(--brand-bright); }
+.more-fold[open] > summary { margin-bottom: var(--gap-3, 12px); }
+@media print { .more-fold::details-content { content-visibility: visible; } }
