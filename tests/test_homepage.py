@@ -66,6 +66,20 @@ class NewsTest(unittest.TestCase):
         told = rows.news([item(3)], NEWS, self.TIERS, merged)["withdrawn"]
         self.assertEqual(told, [{"id": "n2", "at": "2026-12-22", "into": "n3"}, {"id": "n1", "at": "2026-12-21", "into": "n3"}, {"id": "n8", "at": "2026-12-20"}])  # 여러 번 묶인 것은 끝까지 따라가고, 남은 소식이 없으면 into가 없다
 
+    def test_an_item_brought_back_after_being_joined_is_not_told_as_gone(self):
+        merged = [{"id": "n1", "into": "n2", "at": "2026-12-21T09:00:00+09:00"}]
+        self.assertEqual(rows.news([item(1), item(2)], NEWS, self.TIERS, merged)["withdrawn"], [])
+        merged += [{"id": "n2", "into": "n1", "at": "2026-12-22T09:00:00+09:00"}, {"id": "n8", "into": "n9", "at": "2026-12-20T09:00:00+09:00"}]    # 되살린 뒤에 거꾸로 묶음
+        self.assertEqual(rows.news([item(1)], NEWS, self.TIERS, merged)["withdrawn"], [{"id": "n2", "at": "2026-12-22", "into": "n1"}, {"id": "n8", "at": "2026-12-20"}])
+
+    def test_a_change_shows_in_the_prints_even_when_the_item_is_not_listed_and_has_no_revised_day(self):
+        before = [item(1), item(2), item(3), item(4, sourceName="예전 이름")]
+        after = [item(1, summary="고친 요약"), item(2, importance="낮음"), item(3, withdrawn={"at": "2026-12-23T09:00:00+09:00"}), item(4, sourceName="새 이름")]
+        old, new = (rows.news(items, NEWS, self.TIERS) for items in (before, after))
+        self.assertNotIn("n1", [row["id"] for row in old["items"]])     # 목록의 끝(limit)에서 밀려난 소식
+        self.assertEqual({key for key in old["prints"] if old["prints"][key] != new["prints"].get(key)}, {"n1", "n2", "n3"})
+        self.assertEqual((set(old["prints"]), set(new["prints"])), ({"n1", "n2", "n3", "n4"}, {"n1", "n2", "n4"}))
+
     def test_a_source_missing_from_the_registry_takes_the_tier_in_the_settings_or_is_reported(self):
         registry = {"sources": [{"code": "eu", "tier": "A"}]}
         tiers = rows.tiers(registry, NEWS)

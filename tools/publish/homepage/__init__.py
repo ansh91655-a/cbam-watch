@@ -7,7 +7,8 @@
 - prices.json, uk.json: 정해진 때마다 공표되는 수치. 홈페이지는 검사를 통과하면 바로 바꾼다.
   적용 기간을 추정한 가격(assumed)과 공표된 뒤 고쳐진 값(revisions)은 담당자가 확인한 뒤에 바꾸고, 읽지 못한 행(unparsed)이 있으면 담당자에게 알린다
 - goods.json, calc.json, duties.json: 법령에서 나온 품목, 기본값, 의무 일정. 홈페이지는 담당자가 원문과 대조한 뒤에 바꾼다
-- rules.json, news.json, checklist.json, precursors.json: 글. 홈페이지는 담당자가 고른 것만 옮긴다
+- rules.json, news.json, checklist.json, precursors.json: 글. 홈페이지는 담당자가 고른 것만 옮긴다.
+  옮긴 소식이 그 뒤에 고쳐졌는지는 news.json의 prints(소식마다의 지문)로 안다. 고친 날을 적지 않고 고치면 기준일(asOf)은 그대로일 수 있다
 
 무엇을 실을지는 sources/homepage.json에서 정하고, 그 파일의 on이 true일 때만 만든다. 유료 매체와 민간 기사는 넣지 않는다(출처의 등급 A와 B만).
 묶음에 문제가 있으면 묶음만 빼고 알린다. 사이트의 배포는 멈추지 않는다(홈페이지는 앞서 받아 둔 사본을 계속 보여 준다).
@@ -24,6 +25,7 @@ from tools.publish import calc, merge, shelf, ukcalc
 from tools.publish.homepage import check, days, pack, rows
 
 SOURCE = "sources/homepage.json"
+BROKEN = (KeyError, TypeError, IndexError, AttributeError, StopIteration, ValueError)  # 자료의 꼴이 다를 때 나는 오류
 
 
 def settings(path=None):
@@ -75,7 +77,7 @@ def write(data_out, items, config):
     try:
         bodies = collect(data_out, items, choice)
         stops, told = check.stops(bodies), notes(choice, items)
-    except (KeyError, TypeError, IndexError, AttributeError, StopIteration, ValueError) as error:
+    except BROKEN as error:
         return 0, [("묶음을 뺌", f"자료의 꼴이 달라 만들지 못함: {type(error).__name__} {error}")]
     if stops:
         return 0, [("묶음을 뺌", f"{where}: {what}") for where, what in stops] + told
