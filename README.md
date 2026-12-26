@@ -30,6 +30,7 @@ EU 탄소국경조정제도(CBAM)의 규제 동향을 원문과 함께 정리해
 | `sources/countries.json` | 기본값의 표에 나오는 121개 국가와 지역의 국문 이름과 두 글자 부호, 국가별 기본값 비교의 처음 화면에 놓는 국가(`compare`) |
 | `sources/labels.json` | 화면에 적는 출처의 국문 이름(대장의 이름은 운영에 쓰는 이름이다) |
 | `sources/share.json` | 링크를 보낼 때 뜨는 미리보기의 글과 그림의 목록(아래 '링크 공유와 미리보기') |
+| `sources/homepage.json` | 새 홈페이지가 받아 쓰는 자료 묶음(`data/homepage/v1/`)에 실을 것. `on`이 `false`인 동안에는 만들지 않는다. 묶음의 꼴과 만드는 법은 `tools/publish/homepage/`에 있다. 묶음에 문제가 있으면 묶음만 빼고 배포 기록에 '알림: 홈페이지 자료 묶음'으로 남기며, 매일 하는 상태 점검(`tools/run/homepage_health.py`)도 묶음이 빠졌다고 알린다 |
 | `collected/` | 수집 결과. `feed/`(그날 새로 보인 것), `state/`(이미 본 것의 열쇠), `pages/`(EU 공식 화면의 글), `status.json`(출처별 확인 결과), `archive/`(지난 소식을 한꺼번에 모은 것. 아래 '지난 소식 채우기' 참조. `archive/pdfs/`에는 법령의 관보 PDF를 둔다) |
 | `originals/` | EU 집행위원회 문서의 사본(`files/<문서 id>/<해시>/<원래 파일 이름>`), 뽑아 낸 본문(`text/`), 판 사이의 비교 결과(`diffs/`), 대장(`state.json`) `units/`에는 PDF에 적힌 짜임에서 읽은 뜻 단위(제목, 문단, 목록 항목, 표의 칸, 각주)를 둔다(`tools/pdfko/units.py`). |
 | `assets/fonts/` | 국문 PDF에 번역을 찍는 글꼴(Pretendard. OFL 1.1이고 허락글이 함께 있다) |

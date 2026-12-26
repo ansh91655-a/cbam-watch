@@ -1,0 +1,13 @@
+{
+ "note": "회사 홈페이지가 받아 쓰는 자료 묶음(data/homepage/v1/)에 무엇을 실을지 정한다. on을 true로 바꾸면 만든다. 묶음의 꼴은 tools/publish/homepage/에 적혀 있다. news.moreTiers에는 출처 대장(registry.json)에 없는 출처의 등급을 적는다.",
+ "on": false,
+ "sectors": ["steel", "aluminium", "cement", "fertilisers", "hydrogen"],
+ "rules": ["cbam-regulation", "cbam-simplification", "ir-methodology", "ir-verification", "dr-accreditation", "ir-default-values", "ir-free-allocation", "ir-price", "ir-carbon-price", "ir-registry", "cbam-downstream", "dr-sale-repurchase", "uk-cbam"],
+ "news": {
+  "limit": 30,
+  "tiers": ["A", "B"],
+  "moreTiers": {"ec-documents": "A", "eur-lex-docs": "A", "ep-oeil-2025-0039": "A", "mofcom": "B"},
+  "importance": ["높음", "보통"],
+  "topics": ["law", "legis", "declare", "emissions", "verify", "price", "abroad"]
+ }
+}
