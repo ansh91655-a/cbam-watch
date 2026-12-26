@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-23T01:39:00+09:00",
- "total": 546,
- "open": 271,
+ "checkedAt": "2026-12-27T07:26:25+09:00",
+ "total": 562,
+ "open": 301,
  "left": 0,
  "unsure": {
   "customs-taxation.learning.europa.eu": {
@@ -9,7 +9,7 @@
    "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
   },
   "data.europa.eu": {
-   "count": 70,
+   "count": 67,
    "why": "202"
   },
   "energy.ec.europa.eu": {
@@ -17,7 +17,7 @@
    "why": "403"
   },
   "eur-lex.europa.eu": {
-   "count": 105,
+   "count": 110,
    "why": "202"
   },
   "intragate.ec.europa.eu": {
@@ -28,17 +28,9 @@
    "count": 1,
    "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
   },
-  "openknowledge.kotra.or.kr": {
-   "count": 1,
-   "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
-  },
   "taxation-customs.ec.europa.eu": {
    "count": 11,
    "why": "403"
-  },
-  "world.moleg.go.kr": {
-   "count": 1,
-   "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
   },
   "www.business-standard.com": {
    "count": 1,
@@ -49,7 +41,7 @@
    "why": "robots.txt가 자동 읽기를 막음"
   },
   "www.consilium.europa.eu": {
-   "count": 3,
+   "count": 4,
    "why": "403"
   },
   "www.dehst.de": {
@@ -68,17 +60,13 @@
    "count": 1,
    "why": "robots.txt가 자동 읽기를 막음"
   },
-  "www.mcee.go.kr": {
-   "count": 2,
-   "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
-  },
-  "www.mofa.go.kr": {
-   "count": 2,
-   "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+  "www.mofcom.gov.cn": {
+   "count": 1,
+   "why": "robots.txt가 자동 읽기를 막음"
   },
   "www.motir.go.kr": {
-   "count": 16,
-   "why": "robots.txt를 읽지 못해 받지 않음(응답 0)"
+   "count": 3,
+   "why": "접속 실패(RemoteDisconnected)"
   },
   "www.regjeringen.no": {
    "count": 1,
@@ -89,7 +77,7 @@
    "why": "403"
   },
   "www.spglobal.com": {
-   "count": 1,
+   "count": 2,
    "why": "403"
   }
  },
@@ -102,7 +90,7 @@
    ],
    "written": false,
    "since": "2026-12-23",
-   "times": 1
+   "times": 2
   },
   {
    "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustmentmechanism/cbam-registry-and-reporting_en",
@@ -112,7 +100,7 @@
    ],
    "written": false,
    "since": "2026-12-23",
-   "times": 1
+   "times": 2
   },
   {
    "url": "https://taxation-customs.ec.europa.eu/customs-4/customs-procedures-import-and-export-0/what-importation/inward-processing_en",
@@ -123,7 +111,7 @@
    ],
    "written": false,
    "since": "2026-12-23",
-   "times": 1
+   "times": 2
   },
   {
    "url": "https://www.ecb.europa.eu/stats/money/aggregates/anacredit/shared/pdf/List_of_national_iden",
@@ -133,7 +121,7 @@
    ],
    "written": false,
    "since": "2026-12-23",
-   "times": 1
+   "times": 2
   },
   {
    "url": "https://www.ecb.europa.eu/stats/money/aggregates/anacredit/shared/pdf/List_postal_code_formatting_",
@@ -143,7 +131,7 @@
    ],
    "written": false,
    "since": "2026-12-23",
-   "times": 1
+   "times": 2
   }
  ]
 }
