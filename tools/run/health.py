@@ -12,7 +12,7 @@ import urllib.parse
 from tools.common import robots
 from tools.common.jsonio import KST, now_kst, read_json, today
 from tools.common.siteinfo import deploy_remote
-from tools.run import articles_health, cn_health, laws_health, links_health, reference_health, rules_health
+from tools.run import articles_health, cn_health, homepage_health, laws_health, links_health, reference_health, rules_health
 
 FAIL_LIMIT = 3  # 출처를 이만큼 이어서 읽지 못하면 문제로 본다
 STALE_LIMIT = 10  # 이만큼 이어지면 날마다 알리지 않고 월요일에 한 줄로 묶어 알린다(같은 줄이 날마다 되풀이되면 새 문제가 묻힌다). 수집은 계속 시도한다
@@ -169,7 +169,7 @@ def report():
     if not reached:
         problems.append("배포 가지를 읽지 못해 사이트가 제대로 실렸는지 확인하지 못함(잠시 뒤 다시 확인해야 함)")
     else:
-        problems += _pdf_problems(pdf_listing) + _lag_problem(deployed)
+        problems += _pdf_problems(pdf_listing) + _lag_problem(deployed) + homepage_health.problems(_git("show", f"FETCH_HEAD:{homepage_health.LISTED}"))
     if workday:
         problems += _originals_problems(originals, day)
         if reached and not deployed_today:

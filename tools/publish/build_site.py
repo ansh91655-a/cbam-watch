@@ -13,7 +13,7 @@ from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
 from tools.cn import korean
 from tools.publish.figures import shelf as figure_shelf
-from tools.publish import bundle, calc, countries, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, item_sheet, merge, preload, prepare, procedures, qa, quotes, regulations, report, roadmap, routes, rule_steps, sectors, share, shelf, source_names, spread, thumbs, toolkit, ukcalc
+from tools.publish import bundle, calc, countries, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, homepage, item_sheet, merge, preload, prepare, procedures, qa, quotes, regulations, report, roadmap, routes, rule_steps, sectors, share, shelf, source_names, spread, thumbs, toolkit, ukcalc
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
 LIST_KEY = {"items": "items", "events": "events", "digests": "digests", "terms": "terms", "topics": "topics", "prices": "prices"}
@@ -256,6 +256,10 @@ def main(argv):
     config = derive.site(counts, rules, bodies["events"]["events"], bodies["items"]["items"], bodies["topics"].get("topics", []),
                          guide if counts.get("handbook") else None, kit.get("uses"))
     write_json(data_out / "site.json", config)
+    # 회사 홈페이지가 받아 쓰는 자료 묶음(sources/homepage.json에서 켠 동안에만 만든다). 문제가 있으면 묶음만 빼고 알린다. 사이트는 그대로 싣는다
+    counts["homepage"], homepage_told = homepage.write(data_out, bodies["items"]["items"], config)
+    for where, what in homepage_told:
+        print(f"알림: 홈페이지 자료 묶음: {where}: {what}")
     if feed.wanted(config):  # 구독 피드(새 소식 받아 보기를 열어 둔 동안에만 만든다)
         (out / "feed.xml").write_text(feed.news(bodies["items"]["items"], bodies["topics"].get("topics", []), config["url"], config["builtAt"]), encoding="utf-8")
         (out / "rules.xml").write_text(feed.rules(rules, config["url"], config["builtAt"]), encoding="utf-8")

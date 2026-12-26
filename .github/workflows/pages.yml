@@ -19,6 +19,7 @@ on:
       - "language/glossary.json"
       - "sources/guides.json"
       - "sources/share.json"
+      - "sources/homepage.json"
       - "deploy.json"
       - ".github/workflows/pages.yml"
   workflow_run:
