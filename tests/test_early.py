@@ -70,12 +70,17 @@ class EarlyTest(unittest.TestCase):
             with self.subTest(view):
                 self.assertIn(f'"{view}"', views)
                 self.assertEqual([name for name in f"{names} {plain}".split() if name not in reads], [])
-                for shape in ("hero", "tall") if view == "home" else ("band", "narrow"):
+                for shape in ("hero", "herobig", "tall") if view == "home" else ("band", "bandbig", "narrow"):
                     self.assertTrue(not photo or (SITE / f"assets/photos/{photo}-{shape}.webp").is_file(), f"{photo}-{shape}")
 
     def test_the_screens_split_photos_at_the_same_width(self):
-        width = re.search(r'const PHONE = "(.*?)"', (SITE / "js/ui/photo.js").read_text(encoding="utf-8")).group(1)
-        self.assertIn(f'matchMedia("{width}")', (SITE / "js/early.js").read_text(encoding="utf-8"))
+        """조건이 화면이 사진을 고르는 조건(photo/size.js)과 다르면, 쓰지 않을 사진을 받고 쓸 사진을 다시 받는다."""
+        sizes = (SITE / "js/photo/size.js").read_text(encoding="utf-8")
+        early = (SITE / "js/early.js").read_text(encoding="utf-8")
+        phone = re.search(r'const PHONE = "(.*?)"', sizes).group(1)
+        hero, band = re.search(r'const BIG = \{ hero: "(.*?)", band: "(.*?)" \}', sizes).groups()
+        self.assertIn(f'matchMedia("{phone}")', early)
+        self.assertIn(f'matchMedia(home ? "{hero}" : "{band}")', early)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@
 // 글꼴이 오기 전후로 글줄이 달라지는 만큼은 어디서나 조금 밀리므로 그보다 큰 것만 잡는다.
 // 화면마다 새 탭으로 연다(이미 열린 탭에서 주소만 바꾸면 먼저 받기가 돌지 않는다).
 const SETTLE_MS = 700;
+const LARGE_VIEWS = 3;      // 큰 화면에서는 사진만 큰 것으로 바뀌므로 첫 화면과 머리 띠가 있는 화면 둘만 본다
 const MOST_SHIFT = 0.05;   // 밀린 정도(layout shift)의 합. 0.1부터 읽기에 거슬린다고 본다
 
 function look() {
@@ -16,8 +17,8 @@ function look() {
 export async function early(browser, base, plan) {
   const failures = [];
   let checked = 0;
-  for (const width of [390, 1440]) {
-    for (const view of plan.openings) {
+  for (const [width, views] of [[390, plan.openings], [1440, plan.openings], [2560, plan.openings.slice(0, LARGE_VIEWS)]]) {
+    for (const view of views) {
       const page = await browser.newPage();
       await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
       await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });

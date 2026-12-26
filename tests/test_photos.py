@@ -8,10 +8,13 @@ import struct
 import subprocess
 import unittest
 
-from tools.photos import made, shapes
+from PIL import Image
+
+from tools.photos import made, make, shapes
 
 BOOK = json.loads(pathlib.Path("sources/photos.json").read_text(encoding="utf-8"))["photos"]
 FILES = pathlib.Path("site/assets/photos")
+LIMIT, LIMIT_BIG = 200_000, 500_000   # 파일 하나의 크기. 큰 화면에만 주는 것은 더 커도 된다
 LAST = "2022-06-30"   # AI로 만든 그림이 사진 사이트에 흔해지기 전까지
 SCRIPT = """
 const { WHERE } = await import('./site/js/photo/where.js');
@@ -62,7 +65,7 @@ class PhotoBookTest(unittest.TestCase):
         self.assertEqual({path.name for path in FILES.iterdir()}, set(wanted))
         for name, shape in wanted.items():
             self.assertEqual(size(FILES / name), shape, name)
-            self.assertLess((FILES / name).stat().st_size, 200_000, name)
+            self.assertLess((FILES / name).stat().st_size, LIMIT_BIG if name.endswith("big.webp") else LIMIT, name)
 
     def test_the_files_were_made_from_what_the_book_says_now(self):
         """목록의 주소나 자르는 자리만 고치고 다시 만들지 않으면(python3 -m tools.photos.make <id>) 화면에는 예전 사진이 남는다."""
@@ -89,7 +92,7 @@ class PlaceTest(unittest.TestCase):
         cls.cards = {f"hb-{one}" for one in cls.chapters}
 
     def test_every_place_has_a_photo_cut_for_it(self):
-        """쓰임새는 자리가 정한다: 첫 화면의 장면은 hero와 tall, 화면 머리 띠는 band, 첫 화면의 세로로 긴 칸은 tall, 해설서의 장과 소식 줄, 기업 활용 자료(묶음, 업무 순서, 상담 창구)에 놓는 것은 card. 쓰지 않는 사진과 파일은 싣지 않는다."""
+        """쓰임새는 자리가 정한다: 첫 화면의 장면은 hero와 tall, 화면 머리 띠는 band, 첫 화면의 세로로 긴 칸은 tall, 해설서의 장과 소식 줄, 기업 활용 자료(묶음, 업무 순서, 상담 창구)에 놓는 것은 card, 소식에 놓는 것은 첫 화면의 주요 소식에 크게도 놓이므로 cardbig도. 쓰지 않는 사진과 파일은 싣지 않는다."""
         needed = {}
         for name, photo in self.seen["where"].items():
             needed.setdefault(photo, set()).update({"band"} | ({"card"} if name in self.cards else set()) | ({"tall"} if name in self.columns else set()))
@@ -102,7 +105,13 @@ class PlaceTest(unittest.TestCase):
         self.assertGreaterEqual(len(drawn), 6)
         for photo in [*self.seen["news"], *self.seen["tools"], *path, *named, *drawn]:
             needed.setdefault(photo, set()).add("card")
-        self.assertEqual({one["id"]: set(one["cuts"]) for one in BOOK}, needed)
+        for photo in self.seen["news"]:
+            needed[photo].add("cardbig")
+        own = set(shapes.DERIVED)   # 저절로 만들어지는 꼴의 자리를 따로 적어 둔 것은 셈하지 않는다
+        self.assertEqual({one["id"]: set(one["cuts"]) - own for one in BOOK}, needed)
+        for one in BOOK:   # 같은 소식의 사진이 자리의 크기에 따라 다른 곳을 보이지 않는다
+            if "cardbig" in one["cuts"]:
+                self.assertEqual(one["cuts"]["cardbig"], one["cuts"]["card"], one["id"])
 
     def test_every_place_is_the_name_of_a_picture(self):
         """왼쪽의 이름은 화면이 부르는 이름이다. 화면이 부르지 않는 이름이 있으면, 이름이 바뀌어 사진이 조용히 사라진 것이다."""
@@ -115,6 +124,15 @@ class PlaceTest(unittest.TestCase):
 
     def test_the_sizes_match_the_program(self):
         self.assertEqual({name: tuple(one) for name, one in self.seen["size"].items()}, shapes.SHAPES)
+
+
+class CutTest(unittest.TestCase):
+    def test_a_photo_is_never_enlarged(self):
+        """원본에서 잘라 낸 자리가 만들 크기보다 작으면 늘려야 해서 흐려진다. 그런 사진은 만들지 않는다."""
+        picture = Image.new("RGB", (3000, 2000))
+        self.assertEqual(make.cut(picture, (2880, 1216), (0.5, 0.5)).size, (2880, 1216))
+        with self.assertRaises(ValueError):
+            make.cut(picture, (2880, 1216), (0.5, 0.5), 1.2)
 
 
 if __name__ == "__main__":

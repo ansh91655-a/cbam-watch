@@ -44,9 +44,10 @@ TAB = float(re.search(r"\.band-tabs \{[^}]*background: rgb\([\d ]+ / ([\d.]+)\)"
 TABS = ("탭", SMALL, (0, 0.85, None, 1), TAB)
 HERO_PHONE = [("모든 글", SMALL, (0, 0.38, None, 0.94))]
 PLACES = {
-    "hero": [((width, height), "hero", False, _hero(width)) for width, height in ((1024, 768), (1440, 900), (1920, 1080), (2560, 1300))]
+    "hero": [((width, height), "hero", False, _hero(width)) for width, height in ((1024, 768), (1440, 900), (1920, 1080))]
+    + [((width, height), "herobig", False, _hero(width)) for width, height in ((1707, 860), (2048, 1010), (2506, 947), (2560, 1080), (3840, 1080))]   # 큰 화면(photo/size.js의 BIG)
     + [((768, 860), "hero", True, HERO_PHONE), ((390, 844), "tall", True, HERO_PHONE), ((360, 740), "tall", True, HERO_PHONE)],
-    "band": [((width, 349), "band", False, [("제목과 설명", SMALL, (0, 0.1, round(0.62 * content(width)), 0.84)), TABS]) for width in (1024, 1440, 1920, 2560)]
+    "band": [((width, 349), shape, False, [("제목과 설명", SMALL, (0, 0.1, round(0.62 * content(width)), 0.84)), TABS]) for width, shape in ((1024, "band"), (1440, "band"), (1920, "band"), (1280, "bandbig"), (1920, "bandbig"), (2560, "bandbig"), (3840, "bandbig"))]
     + [((768, 300), "band", True, [("모든 글", SMALL, (0, 0, None, 1)), TABS]), ((390, 330), "narrow", True, [("모든 글", SMALL, (0, 0, None, 1)), TABS])],
 }
 

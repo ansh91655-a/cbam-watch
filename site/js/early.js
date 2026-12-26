@@ -46,11 +46,14 @@
   window.CBAM_EARLY = early;
 
   if (!need[1] || place[2]) return;
+  // 화면이 고를 사진과 같은 것을 받는다. 조건은 photo/size.js의 PHONE, BIG과 같다
+  var home = view === "home";
   var phone = window.matchMedia("(max-width: 700px)").matches;
+  var big = window.matchMedia(home ? "(min-width: 1921px), (min-width: 1600px) and (min-resolution: 1.4dppx)" : "(min-width: 1921px), (min-width: 1200px) and (min-resolution: 1.4dppx)").matches;
   var link = document.createElement("link");
   link.rel = "preload";
   link.as = "image";
   link.setAttribute("fetchpriority", "high");
-  link.href = "assets/photos/" + need[1] + (view === "home" ? (phone ? "-tall" : "-hero") : (phone ? "-narrow" : "-band")) + ".webp";
+  link.href = "assets/photos/" + need[1] + (phone ? (home ? "-tall" : "-narrow") : (home ? "-hero" : "-band") + (big ? "big" : "")) + ".webp";
   document.head.appendChild(link);
 })();
