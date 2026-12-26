@@ -1,4 +1,7 @@
 """묶음의 파일마다 무엇을 어떤 칸으로 싣는지 정한다. 여기에 적힌 칸이 홈페이지와 약속한 v1의 꼴이다."""
+import hashlib
+import json
+
 from tools.publish import merge
 
 PRICE_KEYS = ("period", "kind", "label", "from", "to", "published", "value")
@@ -74,21 +77,29 @@ def day_of(item):
     return item.get("published") or item.get("listed") or ""
 
 
+def print_of(item):
+    """소식의 지문. 홈페이지에 옮긴 뒤 다시 확인해야 하는 것(제목, 요약, 링크, 날짜, 중요도)이 바뀌면 달라진다. 출처의 이름과 주제의 나눔은 넣지 않는다(이름을 다듬을 때마다 모두 달라진다)."""
+    told = [str(item.get(key) or "") for key in ("title", "summary", "link", "importance")] + [day_of(item)]
+    return hashlib.sha256(json.dumps(told, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
+
+
 def news(items, choice, tier_of, merged=()):
     """등급이 맞는 출처의 새 소식과, 내린 소식의 번호. merged는 다른 소식과 하나로 묶은 기록(data/merged.json)이다.
 
     dated는 date가 원문의 게시일(published)인지 이 사이트에 실은 날(listed)인지다. revised는 글을 고친 날이다.
-    홈페이지는 withdrawn에 있는 소식은 내리고, revised가 바뀐 소식은 다시 확인한다. 어느 쪽에도 없이 목록에서 사라진 소식은 새 소식에 밀려난 것이다.
+    prints는 이 사이트에 있는 모든 소식의 지문(번호 → 지문)이다. 목록에서 밀려났거나 중요도를 낮춘 소식, 고친 날을 적지 않고 고친 소식도 여기에서 드러난다.
+    홈페이지는 소식을 옮길 때 지문을 함께 적어 두고, withdrawn에 있는 소식은 내리고, 지문이 달라졌거나 없어진 소식은 다시 확인한다. 어느 쪽도 아닌데 목록에서 사라진 소식은 새 소식에 밀려났거나 고르는 기준(주제, 출처의 등급)에서 벗어난 것이며, 글은 그대로다.
     withdrawn의 into는 하나로 묶고 남긴 소식의 번호다. 요약을 내린 소식에는 없다.
     """
     fits = [item for item in items if told_about(item, choice) and tier_of.get(item.get("sourceCode")) in choice["tiers"]]
     newest = sorted(fits, key=lambda item: (day_of(item), item["id"]), reverse=True)[:choice["limit"]]
     gone = [{"id": item["id"], "at": str(item["withdrawn"].get("at", ""))[:10]} for item in items if isinstance(item.get("withdrawn"), dict)]
-    kept = merge.moved(merged, {item["id"] for item in items})
-    gone += [{"id": row["id"], "at": str(row.get("at", ""))[:10]} | ({"into": kept[row["id"]]} if row["id"] in kept else {}) for row in merged]
+    here = {item["id"] for item in items}
+    kept = merge.moved(merged, here)
+    gone += [{"id": row["id"], "at": str(row.get("at", ""))[:10]} | ({"into": kept[row["id"]]} if row["id"] in kept else {}) for row in merged if row["id"] not in here]  # 묶었다가 되살린 소식은 내린 것이 아니다
     return {"items": [{"id": item["id"], "date": day_of(item), "dated": "published" if item.get("published") else "listed", "revised": item.get("revised", ""), "title": item["title"], "summary": item["summary"],
                        "topic": item["topic"], "importance": item["importance"], "source": item.get("sourceName", ""), "link": item["link"]} for item in newest],
-            "withdrawn": sorted(gone, key=lambda one: (one["at"], one["id"]), reverse=True)}
+            "withdrawn": sorted(gone, key=lambda one: (one["at"], one["id"]), reverse=True), "prints": {item["id"]: print_of(item) for item in items if not item.get("withdrawn")}}
 
 
 def checklist(body, sectors):

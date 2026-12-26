@@ -227,6 +227,7 @@ class PublishTest(unittest.TestCase):
     def test_moved_table_follows_chains_to_a_live_item(self):
         records = [{"id": "a", "into": "b"}, {"id": "b", "into": "c"}, {"id": "x", "into": "gone"}]
         self.assertEqual(merge.moved(records, {"c"}), {"a": "c", "b": "c"})
+        self.assertEqual(merge.moved(records, {"b", "c"})["a"], "b")    # 되살린 소식에서 멈춘다
 
     def test_last_week_and_sample(self):
         self.assertEqual(week_items.last_week(datetime.date(2026, 11, 16)), (datetime.date(2026, 11, 9), datetime.date(2026, 11, 15)))
