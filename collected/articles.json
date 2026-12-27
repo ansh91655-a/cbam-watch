@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-25T07:11:57+09:00",
+ "checkedAt": "2026-12-28T06:41:35+09:00",
  "sources": [
   "hmrc-cbam",
   "moj",
@@ -7,14 +7,6 @@
   "nea"
  ],
  "items": {
-  "cdf4542109a6": {
-   "source": "motir",
-   "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172398/view?mno=&pageIndex=1",
-   "tries": 1,
-   "result": "받음",
-   "lines": 23,
-   "at": "2026-11-12T12:29:44+09:00"
-  },
   "bedbe763d8a1": {
    "source": "hmrc-cbam",
    "url": "https://www.gov.uk/government/publications/draft-legislation-exemption-for-eu-eea-and-swiss-origin-goods-from-cbam",
