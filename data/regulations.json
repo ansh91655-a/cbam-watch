@@ -5367,10 +5367,10 @@
     ]
    },
    "analysis": {
-    "asOf": "2026-12-25",
+    "asOf": "2026-12-30",
     "basedOn": {
      "stage": "시행 중",
-     "events": 5
+     "events": 7
     },
     "sections": [
      {
@@ -5457,6 +5457,12 @@
         ]
        },
        {
+        "text": "2026년 12월 21일에 채택된 개정 규정 (EU) 2026/2865는 2026년 12월 29일 유럽연합 관보에 게재되었고 2027년 1월 1일부터 적용됩니다. 부속서 I에서는 튀르키예 시멘트 부문과 이집트 철강 부문의 행을 바꿨습니다. 부속서 II는 국제에너지기구(IEA)가 2026년 9월에 낸 자료로 다시 만들고, 자료가 있는 곳에는 전력 거래와 송배전 손실에 관한 조정 지표를 쓰도록 했습니다.",
+        "refs": [
+         "amend2865"
+        ]
+       },
+       {
         "text": "기본값과 마크업은 늦어도 2027년 12월까지 다시 정하도록 되어 있고, EU 집행위원회는 2026년 안에 개정할 수 있도록 노력하겠다고 적었습니다. 개정할 때는 공개 의견수렴을 거칩니다.",
         "refs": [
          "act"
@@ -5496,8 +5502,9 @@
        },
        {
         "label": "값이 바뀔 수 있음",
-        "text": "기본값은 2026년이나 2027년에 개정될 수 있습니다. 개정되면 현행 표로 계산한 이후 연도의 값은 달라집니다.",
+        "text": "2027년 1월 1일부터는 개정 규정 (EU) 2026/2865로 바뀐 부속서 I의 일부 행과 새 부속서 II가 적용됩니다. 그 전의 표로 계산한 값은 달라질 수 있습니다. 기본값과 마크업은 늦어도 2027년 12월까지 다시 정하도록 되어 있습니다.",
         "refs": [
+         "amend2865",
          "act"
         ]
        }
@@ -5539,6 +5546,13 @@
       "url": "https://data.consilium.europa.eu/doc/document/ST-16912-2026-INIT/en/pdf",
       "basis": "stored",
       "path": "collected/archive/pages/eu-fulltext/downstream-compromise.txt"
+     },
+     {
+      "key": "amend2865",
+      "text": "이행규정(EU) 2026/2865(EUR-Lex)",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32026R2865",
+      "basis": "stored",
+      "path": "collected/archive/pages/eur-lex-docs/32026R2865.txt"
      }
     ]
    },
