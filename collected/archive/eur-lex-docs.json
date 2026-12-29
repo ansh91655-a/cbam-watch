@@ -1,10 +1,10 @@
 {
  "source": "eur-lex-docs",
- "fetchedAt": "2026-12-29T10:26:23+09:00",
+ "fetchedAt": "2026-12-30T07:12:15+09:00",
  "since": "2025-01-01",
  "report": {
-  "targets": 26,
-  "stored": 0,
+  "targets": 28,
+  "stored": 2,
   "kept": 26,
   "failures": [],
   "notes": []
@@ -354,6 +354,19 @@
    "textPath": "collected/archive/pages/eur-lex-docs/52026DC0596.txt"
   },
   {
+   "date": "2026-11-12",
+   "celex": "62023CJ0512",
+   "title": "Judgment of the Court (Second Chamber) of 12 November 2026.#Republic of Poland v European Parliament and Council of the European Union.#Action for interim measures – Regulation (EU) 2023/956 – Carbon Border Adjustment Mechanism – Legal basis of that regulation – Determination – Act supplementing a pre-existing act – Article 192(1) TFEU – Point (a) of the first subparagraph of Article 192(2) TFEU – Provisions primarily of a fiscal nature – Strict interpretation – Market-based measure.#Case C-512/23.",
+   "relations": [
+    "title-match"
+   ],
+   "procedures": [],
+   "lines": 204,
+   "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:62023CJ0512",
+   "textPath": "collected/archive/pages/eur-lex-docs/62023CJ0512.txt",
+   "ending": true
+  },
+  {
    "date": "2026-12-07",
    "celex": "22026A06647",
    "title": "Agreement on Norway and Iceland joining the Joint Procurement Agreement to procure the Carbon Border Adjustment Mechanism Common Central Platform",
@@ -365,6 +378,18 @@
    "lines": 98,
    "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:22026A06647",
    "textPath": "collected/archive/pages/eur-lex-docs/22026A06647.txt"
+  },
+  {
+   "date": "2026-12-21",
+   "celex": "32026R2865",
+   "title": "Commission Implementing Regulation (EU) 2026/2865 of 21 December 2026 amending Implementing Regulation (EU) 2025/2621 as regards certain default values",
+   "relations": [
+    "resource_legal_based_on_resource_legal:32023R0956"
+   ],
+   "procedures": [],
+   "lines": 1613,
+   "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32026R2865",
+   "textPath": "collected/archive/pages/eur-lex-docs/32026R2865.txt"
   }
  ]
 }
