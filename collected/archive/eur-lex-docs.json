@@ -1,11 +1,11 @@
 {
  "source": "eur-lex-docs",
- "fetchedAt": "2026-12-28T06:41:54+09:00",
+ "fetchedAt": "2026-12-29T10:26:23+09:00",
  "since": "2025-01-01",
  "report": {
   "targets": 26,
-  "stored": 1,
-  "kept": 25,
+  "stored": 0,
+  "kept": 26,
   "failures": [],
   "notes": []
  },
@@ -358,6 +358,7 @@
    "celex": "22026A06647",
    "title": "Agreement on Norway and Iceland joining the Joint Procurement Agreement to procure the Carbon Border Adjustment Mechanism Common Central Platform",
    "relations": [
+    "work_cites_work:32023R0956",
     "title-match"
    ],
    "procedures": [],
