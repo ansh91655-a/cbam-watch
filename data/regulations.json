@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-26",
+ "asOf": "2026-12-30",
  "groups": [
   {
    "code": "eu-law",
@@ -5245,7 +5245,7 @@
    "stage": "시행 중",
    "tone": "live",
    "summary": "실제배출량 자료가 없을 때 쓰는 품목별·국가별 기본값을 정한 이행규정입니다.",
-   "status": "2026년 1월 1일부터 적용되고 있습니다. 2026년 7월의 정정 규정 (EU) 2026/1740이 부속서 I과 IV를 바로잡았고, 이 정정도 2026년 1월 1일부터 적용됩니다. 기본값에 더하는 마크업은 다른 부문이 10%에서 30%까지 단계적으로 오르는 데 비해 비료에는 1%가 적용됩니다. 기본값과 마크업은 늦어도 2027년 12월까지 개정하도록 정해져 있습니다.",
+   "status": "2026년 1월 1일부터 적용되고 있습니다. 2026년 7월의 정정 규정 (EU) 2026/1740이 부속서 I과 IV를 바로잡았고, 이 정정도 2026년 1월 1일부터 적용됩니다. 2026년 12월 29일 유럽연합 관보에 게재된 개정 규정 (EU) 2026/2865는 부속서 I의 튀르키예 시멘트 부문과 이집트 철강 부문 기본값을 바꾸고 부속서 II를 대체하며, 2027년 1월 1일부터 적용됩니다. 기본값에 더하는 마크업은 다른 부문이 10%에서 30%까지 단계적으로 오르는 데 비해 비료에는 1%가 적용됩니다. 기본값과 마크업은 늦어도 2027년 12월까지 개정하도록 정해져 있습니다.",
    "timeline": [
     {
      "date": "2025-12-16",
@@ -5317,6 +5317,35 @@
        "celex": "32026R1740",
        "date": "2026-07-31"
       }
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "EU 집행위원회가 일부 기본값을 개정하는 이행규정(EU) 2026/2865를 채택했습니다.",
+     "source": "EUR-Lex",
+     "link": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32026R2865",
+     "basis": "stored",
+     "evidence": {
+      "index": "eur-lex-related",
+      "where": {
+       "celex": "32026R2865",
+       "date": "2026-12-21"
+      }
+     }
+    },
+    {
+     "date": "2026-12-29",
+     "text": "이행규정(EU) 2026/2865가 유럽연합 관보에 게재되었습니다. 2027년 1월 1일부터 적용됩니다.",
+     "source": "EUR-Lex",
+     "link": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32026R2865",
+     "basis": "stored",
+     "evidence": {
+      "path": "collected/archive/pages/eur-lex-docs/32026R2865.txt",
+      "contains": [
+       "29.12.2026",
+       "COMMISSION IMPLEMENTING REGULATION (EU) 2026/2865",
+       "It shall apply from 1 January 2027."
+      ]
      }
     }
    ],
@@ -5525,7 +5554,15 @@
       ]
      }
     }
-   }
+   },
+   "changedOn": "2026-12-30",
+   "nextSource": {
+    "text": "이행규정(EU) 2026/2865 제2조(EUR-Lex)",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32026R2865"
+   },
+   "next": "2027년 1월 1일부터 개정 규정 (EU) 2026/2865가 적용됩니다.",
+   "nextDate": "2027-01-01",
+   "nextTitle": "기본값 개정 규정 적용"
   },
   {
    "id": "ir-carbon-price",
