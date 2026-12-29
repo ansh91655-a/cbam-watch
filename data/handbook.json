@@ -10646,7 +10646,7 @@
  "rulesSeen": {
   "cbam-downstream": {
    "stage": "잠정 합의, 공식 채택 대기",
-   "events": 15
+   "events": 17
   },
   "dr-sale-repurchase": {
    "stage": "채택(이의 제기 기간)",
@@ -10658,7 +10658,7 @@
   },
   "ets-review": {
    "stage": "제안 심의 중",
-   "events": 9
+   "events": 12
   },
   "ir-carbon-price": {
    "stage": "시행 중",
@@ -10666,7 +10666,7 @@
   },
   "ir-declarations": {
    "stage": "채택 대기",
-   "events": 2
+   "events": 3
   },
   "ir-default-values": {
    "stage": "시행 중",
