@@ -1,0 +1,22 @@
+{
+ "kind": "weekly",
+ "from": "2026-12-21",
+ "to": "2026-12-27",
+ "date": "2026-12-29",
+ "writtenAt": "2026-12-29T15:13:19+09:00",
+ "status": "정상",
+ "counts": {
+  "items": 31,
+  "digest": 1,
+  "audited": 15,
+  "match": 12,
+  "mismatch": 0,
+  "unknown": 3,
+  "withdrawn": 0
+ },
+ "withdrawnIds": [],
+ "runProblems": 0,
+ "unreachableDocs": 1,
+ "publishedTotal": 376,
+ "withdrawnTotal": 0
+}
