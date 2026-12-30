@@ -7,12 +7,14 @@
   나라마다 표가 하나씩 있어 모두 실으면 3만 행이 넘는다. 대한민국의 표와, 값이 없는 품목에 쓰라고 정해 둔
   '그 밖의 나라와 지역' 표만 남기고, 어떤 나라의 표가 있었는지는 이름만 적어 둔다.
 - countries: 같은 부속서 I의 모든 나라의 표. 품목 이름은 위의 표에 있으므로 빼고 코드와 값, 생산경로만 적는다(국가별 기본값 비교, tools/countries).
+- countries-2027: 2027년 1월 1일부터 부속서 I의 일부 나라, 일부 부문의 행을 바꾸는 개정 규정 (EU) 2026/2865의 표(amended.py).
+- grid, grid-2027: 부속서 II(전력 배출계수)의 대한민국 줄. 2026년에 쓰는 것과 2027년부터 쓰는 것(gridfactor.py).
 받는 곳은 EU 출판국 자료 창구이고, EU 법령은 출처를 밝히고 다시 쓸 수 있다.
 손으로 돌린다: 워크플로 '소급 수집'에서 mode = crawl, steps = eu-tables.
 """
 import re
 
-from tools.archive import fulltext
+from tools.archive import amended, fulltext, gridfactor
 from tools.archive.store import save_index, save_text
 from tools.common import htmlgrid
 from tools.common.rowtext import format_row
@@ -22,6 +24,7 @@ NOT_KOREA = re.compile(r"democratic", re.I)  # 조선민주주의인민공화국
 OTHER = re.compile(r"other countries and territories", re.I)
 HOW = ("[읽는 법] 표마다 '[표 번호] 표 바로 앞의 글' 줄 다음에 행을 한 줄씩 적었다. 칸은 ' | '로 나눴고 빈 칸은 비워 두었다. "
        "여러 행이나 열에 걸친 칸은 걸친 자리마다 같은 글을 적었다.")
+HOW_GRID = "[읽는 법] '법령에 적힌 나라 이름|배출계수'를 한 줄로 적었다. 법령의 표기(소수점은 쉼표)를 그대로 두었다."
 HOW_COUNTRIES = "[읽는 법] 나라마다 '[표 번호] 나라 이름' 줄 다음에 '코드|직접배출량|간접배출량|총배출량|생산경로'를 한 줄씩 적었다. 값은 제품 1톤당 tCO2eq이고 법령의 표기(소수점은 쉼표, 값이 없으면 '-')를 그대로 두었다."
 MIN_COLUMNS, MIN_ROWS = 3, 2
 COUNTRY_COLUMNS = ("코드", "품목", "직접", "간접", "합계", "생산경로")
@@ -121,6 +124,9 @@ TARGETS = [
     ("benchmarks", "32025R2620", "무상할당 조정 이행규정 (EU) 2025/2620 부속서 5의 CBAM 벤치마크 표"),
     ("defaults", "32026R1740", "기본값 이행규정 (EU) 2025/2621의 부속서 I(정정 규정 (EU) 2026/1740이 갈아 끼운 글) 가운데 대한민국과 '그 밖의 나라와 지역'의 표"),
     ("countries", "32026R1740", "기본값 이행규정 (EU) 2025/2621의 부속서 I(정정 규정 (EU) 2026/1740이 갈아 끼운 글)의 나라별 표. 품목 이름은 뺐다"),
+    ("countries-2027", "32026R2865", "기본값 이행규정 (EU) 2025/2621의 부속서 I 가운데 개정 규정 (EU) 2026/2865가 2027년 1월 1일부터 바꾸는 행. 품목 이름은 뺐다"),
+    ("grid", "32025R2621", "기본값 이행규정 (EU) 2025/2621 부속서 II의 전력 배출계수(tCO2eq/MWh) 가운데 대한민국의 줄"),
+    ("grid-2027", "32026R2865", "개정 규정 (EU) 2026/2865가 바꾼 부속서 II의 전력 배출계수(tCO2eq/MWh) 가운데 대한민국의 줄. 2027년 1월 1일부터 적용"),
 ]
 
 
@@ -141,13 +147,16 @@ def read(name, celex):
         return [], "", 0, 0, why
     if len(pages) > 1 and name == "benchmarks":
         return [], "", 0, 0, f"파일이 {len(pages)}개로 나뉘어 있어 표 밖의 글을 이을 수 없음"
+    if name.startswith("grid"):
+        lines, count, rows, why = gridfactor.korea_lines([html for _, _, html in pages])
+        return lines, pages[0][1], count, rows, why
     tables, offset = [], 0
     for _, _, html in pages:  # 파일이 여럿이면 표 번호를 이어서 매긴다
         found = data_tables(html)
         tables += [{**table, "number": table["number"] + offset} for table in found]
         offset += max((table["number"] for table in found), default=0)
-    if name == "countries":
-        lines, count, rows, why = country_lines(tables)
+    if name.startswith("countries"):
+        lines, count, rows, why = (country_lines if name == "countries" else amended.country_lines)(tables)
         return lines, pages[0][1], count, rows, why
     extra = []
     if name == "defaults":
@@ -164,6 +173,10 @@ def read(name, celex):
     return extra + text_lines(tables), pages[0][1], len(tables), sum(len(table["rows"]) for table in tables), ""
 
 
+def how(name):
+    return HOW_COUNTRIES if name.startswith("countries") else HOW_GRID if name.startswith("grid") else HOW
+
+
 def crawl():
     entries, failures = [], []
     for name, celex, what in TARGETS:
@@ -175,7 +188,7 @@ def crawl():
             failures.append(f"{name} {celex}: {why}")
             continue
         address = f"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{celex}"
-        path = save_text(f"eu-tables/{name}.txt", [f"[주소] {address}", f"[받은 곳] {origin}", f"[무엇] {what}", HOW_COUNTRIES if name == "countries" else HOW] + lines)
+        path = save_text(f"eu-tables/{name}.txt", [f"[주소] {address}", f"[받은 곳] {origin}", f"[무엇] {what}", how(name)] + lines)
         entries.append({"name": name, "celex": celex, "title": what, "url": address, "tables": tables, "rows": rows, "textPath": path})
     save_index("eu-tables", entries, {"targets": len(TARGETS), "failures": failures})
     return {"stored": len(entries), "failures": failures}
