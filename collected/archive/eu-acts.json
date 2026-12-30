@@ -1,9 +1,9 @@
 {
  "source": "eu-acts",
- "fetchedAt": "2026-12-25T22:37:28+09:00",
+ "fetchedAt": "2026-12-30T15:25:12+09:00",
  "since": "2025-01-01",
  "report": {
-  "targets": 17,
+  "targets": 18,
   "failures": []
  },
  "entries": [
@@ -78,6 +78,15 @@
    "lines": 310,
    "fullLines": 71606,
    "textPath": "collected/archive/pages/eu-acts/32026R1740.txt"
+  },
+  {
+   "celex": "32026R2865",
+   "code": "32026R2865",
+   "title": "기본값 이행규정의 개정 규정(2027년 1월 1일 적용)",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2865",
+   "lines": 296,
+   "fullLines": 1613,
+   "textPath": "collected/archive/pages/eu-acts/32026R2865.txt"
   },
   {
    "celex": "32026R2498",

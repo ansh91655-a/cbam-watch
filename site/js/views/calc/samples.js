@@ -37,7 +37,7 @@ export function samples(book, path, state, prices, onPick) {
   const others = rows.filter((row) => !row.home).map((row) => row.name);
   const values = others.length ? `대한민국 기본값(${others.join(", ")}은 '그 밖의 나라와 영역'의 기본값)` : "대한민국 기본값";
   return panel("h-calc-samples", { rows, onPick, money: euros, heads: ["내재배출량(tCO2e)", "무상할당 조정(tCO2e)", "인증서(개)", "비용(유로)"],
-    said: rows.length ? flags(rows[0].now) : [],
+    said: rows.length ? flags(rows[0].now, book) : [],
     note: `${state.year}년 수입분을 ${values}에 마크업을 더해 신고하고 ${priceName(prices, state)}를 적용한 값입니다.${proposed ? ` CBAM 계수는 '${path.name}' 값을 적용했습니다.` : ""}` });
 }
 

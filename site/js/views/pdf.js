@@ -9,6 +9,7 @@ import { bytes, count } from "../ui/format.js";
 import { icon } from "../ui/icons.js";
 import { outMark } from "../ui/outmark.js";
 import { groupTabs } from "../ui/tabs.js";
+import { stateLine } from "./law/state.js";
 
 const MODES = [["both", "원문·번역"], ["en", "원문"], ["ko", "번역"]];
 const ZOOMS = [0.75, 1, 1.25, 1.5, 2];
@@ -17,6 +18,9 @@ const NOTE = "번역 PDF는 원문과 같은 위치에 번역문을 배치한 �
 const USE = "본문은 드래그해 복사할 수 있습니다. 문서 전체에서 검색하려면 도구 모음의 검색란을 이용해 주세요.";
 const TITLE = "PDF 나란히 보기";
 let open = null;  // 지금 열어 둔 것. 화면을 떠나면 닫는다
+
+// 싣고 있는 글을 뒤의 규정이 다시 고쳤으면 PDF에서도 알린다(관보의 PDF에는 그 뒤의 개정이 없다)
+const outdated = (state) => Boolean(state) && (state.key === "behind" || Boolean(state.parts));
 
 // 일부 쪽만 실은 법령(나라별 표가 수천 쪽인 것)의 알림: 온 쪽 수와 실은 쪽
 function partNote(entry) {
@@ -109,6 +113,7 @@ export async function render(main, arg) {
     band(act.name, `${act.official || ""}${act.official ? ", " : ""}${count(entry.pages)}쪽`, groupTabs("laws")),
     h("p", { class: "crumbs" }, [h("a", { href: "#laws", text: "규정 원문" }), h("span", { text: "›" }), h("a", { href: `#law-${id}`, text: act.name }), h("span", { text: "›" }), h("span", { text: TITLE })]),
     h("div", { class: "law-note" }, [
+      outdated(act.state) ? stateLine(act.state, acts) : null,
       h("p", { text: NOTE }),
       partNote(entry),
       h("p", { text: USE }),

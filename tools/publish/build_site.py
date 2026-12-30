@@ -13,7 +13,7 @@ from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
 from tools.cn import korean
 from tools.publish.figures import shelf as figure_shelf
-from tools.publish import bundle, calc, countries, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, homepage, item_sheet, merge, preload, prepare, procedures, qa, quotes, regulations, report, roadmap, routes, rule_steps, sectors, share, shelf, source_names, spread, thumbs, toolkit, ukcalc
+from tools.publish import bundle, calc, countries, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, homepage, item_sheet, merge, preload, prepare, procedures, qa, quotes, regulations, report, roadmap, routes, rule_steps, rule_turn, sectors, share, shelf, source_names, spread, thumbs, toolkit, ukcalc
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
 LIST_KEY = {"items": "items", "events": "events", "digests": "digests", "terms": "terms", "topics": "topics", "prices": "prices"}
@@ -57,6 +57,7 @@ def main(argv):
             print(f"알림: 규제 자료: {where}: {what}")
     for where, what in regulations.problems(rules, kinds=("evidence",)):  # 근거가 달라진 것은 알리기만 한다
         print(f"규제 자료 점검: {where}: {what}")
+    rules = rule_turn.book_on(rules, today())   # 시행일이 지난 규제는 바뀐 모습으로 싣는다(아래의 일정과 검색도 같다)
     write_json(data_out / "regulations.json", regulations.public(rules, bodies["items"]["items"]))
     counts["regulations"] = len(rules.get("regulations", []))
 

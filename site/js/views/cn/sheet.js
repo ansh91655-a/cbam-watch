@@ -53,7 +53,7 @@ function build(now, raw, factorBook, prices, duties, sectorBook, links) {
   if (goods.length === 1) {
     const one = line(book, path, goods[0], year, price);
     parts.push(valuesSection(book, goods[0], one));
-    if (one) parts.push(costSection(goods[0], one, yearly(book, path, goods[0], price), priceText, path.name));
+    if (one) parts.push(costSection(goods[0], one, yearly(book, path, goods[0], price), priceText, path.name, book.updating || ""));
   } else if (goods.length > 1) {
     parts.push(goodsSection(now.query, goods.map((good) => line(book, path, good, year, price)).filter(Boolean), goods.length, year, priceText));
   } else {

@@ -19,8 +19,10 @@ export function stateLine(state, acts) {
   ]);
 }
 
-// 이 조각(부속서)을 고친 규정: { by: 이름, verb: 개정이나 정정, href }. 없으면 null.
+// 이 조각(부속서)을 고친 규정들: [{ by: 이름, verb: 개정이나 정정, from: 뒤늦게 적용될 때의 시작일(없을 수 있다), href }].
+// 부속서를 통째로 바꿔 넣는 법령에서는 새 부속서의 조각이 annex-i-2처럼 이어 매겨지므로, 뒤의 번호를 떼고도 찾는다.
 export function fixedBy(state, partId) {
-  const change = state && state.parts && state.parts[partId];
-  return change ? { ...change, href: change.celex ? `#law-${change.celex}.${partId}` : "#laws" } : null;
+  const parts = (state && state.parts) || {};
+  const name = partId.replace(/^(annex-[ivxlc]+)-\d+$/, "$1");
+  return (parts[partId] || parts[name] || []).map((change) => ({ ...change, href: change.celex ? `#law-${change.celex}.${name}` : "#laws" }));
 }

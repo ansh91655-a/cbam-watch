@@ -96,6 +96,17 @@ function unpriced(sector) {
   ]);
 }
 
+// 간접배출량을 전력 사용량으로 산정할 때 곱하는 대한민국의 전력 배출계수: 수입 연도에 따라 다른 표의 값이다
+function gridNote(book) {
+  const grid = book.grid || [];
+  const span = (one, index) => (index < grid.length - 1 ? `${grid[index + 1].from - 1 > one.from ? `${one.from}~${grid[index + 1].from - 1}` : one.from}년 수입분` : `${one.from}년 수입분부터`);
+  return h("p", {}, [
+    h("span", { text: "간접배출량을 전력 사용량으로 산정할 때는 원산지의 전력 배출계수를 곱합니다. 대한민국의 기본값(부속서 II)은 " }),
+    ...grid.flatMap((one, index) => [index ? h("span", { text: ", " }) : null, h("a", { href: one.href, text: `${span(one, index)} ${one.value}tCO2eq/MWh` })]).filter(Boolean),
+    h("span", { text: "입니다." }),
+  ]);
+}
+
 // 품목군마다 기본값이 어디에 모여 있는지의 그림. 품목이 하나뿐인 부문에는 두지 않는다.
 const distribution = (sector, goods) => (goods > 1 ? figureNode({
   kind: "spread", origin: "kr", sector: sector.key, title: `${sector.name} 품목군별 기본값의 분포`,
@@ -167,7 +178,7 @@ export function valuesView(book, sector) {
     h("div", { class: "sv-notes" }, [
       h("p", { text: "기본값은 대한민국 값입니다. 대한민국 값이 없는 품목은 법령에 따라 '그 밖의 나라와 영역'의 값을 적용하고 별도로 표시했습니다. 기본값으로 신고할 때는 총배출 기본값에 해당 연도의 마크업을 더한 값을 적용합니다." }),
       h("p", { text: `표의 벤치마크는 기본값으로 신고할 때 적용하는 값(기본값 표에 표시된 생산경로의 B열 값)입니다. '자세히'를 선택하면 생산경로별 B열과 A열 값을 모두 확인할 수 있습니다. A열은 실제배출량으로 신고할 때 적용하는 생산공정의 벤치마크입니다.${columns.indirect ? "" : " 이 부문은 직접배출량만 산정하므로 간접배출 기본값은 표시하지 않습니다."}` }),
-      columns.indirect ? h("p", {}, [h("span", { text: "간접배출량을 실제 전력 사용량으로 산정할 때 적용하는 전력 배출계수의 기본값은 국가별로 정해져 있습니다(기본값 이행규정 부속서 II). " }), h("a", { href: "#pdf-32025R2621.p5", text: "부속서 II를 PDF로 보기" })]) : null,
+      columns.indirect ? gridNote(book) : null,
       h("p", { class: "sv-sources" }, [
         h("span", { text: "근거: " }),
         h("a", { href: "#law-32026R1740", text: "기본값 이행규정 부속서 I(정정 규정 (EU) 2026/1740의 표)" }), h("span", { text: " · " }),

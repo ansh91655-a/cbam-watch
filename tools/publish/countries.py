@@ -16,6 +16,8 @@ from tools.countries.build import NAMES, TARGET as VALUES
 from tools.publish.evidence import DRIFT, evidence_problems, keys_of
 
 SOURCE = "data/countries.json"
+CHANGE_SOURCES = {"32026R2865": "amended"}   # 개정 규정마다 그것을 가리키는 근거 자료의 열쇠
+SECTOR_NAMES = {"cement": "시멘트", "iron and steel": "철강"}
 CODE = re.compile(r"^[A-Z]{2}$")
 ROW = re.compile(r"^\d{4,10}$")
 
@@ -71,6 +73,20 @@ def values_problems(values, names):
             found.append((f"나라 {code}", "값의 수가 행의 수와 다르거나 값의 꼴이 다름"))
     if other in tables and 0 in tables[other]:
         found.append(("그 밖의 나라와 영역", "값이 빈 행이 있음"))
+    return found + changes_problems(values.get("changes") or [], tables, rows)
+
+
+def changes_problems(changes, tables, rows):
+    """개정 규정이 바꾼 표: 해마다 하나씩, 있는 나라의 표를 통째로 담는다."""
+    found, years = [], [change.get("from") for change in changes]
+    if years != sorted(set(years)) or not all(isinstance(year, int) and year > 2026 for year in years):
+        found.append(("개정", f"적용 연도가 없거나 차례가 다름: {years}"))
+    for change in changes:
+        where, listed = f"개정 {change.get('act', '?')}", change.get("values") or {}
+        if not listed or not set(listed) <= set(tables) or {code for code, _ in change.get("sectors") or []} != set(listed):
+            found.append((where, "나라가 없거나 바뀐 부문의 나라와 다름"))
+        if any(len(cells) != len(rows) or not all(_fits(cell) for cell in cells) for cells in listed.values()):
+            found.append((where, "값의 수가 행의 수와 다르거나 값의 꼴이 다름"))
     return found
 
 
@@ -89,6 +105,7 @@ def public(terms, values, names):
     """사이트에 실을 모양. 근거 대목과 저장소 안의 경로는 뺀다.
 
     countries: [부호, 국문 이름, 법령의 표에 적힌 이름], other: '그 밖의 나라와 영역'의 [부호, 국문 이름, 영문 이름]
+    changes: 개정 규정이 바꾼 표. from(수입 연도)부터 그 나라에는 values 대신 changes의 values를 쓴다. sectors는 바뀐 [나라의 부호, 부문의 국문 이름]이다.
     rows: 값이 적힌 행의 코드, values: 나라의 부호마다 rows와 같은 차례의 값 [직접, 간접(없으면 null), 총배출, 생산경로] 또는 0(값 없음)
     """
     sources = {source["key"]: {"text": source["text"], "url": source["url"]} for source in terms["sources"]}
@@ -102,6 +119,8 @@ def public(terms, values, names):
         "countries": [triple(one) for one in names["countries"]],
         "rows": values["rows"],
         "values": values["values"],
+        "changes": [{"from": change["from"], "source": sources[CHANGE_SOURCES[change["act"]]], "sectors": [[code, SECTOR_NAMES[sector]] for code, sector in change["sectors"]], "values": change["values"]}
+                    for change in values.get("changes") or []],
     }
 
 

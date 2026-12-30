@@ -25,8 +25,9 @@ function years(rows, current, priced) {
 }
 
 // now: 올해의 값(js/cn/sheet.js의 line), rows: 해마다의 값(yearly), pathName: CBAM 계수의 경로 이름,
-// priceText: 비용에 쓴 인증서 가격을 적은 말("2026년 3분기 가격 82.32유로"). 공개된 가격이 없으면 ""이고, 그때는 비용을 적지 않는다
-export function costSection(good, now, rows, priceText, pathName) {
+// priceText: 비용에 쓴 인증서 가격을 적은 말("2026년 3분기 가격 82.32유로"). 공개된 가격이 없으면 ""이고, 그때는 비용을 적지 않는다.
+// updating: 고친 벤치마크가 아직 나오지 않았다는 알림(비용 추정 자료의 updating). 없으면 ""
+export function costSection(good, now, rows, priceText, pathName, updating) {
   const covered = now.embedded ? (now.covered / now.embedded) * 100 : 0;
   const late = rows.some((row) => row.assumed);
   const priced = Boolean(priceText);
@@ -62,7 +63,7 @@ export function costSection(good, now, rows, priceText, pathName) {
     ]),
     h("p", { class: "count sheet-foot", text: [
       priced ? `인증서 가격은 모든 연도에 ${priceText}를 적용했고, CBAM 계수는 '${pathName}' 값입니다.` : `공개된 인증서 가격이 없어 비용은 표시하지 않았습니다. CBAM 계수는 '${pathName}' 값입니다.`,
-      "2027년 수입분부터는 개정된 CBAM 벤치마크가 적용될 예정입니다.",
+      updating,
       late ? "2031년 이후의 CBAM 벤치마크와 부문 간 보정계수는 아직 정해지지 않아 2028~2030년 벤치마크와 보정계수 100%를 적용했습니다." : "",
       "제3국에서 지불한 탄소가격의 차감은 반영하지 않았습니다.",
     ].filter(Boolean).join(" ") }),

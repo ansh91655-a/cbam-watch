@@ -54,7 +54,7 @@ class CurrencyTest(unittest.TestCase):
         found = self.states()
         self.assertEqual({name: row["key"] for name, row in found.items()}, {"base": "consolidated", "values": "behind", "fix": "changer", "plain": "asis"})
         # 정정이 본문에 반영되지 않은 법령은, 어느 법령이 어느 부속서를 고쳤는지 알린다
-        fix = {"by": "이행규정 (EU) 2026/1740", "verb": "정정", "celex": "32026R1740"}
+        fix = [{"by": "이행규정 (EU) 2026/1740", "verb": "정정", "celex": "32026R1740"}]
         self.assertEqual(found["values"]["parts"], {"annex-i": fix, "annex-iv": fix})
         self.assertIn("부속서 I과 IV가 이행규정 (EU) 2026/1740(2026년 7월 20일)으로 정정되었으나, 아래 본문에는", found["values"]["text"])
         self.assertIn("2026년 7월 20일", found["values"]["text"])
@@ -64,7 +64,7 @@ class CurrencyTest(unittest.TestCase):
         later = {"celex": "32027R0100", "date": "2027-01-10", "title": "Commission Implementing Regulation (EU) 2027/100 of 10 January 2027 amending Implementing Regulation (EU) 2025/2621 as regards Annex II thereto"}
         found = currency.state({"celex": "32025R2621"}, currency.changes(self.ENTRIES + [later]))
         self.assertIn("부속서 I과 IV가 이행규정 (EU) 2026/1740(2026년 7월 20일)으로 정정되었고, 부속서 II가 이행규정 (EU) 2027/100(2027년 1월 10일)으로 개정되었으나", found["text"])
-        self.assertEqual((found["parts"]["annex-i"]["celex"], found["parts"]["annex-ii"]["celex"], found["parts"]["annex-ii"]["verb"]), ("32026R1740", "32027R0100", "개정"))
+        self.assertEqual((found["parts"]["annex-i"][0]["celex"], found["parts"]["annex-ii"][0]["celex"], found["parts"]["annex-ii"][0]["verb"]), ("32026R1740", "32027R0100", "개정"))
         # 통합본을 싣고 있으면 어느 날의 통합본인지 적는다
         newer = {"celex": "32027R0500", "date": "2027-03-01", "title": "Commission Implementing Regulation (EU) 2027/500 amending Implementing Regulation (EU) 2025/486"}
         found = currency.state({"celex": "32025R0486", "consolidated": "2025-12-25"}, currency.changes(self.ENTRIES + [newer]), frozenset(["2025/2549"]))
@@ -88,11 +88,25 @@ class CurrencyTest(unittest.TestCase):
         self.assertNotIn("2025년 4월 1일", found["text"])
 
     def test_the_screen_links_each_annex_to_the_act_that_changed_it(self):
-        state = {"key": "behind", "acts": ["32026R1740", "32027R0100"], "parts": {"annex-i": {"by": "가", "verb": "정정", "celex": "32026R1740"}, "annex-ii": {"by": "나", "verb": "개정", "celex": ""}}}
-        script = "import('./site/js/views/law/state.js').then((m) => { const s = JSON.parse(process.argv[1]); console.log(JSON.stringify(['annex-i', 'annex-ii', 'art-1'].map((part) => m.fixedBy(s, part)))); });"
+        state = {"key": "behind", "acts": ["32026R1740", "32027R0100"], "parts": {"annex-i": [{"by": "가", "verb": "정정", "celex": "32026R1740"}, {"by": "다", "verb": "개정", "celex": "32026R2865", "from": "2027-01-01"}], "annex-ii": [{"by": "나", "verb": "개정", "celex": ""}]}}
+        script = "import('./site/js/views/law/state.js').then((m) => { const s = JSON.parse(process.argv[1]); console.log(JSON.stringify(['annex-i', 'annex-i-2', 'annex-ii', 'art-1'].map((part) => m.fixedBy(s, part)))); });"
         done = subprocess.run(["node", "-e", script, json.dumps(state)], capture_output=True, text=True, check=True)
-        one, two, none = json.loads(done.stdout)
-        self.assertEqual((one["href"], one["verb"], two["href"], none), ("#law-32026R1740.annex-i", "정정", "#laws", None))
+        one, again, two, none = json.loads(done.stdout)
+        self.assertEqual([(row["href"], row["verb"], row.get("from")) for row in one], [("#law-32026R1740.annex-i", "정정", None), ("#law-32026R2865.annex-i", "개정", "2027-01-01")])
+        self.assertEqual((again, two[0]["href"], none), (one, "#laws", []))   # 바꿔 넣은 새 부속서(annex-i-2)에도 같은 알림을 단다
+
+    def test_an_act_that_applies_later_says_from_when(self):
+        amending = {"celex": "32026R2865", "date": "2026-12-21", "title": "Commission Implementing Regulation (EU) 2026/2865 of 21 December 2026 amending Implementing Regulation (EU) 2025/2621 as regards certain default values"}
+        rows = currency.changes(self.ENTRIES + [amending])
+        self.assertEqual((rows[-1]["annexes"], rows[-1]["applies"]), (["I", "II"], "2027-01-01"))   # 제목에 없으므로 받아 둔 조문에서 읽는다
+        base = currency.state({"celex": "32025R2621"}, rows)
+        self.assertIn("부속서 I과 II가 이행규정 (EU) 2026/2865(2026년 12월 21일, 2027년 1월 1일 적용)으로 개정되었으나", base["text"])
+        self.assertEqual([row["celex"] for row in base["parts"]["annex-i"]], ["32026R1740", "32026R2865"])
+        self.assertEqual(base["parts"]["annex-ii"][0]["from"], "2027-01-01")
+        # 부속서 I을 바꿔 넣은 정정 규정에도, 그 부속서가 다시 개정되었음을 알린다
+        fix = currency.state({"celex": "32026R1740"}, rows, homes={"2025/2621": {"id": "32025R2621", "name": "기본값 이행규정", "holds": frozenset()}})
+        self.assertIn("부속서 I이 그 뒤 이행규정 (EU) 2026/2865", fix["text"])
+        self.assertEqual((list(fix["parts"]), fix["acts"]), (["annex-i"], ["32025R2621", "32026R2865"]))
 
     def test_an_act_outside_the_record_is_left_without_a_word(self):
         self.assertIsNone(currency.state({"celex": "32026R1862"}, [], frozenset(), ""))   # 기록이 다루지 않는 법령은 개정이 없다고 말할 수 없다

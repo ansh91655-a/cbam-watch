@@ -1,6 +1,6 @@
 // 실제 배출량으로 신고할 때 넣는 칸: 내재배출량(직접·간접)과, 무상할당 조정에 쓰는 생산경로와 전구물질.
 // 전구물질을 따로 넣지 않으면 기본 벤치마크(B열)로 어림하고, 따로 넣으면 법령의 식대로 공정 벤치마크(A열)에 전구물질마다의 무상할당을 더한다.
-import { benchmarkAt, period, processBenchmarkAt, routesOf } from "../../calc/compute.js";
+import { benchmarkAt, gridOf, period, processBenchmarkAt, routesOf } from "../../calc/compute.js";
 import { tonnes } from "../../calc/numbers.js";
 import { h } from "../../ui/dom.js";
 import { field, group, numberInput, row, seg, selectInput } from "./fields.js";
@@ -8,7 +8,13 @@ import { precursorEditor } from "./precursors.js";
 
 const PRE = [["none", "별도 입력 안 함"], ["listed", "별도 입력"]];
 const SCOPE = [["whole", "포함(제품 전체 값)"], ["process", "미포함(공정 값만)"]];
-const ANNEX_II = { href: "#pdf-32025R2621.p5", text: "전력 배출계수의 기본값(부속서 II) 보기" };
+
+// 간접배출량 칸의 안내: 그해 수입분에 쓰는 대한민국의 전력 배출계수와 그 표
+function gridNote(book, year) {
+  const grid = gridOf(book, year);
+  return [h("span", { text: `생산공정의 전력 사용량(MWh)에 전력 배출계수를 곱한 값입니다.${grid ? ` 대한민국의 기본값은 ${year}년 수입분에 ${grid.value}tCO2eq/MWh입니다. ` : " "}` }),
+    grid ? h("a", { href: grid.href, text: "근거 표(부속서 II) 보기" }) : null].filter(Boolean);
+}
 
 // 전구물질을 따로 넣지 않을 때와 넣을 때 벤치마크가 어떻게 달라지는지: 고른 생산경로와 해의 A열·B열 값을 함께 적는다
 function benchmarkNote(book, state, route) {
@@ -43,7 +49,7 @@ export function actualFields(ctx) {
         field("calc-direct", own ? "공정의 직접배출량(tCO2e/t)" : "직접배출량(tCO2e/t)", numberInput("calc-direct", state.direct, set("direct"), { placeholder: own ? null : `기본값 ${tonnes(pair.row.direct)}` }),
           own ? "이 사업장의 공정에서 발생한 배출량만 입력합니다." : "제품 1톤당 값으로, 전구물질의 배출량을 포함합니다."),
         counts ? field("calc-indirect", own ? "공정의 간접배출량(tCO2e/t)" : "간접배출량(tCO2e/t)", numberInput("calc-indirect", state.indirect, set("indirect"), { placeholder: own ? null : `기본값 ${tonnes(pair.row.indirect)}` }),
-          [h("span", { text: "생산공정의 전력 사용량에 전력 배출계수를 곱한 값입니다. " }), h("a", ANNEX_II)]) : null,
+          gridNote(book, state.year)) : null,
       ]),
       counts ? null : h("p", { class: "count", text: "이 품목은 직접배출량만 산정합니다." }),
     ]),

@@ -70,7 +70,7 @@ function cautions(book, now, rows, state) {
   const text = (key) => (book.notes.find((note) => note.key === key) || {}).text;
   return [
     state.good.sector === "hydrogen" ? null : "한 해 동안 수입한 대상 품목(전력과 수소 제외)의 순중량 합계가 50톤을 넘지 않는 수입자는 CBAM 의무가 면제됩니다.",
-    now.year >= 2027 || rows.some((row) => row.assumed.updated) ? "2027년 수입분부터는 개정된 CBAM 벤치마크가 적용될 예정이어서, 2027년 이후의 값은 현행 벤치마크로 계산한 참고용입니다." : null,
+    now.year >= 2027 || rows.some((row) => row.assumed.updated) ? book.updating || null : null,
     rows.some((row) => row.assumed.benchmark || row.assumed.cscf) ? "* 2031년 이후의 벤치마크와 부문 간 보정계수는 정해지지 않아 2028~2030년 벤치마크와 보정계수 100%를 적용했습니다." : null,
     text("fee"),
     "입력한 값으로 계산한 추정이며, 실제 의무와 비용은 신고한 배출량과 EU의 결정에 따릅니다.",

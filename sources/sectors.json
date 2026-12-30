@@ -7,6 +7,6 @@
   {"key": "cement", "name": "시멘트", "cn": ["cement"], "calc": "cement", "docs": ["guide-5a", "fact-cement", "imp-cement"], "words": ["시멘트", "클링커"], "proposed": [], "except": []},
   {"key": "fertilisers", "name": "비료", "cn": ["fertilisers"], "calc": "fertilisers", "docs": ["guide-5c", "fact-fertilisers", "imp-fertilisers"], "words": ["비료"], "proposed": [], "except": []},
   {"key": "hydrogen", "name": "수소", "cn": ["chemicals"], "calc": "hydrogen", "docs": ["guide-5b", "fact-hydrogen", "imp-hydrogen"], "words": ["수소"], "proposed": [], "except": ["탄화수소", "수소불화탄소", "염화수소", "과산화수소", "황화수소", "수소이온"]},
-  {"key": "electricity", "name": "전력", "cn": ["electricity"], "calc": "", "docs": ["guide-5f", "faq-electricity", "fact-electricity", "imp-electricity"], "words": ["전력"], "proposed": [], "except": ["전력투구", "전력을 다", "전력질주"]}
+  {"key": "electricity", "name": "전력", "cn": ["electricity"], "calc": "", "docs": ["guide-5f", "faq-electricity", "fact-electricity", "imp-electricity"], "words": ["전력"], "proposed": [], "except": ["전력투구", "전력을 다", "전력질주", "전력 배출계수"]}
  ]
 }

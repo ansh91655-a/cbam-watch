@@ -34,6 +34,7 @@
                            (--text ""는 지운다. 목록의 줄로 근거를 댈 때는 --index … --where …)
   이 값들은 연혁이나 단계를 바꾸는 것이 아니어서 고친 날(changedOn)을 적지 않는다.
   큰 단계(at)와 세부 단계가 서로 맞지 않으면 "단계 어긋남"으로 알리기만 한다. 다 고친 뒤에 python -m tools.publish.regulations로 남은 것이 없는지 본다.
+시행일이 정해져 있어 미리 적어 둔 것(turn, tools/publish/rule_turn.py)은 그날부터 저절로 바뀌어 보인다. 그날 뒤에 그 규제를 고치면 바뀐 모습이 먼저 자료에 옮겨 적힌다.
 연혁이나 단계를 고치면 그 규제에 고친 날(changedOn)이 적힌다. 분석 글이 그 뒤로 그대로이면 사이트가 그렇다고 밝히고, 상태 점검이 알린다.
 고칠 때마다 기준일(asOf)이 오늘로 바뀌고, 연혁은 날짜순으로 다시 놓인다. 끝에 자료 전체를 검사해 문제를 찍는다(문제가 있으면 1로 끝난다).
 다른 규제의 근거가 공식 기록과 달라진 것은 알리기만 하고 막지 않는다(blocking 참조).
@@ -43,7 +44,7 @@ import json
 import sys
 
 from tools.common.jsonio import read_json, today, write_json
-from tools.publish import analysis, regulations, rule_steps
+from tools.publish import analysis, regulations, rule_steps, rule_turn
 from tools.publish.rule_adopt import adopt
 from tools.publish.rule_enact import KINDS, enact
 
@@ -53,6 +54,7 @@ TONES = ["live", "progress", "planned", "adopted", "dispute", "ended"]
 def find(body, rule_id):
     for rule in body.get("regulations", []):
         if rule.get("id") == rule_id:
+            rule_turn.settle(rule, today())   # 미리 적어 둔 시행일이 지났으면, 바뀐 모습을 먼저 옮겨 적고 거기에서 고친다
             return rule
     raise SystemExit(f"없는 규제: {rule_id}")
 

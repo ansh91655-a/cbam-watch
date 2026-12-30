@@ -45,6 +45,7 @@ def _read(source):
     """
     found, rest = dates.find(source)
     months, _ = dates.find_months(rest)
+    source = re.sub(r"(?<![\d.,])0,(?=\d+(?![\d,]))", "0.", source)  # 유럽식 소수점(0,475). 0으로 시작하는 수의 쉼표는 천 단위일 수 없다
     plain = re.sub(r"(?<=\d)[,\u00a0\u202f ](?=\d{3}\b)", "", source)  # 천 단위의 쉼표나 띄움을 뗀다
     plain = re.sub(r"(?<![\d.])\d{1,3}(?:\.\d{3}){2,}(?![\d.])", lambda match: match[0].replace(".", ""), plain)  # 천 단위를 점으로 적은 수(1.655.613)
     plain += "".join(f" {value}" for word, value in WORDS.items() if re.search(rf"\b{word}\b", source, re.I))

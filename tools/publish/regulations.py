@@ -9,6 +9,7 @@
  - basis "press":  공식 발표가 없어 언론 보도로만 아는 것. 글에 '보도'라는 말이 있어야 하고, 사이트에서도 따로 표시한다.
 규제가 어느 절차를 따르고 지금 그 절차의 어느 단계인지(procedure, 연혁의 step, stepNow, stepNotes, procedureNote)는 tools/publish/rule_steps.py가 검사하고,
 사이트에 실을 때 단계마다의 상태를 셈해 붙인다(progress). 절차의 단계는 data/procedures.json에 있다.
+날짜가 정해진 시행은 turn에 미리 적어 두어 그날 단계와 글이 저절로 바뀌게 한다(tools/publish/rule_turn.py).
 여러 기관이 함께 맡는 단계(자문 의견)의 사건에는 그 일을 한 기관을 by에 적는다(advisory, auditors). 기관별 최근 활동을 이것으로 가른다.
 """
 import pathlib
@@ -16,8 +17,8 @@ import re
 import sys
 
 from tools.check import style_check, term_check
-from tools.common.jsonio import read_json
-from tools.publish import analysis, glance, rule_dates, rule_steps, rulemap
+from tools.common.jsonio import read_json, today
+from tools.publish import analysis, glance, rule_dates, rule_steps, rule_turn, rulemap
 
 SOURCE = "data/regulations.json"
 ARCHIVE = pathlib.Path("collected/archive")
@@ -204,6 +205,11 @@ def problems(body, term_index=None, kinds=("format", "evidence")):
         found += position_problems(rule, term_index, kinds)
         found += rule_steps.problems(rule, procedures, lambda text: text_problems(text, term_index), evidence_problem, kinds)
         found += analysis.problems(rule, lambda text: text_problems(text, term_index), kinds)
+        shape = rule_turn.problems(rule) if "format" in kinds else []
+        found += [(where, problem) for problem in shape]
+        if rule.get("turn") and not shape:   # 그날 뒤의 모습도 여느 규제처럼 본다. 지금의 모습에서 이미 나온 문제는 되풀이하지 않는다
+            after = problems({**body, "regulations": [rule_turn.turned(rule)]}, term_index, kinds)
+            found += [(f"{spot}(바뀐 뒤)", problem) for spot, problem in after if (spot, problem) not in found]
     return found if "format" in kinds else [row for row in found if row[1].startswith("근거 어긋남")]
 
 
@@ -222,32 +228,41 @@ def related_items(rule, items):
     return [item["id"] for item in picked[:RELATED_LIMIT]]
 
 
-def public(body, items, short=None):
-    """사이트에 실을 모양. 안에서만 쓰는 값(근거, 확인한 날, 소식 고르는 조건)은 뺀다. short는 한눈에 보는 짧은 글(glance.py)이다."""
+def _public_rule(rule, items, short, procedures, acts):
+    """규제 하나를 사이트에 실을 모양으로"""
+    row = {key: value for key, value in rule.items() if key not in ("related", "timeline", "analysis", "changedOn", "turn") + rule_steps.FIELDS}
+    row["timeline"] = [{"date": event["date"], "text": event["text"], "source": event["source"], "link": event["link"],
+                        **({"press": True} if event.get("basis") == "press" else {}),
+                        **({"by": event["by"]} if event.get("by") else {})} for event in rule.get("timeline", [])]
+    if rule.get("procedure") in procedures:  # 세부 절차: 단계마다의 상태와 그 단계의 사건(연혁에서의 차례 번호)
+        row["progress"] = rule_steps.progress(rule, procedures[rule["procedure"]])
+    else:
+        row.pop("procedure", None)
+    if rule.get("positions"):  # 비교표: 칸의 근거는 빼고 글만 싣는다
+        keys = [party.get("key") for party in rule["positions"].get("parties", [])]
+        row["positions"] = {**rule["positions"], "rows": [{"topic": line.get("topic", ""), **{key: {"text": (line.get(key) or {}).get("text", "")} for key in keys}}
+                                                         for line in rule["positions"].get("rows", [])]}
+    if rule.get("analysis"):  # 분석 글: 자료의 파일 경로는 빼고, 규제가 그 뒤에 달라졌는지를 함께 싣는다
+        row["analysis"] = analysis.public(rule)
+    row["relatedItems"] = related_items(rule, items)
+    dates = rule_dates.of(rule, acts) or rule_dates.from_steps(row)
+    if dates:  # 채택, 관보 게재, 발효, 적용 시작의 날짜: 받아 둔 원문에서 읽은 것. 원문이 없으면 연혁의 단계에서 읽는다
+        row["dates"] = dates
+    return glance.attach(row, rule, short)
+
+
+def public(body, items, short=None, day=None):
+    """사이트에 실을 모양. 안에서만 쓰는 값(근거, 확인한 날, 소식 고르는 조건)은 뺀다. short는 한눈에 보는 짧은 글(glance.py)이다.
+
+    날짜가 정해진 시행(turn)이 있는 규제에는, 그날부터 바뀔 값을 turn에 함께 싣는다: {"date", "set": {바뀌는 값}}. day(만드는 날)가 그날이거나 뒤이면 바뀐 모습만 싣는다.
+    """
     short = glance.load() if short is None else short
-    rules = []
-    procedures = rule_steps.load_kinds()
-    acts = rule_dates.record()
-    for rule in body.get("regulations", []):
-        row = {key: value for key, value in rule.items() if key not in ("related", "timeline", "analysis", "changedOn") + rule_steps.FIELDS}
-        row["timeline"] = [{"date": event["date"], "text": event["text"], "source": event["source"], "link": event["link"],
-                            **({"press": True} if event.get("basis") == "press" else {}),
-                            **({"by": event["by"]} if event.get("by") else {})} for event in rule.get("timeline", [])]
-        if rule.get("procedure") in procedures:  # 세부 절차: 단계마다의 상태와 그 단계의 사건(연혁에서의 차례 번호)
-            row["progress"] = rule_steps.progress(rule, procedures[rule["procedure"]])
-        else:
-            row.pop("procedure", None)
-        if rule.get("positions"):  # 비교표: 칸의 근거는 빼고 글만 싣는다
-            keys = [party.get("key") for party in rule["positions"].get("parties", [])]
-            row["positions"] = {**rule["positions"], "rows": [{"topic": line.get("topic", ""), **{key: {"text": (line.get(key) or {}).get("text", "")} for key in keys}}
-                                                             for line in rule["positions"].get("rows", [])]}
-        if rule.get("analysis"):  # 분석 글: 자료의 파일 경로는 빼고, 규제가 그 뒤에 달라졌는지를 함께 싣는다
-            row["analysis"] = analysis.public(rule)
-        row["relatedItems"] = related_items(rule, items)
-        dates = rule_dates.of(rule, acts) or rule_dates.from_steps(row)
-        if dates:  # 채택, 관보 게재, 발효, 적용 시작의 날짜: 받아 둔 원문에서 읽은 것. 원문이 없으면 연혁의 단계에서 읽는다
-            row["dates"] = dates
-        rules.append(glance.attach(row, rule, short))
+    procedures, acts, rules = rule_steps.load_kinds(), rule_dates.record(), []
+    for rule in rule_turn.book_on(body, day or today())["regulations"]:
+        row = _public_rule(rule, items, short, procedures, acts)
+        if rule.get("turn"):
+            row["turn"] = {"date": rule["turn"]["date"], "set": rule_turn.differs(row, _public_rule(rule_turn.turned(rule), items, short, procedures, acts))}
+        rules.append(row)
     return {"asOf": body.get("asOf", ""), "groups": body.get("groups", []), "areas": glance.areas(short), "map": rulemap.public(rulemap.load(), rules), "regulations": rules}
 
 

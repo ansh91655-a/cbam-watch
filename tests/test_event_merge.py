@@ -35,6 +35,15 @@ class SameTest(unittest.TestCase):
         self.assertFalse(event_merge.same(row("영국 CBAM 적용 시작", duty="a"), row("영국 CBAM 적용 시작", duty="b")))
 
 
+    def test_the_start_of_one_law_is_one_whatever_it_is_called(self):
+        law = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2865"
+        named, plain = row("이행규정(EU) 2026/2865(CBAM 기본값 개정) 적용", link=law), row("기본값 개정 규정 적용", "입법", link=law)
+        self.assertTrue(event_merge.same(named, plain))
+        self.assertFalse(event_merge.same(named, {**plain, "date": "2026-12-29"}))
+        self.assertFalse(event_merge.same(named, {**plain, "link": law.replace("2865", "1740")}))
+        self.assertFalse(event_merge.same(named, row("신고서 제출 기한", "기한", link=law)))   # 같은 법령이 정한 같은 날의 다른 일
+
+
 class MergeTest(unittest.TestCase):
     def test_the_best_grounded_one_stays_and_names_the_other_sources(self):
         rows = [row("노르웨이와 아이슬란드의 CBAM 전면 적용", link="https://a.eu", note="짧은 설명"), row("아이슬란드·노르웨이에 CBAM 적용 시작", "입법", link="https://b.eu", note="아주 긴 설명이 붙어 있는 일정", rule="eea"),

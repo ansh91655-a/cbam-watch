@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-26",
+ "asOf": "2026-12-30",
  "lead": "CBAM 업무를 처음 맡은 담당자를 위해 제도의 구조와 절차를 순서대로 설명한 해설서입니다. 절마다 근거가 된 CBAM 규정과 이행규정의 조문으로 연결됩니다. 마지막 장에서는 영국 CBAM을 영국 법령에 따라 설명합니다.",
  "sources": {
   "ets-directive": {
@@ -120,6 +120,21 @@
    "short": "EEA 편입 안내문",
    "url": "https://taxation-customs.ec.europa.eu/document/download/8d8c0277-4fcb-4148-a919-7e0ed5a18b68_en?filename=Notice%20CBAM%20implementation%20following%20EEA%20agreement.pdf",
    "path": "originals/text/8d8c0277-4fcb-4148-a919-7e0ed5a18b68/d68bd8373100.txt"
+  },
+  "grid-2026": {
+   "text": "이행규정 (EU) 2025/2621 부속서 II의 대한민국 전력 배출계수",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2621",
+   "path": "collected/archive/pages/eu-tables/grid.txt"
+  },
+  "grid-2027": {
+   "text": "개정 규정 (EU) 2026/2865 부속서 II의 대한민국 전력 배출계수",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2865",
+   "path": "collected/archive/pages/eu-tables/grid-2027.txt"
+  },
+  "ets-benchmarks": {
+   "text": "EU 집행위원회 규정안 COM(2026) 619(이행규정 (EU) 2026/1412를 인용)",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:52026PC0619",
+   "path": "collected/archive/pages/eur-lex-docs/52026PC0619.txt"
   }
  },
  "chapters": [
@@ -698,7 +713,7 @@
          },
          {
           "title": "기본값",
-          "text": "(EU) 2025/2621, 정정 (EU) 2026/1740",
+          "text": "(EU) 2025/2621, 정정 (EU) 2026/1740, 개정 (EU) 2026/2865",
           "tag": "제7조(7)",
           "href": "#law-32025R2621"
          },
@@ -1950,7 +1965,7 @@
        "text": "위반과 제재"
       },
       {
-       "href": "#prepare",
+       "href": "#prepare-declarant",
        "text": "신고인·수입자의 준비 목록"
       },
       {
@@ -2459,7 +2474,7 @@
        "text": "CBAM 일정"
       },
       {
-       "href": "#roadmap",
+       "href": "#roadmap-declarant",
        "text": "첫 신고 일정"
       }
      ],
@@ -2680,7 +2695,7 @@
        "text": "인증서 가격과 구매"
       },
       {
-       "href": "#roadmap",
+       "href": "#roadmap-declarant",
        "text": "첫 신고 일정과 달력 파일"
       }
      ]
@@ -4067,6 +4082,7 @@
      "title": "기본값을 찾는 표",
      "body": [
       "기본값의 수치는 이행규정 (EU) 2025/2621의 부속서에 표로 수록되어 있습니다. 이 이행규정은 2026년 1월 1일부터 적용됩니다. 부속서 I과 부속서 IV는 정정 규정 (EU) 2026/1740이 새 글로 바꾸었고, 바뀐 표도 2026년 1월 1일부터 적용됩니다.",
+      "2027년 1월 1일부터는 개정 규정 (EU) 2026/2865가 바꾼 표를 씁니다. 부속서 I에서는 튀르키예 시멘트 부문과 이집트 철강 부문의 값이 바뀌었고, 부속서 II는 새 부속서로 대체되었습니다. 대한민국의 표는 바뀌지 않았습니다. 2026년에 수입한 제품에는 앞의 표를 그대로 씁니다.",
       "부속서 I의 표는 나라별로 나뉘어 있습니다. 품목마다 직접배출량, 간접배출량, 총배출량의 기본값이 제품 1톤당 이산화탄소 환산톤으로 적혀 있습니다. 인증서 수를 계산할 때에는 총배출량 칸의 값을 선택합니다. 직접배출량과 간접배출량 칸의 값은 참고용입니다.",
       "표에 그 나라가 없으면 '그 밖의 나라와 영역(Other countries and territories)' 표에서 그 품목의 값을 선택합니다. 나라는 있는데 값이 비어 있거나 칸에 줄표만 적혀 있을 때에도 같습니다."
      ],
@@ -4160,6 +4176,29 @@
        "contains": [
         "The default values for direct emissions and indirect emissions in Annex I have only been provided for information."
        ]
+      },
+      {
+       "act": "32026R2865",
+       "part": "art-1",
+       "contains": [
+        "(1) Annex I is amended in accordance with Annex I to this Regulation;",
+        "(2) Annex II is replaced by Annex II to this Regulation."
+       ]
+      },
+      {
+       "act": "32026R2865",
+       "part": "art-2",
+       "contains": [
+        "It shall apply from 1 January 2027."
+       ]
+      },
+      {
+       "act": "32026R2865",
+       "part": "annex-i",
+       "contains": [
+        "In the table for Türkiye, the rows for the goods in the cement sector are replaced by the following",
+        "In the table for Egypt, the rows for the goods in the iron and steel sector are replaced by the following"
+       ]
       }
      ],
      "see": [
@@ -4174,6 +4213,10 @@
       {
        "href": "#law-32026R1740.annex-i-2",
        "text": "정정 규정이 바꾼 부속서 I"
+      },
+      {
+       "href": "#law-32026R2865",
+       "text": "2027년 1월 1일부터 적용되는 개정 규정"
       },
       {
        "href": "#rules-ir-default-values",
@@ -4507,7 +4550,8 @@
      "id": "indirect",
      "title": "간접배출량과 수입 전력의 기본값",
      "body": [
-      "간접 내재배출량의 기본값은 부속서 II의 나라별 배출계수(emission factor)로 정합니다. 이행규정의 전문은 이 값을 원산지 전력망의 배출계수를 평균한 것으로, 믿을 만한 자료가 있는 가장 최근 5년의 단순 평균으로 계산한다고 설명합니다.",
+      "간접 내재배출량의 기본값은 부속서 II의 나라별 배출계수(emission factor)로 정합니다. 이행규정의 전문은 이 값을 원산지 전력망의 배출계수를 평균한 것으로, 믿을 만한 자료가 있는 가장 최근 5년의 단순 평균으로 계산한다고 설명합니다. 대한민국의 배출계수는 2026년 수입분이 0.475, 2027년 1월 1일 수입분부터 0.457tCO2eq/MWh입니다.",
+      "2027년 1월 1일부터 적용되는 부속서 II는 국제에너지기구(IEA)가 2026년 9월에 발표한 자료로 다시 만든 것입니다. 자료가 있는 나라에는 전력 거래와 송배전 손실에 관한 조정 지표도 반영했습니다.",
       "수입 전력의 기본값은 부속서 III에 국가별로 수록되어 있습니다. 전문은 믿을 만한 자료가 있는 가장 최근 5년의 연간 CO2 배출계수를 평균한다고 설명합니다.",
       "신고인이 CBAM 규정 부속서 IV의 조건을 갖추었음을 보이면 간접배출량과 수입 전력에도 기본값 대신 실제 내재배출량을 쓸 수 있습니다."
      ],
@@ -4544,23 +4588,86 @@
         "An authorised CBAM declarant may apply actual embedded emissions instead of default values for the calculation referred to in Article 7(3) if the following cumulative criteria are met:",
         "An authorised CBAM declarant may apply actual embedded emissions instead of default values for the calculation referred to in Article 7(4)"
        ]
+      },
+      {
+       "act": "32026R2865",
+       "part": "art-1",
+       "contains": [
+        "(1) Annex I is amended in accordance with Annex I to this Regulation;",
+        "(2) Annex II is replaced by Annex II to this Regulation."
+       ]
+      },
+      {
+       "act": "32026R2865",
+       "part": "art-2",
+       "contains": [
+        "It shall apply from 1 January 2027."
+       ]
+      },
+      {
+       "act": "32026R2865",
+       "part": "recitals",
+       "contains": [
+        "The IEA published updated data in September 2026.",
+        "the relevant adjustment indicators related to electricity trade and to transmission and distribution losses from the IEA database should be used, where such data is available."
+       ]
+      },
+      {
+       "source": "grid-2026",
+       "contains": [
+        "Korea, Republic of (South Korea)|0,475"
+       ]
+      },
+      {
+       "source": "grid-2027",
+       "contains": [
+        "Korea, Republic of (South Korea)|0,457"
+       ]
       }
      ],
      "see": [
       {
        "href": "#handbook-embedded",
        "text": "내재배출량(실제값과 기본값)"
+      },
+      {
+       "href": "#law-32026R2865.annex-ii-2",
+       "text": "2027년 1월 1일부터 적용되는 부속서 II"
+      },
+      {
+       "href": "#law-32025R2621.annex-ii",
+       "text": "2026년 수입분에 적용되는 부속서 II"
       }
-     ]
+     ],
+     "table": {
+      "head": [
+       "수입 시기",
+       "대한민국의 전력 배출계수(tCO2eq/MWh)",
+       "근거"
+      ],
+      "rows": [
+       [
+        "2026년",
+        "0.475",
+        "이행규정 (EU) 2025/2621 부속서 II"
+       ],
+       [
+        "2027년 1월 1일부터",
+        "0.457",
+        "개정 규정 (EU) 2026/2865 부속서 II"
+       ]
+      ]
+     }
     },
     {
      "id": "revision",
      "title": "기본값의 조정과 개정",
      "body": [
       "기본값은 가장 최신의 믿을 만한 정보에 따라 주기적으로 개정됩니다. 제3국이 낸 정보도 개정의 바탕이 될 수 있습니다.",
+      "첫 개정은 2026년 12월 29일 유럽연합 관보에 게재된 이행규정 (EU) 2026/2865입니다. 두 나라 정부가 2026년에 낸 자료에 따라 튀르키예 시멘트 부문과 이집트 철강 부문의 기본값을 정했고, 간접배출량을 산정할 때 쓰는 부속서 II의 전력 배출계수를 갱신했습니다. 2027년 1월 1일부터 적용되며, 전문은 CBAM 신고서가 연간 단위인 점과 두 나라가 낸 자료의 분석을 2026년에 마친 점을 이유로 듭니다.",
       "기본값은 제3국 안의 특정 지역에 맞추어 조정될 수 있습니다. 그 지역의 객관적인 배출계수에 뚜렷한 특성이 있을 때입니다. 승인된 CBAM 신고인이 국가 통계 같은 믿을 만한 대체 공식 자료로 지역별 조정값이 집행위원회가 정한 기본값보다 낮다는 것을 수입하는 해의 6월 30일까지 집행위원회에 보이고, 집행위원회가 그 자료를 믿을 만하다고 보면 기본값을 고칩니다. 고친 값은 자료를 낸 해에 수입한 제품에 적용됩니다. 6월 30일이 지난 뒤에 낸 자료에 따라 고친 값은 원칙적으로 자료를 낸 해의 다음 해에 수입한 제품부터 적용됩니다."
      ],
-     "caveat": "이행규정 (EU) 2025/2621은 늦어도 2027년에 개정하도록 되어 있습니다. 전문은 기본값과 마크업을 늦어도 2027년 12월까지 개정한다고 적고 있어, 이 장의 수치는 그 뒤에 달라질 수 있습니다.",
+     "caveat": "기본값과 마크업의 개정은 따로 예정되어 있습니다. 이행규정 (EU) 2025/2621은 늦어도 2027년에 개정하도록 되어 있고, 전문은 기본값과 마크업을 늦어도 2027년 12월까지 개정한다고 적고 있습니다. 이 장의 수치는 그 뒤에 달라질 수 있습니다.",
      "basis": [
       {
        "act": "32023R0956",
@@ -4592,9 +4699,35 @@
         "where the authorised CBAM declarant demonstrates to the Commission, by 30 June of that year, based on datasets from reliable alternative official sources, including national statistics",
         "The modified default values shall be applicable to goods imported during the year in which the datasets from alternative official sources were provided."
        ]
+      },
+      {
+       "act": "32026R2865",
+       "part": "art-2",
+       "contains": [
+        "It shall apply from 1 January 2027."
+       ]
+      },
+      {
+       "act": "32026R2865",
+       "part": "annex-i",
+       "contains": [
+        "In the table for Türkiye, the rows for the goods in the cement sector are replaced by the following",
+        "In the table for Egypt, the rows for the goods in the iron and steel sector are replaced by the following"
+       ]
+      },
+      {
+       "act": "32026R2865",
+       "part": "recitals",
+       "contains": [
+        "In view of the annual nature of the CBAM declaration and given that the Commission completed its analysis of the information provided by the two third countries in 2026"
+       ]
       }
      ],
      "see": [
+      {
+       "href": "#law-32026R2865",
+       "text": "개정 규정 (EU) 2026/2865"
+      },
       {
        "href": "#rules-ir-default-values",
        "text": "기본값 이행규정의 진행 상황"
@@ -4616,7 +4749,7 @@
      "section": "markup"
     },
     {
-     "text": "기본값과 마크업은 늦어도 2027년에 개정됩니다.",
+     "text": "2027년 1월 1일부터 튀르키예 시멘트와 이집트 철강의 기본값, 간접배출량 산정에 쓰는 전력 배출계수(부속서 II)가 바뀝니다. 기본값과 마크업의 개정은 늦어도 2027년으로 정해져 있습니다.",
      "section": "revision"
     }
    ]
@@ -4983,7 +5116,7 @@
        "text": "무상할당 조정에 쓰는 품목별 기준값입니다. EU 배출권거래제의 벤치마크를 제품에 맞게 묶은 값으로, 제품 1톤당 이산화탄소 환산톤으로 나타냅니다."
       }
      ],
-     "caveat": "2026년의 CBAM 벤치마크는 추정한 EU 배출권거래제 벤치마크를 바탕으로 한 값입니다. 전문은 2026~2030년의 최종 벤치마크가 공표된 뒤 늦어도 1개월 안에 이를 검토하고, 갱신한 값을 2027년 1월 1일부터 수입되는 제품에 적용한다고 적고 있습니다.",
+     "caveat": "현행 CBAM 벤치마크는 추정한 EU 배출권거래제 벤치마크를 바탕으로 합니다. 전문은 최종 벤치마크(2026~2030년)가 공표되면 1개월 안에 검토하고, 갱신한 값을 2027년 1월 1일 수입분부터 적용한다고 적고 있습니다. 최종 벤치마크는 2026년 6월 29일 이행규정 (EU) 2026/1412로 게재되었으나, 갱신한 CBAM 벤치마크는 2026년 12월 30일 현재 유럽연합 관보에 게재되지 않았습니다. 열·연료 벤치마크를 고치는 규정안(2026/0211(COD))도 입법 절차에 있습니다.",
      "basis": [
       {
        "act": "guide-4",
@@ -5025,6 +5158,13 @@
        "contains": [
         "Column A contains CBAM benchmarks for individual process steps and is relevant when actual data are used to determine SEFA.",
         "CBAM benchmarks provided in column B cover the entire production chain of the respective good"
+       ]
+      },
+      {
+       "source": "ets-benchmarks",
+       "contains": [
+        "Commission Implementing Regulation (EU) 2026/1412 of 26 June 2026 determining revised benchmark values for free allocation of emission allowances for the period from 2026 to 2030",
+        "OJ L, 2026/1412, 29.6.2026"
        ]
       }
      ],
@@ -8277,6 +8417,21 @@
        "contains": [
         "Done at Brussels, 25.11.2026"
        ]
+      },
+      {
+       "act": "32026R2865",
+       "part": "art-1",
+       "contains": [
+        "(1) Annex I is amended in accordance with Annex I to this Regulation;",
+        "(2) Annex II is replaced by Annex II to this Regulation."
+       ]
+      },
+      {
+       "act": "32026R2865",
+       "part": "art-2",
+       "contains": [
+        "It shall apply from 1 January 2027."
+       ]
       }
      ],
      "see": [
@@ -8312,7 +8467,13 @@
           "date": "2027-01-01",
           "edge": "부터",
           "label": "갱신된 CBAM 벤치마크",
-          "text": "이날부터 수입되는 제품에 적용할 예정(아직 채택되지 않음)"
+          "text": "이날부터 수입되는 제품에 적용할 계획(2026년 12월 30일 현재 게재되지 않음)"
+         },
+         {
+          "date": "2027-01-01",
+          "edge": "부터",
+          "label": "일부 기본값과 부속서 II의 개정",
+          "text": "튀르키예 시멘트, 이집트 철강, 부속서 II(이행규정 (EU) 2026/2865)"
          },
          {
           "date": "2027-02-01",
@@ -8358,7 +8519,7 @@
        [
         "CBAM 벤치마크",
         "이행규정 (EU) 2025/2620",
-        "2026년부터 2030년까지의 최종 배출권거래제 벤치마크에 따라 갱신한 값을 2027년 1월 1일부터 수입되는 제품에 적용할 예정"
+        "2026년부터 2030년까지의 최종 배출권거래제 벤치마크에 따라 갱신한 값을 2027년 1월 1일부터 수입되는 제품에 적용할 계획. 2026년 12월 30일 현재 관보에 게재되지 않음"
        ],
        [
         "인증서의 판매와 환매",
@@ -8374,6 +8535,11 @@
         "제3국 탄소가격의 차감",
         "이행규정 (EU) 2026/2498 제36조",
         "늦어도 2027년에 개정"
+       ],
+       [
+        "일부 기본값과 간접배출용 전력 배출계수",
+        "이행규정 (EU) 2026/2865",
+        "2026년 12월 29일 관보 게재. 2027년 1월 1일부터 적용"
        ],
        [
         "기본값과 마크업",
@@ -8395,7 +8561,7 @@
      "section": "phase-out"
     },
     {
-     "text": "기본값과 제3국 탄소가격 차감 규정은 늦어도 2027년에 개정됩니다.",
+     "text": "일부 기본값과 간접배출량 산정에 쓰는 전력 배출계수(부속서 II)는 2027년 1월 1일부터 바뀌고, 기본값과 제3국 탄소가격 차감 규정은 늦어도 2027년에 개정됩니다.",
      "section": "to-come"
     },
     {
@@ -10670,7 +10836,7 @@
   },
   "ir-default-values": {
    "stage": "시행 중",
-   "events": 5
+   "events": 7
   },
   "ir-free-allocation": {
    "stage": "시행 중",
