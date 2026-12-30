@@ -2,7 +2,7 @@
 // 같은 갈래의 글은 한데 모이고, 갈래는 처음 나온 글의 차례를 따른다. 화면 요소를 다루지 않는다(tests/test_calc_notes.py가 열쇠가 빠지지 않았는지 본다).
 const TOPICS = {
   "인증서 수": ["certificate"],
-  "기본값": ["defaults", "origin", "other", "review"],
+  "기본값": ["defaults", "origin", "other", "revised", "review"],
   "마크업": ["markup"],
   "CBAM 벤치마크": ["benchmark", "update", "route"],
   "CBAM 계수": ["factor", "cscf"],

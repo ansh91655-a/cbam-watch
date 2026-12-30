@@ -3,6 +3,7 @@
 자료는 둘이다.
 - data/calc.json: 손으로 적는 규칙과 설명. 마크업, 부문 간 보정계수, 벤치마크의 연도 구간, 생산경로의 이름, 계산식, 화면에 싣는 설명 글,
   계산에 나오는 용어의 풀이(glossary: 내재배출량, 기본값, 마크업, 무상할당 조정, CBAM 벤치마크, CBAM 계수, 부문 간 보정계수, CBAM 인증서).
+  대한민국의 전력 배출계수(grid: 언제 수입분부터 어느 값인지와 그 표의 자리)와, 고쳐질 벤치마크가 아직 나오지 않았다는 알림(updating: 확인한 날과 글)도 있다.
   항목마다 그 내용이 적힌 법령 글(evidence)을 가리키고, 검사는 그 대목이 받아 둔 글에 실제로 있는지와 값이 대목에 들어 있는지를 본다.
 - data/calc-goods.json: 받아 둔 법령의 표에서 프로그램이 만든 품목 자료(tools/calc/build.py). 검사는 표에서 다시 만들어 같은지를 본다.
 꼴이 깨진 것은 '문제'이고 사이트 만들기를 멈춘다. 받아 둔 글과 달라진 것은 '근거 어긋남'으로 알리기만 한다(사이트는 앞의 값으로 계속 돈다).
@@ -26,6 +27,23 @@ DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 def _years(values, low=0, high=100):
     return isinstance(values, dict) and values and all(re.match(r"^20\d\d$", str(year)) and isinstance(value, (int, float)) and low <= value <= high for year, value in values.items())
+
+
+def grid_problems(grid):
+    """전력 배출계수: 2026년부터 해의 차례로 적혀 있고, 값이 법령의 표기(소수점이 쉼표)대로 근거의 줄에 있어야 한다."""
+    years = [one.get("from") for one in grid]
+    if not years or years[0] != 2026 or years != sorted(set(years)):
+        return [("전력 배출계수", "2026년부터 해의 차례로 적혀 있지 않음")]
+    found = []
+    for one in grid:
+        where = f"전력 배출계수 {one['from']}년"
+        if not isinstance(one.get("value"), (int, float)) or not str(one.get("href", "")).startswith("#") or not one.get("act"):
+            found.append((where, "값, 근거 법령의 이름, 표의 자리(href)가 온전하지 않음"))
+            continue
+        found += evidence_problems(where, one.get("evidence"))
+        if f"|{one['value']:.3f}".replace(".", ",") not in " ".join(phrases_of(one.get("evidence"))):
+            found.append((where, f"{DRIFT}: 대목에 값 {one['value']}이(가) 없음"))
+    return found
 
 
 def terms_problems(terms):
@@ -68,6 +86,10 @@ def terms_problems(terms):
             short = f"{period['from']}-{str(period['to'])[2:]}"
             if short not in " ".join(phrases_of(period.get("evidence"))) or f"({period['key']})" not in " ".join(phrases_of(period.get("evidence"))):
                 found.append((where, f"{DRIFT}: 대목에 표시 ({period['key']})나 기간 '{short}'이 없음"))
+    found += grid_problems(terms.get("grid") or [])
+    updating = terms.get("updating")   # 고친 벤치마크가 나오면 이 알림을 지운다(화면에서도 사라진다)
+    if updating is not None and not (DATE.match(str(updating.get("checkedOn", ""))) and str(updating.get("text", "")).strip()):
+        found.append(("벤치마크 알림", "updating에 확인한 날(checkedOn)과 글(text)이 있어야 함"))
     # 생산경로의 이름: '(C) Carbon Steel based on BF/BOF'가 표의 주석에 있어야 한다
     routes = terms.get("routes") or []
     keys = [route.get("key") for route in routes]
@@ -182,6 +204,8 @@ def public(terms, goods, exchange=()):
         "markups": [{"sectors": group["sectors"], "values": group["values"]} for group in terms["markups"]],
         "cscf": terms["cscf"]["values"],
         "periods": [{"key": period["key"], "from": period["from"], "to": period["to"]} for period in terms["periods"]],
+        "grid": [{key: one[key] for key in ("from", "value", "act", "href")} for one in terms["grid"]],
+        "updating": (terms.get("updating") or {}).get("text", ""),
         "routes": [{"key": route["key"], "name": route["name"]} for route in terms["routes"]],
         "formula": {"text": terms["formula"]["text"], "sources": [sources[key] for key in keys_of(terms["formula"])]},
         "notes": [{"key": note["key"], "text": note["text"], "sources": [sources[key] for key in keys_of(note)]} for note in terms["notes"]],

@@ -14,7 +14,7 @@
 
 export const BASE_ACT = "32023R0956";
 // 내용이 CBAM 규정 통합본에 이미 반영된 개정 법령과, 전환기간이 끝난 법령·안내 자료는 뒤로 미룬다
-const ACT_FACTOR = { [BASE_ACT]: 1.15, "32025R2083": 0.6, "32025R2549": 0.7, "32025R2550": 0.7, "32026R1740": 0.7, "32023R1773": 0.55,
+const ACT_FACTOR = { [BASE_ACT]: 1.15, "32025R2083": 0.6, "32025R2549": 0.7, "32025R2550": 0.7, "32026R1740": 0.7, "32026R2865": 0.7, "32023R1773": 0.55,
   "guide-importers": 0.55, "fact-cement": 0.5, "fact-aluminium": 0.5, "fact-fertilisers": 0.5, "fact-hydrogen": 0.5, "fact-electricity": 0.5 };
 const KIND_FACTOR = { article: 1, section: 1, annex: 0.8, recitals: 0.5 };
 // 흔한 영문 낱말과 글자가 같은 약어. 두 글자 약어처럼, 질문에 대문자로 적었을 때만 약어로 읽는다(see article 5의 see).

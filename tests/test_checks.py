@@ -33,6 +33,11 @@ class FactCheckTest(unittest.TestCase):
         result = fact_check.check("CBAM 계수는 2026년 97.4%입니다.", source)
         self.assertEqual(result["missingNumbers"], ["97.4"])
 
+    def test_a_number_below_one_with_three_decimals_is_not_a_thousand(self):
+        source = "Korea, Republic of (South Korea)|0,475. The threshold is 1,234 tonnes."
+        self.assertTrue(fact_check.check("전력 배출계수는 0.475이고 기준은 1,234톤입니다.", source)["ok"])
+        self.assertEqual(fact_check.check("전력 배출계수는 0.457입니다.", source)["missingNumbers"], ["0.457"])
+
     def test_changed_number_and_date_fail(self):
         result = fact_check.check("2026년 9월 29일에 공개했다. 0.78%가 면제된다.", self.SOURCE)
         self.assertFalse(result["ok"])

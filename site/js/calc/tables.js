@@ -31,6 +31,11 @@ export function markup(book, sector, year) {
   return group ? standing(group.values, year) : null;
 }
 
+// 그해 수입분에 쓰는 대한민국의 전력 배출계수: { from, value, act, href }. 없으면 null.
+export function gridOf(book, year) {
+  return (book.grid || []).filter((one) => one.from <= year).pop() || null;
+}
+
 // 벤치마크의 연도 구간: { index: benchmark 배열의 자리, key: 표의 표시 (1)·(2), assumed: 정해진 구간을 지난 해인지 }.
 export function period(book, year) {
   const periods = book.periods || [];

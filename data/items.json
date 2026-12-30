@@ -8899,8 +8899,8 @@
    "id": "20261230-eur-lex-related-6867d6",
    "published": "2026-12-29",
    "title": "이행규정(EU) 2026/2865, CBAM 기본값 일부 개정 관보 게재",
-   "summary": "EU 집행위원회가 2026년 12월 21일 채택한 이행규정(EU) 2026/2865가 2026년 12월 29일 유럽연합 관보에 게재되었습니다. 이 규정은 이행규정(EU) 2025/2621의 부속서 I에서 튀르키예 시멘트 부문과 이집트 철강 부문의 기본값 행을 바꾸고, 부속서 II를 새 부속서로 대체합니다. 부속서 II의 전력 배출계수는 국제에너지기구(IEA)가 2026년 9월 발표한 자료를 반영해 갱신하며, 이 규정은 2027년 1월 1일부터 적용됩니다.",
-   "impact": "튀르키예 시멘트 부문과 이집트 철강 부문의 기본값, 부속서 II의 전력 배출계수가 2027년 1월 1일부터 바뀝니다.",
+   "summary": "EU 집행위원회가 2026년 12월 21일 채택한 이행규정(EU) 2026/2865가 2026년 12월 29일 유럽연합 관보에 게재되었습니다. 이 규정은 이행규정(EU) 2025/2621의 부속서 I에서 튀르키예 시멘트 부문과 이집트 철강 부문의 기본값 행을 바꾸고, 부속서 II를 새 부속서로 대체합니다. 부속서 II의 전력 배출계수는 국제에너지기구(IEA)가 2026년 9월 발표한 자료를 반영해 갱신하며, 대한민국의 값은 0.475에서 0.457tCO2eq/MWh로 바뀝니다. 이 규정은 2027년 1월 1일부터 적용됩니다.",
+   "impact": "대한민국의 품목별 기본값은 바뀌지 않습니다. 간접배출량을 산정하는 시멘트, 비료, 소결광은 2027년 수입분부터 대한민국의 전력 배출계수 기본값이 0.475에서 0.457로 낮아집니다.",
    "kind": "법령",
    "topic": "emissions",
    "importance": "높음",
@@ -8915,7 +8915,8 @@
    "excerpt": "29.12.2026\nCOMMISSION IMPLEMENTING REGULATION (EU) 2026/2865\nof 21 December 2026\namending Implementing Regulation (EU) 2025/2621 as regards certain default values\nThe IEA published updated data in September 2026. The emission factors set out in Annex II to Implementing Regulation (EU) 2025/2621 should therefore be updated to reflect the most recent five-year period. Moreover, in order to more accurately reflect the emissions related to electricity consumption, the relevant adjustment indicators related to electricity trade and to transmission and distribution losses from the IEA database should be used, where such data is available. Annex II to Implementing Regulation (EU) 2025/2621 should therefore be amended accordingly.\nAnnex II is replaced by Annex II to this Regulation.\nIt shall apply from 1 January 2027.\nIn the table for Türkiye, the rows for the goods in the cement sector are replaced by the following:\nIn the table for Egypt, the rows for the goods in the iron and steel sector are replaced by the following:",
    "listed": "2026-12-30",
    "checkedAt": "2026-12-30T08:21:36+09:00",
-   "authoring": "자동"
+   "authoring": "자동",
+   "revised": "2026-12-30"
   },
   {
    "id": "20261230-keco-cbam-ed7f11",

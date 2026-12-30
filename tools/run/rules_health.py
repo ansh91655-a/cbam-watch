@@ -2,7 +2,7 @@
 
 알리는 것: 자료의 꼴이 깨짐, 큰 단계와 세부 단계가 어긋남, 연혁이나 분석 글의 근거가 공식 기록과 달라짐, 다음 일정이 지났는데 그대로임,
           공식 기록의 변화가 며칠째 자료에 반영되지 않음, 공식 기록 갱신이 오늘 돌지 않음,
-          규제가 바뀐 뒤 며칠째 분석 글이 그대로임,
+          규제가 바뀐 뒤 며칠째 분석 글이 그대로임, 미리 적어 둔 시행일의 글(turn)이 뒤처짐,
           한눈에 보는 글(data/glance.json)의 꼴이 깨지거나, 문단이나 규제의 글과 맞지 않거나, 규제가 바뀐 뒤 며칠째 그대로임,
           규제가 구성도(data/rulemap.json)에 놓이지 않았거나 두 번 놓였거나, 시행된 규제의 짧은 이름에 '(안)'이 남아 있음,
           입법 절차 안내(data/procedures.json)의 꼴이 깨지거나 그 근거가 받아 둔 글과 달라짐.
@@ -10,7 +10,7 @@
 import datetime
 
 from tools.common.jsonio import KST, read_json
-from tools.publish import analysis, glance, procedures, regulations, rule_steps, rulemap
+from tools.publish import analysis, glance, procedures, regulations, rule_steps, rule_turn, rulemap
 from tools.run import rules_watch
 
 STALE_DAYS = 3      # 다음 일정이 이만큼 지나도록 그대로면 알린다
@@ -38,7 +38,11 @@ def problems(day, workday):
     apart = [row for row in shaped if row[1].startswith(rule_steps.GAP)]   # 큰 단계는 고쳤는데 세부 단계를 고치지 않았거나, 그 반대
     if apart:
         found.append(f"규제 자료: 큰 단계와 세부 단계가 어긋남 {len(apart)}건({apart[0][0]})"[:160])
+    over = [rule for rule in body.get("regulations", []) if rule_turn.overtaken(rule)]
+    if over:
+        found.append(f"규제 '{over[0].get('name', '')}': 미리 적어 둔 시행일의 설명이 지금의 설명보다 오래됨(turn의 status와 seen을 고칠 것)"[:160])
     drift = regulations.problems(body, kinds=("evidence",))
+    body = rule_turn.book_on(body, day)   # 시행일이 지난 규제는 바뀐 모습으로 본다
     if drift:
         found.append(f"규제 자료: 연혁이나 분석의 근거가 공식 기록과 달라짐 {len(drift)}건({drift[0][0]})"[:160])
     behind = [rule for rule in body.get("regulations", []) if analysis.stale(rule)]

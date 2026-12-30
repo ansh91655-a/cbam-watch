@@ -13,6 +13,7 @@ import sys
 
 from tools.archive import chronology
 from tools.common.jsonio import read_json, stamp, today, write_json
+from tools.publish import rule_turn
 
 ARCHIVE = "collected/archive/"
 OVERDUE = "지난 다음 일정"
@@ -73,7 +74,7 @@ def with_doubts(found):
 def overdue(rules, day):
     """다음 일정(nextDate)이 지났는데 그대로인 규제. 그날의 일은 그날 늦게 일어나기도 하므로 다음 날부터 본다. 공식 기록에 새 줄이 없어도(시행일이 된 것 따위) 규제 갱신이 단계를 고치게 한다."""
     return [{"group": OVERDUE, "key": rule["id"], "before": str(rule.get("next", "")), "now": f"다음 일정({rule['nextDate']})이 지남"}
-            for rule in rules if len(str(rule.get("nextDate", ""))) == 10 and rule["nextDate"] < day]
+            for rule in (rule_turn.on(one, day) for one in rules) if len(str(rule.get("nextDate", ""))) == 10 and rule["nextDate"] < day]
 
 
 def main(argv):

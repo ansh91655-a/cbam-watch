@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-26",
+ "asOf": "2026-12-30",
  "years": {
   "from": 2026,
   "to": 2034
@@ -68,6 +68,32 @@
    }
   }
  ],
+ "grid": [
+  {
+   "from": 2026,
+   "value": 0.475,
+   "act": "기본값 이행규정 (EU) 2025/2621 부속서 II",
+   "href": "#pdf-32025R2621.p6",
+   "evidence": {
+    "path": "collected/archive/pages/eu-tables/grid.txt",
+    "contains": "Korea, Republic of (South Korea)|0,475"
+   }
+  },
+  {
+   "from": 2027,
+   "value": 0.457,
+   "act": "개정 규정 (EU) 2026/2865 부속서 II",
+   "href": "#pdf-32026R2865.p32",
+   "evidence": {
+    "path": "collected/archive/pages/eu-tables/grid-2027.txt",
+    "contains": "Korea, Republic of (South Korea)|0,457"
+   }
+  }
+ ],
+ "updating": {
+  "checkedOn": "2026-12-30",
+  "text": "2027년 수입분에 적용할 개정 CBAM 벤치마크는 2026년 12월 30일 현재 유럽연합 관보에 게재되지 않았습니다. 2027년 이후의 값은 현행 벤치마크로 계산한 참고용 추정입니다."
+ },
  "routes": [
   {
    "key": "A",
@@ -217,15 +243,27 @@
   },
   {
    "key": "update",
-   "text": "현행 CBAM 벤치마크는 EU 배출권거래제 벤치마크의 추정치를 바탕으로 정한 값입니다. 2027년 수입분부터는 확정된 벤치마크를 반영한 새 값이 적용될 예정이므로, 2027년 이후의 추정은 참고용으로만 활용해 주세요.",
-   "source": "faa",
-   "evidence": {
-    "path": "collected/archive/pages/eu-acts/32025R2620.txt",
-    "contains": [
-     "the CBAM benchmarks in 2026 should be based on the estimated ETS benchmarks to be applied in the period from 2026 to 2030 and apply from 1 January 2026",
-     "The updated CBAM benchmarks based on the final ETS benchmarks for the period 2026 to 2030 should apply to goods imported from 1 January 2027."
-    ]
-   }
+   "text": "현행 CBAM 벤치마크는 EU 배출권거래제 벤치마크의 추정치를 바탕으로 정한 값입니다. 이행규정은 확정된 벤치마크를 반영한 새 값을 2027년 1월 1일 수입분부터 적용한다고 적고 있습니다. EU 배출권거래제의 확정 벤치마크는 2026년 6월 29일 이행규정 (EU) 2026/1412로 게재되었으나, 이를 반영한 CBAM 벤치마크는 2026년 12월 30일 현재 유럽연합 관보에 게재되지 않았습니다. 2027년 이후의 추정은 참고용으로만 활용해 주세요.",
+   "evidence": [
+    {
+     "path": "collected/archive/pages/eu-acts/32025R2620.txt",
+     "contains": [
+      "the CBAM benchmarks in 2026 should be based on the estimated ETS benchmarks to be applied in the period from 2026 to 2030 and apply from 1 January 2026",
+      "The updated CBAM benchmarks based on the final ETS benchmarks for the period 2026 to 2030 should apply to goods imported from 1 January 2027."
+     ]
+    },
+    {
+     "path": "collected/archive/pages/eur-lex-docs/52026PC0619.txt",
+     "contains": [
+      "Commission Implementing Regulation (EU) 2026/1412 of 26 June 2026 determining revised benchmark values for free allocation of emission allowances for the period from 2026 to 2030",
+      "OJ L, 2026/1412, 29.6.2026"
+     ]
+    }
+   ],
+   "sources": [
+    "faa",
+    "ets-benchmarks"
+   ]
   },
   {
    "key": "cscf",
@@ -307,7 +345,7 @@
   },
   {
    "key": "indirect",
-   "text": "CBAM 규정 부속서 II에 실려 직접배출량만 산정하는 품목(철강 대부분, 알루미늄, 수소)에는 생산공정의 간접배출량을 포함하지 않습니다. 다만 소결광처럼 부속서 II에 없는 전구물질을 썼으면 그 전구물질의 간접배출량은 포함합니다. 간접배출량도 산정하는 품목(시멘트, 비료, 소결광 2601 12 00)은 생산공정에서 사용한 전력량에 전력의 배출계수를 곱해 산정하며, 법령이 정한 조건을 충족해 실제 값을 사용할 수 있는 경우가 아니면 배출계수는 기본값을 적용합니다.",
+   "text": "CBAM 규정 부속서 II에 실려 직접배출량만 산정하는 품목(철강 대부분, 알루미늄, 수소)에는 생산공정의 간접배출량을 포함하지 않습니다. 다만 소결광처럼 부속서 II에 없는 전구물질을 썼으면 그 전구물질의 간접배출량은 포함합니다. 간접배출량도 산정하는 품목(시멘트, 비료, 소결광 2601 12 00)은 생산공정에서 사용한 전력량에 전력의 배출계수를 곱해 산정하며, 법령이 정한 조건을 충족해 실제 값을 사용할 수 있는 경우가 아니면 배출계수는 기본값을 적용합니다. 대한민국의 전력 배출계수 기본값은 2026년 수입분이 0.475, 2027년 수입분부터 0.457tCO2eq/MWh입니다.",
    "evidence": [
     {
      "path": "collected/archive/pages/eu-fulltext/cbam-consolidated.txt",
@@ -321,11 +359,21 @@
       "For the determination of specific indirect emissions, default values laid down in accordance with Annex IV to Regulation (EU) 2023/956 shall be used, except where actual values can be used in accordance with Article 8.",
       "Indirect emissions shall be determined by monitoring the consumption of electricity in the relevant production process"
      ]
+    },
+    {
+     "path": "collected/archive/pages/eu-tables/grid.txt",
+     "contains": "Korea, Republic of (South Korea)|0,475"
+    },
+    {
+     "path": "collected/archive/pages/eu-tables/grid-2027.txt",
+     "contains": "Korea, Republic of (South Korea)|0,457"
     }
    ],
    "sources": [
     "cbam",
-    "method"
+    "method",
+    "grid",
+    "grid2027"
    ]
   },
   {
@@ -466,9 +514,24 @@
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1740"
   },
   {
+   "key": "grid",
+   "text": "기본값 이행규정 (EU) 2025/2621 부속서 II(전력 배출계수, 2026년 수입분)",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2621"
+  },
+  {
+   "key": "grid2027",
+   "text": "개정 규정 (EU) 2026/2865 부속서 II(전력 배출계수, 2027년 1월 1일부터 적용)",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2865"
+  },
+  {
    "key": "faa",
    "text": "무상할당 조정 이행규정 (EU) 2025/2620 부속서",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2620"
+  },
+  {
+   "key": "ets-benchmarks",
+   "text": "EU 배출권거래제 2026~2030년 벤치마크 이행규정 (EU) 2026/1412",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1412"
   },
   {
    "key": "cscf",
@@ -521,6 +584,7 @@
   "mentions": [
    "2025/2620",
    "2025/2621",
+   "2026/2865",
    "2026/1862",
    "2025/2547",
    "2026/2498"
@@ -529,6 +593,7 @@
    "32025R2620",
    "32025R2621",
    "32026R1740",
+   "32026R2865",
    "32026D1862",
    "32025R2547",
    "32026R2498"

@@ -81,7 +81,7 @@ export function result(book, path, state, print) {
   const nodes = [
     stats(now, state),
     small(state),
-    ...flags(now),
+    ...flags(now, book),
     print,
     h("section", { class: "panel calc-detail", "aria-labelledby": "h-calc-split" }, [
       h("h2", { id: "h-calc-split", text: `제품 1톤의 배출량(${now.year}년)` }),

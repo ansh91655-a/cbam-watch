@@ -1,6 +1,6 @@
 // 국가별 기본값 비교. 품목을 고르면 원산지 국가마다 적용되는 기본값과, 그 값으로 신고할 때의 인증서 수(제품 1톤당)를 비교한다.
 // 셈은 js/countries/compare.js가 하고, 값은 법령의 나라별 표(data/countries.json)와 인증서 비용 추정의 자료(data/calc.json, data/factor.json)에서 온다.
-// 비교할 국가의 칸은 countries/pick.js, 막대는 bars.js, 분포는 spread.js, 전체 표는 list.js가 짓는다.
+// 비교할 국가의 칸은 countries/pick.js, 막대는 bars.js, 개정으로 값이 바뀐 국가는 revised.js, 분포는 spread.js, 전체 표는 list.js가 짓는다.
 // 품목을 고르기 전에는 예시 품목 하나의 값을 보인다(state.sample). 품목을 찾는 칸은 그대로 두고, 품목을 고르면 예시가 걷힌다.
 // 주소: #countries, #countries-<품목 코드>, #countries-<품목 코드>.<나라의 부호들을 -로 이은 것>(처음 화면의 나라들과 다를 때).
 // 예시 품목을 보면서 나라만 바꾸면 품목 코드 없이 #countries-.<나라들>로 적는다(고르지 않은 품목이 고른 것으로 되살아나지 않게).
@@ -20,6 +20,7 @@ import { picker, spaced } from "./calc/picker.js";
 import { barsPanel } from "./countries/bars.js";
 import { listPanel } from "./countries/list.js";
 import { countryFields } from "./countries/pick.js";
+import { revisedPanel } from "./countries/revised.js";
 import { spreadPanel } from "./countries/spread.js";
 import { summary } from "./countries/summary.js";
 
@@ -87,7 +88,7 @@ export async function render(main, arg) {
     const facts = summary(found, state);
     if (said.textContent !== facts.said) said.textContent = facts.said;
     const ctx = { book, eu, state, found, toggle };
-    fill(out, facts.node, barsPanel(ctx), spreadPanel(ctx), listPanel(ctx));
+    fill(out, facts.node, barsPanel(ctx), revisedPanel(ctx), spreadPanel(ctx), listPanel(ctx));
   }
 
   // 나라를 비교에 더하거나 뺀다. from: 누른 단추를 다시 찾을 선택자(다시 그린 뒤 초점을 돌려 둔다)

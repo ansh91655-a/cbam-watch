@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 from tools.common.jsonio import read_json
-from tools.countries import OTHER, build, law, workbook
+from tools.countries import OTHER, amend, build, law, workbook
 from tools.publish import calc, countries, factor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -54,6 +54,28 @@ class ValuesTest(unittest.TestCase):
         moved["China"]["7208"] = (direct, indirect, round(total + 0.001, 3), routes)
         self.assertEqual([row[:2] for row in workbook.compare(moved, book)], [("China", "7208")])
 
+    def test_the_amending_act_replaces_whole_sectors_from_its_year(self):
+        at = {row: index for index, row in enumerate(self.values["rows"])}
+        change, = self.values["changes"]
+        self.assertEqual((change["from"], change["act"], change["sectors"]), (2027, "32026R2865", [["TR", "cement"], ["EG", "iron and steel"]]))
+        before, after = self.values["values"], change["values"]
+        # 개정 규정 (EU) 2026/2865 부속서 I의 표에 적힌 값
+        self.assertEqual((before["EG"][at["7208"]], after["EG"][at["7208"]]), (0, [0.734, None, 0.734, "D"]))
+        self.assertEqual((before["TR"][at["25232900"]], after["TR"][at["25232900"]]), (0, [0.824, 0.061, 0.885, ""]))
+        self.assertEqual(after["EG"][at["720219"]], 0)                             # 새 행에도 값이 없는 품목
+        cement = [index for row, index in at.items() if row.startswith("2523")]
+        self.assertEqual([after["EG"][index] for index in cement], [before["EG"][index] for index in cement])   # 바뀌지 않은 부문은 그대로다
+        moved = {code: sum(a != b for a, b in zip(before[code], after[code])) for code in after}
+        self.assertEqual(moved, {"EG": 193, "TR": 6})
+
+    def test_a_sector_read_only_in_part_stops(self):
+        _, changed = amend.read(amend.CHANGES[0]["path"])
+        short = [{**one, "rows": dict(list(one["rows"].items())[:-1])} for one in changed]
+        with self.assertRaises(build.Unreadable):
+            amend.merged(self.tables, short)
+        with self.assertRaises(build.Unreadable):
+            amend.merged(self.tables, [{**changed[0], "name": "Atlantis"}])
+
     def test_nations_must_be_named(self):
         fewer = {**self.names, "countries": self.names["countries"][1:]}
         with self.assertRaises(build.Unreadable):
@@ -83,6 +105,9 @@ class PublishTest(unittest.TestCase):
         names["compare"] = ["CN"]                                                 # 대한민국이 빠졌다
         self.assertTrue(countries.blocking(self.found(names=names)))
         self.assertTrue(countries.blocking(self.found(values={**self.values, "values": {key: one for key, one in self.values["values"].items() if key != "CN"}})))
+        change = self.values["changes"][0]
+        self.assertTrue(countries.blocking(self.found(values={**self.values, "changes": [{**change, "from": 2026}]})))
+        self.assertTrue(countries.blocking(self.found(values={**self.values, "changes": [{**change, "values": {"EG": change["values"]["EG"][:-1]}}]})))
 
     def test_public_form(self):
         body = countries.public(self.terms, self.values, self.names)
@@ -91,6 +116,8 @@ class PublishTest(unittest.TestCase):
         self.assertNotIn("collected/", text)
         self.assertEqual(body["compare"][0], "KR")
         self.assertEqual({len(row) for row in body["values"].values()}, {len(body["rows"])})
+        self.assertEqual([(one["from"], sorted(one["values"]), one["sectors"]) for one in body["changes"]], [(2027, ["EG", "TR"], [["TR", "시멘트"], ["EG", "철강"]])])
+        self.assertIn("2026/2865", body["changes"][0]["source"]["text"])
         # 메뉴의 설명에 적은 국가의 수
         said = re.search(r"countries: \{.*?detail: \"[^\"]*?(\d+)개국", (ROOT / "site/js/nav/map.js").read_text(encoding="utf-8"), re.S)
         self.assertEqual(int(said.group(1)), len(body["countries"]))
@@ -131,6 +158,8 @@ for (const one of eu.goods) one.defaults.forEach((pair, choice) => {
 
 const coil = C.rows(book, eu, path, { good: good('72081000'), year: 2026 });
 const cement = C.rows(book, eu, path, { good: good('25232900'), year: 2027 });
+const pairOf = (code) => good(code).defaults[0];
+const later = Object.fromEntries([2026, 2027, 2028].map((year) => [year, C.rows(book, eu, path, { good: good('72081000'), year }).countries.find((row) => row.code === 'EG')]));
 const at = (found, code) => found.countries.find((row) => row.code === code);
 const brief = (row) => row && { own: row.own, total: row.total, markup: row.markup, marked: row.marked, route: row.route, benchmark: row.benchmark, certificates: row.certificates };
 const rows = [['가', 1], ['나', 2], ['다', 2], ['라', 3]].map(([ko, total], index) => ({ code: `A${index}`, ko, own: true, total, certificates: total }));
@@ -141,6 +170,8 @@ console.log(JSON.stringify({
   apart: apart.slice(0, 5), same, odd: odd.slice(0, 5),
   coil: Object.fromEntries(['KR', 'CN', 'TH', 'VN'].map((code) => [code, brief(at(coil, code))])), other: brief(coil.other),
   cement: { KR: brief(at(cement, 'KR')), VN: brief(at(cement, 'VN')), other: brief(cement.other) },
+  later: Object.fromEntries(Object.entries(later).map(([year, row]) => [year, brief(row)])), turkey: brief(at(cement, 'TR')),
+  revised: ['72081000', '25232900', '76011010'].map((code) => C.revised(book, pairOf(code)).map((one) => [one.code, one.from, one.before.total, one.before.own, one.after.total, one.after.own])),
   place: [C.placeOf(rows, 'A1', 'value'), C.placeOf(rows, 'A3', 'value'), C.placeOf([...rows, { code: 'ZZ', ko: '하', own: false, total: 0.1 }], 'ZZ', 'value')],
   order: C.byValue([rows[3], rows[2], rows[1], rows[0]], 'value').map((row) => row.ko),
   gap: [C.gap(rows[3], rows[1], 'value'), C.gap(rows[3], { total: 0 }, 'value')],
@@ -183,6 +214,15 @@ class CompareTest(unittest.TestCase):
         self.assertLess(coil["TH"]["total"], coil["KR"]["total"])
         self.assertGreater(coil["TH"]["certificates"], coil["KR"]["certificates"])
         self.assertTrue(all(row["own"] for row in coil.values()))
+
+    def test_the_year_of_import_picks_the_table(self):
+        later = self.out["later"]
+        # 이집트의 열간압연 제품: 2026년에는 표에 값이 없어 '그 밖의 나라와 영역'의 값, 2027년부터는 개정 규정의 값
+        self.assertEqual((later["2026"]["own"], later["2026"]["total"]), (False, self.out["other"]["total"]))
+        self.assertEqual([(later[year]["own"], later[year]["total"], later[year]["route"]) for year in ("2027", "2028")], [(True, 0.734, "D")] * 2)
+        self.assertAlmostEqual(later["2027"]["marked"], 0.734 * 1.2, 9)
+        self.assertEqual((self.out["turkey"]["own"], self.out["turkey"]["total"]), (True, 0.885))
+        self.assertEqual(self.out["revised"], [[["EG", 2027, 4.049, False, 0.734, True]], [["TR", 2027, 1.44, False, 0.885, True]], []])
 
     def test_missing_values_use_the_other_table(self):
         cement = self.out["cement"]

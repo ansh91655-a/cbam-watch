@@ -1,6 +1,9 @@
 // 게시 데이터 읽기. 화면 파일은 이 모듈만 거친다.
 // 데이터는 이 사이트의 data/ 폴더에 있는 JSON 파일이다. 한 번 읽은 파일은 다시 읽지 않는다.
 
+import { bookOn } from "./rules/turn.js";
+import { today } from "./ui/format.js";
+
 const cache = new Map();
 const failed = new Set();   // 받지 못한 자료의 이름
 // 받아 둔 것이 있어도 바뀌었는지 서버에 묻고 쓴다. 새 소식은 바로 보이고, 바뀌지 않은 파일은 다시 내려받지 않는다.
@@ -61,8 +64,8 @@ export const documentPages = () => load("documents", { documents: [] }).then((bo
 export const unreachableDocuments = () => load("documents", { documents: [] }).then((body) => body.unreachable || {});
 export const terms = () => load("terms", { terms: [] }).then((body) => body.terms || []);
 export const digests = () => load("digests", { digests: [] }).then((body) => body.digests || []);
-// 규제별 진행 상황: 묶음, 규제마다의 단계와 연혁
-export const regulations = () => load("regulations", { groups: [], regulations: [] });
+// 규제별 진행 상황: 묶음, 규제마다의 단계와 연혁. 날짜가 정해진 시행은 그날부터 바뀐 모습으로 돌려준다
+export const regulations = () => load("regulations", { groups: [], regulations: [] }).then((body) => bookOn(body, today()));
 // 입법 절차: EU 기관의 역할, 법령의 종류, 절차마다의 단계와 근거 자료(tools/publish/procedures.py). 없으면 빈 것으로 본다(세부 절차만 보이지 않는다)
 export const procedures = () => load("procedures", {}).then((body) => ({ institutions: [], acts: [], codes: [], kinds: [], sources: {}, ...body }));
 // 품목 코드 조회에 쓰는 목록: 현행 부속서(current)와 확대 개정안의 합의 문안이 더하는 품목(proposed)

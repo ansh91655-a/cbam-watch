@@ -1,11 +1,16 @@
 {
  "about": "국가별 기본값 비교(#countries)의 설명 글. 값은 data/countryvalues.json에 있다(tools/countries/build.py가 법령의 표에서 만든다). 글마다 근거 대목(evidence)을 달고 tools/publish/countries.py가 받아 둔 글과 대조한다.",
- "asOf": "2026-12-23",
+ "asOf": "2026-12-30",
  "sources": [
   {
    "key": "defaults",
    "text": "기본값 이행규정 (EU) 2025/2621 부속서 I(정정 규정 (EU) 2026/1740으로 대체된 표)",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1740"
+  },
+  {
+   "key": "amended",
+   "text": "기본값 개정 규정 (EU) 2026/2865(2027년 1월 1일 적용)",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2865"
   },
   {
    "key": "act",
@@ -72,6 +77,34 @@
      "Where a country or territory is explicitly listed but no value is provided or the relevant field shows “–”, the default value for the respective good from the table “Other countries and territories” needs to be selected."
     ]
    }
+  },
+  {
+   "key": "revised",
+   "text": "2026년 12월 29일 유럽연합 관보에 게재된 개정 규정 (EU) 2026/2865는 튀르키예 시멘트 부문과 이집트 철강 부문의 기본값을 바꾸었고 2027년 1월 1일부터 적용됩니다. 이 화면은 2027년 이후 수입분에 바뀐 값을, 2026년 수입분에 바뀌기 전의 값을 적용합니다. 대한민국의 기본값 표는 바뀌지 않았습니다.",
+   "source": "amended",
+   "links": [
+    {
+     "href": "#law-32026R2865",
+     "text": "개정 규정 보기"
+    }
+   ],
+   "evidence": [
+    {
+     "path": "collected/archive/pages/eu-acts/32026R2865.txt",
+     "contains": [
+      "Annex I is amended in accordance with Annex I to this Regulation;",
+      "In the table for Türkiye, the rows for the goods in the cement sector are replaced by the following:",
+      "It shall apply from 1 January 2027."
+     ]
+    },
+    {
+     "path": "collected/archive/pages/eu-tables/countries-2027.txt",
+     "contains": [
+      "[표 16] Egypt",
+      "[바뀐 부문] iron and steel"
+     ]
+    }
+   ]
   },
   {
    "key": "markup",
