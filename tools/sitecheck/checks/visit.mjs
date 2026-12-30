@@ -59,7 +59,7 @@ async function conditions(page, fail) {
 
 // 역할을 적지 않은 주소로 옮겨 가면 화면이 제 주소를 고쳐 적는다. 그때에도 탭의 이름이 그 화면의 것이어야 한다
 async function titles(page, fail) {
-  for (const [view, name] of [["#prepare", "준비 목록"], ["#roadmap", "신고 일정"]]) {
+  for (const [view, name] of [["#prepare", "준비 목록"], ["#roadmap", "첫 CBAM 신고"]]) {
     await go(page, "#price");
     await go(page, view);
     const title = await page.title();
