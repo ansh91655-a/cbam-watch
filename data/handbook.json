@@ -135,6 +135,25 @@
    "text": "EU 집행위원회 규정안 COM(2026) 619(이행규정 (EU) 2026/1412를 인용)",
    "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:52026PC0619",
    "path": "collected/archive/pages/eur-lex-docs/52026PC0619.txt"
+  },
+  "ec-verification": {
+   "text": "EU 집행위원회 CBAM 검증 안내(Verification of CBAM emissions)",
+   "short": "EU 집행위원회 CBAM 검증 안내",
+   "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-verification_en",
+   "path": "collected/archive/pages/ec-verification/verification-2026-12-30_en.txt"
+  },
+  "accreditation-state": {
+   "text": "CBAM 인정 현황(State-of-play CBAM accreditation), 2026년 12월 18일자",
+   "short": "CBAM 인정 현황(2026-12-18)",
+   "url": "https://taxation-customs.ec.europa.eu/document/download/a782dacf-ab68-44cc-986c-28fd1b4daa94_en?filename=State-of-play%20CBAM%20accreditation.pdf",
+   "path": "originals/text/a782dacf-ab68-44cc-986c-28fd1b4daa94/3b5ed8c15071.txt"
+  },
+  "motir-ksa": {
+   "text": "산업통상부 보도자료: 유럽연합 탄소국경조정제도(CBAM) 국내 첫 검증기관 인정",
+   "short": "산업통상부 보도자료(2026-11-12)",
+   "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172398/view?mno=&pageIndex=1",
+   "path": "collected/archive/pages/kr-gov/motir-172398-ksa-verifier.txt",
+   "lang": "ko"
   }
  },
  "chapters": [
@@ -7517,6 +7536,99 @@
        "tone": "go"
       }
      }
+    },
+    {
+     "id": "find-verifier",
+     "title": "인정받은 검증기관의 확인",
+     "body": [
+      "EU 집행위원회는 인정받은 CBAM 검증기관의 목록을 검증 안내 페이지에 게시한다고 안내합니다. 2026년 12월 30일 현재 그 페이지에는 목록이 게시되어 있지 않습니다.",
+      "인정 여부와 범위는 국가인정기구가 발급한 인정서로 확인할 수 있습니다. 검증기관은 인정받은 활동군에 대해서만 검증보고서를 발행할 수 있으므로, 인정서에 적힌 활동군에 생산 제품이 포함되는지가 확인할 사항입니다.",
+      "국내에서는 한국표준협회가 2026년 11월 5일 이탈리아 국가인정기구(Accredia)에서 인정을 받았습니다.",
+      "집행위원회의 인정 현황 문서(2026년 12월 18일자)에는 신청을 받을 준비가 된 국가인정기구가 22곳으로 집계되어 있습니다. 제3국에 설립된 신청인의 신청을 이미 받고 있는 곳은 아래 7곳입니다."
+     ],
+     "table": {
+      "head": [
+       "국가",
+       "국가인정기구"
+      ],
+      "rows": [
+       [
+        "프랑스",
+        "Comité français d’accréditation (COFRAC)"
+       ],
+       [
+        "그리스",
+        "Hellenic Accreditation System (ESYD)"
+       ],
+       [
+        "이탈리아",
+        "Ente Italiano di Accreditamento (Accredia)"
+       ],
+       [
+        "네덜란드",
+        "Raad voor Accreditatie (RvA)"
+       ],
+       [
+        "폴란드",
+        "Polskie Centrum Akredytacji (PCA)"
+       ],
+       [
+        "슬로바키아",
+        "Slovak National Accreditation Service (SNAS)"
+       ],
+       [
+        "스웨덴",
+        "Swedish Board for Accreditation and Conformity Assessment (Swedac)"
+       ]
+      ]
+     },
+     "basis": [
+      {
+       "source": "ec-verification",
+       "contains": [
+        "The list of accredited CBAM verifiers will be published on this page."
+       ]
+      },
+      {
+       "source": "accreditation-state",
+       "contains": [
+        "Hellenic Accreditation System (ESYD)",
+        "Comité français d'accréditation (COFRAC)",
+        "Slovak National Accreditation Service (SNAS)"
+       ]
+      },
+      {
+       "source": "motir-ksa",
+       "contains": [
+        "국내 검증기관 1곳(한국표준협회)이 11.5.(목) 이탈리아 국가인정기구(Accredia)로부터"
+       ]
+      },
+      {
+       "act": "32025R2551",
+       "part": "art-6",
+       "contains": [
+        "The accreditation certificate shall contain at least the following information:",
+        "the scope of accreditation and groups of activities"
+       ]
+      },
+      {
+       "act": "32025R2551",
+       "part": "annex-ii",
+       "contains": [
+        "for the group of activities referred to in Annex I for which the verifier is accredited"
+       ]
+      }
+     ],
+     "see": [
+      {
+       "href": "#law-32025R2551.annex-i",
+       "text": "CBAM 활동군 목록"
+      },
+      {
+       "href": "#toolkit",
+       "text": "상담과 검증 문의"
+      }
+     ]
     },
     {
      "id": "principles",

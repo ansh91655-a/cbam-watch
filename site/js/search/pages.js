@@ -11,6 +11,8 @@ const SECTORS = [["steel", "철강", ["steel", "강재"]], ["aluminium", "알루
 const PLACES = [
   { href: "#prepare-operator", name: "고객사(EU 수입자)에 보낼 자료", about: "보낼 자료, 받는 사람, 고객사의 신고 기한, 작성 양식",
     words: ["보낼 자료", "고객 요청 자료", "고객사 요청 자료", "수입자 요청 자료", "요청 자료", "요구 자료", "제출 자료", "고객사", "바이어", "수출기업 준비 사항"] },
+  { href: "#handbook-verification.find-verifier", name: "인정받은 검증기관의 확인", about: "EU 공식 목록의 게시 위치, 인정서로 확인할 사항, 신청을 받는 국가인정기구",
+    words: ["검증기관", "검증기관 목록", "검증기관 명단", "인정기관", "국가인정기구", "검증업체"] },
 ];
 
 export const PAGES = [

@@ -7104,8 +7104,8 @@
   },
   {
    "id": "20261207-ec-registry-2ad63a",
-   "title": "CBAM 등록부 안내 페이지에 CBAM 검증기관 목록 열람 링크 게시",
-   "summary": "EU 집행위원회의 CBAM 등록부 안내 페이지에 CBAM 검증기관 목록을 열람할 수 있는 링크(Consult the lists of CBAM verifiers)가 게시되었습니다.",
+   "title": "CBAM 검증기관 목록의 게시 위치 안내",
+   "summary": "EU 집행위원회의 CBAM 등록부 안내 페이지에 CBAM 검증기관 목록을 열람하는 링크(Consult the lists of CBAM verifiers)가 2026년 12월 7일에 확인되었으나, 12월 30일에 다시 확인한 페이지에는 이 링크가 없습니다. 집행위원회는 인정받은 CBAM 검증기관의 목록을 CBAM 검증 안내 페이지에 게시한다고 안내하며, 12월 30일 현재 그 페이지에는 목록이 게시되어 있지 않습니다.",
    "kind": "제도 안내",
    "topic": "verify",
    "importance": "보통",
@@ -7115,13 +7115,13 @@
    ],
    "sourceCode": "ec-registry",
    "sourceName": "EC CBAM Registry",
-   "link": "https://taxation-customs.ec.europa.eu/node/2237/latest_en",
+   "link": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-verification_en",
    "published": "",
    "impact": "",
-   "brief": true,
    "listed": "2026-12-07",
    "checkedAt": "2026-12-07T08:20:35+09:00",
-   "authoring": "자동"
+   "authoring": "자동",
+   "revised": "2026-12-30"
   },
   {
    "id": "20261208-carbon-pulse-448a94",

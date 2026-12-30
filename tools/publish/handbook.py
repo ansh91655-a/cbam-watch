@@ -4,7 +4,7 @@
 
 꼴
   {"asOf": "2026-11-14", "lead": "해설서를 소개하는 한두 문장",
-   "sources": {"ets-directive": {"text": "EU 배출권거래제 지침 …", "url": "https://…", "path": "받아 둔 글의 저장소 안 경로", "short"?: "짧은 이름"}},   선택
+   "sources": {"ets-directive": {"text": "EU 배출권거래제 지침 …", "url": "https://…", "path": "받아 둔 글의 저장소 안 경로", "short"?: "짧은 이름", "lang"?: "ko"(국문이 원문)}},   선택
    "numbers": [{"value": "50톤", "label": "무엇의 값인지", "href": "#handbook-scope.de-minimis"}, …],   선택. 목차에 크게 보이는 수. 값은 가리키는 절의 글에 있어야 한다
    "chapters": [{"id", "title", "lead", "scope"?, "points"?: [{"text": "장의 요점 한 문장", "section": "그 내용이 있는 절의 id"}, …], "sections": [{
        "id", "title",
@@ -226,6 +226,11 @@ def _href_problem(href, known, places=None):
     return ""
 
 
+def _korean(one, sources):
+    """국문이 원문인 근거인지(sources에 lang: ko로 적은 우리 정부의 보도자료 등)."""
+    return isinstance(sources, dict) and (sources.get(one.get("source")) or {}).get("lang") == "ko"
+
+
 def basis_shape(where, basis, sources=()):
     """근거의 꼴: 문서(act 또는 sources에 적은 source)와, 그 문서에 있는 영문 대목(contains)."""
     found = []
@@ -237,7 +242,7 @@ def basis_shape(where, basis, sources=()):
             found.append((where, "근거에 act(또는 source)와 contains(영문 대목)가 있어야 함"))
         elif one.get("source") and one["source"] not in sources:
             found.append((where, f"sources에 없는 근거 문서: {one['source']}"))
-        elif any(not isinstance(phrase, str) or len(_squeeze(phrase)) < PHRASE_MIN or HANGUL.search(phrase) for phrase in phrases):
+        elif any(not isinstance(phrase, str) or len(_squeeze(phrase)) < PHRASE_MIN or (HANGUL.search(phrase) and not _korean(one, sources)) for phrase in phrases):
             found.append((where, f"근거 대목은 원문의 영문 그대로 {PHRASE_MIN}자 이상이어야 함"))
     return found
 
