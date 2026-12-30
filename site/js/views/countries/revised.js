@@ -19,7 +19,7 @@ export function revisedPanel(ctx) {
   ]));
   return h("section", { class: "panel ct-panel ct-revised", "aria-labelledby": "h-ct-revised" }, [
     h("h2", { id: "h-ct-revised", text: `${year}년에 기본값이 바뀌는 국가` }),
-    h("p", { class: "sub calc-sub" }, [h("span", { text: `이 품목의 총배출 기본값(tCO2e/t)이며 마크업을 더하기 전의 값입니다. ${year}년 1월 1일 이후 수입분에 바뀐 값을 적용했습니다. 근거: ` }), sourceLink(found[0].source)]),
+    h("p", { class: "sub calc-sub" }, [h("span", { text: `이 품목의 총배출 기본값(tCO2e/t)이며 마크업을 더하기 전의 값입니다. ${year}년 1월 1일 이후 수입분에는 바뀐 값이 적용됩니다. 근거: ` }), sourceLink(found[0].source)]),
     stackable(table(["국가", { text: `${year - 1}년 수입분`, num: true }, { text: `${year}년 이후 수입분`, num: true }, { text: "차이", num: true }], rows, `${year}년에 기본값이 바뀌는 국가`)),
   ]);
 }
