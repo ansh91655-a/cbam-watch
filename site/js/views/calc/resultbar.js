@@ -3,6 +3,7 @@
 // 값이 바뀐 것은 화면의 상태 줄(role=status)이 따로 알리므로 이 줄은 화면 낭독기에 알리지 않는다.
 import { fill, h } from "../../ui/dom.js";
 
+const ABOVE = 100000;   // 화면의 위로 넓혀 보는 길이(px)
 const SEEN = 96;   // 결과가 이만큼 화면에 들어오면 숨긴다(px)
 
 // out: 결과가 놓이는 자리. 돌려주는 것: { node, say([[이름, 값], …] 또는 결과가 없으면 null) }
@@ -16,10 +17,11 @@ export function resultBar(out) {
   let below = false, ready = false;
   const turn = () => { node.hidden = !(below && ready); };
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      below = !entry.isIntersecting && entry.boundingClientRect.top > 0;   // 결과를 지나쳐 내려간 때에는 붙이지 않는다
+    // 화면의 위쪽으로는 끝없이 넓혀 본다: 결과를 지나쳐 내려간 때에도 '보인 것'으로 치므로, 맨 위로 단숨에 돌아와도 바뀐 것을 안다
+    new IntersectionObserver((entries) => {
+      below = !entries[entries.length - 1].isIntersecting;
       turn();
-    }, { rootMargin: `0px 0px -${SEEN}px 0px` }).observe(out);
+    }, { rootMargin: `${ABOVE}px 0px -${SEEN}px 0px` }).observe(out);
   }
   return { node, say(rows) {
     ready = Boolean(rows);

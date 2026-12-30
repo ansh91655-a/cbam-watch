@@ -7,7 +7,8 @@ SCRIPT = """
 import { blocks, folded } from "./site/js/cn/goodslist.js";
 import { asked, codeHref, hrefFor } from "./site/js/cn/find.js";
 const row = (code, ko, also) => ({ code, ko, text: "", also });
-const rows = [row("73181100", "코치 스크루"), row("73181210", "나무나사"), row("73181290", "나무나사"), row("73181639", "너트"), row("73181640", "블라인드 리벳 너트"), row("73182200", "와셔")];
+const heads = ["볼트", "너트", "스크루"];   // 업계에서 부르는 말은 네 자리 코드가 함께 쓴다(실제 자료와 같게)
+const rows = [row("73181100", "코치 스크루", heads), row("73181210", "나무나사", heads), row("73181290", "나무나사", heads), row("73181639", "너트", heads), row("73181640", "블라인드 리벳 너트", heads), row("73182200", "와셔", heads)];
 const names = (list) => list.map((one) => [one.word || one.code, one.lines.map((line) => line.code)]);
 const many = Array.from({ length: 31 }, (_, at) => row(String(73180000 + at * 7), "품목"));
 const cut = (count, limit) => { const { now, rest } = folded(blocks(many.slice(0, count)), limit); return [now.reduce((sum, one) => sum + one.lines.length, 0), rest, now[0].count]; };

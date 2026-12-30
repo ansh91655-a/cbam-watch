@@ -8,7 +8,7 @@ const SUBHEADING = 6;   // 묶는 자릿수: HS 코드의 여섯 자리(소호)
 // 이름이 맞는 품목이 없거나 모두 맞으면 따로 떼지 않는다.
 export function blocks(lines, word = "") {
   const words = wordsOf(word);
-  const near = words.length ? nearest(lines, words, (one) => ({ name: `${one.ko || ""}|${one.text}`, trade: one.also })) : [];
+  const near = words.length ? nearest(lines, words, (one) => ({ name: `${one.ko || ""}|${one.text}`, trade: [] })) : [];   // 업계에서 부르는 말(also)은 네 자리 코드가 함께 쓰는 것이라 그 아래의 품목을 가리지 못한다
   const first = near.length < lines.length ? near : [];
   const groups = new Map();
   for (const one of lines) {

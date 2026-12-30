@@ -11,7 +11,6 @@
 /* 결과 줄이 있는 동안: 맨 위로 단추를 그 위로 올리고, 초점을 옮긴 칸이 줄에 가리지 않게 한다 */
 body:has(.result-bar:not([hidden])) .to-top { bottom: 84px; }
 .calc-box :is(input, select, button, a) { scroll-margin-bottom: 90px; }
-.calc-out { scroll-margin-top: calc(var(--head-h, 64px) + 16px); }
 .calc-out:focus { outline: none; }
 @media (max-width: 640px) {
   .result-bar-in { gap: 10px 14px; }

@@ -62,12 +62,13 @@ class PassagesTest(unittest.TestCase):
 class PiecesTest(unittest.TestCase):
     def test_the_text_is_cut_at_the_marks_and_stays_whole(self):
         script = ("import { pieces } from './site/js/views/handbook/passages.js';"
-                  "console.log(JSON.stringify([pieces('abcdef', [[1, 3], [4, 6]]), pieces('abc', []), pieces('abc', [[0, 3]])]));")
+                  "console.log(JSON.stringify([pieces('abcdef', [[1, 3], [4, 6]]), pieces('abc', []), pieces('abc', [[0, 3]]), pieces('𝑆𝐸 = 𝐶 ∙ 𝐵', [[5, 10]])]));")
         done = subprocess.run(["node", "--input-type=module", "-e", script], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr[-800:])
-        cut, plain, full = json.loads(done.stdout)
+        cut, plain, full, formula = json.loads(done.stdout)
         self.assertEqual([(one["text"], one["on"]) for one in cut], [("a", False), ("bc", True), ("d", False), ("ef", True)])
         self.assertEqual([(one["text"], one["on"]) for one in plain + full], [("abc", False), ("abc", True)])
+        self.assertEqual([(one["text"], one["on"]) for one in formula], [("𝑆𝐸 = ", False), ("𝐶 ∙ 𝐵", True)])   # 식의 글자는 두 칸이지만 하나로 센다
 
 
 if __name__ == "__main__":

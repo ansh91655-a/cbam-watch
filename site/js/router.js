@@ -59,11 +59,18 @@ export function moveTo(hash) {
 }
 
 // 화면에 있는 접는 칸들과, 저마다 펼쳐져 있는지. 뒤로 가기로 돌아왔을 때 펼쳐 보던 것을 다시 펼친다(접힌 채로 두면 읽던 글이 사라지고 스크롤 자리도 어긋난다).
-const folds = () => [...document.querySelectorAll("main details")];
+// 접는 칸은 details이거나, 누르면 펼치는 단추(data-fold. 해설서의 근거 문장)다.
+const folds = () => [...document.querySelectorAll("main details, main button[data-fold]")];
+const isOpen = (fold) => (fold.matches("button") ? fold.getAttribute("aria-expanded") === "true" : fold.open);
+function turnFold(fold, open) {
+  if (isOpen(fold) === open) return;
+  if (fold.matches("button")) fold.click();
+  else fold.open = open;
+}
 
 function reopen(open) {
   const now = folds();
-  if (now.length === open.length) now.forEach((fold, at) => { if (fold.open !== open[at]) fold.open = open[at]; });
+  if (now.length === open.length) now.forEach((fold, at) => turnFold(fold, open[at]));
 }
 
 // 화면이 두 번 그려질 때까지 기다린다. 그림과 품목 정보는 화면이 놓인 다음 차례에 채워지고, 그때 위쪽이 길어지면 자리가 밀린다.
@@ -93,7 +100,7 @@ export function onRoute(handler) {
     window.dispatchEvent(new HashChangeEvent("hashchange"));
   });
   window.addEventListener("hashchange", async () => {
-    left.set(here, { y: lastY, open: folds().map((fold) => fold.open) });
+    left.set(here, { y: lastY, open: folds().map(isOpen) });
     here = location.hash;
     const mine = ++turn;
     const byLink = performance.now() - clickedAt < CLICK_MS;

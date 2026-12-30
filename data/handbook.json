@@ -1885,7 +1885,7 @@
      "title": "승인된 CBAM 신고인과 간접 세관 대리인",
      "body": [
       "CBAM 제품은 승인된 CBAM 신고인(authorised CBAM declarant)만 EU로 수입할 수 있습니다. 회원국에 설립된 수입자는 수입하기 전에 CBAM 등록부를 통해 이 지위를 신청해야 합니다. 소량 면제(제2a조)를 받는 수입자는 단일 중량 임계값을 넘을 것으로 예상할 때 신청합니다. 신청인이 설립된 회원국의 관할당국이 지위를 주며, 이 지위는 모든 회원국에서 인정됩니다.",
-      "수입자가 회원국에 설립되어 있지 않으면 간접 세관 대리인(indirect customs representative)이 지위를 받아야 합니다. 수입자가 소량 면제를 받는 경우에도 간접 세관 대리인은 수입하기 전에 이 지위를 받아야 합니다. 간접 세관 대리인이 신고인으로 일하면 그 수입자를 대신해 수입한 제품에 대해 수입자의 의무를 집니다. 노르웨이나 아이슬란드에 설립된 수입자는 2027년 1월 1일부터 CBAM 목적의 간접 세관 대리인을 두지 않아도 됩니다.",
+      "수입자가 지정한 간접 세관 대리인(indirect customs representative)이 승인된 CBAM 신고인으로 일하기로 동의하면, 그 대리인이 신고인이 됩니다. 수입자가 회원국에 설립되어 있지 않으면 간접 세관 대리인이 지위를 받아야 합니다. 수입자가 소량 면제를 받는 경우에도 간접 세관 대리인은 수입하기 전에 이 지위를 받아야 합니다. 간접 세관 대리인이 신고인으로 일하면 그 수입자를 대신해 수입한 제품에 대해 수입자의 의무를 집니다. 노르웨이나 아이슬란드에 설립된 수입자는 2027년 1월 1일부터 CBAM 목적의 간접 세관 대리인을 두지 않아도 됩니다.",
       "관할당국은 신청을 받은 날부터 120일 안에 평가합니다. 추가 정보를 요구하면 기한을 30일까지 늘릴 수 있으며, 이때 평가 기간은 신청을 받은 날부터 180일을 넘을 수 없습니다. 2026년 3월 31일까지 신청한 수입자나 간접 세관 대리인은 관할당국이 결정할 때까지 잠정적으로 수입을 이어 갈 수 있습니다.",
       "신청한 해에 앞선 두 회계연도 가운데 설립되어 있지 않았던 기간이 조금이라도 있는 신청인에게는 담보(guarantee)를 요구합니다. 신고인은 신고서 제출을 다른 사람에게 맡길 수 있지만, 의무를 지키는 책임은 신고인에게 남습니다.",
       "관할당국은 아래 네 가지 기준을 모두 갖춘 신청인에게 지위를 줍니다."
@@ -1930,7 +1930,8 @@
         "An authorised CBAM declarant may delegate the submission of CBAM declarations as referred to in Article 6 to a person acting on behalf and in the name of that authorised CBAM declarant. The authorised CBAM declarant shall remain responsible for compliance with the obligations applicable to it under this Regulation.",
         "1b. Where Article 2a applies, the importer shall submit the application for an authorisation in cases where that importer expects to exceed the single mass-based threshold.",
         "1a. An indirect customs representative shall obtain the status of authorised CBAM declarant prior to importing goods into the customs territory of the Union.",
-        "irrespective of whether the importer is exempted from the obligations under this Regulation pursuant to Article 2a"
+        "irrespective of whether the importer is exempted from the obligations under this Regulation pursuant to Article 2a",
+        "is appointed by an importer in accordance with Article 18 of Regulation (EU) No 952/2013 and agrees to act as authorised CBAM declarant"
        ]
       },
       {
@@ -4287,14 +4288,14 @@
        "act": "32026R1740",
        "part": "annex-i-2",
        "contains": [
-        "For the calculation of the number of CBAM certificates, the default va"
+        "For the calculation of the number of CBAM certificates, the default values of the column ‘total emissions’ shall be selected and increased as follows:"
        ]
       },
       {
        "act": "32025R2621",
        "part": "art-1",
        "contains": [
-        "1. Where the embedded emissions in imported goods are determined on th"
+        "1. Where the embedded emissions in imported goods are determined on the basis of default values in accordance with Article 7(2), point (b), of Regulation (EU) 2023/956, the default values laid down in Annex I to this Regulation shall be used."
        ]
       }
      ]

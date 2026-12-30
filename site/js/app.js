@@ -143,9 +143,11 @@ function nameOf(view, given, main) {
   return (heading && heading.textContent.trim()) || NAMES[view] || "";
 }
 
+let turn = 0;  // 몇 번째로 그리는 화면인지
+
 async function show(route) {
-  const hash = location.hash;
-  note(route.name, NAMES[route.name], hash);  // 의견에 붙일 '방금 보던 화면'. 이름은 다 그린 뒤에 다시 적는다
+  const mine = ++turn;
+  note(route.name, NAMES[route.name], location.hash);  // 의견에 붙일 '방금 보던 화면'. 이름은 다 그린 뒤에 다시 적는다
   markNav(route.name);
   placeInk();
   const main = document.getElementById("main");
@@ -156,10 +158,10 @@ async function show(route) {
   } catch (error) {
     main.replaceChildren(empty("화면을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."));
   }
-  if (location.hash === hash) {  // 그리는 사이에 다른 화면으로 옮겨 갔으면 그 화면의 이름을 덮지 않는다
+  if (mine === turn) {  // 그리는 사이에 다른 화면으로 옮겨 갔으면 그 화면의 이름을 덮지 않는다. 화면이 제 주소를 고쳐 적기도 하므로(#prepare → #prepare-operator) 주소로 가리지 않는다
     const name = nameOf(route.name, title, main);
     document.title = [name, SITE_NAME].filter(Boolean).join(" - ");
-    note(route.name, name, hash);
+    note(route.name, name, location.hash);
     showReport(route.name);
   }
   delete document.documentElement.dataset.opening;  // 여는 동안의 빈 틀에만 쓰는 표시(js/early.js)

@@ -57,6 +57,45 @@ async function conditions(page, fail) {
   if (again.count !== whole.count || again.text || await scrollY(page)) fail("#news", "지금 보는 메뉴를 다시 눌러도 처음 모습으로 열리지 않음");
 }
 
+// 역할을 적지 않은 주소로 옮겨 가면 화면이 제 주소를 고쳐 적는다. 그때에도 탭의 이름이 그 화면의 것이어야 한다
+async function titles(page, fail) {
+  for (const [view, name] of [["#prepare", "준비 목록"], ["#roadmap", "신고 일정"]]) {
+    await go(page, "#price");
+    await go(page, view);
+    const title = await page.title();
+    if (!title.includes(name)) fail(view, `탭의 이름이 앞 화면의 것으로 남음: ${title}`);
+  }
+}
+
+// 해설서의 근거 문장을 펼쳐 읽다가 다른 화면에 다녀오면 그대로 펼쳐져 있어야 한다
+async function folded(page, fail) {
+  const view = "#handbook-defaults";
+  await go(page, view);
+  await page.evaluate(() => document.querySelectorAll(".psg-open")[1].click());
+  await page.waitForSelector(".psg-group", { timeout: 5000 }).catch(() => fail(view, "근거 문장이 펼쳐지지 않음"));
+  await page.evaluate(() => { const last = [...document.querySelectorAll(".psg-way")].pop(); if (last) window.scrollTo(0, last.getBoundingClientRect().top + window.scrollY - 400); });
+  await pause(200);
+  const was = await roundTrip(page);
+  const now = await scrollY(page);
+  if (!await page.$(".psg-group")) fail(view, "뒤로 돌아오면 펼친 근거 문장이 닫혀 있음");
+  if (Math.abs(now - was) > NEAR) fail(view, `근거 문장을 펼친 채 뒤로 돌아오면 자리가 어긋남: ${was} → ${now}`);
+}
+
+// 비용 추정의 결과 줄: 결과가 화면 아래에 있을 때만 보인다. 맨 위와 맨 아래로 단숨에 옮겨도 맞아야 한다
+async function resultLine(page, fail) {
+  const view = "#calc-73181535";
+  await go(page, view);
+  const seen = async (y) => {
+    await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
+    await pause(300);
+    return page.evaluate(() => ({ shown: !document.querySelector(".result-bar").hidden, below: document.querySelector(".calc-out").getBoundingClientRect().top > window.innerHeight }));
+  };
+  for (const y of [0, 1e6, 0]) {
+    const { shown, below } = await seen(y);
+    if (shown !== below) fail(view, `결과가 화면 ${below ? "아래에 있는데 결과 줄이 없음" : "아래에 없는데 결과 줄이 보임"}`);
+  }
+}
+
 // 자료 하나를 끊은 채 열면 '없다'가 아니라 '불러오지 못했다'고 하고, 다시 이어진 뒤 누르면 나온다: [주소, 끊을 자료, 다시 나와야 할 것]
 const CUTS = [["#news", "data/items.json", ".news-group"], ["#news", "data/topics.json", ".news-group"], ["#search-인증서", "data/items.json", ".search-body a[href^='#item-']"],
   ["#calendar", "data/duties.json", "#main table, #main li time"], ["#toolkit", "data/toolkit.json", "#main a[href^='#toolkit-']"], ["#terms", "data/terms.json", "#main .term-table"], ["#calc", "data/calc.json", "#main form, #main select"],
@@ -85,7 +124,7 @@ export async function visit(browser, base) {
   for (const width of [390, 1440]) {
     const fail = (where, why) => failures.push({ check: "visit", where: `${where} (너비 ${width})`, why });
     const { page, took } = await open(browser, base, width);
-    for (const step of [examples, returns, conditions]) { await step(page, fail); checked += 1; }
+    for (const step of [examples, returns, conditions, titles, folded, resultLine]) { await step(page, fail); checked += 1; }
     for (const error of took()) fail("화면 오류", error);
     await page.close();
     for (const cut of CUTS) { await unloaded(browser, base, width, fail, cut); checked += 1; }

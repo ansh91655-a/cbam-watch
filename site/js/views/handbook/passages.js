@@ -6,16 +6,18 @@ import { empty, h } from "../../ui/dom.js";
 const SHOW = "근거 문장 보기";
 const HIDE = "근거 문장 닫기";
 
-// 글을 표시할 자리에서 나눈다: [{ text, on }]
+// 글을 표시할 자리에서 나눈다: [{ text, on }]. 자리는 글자의 수로 센 것이다(식에 쓰는 𝑆 같은 글자는 자바스크립트의 글에서 두 칸이라, 글자로 펼쳐서 자른다)
 export function pieces(text, marks) {
+  const chars = [...text];
+  const cut = (start, end) => chars.slice(start, end).join("");
   const found = [];
   let rest = 0;
   for (const [start, end] of marks || []) {
-    if (start > rest) found.push({ text: text.slice(rest, start), on: false });
-    found.push({ text: text.slice(start, end), on: true });
+    if (start > rest) found.push({ text: cut(rest, start), on: false });
+    found.push({ text: cut(start, end), on: true });
     rest = end;
   }
-  if (rest < text.length) found.push({ text: text.slice(rest), on: false });
+  if (rest < chars.length) found.push({ text: cut(rest), on: false });
   return found;
 }
 
@@ -49,7 +51,7 @@ export function passageBox(chapterId, sectionId, count, name) {
   const id = `hb-psg-${name}`;
   const box = h("div", { class: "psg", id, hidden: true });
   const word = h("span", { text: SHOW });
-  const button = h("button", { type: "button", class: "linklike psg-open", "aria-expanded": "false", "aria-controls": id }, [word, h("span", { class: "count", text: ` ${count}개` })]);
+  const button = h("button", { type: "button", class: "linklike psg-open", "data-fold": "", "aria-expanded": "false", "aria-controls": id }, [word, h("span", { class: "count", text: ` ${count}개` })]);
   let filled = false;
   button.addEventListener("click", async () => {
     const open = box.hidden;
@@ -57,6 +59,7 @@ export function passageBox(chapterId, sectionId, count, name) {
     button.setAttribute("aria-expanded", String(open));
     word.textContent = open ? HIDE : SHOW;
     if (!open || filled) return;
+    box.replaceChildren(h("p", { class: "psg-note", role: "status", text: "근거 문장을 불러오는 중입니다." }));
     const rows = (await data.passages(chapterId))[sectionId] || [];
     filled = rows.length > 0;
     box.replaceChildren(...(filled ? [
