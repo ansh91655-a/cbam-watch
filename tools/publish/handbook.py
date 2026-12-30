@@ -407,8 +407,8 @@ def blocking(found):
     return [row for row in found if not row[1].startswith(DRIFT)]
 
 
-def public(body, known=None):
-    """사이트에 싣는 모양: 근거의 영문 대목을 빼고 이름을 붙인다. 용어 풀이는 장과 절의 자리와 함께 한데 모은다."""
+def public(body, known=None, passages=None):
+    """사이트에 싣는 모양: 근거의 영문 대목을 빼고 이름을 붙인다. passages는 절마다의 근거 문장 수(passages.write가 돌려준 것)로, 화면이 펼치는 단추를 둘지 정하는 데 쓴다. 용어 풀이는 장과 절의 자리와 함께 한데 모은다."""
     chapters, terms = [], []
     sources = body.get("sources") if isinstance(body.get("sources"), dict) else {}
     for chapter in body.get("chapters", []):
@@ -432,6 +432,8 @@ def public(body, known=None):
                 elif not known or one["act"] in known["acts"]:
                     row["basis"].append({"act": one["act"], "part": one.get("part", ""),
                                          "label": crossrefs.label(known, one["act"], one.get("part", "")) if known and one["act"] in known["acts"] else one["act"]})
+            if (passages or {}).get(f"{chapter['id']}.{section['id']}"):
+                row["passages"] = passages[f"{chapter['id']}.{section['id']}"]
             sections.append(row)
             terms += [{**term, "chapter": chapter["id"], "section": section["id"], **scope} for term in section.get("terms") or []]
         points = {"points": chapter["points"]} if chapter.get("points") else {}

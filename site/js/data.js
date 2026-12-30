@@ -89,6 +89,8 @@ export const calc = () => load("calc", { goods: [] });
 export const ukcalc = () => load("ukcalc", { goods: [], quarters: [] });
 // 국가별 기본값 비교의 자료: 법령의 나라별 표에 적힌 값(js/countries/compare.js의 unpack이 편다).
 export const countries = () => load("countries", { countries: [] });
+// 해설서의 근거 문장(tools/publish/passages.py): 장 하나의 { 절: [문단] }. 받지 못하면 빈 표
+export const passages = (chapter) => (/^[a-z-]+$/.test(String(chapter)) ? load(`passages/${chapter}`, {}) : Promise.resolve({}));
 // CBAM 해설서(tools/publish/handbook.py): 장과 절, 절마다의 근거 조문, 한데 모은 용어 풀이
 export const handbook = () => load("handbook", { chapters: [] }).then((body) => ({ chapters: [], terms: [], ...body }));
 // 해설서의 그림만 모은 것("장.절"마다 하나, tools/publish/figures/shelf.py). 다른 메뉴가 그림을 놓을 때 쓴다(js/figure/book.js)

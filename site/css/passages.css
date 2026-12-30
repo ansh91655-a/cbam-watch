@@ -1,0 +1,21 @@
+/* 해설서의 근거 문장(js/views/handbook/passages.js): 절 아래에 펼치는 규정 원문의 문단. 왼쪽에 영문, 오른쪽에 국문을 나란히 두고 좁은 화면에서는 위아래로 쌓는다. */
+.psg-open { font-size: var(--fs-s); font-weight: 600; color: var(--link); }
+.psg-open .count { font-weight: 500; color: var(--ink-3); }
+.psg { margin-top: 20px; padding: 4px 0 0; border-top: 2px solid var(--brand); }
+.psg-group { padding: 16px 0 4px; }
+.psg-group + .psg-group { border-top: 1px solid var(--line-2); }
+.psg-group h4 { margin: 0 0 8px; font-size: 0.98rem; font-weight: 700; }
+.psg-list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.psg-list > li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 32px; }
+.psg-en, .psg-ko { margin: 0; font-size: 0.95rem; line-height: 1.7; }
+.psg-en { color: var(--ink-2); overflow-wrap: break-word; }
+.psg-en mark { padding: 1px 0; background: var(--brand-soft); color: var(--ink); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.psg-way { grid-column: 1 / -1; margin: 0; font-size: var(--fs-s); }
+.psg-way a { color: var(--link); }
+.psg-note { margin: 10px 0 0; font-size: var(--fs-s); color: var(--ink-3); }
+@media (max-width: 860px) {
+  .psg-list > li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+@media print {
+  .psg-open { display: none; }
+}

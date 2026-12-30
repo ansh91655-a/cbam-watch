@@ -13,7 +13,7 @@ from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
 from tools.cn import korean
 from tools.publish.figures import shelf as figure_shelf
-from tools.publish import bundle, calc, countries, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, homepage, item_sheet, merge, preload, prepare, procedures, qa, quotes, regulations, report, roadmap, routes, rule_steps, rule_turn, sectors, share, shelf, source_names, spread, thumbs, toolkit, ukcalc
+from tools.publish import bundle, calc, countries, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, homepage, item_sheet, merge, passages, preload, prepare, procedures, qa, quotes, regulations, report, roadmap, routes, rule_steps, rule_turn, sectors, share, shelf, source_names, spread, thumbs, toolkit, ukcalc
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
 LIST_KEY = {"items": "items", "events": "events", "digests": "digests", "terms": "terms", "topics": "topics", "prices": "prices"}
@@ -175,7 +175,10 @@ def main(argv):
         if what.startswith(handbook.DRIFT):
             print(f"알림: 해설서: {where}: {what}")
     if guide and not handbook.blocking(guide_found):
-        book = handbook.public(guide, handbook.known_laws(read_json(data_out / "laws" / "index.json", None)))
+        known = handbook.known_laws(read_json(data_out / "laws" / "index.json", None))
+        found_passages = passages.write(data_out, guide, known)   # 근거로 댄 규정 원문의 문단(장마다 한 파일. 화면은 펼칠 때 읽는다)
+        counts["passages"] = sum(found_passages.values())
+        book = handbook.public(guide, known, found_passages)
         write_json(data_out / "handbook.json", book)
         write_json(data_out / "figures.json", figure_shelf.shelf(book))   # 다른 메뉴가 부르는 그림만
         counts["handbook"] = sum(len(chapter.get("sections", [])) for chapter in guide.get("chapters", []))
