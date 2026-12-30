@@ -1,7 +1,7 @@
 // 역할별 준비 목록. 역할(신고인·수입자, 제3국 사업자, 검증기관, 영국 수입자)마다 법령이 정한 일을 차례로 놓고,
 // 항목마다 해설서의 절과 근거 조문, 의무 일정으로 잇는다. 글은 해설서와 의무 일정에서 온 것이다(tools/publish/prepare.py가 대조한다).
 // 주소: #prepare(보던 역할. 처음이면 제3국 사업자. js/prepare/role.js), #prepare-<역할>, #prepare-<역할>.<항목>(그 항목으로 옮겨 가 잠깐 표시한다).
-// '확인함' 표시는 이 브라우저에만 남는다(js/prepare/done.js. 저장소를 쓸 수 없으면 화면을 떠날 때까지만 기억한다). 항목 한 줄은 views/prepare/item.js, 다가오는 날짜는 views/prepare/soon.js가 그린다.
+// '확인함' 표시는 이 브라우저에만 남는다(js/prepare/done.js. 저장소를 쓸 수 없으면 화면을 떠날 때까지만 기억한다). 항목 한 줄은 views/prepare/item.js, 맨 위의 '보낼 자료'는 views/prepare/send.js, 다가오는 날짜는 views/prepare/soon.js가 그린다.
 import * as data from "../data.js";
 import { bookFigure } from "../figure/book.js";
 import { roleName } from "../calendar/roles.js";
@@ -17,6 +17,7 @@ import { browserStorage } from "../ui/keep.js";
 import { groupTabs } from "../ui/tabs.js";
 import { unloaded } from "../ui/unloaded.js";
 import { itemRow } from "./prepare/item.js";
+import { sendBox } from "./prepare/send.js";
 import { soon } from "./prepare/soon.js";
 
 // 역할마다 맨 위에 놓는 그림: 해설서의 "장.절"(js/figure/book.js)
@@ -101,6 +102,7 @@ export async function render(main, arg) {
         h("span", { text: roleName(one) }), h("span", { class: "n", text: itemsOf(one).length }),
       ]))),
     role.about ? h("p", { class: "prep-about", text: role.about }) : null,
+    sendBox(role.send, duties.duties, now),
     FIGURES[role.key] ? bookFigure(FIGURES[role.key], { wide: true }) : null,
     soon(upcoming(rows, now), reach, (id) => hrefOf(role.key, id)),
     h("div", { class: "prep-bar" }, [

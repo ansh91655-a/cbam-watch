@@ -45,6 +45,7 @@ export function resolve(item, duties, todayIso) {
     duty,
     date: duty ? duty.date : "",
     past: Boolean(duty) && String(duty.date) < String(todayIso),
+    aside: Boolean(item.aside),   // 이 역할이 직접 하는 일이 아닌 항목(다가오는 날짜에 세우지 않는다)
   };
 }
 
@@ -56,7 +57,7 @@ export function itemsOf(role) {
 // 다가오는 날짜가 있는 항목을 이른 날부터 limit개. 같은 일정에 기대는 항목은 먼저 나온 하나만 고른다.
 export function upcoming(rows, todayIso, limit = 4) {
   const seen = new Set();
-  return rows.filter((row) => row.date && !row.past && String(row.date) >= String(todayIso))
+  return rows.filter((row) => row.date && !row.past && !row.aside && String(row.date) >= String(todayIso))
     .sort((a, b) => String(a.date).localeCompare(String(b.date)))
     .filter((row) => (seen.has(row.duty.id) ? false : seen.add(row.duty.id)))
     .slice(0, limit);

@@ -13,6 +13,9 @@
   note   의무 일정의 글 가운데 무엇을 쓸지: "supplier"(생산자가 준비할 것), "verifier"(검증기관이 알아 둘 것). 없으면 일정의 글.
   refs   근거 조문 [{act, part}]. from에 적은 절의 근거에 있는 것만 적을 수 있다.
   tool   사이트의 화면으로 가는 링크 {href, text}.
+  aside  true이면 이 역할이 직접 하는 일이 아닌 항목이다. 맨 위의 '다가오는 기한과 일정'에는 세우지 않는다.
+- send(그 역할에만): 맨 위에 놓는 '보낼 자료' 칸 {title, lead, rows}. 줄의 꼴과 검사는 항목과 같고(duty를 적으면 그 일정의 다가오는 날짜를 함께 보인다),
+  file에는 배출량 보고서 안내가 쓰는 파일의 이름(data/report/guide.json의 documents)을 적을 수 있다.
 검사는 다음을 본다.
 - 꼴: 값이 다 있는지, id가 겹치지 않는지, 글이 표기 규칙(높임말, 용어집)에 맞는지, 권유나 전망의 말이 없는지(분석 글과 같은 기준).
 - 잇는 곳: 해설서의 절, 의무 일정, 근거 조문, 화면의 주소가 실제로 있는지. refs가 그 절의 근거에 있는지.
@@ -32,6 +35,7 @@ from tools.common.jsonio import read_json, write_json
 from tools.publish import analysis, crossrefs, duties as duty_book, handbook, regulations
 
 SOURCE = "data/prepare.json"
+FILES = "data/report/guide.json"
 ID = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
 ID_MAX = 40   # 화면이 '확인함' 표시를 남길 때 받아들이는 길이(site/js/prepare/done.js)와 같다
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -198,6 +202,23 @@ def fact_problems(where, written, have):
     return found
 
 
+def send_problems(where, send, term_index, check):
+    """'보낼 자료' 칸의 문제. check(자리, 줄)은 항목과 같은 검사, 줄이 기대는 날짜와 수는 (문제, 사실)로 돌려준다."""
+    if not isinstance(send, dict) or not isinstance(send.get("rows"), list) or not send["rows"]:
+        return [(where, "title, lead, rows가 있어야 함")]
+    found = _wording(f"{where} 제목", send.get("title"), LIMITS["title"], term_index, False)
+    found += _wording(f"{where} 소개", send.get("lead"), LIMITS["lead"], term_index, True)
+    have, files = set(), (read_json(FILES, {}) or {}).get("documents", {})
+    for row in send["rows"]:
+        name = f"{where} {row.get('id', '?') if isinstance(row, dict) else '?'}"
+        problem, facts_of = check(name, row)
+        found += problem
+        have |= facts_of
+        if isinstance(row, dict) and row.get("file") and row["file"] not in files:
+            found.append((name, f"배출량 보고서 안내에 없는 파일: {row['file']}"))
+    return found + fact_problems(f"{where} 소개", f"{send.get('title') or ''} {send.get('lead') or ''}", have)
+
+
 def problems(body, book, duty_body, known=None, term_index=None, rules=None):
     """[(자리, 문제)]. book은 해설서(data/handbook.json), duty_body는 의무 일정(data/duties.json), known은 규정 원문의 문서와 조각(주면 근거 조문도 본다)."""
     if not isinstance(body, dict) or not isinstance(body.get("roles"), list) or not body["roles"]:
@@ -232,6 +253,15 @@ def problems(body, book, duty_body, known=None, term_index=None, rules=None):
             found.append((where, "묶음(groups)이 없음"))
             continue
         role_facts = set()
+
+        def check(name, item):
+            if isinstance(item, dict) and item.get("id") in seen_ids:
+                return [(name, "id가 겹침")], set()
+            seen_ids.add(item.get("id") if isinstance(item, dict) else None)
+            return item_problems(name, item, sections, duties, texts, known, term_index, places), leaned_facts(item, sections, texts) if isinstance(item, dict) else set()
+
+        if role.get("send") is not None:
+            found += send_problems(f"{where} 보낼 자료", role["send"], term_index, check)
         for at, group in enumerate(groups, 1):
             place = f"{where} 묶음 {at}"
             if not isinstance(group, dict) or not isinstance(group.get("items"), list) or not group["items"]:
@@ -243,10 +273,7 @@ def problems(body, book, duty_body, known=None, term_index=None, rules=None):
             role_facts |= group_facts
             for item in group["items"]:
                 name = f"{where} 항목 {item.get('id', '?') if isinstance(item, dict) else '?'}"
-                if isinstance(item, dict) and item.get("id") in seen_ids:
-                    found.append((name, "id가 겹침"))
-                seen_ids.add(item.get("id") if isinstance(item, dict) else None)
-                found += item_problems(name, item, sections, duties, texts, known, term_index, places)
+                found += check(name, item)[0]
         found += fact_problems(f"{where} 설명", str(role.get("about") or ""), role_facts)
     return found
 
@@ -257,36 +284,48 @@ def listed(body):
             for role in (body or {}).get("roles") or [] if isinstance(role, dict)}
 
 
-def public(body, book, duty_body, known=None):
-    """사이트에 싣는 모양. 역할의 이름과 설명은 의무 일정의 것, 절과 조문의 이름은 해설서와 규정 원문의 것을 붙인다."""
+def _file(name, documents):
+    """배출량 보고서 안내가 쓰는 파일 하나: 사이트에 보관한 사본의 주소와 이름. 보관한 것이 없으면 None(화면은 작성 안내로만 잇는다)."""
+    wanted = (((read_json(FILES, {}) or {}).get("documents", {})).get(name) or {})
+    kept = next((doc for doc in documents or [] if doc.get("id") == wanted.get("id") and doc.get("stored")), None)
+    return {"href": kept["download"], "name": wanted["name"], "filename": kept["filename"], "format": kept["format"], "bytes": kept["bytes"]} if kept else None
+
+
+def public(body, book, duty_body, known=None, documents=None):
+    """사이트에 싣는 모양. 역할의 이름과 설명은 의무 일정의 것, 절과 조문의 이름은 해설서와 규정 원문의 것을 붙인다. documents는 보관한 문서의 목록(보낼 자료의 파일)."""
     sections = sections_of(book)
     named = {role.get("key"): role for role in (duty_body or {}).get("roles", [])}
     duties = {duty.get("id"): duty for duty in (duty_body or {}).get("duties", [])}
+
+    def shown(item):
+        row = {key: item[key] for key in ("id", "title", "text", "duty", "note", "tool", "aside") if item.get(key)}
+        row["sections"] = [{"href": f"#handbook-{key}", "chapter": sections[key]["chapter"], "title": sections[key]["title"]} for key in item.get("from", [])]
+        refs = [{"act": ref["act"], "part": ref.get("part", ""),
+                 "label": crossrefs.label(known, ref["act"], ref.get("part", "")) if known and ref["act"] in known["acts"] else ref["act"]}
+                for ref in item.get("refs", []) if not known or ref["act"] in known["acts"]]
+        if refs:
+            row["refs"] = refs
+        duty = duties.get(item.get("duty"))
+        if duty and not (item.get("title") and item.get("text")):
+            # 화면이 의무 일정을 읽지 못했을 때 보여 줄 제목과 글(항목이 따로 적지 않은 것만)
+            row["fallback"] = {"title": duty.get("title", ""), "text": duty.get(item.get("note")) or duty.get("text", "")}
+        file = _file(item["file"], documents) if item.get("file") else None
+        if file:
+            row["file"] = file
+        return row
+
     roles = []
     for role in body.get("roles", []):
-        groups = []
-        for group in role.get("groups", []):
-            items = []
-            for item in group.get("items", []):
-                row = {key: item[key] for key in ("id", "title", "text", "duty", "note", "tool") if item.get(key)}
-                row["sections"] = [{"href": f"#handbook-{key}", "chapter": sections[key]["chapter"], "title": sections[key]["title"]} for key in item.get("from", [])]
-                refs = [{"act": ref["act"], "part": ref.get("part", ""),
-                         "label": crossrefs.label(known, ref["act"], ref.get("part", "")) if known and ref["act"] in known["acts"] else ref["act"]}
-                        for ref in item.get("refs", []) if not known or ref["act"] in known["acts"]]
-                if refs:
-                    row["refs"] = refs
-                duty = duties.get(item.get("duty"))
-                if duty and not (item.get("title") and item.get("text")):
-                    # 화면이 의무 일정을 읽지 못했을 때 보여 줄 제목과 글(항목이 따로 적지 않은 것만)
-                    row["fallback"] = {"title": duty.get("title", ""), "text": duty.get(item.get("note")) or duty.get("text", "")}
-                items.append(row)
-            groups.append({"name": group["name"], "items": items})
         about = named.get(role["key"], {})
-        roles.append({"key": role["key"], "name": about.get("name", role["key"]), "about": role.get("about") or about.get("about", ""), "groups": groups})
+        made = {"key": role["key"], "name": about.get("name", role["key"]), "about": role.get("about") or about.get("about", ""),
+                "groups": [{"name": group["name"], "items": [shown(item) for item in group.get("items", [])]} for group in role.get("groups", [])]}
+        if role.get("send"):
+            made["send"] = {"title": role["send"]["title"], "lead": role["send"]["lead"], "rows": [shown(row) for row in role["send"]["rows"]]}
+        roles.append(made)
     return {"asOf": body.get("asOf", ""), "lead": body.get("lead", ""), "note": body.get("note", ""), "roles": roles}
 
 
-def write(data_out, rules=None):
+def write(data_out, rules=None, documents=None):
     """사이트의 data/prepare.json을 쓰고 (항목 수, 문제)를 돌려준다. 문제가 있으면 쓰지 않는다. 규정 원문의 목록이 먼저 만들어져 있어야 한다."""
     data_out = pathlib.Path(data_out)
     body, book, duty_body = read_json(SOURCE, None), read_json(handbook.SOURCE, None), read_json(duty_book.SOURCE, None)
@@ -294,7 +333,7 @@ def write(data_out, rules=None):
     found = problems(body, book, duty_body, known if known["acts"] else None, rules=rules)
     if found:
         return 0, found
-    made = public(body, book, duty_body, known if known["acts"] else None)
+    made = public(body, book, duty_body, known if known["acts"] else None, documents)
     write_json(data_out / "prepare.json", made)
     return sum(len(group["items"]) for role in made["roles"] for group in role["groups"]), []
 

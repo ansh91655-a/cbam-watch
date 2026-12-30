@@ -354,6 +354,80 @@
   {
    "key": "operator",
    "about": "EU 밖에서 대상 제품을 생산하는 사업자(생산자)가 준비할 사항입니다. 한국의 생산자가 여기에 해당합니다. 영국 CBAM에 관한 사항은 포함하지 않습니다.",
+   "send": {
+    "title": "고객사(EU 수입자)에 보낼 자료",
+    "lead": "고객사가 실제배출량으로 CBAM 신고를 할 때 필요한 자료입니다. 고객사가 기본값으로 신고하면 검증보고서는 필요하지 않습니다.",
+    "rows": [
+     {
+      "id": "o-send-what",
+      "title": "보낼 자료",
+      "text": "인정받은 검증기관이 발행한 검증보고서입니다. 사업자 배출량 보고서의 요약본이 여기에 포함됩니다. 한국 배출권거래제에서 실질적으로 지불한 탄소가격으로 차감을 청구하면 탄소가격 보고서와 인증보고서도 필요합니다.",
+      "from": [
+       "roles.operators",
+       "verification.report",
+       "carbon-price.report-certification"
+      ],
+      "refs": [
+       {
+        "act": "32023R0956",
+        "part": "art-10"
+       },
+       {
+        "act": "32025R2547",
+        "part": "recitals"
+       }
+      ]
+     },
+     {
+      "id": "o-send-to",
+      "title": "받는 사람",
+      "text": "승인된 CBAM 신고인입니다. EU에 설립된 수입자는 직접 신고인이 되고, EU에 설립되지 않은 수입자의 제품은 간접 세관 대리인이 신고인이 됩니다.",
+      "from": [
+       "roles.declarant"
+      ],
+      "refs": [
+       {
+        "act": "32023R0956",
+        "part": "art-5"
+       }
+      ]
+     },
+     {
+      "id": "o-send-by",
+      "title": "고객사의 신고 기한",
+      "text": "고객사는 이날까지 전년도 수입분의 CBAM 신고서를 제출하고, 신고서에 검증보고서 사본을 첨부합니다. 배출량 보고서의 작성과 검증을 그 전에 마쳐야 합니다.",
+      "duty": "eu-first-declaration",
+      "from": [
+       "cycle.declaration"
+      ],
+      "refs": [
+       {
+        "act": "32023R0956",
+        "part": "art-6"
+       }
+      ]
+     },
+     {
+      "id": "o-send-form",
+      "title": "작성 양식",
+      "text": "EU 집행위원회가 공개한 사업자 배출량 보고서 양식입니다. 보고서는 영어로 작성합니다.",
+      "from": [
+       "roles.operators"
+      ],
+      "refs": [
+       {
+        "act": "32025R2547",
+        "part": "art-10"
+       }
+      ],
+      "file": "template",
+      "tool": {
+       "href": "#report",
+       "text": "시트별 작성 안내"
+      }
+     }
+    ]
+   },
    "groups": [
     {
      "name": "먼저 확인할 사항",
@@ -495,7 +569,8 @@
        "note": "supplier",
        "from": [
         "defaults.revision"
-       ]
+       ],
+       "aside": true
       }
      ]
     },
