@@ -176,8 +176,9 @@ class LawTreeTest(StoredFigures):
     def test_the_amending_and_correcting_laws_name_the_law_they_change(self):
         self.assertIn("amending Regulation (EU) 2023/956", self.fronts["32025R2083"])
         self.assertIn("2025년 (EU) 2025/2083으로 개정", self.tree["root"]["text"])
-        self.assertIn("(EU) 2025/2621, 정정 (EU) 2026/1740", [leaf["text"] for leaf in self.leaves])
+        self.assertIn("(EU) 2025/2621, 정정 (EU) 2026/1740, 개정 (EU) 2026/2865", [leaf["text"] for leaf in self.leaves])
         self.assertIn("correcting Implementing Regulation (EU) 2025/2621", self.fronts["32026R1740"])
+        self.assertIn("amending Implementing Regulation (EU) 2025/2621", self.fronts["32026R2865"])
         self.assertIn("신고인 지위와 등록부의 이행규정은 각각 (EU) 2025/2549와 (EU) 2025/2550으로", self.tree["note"])
         self.assertIn("amending and correcting Implementing Regulation (EU) 2025/486", self.fronts["32025R2549"])
         self.assertIn("amending and correcting Implementing Regulation (EU) 2024/3210", self.fronts["32025R2550"])
@@ -185,7 +186,7 @@ class LawTreeTest(StoredFigures):
     def test_every_law_named_in_the_tree_is_one_of_those_checked(self):
         named = {name for text in figures.texts(self.tree) for name in LAW_NAME.findall(text)}
         leaves = {name for leaf in self.leaves for name in LAW_NAME.findall(leaf["text"].split(",")[0])}
-        self.assertEqual(named - leaves, {"(EU) 2023/956", "(EU) 2025/2083", "(EU) 2026/1740", "(EU) 2025/2549", "(EU) 2025/2550"})
+        self.assertEqual(named - leaves, {"(EU) 2023/956", "(EU) 2025/2083", "(EU) 2026/1740", "(EU) 2026/2865", "(EU) 2025/2549", "(EU) 2025/2550"})
 
     def test_the_articles_are_read_from_both_languages(self):
         self.assertEqual(korean_articles("제20조(5a), (6)"), {("20", "5a"), ("20", "6")})
