@@ -7,6 +7,7 @@ import { band } from "../ui/band.js";
 import { empty, fill, h, safeLink } from "../ui/dom.js";
 import { decode } from "../ui/sitesearch.js";
 import { groupTabs } from "../ui/tabs.js";
+import { unloaded } from "../ui/unloaded.js";
 import { docTable } from "./docs/row.js";
 
 export async function render(main, arg) {
@@ -14,7 +15,7 @@ export async function render(main, arg) {
   const [documents, pageOf, unreachable] = await Promise.all([data.documents(), data.documentPages(), data.unreachableDocuments(), data.figures()]);
   const head = band("문서 자료실", "EU 집행위원회가 게시한 CBAM 문서입니다. 화면에서 바로 보거나 내려받을 수 있고, 개정된 문서는 이전 판과의 변경 사항을 제공합니다. ‘번역 보기’가 있는 문서는 국문 번역도 볼 수 있습니다.", groupTabs("docs"), "docs");
   if (!documents.length) {
-    fill(main, head, empty("문서 목록을 준비하고 있습니다."));
+    fill(main, head, unloaded("문서 목록을"));
     return;
   }
   // 문서가 걸려 있는 EU 집행위원회 화면별로 묶는다.

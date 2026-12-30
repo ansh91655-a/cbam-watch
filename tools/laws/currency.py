@@ -8,19 +8,18 @@ EU 법령의 제목에는 그 법령이 다른 법령을 고치는 것인지가 
 - behind: 개정하거나 정정한 법령이 있는데, 싣고 있는 글에는 반영되지 않았다(통합본이 아직 없거나 더 늦은 개정이 있다)
 - changer: 다른 법령을 고치는 법령이다
 - past: 전환기간에만 적용된 법령이다
-- asis: 기록을 살핀 날까지 개정하거나 정정하는 규정이 없다. 관보의 정오표(CELEX 번호가 …R(01)로 끝나는 것)는 기록에 제목이 없고,
-  날마다의 기록이 CBAM 규정과 개정 규정의 것만 담으므로 하위 법령에 정오표가 있는지는 가리지 못한다. 그렇다고 화면에 적는다
+- asis: 기록을 살핀 날까지 개정하거나 정정하는 규정이 없다
+관보의 정오표(CELEX 번호가 …R(01)로 끝나는 것)는 고친 언어본과 함께 적는다(tools/laws/corrigenda.py). 영어본을 고치지 않은 것이면 아래의 영문에 영향이 없다고 밝힌다.
 관보에 실리기 전의 글(celex가 없는 것)과, 그 기록에 들지 않는 법령(CBAM 규정에 근거하지 않은 것)은 가리지 않는다.
 """
 import re
 
 from tools.archive import consolidated
 from tools.common.jsonio import read_json
-from tools.laws import catalog, effect
+from tools.laws import catalog, corrigenda, effect
 
 TONGUES = {"Swedish": "스웨덴어", "German": "독일어", "French": "프랑스어", "Spanish": "스페인어", "Italian": "이탈리아어", "Polish": "폴란드어", "Dutch": "네덜란드어", "Danish": "덴마크어", "Finnish": "핀란드어"}   # 한 언어본만 고치는 정정
 LEAD = re.compile(r"\b(amending and correcting|correcting|amending) (?:the (\w+) language version of )?(?:Commission )?(?:Implementing |Delegated )?(?:Regulation|Decision|Directive) \((?:EU|EC)\) (?:No )?(\d{4}/\d+)")
-CORRIGENDUM = re.compile(r"^(3\d{4}[RDL]\d{4})R\(\d+\)$")   # 관보의 정오표
 ANNEXES = re.compile(r"as regards Annex(?:es)? ([IVX]+(?:(?:, | and )[IVX]+)*) thereto")
 VERBS = {"amending and correcting": "개정·정정", "correcting": "정정", "amending": "개정"}
 KINDS = (("Implementing Regulation", "이행규정"), ("Delegated Regulation", "위임규정"), ("Implementing Decision", "이행결정"), ("Regulation", "규정"))
@@ -110,15 +109,30 @@ def _gap(target, by):
 def _corrigenda(act, rows, entries):
     """싣고 있는 통합본의 기준일 뒤에 관보에 실린 정오표를 알리는 말. 없으면 빈 글."""
     names = {act.get("celex"): "이 법령", **{row["celex"]: f"{row['kind']} (EU) {row['by']}" for row in rows}}
-    days = {}
-    for entry in entries:
-        hit, day = CORRIGENDUM.match(str(entry.get("celex", ""))), str(entry.get("date", ""))
-        if hit and hit.group(1) in names and day > str(act.get("consolidated", "")):
-            days.setdefault(hit.group(1), []).append(day)
-    if not days:
+    found = [row for row in corrigenda.rows(entries) if row["act"] in names and row["date"] > str(act.get("consolidated", ""))]
+    if not found:
         return ""
-    each = _joined([f"{names[celex]}의 정오표({_joined([_long(day) for day in sorted(days[celex])])})" for celex in names if celex in days])
-    return f" 통합본의 기준일 뒤에 {each}가 관보에 게재되었습니다. 고친 내용은 EUR-Lex에서 확인해 주세요."
+    days = {celex: [row["date"] for row in found if row["act"] == celex] for celex in names}
+    each = _joined([f"{names[celex]}의 정오표({_joined([_long(day) for day in days[celex]])})" for celex in names if days[celex]])
+    return f" 통합본의 기준일 뒤에 {each}가 관보에 게재되었습니다. {_reach(found)}"
+
+
+def _reach(found):
+    """정오표가 아래의 영문에 닿는지를 적은 말."""
+    if corrigenda.spares_english(found):
+        return f"{'·'.join(corrigenda.tongues(found))}본만 고친 것이므로 영문 본문에는 영향이 없습니다."
+    return "고친 내용은 EUR-Lex에서 확인해 주세요."
+
+
+def _own_corrigenda(celex, entries):
+    """개정된 적이 없는 법령의 정오표를 적은 말. 확인하지 않은 법령이면 그렇다고 적는다."""
+    found, day = corrigenda.of(celex, entries), corrigenda.as_of(celex)
+    if found is None:
+        return " 관보의 정오표가 있는지는 확인하지 않았습니다."
+    until = f"{_long(day)}까지 " if day else ""
+    if not found:
+        return f" 관보의 정오표도 {until}게재되지 않았습니다."
+    return f" 관보에는 {until}정오표 {len(found)}건({_joined([_long(row['date']) for row in found])})이 게재되었으며, {_reach(found)}"
 
 
 def state(act, rows, holds=frozenset(), checked="", homes=None, entries=()):
@@ -159,7 +173,7 @@ def state(act, rows, holds=frozenset(), checked="", homes=None, entries=()):
                 **({"parts": _parts(again)} if again else {})}
     if not checked:
         return None
-    return {"key": "asis", "short": "개정 규정 없음", "text": f"{_long(checked)} 기준으로 이 법령을 개정하거나 정정하는 규정은 확인되지 않았습니다. 관보의 정오표가 있는지는 확인하지 않았습니다.", "acts": []}
+    return {"key": "asis", "short": "개정 규정 없음", "text": f"{_long(checked)} 기준으로 이 법령을 개정하거나 정정하는 규정은 확인되지 않았습니다.{_own_corrigenda(celex, entries)}", "acts": []}
 
 
 def states(acts, holds):

@@ -3,17 +3,17 @@
 - 채택일은 제목 아래의 'of 10 December 2025', 게재일은 관보의 머리에 적힌 날이다. 통합본에는 이 둘이 없으므로 처음 관보에 실린 글(eu-earlier)을 먼저 본다.
 - 조문마다 적용일이 다른 법령(CBAM 규정 제36조)은 처음 적용된 날 뒤에 적용이 시작되는 날들을 later에 따로 담는다. 개정으로 바뀌므로 통합본에서 읽는다.
 - 고친 규정의 원문을 받아 두지 않았으면 게재일(published)은 빈 글로 두고, 고쳤다는 사실은 그대로 싣는다.
-- 관보의 정오표는 EU 법령 데이터베이스의 기록에 있는 것만 안다. 그 기록은 CBAM 규정과 개정 규정 (EU) 2025/2083의 것만 담으므로(cellar.BASES), 화면이 그렇다고 밝히고 자료의 corrigenda는
-  확인한 법령이면 날짜의 목록(없으면 빈 목록), 확인하지 않은 법령이면 None으로 구분한다.
+- 관보의 정오표(tools/laws/corrigenda.py)는 corrigenda에 날짜의 목록으로 담는다. 확인했고 없으면 빈 목록, 확인하지 않은 법령이면 None이다.
+  corrigendaIn은 같은 차례로 적은 고친 언어본(모르면 None), corrigendaAsOf는 손으로 확인한 날(날마다의 기록이 담는 법령이면 빈 글)이다.
 - 발효일은 'on the third day following that of its publication' 같은 조문으로 센다. 적용 시작일이 따로 적혀 있지 않으면 발효한 날부터 적용된다.
 """
 import datetime
 import pathlib
 import re
 
-from tools.archive import cellar, consolidated
+from tools.archive import consolidated
 from tools.common.jsonio import read_json
-from tools.laws import currency
+from tools.laws import corrigenda, currency
 
 FOLDERS = ("collected/archive/pages/eu-earlier", "collected/archive/pages/eu-acts")
 MONTHS = {name: index + 1 for index, name in enumerate("January February March April May June July August September October November December".split())}
@@ -59,10 +59,10 @@ def record():
     return (read_json(consolidated.RELATED, {}) or {}).get("entries", [])
 
 
-def corrigenda(celex, entries):
-    """그 법령의 정오표가 관보에 실린 날들(이른 것부터). 정오표를 확인하지 않은 법령이면 None(없다는 뜻이 아니다)."""
-    days = sorted(str(entry.get("date", "")) for entry in entries if (hit := currency.CORRIGENDUM.match(str(entry.get("celex", "")))) and hit.group(1) == celex and entry.get("date"))
-    return days if days or celex in cellar.BASES else None
+def corrected(celex, entries):
+    """그 법령의 정오표: 관보에 실린 날들(이른 것부터), 고친 언어본, 확인한 날. 확인하지 않은 법령이면 날들이 None이다(없다는 뜻이 아니다)."""
+    found = corrigenda.of(celex, entries)
+    return {"corrigenda": None if found is None else [row["date"] for row in found], "corrigendaIn": [row["languages"] for row in found or []], "corrigendaAsOf": corrigenda.as_of(celex)}
 
 
 # 원문을 받아 두지 않은 규제의 날짜를 절차의 단계에서 읽을 때 보는 단계들(앞의 것이 먼저다)
@@ -76,7 +76,7 @@ def from_steps(row):
     """
     days = {step["key"]: max(row["timeline"][at]["date"] for at in step["events"]) for step in (row.get("progress") or {}).get("steps", []) if step.get("events")}
     found = {name: next((days[key] for key in keys if key in days), "") for name, keys in STEPS.items()}
-    return {**found, "force": "", "later": [], "after": None, "corrigenda": None} if row.get("tone") == "live" and found["applies"] else None
+    return {**found, "force": "", "later": [], "after": None, "corrigenda": None, "corrigendaIn": [], "corrigendaAsOf": ""} if row.get("tone") == "live" and found["applies"] else None
 
 
 def of(rule, entries=None):
@@ -92,4 +92,4 @@ def of(rule, entries=None):
     entries = record() if entries is None else entries
     after = [{"by": row["by"], "verb": row["verb"], "only": row["only"], "published": read(_text(row["celex"])).get("published", "")} for row in currency.changes(entries) if row["target"] == f"{first.group(1)}/{int(first.group(2))}"]
     current = pathlib.Path(CURRENT.get(celex, ""))
-    return {**dates, "later": later(current.read_text(encoding="utf-8"), dates["applies"]) if current.is_file() else [], "after": after, "corrigenda": corrigenda(celex, entries)}
+    return {**dates, "later": later(current.read_text(encoding="utf-8"), dates["applies"]) if current.is_file() else [], "after": after, **corrected(celex, entries)}

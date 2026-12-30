@@ -84,14 +84,14 @@ export function plan(site) {
   const stepped = kinds.find((kind) => kind.steps.length > 2);
   const procedure = kinds.length ? ["#procedure", "#procedure-who.council", "#procedure-acts.delegated", `#procedure-${kinds[kinds.length - 1].key}`,
     stepped ? `#procedure-${stepped.key}.${stepped.steps[stepped.steps.length - 1].key}` : null, "#procedure-none"] : [];
-  // 역할별 준비 목록: 첫 역할, 다른 역할들, 항목 하나를 가리키는 주소(그 항목으로 옮겨 가 표시한다), 없는 역할(첫 역할을 보여 준다)
+  // 역할별 준비 목록: 역할을 적지 않은 주소(보던 역할, 처음이면 제3국 사업자), 역할마다의 주소, 항목 하나를 가리키는 주소(그 항목으로 옮겨 가 표시한다), 없는 역할
   const lists = read(site, "prepare.json", { roles: [] }).roles || [];
   const lastRole = lists[lists.length - 1];
-  const prepare = lists.length ? ["#prepare", ...lists.slice(1).map((role) => `#prepare-${role.key}`),
+  const prepare = lists.length ? ["#prepare", ...lists.map((role) => `#prepare-${role.key}`),
     lastRole && lastRole.groups[0] ? `#prepare-${lastRole.key}.${lastRole.groups[0].items[0].id}` : null, "#prepare-nobody"] : [];
-  // 첫 신고 일정: 첫 역할, 다른 역할들, 없는 역할(첫 역할을 보여 준다)
+  // 첫 신고 일정: 역할을 적지 않은 주소, 역할마다의 주소, 없는 역할
   const roads = read(site, "roadmap.json", { roles: [] }).roles || [];
-  const roadmap = roads.length ? ["#roadmap", ...roads.slice(1).map((role) => `#roadmap-${role.key}`), "#roadmap-nobody"] : [];
+  const roadmap = roads.length ? ["#roadmap", ...roads.map((role) => `#roadmap-${role.key}`), "#roadmap-nobody"] : [];
   // EU 공식 질의응답: 처음 화면, 역할과 주제를 고른 화면, 질문 하나를 펼친 주소, 없는 것을 적은 주소
   const asked = read(site, "qa.json", { sections: [] }).sections.flatMap((section) => section.items);
   const later = asked.find((one) => one.later);
@@ -115,7 +115,7 @@ export function plan(site) {
     axeWidths: [1280, 390],
     themes: ["", "?theme=white", "?theme=midnight"],
     axeViews: [...new Set(["#home", "#news", item, itemWithRefs, "#rules", "#rules-recent", procedure[0], procedure[3], missing[0], rule(withAnalysis), rule(withFigure), rule(withTable), "#price", "#calc", good, british[1], nations[1],
-      "#calendar", `#calendar-${new Date().getFullYear()}`, "#calendar-2027.role-verifier", roadmap[0], roadmap[3], prepare[0], prepare[1], "#cn-7208", "#cn-볼트", sheets[0], "#sector", "#sector-electricity", "#sector-cement.values", handbook[0], handbook[1], ...drawn, ...scoped, "#docs", qa[0], qa[1], qa[3], "#laws", law, acts[1] ? `#law-${acts[1].id}.art-1` : null, small ? `#pdf-${small}.p2` : null, actPdf ? `#pdf-${actPdf}.p2` : null, revised ? `#changes-${revised.id}` : null, "#news-recent", "#toolkit", "#toolkit-support", report[0], report[1], report[4], report[5], report[6], "#terms", "#about", search[1]].filter(Boolean))],
+      "#calendar", `#calendar-${new Date().getFullYear()}`, "#calendar-2027.role-verifier", roadmap[1], roadmap[4], prepare[0], prepare[1], "#cn-7208", "#cn-볼트", sheets[0], "#sector", "#sector-electricity", "#sector-cement.values", handbook[0], handbook[1], ...drawn, ...scoped, "#docs", qa[0], qa[1], qa[3], "#laws", law, acts[1] ? `#law-${acts[1].id}.art-1` : null, small ? `#pdf-${small}.p2` : null, actPdf ? `#pdf-${actPdf}.p2` : null, revised ? `#changes-${revised.id}` : null, "#news-recent", "#toolkit", "#toolkit-support", report[0], report[1], report[4], report[5], report[6], "#terms", "#about", search[1]].filter(Boolean))],
     // 주소로 바로 여는 화면(먼저 받는 자료와 여는 동안의 밀림): 화면마다 한 번, 값이 붙은 주소 몇. 검색은 찾는 말을 넣기 전의 본문이 짧아 바닥글이 올라오는 화면이라 뺀다
     openings: ["", "#news", "#toolkit", "#report", item, "#rules", rule(withAnalysis), "#procedure", "#price", "#calc", british[0], nations[0], "#calendar", roadmap[0], prepare[0], "#docs", laws[0], law, qa[0], "#terms", "#cn", "#sector", "#sector-cement",
       handbook[0], handbook[1], "#about", missing[0]].filter((view) => view !== null && view !== undefined),

@@ -86,6 +86,15 @@ class CurrencyTest(unittest.TestCase):
         found = currency.state({"celex": "32025R0486", "consolidated": "2025-12-25"}, currency.changes(entries), frozenset(["2025/2549"]), entries=entries)
         self.assertIn("통합본의 기준일 뒤에 이 법령의 정오표(2026년 5월 4일), 이행규정 (EU) 2025/2549의 정오표(2026년 3월 2일)가 관보에 게재되었습니다.", found["text"])
         self.assertNotIn("2025년 4월 1일", found["text"])
+        self.assertIn("고친 내용은 EUR-Lex에서 확인해 주세요.", found["text"])        # 어느 언어본을 고쳤는지 모르는 정오표
+
+    def test_corrigenda_that_spare_the_english_text_say_so(self):
+        found = currency.state({"celex": "32023R0956", "consolidated": "2025-10-20"}, [], entries=[{"celex": "32023R0956R(05)", "date": "2026-11-27"}])
+        self.assertIn("이 법령의 정오표(2026년 11월 27일)가 관보에 게재되었습니다. 에스토니아어본만 고친 것이므로 영문 본문에는 영향이 없습니다.", found["text"])
+        texts = {celex: currency.state({"celex": celex}, [], checked="2027-01-04")["text"] for celex in ("32025R2547", "32025R2546", "32099R0001")}
+        self.assertIn("정오표 2건(2026년 6월 3일, 2026년 9월 18일)이 게재되었으며, 독일어·네덜란드어본만 고친 것이므로 영문 본문에는 영향이 없습니다.", texts["32025R2547"])
+        self.assertTrue(texts["32025R2546"].endswith("관보의 정오표도 2026년 12월 30일까지 게재되지 않았습니다."))
+        self.assertTrue(texts["32099R0001"].endswith("관보의 정오표가 있는지는 확인하지 않았습니다."))
 
     def test_the_screen_links_each_annex_to_the_act_that_changed_it(self):
         state = {"key": "behind", "acts": ["32026R1740", "32027R0100"], "parts": {"annex-i": [{"by": "가", "verb": "정정", "celex": "32026R1740"}, {"by": "다", "verb": "개정", "celex": "32026R2865", "from": "2027-01-01"}], "annex-ii": [{"by": "나", "verb": "개정", "celex": ""}]}}

@@ -1,19 +1,16 @@
 // 역할별 준비 목록의 셈: 주소에서 역할과 항목을 읽고, 항목이 기대는 의무 일정을 찾아 날짜와 글을 붙이고, 다가오는 날짜를 고른다.
 // 자료는 준비 목록(prepare.json)과 의무 일정(duties.json)이다. 화면 요소를 다루지 않으므로 node로 시험한다(tests/test_prepare.py).
 
-// 주소의 뒷부분("operator.o-kets")에서 역할과 항목을 읽는다. 역할이 없거나 목록에 없으면 첫 역할이다.
-export function placeOf(arg, roles) {
+// 주소의 뒷부분("operator.o-kets")에서 역할과 항목을 읽는다. 역할이 없거나 목록에 없으면 start(보던 역할, prepare/role.js), 그것도 없으면 첫 역할이다.
+export function placeOf(arg, roles, start = "") {
   const [asked, item = ""] = String(arg || "").split(".");
-  const role = (roles || []).find((one) => one.key === asked) || (roles || [])[0] || null;
+  const found = (key) => (roles || []).find((one) => one.key === key);
+  const role = found(asked) || found(start) || (roles || [])[0] || null;
   return { role: role ? role.key : "", item: role && role.key === asked ? item : "" };
 }
 
-// 역할(과 항목)을 주소로. 첫 역할은 역할을 적지 않는다.
-export function hrefOf(roles, key, item = "") {
-  const first = (roles || [])[0];
-  if (item) return `#prepare-${key}.${item}`;
-  return first && first.key === key ? "#prepare" : `#prepare-${key}`;
-}
+// 역할(과 항목)을 주소로. 역할을 적지 않은 #prepare는 보던 역할을 여는 주소라, 역할을 고르는 링크에는 늘 역할을 적는다.
+export const hrefOf = (key, item = "") => `#prepare-${key}${item ? `.${item}` : ""}`;
 
 // 그 의무의 일정 가운데 다가오는 것. 돌아오는 의무(repeat)에는 "<id>-<해>"(해마다)나 "<id>-<해>-q<분기>"(분기마다)의 일정이 더 있고, 그 가운데 오늘이나 그 뒤의 첫 일정을 고른다.
 // 모두 지났으면 마지막 것, 한 번뿐인 의무는 그 일정, 없는 의무는 null.

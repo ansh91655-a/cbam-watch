@@ -11,6 +11,7 @@ import { empty, fill, h } from "../ui/dom.js";
 import { count, today } from "../ui/format.js";
 import { icon } from "../ui/icons.js";
 import { groupTabs } from "../ui/tabs.js";
+import { unloaded } from "../ui/unloaded.js";
 import { commonSection, docsSection } from "./sector/docs.js";
 import { goodsSection } from "./sector/goods.js";
 import { calcSection, dutySection, newsSection } from "./sector/more.js";
@@ -49,7 +50,7 @@ export async function render(main, arg) {
   const [book, duties, calc, routes] = await Promise.all([data.sectors(), data.duties(), showValues ? data.calc() : null, showValues ? [] : data.routes()]);
   const sector = book.sectors.find((one) => one.key === key) || book.sectors[0];
   if (!sector) {
-    fill(main, band(TITLE, "", groupTabs("sector")), empty("부문별 자료를 불러오지 못했습니다."));
+    fill(main, band(TITLE, "", groupTabs("sector")), unloaded("부문별 자료를"));
     return TITLE;
   }
   const head = [

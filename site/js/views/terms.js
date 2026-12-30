@@ -12,12 +12,18 @@ import { select } from "../ui/select.js";
 import { decode } from "../ui/sitesearch.js";
 import { stackable } from "../ui/stack.js";
 import { groupTabs } from "../ui/tabs.js";
+import { unloaded } from "../ui/unloaded.js";
 import { termRow } from "./terms/row.js";
 
 const PAGE = 60;
 
 export async function render(main, arg) {
   const [terms, refs] = await Promise.all([data.terms(), data.refs(), data.figures()]);
+  const head = band("용어집", "이 사이트가 사용하는 CBAM 용어의 국문 표기 기준입니다. 정부와 공공기관의 국문 자료에서 확인된 표기만 수록합니다.", groupTabs("terms"), "terms");
+  if (data.missed("terms")) {
+    fill(main, head, unloaded("용어집을"));
+    return "";
+  }
   const state = { text: decode(arg).trim(), category: "", shown: PAGE };
   const holder = h("div", {});
   const count = h("p", { class: "count", role: "status" });
@@ -40,7 +46,7 @@ export async function render(main, arg) {
   }
 
   fill(main,
-    band("용어집", "이 사이트가 사용하는 CBAM 용어의 국문 표기 기준입니다. 정부와 공공기관의 국문 자료에서 확인된 표기만 수록합니다.", groupTabs("terms"), "terms"),
+    head,
     h("div", { class: "filters" }, [
       h("label", { class: "field field-grow", for: "term-q" }, [h("span", { text: "검색" }), h("input", { id: "term-q", type: "search", value: state.text, placeholder: "예: embedded emissions, 내재배출량", oninput: change("text") })]),
       select("term-category", "분류", categories(terms).map((one) => ({ value: one.name, text: `${one.name} (${one.size})` })), change("category")),

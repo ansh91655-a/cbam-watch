@@ -1,5 +1,5 @@
 // 품목 코드 조회에서 품목명을 넣었을 때의 목록: 이름이 맞는 코드와 그 코드가 대상인지를 한 줄씩 보이고, 누르면 그 코드의 화면으로 간다(뒤로 가면 이 목록으로 돌아온다).
-import { findGoods, instead, LIMIT } from "../../cn/find.js";
+import { codeHref, findGoods, instead, LIMIT } from "../../cn/find.js";
 import { STATE, spaced } from "../../cn/names.js";
 import { h, pill } from "../../ui/dom.js";
 import { goodName } from "../../ui/goodname.js";
@@ -10,7 +10,7 @@ function mark(row) {
   return pill(name, tone);
 }
 
-const line = (row) => h("li", {}, h("a", { href: `#cn-${row.code}` }, [h("span", { class: "cn-code", text: row.head ? spaced(row.code) : row.shown }), goodName(row), mark(row)]));
+const line = (row, word) => h("li", {}, h("a", { href: codeHref(row.code, word) }, [h("span", { class: "cn-code", text: row.head ? spaced(row.code) : row.shown }), goodName(row), mark(row)]));
 
 // text: 넣은 말, book: data/cn.json
 export function byName(text, book) {
@@ -20,10 +20,10 @@ export function byName(text, book) {
   if (!rows.length) {
     return h("p", { class: "cn-hint", text: `'${text.trim()}'에 해당하는 품목명이 없습니다. 품목명으로 검색되지 않는 품목도 CBAM 대상일 수 있으므로, HS 코드의 앞 4자리 이상을 입력하여 대상 여부를 확인해 주세요.` });
   }
-  const list = h("ul", { class: "cn-named-list" }, rows.slice(0, LIMIT).map(line));
+  const list = h("ul", { class: "cn-named-list" }, rows.slice(0, LIMIT).map((row) => line(row, other || text)));
   const rest = rows.slice(LIMIT);
   const more = rest.length ? h("button", { type: "button", class: "btn cn-named-more", text: `나머지 ${rest.length}개 보기`, onclick: () => {
-    const added = rest.map(line);
+    const added = rest.map((row) => line(row, other || text));
     list.append(...added);
     more.remove();
     added[0].querySelector("a").focus();

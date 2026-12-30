@@ -8,6 +8,7 @@ import { band } from "../ui/band.js";
 import { empty, fill, h } from "../ui/dom.js";
 import { today } from "../ui/format.js";
 import { groupTabs } from "../ui/tabs.js";
+import { unloaded } from "../ui/unloaded.js";
 import { shelfPage, shelfRow } from "./toolkit/section.js";
 
 const LEAD = "국내 기업의 CBAM 실무에 필요한 지원사업, 교육, 매뉴얼, 서식을 모았습니다. 국내외 공공기관이 무료로 공개한 자료입니다.";
@@ -26,6 +27,10 @@ export async function render(main, arg) {
   const list = shelves(items, book.uses, today());
   const picked = list.find((shelf) => shelf.use.code === arg) || null;
   const head = band(picked ? `기업 활용 자료: ${picked.use.name}` : "기업 활용 자료", picked ? `${picked.use.about}입니다.` : LEAD, groupTabs("toolkit"), TOOLKIT);
+  if (data.missed("items") || data.missed("toolkit")) {
+    fill(main, head, unloaded("자료를"));
+    return "";
+  }
   if (picked) {
     fill(main, head, picker(list, picked), picked.use.code === "support" ? contactDesk(book.contacts) : null, h("h2", { class: "sr", text: picked.use.name }), h("div", { class: "stack-l tool-page" }, shelfPage(picked)));
     return picked.use.name;

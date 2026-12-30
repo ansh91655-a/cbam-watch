@@ -53,7 +53,7 @@ const span = windowOf(goalOf(declarant, duties, day), day);
 const price = seen.declarant.rows.before.find((row) => !row.duty);
 const goalRow = seen.operator.rows.before.find((row) => row.goal);
 console.log(JSON.stringify({
-  roles: [roleOf('', roles).key, roleOf('uk', roles).key, roleOf('nobody', roles).key, roleOf('uk', [])], hrefs: [roleHref(roles, 'declarant'), roleHref(roles, 'uk')],
+  roles: [roleOf('', roles).key, roleOf('uk', roles).key, roleOf('nobody', roles).key, roleOf('uk', [])], hrefs: [roleHref('declarant'), roleHref('uk')],
   ...Object.fromEntries(Object.entries(seen).map(([key, { rows, ...one }]) => [key, one])),
   none: goalOf({ goals: ['nothing'] }, duties, day),
   price: { text: price.text, basis: price.basis, href: price.href, duty: price.duty }, note: goalRow.note, bare: seen.declarant.rows.before.find((row) => row.goal).note, href: goalRow.href,
@@ -140,7 +140,7 @@ class PlanTest(unittest.TestCase):
 
     def test_the_address_picks_a_role(self):
         self.assertEqual(self.seen["roles"], ["declarant", "uk", "declarant", None])
-        self.assertEqual(self.seen["hrefs"], ["#roadmap", "#roadmap-uk"])
+        self.assertEqual(self.seen["hrefs"], ["#roadmap-declarant", "#roadmap-uk"])
 
     def test_the_goal_is_the_next_return(self):
         self.assertEqual(self.seen["declarant"]["goal"], ["first", True, False])

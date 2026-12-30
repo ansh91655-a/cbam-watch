@@ -6,9 +6,10 @@ import * as data from "../data.js";
 import { readRule } from "../laws/refs.js";
 import { changes, periodOf, RECENT, sidePeriod } from "../rules/changes.js";
 import { band } from "../ui/band.js";
-import { empty, fill, h } from "../ui/dom.js";
+import { fill, h } from "../ui/dom.js";
 import { today } from "../ui/format.js";
 import { groupTabs } from "../ui/tabs.js";
+import { unloaded } from "../ui/unloaded.js";
 import { dateBlock } from "./rules/dates.js";
 import { detail } from "./rules/detail.js";
 import { figure } from "./rules/figure.js";
@@ -31,7 +32,7 @@ export async function render(main, arg) {
   const rules = body.regulations || [];
   const groups = (body.groups || []).filter((group) => rules.some((rule) => rule.group === group.code));
   if (!rules.length) {
-    fill(main, band("규제", "규제별 현재 단계를 정리했습니다.", groupTabs("rules")), empty("규제 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."));
+    fill(main, band("규제", "규제별 현재 단계를 정리했습니다.", groupTabs("rules")), unloaded("규제 자료를"));
     return "";
   }
   const one = rules.find((rule) => rule.id === arg);

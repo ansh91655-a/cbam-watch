@@ -11,6 +11,7 @@ import { band } from "../ui/band.js";
 import { empty, fill, h } from "../ui/dom.js";
 import { koreanDate, today } from "../ui/format.js";
 import { groupTabs } from "../ui/tabs.js";
+import { unloaded } from "../ui/unloaded.js";
 import { field, numberInput, row, seg } from "./calc/fields.js";
 import { notesPanel } from "./calc/notes.js";
 import { picker, SECTOR } from "./calc/picker.js";
@@ -29,7 +30,7 @@ export async function render(main, arg) {
   const [raw, rawEu, factorBook, prices] = await Promise.all([data.ukcalc(), data.calc(), data.factor(), data.prices(), data.figures()]);
   const head = band("영국 CBAM 비용 추정", "품목과 수입 물량을 입력하면 영국 수입자가 납부할 CBAM 세액을 추정합니다. 2027년 1월 1일 이후 수입분부터 적용되며, 실제배출량과 탄소가격 경감도 반영할 수 있습니다.", groupTabs("ukcalc"), "ukcalc");
   if (!raw || !(raw.goods || []).length || !(raw.quarters || []).length) {
-    fill(main, head, empty("추정에 필요한 자료를 준비하고 있습니다."));
+    fill(main, head, unloaded("추정에 필요한 자료를"));
     return;
   }
   const book = unpack(raw);

@@ -6,11 +6,11 @@ import { monthSpan } from "../calendar/span.js";
 import { byDate, weight } from "../calendar/upcoming.js";
 import { occurrence } from "../prepare/plan.js";
 
-// 주소의 뒷부분에서 역할을 읽는다. 없거나 모르는 역할이면 첫 역할이다.
-export const roleOf = (arg, roles) => (roles || []).find((one) => one.key === String(arg || "")) || (roles || [])[0] || null;
+// 주소의 뒷부분에서 역할을 읽는다. 없거나 모르는 역할이면 start(보던 역할, prepare/role.js), 그것도 없으면 첫 역할이다.
+export const roleOf = (arg, roles, start = "") => [String(arg || ""), start].map((key) => (roles || []).find((one) => one.key === key)).find(Boolean) || (roles || [])[0] || null;
 
-// 역할을 주소로. 첫 역할은 역할을 적지 않는다.
-export const roleHref = (roles, key) => ((roles || [])[0] && roles[0].key === key ? "#roadmap" : `#roadmap-${key}`);
+// 역할을 주소로. 역할을 적지 않은 #roadmap은 보던 역할을 여는 주소다.
+export const roleHref = (key) => `#roadmap-${key}`;
 
 // 목표: 역할의 goals 가운데 오늘이나 그 뒤의 첫 신고 기한. 모두 지났으면 마지막 것, 자료가 없으면 null.
 // 해마다 돌아오는 의무는 다음 해의 일정으로 넘어간다. first는 그 제도의 첫 신고인지(화면의 말이 달라진다).

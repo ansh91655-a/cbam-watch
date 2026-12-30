@@ -14,6 +14,7 @@ import { empty, fill, h, safeLink } from "../ui/dom.js";
 import { count } from "../ui/format.js";
 import { outMark } from "../ui/outmark.js";
 import { groupTabs } from "../ui/tabs.js";
+import { unloaded } from "../ui/unloaded.js";
 import { wireCopy } from "./law/copy.js";
 import { linkedBlock } from "./law/linked.js";
 import { section } from "./law/section.js";
@@ -63,15 +64,16 @@ function picker(act, acts) {
   return h("label", { class: "field", for: "law-pick" }, [h("span", { text: "문서" }), select]);
 }
 
-function missing(main) {
-  fill(main, band("규정 원문", "", groupTabs("laws")), empty("이 문서의 원문을 찾지 못했습니다."), h("p", {}, h("a", { href: "#laws", text: "규정 원문 목록으로" })));
+// lost: 있는 문서인데(또는 목록부터) 받지 못한 때. 없는 주소와 가려 말한다
+function missing(main, lost) {
+  fill(main, band("규정 원문", "", groupTabs("laws")), lost ? unloaded("이 문서의 원문을") : empty("이 문서의 원문을 찾지 못했습니다."), h("p", {}, h("a", { href: "#laws", text: "규정 원문 목록으로" })));
   return "규정 원문";
 }
 
 export async function render(main, arg) {
   const [actId, target = "", at = ""] = String(arg || "").split(".");
   const [act, acts, pdfs, refs] = await Promise.all([data.law(actId), data.laws(), data.pdfs(), data.refs()]);
-  if (!act) return missing(main);
+  if (!act) return missing(main, data.missed("laws/index") || acts.some((one) => one.id === actId));
   document.body.dataset.wide = "";
   const words = wordsOf(act);
   const state = translation(act.progress);

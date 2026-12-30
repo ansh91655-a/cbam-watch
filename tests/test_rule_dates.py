@@ -47,12 +47,15 @@ class StoredTest(unittest.TestCase):
 
     def test_corrigenda_are_counted_for_the_act_itself_only(self):
         entries = [{"celex": "32023R0956R(05)", "date": "2026-11-27"}, {"celex": "32023R0956R(04)", "date": "2025-09-19"}, {"celex": "32025R2083R(01)", "date": "2025-11-12"}, {"celex": "32023R0956", "date": "2023-05-10"}]
-        self.assertEqual(rule_dates.corrigenda("32023R0956", entries), ["2025-09-19", "2026-11-27"])
+        found = rule_dates.corrected("32023R0956", entries)
+        self.assertEqual(found["corrigenda"], ["2023-06-29", "2023-09-21", "2024-03-06", "2025-09-19", "2026-11-27"])   # 기록과 손으로 확인한 목록을 합친다
+        self.assertEqual((found["corrigendaIn"][-1], found["corrigendaAsOf"]), (["에스토니아어"], ""))
 
     def test_an_act_whose_corrigenda_were_not_checked_does_not_read_as_having_none(self):
-        self.assertEqual(rule_dates.corrigenda("32025R2083", []), [])                                          # 확인했고 없다
-        self.assertIsNone(rule_dates.corrigenda("32025R2547", []))                                             # 확인하지 않았다
-        self.assertEqual(rule_dates.corrigenda("32025R2547", [{"celex": "32025R2547R(01)", "date": "2027-01-08"}]), ["2027-01-08"])
+        self.assertEqual(rule_dates.corrected("32025R2546", [])["corrigenda"], [])                              # 확인했고 없다
+        self.assertIsNone(rule_dates.corrected("32099R0001", [])["corrigenda"])                                # 확인하지 않았다
+        found = rule_dates.corrected("32025R2546", [{"celex": "32025R2546R(01)", "date": "2027-01-08"}])
+        self.assertEqual((found["corrigenda"], found["corrigendaIn"]), (["2027-01-08"], [None]))               # 목록에 없는 새 정오표는 언어를 모른다
 
     def test_an_amended_act_keeps_the_days_of_its_first_publication(self):
         dates = rule_dates.of({"official": "Implementing Regulation (EU) 2025/486"})
@@ -67,7 +70,7 @@ class StoredTest(unittest.TestCase):
         timeline = [{"date": "2026-03-18"}, {"date": "2026-12-14"}, {"date": "2027-01-01"}]
         steps = [{"key": "act", "state": "done", "events": [0]}, {"key": "made", "state": "done", "events": [1]}, {"key": "force", "state": "done", "events": [2]}]
         row = {"tone": "live", "timeline": timeline, "progress": {"steps": steps}}
-        self.assertEqual(rule_dates.from_steps(row), {"adopted": "2026-03-18", "published": "", "applies": "2027-01-01", "force": "", "later": [], "after": None, "corrigenda": None})
+        self.assertEqual(rule_dates.from_steps(row), {"adopted": "2026-03-18", "published": "", "applies": "2027-01-01", "force": "", "later": [], "after": None, "corrigenda": None, "corrigendaIn": [], "corrigendaAsOf": ""})
         self.assertIsNone(rule_dates.from_steps({**row, "tone": "progress"}))                                 # 시행 전에는 단계 표에 있다
         self.assertIsNone(rule_dates.from_steps({**row, "progress": {"steps": steps[:2]}}))                   # 시행된 날의 기록이 없으면 지어내지 않는다
         self.assertIsNone(rule_dates.from_steps({"tone": "live", "timeline": []}))

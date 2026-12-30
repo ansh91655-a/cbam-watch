@@ -7,6 +7,7 @@ import { entriesOf, landingYear } from "../calendar/agenda.js";
 import { roleIn, roleTarget } from "../calendar/roles.js";
 import * as data from "../data.js";
 import { figureSection } from "../figure/section.js";
+import { keepRole } from "../prepare/role.js";
 import { goalOf, roleOf } from "../roadmap/plan.js";
 import { rename } from "../router.js";
 import { band } from "../ui/band.js";
@@ -15,6 +16,7 @@ import { today } from "../ui/format.js";
 import { icon } from "../ui/icons.js";
 import { eventId } from "../ui/monthgrid.js";
 import { groupTabs } from "../ui/tabs.js";
+import { unloaded } from "../ui/unloaded.js";
 import { yearLine } from "../ui/yearline.js";
 import { agenda } from "./calendar/agenda.js";
 import { nextUp } from "./calendar/next.js";
@@ -36,12 +38,18 @@ function flash(id) {
 export async function render(main, arg) {
   const [asked, target = ""] = String(arg || "").split(".");
   const [events, duties, refs, roads] = await Promise.all([data.events(), data.duties(), data.refs(), data.roadmap(), data.figures()]);
+  const lead = "출처에 날짜가 명시된 일정만 수록하고, 언론 보도로만 확인된 날짜는 '보도 기준'으로 표시합니다. 일정은 변경될 수 있으니 원문에서 확인해 주세요.";
+  const head = band("일정", lead, groupTabs("calendar"), "hb-cycle");
+  if (data.missed("events") || data.missed("duties")) {   // 받지 못한 것을 '일정이 없다'로 읽히게 하지 않는다
+    fill(main, head, unloaded("일정을"));
+    return "";
+  }
   const role = roleIn(target, duties.roles);
   const now = today();
   const thisYear = Number(now.slice(0, 4));
   const years = [...new Set([thisYear, ...events.map((event) => Number(String(event.date).slice(0, 4)))])].filter(Boolean).sort();
   const year = years.includes(Number(asked)) ? Number(asked) : landingYear(entriesOf(events, duties.duties), now);
-  const first = roleOf("", roads.roles);   // 첫 신고 일정의 첫 역할(신고인·수입자)
+  const first = roleOf("declarant", roads.roles);   // 첫 CBAM 신고의 기한은 신고인·수입자의 것이다
 
   // 일정선의 점과 달력의 날을 누르면 그 일정으로 간다. 고른 역할의 목록에 없는 일정이면 먼저 '전체'로 바꾼다.
   function show(event) {
@@ -49,10 +57,13 @@ export async function render(main, arg) {
     flash(eventId(event));
   }
   // 역할을 고르면 주소만 바꿔 둔다(다시 그리지 않는다)
-  const list = agenda(events, duties, year, now, { role, onRole: (key) => rename(`#calendar-${year}${key ? `.${roleTarget(key)}` : ""}`), onPick: show, refs: refs.duties || {} });
+  const list = agenda(events, duties, year, now, { role, onRole: (key) => {
+    rename(`#calendar-${year}${key ? `.${roleTarget(key)}` : ""}`);
+    if (key) keepRole(key);   // 준비 목록과 첫 신고 일정이 이 역할로 열린다
+  }, onPick: show, refs: refs.duties || {} });
 
   fill(main,
-    band("일정", "출처에 날짜가 명시된 일정만 수록하고, 언론 보도로만 확인된 날짜는 '보도 기준'으로 표시합니다. 일정은 변경될 수 있으니 원문에서 확인해 주세요.", groupTabs("calendar"), "hb-cycle"),
+    head,
     nextUp(entriesOf(events, duties.duties), first ? goalOf(first, duties.duties, now) : null, now),
     h("div", { class: "year-nav" }, [
       h("h2", { class: "year", text: `${year}년` }),

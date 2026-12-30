@@ -60,7 +60,7 @@ const afterFailure = [...keeper(shared).read()];
 const own = { id: 'g', title: '내 제목', text: '첫 계획에 관한 내 글', duty: 'plan' };
 console.log(JSON.stringify({
   places: [placeOf('', roles), placeOf('uk', roles), placeOf('uk.u-records', roles), placeOf('nobody.x', roles), placeOf('declarant.d-holding', roles), placeOf('x', [])],
-  hrefs: [hrefOf(roles, 'declarant'), hrefOf(roles, 'uk'), hrefOf(roles, 'declarant', 'a'), hrefOf(roles, 'uk', 'u-records')],
+  hrefs: [hrefOf("declarant"), hrefOf("uk"), hrefOf("declarant", "a"), hrefOf("uk", "u-records")],
   quarters: ['2026-09-30', '2026-10-01', '2027-01-02', '2027-06-01'].map((at) => occurrence(duties, 'hold', at).id), names: ['plan', 'hold', 'start'].map((id) => repeatName(occurrence(duties, id, day))),
   occurrences: [occurrence(duties, 'plan', day).id, occurrence(duties, 'plan', '2026-11-15').id, occurrence(duties, 'plan', '2029-01-01').id, occurrence(duties, 'start', day).id,
     occurrence(duties, 'planning', day).id, occurrence(duties, 'none', day), occurrence(duties, 'start', '2027-06-01').id],
@@ -235,7 +235,7 @@ class PlanTest(unittest.TestCase):
     def test_the_address_picks_a_role_and_an_item(self):
         self.assertEqual(self.seen["places"], [{"role": "declarant", "item": ""}, {"role": "uk", "item": ""}, {"role": "uk", "item": "u-records"},
                                                {"role": "declarant", "item": ""}, {"role": "declarant", "item": "d-holding"}, {"role": "", "item": ""}])
-        self.assertEqual(self.seen["hrefs"], ["#prepare", "#prepare-uk", "#prepare-declarant.a", "#prepare-uk.u-records"])
+        self.assertEqual(self.seen["hrefs"], ["#prepare-declarant", "#prepare-uk", "#prepare-declarant.a", "#prepare-uk.u-records"])
 
     def test_a_yearly_duty_resolves_to_its_coming_occurrence(self):
         # 지난 것 다음의 일정, 오늘이 기한이면 그날, 모두 지났으면 마지막, 한 번뿐인 일정, 이름이 비슷한 다른 일정과 섞이지 않음, 없는 일정

@@ -1,8 +1,9 @@
 // 품목 한 장 보기의 값: 품목 하나의 기본값과 CBAM 벤치마크, 또는 코드 아래 여러 품목의 목록.
 import { euros, percent, tonnes } from "../../../calc/numbers.js";
+import { blocks, folded } from "../../../cn/goodslist.js";
 import { benchmarks, LIST_LIMIT, markedUp, splitByPeriod } from "../../../cn/sheet.js";
 import { spaced } from "../../../cn/names.js";
-import { h, pill, table } from "../../../ui/dom.js";
+import { fill, h, pill, table } from "../../../ui/dom.js";
 import { goodName } from "../../../ui/goodname.js";
 
 const ORIGIN = { kr: "대한민국", other: "그 밖의 나라와 영역" };
@@ -73,24 +74,51 @@ export function valuesSection(book, good, now) {
   ]);
 }
 
+// 하위 품목의 한 줄: 코드, 이름, 제품 1톤당 기본값과 인증서와 비용
+const goodLine = (one, priceText) => h("li", {}, [
+  h("a", { class: "cn-code", href: `#cn-${one.code}`, text: spaced(one.code) }),
+  goodName(one, "span", "sheet-good-text"),
+  h("dl", { class: "sheet-good-nums" }, [
+    h("div", {}, [h("dt", { text: "기본값" }), h("dd", { text: tonnes(one.value) })]),
+    h("div", {}, [h("dt", { text: "인증서" }), h("dd", { text: `${tonnes(one.perTonne)}개` })]),
+    priceText ? h("div", {}, [h("dt", { text: "비용" }), h("dd", { text: `${euros(one.costPerTonne)}유로` })]) : null,
+  ]),
+]);
+
+// 묶음 하나. 묶음이 하나뿐이면 머리를 적지 않는다(headed)
+const goodGroup = (group, headed, priceText) => h("div", { class: "sheet-group" }, [
+  headed ? h("h4", { class: "sheet-grouphead" }, [
+    group.word ? h("span", { text: `'${group.word}'에 해당하는 품목` }) : h("a", { class: "cn-code", href: `#cn-${group.code}`, text: spaced(group.code) }),
+    h("small", { text: `${group.count}개` }),
+  ]) : null,
+  h("ul", { class: "sheet-goods" }, group.lines.map((one) => goodLine(one, priceText))),
+]);
+
+// 묶음들과, 접어 둔 품목을 모두 보이는 단추. 펼치면 새로 나온 첫 줄로 초점을 옮긴다
+function goodGroups(lines, word, priceText) {
+  const all = blocks(lines, word);
+  const headed = all.length > 1;
+  const { now, rest } = folded(all, LIST_LIMIT);
+  const holder = h("div", { class: "sheet-groups" }, now.map((group) => goodGroup(group, headed, priceText)));
+  if (!rest) return [holder];
+  const more = h("button", { type: "button", class: "btn cn-named-more", text: `나머지 ${rest}개 모두 보기`, onclick: () => {
+    const seen = holder.querySelectorAll(".sheet-goods li").length;
+    fill(holder, ...folded(all, Infinity).now.map((group) => goodGroup(group, headed, priceText)));
+    more.remove();
+    holder.querySelectorAll(".sheet-goods li")[seen].querySelector("a").focus();
+  } });
+  return [holder, more];
+}
+
 // 코드 아래의 여러 품목. lines: 품목마다의 올해 값(어림할 수 없는 품목은 빠져 있다), total: 그 코드 아래의 품목 수,
-// priceText: 비용에 쓴 인증서 가격을 적은 말("2026년 3분기 가격 82.32유로"). 공개된 가격이 없으면 ""이고, 그때는 비용을 적지 않는다
-export function goodsSection(query, lines, total, year, priceText) {
+// word: 품목명으로 찾아온 코드이면 그 말, priceText: 비용에 쓴 인증서 가격을 적은 말("2026년 3분기 가격 82.32유로"). 공개된 가격이 없으면 ""이고, 그때는 비용을 적지 않는다
+export function goodsSection(query, lines, total, year, priceText, word = "") {
   return h("section", { class: "sheet-sec sheet-list", "aria-labelledby": "h-sheet-values" }, [
     h("div", { class: "sheet-sec-head" }, [
       h("h3", { id: "h-sheet-values", text: `${spaced(query)} 하위 품목 ${total}개` }),
       h("p", { class: "count", text: "8자리 코드를 선택하면 해당 품목의 상세 정보를 확인할 수 있습니다." }),
     ]),
-    h("ul", { class: "sheet-goods" }, lines.slice(0, LIST_LIMIT).map((one) => h("li", {}, [
-      h("a", { class: "cn-code", href: `#cn-${one.code}`, text: spaced(one.code) }),
-      goodName(one, "span", "sheet-good-text"),
-      h("dl", { class: "sheet-good-nums" }, [
-        h("div", {}, [h("dt", { text: "기본값" }), h("dd", { text: tonnes(one.value) })]),
-        h("div", {}, [h("dt", { text: "인증서" }), h("dd", { text: `${tonnes(one.perTonne)}개` })]),
-        priceText ? h("div", {}, [h("dt", { text: "비용" }), h("dd", { text: `${euros(one.costPerTonne)}유로` })]) : null,
-      ]),
-    ]))),
-    total > LIST_LIMIT ? h("p", { class: "count", text: `이 밖에 ${total - LIST_LIMIT}개가 더 있습니다. 코드를 더 입력하면 범위가 좁혀집니다.` }) : null,
+    ...goodGroups(lines, word, priceText),
     h("p", { class: "count", text: `${year}년 수입분을 기본값으로 신고할 때의 제품 1톤당 값입니다. 기본값은 총배출량(tCO2e)이며, 인증서는 마크업과 무상할당 조정을 반영한 수량입니다.${priceText ? ` 비용에는 ${priceText}를 적용했습니다.` : ""}` }),
   ]);
 }

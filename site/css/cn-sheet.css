@@ -57,10 +57,16 @@
 .sheet-years b, .sheet-years .count { text-align: right; white-space: nowrap; }
 
 /* 코드 아래의 여러 품목. 좁은 자리에서는 코드, 이름, 값을 위아래로 놓고(이름을 끝까지 보여 준다), 넓은 자리에서는 한 줄에 놓는다 */
+.sheet-groups { display: grid; gap: 18px; }
+/* 묶음의 머리: 여섯 자리 코드나 찾던 품목명, 그 안의 품목 수 */
+.sheet-grouphead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin: 0; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-s); }
+.sheet-grouphead small { font-weight: 500; color: var(--ink-3); }
+.sheet-group > h4 + .sheet-goods li:first-child { padding-top: 12px; }
 .sheet-goods { display: grid; margin: 0; padding: 0; list-style: none; }
 .sheet-goods li { display: grid; gap: 4px 14px; padding: 12px 0; border-top: 1px solid var(--line-2); }
 .sheet-goods li:first-child { border-top: 0; padding-top: 2px; }
 .sheet-goods a.cn-code { justify-self: start; }
+.sheet-list > .btn { justify-self: start; }
 .sheet-good-text { font-size: var(--fs-s); line-height: 1.5; color: var(--ink-2); }
 .sheet-good-nums { display: flex; gap: 0 26px; margin: 2px 0 0; font-size: var(--fs-s); }
 .sheet-good-nums > div { display: grid; }

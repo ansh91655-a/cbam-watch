@@ -58,7 +58,10 @@ async function conditions(page, fail) {
 }
 
 // 자료 하나를 끊은 채 열면 '없다'가 아니라 '불러오지 못했다'고 하고, 다시 이어진 뒤 누르면 나온다: [주소, 끊을 자료, 다시 나와야 할 것]
-const CUTS = [["#news", "data/items.json", ".news-group"], ["#news", "data/topics.json", ".news-group"], ["#search-인증서", "data/items.json", ".search-body a[href^='#item-']"]];
+const CUTS = [["#news", "data/items.json", ".news-group"], ["#news", "data/topics.json", ".news-group"], ["#search-인증서", "data/items.json", ".search-body a[href^='#item-']"],
+  ["#calendar", "data/duties.json", "#main table, #main li time"], ["#toolkit", "data/toolkit.json", "#main a[href^='#toolkit-']"], ["#terms", "data/terms.json", "#main dt"], ["#calc", "data/calc.json", "#main form, #main select"],
+  ["#countries", "data/countries.json", "#main table"], ["#cn", "data/cn.json", "#cn-q"], ["#rules", "data/regulations.json", "#main a[href^='#rules-']"], ["#handbook", "data/handbook.json", "#main a[href^='#handbook-']"],
+  ["#law-32023R0956", "data/laws/32023R0956.json", "#main article, #main .law-body"], ["#qa", "data/qa.json", "#main input"], ["#prepare-operator", "data/prepare.json", "#main li"]];
 
 async function unloaded(browser, base, width, fail, [view, file, wanted]) {
   const page = await browser.newPage();

@@ -9,6 +9,7 @@ import { empty, fill, h } from "../ui/dom.js";
 import { count as number, day } from "../ui/format.js";
 import { select } from "../ui/select.js";
 import { groupTabs } from "../ui/tabs.js";
+import { unloaded } from "../ui/unloaded.js";
 import { questionRow } from "./qa/item.js";
 import { matrixTable } from "./qa/matrix.js";
 
@@ -26,7 +27,7 @@ const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 export async function render(main, arg) {
   const [book, refs] = await Promise.all([data.qa(), data.refs()]);
   if (!book.size) {
-    fill(main, band(TITLE, "", groupTabs("qa"), "qa"), empty("질의응답을 불러오지 못했습니다."));
+    fill(main, band(TITLE, "", groupTabs("qa"), "qa"), unloaded("질의응답을"));
     return TITLE;
   }
   const place = placeOf(arg, book);
