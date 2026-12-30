@@ -135,6 +135,25 @@
    "text": "EU 집행위원회 규정안 COM(2026) 619(이행규정 (EU) 2026/1412를 인용)",
    "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:52026PC0619",
    "path": "collected/archive/pages/eur-lex-docs/52026PC0619.txt"
+  },
+  "ec-verification": {
+   "text": "EU 집행위원회 CBAM 검증 안내(Verification of CBAM emissions)",
+   "short": "EU 집행위원회 CBAM 검증 안내",
+   "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-verification_en",
+   "path": "collected/archive/pages/ec-verification/verification-2026-12-30_en.txt"
+  },
+  "accreditation-state": {
+   "text": "CBAM 인정 현황(State-of-play CBAM accreditation), 2026년 12월 18일자",
+   "short": "CBAM 인정 현황(2026-12-18)",
+   "url": "https://taxation-customs.ec.europa.eu/document/download/a782dacf-ab68-44cc-986c-28fd1b4daa94_en?filename=State-of-play%20CBAM%20accreditation.pdf",
+   "path": "originals/text/a782dacf-ab68-44cc-986c-28fd1b4daa94/3b5ed8c15071.txt"
+  },
+  "motir-ksa": {
+   "text": "산업통상부 보도자료: 유럽연합 탄소국경조정제도(CBAM) 국내 첫 검증기관 인정",
+   "short": "산업통상부 보도자료(2026-11-12)",
+   "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172398/view?mno=&pageIndex=1",
+   "path": "collected/archive/pages/kr-gov/motir-172398-ksa-verifier.txt",
+   "lang": "ko"
   }
  },
  "chapters": [
@@ -1866,7 +1885,7 @@
      "title": "승인된 CBAM 신고인과 간접 세관 대리인",
      "body": [
       "CBAM 제품은 승인된 CBAM 신고인(authorised CBAM declarant)만 EU로 수입할 수 있습니다. 회원국에 설립된 수입자는 수입하기 전에 CBAM 등록부를 통해 이 지위를 신청해야 합니다. 소량 면제(제2a조)를 받는 수입자는 단일 중량 임계값을 넘을 것으로 예상할 때 신청합니다. 신청인이 설립된 회원국의 관할당국이 지위를 주며, 이 지위는 모든 회원국에서 인정됩니다.",
-      "수입자가 회원국에 설립되어 있지 않으면 간접 세관 대리인(indirect customs representative)이 지위를 받아야 합니다. 수입자가 소량 면제를 받는 경우에도 간접 세관 대리인은 수입하기 전에 이 지위를 받아야 합니다. 간접 세관 대리인이 신고인으로 일하면 그 수입자를 대신해 수입한 제품에 대해 수입자의 의무를 집니다. 노르웨이나 아이슬란드에 설립된 수입자는 2027년 1월 1일부터 CBAM 목적의 간접 세관 대리인을 두지 않아도 됩니다.",
+      "수입자가 지정한 간접 세관 대리인(indirect customs representative)이 승인된 CBAM 신고인으로 일하기로 동의하면, 그 대리인이 신고인이 됩니다. 수입자가 회원국에 설립되어 있지 않으면 간접 세관 대리인이 지위를 받아야 합니다. 수입자가 소량 면제를 받는 경우에도 간접 세관 대리인은 수입하기 전에 이 지위를 받아야 합니다. 간접 세관 대리인이 신고인으로 일하면 그 수입자를 대신해 수입한 제품에 대해 수입자의 의무를 집니다. 노르웨이나 아이슬란드에 설립된 수입자는 2027년 1월 1일부터 CBAM 목적의 간접 세관 대리인을 두지 않아도 됩니다.",
       "관할당국은 신청을 받은 날부터 120일 안에 평가합니다. 추가 정보를 요구하면 기한을 30일까지 늘릴 수 있으며, 이때 평가 기간은 신청을 받은 날부터 180일을 넘을 수 없습니다. 2026년 3월 31일까지 신청한 수입자나 간접 세관 대리인은 관할당국이 결정할 때까지 잠정적으로 수입을 이어 갈 수 있습니다.",
       "신청한 해에 앞선 두 회계연도 가운데 설립되어 있지 않았던 기간이 조금이라도 있는 신청인에게는 담보(guarantee)를 요구합니다. 신고인은 신고서 제출을 다른 사람에게 맡길 수 있지만, 의무를 지키는 책임은 신고인에게 남습니다.",
       "관할당국은 아래 네 가지 기준을 모두 갖춘 신청인에게 지위를 줍니다."
@@ -1911,7 +1930,8 @@
         "An authorised CBAM declarant may delegate the submission of CBAM declarations as referred to in Article 6 to a person acting on behalf and in the name of that authorised CBAM declarant. The authorised CBAM declarant shall remain responsible for compliance with the obligations applicable to it under this Regulation.",
         "1b. Where Article 2a applies, the importer shall submit the application for an authorisation in cases where that importer expects to exceed the single mass-based threshold.",
         "1a. An indirect customs representative shall obtain the status of authorised CBAM declarant prior to importing goods into the customs territory of the Union.",
-        "irrespective of whether the importer is exempted from the obligations under this Regulation pursuant to Article 2a"
+        "irrespective of whether the importer is exempted from the obligations under this Regulation pursuant to Article 2a",
+        "is appointed by an importer in accordance with Article 18 of Regulation (EU) No 952/2013 and agrees to act as authorised CBAM declarant"
        ]
       },
       {
@@ -2003,7 +2023,7 @@
      "title": "제3국의 사업자와 사업장 등록",
      "body": [
       "사업자(operator)는 제3국에서 사업장(installation)을 운영하거나 관리하는 사람입니다. 사업장을 관리하는 모회사도 포함됩니다. 사업자가 요청하면 집행위원회가 사업자와 사업장의 정보를 CBAM 등록부에 등록합니다. 등록은 통지일부터 5년간 유효합니다.",
-      "사업자는 검증된 정보를 신고인에게 제공할 수 있고, 신고인은 그 정보로 검증 의무를 이행할 수 있습니다.",
+      "사업자는 검증된 정보를 신고인에게 제공할 수 있고, 신고인은 그 정보로 검증 의무를 이행할 수 있습니다. 이행규정 (EU) 2025/2547의 전문은 사업자가 사업자 배출량 보고서의 요약본을 만들어 검증보고서에 넣고, 신고인이 볼 수 있게 하는 것이 바람직하다고 적고 있습니다.",
       "실제배출량으로 내재배출량을 산정하면 사업자는 사업자 배출량 보고서(operator's emissions report)를 작성합니다. 보고서는 영어로 냅니다. 등록한 사업자는 이를 CBAM 등록부로, 등록하지 않은 사업자는 다른 방법으로 검증기관에 보냅니다.",
       "등록한 사업자가 할 일은 제10조(5)에 정해져 있으며, 아래 목록과 같습니다. 등록한 뒤에 등록 정보가 바뀌면 지체 없이 집행위원회에 알려야 합니다."
      ],
@@ -2056,6 +2076,13 @@
        "part": "annex-ii",
        "contains": [
         "Complete and transparent records shall be kept at the installation of all data relevant for determining embedded emissions of the goods produced, including necessary supporting documents, for at least six years after the reporting period."
+       ]
+      },
+      {
+       "act": "32025R2547",
+       "part": "recitals",
+       "contains": [
+        "operators should prepare a summary version of that report to be included in the verification report and to be made accessible to authorised CBAM declarants"
        ]
       }
      ],
@@ -4261,14 +4288,14 @@
        "act": "32026R1740",
        "part": "annex-i-2",
        "contains": [
-        "For the calculation of the number of CBAM certificates, the default va"
+        "For the calculation of the number of CBAM certificates, the default values of the column ‘total emissions’ shall be selected and increased as follows:"
        ]
       },
       {
        "act": "32025R2621",
        "part": "art-1",
        "contains": [
-        "1. Where the embedded emissions in imported goods are determined on th"
+        "1. Where the embedded emissions in imported goods are determined on the basis of default values in accordance with Article 7(2), point (b), of Regulation (EU) 2023/956, the default values laid down in Annex I to this Regulation shall be used."
        ]
       }
      ]
@@ -7510,6 +7537,99 @@
        "tone": "go"
       }
      }
+    },
+    {
+     "id": "find-verifier",
+     "title": "인정받은 검증기관의 확인",
+     "body": [
+      "EU 집행위원회는 인정받은 CBAM 검증기관의 목록을 검증 안내 페이지에 게시한다고 안내합니다. 2026년 12월 30일 현재 그 페이지에는 목록이 게시되어 있지 않습니다.",
+      "인정 여부와 범위는 국가인정기구가 발급한 인정서로 확인할 수 있습니다. 검증기관은 인정받은 활동군에 대해서만 검증보고서를 발행할 수 있으므로, 인정서에 적힌 활동군에 생산 제품이 포함되는지가 확인할 사항입니다.",
+      "국내에서는 한국표준협회가 2026년 11월 5일 이탈리아 국가인정기구(Accredia)에서 인정을 받았습니다.",
+      "집행위원회의 인정 현황 문서(2026년 12월 18일자)에는 신청을 받을 준비가 된 국가인정기구가 22곳으로 집계되어 있습니다. 제3국에 설립된 신청인의 신청을 이미 받고 있는 곳은 아래 7곳입니다."
+     ],
+     "table": {
+      "head": [
+       "국가",
+       "국가인정기구"
+      ],
+      "rows": [
+       [
+        "프랑스",
+        "Comité français d’accréditation (COFRAC)"
+       ],
+       [
+        "그리스",
+        "Hellenic Accreditation System (ESYD)"
+       ],
+       [
+        "이탈리아",
+        "Ente Italiano di Accreditamento (Accredia)"
+       ],
+       [
+        "네덜란드",
+        "Raad voor Accreditatie (RvA)"
+       ],
+       [
+        "폴란드",
+        "Polskie Centrum Akredytacji (PCA)"
+       ],
+       [
+        "슬로바키아",
+        "Slovak National Accreditation Service (SNAS)"
+       ],
+       [
+        "스웨덴",
+        "Swedish Board for Accreditation and Conformity Assessment (Swedac)"
+       ]
+      ]
+     },
+     "basis": [
+      {
+       "source": "ec-verification",
+       "contains": [
+        "The list of accredited CBAM verifiers will be published on this page."
+       ]
+      },
+      {
+       "source": "accreditation-state",
+       "contains": [
+        "Hellenic Accreditation System (ESYD)",
+        "Comité français d'accréditation (COFRAC)",
+        "Slovak National Accreditation Service (SNAS)"
+       ]
+      },
+      {
+       "source": "motir-ksa",
+       "contains": [
+        "국내 검증기관 1곳(한국표준협회)이 11.5.(목) 이탈리아 국가인정기구(Accredia)로부터"
+       ]
+      },
+      {
+       "act": "32025R2551",
+       "part": "art-6",
+       "contains": [
+        "The accreditation certificate shall contain at least the following information:",
+        "the scope of accreditation and groups of activities"
+       ]
+      },
+      {
+       "act": "32025R2551",
+       "part": "annex-ii",
+       "contains": [
+        "for the group of activities referred to in Annex I for which the verifier is accredited"
+       ]
+      }
+     ],
+     "see": [
+      {
+       "href": "#law-32025R2551.annex-i",
+       "text": "CBAM 활동군 목록"
+      },
+      {
+       "href": "#toolkit",
+       "text": "상담과 검증 문의"
+      }
+     ]
     },
     {
      "id": "principles",

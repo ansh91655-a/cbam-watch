@@ -7,9 +7,18 @@ import { allScreens } from "../nav/map.js";
 const SECTORS = [["steel", "철강", ["steel", "강재"]], ["aluminium", "알루미늄", ["aluminium", "aluminum"]], ["cement", "시멘트", ["cement", "클링커"]],
   ["fertilisers", "비료", ["fertilisers", "fertilizer"]], ["hydrogen", "수소", ["hydrogen"]], ["electricity", "전력", ["electricity", "전기"]]];
 
+// 화면 안의 한 자리를 찾는 말. 법령의 말이 아니라 실무에서 부르는 말로 찾는 것을 적는다(그 자리의 이름은 화면에 적힌 것과 같게).
+const PLACES = [
+  { href: "#prepare-operator", name: "고객사(EU 수입자)에 보낼 자료", about: "보낼 자료, 받는 사람, 고객사의 신고 기한, 검증용 보고서 양식",
+    words: ["보낼 자료", "고객 요청 자료", "고객사 요청 자료", "수입자 요청 자료", "요청 자료", "요구 자료", "제출 자료", "고객사", "바이어", "수출기업 준비 사항"] },
+  { href: "#handbook-verification.find-verifier", name: "인정받은 검증기관의 확인", about: "EU 공식 목록의 게시 위치, 인정서로 확인할 사항, 신청을 받는 국가인정기구",
+    words: ["검증기관", "검증기관 목록", "검증기관 명단", "인정기관", "국가인정기구", "검증업체"] },
+];
+
 export const PAGES = [
   ...allScreens().map((one) => ({ href: one.href, name: one.title, about: one.about, words: [...(one.title === one.name ? [] : [one.name]), ...one.words] })),
   ...SECTORS.map(([id, name, words]) => ({ href: `#sector-${id}`, name: `${name} 부문 정보`, about: "대상 품목, 안내 문서, 기본값, 의무 일정, 소식", words: [name, `${name} 부문`, ...words] })),
+  ...PLACES,
 ];
 
 const fold = (text) => String(text || "").toLowerCase();
@@ -28,6 +37,7 @@ function said(word, asked, tokens) {
 }
 
 // 찾는 말에 맞는 화면들. 이름이 똑같은 것, 부르는 말과 똑같은 것, 이름이 나오거나 이름의 일부인 것, 부르는 말이 나온 것의 차례로 돌려준다.
+// 부르는 말이 나온 것끼리는 더 길게 맞은 화면이 앞선다("수입자에게 보낼 자료"는 '자료'가 맞은 문서 자료실보다 '보낼 자료'가 맞은 자리가 먼저다).
 export function findPages(query, pages = PAGES) {
   const asked = squeeze(query);
   if (asked.length < 2) return [];
@@ -39,7 +49,7 @@ export function findPages(query, pages = PAGES) {
     if (name === asked) score = 4;
     else if (page.words.some((word) => squeeze(word) === asked)) score = 3;
     else if (said(page.name, asked, tokens) || (!latin(asked) && name.includes(asked))) score = 2;
-    else if (page.words.some((word) => said(word, asked, tokens))) score = 1;
+    else score = Math.max(0, ...page.words.filter((word) => said(word, asked, tokens)).map((word) => 1 + Math.min(squeeze(word).length, 20) / 100));
     if (score) scored.push({ page, score });
   }
   return scored.sort((a, b) => b.score - a.score).map((found) => found.page);

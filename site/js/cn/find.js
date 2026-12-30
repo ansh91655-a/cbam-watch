@@ -1,6 +1,7 @@
 // 품목명으로 품목 코드 찾기. 화면 요소를 다루지 않으므로 node로 시험한다(tests/test_cn_korean.py). 이름을 견주는 규칙은 words.js에 있다.
 // 자료(data/cn.json)의 heads는 4자리 코드마다의 이름과 업계에서 부르는 말, 목록의 줄마다 있는 ko는 국문 품목명, text는 영문 원문이다.
 import { digits, laterVerdict, verdict } from "./match.js";
+import { spaced } from "./names.js";
 import { isTrade, rank, shorter, wordsOf } from "./words.js";
 
 export const LIMIT = 12;  // 한 번에 보여 주는 줄 수
@@ -10,8 +11,20 @@ const CODE = /^\s*(?:(?:cn|hsk?|ex|code|코드|품목번호|세번)[\s.:]*)*\d{4
 // 코드가 아니라 이름을 넣은 것인지: 코드가 들어 있지 않고 글자가 있을 때("알루미늄 6061 봉"은 이름이다)
 export const asksByName = (text) => !CODE.test(String(text || "")) && wordsOf(text).some((word) => /[a-z가-힣]/.test(word));
 
-// 넣은 것을 찾아 보여 주는 주소: 품목명이면 #cn-볼트, 코드이면 #cn-7318
-export const hrefFor = (text) => `#cn-${asksByName(text) ? encodeURIComponent(String(text).trim()) : digits(text)}`;
+// 품목명으로 찾은 코드의 주소. 8자리에 이르지 않은 코드에는 찾던 말을 이어 적어(#cn-7318-너트), 그 아래의 품목 가운데 이름이 맞는 것이 먼저 나오게 한다
+export const codeHref = (code, word = "") => `#cn-${code}${word && code.length < 8 ? `-${encodeURIComponent(word.trim())}` : ""}`;
+
+// 넣은 것을 찾아 보여 주는 주소: 품목명이면 #cn-볼트, 코드이면 #cn-7318. word: 그 코드를 찾아온 품목명
+export const hrefFor = (text, word = "") => (asksByName(text) ? `#cn-${encodeURIComponent(String(text).trim())}` : codeHref(digits(text), word));
+
+// 주소로 받은 것을 나눈다: "7318-너트" → { text: "7318", word: "너트" }, "볼트" → { text: "볼트", word: "" }
+export function asked(arg) {
+  let text = String(arg || "");
+  try { text = decodeURIComponent(text); } catch (error) { /* 풀 수 없으면 그대로 둔다 */ }
+  const [, code, word] = /^(\d{4,7})-(.+)$/.exec(text) || [];
+  if (code && asksByName(word)) return { text: spaced(code), word };
+  return { text: asksByName(text) ? text : spaced(digits(text)), word: "" };
+}
 
 // 그 코드가 지금 대상인지, 아니면 확대 개정안에 있는지: { state(js/cn/match.js의 판정), later }
 export function standing(code, book) {

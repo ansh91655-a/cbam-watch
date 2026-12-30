@@ -59,7 +59,7 @@
   {"key": "handbook-uk", "photo": "westminster", "kicker": "해설서 13장", "title": ["영국 CBAM"]}
  ],
  "screens": [
-  {"route": "news", "title": "CBAM 소식", "text": "CBAM 관련 소식을 주제별로 정리하고 국문 요약과 원문 링크를 제공합니다.", "picture": "news"},
+  {"route": "news", "title": "CBAM 소식", "text": "CBAM 관련 소식을 최신순과 주제별로 정리하고 국문 요약과 원문 링크를 제공합니다.", "picture": "news"},
   {"route": "toolkit", "title": "기업 활용 자료", "text": "국내 기업이 활용할 수 있는 지원사업, 교육, 매뉴얼, 서식과 상담 창구를 모았습니다.", "picture": "toolkit"},
   {"route": "report", "title": "사업자 배출량 보고서 작성 안내", "text": "제3국 사업자가 작성하는 EU 공식 배출량 보고서 양식을 시트별로 설명하고, 부문별 자료 점검표를 제공합니다.", "picture": "report"},
   {"route": "rules", "title": "CBAM 규제별 진행 상황", "text": "CBAM 관련 규제의 현재 단계와 연혁, 다음 절차를 규제별로 정리했습니다.", "picture": "rules"},

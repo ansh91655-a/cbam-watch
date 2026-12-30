@@ -38,7 +38,7 @@ function noValues(now, book, sector) {
     near ? h("a", { class: "btn", href: `#cn-${near.code}`, text: `${spaced(near.code)}의 8자리 코드 ${near.count}개 보기` }) : null);
 }
 
-function build(now, raw, factorBook, prices, duties, sectorBook, links) {
+function build(now, word, raw, factorBook, prices, duties, sectorBook, links) {
   const entries = now.rows.map((hit) => hit.entry);
   const sector = sectorOf(sectorBook.sectors, entries);
   const book = raw && Array.isArray(raw.goods) && raw.goods.length && factorBook.paths.length ? bookOf(raw) : null;
@@ -55,7 +55,7 @@ function build(now, raw, factorBook, prices, duties, sectorBook, links) {
     parts.push(valuesSection(book, goods[0], one));
     if (one) parts.push(costSection(goods[0], one, yearly(book, path, goods[0], price), priceText, path.name, book.updating || ""));
   } else if (goods.length > 1) {
-    parts.push(goodsSection(now.query, goods.map((good) => line(book, path, good, year, price)).filter(Boolean), goods.length, year, priceText));
+    parts.push(goodsSection(now.query, goods.map((good) => line(book, path, good, year, price)).filter(Boolean), goods.length, year, priceText, word));
   } else {
     parts.push(noValues(now, book, sector));
   }
@@ -64,11 +64,12 @@ function build(now, raw, factorBook, prices, duties, sectorBook, links) {
 }
 
 // now: 품목 코드 조회의 판정(js/cn/match.js의 verdict). 대상이거나 일부가 대상인 코드에만 쓴다.
+// word: 품목명으로 찾아온 코드이면 그 말. 하위 품목 가운데 이름이 맞는 것을 먼저 보인다.
 // 자료를 받는 동안에는 빈 자리를 두고, 받으면 채운다. 결과를 읽어 주는 자리(aria-live) 안에 있으므로 이 자리의 변화는 읽어 주지 않게 한다.
-export function sheet(now) {
+export function sheet(now, word = "") {
   const holder = h("section", { class: "cn-sheet", "aria-labelledby": "h-cn-sheet", "aria-live": "off", "data-loading": "" }, head(now.query));
   Promise.all([data.calc(), data.factor(), data.prices(), data.duties(), data.sectors(), data.sheet()])
-    .then((books) => fill(holder, ...build(now, ...books)))
+    .then((books) => fill(holder, ...build(now, word, ...books)))
     .catch(() => fill(holder, head(now.query), h("p", { class: "count" }, h("a", { href: `#calc-${now.query.slice(0, 8)}`, text: "이 품목의 인증서 비용 추정하기" }))))
     .finally(() => holder.removeAttribute("data-loading"));
   return holder;

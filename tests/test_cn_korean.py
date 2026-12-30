@@ -27,7 +27,7 @@ import { unpack as ukUnpack } from './site/js/ukcalc/compute.js';
 const { cn, body, uk } = JSON.parse(fs.readFileSync(0, 'utf8'));
 const book = unpack(body), short = (rows) => rows.map((row) => row.shown), codes = (rows) => rows.map((row) => row.code);
 console.log(JSON.stringify({
-  asks: ['볼트', '7318', '7318 15 볼트', 'bolt', '못', 'a', '', '731', 'H형강', 'CN 7318', '알루미늄 6061 봉', 'SUS304', '볼트 73181535', 'HS코드 7318'].map(asksByName), hrefs: ['볼트 ', '7318 15', ''].map(hrefFor),
+  asks: ['볼트', '7318', '7318 15 볼트', 'bolt', '못', 'a', '', '731', 'H형강', 'CN 7318', '알루미늄 6061 봉', 'SUS304', '볼트 73181535', 'HS코드 7318'].map(asksByName), hrefs: ['볼트 ', '7318 15', ''].map((one) => hrefFor(one)),
   excluded: findGoods('스크랩', { ...cn, heads: [] }).map((row) => [row.shown, row.state]), instead: [instead('육각볼트', cn), instead('자전거', cn)],
   bolt: findGoods('볼트', cn).map((row) => [row.shown, row.ko, row.state, row.later, row.head]),
   scrap: findGoods('고철', cn).map((row) => [row.shown, row.state, row.later]),

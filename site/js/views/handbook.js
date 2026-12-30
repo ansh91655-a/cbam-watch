@@ -4,8 +4,9 @@
 // 차례는 views/handbook/contents.js, 장 하나는 views/handbook/chapter.js, 절 하나는 views/handbook/section.js, 전체는 views/handbook/whole.js가 그린다.
 import * as data from "../data.js";
 import { band } from "../ui/band.js";
-import { empty, fill } from "../ui/dom.js";
+import { fill } from "../ui/dom.js";
 import { groupTabs } from "../ui/tabs.js";
+import { unloaded } from "../ui/unloaded.js";
 import { chapterPage, reach } from "./handbook/chapter.js";
 import { contents } from "./handbook/contents.js";
 import { wholeBook } from "./handbook/whole.js";
@@ -17,7 +18,7 @@ export async function render(main, arg) {
   const book = await data.handbook();
   const [chapterId, sectionId = ""] = String(arg || "").split(".");
   if (!book.chapters.length) {
-    fill(main, band(TITLE, "", groupTabs("handbook")), empty("해설서를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."));
+    fill(main, band(TITLE, "", groupTabs("handbook")), unloaded("해설서를"));
     return TITLE;
   }
   if (chapterId === WHOLE) {

@@ -1,0 +1,22 @@
+/* 준비 목록 맨 위의 '보낼 자료'(js/views/prepare/send.js): 왼쪽에 이름, 오른쪽에 글을 둔 네 줄. 위에 남색 줄을 하나 긋는다. */
+.prep-send { display: grid; gap: 10px; }
+.prep-send h2 { font-size: 1.25rem; }
+.send-list { margin: 4px 0 0; border-top: 2px solid var(--brand); border-bottom: 1px solid var(--pane-line); background: var(--pane); }
+.send-row { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 4px 28px; padding: 18px 22px; }
+.send-row + .send-row { border-top: 1px solid var(--line-2); }
+.send-row dt { font-weight: 700; letter-spacing: -0.012em; }
+.send-row dd { display: grid; gap: 8px; margin: 0; }
+.send-row dd > p { max-width: 62em; }
+.send-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-variant-numeric: tabular-nums; }
+.send-when time { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+.send-when b { padding: 0 9px; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--on-accent); font-size: var(--fs-s); }
+.send-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.send-ways > a { display: inline-flex; align-items: center; gap: 6px; }
+.send-refs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; font-size: var(--fs-s); }
+@media (max-width: 720px) {
+  .send-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 16px 16px 17px; }
+}
+@media print {
+  .send-ways { display: none; }
+  .send-row { padding: 8px 0; break-inside: avoid; }
+}

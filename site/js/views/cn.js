@@ -4,16 +4,17 @@
 import * as data from "../data.js";
 import { bookFigure } from "../figure/book.js";
 import { digits, verdict } from "../cn/match.js";
-import { asksByName, hrefFor } from "../cn/find.js";
+import { asked, asksByName, hrefFor } from "../cn/find.js";
 import { GAS, SECTOR, spaced, STATE } from "../cn/names.js";
 import { proposalRule } from "../cn/stage.js";
 import { rename } from "../router.js";
 import { band } from "../ui/band.js";
-import { empty, fill, h, pill, safeLink } from "../ui/dom.js";
+import { fill, h, pill, safeLink } from "../ui/dom.js";
 import { goodName } from "../ui/goodname.js";
 import { icon } from "../ui/icons.js";
 import { outMark } from "../ui/outmark.js";
 import { groupTabs } from "../ui/tabs.js";
+import { unloaded } from "../ui/unloaded.js";
 import { annex } from "./cn/annex.js";
 import { byName } from "./cn/byname.js";
 import { expansion } from "./cn/expansion.js";
@@ -56,7 +57,8 @@ function basis(source, lead) {
   return h("p", { class: "cn-basis cite-line" }, [h("span", { text: lead }), link || h("span", { text: source.name })]);
 }
 
-function result(text, book, rule) {
+// word: 품목명으로 찾아온 코드이면 그 말(하위 품목의 차례에 쓴다)
+function result(text, book, rule, word) {
   const now = verdict(text, book.current);
   if (now.state === "short") {
     return h("p", { class: "cn-hint", text: digits(text) ? "코드를 4자리 이상 입력해 주세요." : "CN 코드 또는 HS 코드의 앞 4~8자리나 품목명을 입력해 주세요." });
@@ -76,7 +78,7 @@ function result(text, book, rule) {
     exNote(now.rows),
     basis(book.law, "근거: "),
     // 대상이거나 일부가 대상이면 그 품목의 한 장 보기를 놓는다: 기본값과 CBAM 벤치마크, 비용의 어림, 일정, 근거 조문, 해설서, 그 부문의 소식
-    live ? sheet(now) : null,
+    live ? sheet(now, word) : null,
     ...expansion(text, book, rule, now, { card: entryCard, exNote, basis, goods }),
   ]);
 }
@@ -92,45 +94,39 @@ function notes() {
   ]);
 }
 
-// 주소로 받은 것(#cn-7318, #cn-볼트): 코드이면 띄어 적은 코드, 품목명이면 그 말
-function typed(arg) {
-  let text = String(arg || "");
-  try { text = decodeURIComponent(text); } catch (error) { /* 풀 수 없으면 그대로 둔다 */ }
-  return asksByName(text) ? text : spaced(digits(text));
-}
-
 export async function render(main, arg) {
   const [book, rules] = await Promise.all([data.cn(), data.regulations(), data.figures()]);
   const rule = proposalRule(rules);
   const head = band("품목 코드 조회", "CN 코드나 품목명을 입력하면 CBAM 대상 여부와 법령 근거를 확인할 수 있습니다.", groupTabs("cn"), "cn");
   if (!book || !Array.isArray(book.current) || !book.current.length) {
-    fill(main, head, empty("품목 목록을 준비하고 있습니다."));
+    fill(main, head, unloaded("품목 목록을"));
     return;
   }
   const holder = h("div", { "aria-live": "polite" });
-  const asked = typed(arg);
-  const input = h("input", { id: "cn-q", type: "search", autocomplete: "off", placeholder: "예: 7318 15 또는 볼트", value: asked });
+  const { text: first, word: firstWord } = asked(arg);
+  let word = firstWord;   // 이 코드를 찾아온 품목명. 다른 코드를 넣으면 지운다
+  const input = h("input", { id: "cn-q", type: "search", autocomplete: "off", placeholder: "예: 7318 15 또는 볼트", value: first });
   const hint = bookFigure("scope.goods-cn", { wide: true });   // 코드를 넣기 전에는 코드의 자리가 무엇을 뜻하는지부터 보인다
   function show() {
     const named = asksByName(input.value);
     hint.hidden = named || digits(input.value).length >= 4;
-    fill(holder, named ? byName(input.value, book) : result(input.value, book, rule));
+    fill(holder, named ? byName(input.value, book) : result(input.value, book, rule, word));
   }
-  input.addEventListener("input", show);
-  holder.addEventListener("click", (event) => { if (event.target.closest("a[href^='#']")) rename(hrefFor(input.value)); });   // 결과에서 다른 화면으로 옮겨 가기 전에, 뒤로 가기로 이 결과에 돌아오도록 주소를 맞춰 둔다
+  input.addEventListener("input", () => { word = ""; show(); });
+  holder.addEventListener("click", (event) => { if (event.target.closest("a[href^='#']")) rename(hrefFor(input.value, word)); });   // 결과에서 다른 화면으로 옮겨 가기 전에, 뒤로 가기로 이 결과에 돌아오도록 주소를 맞춰 둔다
   const form = h("form", { class: "cn-form", role: "search", onsubmit: (event) => {
     event.preventDefault();
-    rename(hrefFor(input.value));
+    rename(hrefFor(input.value, word));
     show();
   } }, [
     h("label", { class: "field", for: "cn-q" }, [h("span", { text: "CN 코드(HS 코드 앞 6자리도 가능) 또는 품목명" }), input]),
     h("button", { class: "btn btn-primary", type: "submit" }, [icon("search", 16), h("span", { text: "조회" })]),
   ]);
   const examples = h("p", { class: "cn-examples" }, [h("span", { text: "예시" }), ...EXAMPLES.map((code) => h("button", {
-    type: "button", class: "pill", text: code, onclick: () => { input.value = code; rename(hrefFor(code)); show(); },
+    type: "button", class: "pill", text: code, onclick: () => { word = ""; input.value = code; rename(hrefFor(code)); show(); },
   }))]);
   // 유의 사항은 조회 칸 바로 뒤에 둔다: 넓은 화면(wide.css)에서 둘이 나란히 놓인다
   fill(main, head, h("section", { class: "cn-box" }, [form, examples, holder]), notes(), hint, annex(book));
   show();
-  return asked ? `품목 코드 조회: ${asked}` : "";
+  return first ? `품목 코드 조회: ${first}` : "";
 }

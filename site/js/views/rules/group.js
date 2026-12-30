@@ -28,7 +28,7 @@ export function groupSection(group, rules, book) {
     moving.length ? phaseTable(moving, book, `${group.name}: 진행 단계와 날짜`, { wide: true }) : null,
     moving.length ? phaseNote() : null,
     dated.length ? dateTable(dated, `${group.name}: 날짜`) : null,
-    dated.length ? dateNote() : null,
+    dated.length ? dateNote(dated) : null,
     open.length ? ruleLines(open, book) : null,
     done.length ? settledTable(done, group.name) : null,
   ]);

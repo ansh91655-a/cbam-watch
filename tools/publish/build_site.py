@@ -13,7 +13,7 @@ from tools.laws import build as laws
 from tools.pdfko import site as pdf_site
 from tools.cn import korean
 from tools.publish.figures import shelf as figure_shelf
-from tools.publish import bundle, calc, countries, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, homepage, item_sheet, merge, preload, prepare, procedures, qa, quotes, regulations, report, roadmap, routes, rule_steps, rule_turn, sectors, share, shelf, source_names, spread, thumbs, toolkit, ukcalc
+from tools.publish import bundle, calc, countries, crossrefs, derive, duties, event_merge, factor, feed, gloss, handbook, homepage, item_sheet, merge, passages, preload, prepare, procedures, qa, quotes, regulations, report, roadmap, routes, rule_steps, rule_turn, sectors, share, shelf, source_names, spread, thumbs, toolkit, ukcalc
 
 DATA_FILES = ["items", "events", "digests", "terms", "topics", "prices"]
 LIST_KEY = {"items": "items", "events": "events", "digests": "digests", "terms": "terms", "topics": "topics", "prices": "prices"}
@@ -175,7 +175,10 @@ def main(argv):
         if what.startswith(handbook.DRIFT):
             print(f"알림: 해설서: {where}: {what}")
     if guide and not handbook.blocking(guide_found):
-        book = handbook.public(guide, handbook.known_laws(read_json(data_out / "laws" / "index.json", None)))
+        known = handbook.known_laws(read_json(data_out / "laws" / "index.json", None))
+        found_passages = passages.write(data_out, guide, known)   # 근거로 댄 규정 원문의 문단(장마다 한 파일. 화면은 펼칠 때 읽는다)
+        counts["passages"] = sum(found_passages.values())
+        book = handbook.public(guide, known, found_passages)
         write_json(data_out / "handbook.json", book)
         write_json(data_out / "figures.json", figure_shelf.shelf(book))   # 다른 메뉴가 부르는 그림만
         counts["handbook"] = sum(len(chapter.get("sections", [])) for chapter in guide.get("chapters", []))
@@ -219,8 +222,9 @@ def main(argv):
     # 품목 한 장 보기가 품목마다 잇는 근거 조문과 해설서의 절(무엇을 이을지는 sources/item-sheet.json)
     counts["sheet"], sheet_problems = item_sheet.write(data_out)
     problems += [f"품목 한 장 보기: {where}: {what}" for where, what in sheet_problems]
+    documents, diffs = derive.documents()
     # 역할별 준비 목록: 역할마다 챙길 일을 해설서의 절과 의무 일정에서 골라 놓은 것(data/prepare.json). 글의 날짜와 수가 기대는 글에 있는지도 본다
-    counts["prepare"], prepare_problems = prepare.write(data_out, {rule.get("id") for rule in rules.get("regulations", [])})
+    counts["prepare"], prepare_problems = prepare.write(data_out, {rule.get("id") for rule in rules.get("regulations", [])}, documents["documents"])
     problems += [f"준비 목록: {where}: {what}" for where, what in prepare_problems]
     # 첫 신고 일정: 역할마다의 목표가 되는 신고와, 그림에 띠로 놓는 기간(data/roadmap.json). 날짜마다의 할 일은 의무 일정에서 온다
     counts["roadmap"], roadmap_found = roadmap.write(data_out)
@@ -241,7 +245,6 @@ def main(argv):
     for where, what in unlinked:
         print(f"알림: 조문 잇기: {where}: {what}")
 
-    documents, diffs = derive.documents()
     counts.update({"documents": len(documents["documents"])})
     write_json(data_out / "documents.json", documents)
     for diff_path in diffs:

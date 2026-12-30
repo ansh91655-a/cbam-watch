@@ -1,0 +1,18 @@
+{
+ "targets": [
+  {
+   "code": "verifiers",
+   "urls": [
+    "https://taxation-customs.ec.europa.eu/node/2237/latest_en",
+    "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-registry_en",
+    "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-verification_en"
+   ]
+  },
+  {
+   "code": "mcee",
+   "urls": [
+    "https://www.mcee.go.kr/home/web/board/read.do?pagerOffset=0&maxPageItems=10&maxIndexPages=10&searchKey=&searchValue=&menuId=10598&orgCd=&boardId=1918460&boardMasterId=939&boardCategoryId=&decorator="
+   ]
+  }
+ ]
+}

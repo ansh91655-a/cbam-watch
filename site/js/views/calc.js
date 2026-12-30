@@ -12,6 +12,7 @@ import { band } from "../ui/band.js";
 import { empty, fill, h } from "../ui/dom.js";
 import { today } from "../ui/format.js";
 import { groupTabs } from "../ui/tabs.js";
+import { unloaded } from "../ui/unloaded.js";
 import { actualFields } from "./calc/actual.js";
 import { basketPanel } from "./calc/basket.js";
 import { carbonFields } from "./calc/carbon.js";
@@ -22,6 +23,7 @@ import { paper, printBar } from "./calc/paper.js";
 import { picker } from "./calc/picker.js";
 import { priceFields, startPrice } from "./calc/price.js";
 import { result } from "./calc/result.js";
+import { resultBar } from "./calc/resultbar.js";
 import { samples } from "./calc/samples.js";
 import { termsPanel } from "./calc/terms.js";
 import { wonField } from "./calc/won.js";
@@ -32,7 +34,7 @@ export async function render(main, arg) {
   const [raw, factorBook, prices] = await Promise.all([data.calc(), data.factor(), data.prices(), data.figures()]);
   const head = band("EU CBAM 인증서 비용 추정", "품목과 수입 물량을 입력하면 제출할 CBAM 인증서 수와 비용을 추정합니다. 실제배출량, 전구물질, 제3국에서 지불한 탄소가격도 반영할 수 있습니다.", groupTabs("calc"), "calc");
   if (!raw || !Array.isArray(raw.goods) || !raw.goods.length || !factorBook.paths.length) {
-    fill(main, head, empty("추정에 필요한 자료를 준비하고 있습니다."));
+    fill(main, head, unloaded("추정에 필요한 자료를"));
     return;
   }
   const book = unpack(raw);
@@ -57,6 +59,7 @@ export async function render(main, arg) {
   let typed = state.good ? "" : asked;
   const box = h("section", { class: "cn-box calc-box", "aria-label": "추정 조건" });
   const out = h("div", { class: "stack-l calc-out" });
+  const bar = resultBar(out);   // 결과가 화면 아래에 있는 동안 화면 맨 아래에 붙는 한 줄
   // 값을 고칠 때마다 결과 전체를 읽어 주면 길므로, 화면 낭독기에는 인증서 수와 비용 한 줄만 알린다
   const said = h("p", { class: "sr", role: "status" });
   const pathOf = (key) => factorBook.paths.find((one) => one.key === key) || factorBook.paths[0];
@@ -97,11 +100,13 @@ export async function render(main, arg) {
     remember(state, basket);
     if (!state.good) {
       said.textContent = "";
+      bar.say(null);
       fill(out, samples(book, path(), state, prices, choose) || empty("품목을 선택하면 추정 결과가 표시됩니다."), structure, basket.length ? basketView(false) : null);
       return;
     }
     const found = result(book, path(), state, print);
     if (said.textContent !== found.said) said.textContent = found.said;
+    bar.say(found.bar);
     fill(out, ...found.nodes, basketView(found.ready));
   }
 
@@ -171,6 +176,6 @@ export async function render(main, arg) {
     if (target) target.focus();
   }
 
-  fill(main, head, box, said, out, termsPanel(raw, true), notes(book, factorBook), sheet);
+  fill(main, head, box, said, out, termsPanel(raw, true), notes(book, factorBook), sheet, bar.node);
   draw();
 }

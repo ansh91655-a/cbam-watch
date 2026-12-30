@@ -37,6 +37,7 @@ const rows = [
   resolve({ id: 'd', title: '날짜 없는 일', text: '글' }, duties, day),
   resolve({ id: 'e', duty: 'old' }, duties, day),
   resolve({ id: 'f', duty: 'planning' }, duties, day),
+  resolve({ id: 'z', duty: 'hold', aside: true }, duties, day),   // 이 역할이 직접 하는 일이 아닌 항목은 다가오는 날짜에 서지 않는다
 ];
 const store = (start) => { const kept = new Map(start ? [[KEY, start]] : []); return { getItem: (k) => (kept.has(k) ? kept.get(k) : null), setItem: (k, v) => kept.set(k, v), removeItem: (k) => kept.delete(k), kept }; };
 const filled = store();
@@ -60,7 +61,7 @@ const afterFailure = [...keeper(shared).read()];
 const own = { id: 'g', title: '내 제목', text: '첫 계획에 관한 내 글', duty: 'plan' };
 console.log(JSON.stringify({
   places: [placeOf('', roles), placeOf('uk', roles), placeOf('uk.u-records', roles), placeOf('nobody.x', roles), placeOf('declarant.d-holding', roles), placeOf('x', [])],
-  hrefs: [hrefOf(roles, 'declarant'), hrefOf(roles, 'uk'), hrefOf(roles, 'declarant', 'a'), hrefOf(roles, 'uk', 'u-records')],
+  hrefs: [hrefOf("declarant"), hrefOf("uk"), hrefOf("declarant", "a"), hrefOf("uk", "u-records")],
   quarters: ['2026-09-30', '2026-10-01', '2027-01-02', '2027-06-01'].map((at) => occurrence(duties, 'hold', at).id), names: ['plan', 'hold', 'start'].map((id) => repeatName(occurrence(duties, id, day))),
   occurrences: [occurrence(duties, 'plan', day).id, occurrence(duties, 'plan', '2026-11-15').id, occurrence(duties, 'plan', '2029-01-01').id, occurrence(duties, 'start', day).id,
     occurrence(duties, 'planning', day).id, occurrence(duties, 'none', day), occurrence(duties, 'start', '2027-06-01').id],
@@ -204,6 +205,29 @@ class StoredListTest(unittest.TestCase):
         self.assertTrue(any("의무 일정의 역할" in what for what in self.found(lambda body: body["roles"][0].update(key="nobody"))))
         self.assertTrue(any("설명" in where for where, _ in prepare.problems({**self.body, "roles": [{**self.body["roles"][0], "about": "챙길 일이다."}] + self.body["roles"][1:]}, self.book, self.duty_body)))
 
+    def test_the_send_box_is_checked_like_an_item(self):
+        """생산자가 보낼 자료의 줄도 항목과 같은 검사를 받고, 없는 파일이나 기대는 글에 없는 날짜는 걸린다."""
+        send = next(role for role in self.body["roles"] if role["key"] == "operator")["send"]
+        self.assertEqual([row["id"] for row in send["rows"]], ["o-send-what", "o-send-to", "o-send-by", "o-send-form"])
+
+        def found(change):
+            body = copy.deepcopy(self.body)
+            change(next(role for role in body["roles"] if role["key"] == "operator")["send"])
+            return [what for _, what in prepare.problems(body, self.book, self.duty_body)]
+        self.assertEqual(found(lambda one: None), [])
+        self.assertTrue(any("없는 파일" in what for what in found(lambda one: one["rows"][3].update(file="nothing"))))
+        self.assertTrue(any("없는 날짜나 수" in what for what in found(lambda one: one.update(lead="2031년 12월 1일까지 보냅니다."))))
+        self.assertTrue(any("겹침" in what for what in found(lambda one: one["rows"][1].update(id="o-report") or one["rows"][0].update(id="o-report"))))
+        self.assertTrue(any("rows" in what for what in found(lambda one: one.update(rows=[]))))
+
+    def test_the_send_box_links_the_stored_form(self):
+        guide = read_json(prepare.FILES, {})["documents"]["template"]
+        kept = {"id": guide["id"], "stored": True, "download": "files/a.xlsx", "filename": "a.xlsx", "format": "XLSX", "bytes": 10}
+        form = lambda documents: next(role for role in prepare.public(self.body, self.book, self.duty_body, documents=documents)["roles"] if role["key"] == "operator")["send"]["rows"][3]
+        self.assertEqual(form([kept])["file"], {"href": "files/a.xlsx", "name": guide["name"], "filename": "a.xlsx", "format": "XLSX", "bytes": 10})
+        self.assertNotIn("file", form([{**kept, "stored": False}]))   # 보관한 사본이 없으면 작성 안내로만 잇는다
+        self.assertNotIn("file", form(None))
+
     def test_the_public_shape_names_sections_and_roles(self):
         made = prepare.public(self.body, self.book, self.duty_body)
         self.assertEqual([role["name"] for role in made["roles"]], [role["name"] for role in self.duty_body["roles"]])
@@ -235,7 +259,7 @@ class PlanTest(unittest.TestCase):
     def test_the_address_picks_a_role_and_an_item(self):
         self.assertEqual(self.seen["places"], [{"role": "declarant", "item": ""}, {"role": "uk", "item": ""}, {"role": "uk", "item": "u-records"},
                                                {"role": "declarant", "item": ""}, {"role": "declarant", "item": "d-holding"}, {"role": "", "item": ""}])
-        self.assertEqual(self.seen["hrefs"], ["#prepare", "#prepare-uk", "#prepare-declarant.a", "#prepare-uk.u-records"])
+        self.assertEqual(self.seen["hrefs"], ["#prepare-declarant", "#prepare-uk", "#prepare-declarant.a", "#prepare-uk.u-records"])
 
     def test_a_yearly_duty_resolves_to_its_coming_occurrence(self):
         # 지난 것 다음의 일정, 오늘이 기한이면 그날, 모두 지났으면 마지막, 한 번뿐인 일정, 이름이 비슷한 다른 일정과 섞이지 않음, 없는 일정
@@ -265,7 +289,7 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(self.seen["soon"], ["f", "a", "b"])       # 12월 1일, 1월 1일, 11월 15일(같은 일정에 기대는 c와 지난 e, 날짜 없는 d는 뺀다)
         self.assertEqual(self.seen["soonTwo"], ["f", "a"])
         self.assertEqual((self.seen["items"], self.seen["noItems"]), (["a", "b", "c"], []))
-        self.assertEqual(self.seen["progress"], [{"done": 2, "all": 6}, {"done": 0, "all": 6}])
+        self.assertEqual(self.seen["progress"], [{"done": 2, "all": 7}, {"done": 0, "all": 7}])
 
     def test_ticks_are_kept_in_the_browser_only_and_survive_bad_storage(self):
         self.assertTrue(self.seen["wrote"])

@@ -2,6 +2,7 @@
 // 올해는 앞으로의 일정을 먼저 펼쳐 두고 지난 일정은 접어 둔다. 역할(신고인·수입자, 제3국 사업자, 검증기관, 영국 수입자)을 골라 그 역할의 의무 일정만 볼 수 있다.
 import { entriesOf, monthRuns, ofRole, split } from "../../calendar/agenda.js";
 import { roleName, tally } from "../../calendar/roles.js";
+import { inOrder } from "../../prepare/role.js";
 import { byDay } from "../../calendar/upcoming.js";
 import { fill, h } from "../../ui/dom.js";
 import { monthGrid } from "../../ui/monthgrid.js";
@@ -43,7 +44,7 @@ function onward(every, year, role) {
 export function agenda(events, book, year, todayIso, { role = "", onRole = () => {}, onPick = () => {}, refs = {} } = {}) {
   const every = entriesOf(events, book.duties);
   const mine = every.filter((one) => String(one.date).startsWith(`${year}-`));
-  const roles = tally(mine.map((one) => one.duty).filter(Boolean), book.roles);
+  const roles = tally(mine.map((one) => one.duty).filter(Boolean), inOrder(book.roles));
   const state = { role: roles.some((one) => one.key === role) ? role : "" };
   const thisMonth = Number(todayIso.slice(5, 7));
   const current = String(year) === todayIso.slice(0, 4);

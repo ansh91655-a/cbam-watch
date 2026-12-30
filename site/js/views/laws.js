@@ -3,10 +3,11 @@
 // #laws-<찾을 말>로 오면 그 말로 찾은 결과를 보여 준다(결과를 주소로 남겨 뒤로 가기와 공유가 되게 한다. laws/results.js).
 import * as data from "../data.js";
 import { band } from "../ui/band.js";
-import { empty, fill, h } from "../ui/dom.js";
+import { fill, h } from "../ui/dom.js";
 import { count } from "../ui/format.js";
 import { icon } from "../ui/icons.js";
 import { groupTabs } from "../ui/tabs.js";
+import { unloaded } from "../ui/unloaded.js";
 import { group, GROUPS, membersOf } from "./laws/documents.js";
 import { results } from "./laws/results.js";
 
@@ -28,7 +29,7 @@ export async function render(main, arg) {
   const holder = h("div", { class: "stack", hidden: !query });  // 찾은 결과가 들어갈 자리
   fill(main,
     band("규정 원문", "CBAM 규정과 이행·위임규정, EU 집행위원회의 가이던스와 등록부 안내서를 국문 번역과 함께 제공합니다. 검색어나 질문으로 조문을 찾을 수 있습니다.", groupTabs("laws"), "laws"),
-    acts.length ? null : empty("규정 본문을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."),
+    acts.length ? null : unloaded("규정 원문의 목록을"),
     h("form", { class: "law-search", role: "search", onsubmit: (event) => { event.preventDefault(); go(input.value); } }, [
       h("label", { class: "sr", for: "law-q", text: "전체 규정 검색" }), icon("search", 20), input, h("button", { class: "btn btn-main", type: "submit", text: "검색" })]),
     h("p", { class: "find-examples" }, EXAMPLES.map((text) => h("button", { type: "button", class: "chip", text, onclick: () => go(text) }))),

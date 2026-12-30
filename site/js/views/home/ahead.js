@@ -1,7 +1,7 @@
 // 앞으로 12개월 일정: 이번 달부터 열두 달을 한 줄로 긋고 일정이 있는 날을 점으로 찍는다. 그 가운데 여섯 날은 선 아래에 날짜, 남은 날 수, 이름을 적어 점과 잇는다(고르는 셈은 home/deadlines.js).
 // 점이나 이름을 누르면 일정 화면의 그 일정으로 간다. 좁은 화면에서는 선을 세우고 여섯 날만 차례로 적는다(deadlines.css).
 import { ahead as aheadSpan } from "../../calendar/span.js";
-import { daysIn, named, others } from "../../home/deadlines.js";
+import { daysIn, named, others, whose } from "../../home/deadlines.js";
 import { caveatMark, splitCaveat } from "../../ui/caveat.js";
 import { h } from "../../ui/dom.js";
 import { countdown, koreanDate, today } from "../../ui/format.js";
@@ -37,16 +37,20 @@ function leaders(shown) {
 }
 
 function column(one, index) {
-  const { name, flag } = splitCaveat(one.title);
+  const who = whose(one.tops);
   return h("li", { "data-kind": one.kind, style: `--n:${index}` }, h("a", { href: eventHref(one.event) }, [
     h("time", { datetime: one.date, text: dateText(one.date) }),
     String(one.date).length === 10 ? h("b", { class: "dl-left", text: countdown(one.date) }) : null,
-    h("span", { class: "dl-name" }, [name, caveatMark(flag)]),
+    ...one.tops.map((event) => {
+      const { name, flag } = splitCaveat(event.title);
+      return h("span", { class: "dl-name" }, [name, caveatMark(flag)]);
+    }),
+    who.length ? h("span", { class: "dl-who", text: who.join(", ") }) : null,
     one.more ? h("span", { class: "dl-more", text: `외 ${one.more}건` }) : null,
   ]));
 }
 
-// 기한이 아니어서 칸을 차지하지 않은 날 가운데 가까운 것. 하루에 여러 건이 있으면 모두 적는다(영국 CBAM의 시행처럼 큰 일정이 수에 묻히지 않게)
+// 칸을 차지하지 않은 날 가운데 가까운 것. 하루에 여러 건이 있으면 모두 적는다
 function near(list) {
   if (!list.length) return null;
   return h("div", { class: "dl-near" }, [

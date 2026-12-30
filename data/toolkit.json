@@ -34,6 +34,7 @@
   { "code": "verify", "name": "검증", "about": "인정받은 검증기관의 배출량 보고서 검증", "photo": "files", "links": [
    { "item": "20260824-ec-news-b4b73d", "text": "검증·인정 가이던스" },
    { "href": "#handbook-verification", "text": "해설서: 검증" },
+   { "href": "#handbook-verification.find-verifier", "text": "인정받은 검증기관의 확인" },
    { "href": "#prepare-verifier", "text": "검증기관 준비 목록" }
   ] },
   { "code": "cost", "name": "비용과 지원", "about": "인증서 비용 추정과 국내 지원사업 신청", "photo": "euro", "links": [
