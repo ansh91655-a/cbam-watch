@@ -24,4 +24,8 @@ def problems(shown, choice=None, told=()):
         whole = False
     if not whole:
         found.append("홈페이지 자료 묶음이 배포에 실리지 않음(홈페이지는 앞서 받은 사본을 보여 줌). 까닭은 배포 실행 기록의 ‘알림: 홈페이지 자료 묶음’ 줄에 있음")
-    return found + [f"홈페이지 자료 묶음: {where}: {what}" for where, what in homepage.notes(choice)]
+    try:
+        noted = homepage.notes(choice)
+    except homepage.BROKEN as error:  # 여기에서 멈추면 그날의 상태 보고가 통째로 빠진다
+        noted = [("점검", f"저장소의 자료에 꼴이 다른 줄이 있어 살피지 못함: {type(error).__name__} {error}")]
+    return found + [f"홈페이지 자료 묶음: {where}: {what}" for where, what in noted]

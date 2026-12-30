@@ -22,12 +22,12 @@ MERGED = "data/merged.json"
 
 
 def moved(records, live_ids):
-    """묶인 소식의 번호 → 지금 남아 있는 소식의 번호. 여러 번 묶인 것은 끝까지 따라간다. 끝이 남아 있지 않으면 싣지 않는다."""
+    """묶인 소식의 번호 → 지금 남아 있는 소식의 번호. 여러 번 묶인 것은 끝까지 따라가되, 묶었다가 되살린 소식을 만나면 거기에서 멈춘다. 끝이 남아 있지 않으면 싣지 않는다."""
     step = {row.get("id"): row.get("into") for row in records}
     table = {}
     for start in step:
         target, hops = step[start], 0
-        while target in step and hops < len(step):
+        while target in step and target not in live_ids and hops < len(step):
             target, hops = step[target], hops + 1
         if target in live_ids:
             table[start] = target
