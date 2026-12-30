@@ -1,0 +1,20 @@
+{
+ "kind": "daily",
+ "date": "2026-12-30",
+ "writtenAt": "2026-12-30T10:06:25+09:00",
+ "status": "문제",
+ "problems": [
+  "규제를 한눈에 보는 글: 맞지 않거나 빠진 것 2건(ir-default-values situation.2: 요지가 없음)",
+  "인증서 비용 추정: 근거 법령을 고치거나 바로잡는 것으로 보이는 새 문서 32026R2865(Commission Implementing Regulation (EU) 2026/2865 of 21 December 2026 amending Implementin). 표를 다시 받아 자료를 다시 만들어야 하는지 확인이 필요함"
+ ],
+ "runProblems": 0,
+ "holds": [],
+ "counts": {
+  "published": 3,
+  "total": 379,
+  "retryHolds": 0
+ },
+ "handbookToReview": [
+  "해설서: 규제 '기본값 이행규정'이(가) 해설서를 맞춰 본 뒤에 달라짐(연혁이 5줄에서 7줄로 달라짐). 이 규제를 가리키는 절을 다시 볼 것: defaults.tables, defaults.markup, defaults.revision, ahead.to-come"
+ ]
+}
