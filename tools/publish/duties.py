@@ -3,6 +3,7 @@
 원본은 data/duties.json이다. 의무마다 날짜, 할 일, 누가 하는지, 근거 조문과 그 조문이 적힌 글(evidence)이 있다.
 - roles: 그 일정이 누구의 것인지(자료의 roles에 적어 둔 역할의 key들). 화면이 역할로 골라 보여 준다.
   supplier는 제3국 사업자(생산자)가 준비할 것, verifier는 검증기관이 알아 둘 것을 적은 글이다(없어도 된다).
+- scope: 첫 화면의 '앞으로 12개월 일정'이 먼저 고를 것을 가리는 표시(없어도 된다). "main"은 많은 기업에 해당하는 날, "narrow"는 EU 기관이 하는 일이나 일부 대상만의 일정이다.
 - yearly: 해마다 같은 날에 돌아오는 의무에 붙인다(빈 사전이면 같은 글로 되풀이한다). 사이트에 실을 때 이듬해부터 '올해 + AHEAD년'까지의 일정을 만들어 넣는다.
   그 일정의 글을 달리 적으려면 title, text, supplier, verifier를 적는다. {year}는 그 일정의 해, {prev}는 그 앞의 해로 바뀐다.
 - quarterly: 분기의 마지막 날마다 돌아오는 의무에 붙인다(yearly와 함께 쓰지 않는다). 적는 법은 yearly와 같고, {quarter}는 그 분기의 수로 바뀐다.
@@ -23,6 +24,7 @@ from tools.publish import regulations
 
 SOURCE = "data/duties.json"
 KINDS = {"시행", "기한"}
+SCOPES = {"main", "narrow"}   # 첫 화면이 일정을 고를 때 보는 표시
 DATE = re.compile(r"^(20\d\d)-(\d\d)-(\d\d)$")
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -63,6 +65,8 @@ def _again(base, plan, made, date, repeat, quarter=0):
     """돌아오는 의무의 뒤 일정 하나. plan(yearly나 quarterly)에 적힌 글은 그해(그 분기)에 맞춰 바꾼다."""
     row = {**base, "id": made, "date": date, "repeat": repeat}
     row.pop("covers", None)   # 게시 데이터의 일정과 겹치는지는 첫 일정으로만 본다
+    if repeat == "quarter":
+        row.pop("scope", None)   # 분기마다 돌아오는 것은 첫 번째만 앞세운다
     return {**row, **{name: _filled(plan[name], int(date[:4]), quarter) for name in REPEATED if name in plan}}
 
 
@@ -125,6 +129,8 @@ def duty_problems(duty, schemes, term_index, kinds, roles=frozenset()):
             found.append((where, f"모르는 제도: {duty.get('scheme')}"))
         if not DATE.match(str(duty.get("date", ""))) or duty.get("kind") not in KINDS:
             found.append((where, f"날짜가 YYYY-MM-DD가 아니거나 종류가 {sorted(KINDS)} 가운데 하나가 아님"))
+        if duty.get("scope") is not None and duty["scope"] not in SCOPES:
+            found.append((where, f"scope가 {sorted(SCOPES)} 가운데 하나가 아님: {duty['scope']}"))
         for field in ("title", "who", "text", "basis"):
             if not str(duty.get(field, "")).strip():
                 found.append((where, f"{field}가 비어 있음"))
@@ -204,7 +210,8 @@ def events(body, day=None):
     """의무를 일정 화면의 일정 꼴로 바꾼다(돌아오는 의무의 뒤 일정까지). 분기마다 돌아오는 것에는 minor를 적는다."""
     names = {scheme["key"]: scheme["name"] for scheme in (body or {}).get("schemes", [])}
     return [{"date": duty["date"], "title": duty["title"], "kind": duty["kind"], "note": duty["text"], "sourceName": duty["basis"], "link": duty["link"],
-             "derived": True, "duty": duty["id"], "scheme": names.get(duty.get("scheme"), ""), **({"minor": True} if duty.get("repeat") == "quarter" else {})} for duty in expanded(body, day)]
+             "derived": True, "duty": duty["id"], "scheme": names.get(duty.get("scheme"), ""), "roles": duty.get("roles", []),
+             **({"scope": duty["scope"]} if duty.get("scope") else {}), **({"minor": True} if duty.get("repeat") == "quarter" else {})} for duty in expanded(body, day)]
 
 
 def superseded(event, body):

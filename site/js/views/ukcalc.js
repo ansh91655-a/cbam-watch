@@ -22,6 +22,7 @@ import { pack, recall, remember, restore } from "./ukcalc/memory.js";
 import { rateFields } from "./ukcalc/rate.js";
 import { ratesPanel } from "./ukcalc/rates.js";
 import { reliefFields } from "./ukcalc/relief.js";
+import { resultBar } from "./calc/resultbar.js";
 import { result } from "./ukcalc/result.js";
 
 const MODES = [["default", "기본값으로 신고"], ["actual", "실제배출량으로 신고"]];
@@ -51,6 +52,7 @@ export async function render(main, arg) {
   let typed = state.good ? "" : asked;
   const box = h("section", { class: "cn-box calc-box", "aria-label": "추정 조건" });
   const out = h("div", { class: "stack-l calc-out" });
+  const bar = resultBar(out);
   const said = h("p", { class: "sr", role: "status" });   // 값을 고칠 때마다 결과 전체를 읽어 주면 길므로, 화면 낭독기에는 결과 한 줄만 알린다
   const structure = bookFigure("uk.rate-relief", { wide: true, more: "해설서에서 자세히 보기" });   // 결과가 나오기 전에 보이는 그림: 경매 가격에서 세액까지
 
@@ -73,11 +75,13 @@ export async function render(main, arg) {
     remember(state, basket);
     if (!state.good) {
       said.textContent = "";
+      bar.say(null);
       fill(out, ukSamples(book, state, choose) || empty("품목을 선택하면 추정 결과가 표시됩니다."), structure, ratesPanel(book, ""), basket.length ? basketView(false) : null);
       return;
     }
     const found = result(book, state);
     if (said.textContent !== found.said) said.textContent = found.said;
+    bar.say(found.bar);
     fill(out, ...found.nodes, found.ready ? europe(book, state, eu) : null, ratesPanel(book, state.good.sector), basketView(found.ready));
   }
 
@@ -133,6 +137,6 @@ export async function render(main, arg) {
   }
 
   fill(main, head, box, said, out, notesPanel("h-ukcalc-notes", { formula: book.formula, items: book.notes,
-    foot: `기본값은 ${koreanDate(book.goodsUpdated)}, 요율은 ${koreanDate(book.ratesUpdated)} 기준 자료입니다. 품목 ${book.goods.length}개의 국문 품목명은 참고 번역입니다. 품목의 정확한 범위는 영국 정부의 영문 표기를 기준으로 확인해 주세요.` }));
+    foot: `기본값은 ${koreanDate(book.goodsUpdated)}, 요율은 ${koreanDate(book.ratesUpdated)} 기준 자료입니다. 품목 ${book.goods.length}개의 국문 품목명은 참고 번역입니다. 품목의 정확한 범위는 영국 정부의 영문 표기를 기준으로 확인해 주세요.` }), bar.node);
   draw();
 }

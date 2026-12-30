@@ -73,10 +73,10 @@ function waiting(state) {
 
 // state: 넣은 조건(views/calc.js), path: CBAM 계수의 경로.
 // print: 인쇄 줄(views/calc/paper.js의 printBar).
-// 돌려주는 것: { nodes(화면에 놓을 것들), ready(추정이 나왔는지), said(화면 낭독기에 알릴 한 줄) }
+// 돌려주는 것: { nodes(화면에 놓을 것들), ready(추정이 나왔는지), bar(화면 아래에 붙는 결과 줄의 값), said(화면 낭독기에 알릴 한 줄) }
 export function result(book, path, state, print) {
   const now = estimate(book, path, state);
-  if (!now) return { nodes: [h("p", { class: "empty", text: waiting(state) })], ready: false, said: waiting(state) };
+  if (!now) return { nodes: [h("p", { class: "empty", text: waiting(state) })], ready: false, bar: null, said: waiting(state) };
   const row = (state.good.defaults[state.choice] || state.good.defaults[0]).row;
   const nodes = [
     stats(now, state),
@@ -99,5 +99,6 @@ export function result(book, path, state, print) {
       ...yearly(book, path, state),
     ]),
   ];
-  return { nodes: nodes.filter(Boolean), ready: true, said: `제출할 인증서 ${pieces(now.certificates)}개, 인증서 비용 ${euros(now.cost)}유로로 추정됩니다.` };
+  const bar = [["인증서(추정)", `${pieces(now.certificates)}개`], ["비용(추정)", `${euros(now.cost)}유로`], inWon(now.cost, state.won) ? ["원화", inWon(now.cost, state.won)] : null].filter(Boolean);
+  return { nodes: nodes.filter(Boolean), ready: true, bar, said: `제출할 인증서 ${pieces(now.certificates)}개, 인증서 비용 ${euros(now.cost)}유로로 추정됩니다.` };
 }

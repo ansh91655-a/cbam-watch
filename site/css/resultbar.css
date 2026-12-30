@@ -1,0 +1,22 @@
+/* 비용 추정의 결과 줄(views/calc/resultbar.js): 결과가 화면 아래에 있는 동안 화면의 맨 아래에 붙는다. 표의 머리줄과 같은 남색 */
+.result-bar { position: fixed; right: 0; bottom: 0; left: 0; z-index: 23; padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); border-top: var(--table-head-line); background: var(--table-head); color: var(--table-head-ink); }
+.result-bar[hidden] { display: none; }
+.result-bar-in { display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; max-width: 1120px; margin: 0 auto; }
+.result-bar-values { display: flex; flex-wrap: wrap; gap: 2px 30px; min-width: 0; margin: 0; }
+.result-bar-values > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 9px; }
+.result-bar-values dt { font-size: 0.8rem; opacity: 0.82; }
+.result-bar-values dd { margin: 0; font-size: 1.08rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.result-bar .btn { flex: none; padding: 7px 16px; border-color: currentColor; background: none; color: inherit; }
+.result-bar .btn:hover { background: var(--table-head-ink); color: var(--table-head); }
+/* 결과 줄이 있는 동안: 맨 위로 단추를 그 위로 올리고, 초점을 옮긴 칸이 줄에 가리지 않게 한다 */
+body:has(.result-bar:not([hidden])) .to-top { bottom: 84px; }
+.calc-box :is(input, select, button, a) { scroll-margin-bottom: 90px; }
+.calc-out { scroll-margin-top: calc(var(--head-h, 64px) + 16px); }
+.calc-out:focus { outline: none; }
+@media (max-width: 640px) {
+  .result-bar-in { gap: 10px 14px; }
+  .result-bar-values { gap: 2px 20px; }
+  .result-bar-values > div { display: grid; }
+  .result-bar-values > div:nth-child(3) { display: none; }   /* 좁은 화면에는 두 값만 */
+}
+@media print { .result-bar { display: none; } }

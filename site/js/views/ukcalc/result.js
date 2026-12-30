@@ -71,10 +71,10 @@ function waiting(state) {
   return "요율을 입력하면 추정 결과가 표시됩니다.";
 }
 
-// 돌려주는 것: { nodes(화면에 놓을 것들), ready(추정이 나왔는지), said(화면 낭독기에 알릴 한 줄) }
+// 돌려주는 것: { nodes(화면에 놓을 것들), ready(추정이 나왔는지), bar(화면 아래에 붙는 결과 줄의 값), said(화면 낭독기에 알릴 한 줄) }
 export function result(book, state) {
   const now = estimate(book, state);
-  if (!now) return { nodes: [h("p", { class: "empty", text: waiting(state) })], ready: false, said: waiting(state) };
+  if (!now) return { nodes: [h("p", { class: "empty", text: waiting(state) })], ready: false, bar: null, said: waiting(state) };
   const nodes = [
     stats(book, now, state),
     h("section", { class: "panel calc-detail", "aria-labelledby": "h-ukcalc-steps" }, [
@@ -84,5 +84,7 @@ export function result(book, state) {
       compare(book, state, now),
     ]),
   ];
-  return { nodes, ready: true, said: `납부할 세액은 ${pounds(now.due)}파운드, 제품 1톤당 ${pounds(now.duePerTonne)}파운드로 추정됩니다.` };
+  const money = inWon(book, now.due, state.quarter);
+  const bar = [["납부할 세액(추정)", `${pounds(now.due)}파운드`], ["제품 1톤당", `${pounds(now.duePerTonne)}파운드`], money ? ["원화", money] : null].filter(Boolean);
+  return { nodes, ready: true, bar, said: `납부할 세액은 ${pounds(now.due)}파운드, 제품 1톤당 ${pounds(now.duePerTonne)}파운드로 추정됩니다.` };
 }

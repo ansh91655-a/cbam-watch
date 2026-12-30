@@ -97,7 +97,8 @@
    "note": "노르웨이나 아이슬란드에 설립된 경제운영자가 50톤 임계값을 넘겨 CBAM 제품을 수입하거나 전력이나 수소를 수입하려면, 수입하기 전에, 늦어도 2027년 3월 31일까지 CBAM 승인을 신청해야 합니다. 이날까지 신청한 수입자는 관할당국의 결정이 날 때까지 수입을 계속할 수 있습니다.",
    "sourceName": "EC CBAM 문서(원문 대장)",
    "link": "https://taxation-customs.ec.europa.eu/document/download/8d8c0277-4fcb-4148-a919-7e0ed5a18b68_en?filename=Notice%20CBAM%20implementation%20following%20EEA%20agreement.pdf",
-   "kind": "기한"
+   "kind": "기한",
+   "scope": "narrow"
   },
   {
    "date": "2027-09-30",
@@ -121,7 +122,8 @@
    "note": "노르웨이나 아이슬란드에 설립된 경제운영자가 50톤 임계값을 넘겨 CBAM 제품을 수입하거나 전력이나 수소를 수입하려면, 수입하기 전에, 늦어도 2027년 3월 31일까지 CBAM 승인을 신청해야 합니다. 이날까지 신청한 수입자는 관할당국의 결정이 날 때까지 수입을 계속할 수 있습니다.",
    "sourceName": "EC CBAM 문서(원문 대장)",
    "link": "https://taxation-customs.ec.europa.eu/document/download/8d8c0277-4fcb-4148-a919-7e0ed5a18b68_en?filename=Notice%20CBAM%20implementation%20following%20EEA%20agreement.pdf",
-   "kind": "기한"
+   "kind": "기한",
+   "scope": "narrow"
   },
   {
    "date": "2027-09-30",
@@ -145,7 +147,8 @@
    "note": "분기별 CBAM 보고서를 이날까지 내려받아 저장하는 것이 바람직합니다.",
    "sourceName": "European Commission CBAM",
    "link": "https://taxation-customs.ec.europa.eu/news/cbam-transitional-declarant-portal-closes-4-january-2027-2026-12-22_en",
-   "kind": "기한"
+   "kind": "기한",
+   "scope": "narrow"
   },
   {
    "date": "2027-01-04",
@@ -153,7 +156,8 @@
    "note": "이날 CBAM 전환기간 신고인 포털이 종료됩니다.",
    "sourceName": "European Commission CBAM",
    "link": "https://taxation-customs.ec.europa.eu/news/cbam-transitional-declarant-portal-closes-4-january-2027-2026-12-22_en",
-   "kind": "시행"
+   "kind": "시행",
+   "scope": "narrow"
   },
   {
    "date": "2027-01-01",
