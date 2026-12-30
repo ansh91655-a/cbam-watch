@@ -1,0 +1,49 @@
+{
+ "rows": [
+  {
+   "code": "verifiers",
+   "name": "u0",
+   "url": "https://taxation-customs.ec.europa.eu/node/2237/latest_en",
+   "status": 403,
+   "contentType": "text/html; charset=utf-8",
+   "bytes": 58870,
+   "error": "HTTP Error 403: Forbidden",
+   "links": 89,
+   "lines": 120,
+   "rows": 0
+  },
+  {
+   "code": "verifiers",
+   "name": "u1",
+   "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-registry_en",
+   "status": 200,
+   "contentType": "text/html; charset=utf-8",
+   "bytes": 155904,
+   "error": "",
+   "links": 136,
+   "lines": 340,
+   "rows": 33
+  },
+  {
+   "code": "verifiers",
+   "name": "u2",
+   "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-verification_en",
+   "status": 200,
+   "contentType": "text/html; charset=utf-8",
+   "bytes": 123699,
+   "error": "",
+   "links": 97,
+   "lines": 207,
+   "rows": 0
+  },
+  {
+   "code": "mcee",
+   "name": "u0",
+   "url": "https://www.mcee.go.kr/home/web/board/read.do?pagerOffset=0&maxPageItems=10&maxIndexPages=10&searchKey=&searchValue=&menuId=10598&orgCd=&boardId=1918460&boardMasterId=939&boardCategoryId=&decorator=",
+   "status": 0,
+   "contentType": "",
+   "bytes": 0,
+   "error": "URLError: <urlopen error timed out>"
+  }
+ ]
+}
