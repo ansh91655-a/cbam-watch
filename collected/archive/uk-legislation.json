@@ -1,11 +1,10 @@
 {
  "source": "uk-legislation",
- "fetchedAt": "2026-12-31T07:14:17+09:00",
+ "fetchedAt": "2027-01-01T07:12:43+09:00",
  "since": "2025-01-01",
  "report": {
-  "found": 6,
-  "stored": 7,
-  "failures": []
+  "error": "503 HTTP Error 503: Service Temporarily Unavailable",
+  "keptFromBefore": 7
  },
  "entries": [
   {
