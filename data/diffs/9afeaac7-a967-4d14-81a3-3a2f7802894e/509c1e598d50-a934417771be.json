@@ -1,0 +1,591 @@
+{
+ "stats": {
+  "added": 20,
+  "removed": 17,
+  "changed": 78,
+  "same": 285
+ },
+ "blocks": [
+  {
+   "op": "changed",
+   "old": "User Interface Manual CBAM – Declarants Portal",
+   "new": "User Interface Manual CBAM – Declarant Portal"
+  },
+  {
+   "op": "changed",
+   "old": "16/06/2026",
+   "new": "17/11/2026"
+  },
+  {
+   "op": "changed",
+   "old": "6.00 EN",
+   "new": "7.00 EN"
+  },
+  {
+   "op": "changed",
+   "old": "DLV-984-7.3-202-1-15",
+   "new": "DLV-1208-7.3-202-1-15"
+  },
+  {
+   "op": "changed",
+   "old": "Value User Interface Manual CBAM – Declarants Portal SOFT-DEV Head of Unit of DG TAXUD Unit C2 CBAM, Energy and Green Taxation DG TAXUD Unit B2 Architecture & Digital Operations DG TAXUD Unit B2 Architecture & Digital Operations 6.00 EN Publicly available (PA) 16/06/2026",
+   "new": "Value User Interface Manual CBAM – Declarant Portal SOFT-DEV Head of Unit of DG TAXUD Unit C2 CBAM, Energy and Green Taxation DG TAXUD Unit B2 Architecture & Digital Operations DG TAXUD Unit B2 Architecture & Digital Operations 7.00 EN Publicly available (PA) 17/11/2026"
+  },
+  {
+   "op": "changed",
+   "old": "Property Framework Contract Specific Contract",
+   "new": "Contract information Property Framework Contract Specific Contract"
+  },
+  {
+   "op": "changed",
+   "old": "Contract information SC35",
+   "new": "SC36"
+  },
+  {
+   "op": "changed",
+   "old": "Document history The document author is authorised to make the following types of changes to the document without requiring that the document be re-approved: • Editorial, formatting, and spelling; • Clarification. To request a change to this document, contact the document author or project owner. Changes to this document are summarised in the table in reverse chronological order (latest version first). Version Date",
+   "new": "Document history The document author is authorised to make the following types of changes to the document without requiring that the document be re-approved: • Editorial, formatting, and spelling; • Clarification. To request a change to this document, contact the document author or project owner. Changes to this document are summarised in the table in reverse chronological order (latest version first). Version Date 7.00 17/11/2026"
+  },
+  {
+   "op": "changed",
+   "old": "Description",
+   "new": "6.10"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "03/11/2026"
+  },
+  {
+   "op": "changed",
+   "old": "5.10",
+   "new": "Description Updated as per reviewer’s comments (QC61284). Document submitted for acceptance (SfA) Updated for release 3.3 Document submitted for review (SfR)"
+  },
+  {
+   "op": "changed",
+   "old": "26/06/2026",
+   "new": "Action1 I/R"
+  },
+  {
+   "op": "changed",
+   "old": "Updated as per reviewer’s comments (QC60087). Document submitted for acceptance (SfA) Updated for release 3.2 Document submitted for review (SfR)",
+   "new": "Section Where needed"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "I/R"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Updated as per reviewer’s comments (QC60087). Document submitted for acceptance (SfA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "I/R"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "1.2, 1.7, 2.1.2, 3.2, 3.4.4.1, 3.4.6, 3.5.2, , 3.5.4, 3.5.4.1, 3.5.7, 4.1, 4.1.4, 4.1.6, 4.1.7, 4.2.2, 4.2.4.1, 4.2.4.2.2. Where needed."
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Version Date 5.10 26/06/2026"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Description Updated for release 3.2 Document submitted for review (SfR)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Action1 I/R"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "I/R"
+  },
+  {
+   "op": "removed",
+   "old": "Updated as per reviewer’s comments (QC58112). Document submitted for acceptance (SfA) Updated for release 3.1. Document submitted for review (SfR)",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Action1 I/R",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Section",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "I/R",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "1.2, 2.1, 2.1.2, 2.4, 3.2, 3.3, 3.4.1, 3.4.2, 3.4.6, 3.5.2.0, 3.5.3, 3.5.5, 3.5.6, 4.1.1.4, 4.1.4, 4.2.1, 4.2.3, 4.2.4.3, 4.2.4.4, 4.2.4.5, 4.3.1 Where needed.",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "I/R",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "I/R",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Where needed.",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "2.4, 3.2, 3.3 4.2, 4.3.",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Version Date",
+   "new": ""
+  },
+  {
+   "op": "removed",
+   "old": "Description",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "Updated as per reviewer’s comments (QC56977). Document submitted for acceptance (SfA) Updated for release 3.0. Document submitted for review (SfR) No change (QC56360) Document submitted for acceptance (SfA) Updated for release 2.2.3. Document submitted for review (SfR)",
+   "new": "Updated as per reviewer’s comments (QC58112). Document submitted for acceptance (SfA) Updated for release 3.1. Document submitted for review (SfR) Updated as per reviewer’s comments (QC56977). Document submitted for acceptance (SfA) Updated for release 3.0. Document submitted for review (SfR) No change (QC56360) Document submitted for acceptance (SfA) Updated for release 2.2.3. Document submitted for review (SfR)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "R"
+  },
+  {
+   "op": "changed",
+   "old": "Action1 R",
+   "new": "I/R R"
+  },
+  {
+   "op": "changed",
+   "old": "Section",
+   "new": "Section 1.2, 2.1, 2.1.2, 2.4, 3.2, 3.3, 3.4.1, 3.4.2, 3.4.6, 3.5.2.0, 3.5.3, 3.5.5, 3.5.6, 4.1.1.4, 4.1.4, 4.2.1, 4.2.3, 4.2.4.3, 4.2.4.4, 4.2.4.5, 4.3.1 Where needed. 2.4, 3.2, 3.3 4.2, 4.3. Where needed."
+  },
+  {
+   "op": "changed",
+   "old": "R I/R R I I",
+   "new": "I/R R I I"
+  },
+  {
+   "op": "removed",
+   "old": "Where needed.",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "INTRODUCTION ............................................................................................................................. 8 Document purpose............................................................................................................................... 8 Target audience ................................................................................................................................... 8 Scope ................................................................................................................................................... 8 Structure .............................................................................................................................................. 8 Reference documents .......................................................................................................................... 8 Applicable documents ......................................................................................................................... 8 Abbreviations & acronyms .................................................................................................................. 9 Definitions ......................................................................................................................................... 10 GENERAL INFORMATION ........................................................................................................ 11 System Overview .......................",
+   "new": "INTRODUCTION ......................................................................................................................... 8 Document purpose ........................................................................................................................... 8 Target audience ............................................................................................................................... 8 Scope .............................................................................................................................................. 8 Structure .......................................................................................................................................... 8 Reference documents ....................................................................................................................... 8 Applicable documents ..................................................................................................................... 8 Abbreviations & acronyms .............................................................................................................. 9 Definitions..................................................................................................................................... 10 GENERAL INFORMATION ..................................................................................................... 11 System Overview .............................................................."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "4.1.7 Make an action on an authorisation ....................................................................................... 38 Data Reconciliation for Monitoring and Control Purposes ............................................................... 40 4.2.1 View CBAM declarant account ............................................................................................. 40 4.2.2 View quantifiable assets overview ........................................................................................ 40 4.2.3 Financial liabilities ................................................................................................................ 41 4.2.4 Monitor quantifiable assets .................................................................................................... 42 4.2.5 Control quantifiable assets .................................................................................................... 47 Operators 3rd Countries Installation................................................................................................... 47 4.3.1 Search for Installations .......................................................................................................... 47",
+   "new": "4.1.6 Make an action on an application ....................................................................................... 37 4.1.7 Make an action on an authorisation .................................................................................... 38 Data Reconciliation for Monitoring and Control Purposes ............................................................. 40 4.2.1 View CBAM declarant account .......................................................................................... 40 4.2.2 View quantifiable assets overview...................................................................................... 41 4.2.3 Financial liabilities ............................................................................................................. 41 4.2.4 Monitor quantifiable assets................................................................................................. 42 4.2.5 Control quantifiable assets ................................................................................................. 46 Operators 3rd Countries Installation................................................................................................ 46 4.3.1 Search for Installations ....................................................................................................... 46"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "List of tables Table 1: Reference documents ................................................................................................................................ 8 Table 2: Applicable documents ............................................................................................................................... 9 Table 3: Abbreviations and acronyms ................................................................................................................... 10 Table 4: Definitions .............................................................................................................................................. 11 Table 5: Security roles .......................................................................................................................................... 14 Table 6: Declarant Portal menu ............................................................................................................................. 16 Table 7: General error messages ........................................................................................................................... 19",
+   "new": "List of tables Table 1: Reference documents ............................................................................................................................ 8 Table 2: Applicable documents ........................................................................................................................... 9 Table 3: Abbreviations and acronyms ............................................................................................................... 10 Table 4: Definitions .......................................................................................................................................... 11 Table 5: Security roles ...................................................................................................................................... 14 Table 6: Declarant Portal menu ......................................................................................................................... 16 Table 7: General error messages........................................................................................................................ 19"
+  },
+  {
+   "op": "changed",
+   "old": "List of figures Figure 1: Header.................................................................................................................................................... 16 Figure 2: Details when clicking on the user icon .................................................................................................. 17 Figure 3: Footer..................................................................................................................................................... 17 Figure 4: Tooltip ................................................................................................................................................... 17 Figure 5: Validation of a form .............................................................................................................................. 18 Figure 6: Text field in error due to syntactic validation ........................................................................................ 18 Figure 7: Text field in error due to semantic validation ........................................................................................ 18 Figure 8: Example of an error message ................................................................................................................. 19 Figure 9: Pagination of a list ................................................................................................................................. 20 Figure 10: Sorting applied on the first column o",
+   "new": "List of figures Figure 1: Header ............................................................................................................................................... 16 Figure 2: Details when clicking on the user icon ............................................................................................... 17 Figure 3: Footer ................................................................................................................................................ 17 Figure 4: Tooltip ............................................................................................................................................... 17 Figure 5: Validation of a form ........................................................................................................................... 18 Figure 6: Text field in error due to syntactic validation ..................................................................................... 18 Figure 7: Text field in error due to semantic validation ..................................................................................... 18 Figure 8: Example of an error message ............................................................................................................. 19 Figure 9: Pagination of a list ............................................................................................................................. 20 Figure 10: Sorting applied on the first column of a list ......................."
+  },
+  {
+   "op": "changed",
+   "old": "Figure 30: Save email preference .......................................................................................................................... 30 Figure 31: Send validation email functionality ..................................................................................................... 30 Figure 32: Logout button ...................................................................................................................................... 30 Figure 33: Authorisation management related pages ............................................................................................ 31 Figure 34: Prefill and clear buttons ....................................................................................................................... 31 Figure 35: Save for later use button ...................................................................................................................... 31 Figure 36: Search actor information based on EORI number button .................................................................... 32 Figure 37: Export button on the view authorisation page ..................................................................................... 32 Figure 38: Export button on the view application page ........................................................................................ 33 Figure 39: New application button ....................................................................................................",
+   "new": "Figure 30: Save email preference ...................................................................................................................... 30 Figure 31: Send validation email functionality .................................................................................................. 30 Figure 32: Logout button................................................................................................................................... 30 Figure 33: Authorisation management related pages.......................................................................................... 31 Figure 34: Prefill and clear buttons.................................................................................................................... 31 Figure 35: Save for later use button ................................................................................................................... 31 Figure 36: Search actor information based on EORI number button .................................................................. 32 Figure 37: Export button on the view authorisation page ................................................................................... 32 Figure 38: Export button on the view application page ...................................................................................... 33 Figure 39: New application button .................................................................................................................... 33 Figure "
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "1.2 TARGET AUDIENCE The target audience for this document includes: • Importers of CBAM goods into the EU or their indirect representatives (CBAM declarants)1; • Directorate-General Taxation and Customs Union (DG TAXUD)‘s Project team; o DG TAXUD Unit C2 CBAM, Energy and Green Taxation; o DG TAXUD Unit B2 Architecture & Digital Operations ; o DG TAXUD Unit B3 Customs Systems; • Directorate General for Informatics (DIGIT); • Directorate-General for Climate Action (DG CLIMA); • EU Member states and their National Competent Authorities; • SOFT-DEV Project team; • QA5 Project team; • TAXUD-OPS LOT1; • TAXUD-OPS LOT3 (responsible for Network and Security); • Operational teams.",
+   "new": "1.2 TARGET AUDIENCE The target audience for this document includes: • Importers of CBAM goods into the EU or their indirect representatives (CBAM declarants) 1; • Directorate-General Taxation and Customs Union (DG TAXUD)‘s Project team; o DG TAXUD Unit C2 CBAM, Energy and Green Taxation; o DG TAXUD Unit B2 Architecture & Digital Operations ; o DG TAXUD Unit B3 Customs Systems; • Directorate General for Informatics (DIGIT); • Directorate-General for Climate Action (DG CLIMA); • EU Member states and their National Competent Authorities; • SOFT-DEV Project team; • QA5 Project team; • TAXUD-OPS Lot1 as policy, applications, and tools contractor; • TAXUD-OPS Lot3 as infrastructure, platforms, and non-business-specific IT systems contractor; • Operational teams."
+  },
+  {
+   "op": "changed",
+   "old": "1.3 SCOPE The scope of this document is to provide directions to CBAM Declarants on the effective utilisation of the CBAM Declarant Portal. The features described comply with CBAM release 3.1.",
+   "new": "1.3 SCOPE The scope of this document is to provide directions to CBAM Declarants on the effective utilisation of the CBAM Declarant Portal. The features described comply with CBAM release 3.3."
+  },
+  {
+   "op": "changed",
+   "old": "1.6 APPLICABLE DOCUMENTS The table below lists the documents to which the current document must be compliant (e.g. FWC, SC, RfA).",
+   "new": "1.6 APPLICABLE DOCUMENTS The table below lists the documents to which the current document must be compliant (e.g. FWC, SC, RfA). 1"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "https://taxation-customs.ec.europa.eu/carbon-border-adjustmentPage 8 / 49",
+   "new": "https://taxation-customs.ec.europa.eu/carbon-border-adjustmentPage 8 / 48"
+  },
+  {
+   "op": "changed",
+   "old": "Title Originator Framework Contract TAXUD/2021/CC/162 SOFT-DEV Framework Quality Plan SDEV-FQP Specific Contract 35 TAXUD/2025/DE/1057 COMMISSION IMPLEMENTING European Commission REGULATION (EU) 2023/956 of 10 May 2023 REGULATION (EU) 2025/2083 European Commission of 8 October 2025 amending Regulation (EU) 2023/956 as regards simplifying and strengthening the carbon border adjustment mechanism Table 2: Applicable documents",
+   "new": "Title Originator Framework Contract TAXUD/2021/CC/162 SOFT-DEV Framework Quality Plan SDEV-FQP Specific Contract 36 TAXUD/2026/DE/116 COMMISSION IMPLEMENTING European Commission REGULATION (EU) 2023/956 of 10 May 2023 REGULATION (EU) 2025/2083 European Commission of 8 October 2025 amending Regulation (EU) 2023/956 as regards simplifying and strengthening the carbon border adjustment mechanism Table 2: Applicable documents"
+  },
+  {
+   "op": "changed",
+   "old": "Date 24/06/2021 18/06/2026 11/12/2025 10/05/2023",
+   "new": "Date 24/06/2021 18/06/2026 09/04/2026 10/05/2023"
+  },
+  {
+   "op": "changed",
+   "old": "1.7 ABBREVIATIONS & ACRONYMS For a better understanding of the present document, the following table provides a list of the principal abbreviations and acronyms used. Abbreviation/Acronym Definition AMM Authorisation Management Module CBAM Carbon Border Adjustment Mechanism2 CBAM TR CBAM Transitional Registry COM The Commission DRMC Data Reconciliation for Monitoring and Control purposes DTCA Decision-taking Competent Authority EFTA European Free Trade Association EORI Economic Operator Registration and Identification3 EU European Union HRZ Horizontal IGM Imported Goods Management MS Member State NCA National Competent Authority TIN Trader Identification number UI User Interface UUM&DS Uniform User Management & Digital Signature4 QA Quality Assurance",
+   "new": "1.7 ABBREVIATIONS & ACRONYMS For a better understanding of the present document, the following table provides a list of the principal abbreviations and acronyms used. Abbreviation/Acronym Definition AMM Authorisation Management Module CBAM Carbon Border Adjustment Mechanism2 CBAM TR CBAM Transitional Registry COM The Commission DRMC Data Reconciliation for Monitoring and Control purposes DTCA Decision-taking Competent Authority EFTA European Free Trade Association EORI Economic Operator Registration and Identification3 EU European Union HRZ Horizontal IGM Imported Goods Management MS Member State NCA National Competent Authority TIN Trader Identification number UI User Interface UUM&DS Uniform User Management & Digital Signature 4 QA Quality Assurance"
+  },
+  {
+   "op": "changed",
+   "old": "More information available on https://taxation-customs.ec.europa.eu/carbon-border-adjustmentmechanism_en#cbam. 3 More information available on https://taxation-customs.ec.europa.eu/customs-4/customs-procedures-importand-export-0/customs-procedures/economic-operators-registration-and-identification-number-eori_en. 4 More information available on https://customs-taxation.learning.europa.eu/course/view.php?id=494&section=1 User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "More information available on https://taxation-customs.ec.europa.eu/carbon-border-adjustmentmechanism_en#cbam. 3 More information available on https://taxation-customs.ec.europa.eu/customs-4/customs-procedures-importand-export-0/customs-procedures/economic-operators-registration-and-identification-number-eori_en. 4 More information available on https://customs-taxation.learning.europa.eu/course/view.php?id=494&section=1 User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "2.1.1 Authorisation Management Module To comply with the EU's Carbon Border Adjustment Mechanism (CBAM), importers must obtain a CBAM Authorisation. This authorisation is essential for importing regulated goods into the EU, ensuring that the carbon reporting and payment obligations set by the EU to reduce carbon leakage are met. The Authorisation Management Module allows to request a CBAM Authorisation and manage all related tasks. It serves as entry point to initiate the process, track the authorisation application status, and handle the ongoing authorisation. The Authorisation management module includes the following processes: • Authorisation granting; • Amendment; • Revocation; • End revocation; • Re-assessment; • Information which may affect the status or content of the decision; User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "2.1.1 Authorisation Management Module To comply with the EU's Carbon Border Adjustment Mechanism (CBAM), importers must obtain a CBAM Authorisation. This authorisation is essential for importing regulated goods into the EU, ensuring that the carbon reporting and payment obligations set by the EU to reduce carbon leakage are met. The Authorisation Management Module allows to request a CBAM Authorisation and manage all related tasks. It serves as entry point to initiate the process, track the authorisation application status, and handle the ongoing authorisation. The Authorisation management module includes the following processes: • Authorisation granting; • Amendment; • Revocation; • End revocation; • Re-assessment; • Information which may affect the status or content of the decision; User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "2.4 SUPPORTED BROWSERS The application is relying on the browser compatibility of the latest and the 2 previous versions of common web browsers (Google Chrome, Mozilla Firefox, Microsoft Edge Chromium, Safari). More User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "2.4 SUPPORTED BROWSERS The application is relying on the browser compatibility of the latest and the 2 previous versions of common web browsers (Google Chrome, Mozilla Firefox, Microsoft Edge Chromium, Safari). More User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Table 5: Security roles User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Table 5: Security roles User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "3.4.4 Validation of a form When the user fills in a form, the system verifies that the data has been properly entered according to the given rules. The validation of a form is performed in two steps: • Syntactic validation, performed at client-side; •",
+   "new": "3.4.4 Validation of a form When the user fills in a form, the system verifies that the data has been properly entered according to the given rules. The validation of a form is performed in two steps: •"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "Syntactic validation, performed at client-side;"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "•"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 8: Example of an error message The following error messages are displayed depending of the type of error that occurred: Error type Error message Generic technical A generic technical issue has occurred. Please try again later. If the issue persists, please contact the CBAM support (customsissue support@itsmtaxud.europa.eu) and provide the following: • • •",
+   "new": "Figure 8: Example of an error message The following error messages are displayed depending of the type of error that occurred: Error type Generic technical issue"
+  },
+  {
+   "op": "changed",
+   "old": "a description of the situation where the error message appeared; a screenshot of the page where the error message occurred; the browser used and its version.",
+   "new": "Error message A generic technical issue has occurred. Please refresh the browser or reconnect or try again later. If the issue persists, please contact the CBAM support (customs-support@itsmtaxud.europa.eu) and provide the following: • • • •"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "a description of the situation where the error message appeared; a screenshot of the page where the error message occurred; the browser used and its version; a timestamp (date/time) that the error occurred."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "3.5.4 Received notifications management To view the list of received notifications, the user can click on “Received notifications list” in the “Notifications” drop-down of the CBAM declarant portal menu (see section “Declarant user permissions overview”). User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "3.5.4 Received notifications management To view the list of received notifications, the user can click on “Received notifications list” in the “Notifications” drop-down of the CBAM declarant portal menu (see section “Declarant user permissions overview”). User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 18: Received notifications list in the CBAM declarant portal Notifications can be of two kinds: • Simple notifications informing the economic operator about new information. Example: status changes, new decision; • Requests for which the economic operator must provide an answer. Example: request for additional information. In particular, the list of notifications can contain amongst others: • The sender information. In the context of the Declarant Portal it essentially corresponds to the country of the Competent Authority. Note that no identifier is provided when the sender is a country or the commission; • The reference number corresponds to the reference number of the object (e.g. application, authorisation) related to the notification. • The subject of the notification; User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 18: Received notifications list in the CBAM declarant portal Notifications can be of two kinds: • Simple notifications informing the economic operator about new information. Example: status changes, new decision; • Requests for which the economic operator must provide an answer. Example: request for additional information. In particular, the list of notifications can contain amongst others: • The sender information. In the context of the Declarant Portal it essentially corresponds to the country of the Competent Authority. Note that no identifier is provided when the sender is a country or the commission; • The reference number corresponds to the reference number of the object (e.g. application, authorisation) related to the notification. • The subject of the notification; User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 20: View notification button Notifications can be archived. By clicking on the “Archive” button, the notification will disappear from the received notifications list. If the consult archives toggle is activated, the archived notifications can be viewed. Notifications can be unarchived by clicking on the “Unarchive” button, returning to the initial received notifications list. User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 20: View notification button Notifications can be archived. By clicking on the “Archive” button, the notification will disappear from the received notifications list. If the consult archives toggle is activated, the archived notifications can be viewed. Notifications can be unarchived by clicking on the “Unarchive” button, returning to the initial received notifications list. User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 23: Reply button on top of the notification page The user is then redirected to the “Reply details page”, where the user must provide the requested information. User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 23: Reply button on top of the notification page The user is then redirected to the “Reply details page”, where the user must provide the requested information. User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 25: Sent notifications list in the CBAM declarant portal The sent notification can be related to the following contexts: • An answer to a request; • A request to trigger a new business process. Note that such possibility is defined in each business component. In particular, the list of sent notifications contains: • The recipient information (type and identifier when applicable): the recipient to which the notification has been sent. In case of a country or the commission, the identifier is not applicable; • The reference number corresponds to the reference number of the object (e.g. application, authorisation) related to the sent notification; User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 25: Sent notifications list in the CBAM declarant portal The sent notification can be related to the following contexts: • An answer to a request; • A request to trigger a new business process. Note that such possibility is defined in each business component. In particular, the list of sent notifications contains: • The recipient information (type and identifier when applicable): the recipient to which the notification has been sent. In case of a country or the commission, the identifier is not applicable; • The reference number corresponds to the reference number of the object (e.g. application, authorisation) related to the sent notification; User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 29: Email preference details page At the bottom of the page, save the new preferences. User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 29: Email preference details page At the bottom of the page, save the new preferences. User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "3.5.7 Export files Due to sanitisation in CSV, the data could be prefixed with “ ‘ ” to avoid formula injection."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 35: Save for later use button User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 35: Save for later use button User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 40: Available tabs on the submit application page When filling in and submitting the form, different errors could occur. More explanation on errors is given in the section “Validation of a form”. Once the application is successfully submitted, the user is redirected to the related “View application” page. User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Figure 40: Available tabs on the submit application page When filling in and submitting the form, different errors could occur. More explanation on errors is given in the section “Validation of a form”. Once the application is successfully submitted, the user is redirected to the related “View application” page. User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "4.1.6 Make an action on an application The applicant with the appropriate role can start actions on an application. Starting an action will always trigger a business process in the NCA portal and can therefore impact the status of the related application. Regardless of the action and the application, each action is launched in the same way by clicking on the appropriate button in the application details page. User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "4.1.6 Make an action on an application The applicant with the appropriate role can start actions on an application. Starting an action will always trigger a business process in the NCA portal and can therefore impact the status of the related application. Regardless of the action and the application, each action is launched in the same way by clicking on the appropriate button in the application details page. User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "4.1.7 Make an action on an authorisation The declarant with the appropriate role can start actions on an authorisation. Starting an action will always trigger a business process in the NCA portal and can therefore impact the status of the related authorisation. Regardless of the action and the authorisation, each action is launched in the same way by clicking on the appropriate button in the authorisation details page. The following actions are available depending on the user role and the context: • Request Amendment: allows a user to create a request to amend the Authorisation. This functionality is only available in case the authorisation status is \"Active\" and if there is no other ongoing process for that Authorisation; • Request Revocation: allows a user to create a request to revoke the Authorisation. This functionality is only available in case the authorisation status is \"Active\" and if there is no other ongoing process for that Authorisation; • Request Revocation withdrawal: allows a user to withdraw their revocation request, before the decision on the revocation is taken by the Competent Authority. The revocation withdrawal request can be received until a final decision has been made by the Competent Authority. User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "4.1.7 Make an action on an authorisation The declarant with the appropriate role can start actions on an authorisation. Starting an action will always trigger a business process in the NCA portal and can therefore impact the status of the related authorisation. Regardless of the action and the authorisation, each action is launched in the same way by clicking on the appropriate button in the authorisation details page. The following actions are available depending on the user role and the context: • Request Amendment: allows a user to create a request to amend the Authorisation. This functionality is only available in case the authorisation status is \"Active\" and if there is no other ongoing process for that Authorisation; • Request Revocation: allows a user to create a request to revoke the Authorisation. This functionality is only available in case the authorisation status is \"Active\" and if there is no other ongoing process for that Authorisation; • Request Revocation withdrawal: allows a user to withdraw their revocation request, before the decision on the revocation is taken by the Competent Authority. The revocation withdrawal request can be received until a final decision has been made by the Competent Authority. User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "removed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "Figure 54: Goods and emission The user will be redirected to the “Query goods and emissions” page. The page contains two tabs, each allowing separate query functionalities: • Overview tab: enables querying based on the following parameters: year, aggregation type, yearly aggregation, quarterly aggregation, and sector. • Details tab: provides more granular query options such as sector, goods code, country of origin, imported goods quantity, goods unit and estimated emissions (tCO2).",
+   "new": "Figure 54: Goods and emission The user will be redirected to the “Query goods and emissions” page. The page contains two tabs, each allowing separate query functionalities: • Overview tab: enables querying based on the following parameters: year, Time period, Group by, Quarter(s), and sector. • Details tab: provides more granular query options such as sector, goods code, country of origin, imported quantity, goods unit and estimated emissions (tCO2)."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "4.2.4.2.1 Overview Upon querying the Overview tab, the following results are displayed: • General information • Query request • Update information • Several tabs presenting the results: o General: Display a column chart for imported goods quantity (Tons and MWh) and estimated emissions (tCO2). o Imported goods quantity: Display a pie chart for imported goods per sector. o Estimated embedded emissions: Display a pie chart for estimated emissions per sector.",
+   "new": "4.2.4.2.1 Overview Upon querying the Overview tab, the following results are displayed: • General information • Query request • Update information • Several tabs presenting the results: o General: Display a column chart for imported goods quantity (Tonnes and MWh) and estimated emissions (tCO2). o Imported quantity: Display a pie chart for imported goods per sector. o Estimated embedded emissions: Display a pie chart for estimated emissions per sector."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "removed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": ""
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "removed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": ""
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "removed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": ""
+  },
+  {
+   "op": "changed",
+   "old": "Upon logging into the Declarant’s portal, the user has the ability to search for installations based on specific criteria. This can be achieved via navigating to the “Search Installations” screen. The system will present a comprehensive search interface organised into two categories: Installations and Operators. The Installations section allows the user to search by: • Installation ID; • Installation name (in Latin characters); • Country of establishment; • Economic Activity. The Operators section provides criteria including: • Operator Corporate Register Number; • Operator name.",
+   "new": "Upon logging into the Declarant’s portal, the user has the ability to search for installations based on specific criteria. This can be achieved via navigating to the “Search Installations” screen. The system will present a comprehensive search interface organised into two categories: Installations and Operators. The Installations section allows the user to search by: • Installation ID;"
+  },
+  {
+   "op": "changed",
+   "old": "2.",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "After entering the desired selection criteria, there are several actions available: • “Search”: Initiates the search based on the specified criteria; • “Clear”: Resets all entered selection criteria, allowing the user to start a new search; • “Back”: Redirects the user to the \"Home Page.\"",
+   "new": "• • •"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "Installation name (in Latin characters); Country of establishment; Economic Activity."
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "The Operators section provides criteria including: • Operator Corporate Register Number; • Operator name. 2."
+  },
+  {
+   "op": "added",
+   "old": "",
+   "new": "After entering the desired selection criteria, there are several actions available: • “Search”: Initiates the search based on the specified criteria; • “Clear”: Resets all entered selection criteria, allowing the user to start a new search; • “Back”: Redirects the user to the \"Home Page\"."
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  },
+  {
+   "op": "changed",
+   "old": "User Interface Manual - CBAM – Declarants Portal Document version 6.00 EN dated 16/06/2026 Confidentiality: Publicly available (PA)",
+   "new": "User Interface Manual - CBAM – Declarant Portal Document version 7.00 EN dated 17/11/2026 Confidentiality: Publicly available (PA)"
+  }
+ ],
+ "truncated": false,
+ "doc": "9afeaac7-a967-4d14-81a3-3a2f7802894e",
+ "from": "509c1e598d50",
+ "to": "a934417771be",
+ "fromDate": "2026-11-10",
+ "toDate": "2026-12-07"
+}

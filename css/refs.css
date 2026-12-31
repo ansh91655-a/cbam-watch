@@ -1,0 +1,4 @@
+/* 근거와 출처의 링크: 조문, 해설서, 출처로 가는 링크를 한 모양으로 둔다. 본문과 제목보다 앞서 보이지 않게 색을 가라앉히고 밑줄을 옅게 긋는다.
+   가리키거나 자판으로 고르면 보통 링크의 색이 돌아온다. 색은 tokens.css의 --ref-* 값만 고치면 모두 바뀐다. */
+.ref-links a, .cite-line a, .ag-src a { color: var(--ref-ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--ref-line); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ref-links a:is(:hover, :focus-visible), .cite-line a:is(:hover, :focus-visible), .ag-src a:is(:hover, :focus-visible) { color: var(--link); text-decoration-color: currentColor; }

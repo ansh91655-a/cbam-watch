@@ -1,0 +1,600 @@
+{
+ "year": [
+  {
+   "act": "32023R0956",
+   "part": "art-6",
+   "at": 1,
+   "label": "CBAM 규정 제6조 CBAM 신고서",
+   "en": "1. By 30 September of each year, and for the first time in 2027 for the year 2026, each authorised CBAM declarant shall use the CBAM registry referred to in Article 14 to submit a CBAM declaration for the preceding calendar year.",
+   "marks": [
+    [
+     3,
+     81
+    ]
+   ],
+   "ko": "1. 각 승인된 CBAM 신고인(authorised CBAM declarant)은 매년 9월 30일까지 제14조에 규정된 CBAM 등록부(CBAM Registry)를 이용하여 직전 역년에 대한 CBAM 신고서(CBAM declaration)를 제출하여야 하며, 첫 신고서는 2026년에 대하여 2027년에 제출한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 2,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "2. From 2027, the authorised CBAM declarant shall ensure that the number of CBAM certificates on its account in the CBAM registry at the end of each quarter corresponds to at least 50 % of the embedded emissions in all goods it has imported since the beginning of the calendar year determined by reference to either of the following:",
+   "marks": [
+    [
+     130,
+     240
+    ]
+   ],
+   "ko": "2. 2027년부터 승인된 CBAM 신고인은 각 분기 말에 CBAM 등록부 내 자신의 계정에 있는 CBAM 인증서의 수가, 역년 초부터 수입한 모든 제품(goods)의 내재배출량의 50% 이상에 해당하도록 하여야 하며, 그 내재배출량은 다음 중 어느 하나를 참조하여 결정한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-23",
+   "at": 2,
+   "label": "CBAM 규정 제23조 CBAM 인증서의 환매",
+   "en": "The Commission shall repurchase the excess CBAM certificates through the common central platform referred to in Article 20 on behalf of the Member State where the authorised CBAM declarant is established. The authorised CBAM declarant shall submit the repurchase request by 31 October of each year during which CBAM certificates were surrendered.",
+   "marks": [
+    [
+     205,
+     315
+    ]
+   ],
+   "ko": "집행위원회는 승인된 CBAM 신고인이 설립된 회원국을 대신하여 제20조에 규정된 공통 중앙 플랫폼을 통하여 초과 CBAM 인증서를 환매하여야 한다. 승인된 CBAM 신고인은 CBAM 인증서가 제출된 각 연도의 10월 31일까지 환매 요청을 제출하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-24",
+   "at": 1,
+   "label": "CBAM 규정 제24조 CBAM 인증서의 말소",
+   "en": "1. On 1 November of each year, the Commission shall cancel any CBAM certificates that were purchased during the year before the previous calendar year and that remained in the account of an authorised CBAM declarant in the CBAM registry. Those CBAM certificates shall be cancelled without any compensation.",
+   "marks": [
+    [
+     3,
+     111
+    ]
+   ],
+   "ko": "1. 집행위원회는 매년 11월 1일에, 직전 역년의 전년도에 구매되어 CBAM 등록부(CBAM Registry) 내 승인된 CBAM 신고인(authorised CBAM declarant)의 계정에 남아 있는 모든 CBAM 인증서(CBAM certificate)를 말소하여야 한다. 그 CBAM 인증서는 아무런 보상 없이 말소된다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-2a",
+   "at": 3,
+   "label": "CBAM 규정 제2a조 소량 면제",
+   "en": "3. By 30 April of each calendar year, the Commission shall assess, on the basis of the import data for the preceding 12 calendar months, whether the single mass-based threshold ensures that paragraph 1 of this Article applies to no more than 1 % of the emissions embedded in the imported goods and processed products. The Commission shall adopt delegated acts in accordance with Article 28 to amend the single mass-based threshold by using the methodology set out in point 2 of Annex VII, where the value of the resulting threshold deviates from the applicable threshold by more than 15 tonnes. The amended single mass-based threshold shall apply from 1 January of the following calendar year.",
+   "marks": [
+    [
+     3,
+     65
+    ]
+   ],
+   "ko": "3. 집행위원회는 매 역년 4월 30일까지 직전 12개 역월의 수입 자료를 바탕으로, 단일 중량 임계값에 의하여 이 조 제1항의 적용이 수입 제품과 가공제품에 내재된 배출량의 1% 이하에 그치는지를 평가하여야 한다. 집행위원회는 부속서 VII 제2호에 규정된 방법론을 사용하여 산출한 임계값이 적용 중인 임계값과 15톤을 넘게 차이 나는 경우, 단일 중량 임계값을 개정하는 위임법을 제28조에 따라 채택하여야 한다. 개정된 단일 중량 임계값은 다음 역년 1월 1일부터 적용한다."
+  }
+ ],
+ "declaration": [
+  {
+   "act": "32023R0956",
+   "part": "art-6",
+   "at": 1,
+   "label": "CBAM 규정 제6조 CBAM 신고서",
+   "en": "1. By 30 September of each year, and for the first time in 2027 for the year 2026, each authorised CBAM declarant shall use the CBAM registry referred to in Article 14 to submit a CBAM declaration for the preceding calendar year.",
+   "marks": [
+    [
+     3,
+     81
+    ]
+   ],
+   "ko": "1. 각 승인된 CBAM 신고인(authorised CBAM declarant)은 매년 9월 30일까지 제14조에 규정된 CBAM 등록부(CBAM Registry)를 이용하여 직전 역년에 대한 CBAM 신고서(CBAM declaration)를 제출하여야 하며, 첫 신고서는 2026년에 대하여 2027년에 제출한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-6",
+   "at": 3,
+   "label": "CBAM 규정 제6조 CBAM 신고서",
+   "en": "(a) the total quantity of each type of goods imported during the preceding calendar year, expressed in megawatt-hours for electricity and in tonnes for other goods, including the imported goods below the single mass-based threshold;",
+   "marks": [
+    [
+     165,
+     231
+    ]
+   ],
+   "ko": "(a) 직전 역년 동안 수입된 제품(goods)의 유형별 총량. 전력은 메가와트시로, 그 밖의 제품은 톤으로 표시하며, 단일 중량 임계값(single mass-based threshold) 미만의 수입 제품을 포함한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-6",
+   "at": 4,
+   "label": "CBAM 규정 제6조 CBAM 신고서",
+   "en": "(b) the total embedded emissions in the goods referred to in point (a) of this paragraph, expressed in tonnes of CO2e emissions per megawatt-hour of electricity or, for other goods, in tonnes of CO2e emissions per tonne of each type of goods, calculated in accordance with Article 7 and, where the embedded emissions are determined on the basis of actual emissions, verified in accordance with Article 8;",
+   "marks": [
+    [
+     4,
+     88
+    ]
+   ],
+   "ko": "(b) 이 항 (a)호에 규정된 제품의 총 내재배출량(embedded emissions). 전력은 메가와트시당 CO2e 배출량을 톤으로, 그 밖의 제품은 제품 유형별로 톤당 CO2e 배출량을 톤으로 표시한다. 제7조에 따라 계산하며, 내재배출량을 실제배출량(actual emissions)에 근거하여 결정하는 경우에는 제8조에 따라 검증한 것으로 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-6",
+   "at": 5,
+   "label": "CBAM 규정 제6조 CBAM 신고서",
+   "en": "(c) the total number of CBAM certificates to be surrendered, corresponding to the total embedded emissions referred to in point (b) of this paragraph after the reduction that is due on the account of the carbon price paid in a third country in accordance with Article 9 and the adjustment necessary to reflect the extent to which EU ETS allowances are allocated free of charge in accordance with Article 31;",
+   "marks": [
+    [
+     4,
+     59
+    ]
+   ],
+   "ko": "(c) 제출할 CBAM 인증서(CBAM certificate)의 총수. 이 항 (b)호에 규정된 총 내재배출량에 대하여 제9조에 따라 제3국(third country)에서 지불한 탄소가격(carbon price)에 근거한 차감과, 제31조에 따라 EU 배출권(EU ETS allowance)이 무상으로 할당되는 정도를 반영하는 데 필요한 조정을 한 뒤의 배출량에 상응하는 수로 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-6",
+   "at": 6,
+   "label": "CBAM 규정 제6조 CBAM 신고서",
+   "en": "(d) where applicable, copies of verification reports, issued by accredited verifiers, under Article 8 and Annex VI.",
+   "marks": [
+    [
+     22,
+     84
+    ]
+   ],
+   "ko": "(d) 해당하는 경우, 제8조 및 부속서 VI에 따라 인정받은 검증기관(accredited verifier)이 발행한 검증보고서(verification report)의 사본"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-7",
+   "at": 8,
+   "label": "CBAM 규정 제7조 내재배출량의 산정",
+   "en": "6. The authorised CBAM declarant shall keep those records of information referred to in paragraph 5, including the report of the verifier, until the end of the fourth year after the year in which the CBAM declaration has been or should have been submitted.",
+   "marks": [
+    [
+     139,
+     255
+    ]
+   ],
+   "ko": "6. 승인된 CBAM 신고인은 제5항에 규정된 정보의 기록을 검증기관의 보고서를 포함하여 CBAM 신고서가 제출되었거나 제출되었어야 하는 연도 후 네 번째 연도의 말까지 보관하여야 한다."
+  }
+ ],
+ "first-year": [
+  {
+   "act": "32023R0956",
+   "part": "art-6",
+   "at": 1,
+   "label": "CBAM 규정 제6조 CBAM 신고서",
+   "en": "1. By 30 September of each year, and for the first time in 2027 for the year 2026, each authorised CBAM declarant shall use the CBAM registry referred to in Article 14 to submit a CBAM declaration for the preceding calendar year.",
+   "marks": [
+    [
+     3,
+     81
+    ]
+   ],
+   "ko": "1. 각 승인된 CBAM 신고인(authorised CBAM declarant)은 매년 9월 30일까지 제14조에 규정된 CBAM 등록부(CBAM Registry)를 이용하여 직전 역년에 대한 CBAM 신고서(CBAM declaration)를 제출하여야 하며, 첫 신고서는 2026년에 대하여 2027년에 제출한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 1,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "1. By 30 September of each year, and for the first time in 2027 for the year 2026, the authorised CBAM declarant shall surrender via the CBAM registry a number of CBAM certificates that corresponds to the embedded emissions declared in accordance with Article 6(2), point (c), and verified in accordance with Article 8, for the calendar year preceding the surrender. The Commission shall remove surrendered CBAM certificates from the CBAM registry. The authorised CBAM declarant shall ensure that the required number of CBAM certificates is available on its account in the CBAM registry.",
+   "marks": [
+    [
+     3,
+     128
+    ]
+   ],
+   "ko": "1. 승인된 CBAM 신고인(authorised CBAM declarant)은 매년 9월 30일까지, 제출하는 해의 직전 역년에 대하여 제6조(2) (c)호에 따라 신고되고 제8조에 따라 검증된 내재배출량(embedded emissions)에 해당하는 수의 CBAM 인증서(CBAM certificate)를 CBAM 등록부(CBAM Registry)를 통하여 제출하여야 하며, 첫 제출(surrender)은 2026년에 대하여 2027년에 한다. 집행위원회는 제출된 CBAM 인증서를 CBAM 등록부에서 삭제하여야 한다. 승인된 CBAM 신고인은 CBAM 등록부 내 자신의 계정에 필요한 수의 CBAM 인증서가 있도록 하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-23",
+   "at": 5,
+   "label": "CBAM 규정 제23조 CBAM 인증서의 환매",
+   "en": "2a. By way of derogation from paragraph 2, CBAM certificates purchased in 2027 in respect of the embedded emissions for the year 2026 may only be repurchased in 2027.",
+   "marks": [
+    [
+     43,
+     166
+    ]
+   ],
+   "ko": "2a. 제2항에도 불구하고, 2026년의 내재배출량(embedded emissions)에 관하여 2027년에 구매한 CBAM 인증서는 2027년에만 환매될 수 있다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-24",
+   "at": 2,
+   "label": "CBAM 규정 제24조 CBAM 인증서의 말소",
+   "en": "2. By way of derogation from paragraph 1, on 1 November 2027, the Commission shall cancel any CBAM certificates purchased in respect of the embedded emissions for the year 2026. Those CBAM certificates shall be cancelled without any compensation.",
+   "marks": [
+    [
+     42,
+     176
+    ]
+   ],
+   "ko": "2. 제1항에도 불구하고, 집행위원회는 2027년 11월 1일에 2026년의 내재배출량(embedded emissions)에 관하여 구매된 모든 CBAM 인증서를 말소하여야 한다. 그 CBAM 인증서는 아무런 보상 없이 말소된다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-21",
+   "at": 3,
+   "label": "CBAM 규정 제21조 CBAM 인증서 가격",
+   "en": "1a. By way of derogation from paragraph 1, the Commission shall calculate the price of CBAM certificates that corresponds to the embedded emissions declared in respect of the year 2026 in accordance with Article 6(2), point (b), as the quarterly average of the closing prices of EU ETS allowances on the auction platform, in accordance with the procedures laid down in Delegated Regulation (EU) 2023/2830, of the quarter of importation of the goods in which those emissions are embedded.",
+   "marks": [
+    [
+     229,
+     320
+    ]
+   ],
+   "ko": "1a. 제1항에도 불구하고, 집행위원회는 제6조(2) (b)호에 따라 2026년에 관하여 신고된 내재배출량(embedded emissions)에 해당하는 CBAM 인증서 가격을, 그 배출량이 내재된 제품(goods)이 수입된 분기의 경매 플랫폼에서의 EU 배출권 종가의 분기 평균으로, 위임규정 (EU) 2023/2830에 규정된 절차에 따라 계산하여야 한다."
+  }
+ ],
+ "surrender": [
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 1,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "1. By 30 September of each year, and for the first time in 2027 for the year 2026, the authorised CBAM declarant shall surrender via the CBAM registry a number of CBAM certificates that corresponds to the embedded emissions declared in accordance with Article 6(2), point (c), and verified in accordance with Article 8, for the calendar year preceding the surrender. The Commission shall remove surrendered CBAM certificates from the CBAM registry. The authorised CBAM declarant shall ensure that the required number of CBAM certificates is available on its account in the CBAM registry.",
+   "marks": [
+    [
+     186,
+     318
+    ]
+   ],
+   "ko": "1. 승인된 CBAM 신고인(authorised CBAM declarant)은 매년 9월 30일까지, 제출하는 해의 직전 역년에 대하여 제6조(2) (c)호에 따라 신고되고 제8조에 따라 검증된 내재배출량(embedded emissions)에 해당하는 수의 CBAM 인증서(CBAM certificate)를 CBAM 등록부(CBAM Registry)를 통하여 제출하여야 하며, 첫 제출(surrender)은 2026년에 대하여 2027년에 한다. 집행위원회는 제출된 CBAM 인증서를 CBAM 등록부에서 삭제하여야 한다. 승인된 CBAM 신고인은 CBAM 등록부 내 자신의 계정에 필요한 수의 CBAM 인증서가 있도록 하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 2,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "2. From 2027, the authorised CBAM declarant shall ensure that the number of CBAM certificates on its account in the CBAM registry at the end of each quarter corresponds to at least 50 % of the embedded emissions in all goods it has imported since the beginning of the calendar year determined by reference to either of the following:",
+   "marks": [
+    [
+     130,
+     281
+    ]
+   ],
+   "ko": "2. 2027년부터 승인된 CBAM 신고인은 각 분기 말에 CBAM 등록부 내 자신의 계정에 있는 CBAM 인증서의 수가, 역년 초부터 수입한 모든 제품(goods)의 내재배출량의 50% 이상에 해당하도록 하여야 하며, 그 내재배출량은 다음 중 어느 하나를 참조하여 결정한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 3,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "(a) default values in accordance with the methods set out in Annex IV without the mark-up as referred to in point 4.1 of that Annex; or",
+   "marks": [
+    [
+     70,
+     131
+    ]
+   ],
+   "ko": "(a) 부속서 IV 제4.1호에 규정된 마크업(mark-up)을 적용하지 않은, 그 부속서에 규정된 방법에 따른 기본값(default value)"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 4,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "(b) the number of CBAM certificates surrendered in accordance with paragraph 1 for the calendar year preceding the year of the surrender, provided that the customs declaration for the import of goods refers to the same goods by CN code and countries of origin as the CBAM declaration submitted in the calendar year preceding the current year.",
+   "marks": [
+    [
+     138,
+     342
+    ]
+   ],
+   "ko": "(b) 제출 연도 전 역년에 대하여 제1항에 따라 제출된 CBAM 인증서의 수. 다만, 제품 수입을 위한 세관신고(customs declaration)가 현재 연도 전 역년에 제출된 CBAM 신고서(CBAM declaration)와 CN 코드(CN code) 및 원산지 기준으로 같은 제품을 가리키는 경우에 한한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 5,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "For the purpose of this paragraph, the adjustment for free allocation referred to in Article 31 shall be taken into account.",
+   "marks": [
+    [
+     35,
+     123
+    ]
+   ],
+   "ko": "이 항을 적용할 때 제31조에 규정된 무상할당(free allocation) 조정을 고려하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 6,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "2a. The authorised CBAM declarant shall comply with the obligation laid down in paragraph 2 by the end of the quarter following that in which the single mass-based threshold is exceeded.",
+   "marks": [
+    [
+     92,
+     185
+    ]
+   ],
+   "ko": "2a. 승인된 CBAM 신고인은 단일 중량 임계값(single mass-based threshold)을 초과한 분기의 다음 분기 말까지 제2항에 규정된 의무를 준수하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 7,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "3. Where the Commission finds that the number of CBAM certificates in the account of an authorised CBAM declarant does not comply with the obligations pursuant to paragraph 2, it shall inform, via the CBAM registry, the competent authority of the Member State where the authorised CBAM declarant is established.",
+   "marks": [
+    [
+     3,
+     239
+    ]
+   ],
+   "ko": "3. 집행위원회는 승인된 CBAM 신고인의 계정에 있는 CBAM 인증서의 수가 제2항에 따른 의무를 충족하지 못한다고 판단하는 경우, 그 승인된 CBAM 신고인이 설립된 회원국(Member State)의 관할당국(competent authority)에 CBAM 등록부를 통하여 알려야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 8,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "The competent authority shall notify the authorised CBAM declarant of the need to ensure a sufficient number of CBAM certificates in its account within one month of such notification.",
+   "marks": [
+    [
+     145,
+     182
+    ]
+   ],
+   "ko": "관할당국은 승인된 CBAM 신고인에게, 그 통지가 있은 때부터 1개월 이내에 자신의 계정에 충분한 수의 CBAM 인증서를 확보하여야 한다는 것을 통지하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-6",
+   "at": 5,
+   "label": "CBAM 규정 제6조 CBAM 신고서",
+   "en": "(c) the total number of CBAM certificates to be surrendered, corresponding to the total embedded emissions referred to in point (b) of this paragraph after the reduction that is due on the account of the carbon price paid in a third country in accordance with Article 9 and the adjustment necessary to reflect the extent to which EU ETS allowances are allocated free of charge in accordance with Article 31;",
+   "marks": [
+    [
+     0,
+     407
+    ]
+   ],
+   "ko": "(c) 제출할 CBAM 인증서(CBAM certificate)의 총수. 이 항 (b)호에 규정된 총 내재배출량에 대하여 제9조에 따라 제3국(third country)에서 지불한 탄소가격(carbon price)에 근거한 차감과, 제31조에 따라 EU 배출권(EU ETS allowance)이 무상으로 할당되는 정도를 반영하는 데 필요한 조정을 한 뒤의 배출량에 상응하는 수로 한다."
+  }
+ ],
+ "repurchase": [
+  {
+   "act": "32023R0956",
+   "part": "art-23",
+   "at": 1,
+   "label": "CBAM 규정 제23조 CBAM 인증서의 환매",
+   "en": "1. Where an authorised CBAM declarant so requests, the Member State where that authorised CBAM declarant is established shall repurchase the excess CBAM certificates remaining on the account of the declarant in the CBAM registry after the certificates have been surrendered in accordance with Article 22.",
+   "marks": [
+    [
+     51,
+     165
+    ]
+   ],
+   "ko": "1. 승인된 CBAM 신고인(authorised CBAM declarant)이 요청하는 경우, 그 승인된 CBAM 신고인이 설립된 회원국(Member State)은 제22조에 따라 인증서가 제출된 후 CBAM 등록부(CBAM Registry) 내 신고인의 계정에 남아 있는 초과 CBAM 인증서(CBAM certificate)를 환매하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-23",
+   "at": 2,
+   "label": "CBAM 규정 제23조 CBAM 인증서의 환매",
+   "en": "The Commission shall repurchase the excess CBAM certificates through the common central platform referred to in Article 20 on behalf of the Member State where the authorised CBAM declarant is established. The authorised CBAM declarant shall submit the repurchase request by 31 October of each year during which CBAM certificates were surrendered.",
+   "marks": [
+    [
+     205,
+     346
+    ]
+   ],
+   "ko": "집행위원회는 승인된 CBAM 신고인이 설립된 회원국을 대신하여 제20조에 규정된 공통 중앙 플랫폼을 통하여 초과 CBAM 인증서를 환매하여야 한다. 승인된 CBAM 신고인은 CBAM 인증서가 제출된 각 연도의 10월 31일까지 환매 요청을 제출하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-23",
+   "at": 3,
+   "label": "CBAM 규정 제23조 CBAM 인증서의 환매",
+   "en": "2. The number of CBAM certificates subject to repurchase as referred to in paragraph 1 shall be limited to the total number of CBAM certificates that the authorised CBAM declarant had an obligation to purchase pursuant to Article 22(2) during the calendar year of the purchase of the CBAM certificates.",
+   "marks": [
+    [
+     87,
+     235
+    ]
+   ],
+   "ko": "2. 제1항에 규정된 환매 대상 CBAM 인증서의 수는 승인된 CBAM 신고인이 CBAM 인증서를 구매한 역년 동안 제22조(2)에 따라 구매할 의무가 있었던 CBAM 인증서의 총수로 제한된다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-23",
+   "at": 4,
+   "label": "CBAM 규정 제23조 CBAM 인증서의 환매",
+   "en": "Where an authorised CBAM declarant who has been purchasing CBAM certificates in a calendar year on the basis of an expectation of exceeding the single mass-based threshold does not exceed such a threshold, all those CBAM certificates shall be repurchased upon request of the authorised CBAM declarant pursuant to paragraph 1 of this Article.",
+   "marks": [
+    [
+     206,
+     267
+    ]
+   ],
+   "ko": "단일 중량 임계값(single mass-based threshold)을 초과할 것으로 예상하여 어느 역년에 CBAM 인증서를 구매해 온 승인된 CBAM 신고인이 그 임계값을 초과하지 않은 경우, 그 CBAM 인증서는 이 조 제1항에 따른 승인된 CBAM 신고인의 요청에 따라 모두 환매하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-23",
+   "at": 6,
+   "label": "CBAM 규정 제23조 CBAM 인증서의 환매",
+   "en": "3. The repurchase price for each CBAM certificate shall be the price paid by the authorised CBAM declarant for that certificate at the time of purchase.",
+   "marks": [
+    [
+     3,
+     152
+    ]
+   ],
+   "ko": "3. 각 CBAM 인증서의 환매 가격은 승인된 CBAM 신고인이 구매(purchase) 시점에 그 인증서에 대하여 지불한 가격으로 한다."
+  },
+  {
+   "act": "sale-repurchase-adopted",
+   "part": "art-4",
+   "at": 8,
+   "label": "CBAM 인증서 판매·환매 위임규정(채택본) 제4조 환매 요청",
+   "en": "2. A user may enter a repurchase request into the CBAM registry once per importation year. However, repurchase requests entered into the CBAM registry following the conclusion by the competent authority of the Member State of a review of a CBAM declaration pursuant to Article 19(6) of Regulation (EU) 2023/956 shall not be taken into account. Upon entering a repurchase request in the registry before 1 April, 1 July or 1 November, a user shall not amend or withdraw it on or after the relevant date.",
+   "marks": [
+    [
+     3,
+     90
+    ],
+    [
+     433,
+     500
+    ]
+   ],
+   "ko": "2. 이용자는 수입 연도마다 한 번 CBAM 등록부에 환매 요청을 입력할 수 있다. 다만 회원국의 관할당국이 규정 (EU) 2023/956 제19조(6)에 따라 CBAM 신고서의 검토를 종결한 후 CBAM 등록부에 입력된 환매 요청은 고려하지 않는다. 이용자가 4월 1일, 7월 1일 또는 11월 1일 전에 등록부에 환매 요청을 입력한 경우, 이용자는 해당 날짜 또는 그 후에 그 요청을 수정하거나 철회해서는 안 된다."
+  },
+  {
+   "act": "sale-repurchase-adopted",
+   "part": "art-4",
+   "at": 15,
+   "label": "CBAM 인증서 판매·환매 위임규정(채택본) 제4조 환매 요청",
+   "en": "5. The Commission shall repurchase, on behalf of the Member State where the authorised CBAM declarant is established, every year by 15 May, 15 August and 15 December, the CBAM certificates concerned by repurchase requests which meet the conditions set out in this Article and which have been entered into the CBAM registry by users pursuant to this Article before 1 April, 1 July and 1 November, respectively, for which the funds corresponding to the repurchase have been made available by the Member State or its competent authority pursuant to Article 20(2).",
+   "marks": [
+    [
+     118,
+     165
+    ],
+    [
+     357,
+     408
+    ]
+   ],
+   "ko": "5. 집행위원회는 승인된 CBAM 신고인(authorised CBAM declarant)이 설립된 회원국을 대신하여, 이 조에 규정된 조건을 충족하고 이용자가 이 조에 따라 각각 4월 1일, 7월 1일 및 11월 1일 전에 CBAM 등록부에 입력한 환매 요청으로서, 회원국 또는 그 관할당국이 제20조(2)에 따라 환매에 상응하는 자금을 제공한 환매 요청의 대상인 CBAM 인증서를 매년 5월 15일, 8월 15일 및 12월 15일까지 환매하여야 한다."
+  },
+  {
+   "act": "sale-repurchase-adopted",
+   "part": "art-5",
+   "at": 2,
+   "label": "CBAM 인증서 판매·환매 위임규정(채택본) 제5조 CBAM 인증서의 이용 가능성",
+   "en": "2. On 1 April, 1 July or 1 November every year, the CBAM certificates contained in a repurchase request which has been entered into the CBAM registry pursuant to Article 4 before 1 April, 1 July and 1 November, respectively, shall be assigned a ‘to be repurchased’ status and no longer be available in the CBAM account of the authorised CBAM declarant.",
+   "marks": [
+    [
+     225,
+     351
+    ]
+   ],
+   "ko": "2. 매년 4월 1일, 7월 1일 또는 11월 1일에, 제4조에 따라 각각 4월 1일, 7월 1일 및 11월 1일 전에 CBAM 등록부(CBAM Registry)에 입력된 환매 요청에 담긴 CBAM 인증서에 ‘환매 예정’ 상태를 부여하고 승인된 CBAM 신고인의 CBAM 계정에서 더 이상 이용할 수 없게 하여야 한다."
+  },
+  {
+   "act": "sale-repurchase-adopted",
+   "part": "closing",
+   "at": 1,
+   "label": "CBAM 인증서 판매·환매 위임규정(채택본)",
+   "en": "Done at Brussels, 25.11.2026",
+   "marks": [
+    [
+     0,
+     28
+    ]
+   ],
+   "ko": "2026년 11월 25일 브뤼셀에서 작성되었다."
+  }
+ ],
+ "cancellation": [
+  {
+   "act": "32023R0956",
+   "part": "art-24",
+   "at": 1,
+   "label": "CBAM 규정 제24조 CBAM 인증서의 말소",
+   "en": "1. On 1 November of each year, the Commission shall cancel any CBAM certificates that were purchased during the year before the previous calendar year and that remained in the account of an authorised CBAM declarant in the CBAM registry. Those CBAM certificates shall be cancelled without any compensation.",
+   "marks": [
+    [
+     3,
+     150
+    ],
+    [
+     238,
+     306
+    ]
+   ],
+   "ko": "1. 집행위원회는 매년 11월 1일에, 직전 역년의 전년도에 구매되어 CBAM 등록부(CBAM Registry) 내 승인된 CBAM 신고인(authorised CBAM declarant)의 계정에 남아 있는 모든 CBAM 인증서(CBAM certificate)를 말소하여야 한다. 그 CBAM 인증서는 아무런 보상 없이 말소된다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-24",
+   "at": 2,
+   "label": "CBAM 규정 제24조 CBAM 인증서의 말소",
+   "en": "2. By way of derogation from paragraph 1, on 1 November 2027, the Commission shall cancel any CBAM certificates purchased in respect of the embedded emissions for the year 2026. Those CBAM certificates shall be cancelled without any compensation.",
+   "marks": [
+    [
+     42,
+     148
+    ]
+   ],
+   "ko": "2. 제1항에도 불구하고, 집행위원회는 2027년 11월 1일에 2026년의 내재배출량(embedded emissions)에 관하여 구매된 모든 CBAM 인증서를 말소하여야 한다. 그 CBAM 인증서는 아무런 보상 없이 말소된다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-24",
+   "at": 3,
+   "label": "CBAM 규정 제24조 CBAM 인증서의 말소",
+   "en": "3. Where the number of CBAM certificates to be surrendered is contested in a pending dispute in a Member State, the Commission shall suspend the cancellation of the CBAM certificates to the extent corresponding to the disputed amount. The competent authority of the Member State where the authorised CBAM declarant is established shall communicate without delay any relevant information to the Commission.",
+   "marks": [
+    [
+     112,
+     233
+    ]
+   ],
+   "ko": "3. 제출할 CBAM 인증서의 수가 회원국(Member State)에서 계류 중인 분쟁의 대상인 경우, 집행위원회는 다툼이 있는 수량에 해당하는 범위에서 CBAM 인증서의 말소를 정지하여야 한다. 승인된 CBAM 신고인이 설립된 회원국의 관할당국(competent authority)은 모든 관련 정보를 지체 없이 집행위원회에 전달하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 1,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "1. By 30 September of each year, and for the first time in 2027 for the year 2026, the authorised CBAM declarant shall surrender via the CBAM registry a number of CBAM certificates that corresponds to the embedded emissions declared in accordance with Article 6(2), point (c), and verified in accordance with Article 8, for the calendar year preceding the surrender. The Commission shall remove surrendered CBAM certificates from the CBAM registry. The authorised CBAM declarant shall ensure that the required number of CBAM certificates is available on its account in the CBAM registry.",
+   "marks": [
+    [
+     83,
+     180
+    ]
+   ],
+   "ko": "1. 승인된 CBAM 신고인(authorised CBAM declarant)은 매년 9월 30일까지, 제출하는 해의 직전 역년에 대하여 제6조(2) (c)호에 따라 신고되고 제8조에 따라 검증된 내재배출량(embedded emissions)에 해당하는 수의 CBAM 인증서(CBAM certificate)를 CBAM 등록부(CBAM Registry)를 통하여 제출하여야 하며, 첫 제출(surrender)은 2026년에 대하여 2027년에 한다. 집행위원회는 제출된 CBAM 인증서를 CBAM 등록부에서 삭제하여야 한다. 승인된 CBAM 신고인은 CBAM 등록부 내 자신의 계정에 필요한 수의 CBAM 인증서가 있도록 하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-23",
+   "at": 2,
+   "label": "CBAM 규정 제23조 CBAM 인증서의 환매",
+   "en": "The Commission shall repurchase the excess CBAM certificates through the common central platform referred to in Article 20 on behalf of the Member State where the authorised CBAM declarant is established. The authorised CBAM declarant shall submit the repurchase request by 31 October of each year during which CBAM certificates were surrendered.",
+   "marks": [
+    [
+     205,
+     315
+    ]
+   ],
+   "ko": "집행위원회는 승인된 CBAM 신고인이 설립된 회원국을 대신하여 제20조에 규정된 공통 중앙 플랫폼을 통하여 초과 CBAM 인증서를 환매하여야 한다. 승인된 CBAM 신고인은 CBAM 인증서가 제출된 각 연도의 10월 31일까지 환매 요청을 제출하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-23",
+   "at": 5,
+   "label": "CBAM 규정 제23조 CBAM 인증서의 환매",
+   "en": "2a. By way of derogation from paragraph 2, CBAM certificates purchased in 2027 in respect of the embedded emissions for the year 2026 may only be repurchased in 2027.",
+   "marks": [
+    [
+     43,
+     145
+    ]
+   ],
+   "ko": "2a. 제2항에도 불구하고, 2026년의 내재배출량(embedded emissions)에 관하여 2027년에 구매한 CBAM 인증서는 2027년에만 환매될 수 있다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-23",
+   "at": 6,
+   "label": "CBAM 규정 제23조 CBAM 인증서의 환매",
+   "en": "3. The repurchase price for each CBAM certificate shall be the price paid by the authorised CBAM declarant for that certificate at the time of purchase.",
+   "marks": [
+    [
+     3,
+     110
+    ]
+   ],
+   "ko": "3. 각 CBAM 인증서의 환매 가격은 승인된 CBAM 신고인이 구매(purchase) 시점에 그 인증서에 대하여 지불한 가격으로 한다."
+  }
+ ]
+}

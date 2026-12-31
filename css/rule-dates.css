@@ -1,0 +1,103 @@
+/* 규제 화면의 날짜 표 둘: 진행 단계와 날짜(js/views/rules/phases.js), 시행 중인 규정의 날짜(dates.js). 머리줄의 색은 표의 공통 값(--table-*)을 따른다 */
+.phase-table tbody th, .date-table tbody th { white-space: normal; }
+:is(.phase-table, .date-table) tbody th a { color: var(--ink); font-weight: 700; letter-spacing: -0.015em; text-decoration: none; text-wrap: pretty; }
+:is(.phase-table, .date-table) tbody th a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+:is(.phase-table, .date-table) .stage-mark { display: flex; margin-top: 3px; font-size: 0.8rem; font-weight: 600; }
+.ph-none { color: var(--ink-3); }
+.phase-table .gist { margin-top: 5px; font-size: 0.84rem; font-weight: 400; line-height: 1.55; }
+.ph-doc { display: block; font-size: 0.8rem; font-weight: 400; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* 칸마다 점과 날짜, 단계의 이름. 점은 선으로 이어 어디까지 왔는지 보인다 */
+.ph-in { display: grid; gap: 1px; font-size: 0.82rem; line-height: 1.5; }
+.ph-in time { font-size: 0.92rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ph-ahead em { font-style: normal; font-weight: 700; color: color-mix(in srgb, var(--rule-tone) 80%, var(--ink)); }
+.ph-dot { position: relative; z-index: 1; display: block; width: 18px; height: 18px; border: 2px solid var(--line); border-radius: 50%; background: var(--surface); }
+.ph[data-state="done"] .ph-dot { border-color: var(--rule-tone); background: var(--rule-tone); }
+.ph[data-state="done"] .ph-dot::after { content: ""; position: absolute; left: 4.5px; top: 1.5px; width: 4px; height: 8px; border: solid var(--surface); border-width: 0 2px 2px 0; transform: rotate(42deg); }
+.ph[data-state="now"] .ph-dot { border: 5px solid var(--accent-strong); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
+.ph[data-state="next"] .ph-dot { border-color: var(--rule-tone); border-style: dashed; }
+.ph[data-state="skip"] .ph-dot { width: 10px; height: 10px; margin: 4px; border-color: color-mix(in srgb, var(--ink-3) 60%, transparent); }
+.ph[data-state="skip"][data-passed] .ph-dot { border-color: var(--rule-tone); }
+.ph-beside { color: var(--ink-2); }
+.ph-beside time { font-size: inherit; font-weight: 600; }
+.ph[data-state="now"] .ph-in { color: var(--ink); }
+.ph-next b { display: block; font-size: 1.02rem; color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; }
+.ph-what { display: block; margin-top: 2px; font-size: 0.8rem; line-height: 1.5; color: var(--ink-3); text-wrap: pretty; }
+.ph-next time { font-size: 0.84rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (min-width: 900px) {
+  .phase-table table { table-layout: fixed; }
+  .phase-table :is(th, td) { padding: 16px 10px 17px; }
+  .phase-table :is(th, td):first-child { padding-left: 20px; padding-right: 18px; }
+  .phase-table thead th { padding-block: 11px; }
+  .phase-table thead th:first-child { width: 23%; }
+  .phase-table thead th:last-child { width: 164px; }
+  .phase-table .ph { position: relative; }
+  .phase-table .ph-dot { margin-bottom: 8px; }
+  .phase-table .ph[data-state="skip"] .ph-dot { margin: 4px 4px 12px; }
+  /* 앞 칸에서 이 칸까지의 선: 지나온 데까지 칠한다 */
+  .phase-table .ph + .ph::before { content: ""; position: absolute; z-index: 0; top: 24px; left: calc(-100% + 28px); width: calc(100% - 18px); height: 3px; background: var(--line); }
+  .phase-table .ph + .ph[data-state="skip"]::before { width: calc(100% - 14px); }
+  .phase-table .ph[data-state="skip"] + .ph::before { left: calc(-100% + 24px); width: calc(100% - 14px); }
+  .phase-table .ph[data-state="skip"] + .ph[data-state="skip"]::before { width: calc(100% - 10px); }
+  .phase-table .ph + .ph:is([data-state="done"], [data-state="now"], [data-state="skip"][data-passed])::before { background: var(--rule-tone); }
+}
+/* 좁은 화면: 규제마다 한 칸, 그 안에서 시기를 위에서 아래로 잇는다 */
+@media (max-width: 899px) {
+  .phase-table { border: 0; border-radius: 0; background: none; overflow: visible; }
+  .phase-table :is(table, tbody) { display: block; }
+  .phase-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .phase-table thead tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phase-table tbody tr { display: grid; margin-bottom: 12px; padding: 16px 18px 8px; border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); }
+  .phase-table tbody :is(th, td) { display: block; padding: 0; border: 0; }
+  .phase-table tbody th { padding-bottom: 12px; font-size: 1.04rem; }
+  .phase-table .ph { position: relative; display: grid; grid-template-columns: 18px 68px minmax(0, 1fr); gap: 0 12px; padding-bottom: 12px; }
+  .phase-table .ph::after { content: attr(data-label); grid-column: 2; grid-row: 1; font-size: 0.8rem; font-weight: 700; line-height: 1.7; color: var(--ink-2); }
+  .phase-table .ph-dot { grid-column: 1; grid-row: 1; margin-top: 2px; }
+  .phase-table .ph:is([data-state="skip"], [data-state="todo"]) { display: none; }   /* 날짜가 없는 시기는 싣지 않는다 */
+  .phase-table .ph-in { grid-column: 3; grid-row: 1; }
+  .phase-table .ph::before { content: ""; position: absolute; left: 7.5px; top: 14px; bottom: -4px; width: 3px; background: var(--line); }
+  .phase-table .ph[data-state="done"]::before { background: var(--rule-tone); }
+  .phase-table .ph:is([data-state="now"], [data-state="next"])::before, .phase-table .ph:has(+ .ph-next)::before { content: none; }   /* 뒤의 시기를 싣지 않으므로 선도 여기에서 끝난다 */
+  .phase-table .ph-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin: 0 -18px; padding: 10px 18px 4px; border-top: 1px solid var(--line-2); }
+  .phase-table .ph-what { flex-basis: 100%; margin: 0; }
+  .phase-table .ph-next::before { content: attr(data-label); font-size: 0.8rem; font-weight: 700; color: var(--ink-3); }
+}
+
+.rd-doc { display: block; font-size: 0.8rem; font-weight: 400; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.date-table td { font-size: var(--fs-s); }
+.date-table time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.date-table .rd-start time { font-weight: 700; color: var(--ink); }
+.rd-later { display: block; margin-top: 2px; font-size: 0.8rem; line-height: 1.5; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.date-table .rd-later time { font-weight: 400; color: inherit; }
+.rd-next { margin-top: 4px; font-size: 0.84rem; color: var(--ink-2); }
+.rd-next b { white-space: nowrap; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rd-after { display: grid; }
+.rd-after span { font-size: 0.8rem; color: var(--ink-3); }
+@media (min-width: 960px) {
+  .date-table table { table-layout: fixed; }
+  .date-table :is(th, td) { padding: 13px 10px; }
+  .date-table :is(th, td):first-child { padding-left: 20px; }
+  .date-table thead th:nth-child(1) { width: 25%; }
+  .date-table thead th:nth-child(n + 3) { width: 108px; }
+  .date-table thead th:nth-child(6) { width: 158px; }
+}
+/* 좁은 화면: 규정마다 한 칸으로 쌓고 세 날짜를 한 줄에 놓는다. 내용의 칸이 눌리지 않게 공통 표(table.css의 640px)보다 넓은 화면부터 쌓는다 */
+@media (max-width: 959px) {
+  .date-table { border: 0; border-radius: 0; background: none; overflow: visible; }
+  .date-table :is(table, tbody) { display: block; }
+  .date-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .date-table.table-stack tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; margin-bottom: 10px; padding: 14px 16px; border: var(--table-edge); border-radius: var(--table-radius); background: var(--pane-2); }
+  .date-table tbody :is(th, td) { display: block; padding: 0; border: 0; background: none; text-align: left; white-space: normal; }
+  .date-table td::before { content: attr(data-label); display: block; font-size: 0.74rem; font-weight: 700; color: var(--ink-3); }
+  .date-table tbody th { grid-column: 1 / -1; font-size: 1.02rem; font-weight: 700; }
+  .date-table .rd-gist, .date-table .rd-changed { grid-column: 1 / -1; }
+  .date-table .rd-gist::before, .date-table .rd-changed[data-none] { display: none; }
+  .date-table .rd-changed::before { margin-bottom: 1px; }
+  .date-table .rd-changed .rd-after { display: flex; gap: 8px; align-items: baseline; }
+  .date-table .rd-later { grid-column: 1 / -1; }
+}
+@media print {
+  .phase-table tbody tr, .date-table tbody tr { break-inside: avoid; }
+  .ph-dot, .ph::before, .ph-dot::after, .stage-mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

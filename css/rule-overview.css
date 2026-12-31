@@ -1,0 +1,18 @@
+/* 규제 화면의 여러 곳이 함께 쓰는 것: 한 줄 풀이, 절차의 길, 고르는 줄. 전체 화면의 구성도는 rule-map.css, 날짜 표는 rule-dates.css */
+
+/* 한 줄 풀이: 규제의 이름 아래 어디에서나 같은 꼴 */
+.gist { font-size: var(--fs-s); line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+
+/* 규제 하나의 화면에 놓는 절차의 길(ui/stepper.js)을 굵게: 지나온 구간은 채우고, 현재 단계는 큰 점으로 */
+.glance .stepper li { gap: 9px; }
+.glance .stepper li::before, .glance .stepper li::after { top: 7px; height: 5px; border-radius: 3px; }
+.glance .stepper .dot { width: 19px; height: 19px; border-width: 3px; }
+.glance .stepper li[data-state="now"] .dot { background: var(--surface); box-shadow: 0 0 0 5px color-mix(in srgb, var(--rule-tone, var(--brand-bright)) 20%, transparent); }
+.glance .stepper .name { line-height: 1.4; text-wrap: balance; word-break: keep-all; }
+
+/* 고르는 줄: 좁으면 한 줄로 두고 옆으로 민다(기업 활용 자료와 같다) */
+.slide-chips .n { font-size: 0.8rem; font-variant-numeric: tabular-nums; opacity: 0.9; }
+@media (max-width: 760px) {
+  .slide-chips { flex-wrap: nowrap; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; }
+  .slide-chips::-webkit-scrollbar { display: none; }
+}

@@ -1,0 +1,758 @@
+{
+ "purpose": [
+  {
+   "act": "32023R0956",
+   "part": "art-1",
+   "at": 1,
+   "label": "CBAM 규정 제1조 주제",
+   "en": "1. This Regulation establishes a carbon border adjustment mechanism (the ‘CBAM’) to address greenhouse gas emissions embedded in the goods listed in Annex I on their importation into the customs territory of the Union in order to prevent the risk of carbon leakage, thereby reducing global carbon emissions and supporting the goals of the Paris Agreement, also by creating incentives for the reduction of emissions by operators in third countries.",
+   "marks": [
+    [
+     218,
+     264
+    ],
+    [
+     361,
+     446
+    ]
+   ],
+   "ko": "1. 이 규정은 탄소누출(carbon leakage)의 위험을 방지하기 위하여 부속서 I에 열거된 제품(goods)이 EU 관세영역으로 수입될 때 그 제품에 내재된 온실가스 배출량을 다루는 탄소국경조정제도(이하 ‘CBAM’)를 수립하며, 이로써 전 세계의 탄소 배출량을 줄이고, 제3국(third country) 사업자(operator)의 배출량 감축 유인을 만드는 것을 포함하여 파리협정의 목표를 지원한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-1",
+   "at": 2,
+   "label": "CBAM 규정 제1조 주제",
+   "en": "2. The CBAM complements the system for greenhouse gas emission allowance trading within the Union established under Directive 2003/87/EC (the ‘EU ETS’) by applying an equivalent set of rules to imports into the customs territory of the Union of the goods referred to in Article 2 of this Regulation.",
+   "marks": [
+    [
+     152,
+     241
+    ]
+   ],
+   "ko": "2. CBAM은 이 규정 제2조에 규정된 제품을 EU 관세영역으로 수입하는 것에 동등한 규칙을 적용함으로써, 지침 2003/87/EC에 따라 수립된 EU 내 온실가스 배출권 거래 제도(이하 ‘EU 배출권거래제’)를 보완한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-1",
+   "at": 3,
+   "label": "CBAM 규정 제1조 주제",
+   "en": "3. The CBAM is set to replace the mechanisms established under Directive 2003/87/EC to prevent the risk of carbon leakage by reflecting the extent to which EU ETS allowances are allocated free of charge in accordance with Article 10a of that Directive.",
+   "marks": [
+    [
+     122,
+     202
+    ]
+   ],
+   "ko": "3. CBAM은 지침 2003/87/EC 제10a조에 따라 EU 배출권(EU ETS allowance)이 무상으로 할당되는 정도를 반영함으로써, 탄소누출의 위험을 방지하기 위하여 같은 지침에 따라 수립된 메커니즘을 대체하게 된다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 6,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(5) ‘EU ETS’ means the system for greenhouse gas emissions allowance trading within the Union in respect of activities listed in Annex I to Directive 2003/87/EC other than aviation activities;",
+   "marks": [
+    [
+     94,
+     191
+    ]
+   ],
+   "ko": "(5) ‘EU 배출권거래제’란 지침 2003/87/EC 부속서 I에 열거된 활동 중 항공 활동을 제외한 활동에 관한 EU 내 온실가스 배출권 거래 제도를 말한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 27,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(24) ‘CBAM certificate’ means a certificate in electronic format corresponding to one tonne of CO2e of embedded emissions in goods;",
+   "marks": [
+    [
+     24,
+     130
+    ]
+   ],
+   "ko": "(24) ‘CBAM 인증서(CBAM certificate)’란 제품의 내재배출량 CO2e 1톤에 해당하는 전자 형식의 인증서를 말한다."
+  },
+  {
+   "act": "guide-1",
+   "part": "sec-2-1",
+   "at": 2,
+   "label": "가이던스 1: CBAM 개념 소개 2.1 CBAM 소개: 정책 목표와 시행 단계",
+   "en": "The CBAM complements the EU Emission Trading System (EU ETS). Under the EU ETS, operators of installations producing emission-intensive goods surrender emission allowances for each tonne of CO2e emissions released. Since an (increasing) amount of these allowances are purchased in auctions or on the secondary market, these operators are subject to a ‘carbon price’[1] on their GHG emissions. However, most operators in non-EU countries do not have such an obligation, and this competitive advantage puts European production at risk of carbon leakage i.e. relocation outside the EU.",
+   "marks": [
+    [
+     80,
+     213
+    ],
+    [
+     268,
+     316
+    ],
+    [
+     500,
+     581
+    ]
+   ],
+   "ko": "CBAM은 EU 배출권거래제(EU ETS)를 보완한다. EU 배출권거래제에서 배출집약적 제품(goods)을 생산하는 사업장(installation)의 사업자(operator)는 배출한 CO2e 1톤마다 배출권을 제출한다. 이러한 배출권 가운데 (점점 늘어나는) 일정량은 경매나 2차 시장에서 구매되므로, 이 사업자들은 자신의 온실가스 배출량에 대하여 ‘탄소가격(carbon price)’[1]을 부담한다. 그러나 비EU 국가(non-EU country)의 사업자는 대부분 그러한 의무가 없으며, 이러한 경쟁상의 우위는 유럽의 생산을 탄소누출(carbon leakage), 즉 EU 밖으로의 이전 위험에 놓이게 한다."
+  },
+  {
+   "act": "guide-1",
+   "part": "sec-2-1",
+   "at": 11,
+   "label": "가이던스 1: CBAM 개념 소개 2.1 CBAM 소개: 정책 목표와 시행 단계",
+   "en": "o From 2034, 100% of emissions embedded in the CBAM goods will be covered by CBAM certificates and no free allocation will be given under the EU ETS for these goods.",
+   "marks": [
+    [
+     99,
+     164
+    ]
+   ],
+   "ko": "o 2034년부터는 CBAM 대상 품목에 내재된 배출량의 100%가 CBAM 인증서(CBAM certificate)로 충당되며, 이 제품에 대해서는 EU 배출권거래제에 따른 무상할당이 주어지지 않는다."
+  },
+  {
+   "act": "qa",
+   "part": "sec-1-4",
+   "at": 1,
+   "label": "CBAM 질의응답(Q&A) 1.4 CBAM은 EU 배출권거래제와 어떻게 상호작용하는가?",
+   "en": "The EU Emissions Trading System (ETS) is the world's first international emissions trading scheme and the EU's flagship policy to combat climate change. It sets a cap on the amount of greenhouse gas emissions that can be released from power production and large industrial installations. Allowances must be bought on the ETS trading market, though a certain number of free allowances is distributed to industry to prevent carbon leakage. In order to step up the incentive to decarbonise, the CBAM is being progressively introduced as free allowances are reduced. Under the EU ETS, the number of free allowances declines over time for all sectors. For CBAM sectors, the decline accelerates as from 2026, so that the ETS can have maximum impact in fulfilling the EU’s ambitious climate goals. At the same time, the CBAM financial adjustment is phased in according to a gradual schedule in parallel with the phasing out of free allocations given to EU producers under the EU ETS.",
+   "marks": [
+    [
+     153,
+     208
+    ]
+   ],
+   "ko": "EU 배출권거래제(EU Emissions Trading System)는 세계 최초의 국제 배출권거래제이자 기후변화에 대응하는 EU의 대표 정책이다. 이 제도는 발전과 대규모 산업 사업장(installation)에서 배출할 수 있는 온실가스 배출량에 상한을 설정한다. 배출권은 배출권거래제 거래시장에서 구매해야 하지만, 탄소누출(carbon leakage)을 방지하기 위하여 일정 수의 무상 배출권이 산업에 배분된다. 탈탄소화의 유인을 강화하기 위하여, 무상 배출권이 줄어듦에 따라 CBAM이 점진적으로 도입되고 있다. EU 배출권거래제에서 무상 배출권의 수는 모든 부문에서 시간이 지남에 따라 줄어든다. CBAM 부문의 경우, 배출권거래제가 EU의 야심 찬 기후 목표를 달성하는 데 최대의 효과를 낼 수 있도록 2026년부터 감소가 가속화된다. 동시에 CBAM 금전적 조정은 EU 배출권거래제에 따라 EU 생산자에게 주어지는 무상할당(free allocation)의 단계적 폐지와 나란히 점진적인 일정에 따라 단계적으로 도입된다."
+  },
+  {
+   "act": "qa",
+   "part": "sec-1-4",
+   "at": 2,
+   "label": "CBAM 질의응답(Q&A) 1.4 CBAM은 EU 배출권거래제와 어떻게 상호작용하는가?",
+   "en": "The CBAM is based on a system of certificates corresponding to embedded emissions in CBAM products imported into the EU. The CBAM departs from the ETS in some limited areas where it was needed, as it is not a ‘cap and trade' system. Nevertheless, the price of CBAM certificates will mirror the ETS allowance price.",
+   "marks": [
+    [
+     194,
+     231
+    ]
+   ],
+   "ko": "CBAM은 EU로 수입되는 CBAM 대상 제품의 내재배출량(embedded emissions)에 상응하는 인증서 체계에 근거한다. CBAM은 ‘총량제한 배출권거래’ 제도가 아니므로 필요한 일부 제한된 영역에서 배출권거래제와 다르다. 그럼에도 CBAM 인증서 가격(price of CBAM certificates)은 배출권거래제 배출권 가격을 반영한다."
+  },
+  {
+   "act": "qa",
+   "part": "sec-1-4",
+   "at": 3,
+   "label": "CBAM 질의응답(Q&A) 1.4 CBAM은 EU 배출권거래제와 어떻게 상호작용하는가?",
+   "en": "The CBAM financial adjustment due by importers since 1 January 2026 is adjusted to reflect the revised EU ETS, in particular when it comes to the reduction of available free allowances in the sectors covered by the CBAM. This means that the CBAM financial adjustment is calculated considering the reduction of free allowances allocated under the ETS for those sectors. Put simply, until EU ETS free allowances in CBAM sectors are completely phased out in 2034, the CBAM will apply only to the proportion of emissions that does not benefit from free allowances under the EU ETS, thus ensuring that importers are treated in an even-handed way compared to EU producers.",
+   "marks": [
+    [
+     381,
+     459
+    ]
+   ],
+   "ko": "2026년 1월 1일부터 수입자(importer)가 납부해야 하는 CBAM 금전적 조정은 개정된 EU 배출권거래제를 반영하도록, 특히 CBAM 대상 부문에서 이용 가능한 무상 배출권의 감소를 반영하도록 조정된다. 이는 CBAM 금전적 조정이 그 부문에 대하여 배출권거래제에 따라 할당되는 무상 배출권의 감소를 고려하여 산정된다는 뜻이다. 간단히 말해, CBAM 부문의 EU 배출권거래제 무상 배출권이 2034년에 완전히 폐지될 때까지 CBAM은 EU 배출권거래제에 따른 무상 배출권의 혜택을 받지 않는 배출량 부분에만 적용되며, 이로써 수입자가 EU 생산자와 비교하여 공평하게 대우받도록 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-21",
+   "at": 1,
+   "label": "CBAM 규정 제21조 CBAM 인증서 가격",
+   "en": "1. The Commission shall calculate the price of CBAM certificates as the average of the closing prices of EU ETS allowances on the auction platform, in accordance with the procedures laid down in Delegated Regulation (EU) 2023/2830, for each calendar week.",
+   "marks": [
+    [
+     3,
+     146
+    ]
+   ],
+   "ko": "1. 집행위원회는 위임규정 (EU) 2023/2830에 규정된 절차에 따라, 역주마다 경매 플랫폼에서의 EU 배출권(EU ETS allowance) 종가의 평균으로 CBAM 인증서 가격(price of CBAM certificates)을 계산하여야 한다."
+  }
+ ],
+ "periods": [
+  {
+   "act": "32023R0956",
+   "part": "art-32",
+   "at": 1,
+   "label": "CBAM 규정 제32조 전환기간의 범위",
+   "en": "During the transitional period from 1 October 2023 until 31 December 2025, the obligations of the importer under this Regulation shall be limited to the reporting obligations set out in Articles 33, 34 and 35 of this Regulation. Where the importer is established in a Member State and appoints an indirect customs representative in accordance with Article 18 of Regulation (EU) No 952/2013, and where the indirect customs representative so agrees, the reporting obligations shall apply to such indirect customs representative. Where the importer is not established in a Member State, the reporting obligations shall apply to the indirect customs representative.",
+   "marks": [
+    [
+     0,
+     174
+    ]
+   ],
+   "ko": "2023년 10월 1일부터 2025년 12월 31일까지의 전환기간(transitional period) 동안, 이 규정에 따른 수입자(importer)의 의무는 이 규정 제33조, 제34조 및 제35조에 규정된 보고 의무로 한정된다. 수입자가 회원국에 설립되어 있고 규정 (EU) No 952/2013 제18조에 따라 간접 세관 대리인(indirect customs representative)을 지정하며 그 간접 세관 대리인이 동의하는 경우, 보고 의무는 그 간접 세관 대리인에게 적용한다. 수입자가 회원국에 설립되어 있지 않은 경우, 보고 의무는 간접 세관 대리인에게 적용한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-36",
+   "at": 2,
+   "label": "CBAM 규정 제36조 발효",
+   "en": "2. It shall apply from 1 October 2023. However:",
+   "marks": [
+    [
+     3,
+     38
+    ]
+   ],
+   "ko": "2. 이 규정은 2023년 10월 1일부터 적용한다. 다만, 다음은 예외로 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-36",
+   "at": 3,
+   "label": "CBAM 규정 제36조 발효",
+   "en": "(a) Articles 5, 10, 14, 16 and 17 shall apply from 31 December 2024;",
+   "marks": [
+    [
+     4,
+     67
+    ]
+   ],
+   "ko": "(a) 제5조, 제10조, 제14조, 제16조 및 제17조는 2024년 12월 31일부터 적용한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-36",
+   "at": 4,
+   "label": "CBAM 규정 제36조 발효",
+   "en": "(b) Article 2(2) and Articles 2a, 4, 6 to 9, 10a, 15, 19 and 21, Article 22(1) and 22(3) and Articles 23 to 27 and 31 shall apply from 1 January 2026;",
+   "marks": [
+    [
+     4,
+     149
+    ]
+   ],
+   "ko": "(b) 제2조(2)와 제2a조, 제4조, 제6조부터 제9조까지, 제10a조, 제15조, 제19조 및 제21조, 제22조(1) 및 제22조(3)과 제23조부터 제27조까지 및 제31조는 2026년 1월 1일부터 적용한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-36",
+   "at": 5,
+   "label": "CBAM 규정 제36조 발효",
+   "en": "(c) Article 22(2) shall apply from 1 January 2027;",
+   "marks": [
+    [
+     4,
+     49
+    ]
+   ],
+   "ko": "(c) 제22조(2)는 2027년 1월 1일부터 적용한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-36",
+   "at": 6,
+   "label": "CBAM 규정 제36조 발효",
+   "en": "(d) Article 20(1), (3), (4) and (5) shall apply from 1 February 2027.",
+   "marks": [
+    [
+     4,
+     68
+    ]
+   ],
+   "ko": "(d) 제20조(1), (3), (4) 및 (5)는 2027년 2월 1일부터 적용한다."
+  },
+  {
+   "act": "qa",
+   "part": "sec-1-2",
+   "at": 1,
+   "label": "CBAM 질의응답(Q&A) 1.2 CBAM 이행의 현재 단계는 어떠한가?",
+   "en": "CBAM entered its definitive phase as of 1 January 2026. It was established by Regulation (EU) 2023/956 of 10 May 2023 and started to apply in its transitional period from October 2023 to December 2025. During this transitional period, CBAM declarants were only required to report the greenhouse gas emissions embedded in CBAM goods placed on the EU market on a quarterly basis, without any financial obligations.",
+   "marks": [
+    [
+     0,
+     54
+    ]
+   ],
+   "ko": "CBAM은 2026년 1월 1일부로 확정 단계에 들어갔다. CBAM은 2023년 5월 10일 규정 (EU) 2023/956으로 설립되었으며, 2023년 10월부터 2025년 12월까지 전환기간(transitional period)으로 적용되기 시작하였다. 이 전환기간 동안 CBAM 신고인(CBAM declarant)은 EU 시장에 출시된 CBAM 대상 품목(CBAM goods)에 내재된 온실가스 배출량을 분기별로 보고하기만 하면 되었고, 금전적 의무는 없었다."
+  },
+  {
+   "act": "guide-1",
+   "part": "sec-2-4-3",
+   "at": 5,
+   "label": "가이던스 1: CBAM 개념 소개 2.4.3 사업자가 모니터링해야 하는 것",
+   "en": "As a new element in the definitive period of the CBAM, you as an operator must also determine the level of free allocation which you would receive for your production process, if your installation were situated in the EU. This level of free allocation is deducted from the embedded emissions to determine the amount of CBAM certificates which the authorised declarant has to surrender upon the import of your goods (“the CBAM obligation”). This is necessary to make the CBAM obligation comparable to the carbon costs faced by EU ETS operators. The rules to determine the “embedded free allocation” of CBAM goods are significantly simpler than those used in the EU ETS and well aligned with the monitoring needs you already have for the embedded emissions. Like for embedded emissions, either default values (“default CBAM benchmarks”) can be used or values that take into account actual data from your installation. Because the free allocation in the EU ETS is phased out while the CBAM is gradually introduced, the production year of the goods produced and of the precursors used are important parameters.",
+   "marks": [
+    [
+     0,
+     1106
+    ]
+   ],
+   "ko": "CBAM 확정기간(definitive period)의 새로운 요소로서, 사업자(operator)인 귀하는 사업장이 EU에 있었다면 생산공정에 대하여 받았을 무상할당(free allocation)의 수준도 결정해야 한다. 이 무상할당 수준은 귀하의 제품을 수입할 때 승인된 신고인이 제출해야 하는 CBAM 인증서(CBAM certificate)의 양(‘CBAM 의무(CBAM obligation)’)을 결정하기 위하여 내재배출량에서 차감된다. 이는 CBAM 의무를 EU 배출권거래제 사업자가 직면하는 탄소비용과 비교할 수 있게 하기 위하여 필요하다. CBAM 대상 품목의 ‘내재무상할당량’을 결정하는 규칙은 EU 배출권거래제에서 사용되는 규칙보다 훨씬 간단하며, 내재배출량을 위하여 이미 갖추고 있는 모니터링 필요 사항과 잘 맞추어져 있다. 내재배출량과 마찬가지로 기본값(‘기본 CBAM 벤치마크(CBAM benchmark)’)을 사용하거나 사업장의 실제 데이터를 고려한 값을 사용할 수 있다. EU 배출권거래제의 무상할당은 CBAM이 단계적으로 도입되는 동안 단계적으로 폐지되므로, 생산된 제품과 사용된 전구물질의 생산 연도가 중요한 매개변수이다."
+  }
+ ],
+ "sectors": [
+  {
+   "act": "32023R0956",
+   "part": "annex-i",
+   "at": 1,
+   "label": "CBAM 규정 부속서 I 제품과 온실가스의 목록",
+   "en": "1. For the purpose of the identification of goods, this Regulation shall apply to goods falling under the Combined Nomenclature (‘CN’) codes set out in the following table. The CN codes shall be those under Regulation (EEC) No 2658/87.",
+   "marks": [
+    [
+     51,
+     127
+    ]
+   ],
+   "ko": "1. 제품(goods)을 식별하기 위하여, 이 규정은 다음 표에 규정된 통합품목분류표(이하 ‘CN’) 코드에 해당하는 제품에 적용한다. CN 코드(CN code)는 규정 (EEC) No 2658/87에 따른 코드로 한다."
+  }
+ ],
+ "flow": [
+  {
+   "act": "32023R0956",
+   "part": "art-4",
+   "at": 1,
+   "label": "CBAM 규정 제4조 제품의 수입",
+   "en": "Goods shall be imported into the customs territory of the Union only by an authorised CBAM declarant.",
+   "marks": [
+    [
+     0,
+     101
+    ]
+   ],
+   "ko": "제품(goods)은 승인된 CBAM 신고인(authorised CBAM declarant)만이 EU 관세영역으로 수입할 수 있다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 27,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(24) ‘CBAM certificate’ means a certificate in electronic format corresponding to one tonne of CO2e of embedded emissions in goods;",
+   "marks": [
+    [
+     0,
+     131
+    ]
+   ],
+   "ko": "(24) ‘CBAM 인증서(CBAM certificate)’란 제품의 내재배출량 CO2e 1톤에 해당하는 전자 형식의 인증서를 말한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-6",
+   "at": 1,
+   "label": "CBAM 규정 제6조 CBAM 신고서",
+   "en": "1. By 30 September of each year, and for the first time in 2027 for the year 2026, each authorised CBAM declarant shall use the CBAM registry referred to in Article 14 to submit a CBAM declaration for the preceding calendar year.",
+   "marks": [
+    [
+     0,
+     229
+    ]
+   ],
+   "ko": "1. 각 승인된 CBAM 신고인(authorised CBAM declarant)은 매년 9월 30일까지 제14조에 규정된 CBAM 등록부(CBAM Registry)를 이용하여 직전 역년에 대한 CBAM 신고서(CBAM declaration)를 제출하여야 하며, 첫 신고서는 2026년에 대하여 2027년에 제출한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-6",
+   "at": 5,
+   "label": "CBAM 규정 제6조 CBAM 신고서",
+   "en": "(c) the total number of CBAM certificates to be surrendered, corresponding to the total embedded emissions referred to in point (b) of this paragraph after the reduction that is due on the account of the carbon price paid in a third country in accordance with Article 9 and the adjustment necessary to reflect the extent to which EU ETS allowances are allocated free of charge in accordance with Article 31;",
+   "marks": [
+    [
+     0,
+     407
+    ]
+   ],
+   "ko": "(c) 제출할 CBAM 인증서(CBAM certificate)의 총수. 이 항 (b)호에 규정된 총 내재배출량에 대하여 제9조에 따라 제3국(third country)에서 지불한 탄소가격(carbon price)에 근거한 차감과, 제31조에 따라 EU 배출권(EU ETS allowance)이 무상으로 할당되는 정도를 반영하는 데 필요한 조정을 한 뒤의 배출량에 상응하는 수로 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-8",
+   "at": 1,
+   "label": "CBAM 규정 제8조 내재배출량의 검증",
+   "en": "1. Where the embedded emissions are determined on the basis of actual emissions, the authorised CBAM declarant shall ensure that the total embedded emissions declared in the CBAM declaration submitted pursuant to Article 6 are verified by a verifier accredited pursuant to Article 18, based on the verification principles set out in Annex VI.",
+   "marks": [
+    [
+     0,
+     342
+    ]
+   ],
+   "ko": "1. 내재배출량(embedded emissions)을 실제배출량(actual emissions)에 근거하여 결정하는 경우, 승인된 CBAM 신고인(authorised CBAM declarant)은 제6조에 따라 제출된 CBAM 신고서(CBAM declaration)에 신고된 총 내재배출량을 제18조에 따라 인정받은 검증기관(verifier)이 부속서 VI에 규정된 검증(verification) 원칙에 근거하여 검증하도록 하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-20",
+   "at": 1,
+   "label": "CBAM 규정 제20조 CBAM 인증서의 판매",
+   "en": "1. From 1 February 2027, a Member State shall sell CBAM certificates on a common central platform to authorised CBAM declarants established in that Member State.",
+   "marks": [
+    [
+     0,
+     161
+    ]
+   ],
+   "ko": "1. 2027년 2월 1일부터 회원국(Member State)은 공통 중앙 플랫폼에서 그 회원국에 설립된 승인된 CBAM 신고인(authorised CBAM declarant)에게 CBAM 인증서(CBAM certificate)를 판매하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 1,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "1. By 30 September of each year, and for the first time in 2027 for the year 2026, the authorised CBAM declarant shall surrender via the CBAM registry a number of CBAM certificates that corresponds to the embedded emissions declared in accordance with Article 6(2), point (c), and verified in accordance with Article 8, for the calendar year preceding the surrender. The Commission shall remove surrendered CBAM certificates from the CBAM registry. The authorised CBAM declarant shall ensure that the required number of CBAM certificates is available on its account in the CBAM registry.",
+   "marks": [
+    [
+     3,
+     366
+    ]
+   ],
+   "ko": "1. 승인된 CBAM 신고인(authorised CBAM declarant)은 매년 9월 30일까지, 제출하는 해의 직전 역년에 대하여 제6조(2) (c)호에 따라 신고되고 제8조에 따라 검증된 내재배출량(embedded emissions)에 해당하는 수의 CBAM 인증서(CBAM certificate)를 CBAM 등록부(CBAM Registry)를 통하여 제출하여야 하며, 첫 제출(surrender)은 2026년에 대하여 2027년에 한다. 집행위원회는 제출된 CBAM 인증서를 CBAM 등록부에서 삭제하여야 한다. 승인된 CBAM 신고인은 CBAM 등록부 내 자신의 계정에 필요한 수의 CBAM 인증서가 있도록 하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-23",
+   "at": 1,
+   "label": "CBAM 규정 제23조 CBAM 인증서의 환매",
+   "en": "1. Where an authorised CBAM declarant so requests, the Member State where that authorised CBAM declarant is established shall repurchase the excess CBAM certificates remaining on the account of the declarant in the CBAM registry after the certificates have been surrendered in accordance with Article 22.",
+   "marks": [
+    [
+     0,
+     304
+    ]
+   ],
+   "ko": "1. 승인된 CBAM 신고인(authorised CBAM declarant)이 요청하는 경우, 그 승인된 CBAM 신고인이 설립된 회원국(Member State)은 제22조에 따라 인증서가 제출된 후 CBAM 등록부(CBAM Registry) 내 신고인의 계정에 남아 있는 초과 CBAM 인증서(CBAM certificate)를 환매하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-23",
+   "at": 2,
+   "label": "CBAM 규정 제23조 CBAM 인증서의 환매",
+   "en": "The Commission shall repurchase the excess CBAM certificates through the common central platform referred to in Article 20 on behalf of the Member State where the authorised CBAM declarant is established. The authorised CBAM declarant shall submit the repurchase request by 31 October of each year during which CBAM certificates were surrendered.",
+   "marks": [
+    [
+     205,
+     346
+    ]
+   ],
+   "ko": "집행위원회는 승인된 CBAM 신고인이 설립된 회원국을 대신하여 제20조에 규정된 공통 중앙 플랫폼을 통하여 초과 CBAM 인증서를 환매하여야 한다. 승인된 CBAM 신고인은 CBAM 인증서가 제출된 각 연도의 10월 31일까지 환매 요청을 제출하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-23",
+   "at": 5,
+   "label": "CBAM 규정 제23조 CBAM 인증서의 환매",
+   "en": "2a. By way of derogation from paragraph 2, CBAM certificates purchased in 2027 in respect of the embedded emissions for the year 2026 may only be repurchased in 2027.",
+   "marks": [
+    [
+     43,
+     166
+    ]
+   ],
+   "ko": "2a. 제2항에도 불구하고, 2026년의 내재배출량(embedded emissions)에 관하여 2027년에 구매한 CBAM 인증서는 2027년에만 환매될 수 있다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-24",
+   "at": 1,
+   "label": "CBAM 규정 제24조 CBAM 인증서의 말소",
+   "en": "1. On 1 November of each year, the Commission shall cancel any CBAM certificates that were purchased during the year before the previous calendar year and that remained in the account of an authorised CBAM declarant in the CBAM registry. Those CBAM certificates shall be cancelled without any compensation.",
+   "marks": [
+    [
+     3,
+     306
+    ]
+   ],
+   "ko": "1. 집행위원회는 매년 11월 1일에, 직전 역년의 전년도에 구매되어 CBAM 등록부(CBAM Registry) 내 승인된 CBAM 신고인(authorised CBAM declarant)의 계정에 남아 있는 모든 CBAM 인증서(CBAM certificate)를 말소하여야 한다. 그 CBAM 인증서는 아무런 보상 없이 말소된다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-24",
+   "at": 2,
+   "label": "CBAM 규정 제24조 CBAM 인증서의 말소",
+   "en": "2. By way of derogation from paragraph 1, on 1 November 2027, the Commission shall cancel any CBAM certificates purchased in respect of the embedded emissions for the year 2026. Those CBAM certificates shall be cancelled without any compensation.",
+   "marks": [
+    [
+     42,
+     176
+    ]
+   ],
+   "ko": "2. 제1항에도 불구하고, 집행위원회는 2027년 11월 1일에 2026년의 내재배출량(embedded emissions)에 관하여 구매된 모든 CBAM 인증서를 말소하여야 한다. 그 CBAM 인증서는 아무런 보상 없이 말소된다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-25",
+   "at": 1,
+   "label": "CBAM 규정 제25조 제품의 수입에 적용되는 규칙",
+   "en": "1. Without prejudice to Article 2a, the customs authorities shall not allow the importation of goods by any person other than an authorised CBAM declarant.",
+   "marks": [
+    [
+     0,
+     155
+    ]
+   ],
+   "ko": "1. 제2a조의 적용에 영향을 미치지 않는 범위에서, 세관당국은 승인된 CBAM 신고인(authorised CBAM declarant)이 아닌 자의 제품(goods) 수입을 허용해서는 안 된다."
+  }
+ ],
+ "laws": [
+  {
+   "act": "32023R0956",
+   "part": "front",
+   "at": 14,
+   "label": "CBAM 규정",
+   "en": "REGULATION (EU) 2025/2083 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of 8 October 2025",
+   "marks": [
+    [
+     0,
+     89
+    ]
+   ],
+   "ko": "2025년 10월 8일 유럽의회와 이사회 규정 (EU) 2025/2083"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-28",
+   "at": 7,
+   "label": "CBAM 규정 제28조 위임 권한의 행사",
+   "en": "7. A delegated act adopted pursuant to Article 2(10) and (11), Article 2a(3), Article 18(3), Article 20(5a) and (6) or Article 27(6) shall enter into force only if no objection has been expressed either by the European Parliament or by the Council within a period of two months of notification of that act to the European Parliament and to the Council or if, before the expiry of that period, the European Parliament and the Council have both informed the Commission that they will not object. That period shall be extended by two months at the initiative of the European Parliament or of the Council.",
+   "marks": [
+    [
+     133,
+     277
+    ]
+   ],
+   "ko": "7. 제2조(10) 및 (11), 제2a조(3), 제18조(3), 제20조(5a) 및 (6) 또는 제27조(6)에 따라 채택된 위임법은 그 위임법이 유럽의회와 이사회에 통지된 날부터 2개월의 기간 내에 유럽의회 또는 이사회가 이의를 제기하지 않은 경우 또는 그 기간이 만료되기 전에 유럽의회와 이사회가 모두 이의를 제기하지 않겠다고 집행위원회에 알린 경우에만 발효한다. 그 기간은 유럽의회 또는 이사회의 발의로 2개월 연장된다."
+  },
+  {
+   "act": "32025R2549",
+   "part": "front",
+   "at": 13,
+   "label": "승인된 CBAM 신고인 지위 이행규정의 개정·정정 규정",
+   "en": "Having regard to Regulation (EU) 2023/956 of the European Parliament and of the Council of 10 May 2023 establishing a carbon border adjustment mechanism (1), and in particular Articles 5(8) and 17(10) thereof,",
+   "marks": [
+    [
+     158,
+     208
+    ]
+   ],
+   "ko": "탄소국경조정제도(Carbon Border Adjustment Mechanism)를 수립하는 2023년 5월 10일 유럽의회 및 이사회 규정 (EU) 2023/956(1), 특히 그 제5조(8) 및 제17조(10)을 고려하여,"
+  },
+  {
+   "act": "32025R2550",
+   "part": "front",
+   "at": 13,
+   "label": "CBAM 등록부 이행규정의 개정·정정 규정",
+   "en": "Having regard to Regulation (EU) 2023/956 of the European Parliament and of the Council of 10 May 2023 establishing a carbon border adjustment mechanism (1), and in particular Article 14(6) thereof,",
+   "marks": [
+    [
+     158,
+     197
+    ]
+   ],
+   "ko": "탄소국경조정제도(Carbon Border Adjustment Mechanism)를 수립하는 2023년 5월 10일 유럽의회 및 이사회 규정 (EU) 2023/956(1), 특히 그 제14조(6)을 고려하여,"
+  },
+  {
+   "act": "declarations-draft",
+   "part": "front",
+   "at": 7,
+   "label": "CBAM 신고서 이행규정(안)",
+   "en": "Having regard to Regulation (EU) 2023/956 of the European Parliament and of the Council of 10 May 2023 establishing a carbon border adjustment mechanism 1 , and in particular Articles 6(6) and 14(6) thereof,",
+   "marks": [
+    [
+     157,
+     206
+    ]
+   ],
+   "ko": "탄소국경조정제도(Carbon Border Adjustment Mechanism)를 수립하는 2023년 5월 10일 유럽의회 및 이사회 규정 (EU) 2023/956 1 , 특히 그 제6조(6) 및 제14조(6)을 고려하여,"
+  },
+  {
+   "act": "32025R2547",
+   "part": "front",
+   "at": 13,
+   "label": "내재배출량 산정 방법 이행규정",
+   "en": "Having regard to Regulation (EU) 2023/956 of the European Parliament and of the Council of 10 May 2023 establishing a carbon border adjustment mechanism (1), and in particular Article 7(7) thereof,",
+   "marks": [
+    [
+     158,
+     196
+    ]
+   ],
+   "ko": "탄소국경조정제도(Carbon Border Adjustment Mechanism)를 수립하는 2023년 5월 10일 유럽의회 및 이사회 규정 (EU) 2023/956 (1), 특히 그 제7조(7)을 고려하여,"
+  },
+  {
+   "act": "32025R2621",
+   "part": "front",
+   "at": 13,
+   "label": "기본값 이행규정",
+   "en": "Having regard to Regulation (EU) 2023/956 of the European Parliament and of the Council of 10 May 2023 establishing a carbon border adjustment mechanism (1), and in particular Article 7(7) thereof,",
+   "marks": [
+    [
+     158,
+     196
+    ]
+   ],
+   "ko": "탄소국경조정제도(Carbon Border Adjustment Mechanism)를 수립하는 2023년 5월 10일 유럽의회 및 이사회 규정 (EU) 2023/956 (1), 특히 그 제7조(7)을 고려하여,"
+  },
+  {
+   "act": "32025R2546",
+   "part": "front",
+   "at": 13,
+   "label": "내재배출량 검증 원칙 이행규정",
+   "en": "Having regard to Regulation (EU) 2023/956 of the European Parliament and of the Council of 10 May 2023 establishing a carbon border adjustment mechanism (1), and in particular Article 8(3) thereof,",
+   "marks": [
+    [
+     158,
+     196
+    ]
+   ],
+   "ko": "탄소국경조정제도(Carbon Border Adjustment Mechanism)를 수립하는 2023년 5월 10일 유럽의회 및 이사회 규정 (EU) 2023/956(1), 특히 그 제8조(3)을 고려하여,"
+  },
+  {
+   "act": "32025R2551",
+   "part": "front",
+   "at": 13,
+   "label": "검증기관 인정 조건 위임규정",
+   "en": "Having regard to Regulation (EU) 2023/956 of the European Parliament and of the Council of 10 May 2023 establishing a carbon border adjustment mechanism (1), and in particular Article 18(3) thereof,",
+   "marks": [
+    [
+     158,
+     197
+    ]
+   ],
+   "ko": "탄소국경조정제도(Carbon Border Adjustment Mechanism)를 수립하는 2023년 5월 10일 유럽의회 및 이사회 규정 (EU) 2023/956 (1), 특히 그 제18조(3)을 고려하여,"
+  },
+  {
+   "act": "guide-1",
+   "part": "cover",
+   "at": 7,
+   "label": "가이던스 1: CBAM 개념 소개",
+   "en": "Disclaimer: This guidance document is not legally binding and it is of an explanatory nature. Legal provisions of Union law take precedence over the contents of this document and should always be consulted. The authentic texts of the EU legal instruments are those published in the Official Journal of the European Union. This guidance was prepared by Commission services and does not represent an official position of the Commission. Only the Court of Justice of the European Union is competent to authoritatively interpret Union law.",
+   "marks": [
+    [
+     12,
+     174
+    ]
+   ],
+   "ko": "면책 조항: 이 가이던스는 법적 구속력이 없으며 설명을 위한 것이다. EU 법의 법적 조항이 이 문서의 내용보다 우선하며 항상 참조하는 것이 바람직하다. EU 법적 문서의 정본은 유럽연합 관보에 게재된 것이다. 이 가이던스는 집행위원회 실무부서가 작성했으며 집행위원회의 공식 입장을 나타내지 않는다. EU 사법재판소만이 EU 법을 권위 있게 해석할 권한을 가진다."
+  }
+ ],
+ "guides": [
+  {
+   "act": "guide-1",
+   "part": "sec-1-1",
+   "at": 1,
+   "label": "가이던스 1: CBAM 개념 소개 1.1 가이던스의 구성과 내용",
+   "en": "This series of documents has been written to support stakeholders by explaining the requirements of the CBAM Regulation in a non-legislative language. This series of guidance documents should benefit a variety of stakeholders. A specific focus has been put on clarifying the requirements for operators of installations producing CBAM goods outside of the EU for the definitive period.",
+   "marks": [
+    [
+     69,
+     149
+    ],
+    [
+     227,
+     383
+    ]
+   ],
+   "ko": "이 일련의 문서는 CBAM 규정(CBAM Regulation)의 요건을 법률 용어가 아닌 언어로 설명하여 이해관계자를 지원하기 위해 작성되었다. 이 일련의 가이던스(guidance document)는 다양한 이해관계자에게 도움이 되는 것이 바람직하다. 특히 확정기간(definitive period)에 EU 밖에서 CBAM 대상 품목(CBAM goods)을 생산하는 사업장(installation)의 사업자(operator)를 위한 요건을 명확히 하는 데 중점을 두었다."
+  },
+  {
+   "act": "guide-1",
+   "part": "sec-1-1",
+   "at": 2,
+   "label": "가이던스 1: CBAM 개념 소개 1.1 가이던스의 구성과 내용",
+   "en": "• Guidance 1 provides an overview of the main changes to the CBAM methodology between the definitive period and the concluded transitional period. It also introduces the CBAM and an overview of the compliance cycle, roles and responsibilities, as well as milestones and deadlines for operators of installations outside the EU during the definitive period and explains the general exemptions from the CBAM.",
+   "marks": [
+    [
+     2,
+     77
+    ]
+   ],
+   "ko": "• 가이던스 1은 확정기간과 종료된 전환기간(transitional period) 사이의 CBAM 방법론의 주요 변경 사항을 개관한다. 또한 CBAM을 소개하고, 이행 주기, 역할과 책임, 그리고 확정기간 동안 EU 밖 사업장의 사업자를 위한 주요 단계와 기한을 개관하며, CBAM의 일반 면제를 설명한다."
+  },
+  {
+   "act": "guide-1",
+   "part": "sec-1-1",
+   "at": 3,
+   "label": "가이던스 1: CBAM 개념 소개 1.1 가이던스의 구성과 내용",
+   "en": "• Guidance 2 provides a quick guidance for the intended reader of this document, the operator of an installation producing CBAM goods. It provides a roadmap of the most important concepts of CBAM emissions monitoring and where to find more information in this series of documents.",
+   "marks": [
+    [
+     2,
+     79
+    ]
+   ],
+   "ko": "• 가이던스 2는 이 문서의 대상 독자인 CBAM 대상 품목을 생산하는 사업장의 사업자를 위한 간단한 안내를 제공한다. CBAM 배출량 모니터링의 가장 중요한 개념과 이 일련의 문서에서 더 많은 정보를 찾을 수 있는 곳을 안내하는 로드맵을 제공한다."
+  },
+  {
+   "act": "guide-1",
+   "part": "sec-1-1",
+   "at": 4,
+   "label": "가이던스 1: CBAM 개념 소개 1.1 가이던스의 구성과 내용",
+   "en": "• Guidance 3 sets out the monitoring and reporting obligations and recommendations which are potentially applicable to any affected producer of CBAM goods.",
+   "marks": [
+    [
+     2,
+     82
+    ]
+   ],
+   "ko": "• 가이던스 3은 CBAM 대상 품목의 영향을 받는 모든 생산자에게 적용될 수 있는 모니터링 및 보고 의무와 권고 사항을 제시한다."
+  },
+  {
+   "act": "guide-1",
+   "part": "sec-1-1",
+   "at": 5,
+   "label": "가이던스 1: CBAM 개념 소개 1.1 가이던스의 구성과 내용",
+   "en": "• Guidance 4 provides an overview of how the adjustment for free allocation is to be determined and what information is needed.",
+   "marks": [
+    [
+     2,
+     95
+    ]
+   ],
+   "ko": "• 가이던스 4는 무상할당(free allocation) 조정을 어떻게 결정하는지와 어떤 정보가 필요한지를 개관한다."
+  },
+  {
+   "act": "guide-1",
+   "part": "sec-1-1",
+   "at": 6,
+   "label": "가이던스 1: CBAM 개념 소개 1.1 가이던스의 구성과 내용",
+   "en": "• Guidance documents 5a, 5b, 5c, 5d, 5e and 5f present an overview per sector of the production processes and value chains for goods that are included in the scope of the CBAM, as well as sector-specific monitoring and reporting considerations for each CBAM good where this is relevant. These sections are supplemented by examples for each sector.",
+   "marks": [
+    [
+     2,
+     122
+    ]
+   ],
+   "ko": "• 가이던스 5a, 5b, 5c, 5d, 5e 및 5f는 CBAM 적용 범위에 포함되는 제품(goods)의 생산공정(production process)과 가치사슬을 부문별로 개관하고, 관련이 있는 경우 각 CBAM 대상 품목에 대한 부문별 모니터링 및 보고 고려 사항을 제시한다. 이 절들은 각 부문의 예시로 보완된다."
+  },
+  {
+   "act": "guide-verif",
+   "part": "cover",
+   "at": 6,
+   "label": "검증·인정 가이던스: 검증기관과 국가인정기구용",
+   "en": "GUIDANCE ON CBAM VERIFICATION AND ACCREDITATION FOR VERIFIERS AND NATIONAL ACCREDITATION BODIES",
+   "marks": [
+    [
+     0,
+     95
+    ]
+   ],
+   "ko": "검증기관(verifier)과 국가인정기구(national accreditation body)를 위한 CBAM 검증(verification) 및 인정(accreditation)에 관한 가이던스"
+  },
+  {
+   "act": "reg-portal",
+   "part": "cover",
+   "at": 7,
+   "label": "등록부 안내서: 제3국 사업자와 인정받은 검증기관의 포털(O3CI)",
+   "en": "CBAM - Accredited Entities and Operators of 3rd Country Installations Portal",
+   "marks": [
+    [
+     0,
+     76
+    ]
+   ],
+   "ko": "CBAM - 인정받은 기관 및 제3국 사업장(installation) 사업자(operator) 포털"
+  },
+  {
+   "act": "guide-1",
+   "part": "cover",
+   "at": 7,
+   "label": "가이던스 1: CBAM 개념 소개",
+   "en": "Disclaimer: This guidance document is not legally binding and it is of an explanatory nature. Legal provisions of Union law take precedence over the contents of this document and should always be consulted. The authentic texts of the EU legal instruments are those published in the Official Journal of the European Union. This guidance was prepared by Commission services and does not represent an official position of the Commission. Only the Court of Justice of the European Union is competent to authoritatively interpret Union law.",
+   "marks": [
+    [
+     12,
+     174
+    ]
+   ],
+   "ko": "면책 조항: 이 가이던스는 법적 구속력이 없으며 설명을 위한 것이다. EU 법의 법적 조항이 이 문서의 내용보다 우선하며 항상 참조하는 것이 바람직하다. EU 법적 문서의 정본은 유럽연합 관보에 게재된 것이다. 이 가이던스는 집행위원회 실무부서가 작성했으며 집행위원회의 공식 입장을 나타내지 않는다. EU 사법재판소만이 EU 법을 권위 있게 해석할 권한을 가진다."
+  }
+ ]
+}

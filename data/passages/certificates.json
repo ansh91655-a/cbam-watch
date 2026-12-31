@@ -1,0 +1,1050 @@
+{
+ "sum": [
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 27,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(24) ‘CBAM certificate’ means a certificate in electronic format corresponding to one tonne of CO2e of embedded emissions in goods;",
+   "marks": [
+    [
+     0,
+     131
+    ]
+   ],
+   "ko": "(24) ‘CBAM 인증서(CBAM certificate)’란 제품의 내재배출량 CO2e 1톤에 해당하는 전자 형식의 인증서를 말한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-6",
+   "at": 5,
+   "label": "CBAM 규정 제6조 CBAM 신고서",
+   "en": "(c) the total number of CBAM certificates to be surrendered, corresponding to the total embedded emissions referred to in point (b) of this paragraph after the reduction that is due on the account of the carbon price paid in a third country in accordance with Article 9 and the adjustment necessary to reflect the extent to which EU ETS allowances are allocated free of charge in accordance with Article 31;",
+   "marks": [
+    [
+     0,
+     407
+    ]
+   ],
+   "ko": "(c) 제출할 CBAM 인증서(CBAM certificate)의 총수. 이 항 (b)호에 규정된 총 내재배출량에 대하여 제9조에 따라 제3국(third country)에서 지불한 탄소가격(carbon price)에 근거한 차감과, 제31조에 따라 EU 배출권(EU ETS allowance)이 무상으로 할당되는 정도를 반영하는 데 필요한 조정을 한 뒤의 배출량에 상응하는 수로 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "annex-iv",
+   "at": 5,
+   "label": "CBAM 규정 부속서 IV 제7조를 적용하기 위한 내재배출량 계산 방법",
+   "en": "(c) ‘specific embedded emissions’ means the embedded emissions of one tonne of goods, expressed as tonnes of CO2e emissions per tonne of goods;",
+   "marks": [
+    [
+     0,
+     143
+    ]
+   ],
+   "ko": "(c) ‘고유 내재배출량(specific embedded emissions)’이란 제품 1톤의 내재배출량으로서, 제품 톤당 CO2e 배출량을 톤으로 표시한 것을 말한다."
+  },
+  {
+   "act": "guide-1",
+   "part": "sec-2-4-2",
+   "at": 3,
+   "label": "가이던스 1: CBAM 개념 소개 2.4.2 CBAM 의무는 어떻게 산정하는가?",
+   "en": "• Reduced by an adjustment reflecting the free allocation that would be granted if the good had been produced by an installation covered by the EU ETS (except for electricity which is not covered by free allocation). This adjustment is based on the relevant CBAM benchmark and a time-dependent CBAM factor. It decreases over time",
+   "marks": [
+    [
+     2,
+     150
+    ]
+   ],
+   "ko": "• 그 제품이 EU 배출권거래제의 적용을 받는 사업장에서 생산되었다면 부여되었을 무상할당(free allocation)을 반영하는 조정만큼 줄어든다(무상할당이 적용되지 않는 전력은 제외한다). 이 조정은 관련 CBAM 벤치마크(CBAM benchmark)와 시기에 따라 달라지는 CBAM 계수(CBAM factor)에 기초한다. 이 조정은 시간이 지남에 따라 줄어드는데"
+  },
+  {
+   "act": "guide-1",
+   "part": "sec-2-4-2",
+   "at": 5,
+   "label": "가이던스 1: CBAM 개념 소개 2.4.2 CBAM 의무는 어떻게 산정하는가?",
+   "en": "• If applicable, further reduced by the effective carbon price paid in the third country of production. This correction reflects the carbon cost borne abroad, expressed relative to the embedded emissions and the price of CBAM certificates. Being an effective carbon price, it is reduced by any rebate or other compensation received in that third country.",
+   "marks": [
+    [
+     240,
+     354
+    ]
+   ],
+   "ko": "• 해당하는 경우, 생산 제3국(third country)에서 지불한 실효 탄소가격만큼 추가로 감소. 이 보정은 해외에서 부담한 탄소비용을 반영하며, 내재배출량과 CBAM 인증서 가격(price of CBAM certificates)에 대비하여 표시한다. 실효 탄소가격이므로 그 제3국에서 받은 환급이나 그 밖의 보상만큼 줄어든다."
+  },
+  {
+   "act": "guide-1",
+   "part": "sec-2-4-2",
+   "at": 9,
+   "label": "가이던스 1: CBAM 개념 소개 2.4.2 CBAM 의무는 어떻게 산정하는가?",
+   "en": "- RPCBAM is the reference price of a CBAM certificate, determined by the Commission as the yearly average of the prices determined pursuant to Article 21 of the CBAM Regulation[10], and",
+   "marks": [
+    [
+     2,
+     185
+    ]
+   ],
+   "ko": "- RPCBAM은 CBAM 인증서의 기준가격으로, 집행위원회가 CBAM 규정 제21조[10]에 따라 결정된 가격의 연평균으로 결정한다."
+  },
+  {
+   "act": "guide-1",
+   "part": "sec-2-4-2",
+   "at": 16,
+   "label": "가이던스 1: CBAM 개념 소개 2.4.2 CBAM 의무는 어떻게 산정하는가?",
+   "en": "𝐶𝐵𝐴𝑀 𝑂𝑏𝑙𝑖𝑔𝑎𝑡𝑖𝑜𝑛𝑔 = max [0 ; (𝑆𝐸𝐸𝑔 − 𝑆𝐸𝐹𝐴𝑔 − 𝑆𝐸𝐶𝑃𝑃𝑔 𝑅𝑃𝐶𝐵𝐴𝑀 )] × 𝑀𝑔",
+   "marks": [
+    [
+     0,
+     65
+    ]
+   ]
+  },
+  {
+   "act": "guide-1",
+   "part": "sec-2-4-2",
+   "at": 18,
+   "label": "가이던스 1: CBAM 개념 소개 2.4.2 CBAM 의무는 어떻게 산정하는가?",
+   "en": "The term “Max(0; …)” ensures that any result of the formula which is below zero would become zero.",
+   "marks": [
+    [
+     0,
+     98
+    ]
+   ],
+   "ko": "‘Max(0; …)’ 항은 식의 결과가 영보다 작으면 영이 되도록 한다."
+  },
+  {
+   "act": "qa",
+   "part": "sec-4-32",
+   "at": 2,
+   "label": "CBAM 질의응답(Q&A) 4.32 산정 결과 CBAM 의무가 음수가 되면 어떻게 되는가?",
+   "en": "This also applies when a CBAM declarant imports several CBAM goods including one that has a negative CBAM obligation. In such case, the negative value is set at 0 and cannot be deducted from the CBAM obligations of this declarant for its other CBAM goods.",
+   "marks": [
+    [
+     118,
+     255
+    ]
+   ],
+   "ko": "이는 CBAM 신고인(CBAM declarant)이 CBAM 의무가 음수인 제품 하나를 포함하여 여러 CBAM 대상 품목(CBAM goods)을 수입하는 경우에도 적용된다. 그 경우 음수 값은 0으로 정해지며, 그 신고인의 다른 CBAM 대상 품목에 대한 CBAM 의무에서 차감할 수 없다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-9",
+   "at": 4,
+   "label": "CBAM 규정 제9조 제3국에서 지불한 탄소가격",
+   "en": "4. By way of derogation from paragraphs 1, 2 and 3, an authorised CBAM declarant may claim, in the CBAM declaration, a reduction in the number of CBAM certificates to be surrendered in order to take into account the carbon price paid for the declared embedded emissions, by reference to yearly default carbon prices. In such a case, any rebate or other form of compensation available in that country that would have resulted in a reduction of that default carbon price shall be taken into account. The reduction may be claimed only where a carbon price was set by the rules applicable in the third country and a yearly default carbon price can be determined, including on a conservative basis, for that third country. Where the embedded emissions are determined on the basis of default values, a reduction may be claimed only by a reference to yearly default carbon prices.",
+   "marks": [
+    [
+     718,
+     873
+    ]
+   ],
+   "ko": "4. 제1항, 제2항 및 제3항에도 불구하고, 승인된 CBAM 신고인은 신고된 내재배출량에 대하여 지불한 탄소가격을 고려하기 위하여, 연간 기본 탄소가격을 참조하여 제출할 CBAM 인증서 수의 차감을 CBAM 신고서에서 청구할 수 있다. 이 경우 그 기본 탄소가격이 줄어드는 결과를 가져왔을 환급 또는 그 밖의 형태의 보상으로서 그 국가에서 이용할 수 있는 것을 고려하여야 한다. 차감은 제3국에서 적용되는 규칙으로 탄소가격이 정해져 있고, 그 제3국에 대하여 보수적인 기준에 의한 것을 포함하여 연간 기본 탄소가격을 결정할 수 있는 경우에만 청구할 수 있다. 내재배출량을 기본값(default value)에 근거하여 결정하는 경우, 차감은 연간 기본 탄소가격을 참조하는 방법으로만 청구할 수 있다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-7",
+   "at": 15,
+   "label": "제3국 탄소가격 차감 이행규정 제7조 제출하여야 할 CBAM 인증서 수의 차감의 계산",
+   "en": "3. For the purposes of paragraphs 1 and 2, the Commission shall calculate the yearly reference price of CBAM certificates as the average of the price of CBAM certificates published pursuant to Implementing Regulation (EU) 2025/2548 for a given year of import. That average shall be rounded to the nearest cent.",
+   "marks": [
+    [
+     43,
+     258
+    ]
+   ],
+   "ko": "3. 제1항 및 제2항의 목적상, 집행위원회는 CBAM 인증서의 연간 기준가격을 특정 수입 연도에 대하여 이행규정(implementing regulation) (EU) 2025/2548에 따라 공표된 CBAM 인증서 가격(price of CBAM certificates)의 평균으로 계산하여야 한다. 그 평균은 가장 가까운 센트 단위로 반올림하여야 한다."
+  },
+  {
+   "act": "32026D1862",
+   "part": "recitals",
+   "at": 3,
+   "label": "부문 간 보정계수 이행결정(2026~2030년) 전문",
+   "en": "(3) In order to ensure that that maximum annual amount of allowances allocated free of charge is not exceeded, an adjustment is to be applied in accordance with Article 10a(5) of Directive 2003/87/EC, if necessary, and reducing in a uniform manner the number of free allowances for each installation eligible for free allocation. However, installations whose greenhouse gas emission levels are below the average of the 10 % most efficient installations in a sector or subsector in the Union for the relevant benchmarks in a year when the adjustment applies, are to be exempted from that adjustment.",
+   "marks": [
+    [
+     4,
+     598
+    ]
+   ],
+   "ko": "(3) 무상으로 할당되는 배출권의 그 연간 최대량을 초과하지 않도록 하기 위하여, 필요한 경우 지침 2003/87/EC 제10a조(5)에 따라 무상할당 대상인 각 사업장의 무상 배출권 수를 일률적으로 줄이는 조정을 적용하여야 한다. 다만 조정이 적용되는 연도에 관련 벤치마크에 대하여 온실가스 배출 수준이 EU의 부문 또는 하위부문에서 가장 효율적인 10% 사업장의 평균보다 낮은 사업장은 그 조정에서 면제하여야 한다."
+  },
+  {
+   "act": "32026D1862",
+   "part": "recitals",
+   "at": 4,
+   "label": "부문 간 보정계수 이행결정(2026~2030년) 전문",
+   "en": "(4) For the purposes of this adjustment, the Commission, pursuant to Article 14(6) of Delegated Regulation (EU) 2019/331, is to determine a cross-sectoral correction factor for each year of the relevant allocation period once the preliminary annual amounts of free allowances for that period are notified.",
+   "marks": [
+    [
+     122,
+     305
+    ]
+   ],
+   "ko": "(4) 이 조정을 위하여, 집행위원회는 위임규정 (EU) 2019/331 제14조(6)에 따라 관련 할당기간의 잠정 연간 무상 배출권량이 통지되면 그 기간의 각 연도에 대한 부문 간 보정계수를 결정하여야 한다."
+  },
+  {
+   "act": "32026D1862",
+   "part": "art-1",
+   "at": 1,
+   "label": "부문 간 보정계수 이행결정(2026~2030년) 제1조",
+   "en": "For each year in the allocation period 2026 to 2030, the uniform cross-sectoral correction factor for the adjustment of free allocations of emission allowances in accordance with Article 10a(5) and (5a) of Directive 2003/87/EC shall be 100 %.",
+   "marks": [
+    [
+     0,
+     242
+    ]
+   ],
+   "ko": "2026년부터 2030년까지의 할당기간의 각 연도에 대하여, 지침 2003/87/EC 제10a조(5) 및 (5a)에 따른 배출권 무상할당(free allocation) 조정을 위한 단일 부문 간 보정계수는 100%로 한다."
+  }
+ ],
+ "faa": [
+  {
+   "act": "32023R0956",
+   "part": "art-31",
+   "at": 1,
+   "label": "CBAM 규정 제31조 EU 배출권거래제의 배출권 무상할당과 CBAM 인증서 제출 의무",
+   "en": "1. The CBAM certificates to be surrendered in accordance with Article 22 of this Regulation shall be adjusted to reflect the extent to which EU ETS allowances are allocated free of charge in accordance with Article 10a of Directive 2003/87/EC to installations producing, within the Union, the goods listed in Annex I to this Regulation.",
+   "marks": [
+    [
+     0,
+     336
+    ]
+   ],
+   "ko": "1. 이 규정 제22조에 따라 제출할 CBAM 인증서(CBAM certificate)는, EU 내에서 이 규정 부속서 I에 열거된 제품(goods)을 생산하는 사업장(installation)에 지침 2003/87/EC 제10a조에 따라 EU 배출권(EU ETS allowance)이 무상으로 할당되는 정도를 반영하도록 조정하여야 한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "art-1",
+   "at": 1,
+   "label": "무상할당 조정 이행규정 제1조 제출할 CBAM 인증서 수에 대한 조정의 계산",
+   "en": "1. The adjustment to the number of CBAM certificates, as referred to in Article 31 of Regulation (EU) 2023/956 (‘free allocation adjustment’), shall be calculated in accordance with point 2 of the Annex to this Regulation.",
+   "marks": [
+    [
+     0,
+     222
+    ]
+   ],
+   "ko": "1. 규정 (EU) 2023/956 제31조에 규정된 CBAM 인증서(CBAM certificate) 수의 조정(이하 ‘무상할당 조정(free allocation adjustment)’)은 이 규정 부속서 제2호에 따라 계산하여야 한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "art-1",
+   "at": 2,
+   "label": "무상할당 조정 이행규정 제1조 제출할 CBAM 인증서 수에 대한 조정의 계산",
+   "en": "2. The free allocation adjustment for electrical energy (CN code 2716 00 00) shall be zero.",
+   "marks": [
+    [
+     0,
+     91
+    ]
+   ],
+   "ko": "2. 전기에너지(CN 코드(CN code) 2716 00 00)에 대한 무상할당 조정은 0으로 한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 8,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "For each good g other than electricity listed in the CBAM declaration pursuant to Article 6 of Regulation (EU) 2023/956, the free allocation adjustment pursuant to Article 31 of that Regulation shall be calculated using the following equation:",
+   "marks": [
+    [
+     121,
+     243
+    ]
+   ],
+   "ko": "규정 (EU) 2023/956 제6조에 따라 CBAM 신고서(CBAM declaration)에 기재된 전력 외의 각 제품 g에 대하여, 그 규정 제31조에 따른 무상할당 조정은 다음 식을 사용하여 계산하여야 한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 14,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "is the specific embedded free allocation of good g in year y expressed as t CO2e / tonne of good g;",
+   "marks": [
+    [
+     0,
+     99
+    ]
+   ],
+   "ko": "는 연도 y에서 제품 g의 고유 내재무상할당량(specific embedded free allocation)으로서, t CO2e / 제품 g의 톤으로 표시한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 16,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "is the mass of good g imported during the year to which the CBAM declaration applies;",
+   "marks": [
+    [
+     0,
+     85
+    ]
+   ],
+   "ko": "는 CBAM 신고서가 적용되는 연도 동안 수입된 제품 g의 질량이다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "recitals",
+   "at": 1,
+   "label": "무상할당 조정 이행규정 전문",
+   "en": "(1) Regulation (EU) 2023/956 establishes the Carbon Border Adjustment Mechanism (CBAM) which seeks to replace the allocation of free allowances used to prevent the risk of carbon leakage under the system for greenhouse gas emission allowance trading within the Union established under Directive 2003/87/EC of the European Parliament and of the Council (2) (the ‘EU ETS’). To ensure a gradual transition from the current system of free allowances in the EU ETS to the CBAM, the CBAM is to be progressively phased in, while free allowances in sectors covered by the CBAM are to be phased out. The combined and transitional application of EU ETS allowances allocated free of charge and of Regulation (EU) 2023/956 should in no case result in more favourable treatment for Union goods compared to goods imported into the customs territory of the Union.",
+   "marks": [
+    [
+     711,
+     848
+    ]
+   ],
+   "ko": "(1) 규정 (EU) 2023/956은 유럽의회 및 이사회 지침 2003/87/EC (2)에 따라 수립된 EU 온실가스 배출권 거래 제도(이하 ‘EU 배출권거래제’)에서 탄소누출(carbon leakage) 위험을 막기 위하여 사용되는 무상 배출권의 할당을 대체하려는 탄소국경조정제도(CBAM)를 수립한다. EU 배출권거래제의 현행 무상 배출권 제도에서 CBAM으로의 점진적 전환을 보장하기 위하여, CBAM은 단계적으로 도입하고, CBAM이 적용되는 부문의 무상 배출권은 단계적으로 폐지하여야 한다. 무상으로 할당된 EU 배출권(EU ETS allowance)과 규정 (EU) 2023/956의 결합적이고 과도적인 적용은 어떠한 경우에도 EU 관세영역으로 수입되는 제품(goods)에 비하여 EU 제품을 더 유리하게 취급하는 결과를 낳지 않는 것이 바람직하다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "recitals",
+   "at": 11,
+   "label": "무상할당 조정 이행규정 전문",
+   "en": "(11) Article 10a(1), second subparagraph, of Directive 2003/87/EC provides that no free allocation is to be made in respect of any electricity production. Therefore, the free allocation adjustment for electrical energy (CN 2716 00 00) should be zero.",
+   "marks": [
+    [
+     80,
+     250
+    ]
+   ],
+   "ko": "(11) 지침 2003/87/EC 제10a조(1) 제2단은 어떠한 전력 생산에 대해서도 무상할당을 하지 않는다고 규정한다. 따라서 전기에너지(CN 2716 00 00)에 대한 무상할당 조정은 0으로 하는 것이 바람직하다."
+  },
+  {
+   "act": "guide-4",
+   "part": "sec-2-1",
+   "at": 1,
+   "label": "가이던스 4: 무상할당 조정 산정 2.1 무상할당을 위하여 CBAM 의무를 조정할 필요성의 이해",
+   "en": "The EU ETS industry sectors exposed to a significant risk of carbon leakage are entitled to receive a part of their emission allowances free of charge. While the CBAM is being phased in, free allocation in the EU ETS will be phased out accordingly for sectors covered by the CBAM. During that phase-out period, the CBAM obligation is adjusted to mirror the free allocation received under the EU ETS and to ensure an equivalent carbon price.",
+   "marks": [
+    [
+     0,
+     440
+    ]
+   ],
+   "ko": "상당한 탄소누출(carbon leakage) 위험에 노출된 EU 배출권거래제 산업 부문은 배출권의 일부를 무상으로 받을 자격이 있다. CBAM이 단계적으로 도입되는 동안 CBAM 대상 부문에 대한 EU 배출권거래제의 무상할당(free allocation)은 그에 맞추어 단계적으로 폐지될 것이다. 그 단계적 폐지(phase-out) 기간 동안 CBAM 의무(CBAM obligation)는 EU 배출권거래제에서 받는 무상할당을 반영하고 동등한 탄소가격(carbon price)을 보장하도록 조정된다."
+  }
+ ],
+ "sefa": [
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 29,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "is the CBAM factor referred to in Article 10a(1a) of Directive 2003/87/EC for the year y (dimensionless);",
+   "marks": [
+    [
+     0,
+     105
+    ]
+   ],
+   "ko": "는 연도 y에 대한 지침 2003/87/EC 제10a조(1a)에 규정된 CBAM 계수(CBAM factor)이다(무차원)"
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 33,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "is the process-related CBAM benchmark for the production process which yields good g, expressed as t CO2e / tonne of g produced, as set out in point 5, Column A, of this Annex.",
+   "marks": [
+    [
+     0,
+     176
+    ]
+   ],
+   "ko": "는 제품 g를 산출하는 생산공정에 대한 공정 관련 CBAM 벤치마크(CBAM benchmark)로서, 이 부속서 제5호 A열에 규정된 바와 같이 생산된 g 톤당 t CO2e로 표시한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 76,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "Where default values are used, the SEFA is calculated using the following equation:",
+   "marks": [
+    [
+     0,
+     83
+    ]
+   ],
+   "ko": "기본값을 사용하는 경우, SEFA는 다음 식을 사용하여 계산한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 82,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "is the cross-sectoral correction factor for the reporting period y determined by the Commission pursuant to Article 14(6) of Delegated Regulation (EU) 2019/331 and published in accordance with Article 10a(5) of Directive 2003/87/EC (dimensionless);",
+   "marks": [
+    [
+     0,
+     248
+    ]
+   ],
+   "ko": "는 위임규정 (EU) 2019/331 제14조(6)에 따라 집행위원회가 정하고 지침 2003/87/EC 제10a조(5)에 따라 공표된 보고기간 y의 부문 간 보정계수이다(무차원)"
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 84,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "is the default CBAM benchmark set out in point 5, Column B, of this Annex;",
+   "marks": [
+    [
+     0,
+     74
+    ]
+   ],
+   "ko": "는 이 부속서 제5호 B열에 규정된 기본 CBAM 벤치마크이다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "recitals",
+   "at": 3,
+   "label": "무상할당 조정 이행규정 전문",
+   "en": "(3) The determination of the free allocation adjustment requires taking into account the quantity of imported goods, the cross-sectoral correction factor of the total amount of free allowances under the EU ETS, the relevant CBAM factor as established in Article 10a of Directive 2003/87/EC and a value combining the relevant EU ETS benchmarks for the goods concerned. By analogy with the EU ETS, that value should be called the CBAM benchmark.",
+   "marks": [
+    [
+     4,
+     367
+    ]
+   ],
+   "ko": "(3) 무상할당 조정을 결정하려면 수입 제품의 양, EU 배출권거래제에 따른 무상 배출권 총량의 부문 간 보정계수, 지침 2003/87/EC 제10a조에 규정된 관련 CBAM 계수(CBAM factor), 그리고 해당 제품에 대한 관련 EU 배출권거래제 벤치마크를 결합한 값을 고려하여야 한다. EU 배출권거래제와 마찬가지로, 그 값은 CBAM 벤치마크(CBAM benchmark)라 부르는 것이 바람직하다."
+  },
+  {
+   "act": "guide-4",
+   "part": "sec-2-2-1-2",
+   "at": 2,
+   "label": "가이던스 4: 무상할당 조정 산정 2.2.1.2 기본값을 사용한 제품의 고유 내재무상할당량(SEFA) 계산",
+   "en": "𝑆𝐸𝐹𝐴𝑔,𝑦 = 𝐶𝐵𝐴𝑀𝑦 ∙ 𝐶𝑆𝐶𝐹𝑦 ∙ 𝐵𝑀𝑔",
+   "marks": [
+    [
+     0,
+     29
+    ]
+   ]
+  },
+  {
+   "act": "guide-4",
+   "part": "sec-2-2-1-1",
+   "at": 5,
+   "label": "가이던스 4: 무상할당 조정 산정 2.2.1.1 실제 데이터를 사용한 제품의 고유 내재무상할당량(SEFA) 계산",
+   "en": "𝑆𝐹𝐴𝑃𝑟𝑜𝑐𝑔,𝑦 = 𝐶𝐵𝐴𝑀𝑦 ∙ 𝐶𝑆𝐶𝐹𝑦 ∙ 𝐵𝑀𝑔∗",
+   "marks": [
+    [
+     0,
+     33
+    ]
+   ]
+  }
+ ],
+ "benchmark": [
+  {
+   "act": "guide-4",
+   "part": "sec-2-1-1",
+   "at": 1,
+   "label": "가이던스 4: 무상할당 조정 산정 2.1.1 EU 배출권거래제에 따른 무상할당",
+   "en": "The basis for free allocation under the EU ETS is performance benchmarks which are determined using an average emissions intensity per unit of production of the 10% most efficient installations in the EU ETS in each sector. There are 54 benchmarks in total – 52 product benchmarks[1] and 2 so-called “fallback approaches”[2] based on heat or fuel consumption, respectively. These were developed in extensive technical work and consultations with various stakeholders. The following EU ETS benchmarks are relevant for the free allocation adjustment under the CBAM and were the basis for the development of CBAM benchmarks:",
+   "marks": [
+    [
+     0,
+     223
+    ]
+   ],
+   "ko": "EU 배출권거래제에 따른 무상할당(free allocation)의 기초는 각 부문에서 EU 배출권거래제의 가장 효율적인 상위 10% 사업장(installation)의 생산 단위당 평균 배출집약도를 사용하여 결정한 성과 벤치마크이다. 벤치마크는 모두 54개이며, 제품 벤치마크 52개[1]와 각각 열 소비량이나 연료 소비량에 근거한 이른바 “대체 벤치마크” 2개[2]이다. 이 벤치마크는 광범위한 기술 작업과 다양한 이해관계자와의 협의를 거쳐 개발되었다. 다음 EU 배출권거래제 벤치마크는 CBAM에 따른 무상할당 조정(free allocation adjustment)과 관련되며 CBAM 벤치마크(CBAM benchmark) 개발의 기초가 되었다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "recitals",
+   "at": 3,
+   "label": "무상할당 조정 이행규정 전문",
+   "en": "(3) The determination of the free allocation adjustment requires taking into account the quantity of imported goods, the cross-sectoral correction factor of the total amount of free allowances under the EU ETS, the relevant CBAM factor as established in Article 10a of Directive 2003/87/EC and a value combining the relevant EU ETS benchmarks for the goods concerned. By analogy with the EU ETS, that value should be called the CBAM benchmark.",
+   "marks": [
+    [
+     368,
+     443
+    ]
+   ],
+   "ko": "(3) 무상할당 조정을 결정하려면 수입 제품의 양, EU 배출권거래제에 따른 무상 배출권 총량의 부문 간 보정계수, 지침 2003/87/EC 제10a조에 규정된 관련 CBAM 계수(CBAM factor), 그리고 해당 제품에 대한 관련 EU 배출권거래제 벤치마크를 결합한 값을 고려하여야 한다. EU 배출권거래제와 마찬가지로, 그 값은 CBAM 벤치마크(CBAM benchmark)라 부르는 것이 바람직하다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "recitals",
+   "at": 4,
+   "label": "무상할당 조정 이행규정 전문",
+   "en": "(4) The EU ETS benchmarks, used to determine the level of free allocation at the level of installations producing, within the Union, the goods listed in Annex I to Regulation (EU) 2023/956, apply to individual sub-installations, while the free allocation adjustment applies at the level of goods as listed in Annex I to Regulation (EU) 2023/956. Therefore, the CBAM benchmarks should be determined for each commodity code.",
+   "marks": [
+    [
+     346,
+     422
+    ]
+   ],
+   "ko": "(4) EU 안에서 규정 (EU) 2023/956 부속서 I에 열거된 제품을 생산하는 사업장(installation) 수준에서 무상할당(free allocation) 수준을 결정하는 데 사용되는 EU 배출권거래제 벤치마크는 개별 하위사업장에 적용되는 반면, 무상할당 조정은 규정 (EU) 2023/956 부속서 I에 열거된 제품 수준에서 적용된다. 따라서 CBAM 벤치마크는 각 품목 코드별로 정하는 것이 바람직하다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "recitals",
+   "at": 8,
+   "label": "무상할당 조정 이행규정 전문",
+   "en": "(8) The adjustment based on default values for free allocation should be determined based on default CBAM benchmarks. In order to ensure equivalence between embedded emissions and embedded free allocation, the default CBAM benchmarks should reflect the same conditions as those used for the determination of default values for emissions, that is, in terms of production route, the origin of precursors and the composition of goods. However, where this approach would lead to excessive complexity of the calculation rule, simplifying assumptions for the development of the CBAM benchmarks should be made. In particular, the CBAM benchmarks should be applicable independently of the country of origin of the imported good or precursor used.",
+   "marks": [
+    [
+     619,
+     738
+    ]
+   ],
+   "ko": "(8) 무상할당에 대한 기본값에 근거한 조정은 기본 CBAM 벤치마크에 근거하여 결정하는 것이 바람직하다. 내재배출량과 내재무상할당량 사이의 동등성을 보장하기 위하여, 기본 CBAM 벤치마크는 배출량에 대한 기본값의 결정에 사용된 것과 같은 조건, 즉 생산경로, 전구물질의 출처 및 제품의 조성 측면의 조건을 반영하는 것이 바람직하다. 다만 이 방식이 계산 규칙을 지나치게 복잡하게 만드는 경우, CBAM 벤치마크의 개발을 위하여 단순화 가정을 두는 것이 바람직하다. 특히 CBAM 벤치마크는 수입 제품이나 사용된 전구물질의 원산지와 관계없이 적용할 수 있는 것이 바람직하다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "recitals",
+   "at": 10,
+   "label": "무상할당 조정 이행규정 전문",
+   "en": "(10) EU ETS benchmarks for the period from 2026 to 2030 will only become available in early 2026. However, based on the already collected data, estimates with a high degree of certainty can already be made for the majority of the ETS benchmarks relevant for CBAM, while for the remaining ETS benchmarks estimates with a good degree of certainty can be made. In order to provide more certainty to importers of CBAM goods already at the beginning of 2026, the CBAM benchmarks in 2026 should be based on the estimated ETS benchmarks to be applied in the period from 2026 to 2030 and apply from 1 January 2026. These CBAM benchmarks should be reviewed at the latest one month after the final EU ETS benchmarks for the period from 2026 to 2030 are published. The updated CBAM benchmarks based on the final ETS benchmarks for the period 2026 to 2030 should apply to goods imported from 1 January 2027. Where the Commission receives evidence demonstrating that the CBAM benchmarks are too high or too low, it should revise the relevant CBAM benchmarks.",
+   "marks": [
+    [
+     454,
+     895
+    ]
+   ],
+   "ko": "(10) 2026년부터 2030년까지의 기간에 대한 EU 배출권거래제 벤치마크는 2026년 초에야 이용할 수 있게 된다. 그러나 이미 수집된 데이터에 근거하여, CBAM과 관련된 배출권거래제 벤치마크의 대부분에 대해서는 이미 높은 확실성을 가진 추정이 가능하며, 나머지 배출권거래제 벤치마크에 대해서는 상당한 확실성을 가진 추정이 가능하다. 2026년 초부터 이미 CBAM 대상 품목의 수입자(importer)에게 더 많은 확실성을 제공하기 위하여, 2026년의 CBAM 벤치마크는 2026년부터 2030년까지의 기간에 적용될 배출권거래제 벤치마크의 추정치에 근거하고 2026년 1월 1일부터 적용하는 것이 바람직하다. 이 CBAM 벤치마크는 2026년부터 2030년까지의 기간에 대한 최종 EU 배출권거래제 벤치마크가 공표된 후 늦어도 1개월 이내에 검토하는 것이 바람직하다. 2026년부터 2030년까지의 기간에 대한 최종 배출권거래제 벤치마크에 근거하여 갱신된 CBAM 벤치마크는 2027년 1월 1일부터 수입되는 제품에 적용하는 것이 바람직하다. 집행위원회가 CBAM 벤치마크가 너무 높거나 너무 낮다는 것을 입증하는 증거를 받는 경우, 집행위원회는 관련 CBAM 벤치마크를 개정하는 것이 바람직하다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 33,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "is the process-related CBAM benchmark for the production process which yields good g, expressed as t CO2e / tonne of g produced, as set out in point 5, Column A, of this Annex.",
+   "marks": [
+    [
+     0,
+     176
+    ]
+   ],
+   "ko": "는 제품 g를 산출하는 생산공정에 대한 공정 관련 CBAM 벤치마크(CBAM benchmark)로서, 이 부속서 제5호 A열에 규정된 바와 같이 생산된 g 톤당 t CO2e로 표시한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 84,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "is the default CBAM benchmark set out in point 5, Column B, of this Annex;",
+   "marks": [
+    [
+     0,
+     74
+    ]
+   ],
+   "ko": "는 이 부속서 제5호 B열에 규정된 기본 CBAM 벤치마크이다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 94,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "Where default values are used to determine SEFA of a final good or of a precursor, the same production route shall be used as indicated in Annex I to Commission Implementing Regulation (EU) 2025/2621 (1) for the country of origin of that good or precursor.",
+   "marks": [
+    [
+     0,
+     256
+    ]
+   ],
+   "ko": "최종 제품 또는 전구물질의 SEFA를 결정하기 위하여 기본값을 사용하는 경우, 그 제품 또는 전구물질의 원산지에 대하여 집행위원회 이행규정 (EU) 2025/2621 (1) 부속서 I에 표시된 것과 같은 생산경로를 사용하여야 한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 95,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "Where different alloy grades for steel are given in the table for the same CN code, the highest benchmark value given for the relevant production year is used.",
+   "marks": [
+    [
+     0,
+     159
+    ]
+   ],
+   "ko": "표에서 같은 CN 코드에 대하여 철강의 서로 다른 합금 등급이 제시된 경우, 해당 생산 연도에 대하여 제시된 가장 높은 벤치마크 값을 사용한다."
+  },
+  {
+   "act": "guide-4",
+   "part": "sec-2-2-1-3",
+   "at": 1,
+   "label": "가이던스 4: 무상할당 조정 산정 2.2.1.3 적용할 CBAM 벤치마크의 결정",
+   "en": "As shown in the previous sections, a distinction must be made between the process-related CBAM benchmark (BMg*) and the default CBAM benchmark (BMg) which takes into account precursors. Table 2-3 presents an excerpt from Section 5 of the Annex to the Free Allocation Adjustment Act for selected iron and steel products. Column A contains CBAM benchmarks for individual process steps and is relevant when actual data are used to determine SEFA. CBAM benchmarks provided in column B cover the entire production chain of the respective good (i.e. precursors are already taken into account) and are relevant for determining the SEFA where default values are used for the specific embedded emissions. Accordingly, for simple goods, column A and column B contain the same values, as no precursors are relevant (see e.g. agglomerated iron ore CN 2601 12 00 in Table 2-3).",
+   "marks": [
+    [
+     320,
+     537
+    ]
+   ],
+   "ko": "앞 절에서 보인 바와 같이, 공정 관련 CBAM 벤치마크(BMg*)와 전구물질(precursor)을 고려한 기본 CBAM 벤치마크(BMg)를 구별해야 한다. 표 2-3은 일부 철강 제품에 대하여 무상할당 조정 이행규정 부속서 제5절의 발췌를 보여 준다. A열은 개별 공정 단계에 대한 CBAM 벤치마크(CBAM benchmark)를 담고 있으며, SEFA를 결정하는 데 실제 데이터(actual data)를 사용할 때 관련된다. B열에 제공된 CBAM 벤치마크는 해당 제품의 생산 사슬 전체를 포괄하며(즉, 전구물질이 이미 고려되어 있다), 고유 내재배출량(specific embedded emissions)에 기본값(default value)을 사용할 때 SEFA를 결정하는 데 관련된다. 따라서 단순제품(simple goods)의 경우에는 관련된 전구물질이 없으므로 A열과 B열에 같은 값이 들어 있다(예: 표 2-3의 괴성화 철광석 CN 2601 12 00 참조)."
+  }
+ ],
+ "factor": [
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 29,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "is the CBAM factor referred to in Article 10a(1a) of Directive 2003/87/EC for the year y (dimensionless);",
+   "marks": [
+    [
+     0,
+     105
+    ]
+   ],
+   "ko": "는 연도 y에 대한 지침 2003/87/EC 제10a조(1a)에 규정된 CBAM 계수(CBAM factor)이다(무차원)"
+  },
+  {
+   "act": "guide-4",
+   "part": "sec-2-1-1",
+   "at": 20,
+   "label": "가이던스 4: 무상할당 조정 산정 2.1.1 EU 배출권거래제에 따른 무상할당",
+   "en": "• In case of sub-installations in sectors covered by the CBAM, this preliminary free allocation is reduced by applying the “CBAM factor”, reflecting the phasing-out of free allocation in the EU ETS to mirror the phasing-in of the CBAM.",
+   "marks": [
+    [
+     2,
+     235
+    ]
+   ],
+   "ko": "• CBAM 대상 부문의 하위사업장의 경우, 이 예비 무상할당은 “CBAM 계수(CBAM factor)”를 적용하여 줄이며, 이 계수는 CBAM의 단계적 도입에 맞추어 EU 배출권거래제의 무상할당이 단계적으로 폐지되는 것을 반영한다."
+  },
+  {
+   "act": "qa",
+   "part": "sec-3-8",
+   "at": 3,
+   "label": "CBAM 질의응답(Q&A) 3.8 지불해야 하는 CBAM 의무의 산정에서 무상할당은 어떻게 반영되는가?",
+   "en": "The CBAM factor reflects that the gradual phase-out of EU ETS free allowances in CBAM sectors from 2026 to 2034 is mirrored by a corresponding increase in the CBAM obligation. This is because the CBAM adjustment for free allocation will gradually decrease and thereby the CBAM obligation will increase.",
+   "marks": [
+    [
+     0,
+     302
+    ]
+   ],
+   "ko": "CBAM 계수는 2026년부터 2034년까지 CBAM 부문에서 EU 배출권거래제 무상 배출권의 단계적 폐지(phase-out)가 CBAM 의무의 상응하는 증가에 그대로 반영된다는 점을 나타낸다. 이는 CBAM의 무상할당 조정이 점차 줄어들고 그에 따라 CBAM 의무가 늘어나기 때문이다."
+  }
+ ],
+ "cscf": [
+  {
+   "act": "32026D1862",
+   "part": "recitals",
+   "at": 3,
+   "label": "부문 간 보정계수 이행결정(2026~2030년) 전문",
+   "en": "(3) In order to ensure that that maximum annual amount of allowances allocated free of charge is not exceeded, an adjustment is to be applied in accordance with Article 10a(5) of Directive 2003/87/EC, if necessary, and reducing in a uniform manner the number of free allowances for each installation eligible for free allocation. However, installations whose greenhouse gas emission levels are below the average of the 10 % most efficient installations in a sector or subsector in the Union for the relevant benchmarks in a year when the adjustment applies, are to be exempted from that adjustment.",
+   "marks": [
+    [
+     4,
+     598
+    ]
+   ],
+   "ko": "(3) 무상으로 할당되는 배출권의 그 연간 최대량을 초과하지 않도록 하기 위하여, 필요한 경우 지침 2003/87/EC 제10a조(5)에 따라 무상할당 대상인 각 사업장의 무상 배출권 수를 일률적으로 줄이는 조정을 적용하여야 한다. 다만 조정이 적용되는 연도에 관련 벤치마크에 대하여 온실가스 배출 수준이 EU의 부문 또는 하위부문에서 가장 효율적인 10% 사업장의 평균보다 낮은 사업장은 그 조정에서 면제하여야 한다."
+  },
+  {
+   "act": "32026D1862",
+   "part": "recitals",
+   "at": 4,
+   "label": "부문 간 보정계수 이행결정(2026~2030년) 전문",
+   "en": "(4) For the purposes of this adjustment, the Commission, pursuant to Article 14(6) of Delegated Regulation (EU) 2019/331, is to determine a cross-sectoral correction factor for each year of the relevant allocation period once the preliminary annual amounts of free allowances for that period are notified.",
+   "marks": [
+    [
+     122,
+     305
+    ]
+   ],
+   "ko": "(4) 이 조정을 위하여, 집행위원회는 위임규정 (EU) 2019/331 제14조(6)에 따라 관련 할당기간의 잠정 연간 무상 배출권량이 통지되면 그 기간의 각 연도에 대한 부문 간 보정계수를 결정하여야 한다."
+  },
+  {
+   "act": "32026D1862",
+   "part": "art-1",
+   "at": 1,
+   "label": "부문 간 보정계수 이행결정(2026~2030년) 제1조",
+   "en": "For each year in the allocation period 2026 to 2030, the uniform cross-sectoral correction factor for the adjustment of free allocations of emission allowances in accordance with Article 10a(5) and (5a) of Directive 2003/87/EC shall be 100 %.",
+   "marks": [
+    [
+     0,
+     242
+    ]
+   ],
+   "ko": "2026년부터 2030년까지의 할당기간의 각 연도에 대하여, 지침 2003/87/EC 제10a조(5) 및 (5a)에 따른 배출권 무상할당(free allocation) 조정을 위한 단일 부문 간 보정계수는 100%로 한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 31,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "is the cross-sectoral correction factor for year y determined by the Commission pursuant to Article 14(6) of Delegated Regulation (EU) 2019/331 and published in accordance with Article 10a(5) of Directive 2003/87/EC (dimensionless);",
+   "marks": [
+    [
+     0,
+     232
+    ]
+   ],
+   "ko": "는 위임규정 (EU) 2019/331 제14조(6)에 따라 집행위원회가 정하고 지침 2003/87/EC 제10a조(5)에 따라 공표된 연도 y의 부문 간 보정계수이다(무차원)"
+  },
+  {
+   "act": "guide-4",
+   "part": "sec-2-1-1",
+   "at": 22,
+   "label": "가이던스 4: 무상할당 조정 산정 2.1.1 EU 배출권거래제에 따른 무상할당",
+   "en": "• The European Commission then adds up the preliminary free allocation of all installations to determine whether it exceeds the total amount available for free allocation at EU level. If the total amount is exceeded, the allocation per installation must be reduced by applying a cross-sectoral correction factor (CSCF)[5] published by the Commission.",
+   "marks": [
+    [
+     184,
+     350
+    ]
+   ],
+   "ko": "• 그런 다음 EU 집행위원회(European Commission)는 모든 사업장의 예비 무상할당을 합산하여 그것이 EU 수준에서 무상할당에 이용할 수 있는 총량을 넘는지 판단한다. 총량을 넘으면 EU 집행위원회가 공표한 부문 간 보정계수(CSCF)[5]를 적용하여 사업장별 할당을 줄여야 한다."
+  },
+  {
+   "act": "guide-4",
+   "part": "sec-2-2-1-1",
+   "at": 56,
+   "label": "가이던스 4: 무상할당 조정 산정 2.2.1.1 실제 데이터를 사용한 제품의 고유 내재무상할당량(SEFA) 계산",
+   "en": "Table 2-1: CBAM factor and (partly preliminary) CSCF values[10] – Note: At the time of writing this guidance document, the CSCF values have not yet been calculated by the Commission. Therefore, the given values have to be considered preliminary and are provided for information only.",
+   "marks": [
+    [
+     119,
+     283
+    ]
+   ],
+   "ko": "표 2-1: CBAM 계수(CBAM factor)와 (일부 예비) 부문 간 보정계수 값[10] – 참고: 이 가이던스(guidance document)를 작성하는 시점에 집행위원회는 부문 간 보정계수 값을 아직 산정하지 않았다. 따라서 제시된 값은 예비 값으로 보아야 하며 정보 제공용으로만 제시한다."
+  },
+  {
+   "act": "guide-4",
+   "part": "sec-2-1",
+   "at": 1,
+   "label": "가이던스 4: 무상할당 조정 산정 2.1 무상할당을 위하여 CBAM 의무를 조정할 필요성의 이해",
+   "en": "The EU ETS industry sectors exposed to a significant risk of carbon leakage are entitled to receive a part of their emission allowances free of charge. While the CBAM is being phased in, free allocation in the EU ETS will be phased out accordingly for sectors covered by the CBAM. During that phase-out period, the CBAM obligation is adjusted to mirror the free allocation received under the EU ETS and to ensure an equivalent carbon price.",
+   "marks": [
+    [
+     281,
+     440
+    ]
+   ],
+   "ko": "상당한 탄소누출(carbon leakage) 위험에 노출된 EU 배출권거래제 산업 부문은 배출권의 일부를 무상으로 받을 자격이 있다. CBAM이 단계적으로 도입되는 동안 CBAM 대상 부문에 대한 EU 배출권거래제의 무상할당(free allocation)은 그에 맞추어 단계적으로 폐지될 것이다. 그 단계적 폐지(phase-out) 기간 동안 CBAM 의무(CBAM obligation)는 EU 배출권거래제에서 받는 무상할당을 반영하고 동등한 탄소가격(carbon price)을 보장하도록 조정된다."
+  }
+ ],
+ "actual": [
+  {
+   "act": "32025R2620",
+   "part": "art-2",
+   "at": 1,
+   "label": "무상할당 조정 이행규정 제2조 무상할당 계산에서 실제값의 사용",
+   "en": "The specific embedded free allocation of a good shall be calculated based on actual data in accordance with point 3 of the Annex.",
+   "marks": [
+    [
+     0,
+     129
+    ]
+   ],
+   "ko": "제품의 고유 내재무상할당량(specific embedded free allocation)은 부속서 제3호에 따라 실제 데이터(actual data)에 근거하여 계산하여야 한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "art-3",
+   "at": 1,
+   "label": "무상할당 조정 이행규정 제3조 무상할당 계산에서 기본값의 사용",
+   "en": "By way of derogation from Article 2, the free allocation adjustment shall be calculated based on default values in accordance with point 4 of the Annex, if default values for the specific embedded emissions are used in the CBAM declaration.",
+   "marks": [
+    [
+     0,
+     240
+    ]
+   ],
+   "ko": "제2조에도 불구하고, CBAM 신고서(CBAM declaration)에서 고유 내재배출량(specific embedded emissions)에 대한 기본값(default value)을 사용하는 경우, 무상할당 조정(free allocation adjustment)은 부속서 제4호에 따라 기본값에 근거하여 계산하여야 한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "art-4",
+   "at": 1,
+   "label": "무상할당 조정 이행규정 제4조 다른 사업장에서 생산된 전구물질",
+   "en": "Where an installation producing complex goods uses a type of precursor from multiple installations, the embedded free allocation of the complex goods shall by default be determined, for the part of the free allocation embedded in that precursor, as the weighted average of the free allocation embedded in the precursors of that type of precursor used from the different installations. However, if there is sufficient evidence demonstrating that the installation producing the complex goods used, for a given production process, only precursors from a single installation, or from a subset of installations, the embedded free allocation of precursors used in goods produced through that production process shall be determined, respectively, based on the embedded free allocation of precursors obtained from that single installation, or as the weighted average of free allocation embedded in the precursors used from the different installations part of the subset.",
+   "marks": [
+    [
+     0,
+     384
+    ]
+   ],
+   "ko": "복합제품(complex goods)을 생산하는 사업장(installation)이 여러 사업장으로부터 어떤 유형의 전구물질(precursor)을 사용하는 경우, 복합제품의 내재무상할당량은 그 전구물질에 내재된 무상할당(free allocation) 부분에 대하여 기본적으로 서로 다른 사업장으로부터 사용된 그 유형의 전구물질에 내재된 무상할당의 가중평균으로 결정하여야 한다. 다만 복합제품을 생산하는 사업장이 특정 생산공정(production process)에 단일 사업장 또는 사업장의 일부 집합에서 나온 전구물질만을 사용하였음을 입증하는 충분한 증거가 있는 경우, 그 생산공정을 통하여 생산된 제품(goods)에 사용된 전구물질의 내재무상할당량은 각각 그 단일 사업장으로부터 얻은 전구물질의 내재무상할당량에 근거하여, 또는 그 일부 집합에 속하는 서로 다른 사업장으로부터 사용된 전구물질에 내재된 무상할당의 가중평균으로 결정하여야 한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 18,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "is the reporting period identified in accordance with Article 7 of Implementing Regulation (EU) 2025/2547.",
+   "marks": [
+    [
+     0,
+     105
+    ]
+   ],
+   "ko": "는 이행규정 (EU) 2025/2547 제7조에 따라 파악된 보고기간이다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 21,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "For a single production process, the process-level specific free allocation shall be calculated using the following equation:",
+   "marks": [
+    [
+     0,
+     125
+    ]
+   ],
+   "ko": "단일 생산공정에 대하여, 공정 수준 고유 무상할당(free allocation)은 다음 식을 사용하여 계산하여야 한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 35,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "The SEFA of a simple good g shall be calculated using the following equation:",
+   "marks": [
+    [
+     0,
+     77
+    ]
+   ],
+   "ko": "단순제품 g의 SEFA는 다음 식을 사용하여 계산하여야 한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 40,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "For a complex good, the calculation of the SEFA shall take into account the production process as well as the SEFA of each precursor and shall be calculated using the following equation:",
+   "marks": [
+    [
+     0,
+     132
+    ]
+   ],
+   "ko": "복합제품의 경우, SEFA의 계산은 생산공정과 각 전구물질의 SEFA를 고려하여야 하며, 다음 식을 사용하여 계산하여야 한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 48,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "is the specific mass of precursor i consumed for the production of one tonne of good g, as determined in accordance with the rules set out in Implementing Regulation (EU) 2025/2547, expressed as t/t;",
+   "marks": [
+    [
+     0,
+     199
+    ]
+   ],
+   "ko": "는 이행규정 (EU) 2025/2547에 규정된 규칙에 따라 결정된, 제품 g 1톤의 생산에 소비된 전구물질 i의 고유 질량으로서, t/t로 표시한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 64,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "Where precursors are themselves complex goods, the calculation of SEFAi,y’ shall be repeated recursively using Equations 2, 3 and 4, as appropriate, until no more precursors are relevant.",
+   "marks": [
+    [
+     0,
+     187
+    ]
+   ],
+   "ko": "전구물질 자체가 복합제품(complex goods)인 경우, SEFAi,y’의 계산은 더 이상 관련된 전구물질이 없을 때까지 식 2, 식 3 및 식 4를 적절히 사용하여 반복적으로 되풀이하여야 한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 70,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "is determined by selecting the appropriate BM g value from point 5, Column B, of this Annex, taking into account the following factors:",
+   "marks": [
+    [
+     0,
+     135
+    ]
+   ],
+   "ko": "는 다음 요소를 고려하여 이 부속서 제5호 B열에서 적절한 BM g 값을 선택하여 결정한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "recitals",
+   "at": 5,
+   "label": "무상할당 조정 이행규정 전문",
+   "en": "(5) Regulation (EU) 2023/956 allows authorised declarants to report the embedded emissions in imported CBAM goods based on either actual emissions or default values. The free allocation adjustment should reflect that principle. If actual emissions are declared, the free allocation adjustment should equally reflect the actual production process and the composition of goods (‘actual free allocation adjustment’). If default values for emissions are declared, the adjustment should equally be based on default values for free allocation.",
+   "marks": [
+    [
+     228,
+     537
+    ]
+   ],
+   "ko": "(5) 규정 (EU) 2023/956은 승인된 신고인이 수입된 CBAM 대상 품목(CBAM goods)의 내재배출량(embedded emissions)을 실제배출량(actual emissions) 또는 기본값(default value)에 근거하여 보고할 수 있도록 허용한다. 무상할당 조정은 그 원칙을 반영하는 것이 바람직하다. 실제배출량이 신고되는 경우, 무상할당 조정도 마찬가지로 실제 생산공정(production process)과 제품의 조성을 반영하는 것이 바람직하다(이하 ‘실제 무상할당 조정’). 배출량에 대한 기본값이 신고되는 경우, 조정도 마찬가지로 무상할당에 대한 기본값에 근거하는 것이 바람직하다."
+  },
+  {
+   "act": "guide-4",
+   "part": "sec-2-2-1",
+   "at": 19,
+   "label": "가이던스 4: 무상할당 조정 산정 2.2.1 무상할당 조정의 계산 방식",
+   "en": "• If the authorised declarant has sufficient evidence for the use of actual data, i.e. if you as the operator of the installation producing the imported good have provided a verified emissions report for year y and made this available to the declarant. This emission report also contains all necessary information on SEFAg,y.",
+   "marks": [
+    [
+     253,
+     325
+    ]
+   ],
+   "ko": "• 승인된 신고인이 실제 데이터(actual data)를 사용할 충분한 증거를 가진 경우, 즉 수입 제품을 생산하는 사업장(installation)의 사업자(operator)인 귀하가 연도 y에 대한 검증된 배출량 보고서를 제공하여 신고인이 이용할 수 있게 한 경우. 이 배출량 보고서에는 SEFAg,y에 관한 모든 필요한 정보도 들어 있다."
+  },
+  {
+   "act": "guide-5d",
+   "part": "sec-4-3",
+   "at": 87,
+   "label": "가이던스 5d: 철강 4.3 예시 3 – 구매한 강봉으로 나사와 너트 생산",
+   "en": "Finally, the specific free allocation levels are calculated like in the previous examples. Note, however, that the SEFA values of the precursors are taken here to be “actual data”, i.e. taken from the operators of examples 1 and 2 above (same approach as used for the specific embedded emissions). Only the CBAM benchmark for the installation’s own production process needs to be taken from Column A in section 5 of the Annex to the Free Allocation Adjustment Act. The Mi values are taken from the monitoring of embedded emissions. The results are presented in Table 4-14, using the same presentation method as explained in the previous examples.",
+   "marks": [
+    [
+     111,
+     179
+    ]
+   ],
+   "ko": "끝으로, 고유 무상할당(free allocation) 수준을 앞의 예시들과 같이 계산한다. 다만 여기서는 전구물질의 SEFA 값을 “실제 데이터(actual data)”, 즉 위 예시 1과 2의 사업자에게서 가져온 것으로 본다는 점에 유의한다(고유 내재배출량에 사용한 것과 같은 방법). 사업장 자체 생산공정의 CBAM 벤치마크(CBAM benchmark)만 무상할당 조정 이행규정 부속서 5절의 A열에서 가져와야 한다. Mi 값은 내재배출량 모니터링에서 가져온다. 결과는 앞의 예시들에서 설명한 것과 같은 제시 방법을 사용하여 표 4-14에 제시한다."
+  },
+  {
+   "act": "guide-5d",
+   "part": "sec-4-3",
+   "at": 88,
+   "label": "가이던스 5d: 철강 4.3 예시 3 – 구매한 강봉으로 나사와 너트 생산",
+   "en": "Table 4-14: Calculation of the specific free allocation of each product of the example installation (screws and nuts from precursors received from installations in examples 1 and 2). “BMg* Col.A” means the value from column A in section 5 of the Annex to the Free Allocation Adjustment Act.",
+   "marks": [
+    [
+     0,
+     99
+    ]
+   ],
+   "ko": "표 4-14: 예시 사업장(예시 1과 2의 사업장에서 받은 전구물질로 만든 나사와 너트)의 각 제품에 대한 고유 무상할당량 계산. “BMg* Col.A”는 무상할당 조정 이행규정 부속서 5절 A열의 값을 뜻한다."
+  },
+  {
+   "act": "guide-5d",
+   "part": "sec-4-1",
+   "at": 330,
+   "label": "가이던스 5d: 철강 4.1 예시 1 – 일관제철소와 철 또는 강 제품으로의 전환",
+   "en": "Note: The SEFA values still need adjustment for the reporting. For the example, it is assumed that the import takes place in year 2027 (CBAM factor = 95,0%, CSCF = 1).",
+   "marks": [
+    [
+     6,
+     167
+    ]
+   ],
+   "ko": "참고: SEFA 값은 보고를 위해 여전히 조정이 필요하다. 이 예시에서는 수입이 2027년에 이루어진다고 가정한다(CBAM 계수(CBAM factor) = 95,0%, CSCF = 1)."
+  }
+ ],
+ "example": [
+  {
+   "act": "32026R1740",
+   "part": "annex-i-2",
+   "at": 1,
+   "label": "기본값 이행규정의 정정 규정 부속서 I EU 관세영역으로 수입되는 제품의 기본값(전력 제외)",
+   "en": "For the calculation of the number of CBAM certificates, the default values of the column ‘total emissions’ shall be selected and increased as follows:",
+   "marks": [
+    [
+     0,
+     150
+    ]
+   ],
+   "ko": "CBAM 인증서(CBAM certificate) 수의 계산을 위하여, ‘총배출량’ 열의 기본값(default value)을 선택하여 다음과 같이 높여야 한다."
+  },
+  {
+   "act": "32026R1740",
+   "part": "annex-i-2",
+   "at": 2,
+   "label": "기본값 이행규정의 정정 규정 부속서 I EU 관세영역으로 수입되는 제품의 기본값(전력 제외)",
+   "en": "For goods in the cement, iron and steel, aluminium and hydrogen sectors, the mark-up shall be 10 % for the year 2026, 20 % for the year 2027 and 30 % for the year 2028 and onwards.",
+   "marks": [
+    [
+     0,
+     180
+    ]
+   ],
+   "ko": "시멘트, 철강, 알루미늄 및 수소 부문의 제품(goods)에 대하여, 마크업(mark-up)은 2026년에는 10%, 2027년에는 20%, 2028년 이후에는 30%로 한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 76,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "Where default values are used, the SEFA is calculated using the following equation:",
+   "marks": [
+    [
+     0,
+     83
+    ]
+   ],
+   "ko": "기본값을 사용하는 경우, SEFA는 다음 식을 사용하여 계산한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 84,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "is the default CBAM benchmark set out in point 5, Column B, of this Annex;",
+   "marks": [
+    [
+     0,
+     74
+    ]
+   ],
+   "ko": "는 이 부속서 제5호 B열에 규정된 기본 CBAM 벤치마크이다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 94,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "Where default values are used to determine SEFA of a final good or of a precursor, the same production route shall be used as indicated in Annex I to Commission Implementing Regulation (EU) 2025/2621 (1) for the country of origin of that good or precursor.",
+   "marks": [
+    [
+     0,
+     256
+    ]
+   ],
+   "ko": "최종 제품 또는 전구물질의 SEFA를 결정하기 위하여 기본값을 사용하는 경우, 그 제품 또는 전구물질의 원산지에 대하여 집행위원회 이행규정 (EU) 2025/2621 (1) 부속서 I에 표시된 것과 같은 생산경로를 사용하여야 한다."
+  },
+  {
+   "act": "32026D1862",
+   "part": "art-1",
+   "at": 1,
+   "label": "부문 간 보정계수 이행결정(2026~2030년) 제1조",
+   "en": "For each year in the allocation period 2026 to 2030, the uniform cross-sectoral correction factor for the adjustment of free allocations of emission allowances in accordance with Article 10a(5) and (5a) of Directive 2003/87/EC shall be 100 %.",
+   "marks": [
+    [
+     0,
+     242
+    ]
+   ],
+   "ko": "2026년부터 2030년까지의 할당기간의 각 연도에 대하여, 지침 2003/87/EC 제10a조(5) 및 (5a)에 따른 배출권 무상할당(free allocation) 조정을 위한 단일 부문 간 보정계수는 100%로 한다."
+  },
+  {
+   "act": "guide-1",
+   "part": "sec-2-4-2",
+   "at": 16,
+   "label": "가이던스 1: CBAM 개념 소개 2.4.2 CBAM 의무는 어떻게 산정하는가?",
+   "en": "𝐶𝐵𝐴𝑀 𝑂𝑏𝑙𝑖𝑔𝑎𝑡𝑖𝑜𝑛𝑔 = max [0 ; (𝑆𝐸𝐸𝑔 − 𝑆𝐸𝐹𝐴𝑔 − 𝑆𝐸𝐶𝑃𝑃𝑔 𝑅𝑃𝐶𝐵𝐴𝑀 )] × 𝑀𝑔",
+   "marks": [
+    [
+     0,
+     65
+    ]
+   ]
+  },
+  {
+   "act": "32026R1740",
+   "part": "recitals",
+   "at": 10,
+   "label": "기본값 이행규정의 정정 규정 전문",
+   "en": "(10) Rounding rules have been applied when determining the default values. In order to avoid potential inconsistencies as a result of rounding, the columns with default values that include mark-ups in all the tables for 2026, 2027 and 2028 in Annexes I and IV to Implementing Regulation (EU) 2025/2621 should be deleted. The methodology for calculating the default values with the mark-ups should be stated separately in opening paragraphs in Annexes I and IV. The final default values that include the mark-ups should then be calculated within the CBAM Registry and this calculation should be based on the default values for total emissions as provided for in Annex I. The default values for direct emissions and indirect emissions in Annex I have only been provided for information.",
+   "marks": [
+    [
+     461,
+     562
+    ]
+   ],
+   "ko": "(10) 기본값을 결정할 때 반올림 규칙을 적용하였다. 반올림으로 인한 잠재적 불일치를 피하기 위하여, 이행규정 (EU) 2025/2621 부속서 I 및 IV에서 2026년, 2027년 및 2028년에 대한 모든 표의 마크업(mark-up)을 포함한 기본값의 열은 삭제하는 것이 바람직하다. 마크업을 포함한 기본값의 계산 방법론은 부속서 I 및 IV의 첫머리 문단에 별도로 기재하는 것이 바람직하다. 그런 다음 마크업을 포함한 최종 기본값은 CBAM 등록부(CBAM Registry) 안에서 계산하는 것이 바람직하며, 이 계산은 부속서 I에 규정된 총배출량의 기본값에 근거하는 것이 바람직하다. 부속서 I의 직접배출량(direct emissions) 및 간접배출량의 기본값은 참고용으로만 제공되었다."
+  }
+ ]
+}

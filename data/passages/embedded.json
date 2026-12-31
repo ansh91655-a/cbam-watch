@@ -1,0 +1,1060 @@
+{
+ "definitions": [
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 24,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(21) ‘direct emissions’ means emissions from the production processes of goods, including emissions from the production of heating and cooling that is consumed during the production processes, irrespective of the location of the production of the heating or cooling;",
+   "marks": [
+    [
+     80,
+     265
+    ]
+   ],
+   "ko": "(21) ‘직접배출량(direct emissions)’이란 제품의 생산공정(production process)에서 발생하는 배출량을 말하며, 생산공정에서 소비되는 열과 냉기의 생산에서 발생하는 배출량을 그 열 또는 냉기의 생산 장소와 관계없이 포함한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 25,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(22) ‘embedded emissions’ means direct emissions released during the production of goods and indirect emissions from the production of electricity that is consumed during the production processes, calculated in accordance with the methods set out in Annex IV and further specified in the implementing acts adopted pursuant to Article 7(7);",
+   "marks": [
+    [
+     26,
+     195
+    ]
+   ],
+   "ko": "(22) ‘내재배출량(embedded emissions)’이란 제품의 생산 중에 방출되는 직접배출량과 생산공정에서 소비되는 전력의 생산에서 발생하는 간접배출량(indirect emissions)으로서, 부속서 IV에 규정되고 제7조(7)에 따라 채택된 이행법(implementing act)에서 구체화된 방법에 따라 산정한 것을 말한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 26,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(23) ‘tonne of CO2e’ means one metric tonne of CO2, or an amount of any other greenhouse gas listed in Annex I with an equivalent global warming potential;",
+   "marks": [
+    [
+     21,
+     154
+    ]
+   ],
+   "ko": "(23) ‘CO2e 톤’이란 CO2 1미터톤 또는 그와 동등한 지구온난화지수를 가지는 부속서 I에 열거된 그 밖의 온실가스의 양을 말한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 37,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(34) ‘indirect emissions’ means emissions from the production of electricity which is consumed during the production processes of goods, irrespective of the location of the production of the consumed electricity.",
+   "marks": [
+    [
+     26,
+     211
+    ]
+   ],
+   "ko": "(34) ‘간접배출량’이란 소비되는 전력의 생산 장소와 관계없이, 제품의 생산공정에서 소비되는 전력의 생산에서 발생하는 배출량을 말한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-3",
+   "at": 2,
+   "label": "내재배출량 산정 방법 이행규정 제3조 시스템 경계",
+   "en": "2. The system boundaries shall cover direct emissions, indirect emissions for goods not listed in Annex II to Regulation (EU) 2023/956, and the embedded emissions of any precursor.",
+   "marks": [
+    [
+     3,
+     180
+    ]
+   ],
+   "ko": "2. 시스템 경계는 직접배출량(direct emissions), 규정 (EU) 2023/956 부속서 II에 열거되지 않은 제품의 간접배출량(indirect emissions) 및 모든 전구물질(precursor)의 내재배출량(embedded emissions)을 포괄하여야 한다."
+  }
+ ],
+ "simple-complex": [
+  {
+   "act": "32023R0956",
+   "part": "annex-iv",
+   "at": 3,
+   "label": "CBAM 규정 부속서 IV 제7조를 적용하기 위한 내재배출량 계산 방법",
+   "en": "(a) ‘simple goods’ means goods produced in a production process requiring exclusively input materials (precursors) and fuels having zero embedded emissions;",
+   "marks": [
+    [
+     19,
+     155
+    ]
+   ],
+   "ko": "(a) ‘단순제품(simple goods)’이란 내재배출량(embedded emissions)이 0인 투입 물질(전구물질(precursor))과 연료만을 필요로 하는 생산공정(production process)에서 생산된 제품(goods)을 말한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "annex-iv",
+   "at": 4,
+   "label": "CBAM 규정 부속서 IV 제7조를 적용하기 위한 내재배출량 계산 방법",
+   "en": "(b) ‘complex goods’ means goods other than simple goods;",
+   "marks": [
+    [
+     20,
+     55
+    ]
+   ],
+   "ko": "(b) ‘복합제품(complex goods)’이란 단순제품이 아닌 제품을 말한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "annex-iv",
+   "at": 33,
+   "label": "CBAM 규정 부속서 IV 제7조를 적용하기 위한 내재배출량 계산 방법",
+   "en": "are the embedded emissions of the input materials (precursors) consumed in the production process. Only input materials (precursors) listed in Annex I and originating in third countries and territories that are not exempted pursuant to point 1 of Annex III are to be considered. The relevant EEInpMat are calculated as follows:",
+   "marks": [
+    [
+     99,
+     278
+    ]
+   ],
+   "ko": "은 생산공정에서 소비된 투입 물질(전구물질)의 내재배출량이다. 부속서 I에 열거되고 부속서 III 제1호에 따라 면제되지 않는 제3국(third country) 및 영역을 원산지로 하는 투입 물질(전구물질)만 고려한다. 해당 EEInpMat은 다음과 같이 계산한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "annex-iv",
+   "at": 38,
+   "label": "CBAM 규정 부속서 IV 제7조를 적용하기 위한 내재배출량 계산 방법",
+   "en": "are the specific embedded emissions for the input material (precursor) i. For SEEi the operator of the installation shall use the value of emissions resulting from the installation where the input material (precursor) was produced, provided that that installation’s data can be adequately measured.",
+   "marks": [
+    [
+     83,
+     230
+    ],
+    [
+     232,
+     298
+    ]
+   ],
+   "ko": "는 투입 물질(전구물질) i의 고유 내재배출량이다. SEEi에는 사업장의 사업자(operator)가 그 투입 물질(전구물질)이 생산된 사업장에서 발생하는 배출량 값을 사용하여야 한다. 다만, 그 사업장의 데이터를 적절하게 측정할 수 있는 경우에 한한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-1",
+   "at": 9,
+   "label": "내재배출량 산정 방법 이행규정 제1조 정의",
+   "en": "(7) ‘precursor’ means any input material into a production process included in the list of goods set out in Annex I to Regulation (EU) 2023/956;",
+   "marks": [
+    [
+     16,
+     143
+    ]
+   ],
+   "ko": "(7) ‘전구물질(precursor)’이란 규정 (EU) 2023/956 부속서 I에 규정된 제품 목록에 포함되는 생산공정의 모든 투입 물질을 말한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-15",
+   "at": 1,
+   "label": "내재배출량 산정 방법 이행규정 제15조 실제값과 기본값의 병용",
+   "en": "The specific embedded emissions for complex goods may be calculated by determining actual emissions for the production processes within the installation producing the complex goods, and default values for one or more precursors of the complex goods.",
+   "marks": [
+    [
+     0,
+     227
+    ]
+   ],
+   "ko": "복합제품(complex goods)의 고유 내재배출량(specific embedded emissions)은 복합제품을 생산하는 사업장(installation) 안의 생산공정(production process)에 대해서는 실제배출량(actual emissions)을 결정하고 복합제품의 하나 이상의 전구물질(precursor)에 대해서는 기본값(default value)을 결정하여 계산할 수 있다."
+  },
+  {
+   "act": "guide-5a",
+   "part": "sec-2-2-2",
+   "at": 37,
+   "label": "가이던스 5a: 시멘트 2.2.2 적용 대상 제품의 정의와 설명",
+   "en": "These precursors are defined as simple goods, as they cannot be produced out of other CBAM goods.",
+   "marks": [
+    [
+     0,
+     97
+    ]
+   ],
+   "ko": "이 전구물질은 다른 CBAM 대상 품목으로 생산될 수 없으므로 단순제품(simple goods)으로 정의된다."
+  },
+  {
+   "act": "guide-5a",
+   "part": "sec-2-2-2",
+   "at": 38,
+   "label": "가이던스 5a: 시멘트 2.2.2 적용 대상 제품의 정의와 설명",
+   "en": "The finished cement goods listed in Table 2-1 comprise both white Portland cement, grey Portland cement, other hydraulic cements and aluminous cement. These goods are defined as complex goods (with the exception of aluminous cement) as they include the embedded emissions from precursor goods in accordance with the definitions of simple and complex goods in the CBAM Regulation and the definition of precursors in Article 1 of the Methodology Act.",
+   "marks": [
+    [
+     151,
+     232
+    ]
+   ],
+   "ko": "표 2-1에 열거된 완성 시멘트 제품은 백색 포틀랜드 시멘트, 회색 포틀랜드 시멘트, 그 밖의 수경성 시멘트 및 알루미나 시멘트로 이루어진다. 이 제품은 CBAM 규정(CBAM Regulation)의 단순제품과 복합제품(complex goods)의 정의 및 산정 방법 이행규정 제1조의 전구물질 정의에 따라 전구물질 제품의 내재배출량(embedded emissions)을 포함하므로 (알루미나 시멘트를 제외하고) 복합제품으로 정의된다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "annex-i",
+   "at": 187,
+   "label": "내재배출량 산정 방법 이행규정 부속서 I 정의, 기능단위와 시스템 경계",
+   "en": "Specific embedded emissions shall be calculated as the emissions of the production process and, for complex goods, the embedded emissions of the precursors to produce the functional unit of the good during the reporting period.",
+   "marks": [
+    [
+     0,
+     155
+    ]
+   ],
+   "ko": "고유 내재배출량(specific embedded emissions)은 보고기간(reporting period) 동안 제품의 기능단위를 생산하기 위한 생산공정의 배출량과, 복합제품(complex goods)의 경우 전구물질의 내재배출량(embedded emissions)으로 계산하여야 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "annex-iii",
+   "at": 174,
+   "label": "내재배출량 산정 방법 이행규정 부속서 III 제품에 배출량을 귀속하는 규칙",
+   "en": "If a precursor i originates in the Union or in one of the countries or territories exempted pursuant to point 1 of Annex III to Regulation (EU) 2023/956 the specific direct or indirect embedded emissions of that precursor shall be counted as zero.",
+   "marks": [
+    [
+     153,
+     246
+    ]
+   ],
+   "ko": "전구물질 i가 EU 또는 규정 (EU) 2023/956 부속서 III 제1호에 따라 면제되는 국가나 영역 중 하나를 원산지로 하는 경우, 그 전구물질의 고유 직접 또는 간접 내재배출량은 영으로 계산하여야 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "annex-ii",
+   "at": 13,
+   "label": "내재배출량 산정 방법 이행규정 부속서 II 사업장 수준에서 생산공정의 데이터 세트를 정하는 규칙",
+   "en": "(a) the data must be taken from a verification report that has been issued by a verifier having an accreditation in accordance with Article 18 of Delegated Regulation (EU) 2025/2551 valid at the time of issuing the verification report and for the sectoral scope required for the aggregated goods category of the precursor under consideration; and",
+   "marks": [
+    [
+     4,
+     112
+    ]
+   ],
+   "ko": "(a) 그 데이터는 검증보고서(verification report)를 발급하는 시점에 유효하고 해당 전구물질의 품목군(aggregated goods category)에 요구되는 부문 범위에 대하여 위임규정 (EU) 2025/2551 제18조에 따른 인정(accreditation)을 받은 검증기관(verifier)이 발급한 검증보고서에서 가져와야 한다, 그리고"
+  },
+  {
+   "act": "32025R2547",
+   "part": "annex-ii",
+   "at": 14,
+   "label": "내재배출량 산정 방법 이행규정 부속서 II 사업장 수준에서 생산공정의 데이터 세트를 정하는 규칙",
+   "en": "(b) the verification report must cover the reporting period during which the precursor was produced.",
+   "marks": [
+    [
+     4,
+     100
+    ]
+   ],
+   "ko": "(b) 검증보고서는 전구물질이 생산된 보고기간을 다루어야 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "annex-ii",
+   "at": 15,
+   "label": "내재배출량 산정 방법 이행규정 부속서 II 사업장 수준에서 생산공정의 데이터 세트를 정하는 규칙",
+   "en": "5. Where the operator does not have a verification report meeting conditions (a) and (b), the relevant default values, made available in accordance with Annex IV of Regulation (EU) 2023/956, for the precursor shall be used.",
+   "marks": [
+    [
+     3,
+     117
+    ]
+   ],
+   "ko": "5. 사업자가 (a) 및 (b)의 조건을 충족하는 검증보고서를 보유하지 않은 경우, 규정 (EU) 2023/956 부속서 IV에 따라 제공되는 그 전구물질에 대한 관련 기본값을 사용하여야 한다."
+  }
+ ],
+ "framework": [
+  {
+   "act": "32025R2547",
+   "part": "art-4",
+   "at": 1,
+   "label": "내재배출량 산정 방법 이행규정 제4조 생산공정과 기능단위",
+   "en": "1. Operators of an installation shall identify, within the system boundaries of an installation, the production process of goods to which the same functional unit applies. The identification of the production process shall ensure that relevant inputs, outputs and emissions can be monitored in accordance with Annex II and that direct and indirect emissions, where relevant, can be attributed to goods to which a functional unit applies.",
+   "marks": [
+    [
+     3,
+     171
+    ]
+   ],
+   "ko": "1. 사업장(installation)의 사업자(operator)는 사업장의 시스템 경계(system boundaries) 안에서 같은 기능단위가 적용되는 제품(goods)의 생산공정(production process)을 파악하여야 한다. 생산공정의 파악은 관련 투입물, 산출물 및 배출량을 부속서 II에 따라 모니터링할 수 있고, 관련되는 경우 직접배출량과 간접배출량(indirect emissions)을 기능단위가 적용되는 제품에 귀속할 수 있도록 하여야 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-4",
+   "at": 2,
+   "label": "내재배출량 산정 방법 이행규정 제4조 생산공정과 기능단위",
+   "en": "2. The quantities of goods produced in tonnes classified under the same CN code shall constitute the functional unit, except for the goods referred to in paragraphs 3, 4 and 5.",
+   "marks": [
+    [
+     3,
+     116
+    ]
+   ],
+   "ko": "2. 제3항, 제4항 및 제5항에 규정된 제품을 제외하고, 같은 CN 코드(CN code)로 분류되는 생산된 제품의 톤 단위 양을 기능단위로 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-4",
+   "at": 3,
+   "label": "내재배출량 산정 방법 이행규정 제4조 생산공정과 기능단위",
+   "en": "3. For electricity, the kWh shall constitute the functional unit.",
+   "marks": [
+    [
+     3,
+     65
+    ]
+   ],
+   "ko": "3. 전력의 경우 kWh를 기능단위로 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-4",
+   "at": 5,
+   "label": "내재배출량 산정 방법 이행규정 제4조 생산공정과 기능단위",
+   "en": "(a) for CN codes 2808 00 00 , 2814 , 3105 , the kilograms of nitrogen contained in the goods produced under the respective CN codes;",
+   "marks": [
+    [
+     0,
+     132
+    ]
+   ],
+   "ko": "(a) CN 코드 2808 00 00, 2814, 3105의 경우, 각 CN 코드로 생산된 제품에 들어 있는 질소의 킬로그램"
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-4",
+   "at": 6,
+   "label": "내재배출량 산정 방법 이행규정 제4조 생산공정과 기능단위",
+   "en": "(b) for the CN codes of fertilisers other than the ones listed in point (a), the supplementary units as laid down in Regulation (EEC) No 2658/87 of the goods produced under the respective CN codes.",
+   "marks": [
+    [
+     77,
+     197
+    ]
+   ],
+   "ko": "(b) (a)호에 열거된 것 외의 비료의 CN 코드의 경우, 각 CN 코드로 생산된 제품의, 규정 (EEC) No 2658/87에 정한 보충 단위"
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-4",
+   "at": 7,
+   "label": "내재배출량 산정 방법 이행규정 제4조 생산공정과 기능단위",
+   "en": "5. For CN codes 2523 10 00 , 2523 21 00 , 2523 29 00 , 2523 90 00 , the tonnes of clinker contained in the goods produced under the respective CN codes shall constitute the functional unit.",
+   "marks": [
+    [
+     3,
+     189
+    ]
+   ],
+   "ko": "5. CN 코드 2523 10 00, 2523 21 00, 2523 29 00, 2523 90 00의 경우, 각 CN 코드로 생산된 제품에 들어 있는 클링커의 톤을 기능단위로 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-3",
+   "at": 1,
+   "label": "내재배출량 산정 방법 이행규정 제3조 시스템 경계",
+   "en": "1. In order to quantify and calculate specific embedded emissions of goods, the processes within an installation that occur within the system boundaries, defined per aggregated goods category in accordance with Annex I, shall be taken into account.",
+   "marks": [
+    [
+     154,
+     218
+    ]
+   ],
+   "ko": "1. 제품(goods)의 고유 내재배출량(specific embedded emissions)을 정량화하고 계산하기 위하여, 부속서 I에 따라 품목군(aggregated goods category)별로 정의된 시스템 경계(system boundaries) 안에서 일어나는 사업장(installation) 안의 공정을 고려하여야 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-3",
+   "at": 2,
+   "label": "내재배출량 산정 방법 이행규정 제3조 시스템 경계",
+   "en": "2. The system boundaries shall cover direct emissions, indirect emissions for goods not listed in Annex II to Regulation (EU) 2023/956, and the embedded emissions of any precursor.",
+   "marks": [
+    [
+     3,
+     180
+    ]
+   ],
+   "ko": "2. 시스템 경계는 직접배출량(direct emissions), 규정 (EU) 2023/956 부속서 II에 열거되지 않은 제품의 간접배출량(indirect emissions) 및 모든 전구물질(precursor)의 내재배출량(embedded emissions)을 포괄하여야 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-1",
+   "at": 5,
+   "label": "내재배출량 산정 방법 이행규정 제1조 정의",
+   "en": "(3) ‘system boundary’ means the group of chemical or physical processes included in the calculation of embedded emissions of goods under the same aggregated goods category;",
+   "marks": [
+    [
+     22,
+     171
+    ]
+   ],
+   "ko": "(3) ‘시스템 경계’란 같은 품목군(aggregated goods category)에 속하는 제품의 내재배출량 계산에 포함되는 화학적 또는 물리적 공정의 집합을 말한다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-2-1",
+   "at": 3,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.2.1 개념",
+   "en": "For the purpose of determining CBAM embedded emissions at a product level, the starting point are emissions of an installation. The installation’s emissions are split (‘attributed’) to emissions of its production processes. Then any relevant embedded emissions of precursor materials are added, and the result is divided by the activity level of each production process, for products under the same CN code and to which the same functional unit applies, thereby resulting in ‘specific embedded emissions’ (SEE) of the goods from the production process. These considerations are reflected in the definitions of direct and indirect emissions, as set out in the CBAM Regulation, and in its Annex IV ‘Methods for calculating embedded emissions for the purpose of Article 7’ which lays down the basic calculation approach, which in particular requires taking into account precursor materials. The details of this approach are elaborated in the Methodology Act on the CBAM methodology, in particular Annex II ‘Rules for determining data set of production processes at installation level’ and Annex III ‘Rules of attributing emissions to goods’ and explained in this document.",
+   "marks": [
+    [
+     224,
+     369
+    ]
+   ],
+   "ko": "제품(goods) 수준에서 CBAM 내재배출량을 결정하기 위한 출발점은 사업장(installation)의 배출량이다. 사업장의 배출량은 그 생산공정(production process)의 배출량으로 나뉜다(‘귀속’된다). 그런 다음 전구물질(precursor)의 관련 내재배출량을 더하고, 그 결과를 같은 CN 코드(CN code)에 속하고 같은 기능단위가 적용되는 제품에 대하여 각 생산공정의 활동수준으로 나누면, 그 생산공정에서 나온 제품의 ‘고유 내재배출량(specific embedded emissions)’(SEE)이 된다. 이러한 고려사항은 CBAM 규정(CBAM Regulation)에 규정된 직접배출량과 간접배출량(indirect emissions)의 정의와, 기본 계산 방식을 정하고 특히 전구물질을 고려하도록 요구하는 그 부속서 IV ‘제7조의 목적을 위한 내재배출량 계산 방법’에 반영되어 있다. 이 방식의 세부 사항은 CBAM 산정 방법에 관한 산정 방법 이행규정, 특히 부속서 II ‘사업장 수준에서 생산공정의 데이터 세트를 결정하는 규칙’과 부속서 III ‘제품에 배출량을 귀속하는 규칙’에서 구체화되며, 이 문서에서 설명한다."
+  }
+ ],
+ "boundary": [
+  {
+   "act": "guide-3",
+   "part": "sec-4-4",
+   "at": 5,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.4 생산공정 시스템 경계의 정의",
+   "en": "In order to determine the embedded emissions of the goods produced in the (possibly aggregated) production processes covered by the CBAM and determined in line with section 4.3, you (as an operator) need to define the (physical) system boundary for the production of each good’s production process. This involves identifying:",
+   "marks": [
+    [
+     299,
+     325
+    ]
+   ],
+   "ko": "CBAM이 적용되고 4.3절에 따라 정한 (묶었을 수도 있는) 생산공정에서 생산되는 제품(goods)의 내재배출량(embedded emissions)을 결정하기 위하여, 귀하는 (사업자로서) 각 제품의 생산공정에 대한 생산의 (물리적) 시스템 경계를 정해야 한다. 여기에는 다음을 파악하는 일이 포함된다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-4",
+   "at": 12,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.4 생산공정 시스템 경계의 정의",
+   "en": "In order to satisfy the CBAM Regulation’s definition of “direct emissions”, heat imported must be taken into account (i.e. added to the installation’s total emissions). And if relevant, the “indirect emissions” from electricity consumed in producing the good must also be accounted for.",
+   "marks": [
+    [
+     76,
+     116
+    ]
+   ],
+   "ko": "CBAM 규정(CBAM Regulation)의 “직접배출량(direct emissions)” 정의를 충족하려면 들여온 열을 고려해야 한다(즉, 사업장의 총 배출량에 더해야 한다). 그리고 해당하는 경우 제품 생산에 소비된 전력에서 발생하는 “간접배출량(indirect emissions)”도 계산에 넣어야 한다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-4",
+   "at": 16,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.4 생산공정 시스템 경계의 정의",
+   "en": "• Any other (100%) dedicated units that support the production process and allows it to reach and maintain its full production capacity should be included in the system boundary – for example CHP units (input activity) or flue gas scrubbing (output activity).",
+   "marks": [
+    [
+     180,
+     258
+    ]
+   ],
+   "ko": "• 생산공정을 지원하고 생산공정이 최대 생산능력에 이르러 그것을 유지할 수 있게 하는 그 밖의 (100%) 전용 단위는 시스템 경계에 포함하는 것이 바람직하다. 예를 들어 열병합발전 설비(투입 활동)나 배가스 세정(산출 활동)이 그렇다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-4",
+   "at": 17,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.4 생산공정 시스템 경계의 정의",
+   "en": "• Physical units used by more than one production process (e.g. boilers supplying steam to several processes, or air compressors providing compressed air) need to be virtually split (by treating their emissions separately in accordance with the formulae provided in section 4.2.2.2);",
+   "marks": [
+    [
+     2,
+     57
+    ]
+   ],
+   "ko": "• 둘 이상의 생산공정에서 사용하는 물리적 단위(예: 여러 공정에 증기를 공급하는 보일러, 압축 공기를 공급하는 공기 압축기)는 (4.2.2.2절에 제시된 공식에 따라 그 배출량을 따로 취급하여) 가상으로 나누어야 한다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-4",
+   "at": 18,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.4 생산공정 시스템 경계의 정의",
+   "en": "• Only stationary units are included in the system boundary – emissions from vehicles (forklifts, trucks, bulldozers etc.) are not included in the system boundary of a production process.",
+   "marks": [
+    [
+     2,
+     59
+    ]
+   ],
+   "ko": "• 고정 단위만 시스템 경계에 포함된다. 차량(지게차, 트럭, 불도저 등)에서 발생하는 배출량은 생산공정의 시스템 경계에 포함되지 않는다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-4",
+   "at": 19,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.4 생산공정 시스템 경계의 정의",
+   "en": "Overall, the relevant emissions of an installation must be 100% covered between CBAM goods and any non-CBAM goods, whereby:",
+   "marks": [
+    [
+     9,
+     113
+    ]
+   ],
+   "ko": "전체적으로 사업장의 관련 배출량은 CBAM 대상 품목(CBAM goods)과 비CBAM 제품 사이에서 100% 다루어져야 하며, 이때 다음과 같다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-2-1",
+   "at": 2,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.2.1 개념",
+   "en": "The difference from the CFP scope is because the CBAM is intended to cover the same emissions as would be covered by the EU ETS if the production were situated in the EU. The system boundaries of emissions covered by the EU ETS, and therefore the CBAM, are narrower than those in a CFP. Downstream emissions (emissions from the use and end-of-life) of the products are outside the scope of the EU ETS and the CBAM. Emissions from transport of materials between sites and from processes further upstream are not included either. Figure 4-1 summarizes this situation graphically. Furthermore, Table 4-1 compares the CBAM scope of emissions to the scope of the EU ETS and other common GHG reporting schemes for carbon footprints.",
+   "marks": [
+    [
+     287,
+     527
+    ]
+   ],
+   "ko": "CFP 범위와 차이가 나는 것은, CBAM이 생산이 EU 안에서 이루어졌다면 EU 배출권거래제가 다루었을 것과 같은 배출량을 다루도록 의도되었기 때문이다. EU 배출권거래제, 따라서 CBAM이 다루는 배출량의 시스템 경계(system boundaries)는 CFP의 시스템 경계보다 좁다. 제품의 하류 배출량(사용 및 폐기 단계의 배출량)은 EU 배출권거래제와 CBAM의 범위 밖에 있다. 현장 사이의 물질 운송과 더 상류 공정에서 나오는 배출량도 포함되지 않는다. 그림 4-1은 이 상황을 그림으로 요약한다. 또한 표 4-1은 CBAM의 배출량 범위를 EU 배출권거래제 및 탄소발자국에 관한 그 밖의 일반적인 온실가스 보고 제도의 범위와 비교한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "annex-i",
+   "at": 189,
+   "label": "내재배출량 산정 방법 이행규정 부속서 I 정의, 기능단위와 시스템 경계",
+   "en": "The purchase and maintenance of infrastructure and equipment are excluded from the system boundaries.",
+   "marks": [
+    [
+     0,
+     101
+    ]
+   ],
+   "ko": "기반시설 및 장비의 구매(purchase)와 유지관리는 시스템 경계에서 제외한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-3",
+   "at": 2,
+   "label": "내재배출량 산정 방법 이행규정 제3조 시스템 경계",
+   "en": "2. The system boundaries shall cover direct emissions, indirect emissions for goods not listed in Annex II to Regulation (EU) 2023/956, and the embedded emissions of any precursor.",
+   "marks": [
+    [
+     3,
+     180
+    ]
+   ],
+   "ko": "2. 시스템 경계는 직접배출량(direct emissions), 규정 (EU) 2023/956 부속서 II에 열거되지 않은 제품의 간접배출량(indirect emissions) 및 모든 전구물질(precursor)의 내재배출량(embedded emissions)을 포괄하여야 한다."
+  }
+ ],
+ "monitoring": [
+  {
+   "act": "32025R2547",
+   "part": "annex-ii",
+   "at": 118,
+   "label": "내재배출량 산정 방법 이행규정 부속서 II 사업장 수준에서 생산공정의 데이터 세트를 정하는 규칙",
+   "en": "(b) the measurement-based methodology, which consists in determining emissions from emission sources by means of continuous measurement of the concentration of the relevant greenhouse gas in the flue gas and of the flue gas flow.",
+   "marks": [
+    [
+     39,
+     228
+    ]
+   ],
+   "ko": "(b) 배가스 중 관련 온실가스의 농도와 배가스 유량을 연속 측정하여 배출원에서 발생하는 배출량을 결정하는 측정 기반 방법론"
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-6",
+   "at": 2,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.6 사업장의 직접배출량 결정",
+   "en": "The emissions at installation level can be monitored by different approaches, which can also be combined, provided that neither gaps nor double counting occur.",
+   "marks": [
+    [
+     106,
+     158
+    ]
+   ],
+   "ko": "사업장 수준의 배출량은 서로 다른 방식으로 모니터링할 수 있으며, 누락이나 이중 계산이 생기지 않는 한 그 방식들을 결합할 수도 있다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-6",
+   "at": 3,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.6 사업장의 직접배출량 결정",
+   "en": "As an operator, you should select a monitoring methodology on the basis that it gives the most accurate and reliable results (see section 4.5.4), except where a particular method is required for sector-specific reasons. The monitoring methodologies allowed under the CBAM are:",
+   "marks": [
+    [
+     16,
+     124
+    ]
+   ],
+   "ko": "사업자(operator)인 귀하는 부문별 이유로 특정 방법이 요구되는 경우를 제외하고, 가장 정확하고 신뢰할 수 있는 결과를 낸다는 것을 근거로 모니터링 방법론을 선택하는 것이 바람직하다(4.5.4절 참조). CBAM에서 허용되는 모니터링 방법론은 다음과 같다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-6",
+   "at": 4,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.6 사업장의 직접배출량 결정",
+   "en": "• Calculation-based approaches, which entails determining emissions from source streams on the basis of activity data (such as fuel consumption data) and additional parameters from laboratory analyses or standard values, as necessary. Either the ‘standard methodology’ (which distinguishes combustion and process emissions) or ‘mass-balance methodology’ may be used.",
+   "marks": [
+    [
+     235,
+     366
+    ]
+   ],
+   "ko": "• 계산 기반 방법: 활동자료(예: 연료 소비 데이터)와, 필요에 따라 실험실 분석이나 표준값에서 얻은 추가 매개변수에 기초하여 소스스트림(source stream)의 배출량을 결정하는 것이다. ‘표준방법’(연소배출과 공정배출(process emissions)을 구분한다) 또는 ‘물질수지법’ 가운데 하나를 사용할 수 있다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-6",
+   "at": 22,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.6 사업장의 직접배출량 결정",
+   "en": "• The measurement-based method (using Continuous Emission Measurement Systems, CEMS) is subject of section 4.6.2. It is of particular importance for monitoring of nitrous oxide (N2O) emissions in the fertiliser sector (production of nitric acid).",
+   "marks": [
+    [
+     114,
+     246
+    ]
+   ],
+   "ko": "• 측정 기반 방법(굴뚝자동측정기기 사용)은 4.6.2절의 주제이다. 이 방법은 비료 부문(질산 생산)의 아산화질소(N2O) 배출량 모니터링에 특히 중요하다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-6-1-1",
+   "at": 1,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.6.1.1 표준방법",
+   "en": "The standard approach is straightforward to apply in cases where a fuel or material is directly related to the emissions. It entails the calculation of emissions by means of activity data (e.g. amount of fuel or process input material consumed) multiplied by an emission factor; two other factors may be applied for correcting the emissions numbers in case of incomplete chemical reactions, based on laboratory analyses, namely the oxidation factor for combustion emissions, and the conversion factor for process emissions.",
+   "marks": [
+    [
+     122,
+     277
+    ]
+   ],
+   "ko": "표준 방식은 연료나 물질이 배출량과 직접 관련된 경우에 적용하기 쉽다. 이 방식은 활동자료(예: 소비된 연료나 공정 투입 물질의 양)에 배출계수(emission factor)를 곱하여 배출량을 계산하는 것이다. 불완전한 화학 반응의 경우 실험실 분석에 근거하여 배출량 수치를 보정하기 위한 다른 두 계수, 즉 연소배출(combustion emissions)에 대한 산화계수와 공정배출(process emissions)에 대한 전환계수를 적용할 수 있다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-6-1-2",
+   "at": 2,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.6.1.2 물질수지법",
+   "en": "Using a mass balance approach, a complete balance of carbon entering and leaving the installation or a defined part thereof is used. The CO2 quantities relevant for each source stream are calculated based on the carbon content in each material, without distinguishing fuels and process materials. Non-emitted carbon leaving the installation in products is taken into account by output source streams, which have therefore negative activity data.",
+   "marks": [
+    [
+     31,
+     131
+    ]
+   ],
+   "ko": "물질수지법을 사용하면 사업장 또는 그 정해진 일부에 들어오고 나가는 탄소의 완전한 수지를 사용한다. 각 소스스트림(source stream)과 관련된 CO2 양은 연료와 공정 물질을 구분하지 않고 각 물질의 탄소함량에 기초하여 산정한다. 배출되지 않고 제품에 담겨 사업장을 떠나는 탄소는 반출 소스스트림으로 고려하며, 따라서 이 소스스트림은 음의 활동자료(activity data)를 갖는다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-6-4",
+   "at": 1,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.6.4 PFC(과불화탄소) 배출량의 결정",
+   "en": "Section B.7 of Annex II to the Methodology Act describes the determination of PFC (Perfluorocarbon) emissions. PFC emissions are currently only covered by the CBAM for aluminium goods. The gases to be monitored are CF4 and C2F6. Emissions from anode effects as well as fugitive emissions are to be included. The method is based on the guidance “Aluminium sector greenhouse gas protocol” published by the International Aluminium Institute (IAI)[51]. This uses a calculation-based approach which significantly deviates from the calculation-based approach outlined in section 4.6.1. Two different methods are allowed: The “slope method” and the “overvoltage method”. Which method is to be applied depends on the installation’s process control equipment.",
+   "marks": [
+    [
+     185,
+     307
+    ]
+   ],
+   "ko": "산정 방법 이행규정 부속서 II B.7절은 PFC(과불화탄소) 배출량의 결정을 기술한다. 현재 CBAM은 알루미늄 제품(goods)에 대해서만 PFC 배출량을 다룬다. 모니터링할 가스는 CF4와 C2F6이다. 양극효과에서 발생하는 배출량과 탈루배출을 포함해야 한다. 이 방법은 국제알루미늄협회(IAI)가 발간한 가이던스 “Aluminium sector greenhouse gas protocol”[51]에 근거한다. 이 가이던스는 4.6.1절에서 개괄한 계산 기반 방법과 크게 다른 계산 기반 방법을 사용한다. 서로 다른 두 방법, 즉 “기울기 방법”과 “과전압 방법”이 허용된다. 어느 방법을 적용할지는 사업장(installation)의 공정 제어 장비에 따라 달라진다."
+  }
+ ],
+ "plan": [
+  {
+   "act": "32025R2547",
+   "part": "art-5",
+   "at": 5,
+   "label": "내재배출량 산정 방법 이행규정 제5조 사업장 수준의 모니터링 방법론",
+   "en": "5. For the purpose of paragraphs 1 to 4, operators shall design and implement a monitoring plan containing at least the elements outlined in point A.5 of Annex II.",
+   "marks": [
+    [
+     41,
+     162
+    ]
+   ],
+   "ko": "5. 제1항부터 제4항까지의 목적상, 사업자(operator)는 적어도 부속서 II A.5호에 개략적으로 제시된 요소를 담은 모니터링 계획(monitoring plan)을 마련하고 시행하여야 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-5",
+   "at": 6,
+   "label": "내재배출량 산정 방법 이행규정 제5조 사업장 수준의 모니터링 방법론",
+   "en": "6. The monitoring plan shall be submitted in English.",
+   "marks": [
+    [
+     3,
+     53
+    ]
+   ],
+   "ko": "6. 모니터링 계획은 영어로 제출하여야 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "annex-ii",
+   "at": 40,
+   "label": "내재배출량 산정 방법 이행규정 부속서 II 사업장 수준에서 생산공정의 데이터 세트를 정하는 규칙",
+   "en": "9. Continuous improvement: Operators shall regularly check if the monitoring plan and its monitoring methodologies can be improved. If the verifier provides any recommendations for improvement in the verification report, the operator shall consider them for implementation within a reasonable timeframe, unless the improvement would incur unreasonable costs or would be technically not feasible.",
+   "marks": [
+    [
+     132,
+     272
+    ]
+   ],
+   "ko": "9. 지속적 개선: 사업자는 모니터링 계획과 그 모니터링 방법론을 개선할 수 있는지 정기적으로 확인하여야 한다. 검증기관이 검증보고서에서 개선을 위한 권고를 제시하는 경우, 사업자는 그 개선에 불합리한 비용이 들거나 기술적으로 실현 가능하지 않은 경우가 아니면 합리적인 기간 안에 그 권고의 시행을 검토하여야 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "annex-ii",
+   "at": 55,
+   "label": "내재배출량 산정 방법 이행규정 부속서 II 사업장 수준에서 생산공정의 데이터 세트를 정하는 규칙",
+   "en": "6. Recommended improvements: It shall be checked regularly, but at least once per year, whether new data sources have become available, for the purpose of improving the monitoring methods. In the case that such new data sources are considered more accurate in accordance with the ranking presented under point 1, they shall be laid down in the monitoring plan and be applied from the earliest date possible.",
+   "marks": [
+    [
+     29,
+     134
+    ]
+   ],
+   "ko": "6. 권장 개선사항: 모니터링 방법을 개선할 목적으로 새로운 데이터 출처를 이용할 수 있게 되었는지를 정기적으로, 적어도 1년에 한 번 확인하여야 한다. 그러한 새로운 데이터 출처가 제1호에 제시된 순위에 따라 더 정확한 것으로 보이는 경우, 이를 모니터링 계획에 정하고 가능한 가장 이른 날부터 적용하여야 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "annex-ii",
+   "at": 72,
+   "label": "내재배출량 산정 방법 이행규정 부속서 II 사업장 수준에서 생산공정의 데이터 세트를 정하는 규칙",
+   "en": "Template containing the minimum elements to be contained in the monitoring plan:",
+   "marks": [
+    [
+     0,
+     80
+    ]
+   ],
+   "ko": "모니터링 계획에 포함되어야 하는 최소 요소를 담은 서식"
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-5-1",
+   "at": 41,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.5.1 모니터링을 계획하는 데 필요한 문서",
+   "en": "Note also that the operator’s annual emissions report now includes a summary of the installation’s Monitoring Plan, as per point 2 Annex IV to the Methodology Act.",
+   "marks": [
+    [
+     15,
+     114
+    ]
+   ],
+   "ko": "또한 산정 방법 이행규정 부속서 IV 제2호에 따라 사업자의 연간 배출량 보고서에는 이제 사업장의 모니터링 계획 요약이 포함된다는 점에 유의한다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-5-7",
+   "at": 2,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.5.7 모니터링 계획의 갱신",
+   "en": "Where such significant changes take place, operators must update the monitoring plan without undue delay and apply it immediately. To be sure that the updated monitoring plan complies with the CBAM legislation, operators are recommended to seek the verifier’s assessment of the changes as soon as possible. Otherwise, they risk applying inadmissible monitoring methodologies which could trigger material misstatements. However, operators are not obliged to meet specific deadlines. If their own risk assessment indicates that the monitoring plan update is in accordance with the Methodology Act, they may inform the verifier about the monitoring plan update during the next regular verification.",
+   "marks": [
+    [
+     43,
+     129
+    ]
+   ],
+   "ko": "그러한 중대한 변경이 일어나는 경우, 사업자(operator)는 부당한 지체 없이 모니터링 계획을 갱신하고 즉시 적용해야 한다. 갱신한 모니터링 계획이 CBAM 법령을 준수하는지 확실히 하기 위해, 사업자는 가능한 한 빨리 변경 사항에 대한 검증기관(verifier)의 평가를 받는 것이 권장된다. 그렇지 않으면 중요한 오류(material misstatement)를 일으킬 수 있는 허용되지 않는 모니터링 방법론을 적용할 위험이 있다. 다만 사업자가 특정 기한을 지켜야 할 의무는 없다. 자체 위험평가에서 모니터링 계획의 갱신이 산정 방법 이행규정에 맞는 것으로 나타나면, 사업자는 다음 정기 검증(verification) 때 모니터링 계획의 갱신을 검증기관에 알릴 수 있다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-5-7",
+   "at": 3,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.5.7 모니터링 계획의 갱신",
+   "en": "For minor MP updates, operators may collect the changes in a changes log and inform the verifier for the purpose of the next upcoming verification. However, even minor changes may lead to non-compliances under some circumstances, which may lead to misstatements in the data. Therefore, operators are recommended to make any monitoring plan changes only carefully, and in particular always strive for more accurate methodologies, for data flows that are less prone to errors, and to reduce the risk of data gaps.",
+   "marks": [
+    [
+     22,
+     146
+    ]
+   ],
+   "ko": "경미한 MP 갱신의 경우, 사업자는 변경 사항을 변경 기록에 모아 두었다가 다가오는 다음 검증을 위하여 검증기관에 알릴 수 있다. 그러나 경미한 변경이라도 일부 상황에서는 미준수로 이어질 수 있으며, 이는 데이터의 오류(misstatement)로 이어질 수 있다. 따라서 사업자는 모니터링 계획의 변경을 신중하게만 하고, 특히 언제나 더 정확한 방법론, 오류가 덜 생기는 데이터 흐름을 위하여 노력하고 누락데이터(data gap)의 위험을 줄이도록 노력할 것을 권장한다."
+  }
+ ],
+ "reporting-period": [
+  {
+   "act": "32025R2547",
+   "part": "art-7",
+   "at": 2,
+   "label": "내재배출량 산정 방법 이행규정 제7조 보고기간의 결정",
+   "en": "Where a good was imported during the year 2026, the reporting period shall be the year 2026. Where the good was imported during another year than 2026, the reporting period shall by default be the calendar year during which the good was imported. However, if there is sufficient evidence to identify the actual time of production, the reporting period shall be the period during which the good was produced.",
+   "marks": [
+    [
+     0,
+     92
+    ],
+    [
+     152,
+     245
+    ],
+    [
+     256,
+     329
+    ]
+   ],
+   "ko": "제품이 2026년 중에 수입된 경우, 보고기간은 2026년으로 한다. 제품이 2026년 외의 해에 수입된 경우, 보고기간은 기본적으로 제품이 수입된 역년으로 한다. 다만, 실제 생산 시기를 파악할 충분한 증거가 있는 경우, 보고기간은 제품이 생산된 기간으로 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-7",
+   "at": 3,
+   "label": "내재배출량 산정 방법 이행규정 제7조 보고기간의 결정",
+   "en": "2. By way of derogation from paragraph 1, the reporting period for electricity imported into the customs territory of the Union shall be the year of import.",
+   "marks": [
+    [
+     42,
+     155
+    ]
+   ],
+   "ko": "2. 제1항에도 불구하고, EU 관세영역으로 수입되는 전력의 보고기간은 수입 연도로 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-13",
+   "at": 1,
+   "label": "내재배출량 산정 방법 이행규정 제13조 전구물질의 보고기간",
+   "en": "The default reporting period of a precursor shall be the year of production of the complex good. However, where operators provide the verifier with sufficient evidence to identify the actual time of production, the reporting period shall be the period during which the precursor was produced.",
+   "marks": [
+    [
+     0,
+     96
+    ]
+   ],
+   "ko": "전구물질(precursor)의 기본 보고기간(reporting period)은 복합제품의 생산 연도로 한다. 다만, 사업자(operator)가 실제 생산 시기를 파악할 충분한 증거를 검증기관(verifier)에 제공하는 경우, 보고기간은 전구물질이 생산된 기간으로 한다."
+  }
+ ],
+ "actual-default": [
+  {
+   "act": "32023R0956",
+   "part": "art-7",
+   "at": 3,
+   "label": "CBAM 규정 제7조 내재배출량의 산정",
+   "en": "(a) based on the actual emissions in accordance with the methods set out in points 2 and 3 of Annex IV; or",
+   "marks": [
+    [
+     4,
+     102
+    ]
+   ],
+   "ko": "(a) 부속서 IV 제2호 및 제3호에 규정된 방법에 따라 실제배출량(actual emissions)에 근거하여, 또는"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-7",
+   "at": 4,
+   "label": "CBAM 규정 제7조 내재배출량의 산정",
+   "en": "(b) by reference to default values in accordance with the methods set out in point 4.1 of Annex IV.",
+   "marks": [
+    [
+     4,
+     98
+    ]
+   ],
+   "ko": "(b) 부속서 IV 제4.1호에 규정된 방법에 따라 기본값(default value)을 참조하여"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-7",
+   "at": 5,
+   "label": "CBAM 규정 제7조 내재배출량의 산정",
+   "en": "3. Embedded emissions in imported electricity shall be determined by reference to default values in accordance with the method set out in point 4.2 of Annex IV, unless the authorised CBAM declarant demonstrates that the criteria to determine the embedded emissions based on the actual emissions listed in point 5 of Annex IV are met.",
+   "marks": [
+    [
+     3,
+     96
+    ]
+   ],
+   "ko": "3. 수입 전력의 내재배출량은 부속서 IV 제4.2호에 규정된 방법에 따라 기본값을 참조하여 결정한다. 다만, 승인된 CBAM 신고인(authorised CBAM declarant)이 실제배출량에 근거하여 내재배출량을 결정하기 위한 부속서 IV 제5호에 열거된 기준이 충족됨을 입증하는 경우에는 그러하지 아니하다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-7",
+   "at": 6,
+   "label": "CBAM 규정 제7조 내재배출량의 산정",
+   "en": "4. Embedded indirect emissions shall be calculated in accordance with the method set out in point 4.3 of Annex IV and further specified in the implementing acts adopted pursuant to paragraph 7 of this Article, unless the authorised CBAM declarant demonstrates that the criteria to determine the embedded emissions based on actual emissions that are listed in point 6 of Annex IV are met.",
+   "marks": [
+    [
+     3,
+     113
+    ]
+   ],
+   "ko": "4. 내재 간접배출량(indirect emissions)은 부속서 IV 제4.3호에 규정되고 이 조 제7항에 따라 채택된 이행법(implementing act)에서 더 구체화된 방법에 따라 계산한다. 다만, 승인된 CBAM 신고인이 실제배출량에 근거하여 내재배출량을 결정하기 위한 부속서 IV 제6호에 열거된 기준이 충족됨을 입증하는 경우에는 그러하지 아니하다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 30,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(27) ‘default value’ means a value, which is calculated or drawn from secondary data, which represents the embedded emissions in goods;",
+   "marks": [
+    [
+     21,
+     134
+    ]
+   ],
+   "ko": "(27) ‘기본값(default value)’이란 계산되거나 2차 데이터에서 도출된 값으로서 제품의 내재배출량을 나타내는 값을 말한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 31,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(28) ‘actual emissions’ means the emissions calculated based on primary data from the production processes of goods and from the production of electricity consumed during those processes as determined in accordance with the methods set out in Annex IV;",
+   "marks": [
+    [
+     24,
+     115
+    ]
+   ],
+   "ko": "(28) ‘실제배출량(actual emissions)’이란 제품의 생산공정과 그 공정에서 소비되는 전력의 생산에서 얻은 1차 데이터에 근거하여 계산한 배출량으로서, 부속서 IV에 규정된 방법에 따라 결정된 것을 말한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "annex-iv",
+   "at": 66,
+   "label": "CBAM 규정 부속서 IV 제7조를 적용하기 위한 내재배출량 계산 방법",
+   "en": "An authorised CBAM declarant may apply actual embedded emissions instead of default values for the calculation referred to in Article 7(4) if it can demonstrate a direct technical link between the installation in which the imported good is produced and the electricity generation source or if the operator of that installation has concluded a power purchase agreement with a producer of electricity located in a third country for an amount of electricity that is equivalent to the amount for which the use of a specific value is claimed.",
+   "marks": [
+    [
+     139,
+     537
+    ]
+   ],
+   "ko": "승인된 CBAM 신고인은 수입 제품이 생산되는 사업장과 발전원 사이의 직접적인 기술적 연결을 입증할 수 있거나, 그 사업장의 사업자가 고유값을 사용한다고 주장하는 양에 상당하는 전력량에 대하여 제3국에 소재한 전력 생산자와 전력구매계약을 체결한 경우, 제7조(4)에 규정된 계산에 기본값 대신 실제 내재배출량을 적용할 수 있다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-8",
+   "at": 1,
+   "label": "CBAM 규정 제8조 내재배출량의 검증",
+   "en": "1. Where the embedded emissions are determined on the basis of actual emissions, the authorised CBAM declarant shall ensure that the total embedded emissions declared in the CBAM declaration submitted pursuant to Article 6 are verified by a verifier accredited pursuant to Article 18, based on the verification principles set out in Annex VI.",
+   "marks": [
+    [
+     3,
+     123
+    ]
+   ],
+   "ko": "1. 내재배출량(embedded emissions)을 실제배출량(actual emissions)에 근거하여 결정하는 경우, 승인된 CBAM 신고인(authorised CBAM declarant)은 제6조에 따라 제출된 CBAM 신고서(CBAM declaration)에 신고된 총 내재배출량을 제18조에 따라 인정받은 검증기관(verifier)이 부속서 VI에 규정된 검증(verification) 원칙에 근거하여 검증하도록 하여야 한다."
+  }
+ ],
+ "indirect-goods": [
+  {
+   "act": "32023R0956",
+   "part": "art-7",
+   "at": 1,
+   "label": "CBAM 규정 제7조 내재배출량의 산정",
+   "en": "1. Embedded emissions in goods shall be calculated pursuant to the methods set out in Annex IV. For goods listed in Annex II only direct emissions shall be calculated and taken into account.",
+   "marks": [
+    [
+     96,
+     190
+    ]
+   ],
+   "ko": "1. 제품(goods)의 내재배출량(embedded emissions)은 부속서 IV에 규정된 방법에 따라 계산한다. 부속서 II에 열거된 제품의 경우 직접배출량(direct emissions)만 계산하고 고려한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-3",
+   "at": 2,
+   "label": "내재배출량 산정 방법 이행규정 제3조 시스템 경계",
+   "en": "2. The system boundaries shall cover direct emissions, indirect emissions for goods not listed in Annex II to Regulation (EU) 2023/956, and the embedded emissions of any precursor.",
+   "marks": [
+    [
+     55,
+     134
+    ]
+   ],
+   "ko": "2. 시스템 경계는 직접배출량(direct emissions), 규정 (EU) 2023/956 부속서 II에 열거되지 않은 제품의 간접배출량(indirect emissions) 및 모든 전구물질(precursor)의 내재배출량(embedded emissions)을 포괄하여야 한다."
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-1-3",
+   "at": 22,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.1.3 직접 및 간접 내재배출량",
+   "en": "• If the complex good is listed in Annex II to the CBAM Regulation (i.e. goods in the iron and steel, aluminium, or chemicals sectors), i.e. if indirect emissions are not relevant for the complex good, but is produced using precursors not listed in that Annex, then the indirect embedded emissions of the precursor are still to be included in the embedded emissions of the complex good; whereas,",
+   "marks": [
+    [
+     261,
+     385
+    ]
+   ],
+   "ko": "• 복합제품이 CBAM 규정 부속서 II에 열거되어 있지만(즉, 철강, 알루미늄 또는 화학 부문의 제품), 즉 복합제품에 간접배출량이 해당하지 않지만, 그 부속서에 열거되지 않은 전구물질을 사용하여 생산되는 경우, 전구물질의 간접 내재배출량은 여전히 복합제품의 내재배출량에 포함해야 한다. 반면,"
+  },
+  {
+   "act": "guide-3",
+   "part": "sec-4-1-3",
+   "at": 23,
+   "label": "가이던스 3: 제품의 내재배출량 산정 방법 4.1.3 직접 및 간접 내재배출량",
+   "en": "• If the complex good is not listed in Annex II (i.e. indirect emissions are relevant), but is produced from precursors listed in that Annex, then the indirect embedded emissions from the precursor are not to be included in the embedded emissions of the complex good.",
+   "marks": [
+    [
+     142,
+     266
+    ]
+   ],
+   "ko": "• 복합제품이 부속서 II에 열거되어 있지 않지만(즉, 간접배출량이 해당한다) 그 부속서에 열거된 전구물질로 생산되는 경우, 전구물질의 간접 내재배출량은 복합제품의 내재배출량에 포함하지 않아야 한다."
+  },
+  {
+   "act": "guide-5c",
+   "part": "sec-2-2-3-1",
+   "at": 6,
+   "label": "가이던스 5c: 비료 2.2.3.1 암모니아 – 수증기 개질을 이용한 하버-보슈 생산경로",
+   "en": "If hydrogen used in the process is separately produced, it is a precursor with its own embedded direct emissions.",
+   "marks": [
+    [
+     0,
+     73
+    ]
+   ],
+   "ko": "공정에서 사용하는 수소가 따로 생산된 것이면, 그 수소는 자체 내재 직접배출량을 가진 전구물질(precursor)이다."
+  },
+  {
+   "act": "guide-5c",
+   "part": "sec-2-2-2",
+   "at": 46,
+   "label": "가이던스 5c: 비료 2.2.2 적용 대상 부문 CBAM 대상 품목의 정의와 설명",
+   "en": "[6] Where hydrogen is used in the process, it shall be treated as a precursor with its own embedded emissions determined in accordance with the rules applicable to the hydrogen aggregated goods category. Indirect emissions of electricity associated with the hydrogen precursor may be disregarded when determining the embedded emissions of ammonia CBAM goods. However, this applies only where hydrogen from external installations or separate production processes (e.g. an electrolysis process on the ammonia production site) is used in the synthesis of ammonia. In cases of generic Haber-Bosch processes, where the production of hydrogen is only a highly integrated intermediate step of the overall production process (and indirect emissions from hydrogen production can thus not be determined separately), the indirect emissions of the complete process are to be included.",
+   "marks": [
+    [
+     368,
+     461
+    ]
+   ],
+   "ko": "[6] 공정에서 수소를 사용하는 경우, 수소는 수소 품목군에 적용되는 규칙에 따라 결정된 자체 내재배출량을 가진 전구물질로 취급해야 한다. 암모니아 CBAM 대상 품목의 내재배출량을 결정할 때 수소 전구물질과 관련된 전력의 간접배출량(indirect emissions)은 무시할 수 있다. 그러나 이는 외부 사업장이나 별도 생산공정(예: 암모니아 생산 현장의 전기분해 공정)에서 나온 수소를 암모니아 합성에 사용하는 경우에만 적용된다. 수소의 생산이 전체 생산공정의 고도로 통합된 중간 단계일 뿐인(따라서 수소 생산의 간접배출량을 따로 결정할 수 없는) 일반적인 하버-보슈 공정의 경우에는 전체 공정의 간접배출량을 포함해야 한다."
+  }
+ ],
+ "example": [
+  {
+   "act": "guide-5d",
+   "part": "sec-4-3",
+   "at": 1,
+   "label": "가이던스 5d: 철강 4.3 예시 3 – 구매한 강봉으로 나사와 너트 생산",
+   "en": "This is an example typical for many non-integrated manufacturing of steel products, which may be similarly applicable in other sectors such as aluminium production. In this example, the installation purchases precursors that contribute the majority of the embedded emissions, while its own process contributes little to the total embedded emissions.",
+   "marks": [
+    [
+     165,
+     255
+    ]
+   ],
+   "ko": "이는 많은 비일관 강 제품 제조에서 전형적인 예이며, 알루미늄 생산 같은 다른 부문에도 비슷하게 적용될 수 있다. 이 예시에서 사업장(installation)은 내재배출량(embedded emissions)의 대부분을 차지하는 전구물질(precursor)을 구매하는 반면, 자체 공정은 총 내재배출량에 거의 기여하지 않는다."
+  },
+  {
+   "act": "guide-5d",
+   "part": "sec-4-3",
+   "at": 9,
+   "label": "가이던스 5d: 철강 4.3 예시 3 – 구매한 강봉으로 나사와 너트 생산",
+   "en": "These processes consume natural gas and electricity, although the latter does not need to be monitored and reported in the definitive period of CBAM. Therefore, the installation itself has only direct emissions. However, the majority of the embedded emissions stem from the precursors. As the process involves cutting and machining, significant amounts of scrap are produced. In line with the rules of the Methodology Act, the scrap is attributed zero embedded emissions. Because of the production of scrap, the weight of the precursor used exceeds the weight of the final products. The factor mi is > 1.",
+   "marks": [
+    [
+     161,
+     210
+    ],
+    [
+     423,
+     470
+    ]
+   ],
+   "ko": "이 공정들은 천연가스와 전력을 소비하지만, 전력은 CBAM 확정기간(definitive period)에 모니터링하고 보고할 필요가 없다. 따라서 사업장 자체에는 직접배출량(direct emissions)만 있다. 그러나 내재배출량의 대부분은 전구물질에서 나온다. 공정에 절단과 기계가공이 포함되므로 상당한 양의 고철이 생긴다. 산정 방법 이행규정의 규칙에 따라 고철에는 내재배출량을 영으로 귀속시킨다. 고철이 생기므로 사용한 전구물질의 무게가 최종 제품의 무게보다 크다. 계수 mi는 > 1이다."
+  },
+  {
+   "act": "guide-5d",
+   "part": "sec-4-3",
+   "at": 36,
+   "label": "가이던스 5d: 철강 4.3 예시 3 – 구매한 강봉으로 나사와 너트 생산",
+   "en": "Table 4-13 presents the calculation of specific embedded emissions of the two product groups, where the installation’s own specific emissions are added to the embedded emissions of the precursors. To calculate the specific embedded emissions, Equation 62 is used. Therefore, the emissions embedded in precursor carbon steel (1,567 t CO₂/t in the example) are multiplied by the specific mass consumption of precursor carbon steel, mᵢ (1,176 in the example, as calculated in Table 4-12). The same approach is used for precursor high-alloy steel.",
+   "marks": [
+    [
+     94,
+     195
+    ]
+   ],
+   "ko": "표 4-13은 두 제품군의 고유 내재배출량 계산을 제시하며, 여기서는 사업장 자체의 고유 배출량을 전구물질의 내재배출량에 더한다. 고유 내재배출량을 계산하기 위하여 식 62를 사용한다. 따라서 전구물질인 탄소강에 내재된 배출량(이 예시에서 1,567 t CO₂/t)에 전구물질인 탄소강의 고유 질량 소비량 mᵢ(표 4-12에서 계산한 대로 이 예시에서 1,176)를 곱한다. 전구물질인 고합금강에도 같은 방법을 사용한다."
+  }
+ ]
+}

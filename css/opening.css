@@ -1,0 +1,9 @@
+/* 여는 동안의 빈 틀: 화면 모듈과 자료가 올 때까지 index.html의 본문에 놓여 있다가, 첫 화면이 그려지면 사라진다.
+   화면 하나만큼 자리를 잡아 두어 바닥글이 올라왔다가 밀려 내려가지 않는다. 어느 화면을 여는지는 js/early.js가 data-opening에 적는다. */
+.opening { min-height: 100vh; }
+.opening::before { content: ""; position: absolute; left: 0; right: 0; height: 349px; background: rgb(var(--photo-veil)); }
+html[data-opening="home"] .opening::before { top: 0; height: clamp(620px, 100svh, 1080px); }
+@media (max-width: 1023px) { html:not([data-opening="home"]) .opening::before { height: 300px; } }
+/* 넓게 쓰는 화면(laws.css의 body[data-wide])은 여는 동안에도 같은 너비로 둔다 */
+html[data-opening="wide"] :is(main, .head-inner) { max-width: min(max(1480px, var(--maxw)), 100%); }
+.opening noscript p { position: relative; padding-block: 40px; color: #ffffff; }

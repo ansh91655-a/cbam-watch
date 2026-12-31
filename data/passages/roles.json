@@ -1,0 +1,978 @@
+{
+ "relations": [
+  {
+   "act": "32023R0956",
+   "part": "art-17",
+   "at": 1,
+   "label": "CBAM 규정 제17조 승인",
+   "en": "1. Where an application for an authorisation is submitted in accordance with Article 5, the competent authority in the Member State in which the applicant is established shall grant the status of authorised CBAM declarant provided that the criteria set out in paragraph 2 of this Article are complied with. The status of authorised CBAM declarant shall be recognised in all Member States.",
+   "marks": [
+    [
+     88,
+     221
+    ]
+   ],
+   "ko": "1. 제5조에 따라 승인(authorisation) 신청이 제출된 경우, 신청인이 설립된 회원국(Member State)의 관할당국(competent authority)은 이 조 제2항에 규정된 기준이 충족되면 승인된 CBAM 신고인(authorised CBAM declarant)의 지위를 부여하여야 한다. 승인된 CBAM 신고인의 지위는 모든 회원국에서 인정된다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-17",
+   "at": 21,
+   "label": "CBAM 규정 제17조 승인",
+   "en": "8. The competent authority shall revoke the status of authorised CBAM declarant where:",
+   "marks": [
+    [
+     3,
+     79
+    ]
+   ],
+   "ko": "8. 관할당국은 다음의 경우 승인된 CBAM 신고인의 지위를 취소하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 1,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "1. By 30 September of each year, and for the first time in 2027 for the year 2026, the authorised CBAM declarant shall surrender via the CBAM registry a number of CBAM certificates that corresponds to the embedded emissions declared in accordance with Article 6(2), point (c), and verified in accordance with Article 8, for the calendar year preceding the surrender. The Commission shall remove surrendered CBAM certificates from the CBAM registry. The authorised CBAM declarant shall ensure that the required number of CBAM certificates is available on its account in the CBAM registry.",
+   "marks": [
+    [
+     83,
+     180
+    ]
+   ],
+   "ko": "1. 승인된 CBAM 신고인(authorised CBAM declarant)은 매년 9월 30일까지, 제출하는 해의 직전 역년에 대하여 제6조(2) (c)호에 따라 신고되고 제8조에 따라 검증된 내재배출량(embedded emissions)에 해당하는 수의 CBAM 인증서(CBAM certificate)를 CBAM 등록부(CBAM Registry)를 통하여 제출하여야 하며, 첫 제출(surrender)은 2026년에 대하여 2027년에 한다. 집행위원회는 제출된 CBAM 인증서를 CBAM 등록부에서 삭제하여야 한다. 승인된 CBAM 신고인은 CBAM 등록부 내 자신의 계정에 필요한 수의 CBAM 인증서가 있도록 하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-14",
+   "at": 1,
+   "label": "CBAM 규정 제14조 CBAM 등록부",
+   "en": "1. The Commission shall establish a CBAM registry of authorised CBAM declarants in the form of a standardised electronic database containing the data regarding the CBAM certificates of those authorised CBAM declarants. The Commission shall make the information in the CBAM registry available automatically and in real time to customs authorities and competent authorities.",
+   "marks": [
+    [
+     3,
+     79
+    ]
+   ],
+   "ko": "1. 집행위원회는 승인된 CBAM 신고인(authorised CBAM declarant)의 CBAM 인증서(CBAM certificate)에 관한 데이터를 담은 표준화된 전자 데이터베이스의 형태로 승인된 CBAM 신고인의 CBAM 등록부(CBAM Registry)를 구축하여야 한다. 집행위원회는 세관당국과 관할당국(competent authority)이 CBAM 등록부의 정보를 자동으로 그리고 실시간으로 이용할 수 있게 하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10",
+   "at": 1,
+   "label": "CBAM 규정 제10조 제3국의 사업자와 사업장의 등록",
+   "en": "1. The Commission shall, upon request by an operator of an installation located in a third country, register the information on that operator and on its installation in the CBAM registry referred to in Article 14.",
+   "marks": [
+    [
+     3,
+     112
+    ]
+   ],
+   "ko": "1. 집행위원회는 제3국(third country)에 소재한 사업장(installation)의 사업자(operator)가 요청하는 경우 그 사업자와 사업장에 관한 정보를 제14조에 규정된 CBAM 등록부(CBAM Registry)에 등록하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10",
+   "at": 14,
+   "label": "CBAM 규정 제10조 제3국의 사업자와 사업장의 등록",
+   "en": "7. An operator may disclose the information on the verification of embedded emissions and the carbon price paid in a third country referred to in paragraph 5 of this Article to an authorised CBAM declarant. The authorised CBAM declarant shall be entitled to use that disclosed information in order to fulfil the obligation referred to in Article 8.",
+   "marks": [
+    [
+     207,
+     311
+    ]
+   ],
+   "ko": "7. 사업자는 이 조 제5항에 규정된 내재배출량의 검증과 제3국에서 지불한 탄소가격에 관한 정보를 승인된 CBAM 신고인에게 공개할 수 있다. 승인된 CBAM 신고인은 제8조에 규정된 의무를 이행하기 위하여 그 공개된 정보를 사용할 수 있는 권리를 가진다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-12",
+   "at": 1,
+   "label": "CBAM 규정 제12조 집행위원회",
+   "en": "In addition to the other tasks that it exercises under this Regulation, the Commission shall assist the competent authorities in carrying out their functions and duties under this Regulation and shall coordinate their activities by supporting the exchange of, and issuing guidelines on, best practices within the scope of this Regulation, and by promoting an adequate exchange of information and cooperation between competent authorities as well as between competent authorities and the Commission.",
+   "marks": [
+    [
+     72,
+     179
+    ]
+   ],
+   "ko": "집행위원회는 이 규정에 따라 수행하는 그 밖의 업무에 더하여, 관할당국(competent authority)이 이 규정에 따른 기능과 의무를 수행하는 것을 지원하여야 하며, 이 규정의 범위 안에서 모범 사례의 교환을 지원하고 그에 관한 지침을 발표하며, 관할당국 간 및 관할당국과 집행위원회 간의 적절한 정보 교환과 협력을 촉진함으로써 관할당국의 활동을 조정하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-18",
+   "at": 1,
+   "label": "CBAM 규정 제18조 검증기관의 인정",
+   "en": "2. A national accreditation body may, on request, accredit a legal person to be a verifier for the purpose of this Regulation where it considers, on the basis of the documentation submitted to it, that such person has the capacity to apply the verification principles referred to in Annex VI when performing the tasks of verification of the embedded emissions pursuant to Articles 8 and 10. Where the legal person is accredited in accordance with Implementing Regulation (EU) 2018/2067 for a relevant group of activities, the national accreditation body shall take such accreditation into account for the assessment of the qualifications of an accredited verifier that are necessary to perform the verification for the purpose of this Regulation.",
+   "marks": [
+    [
+     3,
+     109
+    ]
+   ],
+   "ko": "2. 국가인정기구(national accreditation body)는 제출된 서류에 근거하여 법인이 제8조 및 제10조에 따른 내재배출량(embedded emissions)의 검증(verification) 업무를 수행할 때 부속서 VI에 규정된 검증 원칙을 적용할 역량이 있다고 판단하는 경우, 신청에 따라 그 법인을 이 규정의 목적상 검증기관(verifier)으로 인정할 수 있다. 법인이 관련 활동 그룹에 대하여 이행규정(implementing regulation) (EU) 2018/2067에 따라 인정받은 경우, 국가인정기구는 이 규정의 목적상 검증을 수행하는 데 필요한 인정받은 검증기관(accredited verifier)의 자격을 평가할 때 그 인정(accreditation)을 고려하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-19",
+   "at": 1,
+   "label": "CBAM 규정 제19조 CBAM 신고서 검토",
+   "en": "1. The Commission shall have the oversight role in the review of CBAM declarations.",
+   "marks": [
+    [
+     3,
+     83
+    ]
+   ],
+   "ko": "1. 집행위원회는 CBAM 신고서의 검토에서 감독 역할을 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-19",
+   "at": 5,
+   "label": "CBAM 규정 제19조 CBAM 신고서 검토",
+   "en": "The competent authority of the Member State where the authorised CBAM declarant is established may also review a CBAM declaration within the period referred to in the first subparagraph of this paragraph. The competent authority shall communicate the initiation and the results of a review to the Commission, via the CBAM registry.",
+   "marks": [
+    [
+     95,
+     204
+    ]
+   ],
+   "ko": "승인된 CBAM 신고인이 설립된 회원국의 관할당국도 이 항 제1단에 규정된 기간 내에 CBAM 신고서를 검토할 수 있다. 관할당국은 신고서 검토의 개시와 결과를 CBAM 등록부를 통하여 집행위원회에 전달하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-25",
+   "at": 1,
+   "label": "CBAM 규정 제25조 제품의 수입에 적용되는 규칙",
+   "en": "1. Without prejudice to Article 2a, the customs authorities shall not allow the importation of goods by any person other than an authorised CBAM declarant.",
+   "marks": [
+    [
+     36,
+     107
+    ]
+   ],
+   "ko": "1. 제2a조의 적용에 영향을 미치지 않는 범위에서, 세관당국은 승인된 CBAM 신고인(authorised CBAM declarant)이 아닌 자의 제품(goods) 수입을 허용해서는 안 된다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-10",
+   "at": 1,
+   "label": "내재배출량 산정 방법 이행규정 제10조 사업자의 배출량 보고서",
+   "en": "1. Where the embedded emissions are calculated based on actual emissions, the operators shall prepare an emissions report (‘operator’s emissions report’) and a summary thereof containing at least the information listed in the templates in points 1.1 and 1.2 of Annex IV. Where the embedded emissions of electricity are calculated based on actual emissions, operators shall, in addition, prepare a declarant-specific addendum to the operator’s emissions report containing the information listed in point 1.1.1 of that Annex.",
+   "marks": [
+    [
+     74,
+     121
+    ]
+   ],
+   "ko": "1. 내재배출량(embedded emissions)을 실제배출량(actual emissions)에 근거하여 계산하는 경우, 사업자(operator)는 적어도 부속서 IV 제1.1호 및 제1.2호의 서식에 열거된 정보를 담은 배출량 보고서(이하 ‘사업자 배출량 보고서’)와 그 요약본을 작성하여야 한다. 전력의 내재배출량을 실제배출량에 근거하여 계산하는 경우, 사업자는 추가로 그 부속서 제1.1.1호에 열거된 정보를 담은 사업자 배출량 보고서에 대한 신고인별 부록을 작성하여야 한다."
+  }
+ ],
+ "declarant": [
+  {
+   "act": "32023R0956",
+   "part": "art-4",
+   "at": 1,
+   "label": "CBAM 규정 제4조 제품의 수입",
+   "en": "Goods shall be imported into the customs territory of the Union only by an authorised CBAM declarant.",
+   "marks": [
+    [
+     0,
+     101
+    ]
+   ],
+   "ko": "제품(goods)은 승인된 CBAM 신고인(authorised CBAM declarant)만이 EU 관세영역으로 수입할 수 있다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-5",
+   "at": 1,
+   "label": "CBAM 규정 제5조 승인 신청",
+   "en": "1. Any importer established in a Member State shall, prior to importing goods into the customs territory of the Union, apply for the status of authorised CBAM declarant (“application for an authorisation”).",
+   "marks": [
+    [
+     3,
+     168
+    ]
+   ],
+   "ko": "1. 회원국에 설립된 수입자(importer)는 EU 관세영역으로 제품(goods)을 수입하기 전에 승인된 CBAM 신고인(authorised CBAM declarant)의 지위를 신청하여야 한다(이하 “승인(authorisation) 신청”)"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-5",
+   "at": 2,
+   "label": "CBAM 규정 제5조 승인 신청",
+   "en": "1a. An indirect customs representative shall obtain the status of authorised CBAM declarant prior to importing goods into the customs territory of the Union. An indirect customs representative shall act as an authorised CBAM declarant where the indirect customs representative is appointed by an importer in accordance with Article 18 of Regulation (EU) No 952/2013 and agrees to act as authorised CBAM declarant, irrespective of whether the importer is exempted from the obligations under this Regulation pursuant to Article 2a of this Regulation.",
+   "marks": [
+    [
+     0,
+     157
+    ],
+    [
+     277,
+     412
+    ],
+    [
+     414,
+     528
+    ]
+   ],
+   "ko": "1a. 간접 세관 대리인(indirect customs representative)은 EU 관세영역으로 제품을 수입하기 전에 승인된 CBAM 신고인의 지위를 취득하여야 한다. 수입자가 규정 (EU) No 952/2013 제18조에 따라 간접 세관 대리인을 지정하고 그 대리인이 승인된 CBAM 신고인으로 활동하는 데 동의하는 경우, 그 간접 세관 대리인은 수입자가 이 규정 제2a조에 따라 이 규정에 따른 의무를 면제받는지와 관계없이 승인된 CBAM 신고인으로 활동하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-5",
+   "at": 3,
+   "label": "CBAM 규정 제5조 승인 신청",
+   "en": "1b. Where Article 2a applies, the importer shall submit the application for an authorisation in cases where that importer expects to exceed the single mass-based threshold.",
+   "marks": [
+    [
+     0,
+     172
+    ]
+   ],
+   "ko": "1b. 제2a조가 적용되는 경우, 수입자는 단일 중량 임계값(single mass-based threshold)을 초과할 것으로 예상하면 승인 신청서를 제출하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-5",
+   "at": 4,
+   "label": "CBAM 규정 제5조 승인 신청",
+   "en": "2. Where an importer is not established in a Member State, the indirect customs representative shall obtain the status of authorised CBAM declarant, irrespective of whether the importer is exempted from the obligations under this Regulation pursuant to Article 2a.",
+   "marks": [
+    [
+     3,
+     147
+    ]
+   ],
+   "ko": "2. 수입자가 회원국에 설립되지 않은 경우, 간접 세관 대리인은 수입자가 제2a조에 따라 이 규정에 따른 의무를 면제받는지와 관계없이 승인된 CBAM 신고인의 지위를 취득하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-5",
+   "at": 5,
+   "label": "CBAM 규정 제5조 승인 신청",
+   "en": "2a. Where an indirect customs representative acts as an authorised CBAM declarant on behalf of an importer, the indirect customs representative shall be subject to the obligations applicable to the importer pursuant to this Regulation, in respect of the goods imported on behalf of that importer by that indirect customs representative.",
+   "marks": [
+    [
+     144,
+     234
+    ]
+   ],
+   "ko": "2a. 간접 세관 대리인이 수입자를 대신하여 승인된 CBAM 신고인으로 활동하는 경우, 그 간접 세관 대리인은 자신이 그 수입자를 대신하여 수입한 제품에 관하여 이 규정에 따라 수입자에게 적용되는 의무를 진다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-5",
+   "at": 6,
+   "label": "CBAM 규정 제5조 승인 신청",
+   "en": "3. The application for an authorisation shall be submitted via the CBAM registry established in accordance with Article 14.",
+   "marks": [
+    [
+     0,
+     123
+    ]
+   ],
+   "ko": "3. 승인 신청서는 제14조에 따라 구축된 CBAM 등록부(CBAM Registry)를 통하여 제출하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-5",
+   "at": 21,
+   "label": "CBAM 규정 제5조 승인 신청",
+   "en": "7a. An authorised CBAM declarant may delegate the submission of CBAM declarations as referred to in Article 6 to a person acting on behalf and in the name of that authorised CBAM declarant. The authorised CBAM declarant shall remain responsible for compliance with the obligations applicable to it under this Regulation.",
+   "marks": [
+    [
+     4,
+     320
+    ]
+   ],
+   "ko": "7a. 승인된 CBAM 신고인은 제6조에 규정된 CBAM 신고서(CBAM declaration)의 제출을 자신을 대신하여 자신의 명의로 활동하는 자에게 위임할 수 있다. 승인된 CBAM 신고인은 이 규정에 따라 자신에게 적용되는 의무의 준수에 대하여 계속 책임을 진다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-17",
+   "at": 1,
+   "label": "CBAM 규정 제17조 승인",
+   "en": "1. Where an application for an authorisation is submitted in accordance with Article 5, the competent authority in the Member State in which the applicant is established shall grant the status of authorised CBAM declarant provided that the criteria set out in paragraph 2 of this Article are complied with. The status of authorised CBAM declarant shall be recognised in all Member States.",
+   "marks": [
+    [
+     88,
+     221
+    ],
+    [
+     307,
+     388
+    ]
+   ],
+   "ko": "1. 제5조에 따라 승인(authorisation) 신청이 제출된 경우, 신청인이 설립된 회원국(Member State)의 관할당국(competent authority)은 이 조 제2항에 규정된 기준이 충족되면 승인된 CBAM 신고인(authorised CBAM declarant)의 지위를 부여하여야 한다. 승인된 CBAM 신고인의 지위는 모든 회원국에서 인정된다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-17",
+   "at": 4,
+   "label": "CBAM 규정 제17조 승인",
+   "en": "(a) the applicant has not been involved in a serious infringement or in repeated infringements of customs legislation, taxation rules, market abuse rules or this Regulation and delegated and implementing acts adopted under this Regulation, and in particular the applicant has no record of serious criminal offences relating to its economic activity during the five years preceding the application;",
+   "marks": [
+    [
+     0,
+     397
+    ]
+   ],
+   "ko": "(a) 신청인이 관세 법령, 조세 규칙, 시장남용 규칙 또는 이 규정 및 이 규정에 따라 채택된 위임법과 이행법(implementing act)을 중대하게 위반하거나 반복하여 위반한 사실이 없을 것, 특히 신청 전 5년 동안 신청인의 경제활동과 관련된 중대한 형사범죄 기록이 없을 것"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-17",
+   "at": 5,
+   "label": "CBAM 규정 제17조 승인",
+   "en": "(b) the applicant demonstrates its financial and operational capacity to fulfil its obligations under this Regulation;",
+   "marks": [
+    [
+     4,
+     117
+    ]
+   ],
+   "ko": "(b) 신청인이 이 규정에 따른 의무를 이행할 재정적 및 운영상 능력을 입증할 것"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-17",
+   "at": 6,
+   "label": "CBAM 규정 제17조 승인",
+   "en": "(c) the applicant is established in the Member State where the application is submitted; and",
+   "marks": [
+    [
+     0,
+     92
+    ]
+   ],
+   "ko": "(c) 신청인이 신청서가 제출되는 회원국에 설립되어 있을 것"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-17",
+   "at": 7,
+   "label": "CBAM 규정 제17조 승인",
+   "en": "(d) the applicant has been assigned an EORI number in accordance with Article 9 of Regulation (EU) No 952/2013.",
+   "marks": [
+    [
+     4,
+     50
+    ]
+   ],
+   "ko": "(d) 신청인이 규정 (EU) No 952/2013 제9조에 따라 EORI 번호를 부여받았을 것"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-17",
+   "at": 14,
+   "label": "CBAM 규정 제17조 승인",
+   "en": "5. For the purpose of complying with the criteria set out in paragraph 2, point (b), of this Article, the competent authority shall require the provision of a guarantee if the applicant was not established throughout the two financial years preceding the year when the application in accordance with Article 5(1) was submitted.",
+   "marks": [
+    [
+     102,
+     327
+    ]
+   ],
+   "ko": "5. 이 조 제2항 (b)호에 규정된 기준의 준수를 위하여, 관할당국은 신청인이 제5조(1)에 따른 신청서를 제출한 연도 이전의 두 회계연도 내내 설립되어 있었던 것이 아닌 경우 담보의 제공을 요구하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-17",
+   "at": 18,
+   "label": "CBAM 규정 제17조 승인",
+   "en": "7a. By way of derogation from Article 4, where an importer or an indirect customs representative has submitted an application in accordance with Article 5 by 31 March 2026, such an importer or indirect customs representative may provisionally continue to import goods until the competent authority takes a decision under this Article.",
+   "marks": [
+    [
+     97,
+     334
+    ]
+   ],
+   "ko": "7a. 제4조에도 불구하고, 수입자(importer) 또는 간접 세관 대리인(indirect customs representative)이 2026년 3월 31일까지 제5조에 따라 신청서를 제출한 경우, 그 수입자 또는 간접 세관 대리인은 관할당국이 이 조에 따른 결정을 내릴 때까지 잠정적으로 제품의 수입을 계속할 수 있다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 16,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(15) ‘importer’ means either the person lodging a customs declaration for release for free circulation of goods or a bill of discharge in accordance with Article 175(5) of Delegated Regulation (EU) 2015/2446 in its own name and on its own behalf or, where the customs declaration is lodged by an indirect customs representative in accordance with Article 18 of Regulation (EU) No 952/2013, the person on whose behalf such a declaration is lodged;",
+   "marks": [
+    [
+     250,
+     445
+    ]
+   ],
+   "ko": "(15) ‘수입자(importer)’란 제품의 자유유통을 위한 반출에 대한 세관신고(customs declaration) 또는 위임규정 (EU) 2015/2446 제175조(5)에 따른 역내가공 종결 명세서를 자기 명의로 자기를 위하여 제출하는 자를 말하며, 규정 (EU) No 952/2013 제18조에 따라 간접 세관 대리인(indirect customs representative)이 세관신고를 제출하는 경우에는 그 신고에서 대리되는 본인을 말한다."
+  },
+  {
+   "act": "32025R0486",
+   "part": "art-4",
+   "at": 1,
+   "label": "승인된 CBAM 신고인 지위 이행규정 제4조 관할당국의 신청 평가",
+   "en": "1. The competent authority shall assess the application within 120 calendar days from the date of receipt of the application.",
+   "marks": [
+    [
+     3,
+     125
+    ]
+   ],
+   "ko": "1. 관할당국(competent authority)은 신청서를 접수한 날부터 120일(역일) 이내에 신청을 평가하여야 한다."
+  },
+  {
+   "act": "32025R0486",
+   "part": "art-5",
+   "at": 3,
+   "label": "승인된 CBAM 신고인 지위 이행규정 제5조 관할당국의 추가 정보 요청",
+   "en": "3. When the competent authority requests additional information, the deadline set out in Article 4(1) may be extended by up to 30 calendar days. The competent authority shall inform the applicant of such an extension and the reasons thereof.",
+   "marks": [
+    [
+     65,
+     143
+    ]
+   ],
+   "ko": "3. 관할당국이 추가 정보를 요청하는 경우, 제4조(1)에 규정된 기한은 최대 30일(역일)까지 연장할 수 있다. 관할당국은 신청인에게 그러한 연장과 그 이유를 알려야 한다."
+  },
+  {
+   "act": "32025R0486",
+   "part": "art-5",
+   "at": 4,
+   "label": "승인된 CBAM 신고인 지위 이행규정 제5조 관할당국의 추가 정보 요청",
+   "en": "4. The assessment of an application in the cases where additional information is requested in accordance with this Article shall not exceed 180 calendar days from the date of receipt of the application.",
+   "marks": [
+    [
+     123,
+     201
+    ]
+   ],
+   "ko": "4. 이 조에 따라 추가 정보를 요청하는 경우 신청의 평가는 신청서를 접수한 날부터 180일(역일)을 넘어서는 안 된다."
+  }
+ ],
+ "operators": [
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 34,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(31) “operator” means any person that operates or controls an installation in a third country, including a parent company that controls an installation in a third country;",
+   "marks": [
+    [
+     16,
+     170
+    ]
+   ],
+   "ko": "(31) “사업자(operator)”란 제3국에 있는 사업장을 운영하거나 지배하는 자를 말하며, 제3국에 있는 사업장을 지배하는 모회사를 포함한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10",
+   "at": 1,
+   "label": "CBAM 규정 제10조 제3국의 사업자와 사업장의 등록",
+   "en": "1. The Commission shall, upon request by an operator of an installation located in a third country, register the information on that operator and on its installation in the CBAM registry referred to in Article 14.",
+   "marks": [
+    [
+     3,
+     186
+    ]
+   ],
+   "ko": "1. 집행위원회는 제3국(third country)에 소재한 사업장(installation)의 사업자(operator)가 요청하는 경우 그 사업자와 사업장에 관한 정보를 제14조에 규정된 CBAM 등록부(CBAM Registry)에 등록하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10",
+   "at": 6,
+   "label": "CBAM 규정 제10조 제3국의 사업자와 사업장의 등록",
+   "en": "3. The Commission shall notify the operator of the registration in the CBAM registry. The registration shall be valid for a period of five years from the date of its notification to the operator of the installation.",
+   "marks": [
+    [
+     86,
+     144
+    ]
+   ],
+   "ko": "3. 집행위원회는 CBAM 등록부에 등록된 사실을 사업자에게 통지하여야 한다. 등록은 사업장의 사업자에게 통지된 날부터 5년 동안 유효하다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10",
+   "at": 7,
+   "label": "CBAM 규정 제10조 제3국의 사업자와 사업장의 등록",
+   "en": "4. The operator shall inform the Commission without delay of any changes in the information referred to in paragraph 2 arising after the registration, and the Commission shall update the relevant information in the CBAM registry.",
+   "marks": [
+    [
+     3,
+     149
+    ]
+   ],
+   "ko": "4. 사업자는 등록 후 제2항에 규정된 정보에 변경이 생긴 경우 이를 지체 없이 집행위원회에 알려야 하며, 집행위원회는 CBAM 등록부의 관련 정보를 갱신하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10",
+   "at": 10,
+   "label": "CBAM 규정 제10조 제3국의 사업자와 사업장의 등록",
+   "en": "(b) ensure that the embedded emissions referred to in point (a) of this paragraph are verified in accordance with the verification principles set out in Annex VI by a verifier accredited pursuant to Article 18;",
+   "marks": [
+    [
+     4,
+     94
+    ]
+   ],
+   "ko": "(b) 이 항 (a)호에 규정된 내재배출량을 제18조에 따라 인정받은 검증기관(verifier)이 부속서 VI에 규정된 검증(verification) 원칙에 따라 검증하도록 할 것"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10",
+   "at": 11,
+   "label": "CBAM 규정 제10조 제3국의 사업자와 사업장의 등록",
+   "en": "(c) keep a copy of the verification report as well as records of the information required to calculate the embedded emissions in goods in accordance with the requirements laid down in Annex V for a period of four years after the verification has been performed, and, where applicable, a copy of the documentation required to demonstrate that the declared embedded emissions were subject to a carbon price in a third country that has been effectively paid, until the end of the fourth year after the year during which the independent person has certified the information contained in that documentation in accordance with Article 9(2);",
+   "marks": [
+    [
+     192,
+     260
+    ],
+    [
+     456,
+     601
+    ]
+   ],
+   "ko": "(c) 검증보고서(verification report)의 사본과 부속서 V에 규정된 요건에 따라 제품의 내재배출량을 계산하는 데 필요한 정보의 기록을 검증이 수행된 후 4년 동안 보관하고, 해당하는 경우 신고된 내재배출량이 실질적으로 지불된 제3국의 탄소가격(carbon price)의 적용을 받았음을 입증하는 데 필요한 서류의 사본을, 독립된 자가 제9조(2)에 따라 그 서류에 포함된 정보를 인증한 연도 후 네 번째 연도의 말까지 보관할 것"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10",
+   "at": 12,
+   "label": "CBAM 규정 제10조 제3국의 사업자와 사업장의 등록",
+   "en": "(d) determine, where applicable, the carbon price paid in a third country in accordance with Article 9, and upload accompanying documentation and evidence.",
+   "marks": [
+    [
+     4,
+     154
+    ]
+   ],
+   "ko": "(d) 해당하는 경우 제9조에 따라 제3국에서 지불한 탄소가격을 결정하고, 첨부 서류와 증거를 업로드할 것"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10",
+   "at": 14,
+   "label": "CBAM 규정 제10조 제3국의 사업자와 사업장의 등록",
+   "en": "7. An operator may disclose the information on the verification of embedded emissions and the carbon price paid in a third country referred to in paragraph 5 of this Article to an authorised CBAM declarant. The authorised CBAM declarant shall be entitled to use that disclosed information in order to fulfil the obligation referred to in Article 8.",
+   "marks": [
+    [
+     207,
+     348
+    ]
+   ],
+   "ko": "7. 사업자는 이 조 제5항에 규정된 내재배출량의 검증과 제3국에서 지불한 탄소가격에 관한 정보를 승인된 CBAM 신고인에게 공개할 수 있다. 승인된 CBAM 신고인은 제8조에 규정된 의무를 이행하기 위하여 그 공개된 정보를 사용할 수 있는 권리를 가진다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-10",
+   "at": 1,
+   "label": "내재배출량 산정 방법 이행규정 제10조 사업자의 배출량 보고서",
+   "en": "1. Where the embedded emissions are calculated based on actual emissions, the operators shall prepare an emissions report (‘operator’s emissions report’) and a summary thereof containing at least the information listed in the templates in points 1.1 and 1.2 of Annex IV. Where the embedded emissions of electricity are calculated based on actual emissions, operators shall, in addition, prepare a declarant-specific addendum to the operator’s emissions report containing the information listed in point 1.1.1 of that Annex.",
+   "marks": [
+    [
+     3,
+     121
+    ]
+   ],
+   "ko": "1. 내재배출량(embedded emissions)을 실제배출량(actual emissions)에 근거하여 계산하는 경우, 사업자(operator)는 적어도 부속서 IV 제1.1호 및 제1.2호의 서식에 열거된 정보를 담은 배출량 보고서(이하 ‘사업자 배출량 보고서’)와 그 요약본을 작성하여야 한다. 전력의 내재배출량을 실제배출량에 근거하여 계산하는 경우, 사업자는 추가로 그 부속서 제1.1.1호에 열거된 정보를 담은 사업자 배출량 보고서에 대한 신고인별 부록을 작성하여야 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-10",
+   "at": 4,
+   "label": "내재배출량 산정 방법 이행규정 제10조 사업자의 배출량 보고서",
+   "en": "4. The operator’s emissions report shall be submitted in English.",
+   "marks": [
+    [
+     3,
+     65
+    ]
+   ],
+   "ko": "4. 사업자 배출량 보고서는 영어로 제출하여야 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "annex-ii",
+   "at": 32,
+   "label": "내재배출량 산정 방법 이행규정 부속서 II 사업장 수준에서 생산공정의 데이터 세트를 정하는 규칙",
+   "en": "4. Complete and transparent records shall be kept at the installation of all data relevant for determining embedded emissions of the goods produced, including necessary supporting documents, for at least six years after the reporting period.",
+   "marks": [
+    [
+     3,
+     241
+    ]
+   ],
+   "ko": "4. 생산되는 제품의 내재배출량을 결정하는 데 관련된 모든 데이터에 관한 완전하고 투명한 기록은 필요한 증빙 문서를 포함하여 보고기간 후 적어도 6년 동안 사업장에 보관하여야 한다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "recitals",
+   "at": 17,
+   "label": "내재배출량 산정 방법 이행규정 전문",
+   "en": "(17) Due to the commercially sensitive nature of some data elements contained in the operator’s emissions report, operators should prepare a summary version of that report to be included in the verification report and to be made accessible to authorised CBAM declarants. Where operators are registered in the CBAM Registry in accordance with Article 10 of Regulation (EU) 2023/956, the operators should be able to choose to disclose to the authorised CBAM declarant only the summary version of the operator’s emissions report and, where applicable, the relevant declarant-specific addendum to the operator’s emissions report.",
+   "marks": [
+    [
+     114,
+     269
+    ]
+   ],
+   "ko": "(17) 사업자 배출량 보고서에 담긴 일부 데이터 요소는 상업적으로 민감한 성격을 지니므로, 사업자는 검증보고서(verification report)에 포함되고 승인된 CBAM 신고인이 접근할 수 있도록 할 그 보고서의 요약본을 작성하는 것이 바람직하다. 사업자가 규정 (EU) 2023/956 제10조에 따라 CBAM 등록부(CBAM Registry)에 등록된 경우, 사업자는 승인된 CBAM 신고인에게 사업자 배출량 보고서의 요약본과, 해당하는 경우 사업자 배출량 보고서에 대한 관련 신고인별 부록만을 공개하도록 선택할 수 있는 것이 바람직하다."
+  }
+ ],
+ "verifiers": [
+  {
+   "act": "32023R0956",
+   "part": "art-8",
+   "at": 1,
+   "label": "CBAM 규정 제8조 내재배출량의 검증",
+   "en": "1. Where the embedded emissions are determined on the basis of actual emissions, the authorised CBAM declarant shall ensure that the total embedded emissions declared in the CBAM declaration submitted pursuant to Article 6 are verified by a verifier accredited pursuant to Article 18, based on the verification principles set out in Annex VI.",
+   "marks": [
+    [
+     3,
+     166
+    ],
+    [
+     285,
+     341
+    ]
+   ],
+   "ko": "1. 내재배출량(embedded emissions)을 실제배출량(actual emissions)에 근거하여 결정하는 경우, 승인된 CBAM 신고인(authorised CBAM declarant)은 제6조에 따라 제출된 CBAM 신고서(CBAM declaration)에 신고된 총 내재배출량을 제18조에 따라 인정받은 검증기관(verifier)이 부속서 VI에 규정된 검증(verification) 원칙에 근거하여 검증하도록 하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-18",
+   "at": 1,
+   "label": "CBAM 규정 제18조 검증기관의 인정",
+   "en": "2. A national accreditation body may, on request, accredit a legal person to be a verifier for the purpose of this Regulation where it considers, on the basis of the documentation submitted to it, that such person has the capacity to apply the verification principles referred to in Annex VI when performing the tasks of verification of the embedded emissions pursuant to Articles 8 and 10. Where the legal person is accredited in accordance with Implementing Regulation (EU) 2018/2067 for a relevant group of activities, the national accreditation body shall take such accreditation into account for the assessment of the qualifications of an accredited verifier that are necessary to perform the verification for the purpose of this Regulation.",
+   "marks": [
+    [
+     3,
+     125
+    ]
+   ],
+   "ko": "2. 국가인정기구(national accreditation body)는 제출된 서류에 근거하여 법인이 제8조 및 제10조에 따른 내재배출량(embedded emissions)의 검증(verification) 업무를 수행할 때 부속서 VI에 규정된 검증 원칙을 적용할 역량이 있다고 판단하는 경우, 신청에 따라 그 법인을 이 규정의 목적상 검증기관(verifier)으로 인정할 수 있다. 법인이 관련 활동 그룹에 대하여 이행규정(implementing regulation) (EU) 2018/2067에 따라 인정받은 경우, 국가인정기구는 이 규정의 목적상 검증을 수행하는 데 필요한 인정받은 검증기관(accredited verifier)의 자격을 평가할 때 그 인정(accreditation)을 고려하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10a",
+   "at": 1,
+   "label": "CBAM 규정 제10a조 인정받은 검증기관의 등록",
+   "en": "1. Where an accreditation is granted in accordance with Article 18, the verifier shall submit a request for registration in the CBAM registry to the competent authority of the Member State in which the national accreditation body is established. The verifier shall submit the request for registration within two months of the date on which the accreditation was granted, but not before 1 September 2026. The competent authority shall register the information on the accredited verifier in the CBAM registry.",
+   "marks": [
+    [
+     68,
+     244
+    ],
+    [
+     301,
+     402
+    ]
+   ],
+   "ko": "1. 제18조에 따라 인정(accreditation)이 부여된 경우, 검증기관(verifier)은 국가인정기구(national accreditation body)가 설립된 회원국(Member State)의 관할당국(competent authority)에 CBAM 등록부(CBAM Registry) 등록 요청을 제출하여야 한다. 검증기관은 인정이 부여된 날부터 2개월 이내에 등록 요청을 제출하여야 하며, 2026년 9월 1일 전에는 제출할 수 없다. 관할당국은 인정받은 검증기관(accredited verifier)에 관한 정보를 CBAM 등록부에 등록하여야 한다."
+  }
+ ],
+ "authorities": [
+  {
+   "act": "32023R0956",
+   "part": "art-11",
+   "at": 1,
+   "label": "CBAM 규정 제11조 관할당국",
+   "en": "1. Each Member State shall designate the competent authority to carry out the functions and duties under this Regulation, inform the Commission thereof and ensure that the competent authority has all the powers necessary to perform those functions and duties.",
+   "marks": [
+    [
+     3,
+     120
+    ]
+   ],
+   "ko": "1. 각 회원국(Member State)은 이 규정에 따른 기능과 의무를 수행할 관할당국(competent authority)을 지정하고 이를 집행위원회에 알려야 하며, 관할당국이 그 기능과 의무를 수행하는 데 필요한 모든 권한을 가지도록 하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-12",
+   "at": 1,
+   "label": "CBAM 규정 제12조 집행위원회",
+   "en": "In addition to the other tasks that it exercises under this Regulation, the Commission shall assist the competent authorities in carrying out their functions and duties under this Regulation and shall coordinate their activities by supporting the exchange of, and issuing guidelines on, best practices within the scope of this Regulation, and by promoting an adequate exchange of information and cooperation between competent authorities as well as between competent authorities and the Commission.",
+   "marks": [
+    [
+     72,
+     228
+    ]
+   ],
+   "ko": "집행위원회는 이 규정에 따라 수행하는 그 밖의 업무에 더하여, 관할당국(competent authority)이 이 규정에 따른 기능과 의무를 수행하는 것을 지원하여야 하며, 이 규정의 범위 안에서 모범 사례의 교환을 지원하고 그에 관한 지침을 발표하며, 관할당국 간 및 관할당국과 집행위원회 간의 적절한 정보 교환과 협력을 촉진함으로써 관할당국의 활동을 조정하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-19",
+   "at": 1,
+   "label": "CBAM 규정 제19조 CBAM 신고서 검토",
+   "en": "1. The Commission shall have the oversight role in the review of CBAM declarations.",
+   "marks": [
+    [
+     3,
+     83
+    ]
+   ],
+   "ko": "1. 집행위원회는 CBAM 신고서의 검토에서 감독 역할을 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-19",
+   "at": 5,
+   "label": "CBAM 규정 제19조 CBAM 신고서 검토",
+   "en": "The competent authority of the Member State where the authorised CBAM declarant is established may also review a CBAM declaration within the period referred to in the first subparagraph of this paragraph. The competent authority shall communicate the initiation and the results of a review to the Commission, via the CBAM registry.",
+   "marks": [
+    [
+     95,
+     331
+    ]
+   ],
+   "ko": "승인된 CBAM 신고인이 설립된 회원국의 관할당국도 이 항 제1단에 규정된 기간 내에 CBAM 신고서를 검토할 수 있다. 관할당국은 신고서 검토의 개시와 결과를 CBAM 등록부를 통하여 집행위원회에 전달하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-19",
+   "at": 9,
+   "label": "CBAM 규정 제19조 CBAM 신고서 검토",
+   "en": "5. Where the competent authority concludes that the declared number of CBAM certificates to be surrendered is incorrect, or that no CBAM declaration has been submitted in accordance with Article 6, it shall determine the number of CBAM certificates which should have been surrendered by the authorised CBAM declarant, taking into account the information submitted by the Commission.",
+   "marks": [
+    [
+     3,
+     382
+    ]
+   ],
+   "ko": "5. 관할당국은 제출할 CBAM 인증서의 신고된 수가 잘못되었거나 제6조에 따라 CBAM 신고서가 제출되지 않았다고 결론을 내리는 경우, 집행위원회가 제출한 정보를 고려하여 승인된 CBAM 신고인이 제출하였어야 하는 CBAM 인증서의 수를 결정하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-19",
+   "at": 10,
+   "label": "CBAM 규정 제19조 CBAM 신고서 검토",
+   "en": "The competent authority shall notify the authorised CBAM declarant of its decision on the number of CBAM certificates determined and shall request that the authorised CBAM declarant surrender the additional CBAM certificates within one month.",
+   "marks": [
+    [
+     133,
+     241
+    ]
+   ],
+   "ko": "관할당국은 결정된 CBAM 인증서의 수에 관한 결정을 승인된 CBAM 신고인에게 통지하고, 그 신고인에게 1개월 이내에 추가 CBAM 인증서를 제출하도록 요청하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-14",
+   "at": 1,
+   "label": "CBAM 규정 제14조 CBAM 등록부",
+   "en": "1. The Commission shall establish a CBAM registry of authorised CBAM declarants in the form of a standardised electronic database containing the data regarding the CBAM certificates of those authorised CBAM declarants. The Commission shall make the information in the CBAM registry available automatically and in real time to customs authorities and competent authorities.",
+   "marks": [
+    [
+     3,
+     79
+    ]
+   ],
+   "ko": "1. 집행위원회는 승인된 CBAM 신고인(authorised CBAM declarant)의 CBAM 인증서(CBAM certificate)에 관한 데이터를 담은 표준화된 전자 데이터베이스의 형태로 승인된 CBAM 신고인의 CBAM 등록부(CBAM Registry)를 구축하여야 한다. 집행위원회는 세관당국과 관할당국(competent authority)이 CBAM 등록부의 정보를 자동으로 그리고 실시간으로 이용할 수 있게 하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-14",
+   "at": 6,
+   "label": "CBAM 규정 제14조 CBAM 등록부",
+   "en": "(d) the identification number, the sale price, the date of sale, and the date of surrender, repurchase or cancellation of CBAM certificates for each authorised CBAM declarant.",
+   "marks": [
+    [
+     4,
+     139
+    ]
+   ],
+   "ko": "(d) 승인된 CBAM 신고인별 CBAM 인증서의 식별 번호, 판매 가격, 판매일, 그리고 제출일, 환매일 또는 말소일"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-14",
+   "at": 7,
+   "label": "CBAM 규정 제14조 CBAM 등록부",
+   "en": "3. The CBAM registry shall contain, in a separate section of the registry, the information about the operators and installations in third countries registered in accordance with Article 10(2) and the information about the accredited verifiers registered in accordance with Article 10a.",
+   "marks": [
+    [
+     36,
+     147
+    ]
+   ],
+   "ko": "3. CBAM 등록부의 별도 부분에는 제10조(2)에 따라 등록된 제3국(third country)의 사업자(operator) 및 사업장(installation)에 관한 정보와 제10a조에 따라 등록된 인정받은 검증기관(accredited verifier)에 관한 정보를 담아야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-14",
+   "at": 8,
+   "label": "CBAM 규정 제14조 CBAM 등록부",
+   "en": "4. The information in the CBAM registry referred to in paragraphs 2 and 3 shall be confidential, with the exception of the names, addresses, corporate or activity registration numbers, contact information of the operators, the location of installations in third countries and the information on accredited verifiers referred to in Article 10a(2). An operator may choose not to have its name, address, corporate or activity registration number, contact information and the location of its installations made accessible to the public. The public information in the CBAM registry shall be made accessible by the Commission in an interoperable format.",
+   "marks": [
+    [
+     74,
+     532
+    ]
+   ],
+   "ko": "4. 제2항과 제3항에 규정된 CBAM 등록부의 정보는 기밀로 한다. 다만, 사업자의 이름, 주소, 법인 또는 사업 등록번호, 연락처, 제3국 사업장의 소재지 및 제10a조(2)에 규정된 인정받은 검증기관에 관한 정보는 제외한다. 사업자는 자신의 이름, 주소, 법인 또는 사업 등록번호, 연락처 및 사업장의 소재지를 공개하지 않도록 선택할 수 있다. 집행위원회는 CBAM 등록부의 공개 정보를 상호운용 가능한 형식으로 접근할 수 있게 하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-17",
+   "at": 21,
+   "label": "CBAM 규정 제17조 승인",
+   "en": "8. The competent authority shall revoke the status of authorised CBAM declarant where:",
+   "marks": [
+    [
+     3,
+     79
+    ]
+   ],
+   "ko": "8. 관할당국은 다음의 경우 승인된 CBAM 신고인의 지위를 취소하여야 한다."
+  }
+ ],
+ "customs": [
+  {
+   "act": "32023R0956",
+   "part": "art-25",
+   "at": 1,
+   "label": "CBAM 규정 제25조 제품의 수입에 적용되는 규칙",
+   "en": "1. Without prejudice to Article 2a, the customs authorities shall not allow the importation of goods by any person other than an authorised CBAM declarant.",
+   "marks": [
+    [
+     3,
+     155
+    ]
+   ],
+   "ko": "1. 제2a조의 적용에 영향을 미치지 않는 범위에서, 세관당국은 승인된 CBAM 신고인(authorised CBAM declarant)이 아닌 자의 제품(goods) 수입을 허용해서는 안 된다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-25",
+   "at": 2,
+   "label": "CBAM 규정 제25조 제품의 수입에 적용되는 규칙",
+   "en": "2. The customs authorities shall periodically and automatically, in particular by means of the surveillance mechanism established pursuant to Article 56(5) of Regulation (EU) No 952/2013, communicate to the Commission specific information on the goods declared for importation. That information shall include the EORI number or the form of identification declared in accordance with Article 6(2) of Delegated Regulation (EU) 2015/2446, of the importer or of the authorised CBAM declarant as well as the CBAM account number of the authorised CBAM declarant, the eight-digit CN code of the goods, the quantity, the country of origin, the date of the customs declaration and the customs procedure. Where the importer has no EORI number, the customs authorities shall also communicate the name, address and, where available, contact information of the importer to the Commission.",
+   "marks": [
+    [
+     557,
+     693
+    ]
+   ],
+   "ko": "2. 세관당국은 주기적으로 그리고 자동으로, 특히 규정 (EU) No 952/2013 제56조(5)에 따라 수립된 감시 체계를 통하여, 수입 신고된 제품에 관한 구체적인 정보를 집행위원회에 전달하여야 한다. 그 정보에는 수입자(importer) 또는 승인된 CBAM 신고인의 EORI 번호 또는 위임규정 (EU) 2015/2446 제6조(2)에 따라 신고된 식별 형식과 승인된 CBAM 신고인의 CBAM 계정 번호, 제품의 8단위 CN 코드(CN code), 수량, 원산지, 세관신고일 및 세관 절차가 포함되어야 한다. 수입자에게 EORI 번호가 없는 경우, 세관당국은 수입자의 이름, 주소 및, 있는 경우, 연락처도 집행위원회에 전달하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-25",
+   "at": 3,
+   "label": "CBAM 규정 제25조 제품의 수입에 적용되는 규칙",
+   "en": "3. The Commission shall communicate the information referred to in paragraph 2 of this Article periodically to the competent authority of the Member State where the authorised CBAM declarant or the importer is established and shall, for each CBAM declarant, cross-check that information with the data in the CBAM registry pursuant to Article 14.",
+   "marks": [
+    [
+     258,
+     321
+    ]
+   ],
+   "ko": "3. 집행위원회는 이 조 제2항에 규정된 정보를 승인된 CBAM 신고인 또는 수입자가 설립된 회원국(Member State)의 관할당국(competent authority)에 주기적으로 전달하여야 하며, 각 CBAM 신고인(CBAM declarant)에 대하여 그 정보를 제14조에 따른 CBAM 등록부(CBAM Registry)의 데이터와 교차 확인하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-25a",
+   "at": 1,
+   "label": "CBAM 규정 제25a조 단일 중량 임계값의 모니터링과 집행",
+   "en": "1. The Commission shall monitor the imports of goods for the purpose of monitoring the compliance with the single mass-based threshold.",
+   "marks": [
+    [
+     3,
+     135
+    ]
+   ],
+   "ko": "1. 집행위원회는 단일 중량 임계값(single mass-based threshold)의 준수를 모니터링하기 위하여 제품(goods)의 수입을 모니터링하여야 한다."
+  }
+ ],
+ "korea-eu": [
+  {
+   "act": "32023R0956",
+   "part": "art-6",
+   "at": 1,
+   "label": "CBAM 규정 제6조 CBAM 신고서",
+   "en": "1. By 30 September of each year, and for the first time in 2027 for the year 2026, each authorised CBAM declarant shall use the CBAM registry referred to in Article 14 to submit a CBAM declaration for the preceding calendar year.",
+   "marks": [
+    [
+     83,
+     196
+    ]
+   ],
+   "ko": "1. 각 승인된 CBAM 신고인(authorised CBAM declarant)은 매년 9월 30일까지 제14조에 규정된 CBAM 등록부(CBAM Registry)를 이용하여 직전 역년에 대한 CBAM 신고서(CBAM declaration)를 제출하여야 하며, 첫 신고서는 2026년에 대하여 2027년에 제출한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 1,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "1. By 30 September of each year, and for the first time in 2027 for the year 2026, the authorised CBAM declarant shall surrender via the CBAM registry a number of CBAM certificates that corresponds to the embedded emissions declared in accordance with Article 6(2), point (c), and verified in accordance with Article 8, for the calendar year preceding the surrender. The Commission shall remove surrendered CBAM certificates from the CBAM registry. The authorised CBAM declarant shall ensure that the required number of CBAM certificates is available on its account in the CBAM registry.",
+   "marks": [
+    [
+     83,
+     180
+    ]
+   ],
+   "ko": "1. 승인된 CBAM 신고인(authorised CBAM declarant)은 매년 9월 30일까지, 제출하는 해의 직전 역년에 대하여 제6조(2) (c)호에 따라 신고되고 제8조에 따라 검증된 내재배출량(embedded emissions)에 해당하는 수의 CBAM 인증서(CBAM certificate)를 CBAM 등록부(CBAM Registry)를 통하여 제출하여야 하며, 첫 제출(surrender)은 2026년에 대하여 2027년에 한다. 집행위원회는 제출된 CBAM 인증서를 CBAM 등록부에서 삭제하여야 한다. 승인된 CBAM 신고인은 CBAM 등록부 내 자신의 계정에 필요한 수의 CBAM 인증서가 있도록 하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-7",
+   "at": 7,
+   "label": "CBAM 규정 제7조 내재배출량의 산정",
+   "en": "5. The authorised CBAM declarant shall keep records of the information required to calculate the embedded emissions in accordance with the requirements laid down in Annex V. Those records shall be sufficiently detailed to enable verifiers accredited pursuant to Article 18, where applicable, to verify the embedded emissions in accordance with Article 8 and Annex VI and to enable the Commission and the competent authority to review the CBAM declaration in accordance with Article 19(2).",
+   "marks": [
+    [
+     3,
+     115
+    ]
+   ],
+   "ko": "5. 승인된 CBAM 신고인은 부속서 V에 규정된 요건에 따라 내재배출량을 계산하는 데 필요한 정보의 기록을 보관하여야 한다. 그 기록은 해당하는 경우 제18조에 따라 인정받은 검증기관(verifier)이 제8조 및 부속서 VI에 따라 내재배출량을 검증할 수 있고, 집행위원회와 관할당국(competent authority)이 제19조(2)에 따라 CBAM 신고서(CBAM declaration)를 검토할 수 있을 만큼 상세하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10",
+   "at": 1,
+   "label": "CBAM 규정 제10조 제3국의 사업자와 사업장의 등록",
+   "en": "1. The Commission shall, upon request by an operator of an installation located in a third country, register the information on that operator and on its installation in the CBAM registry referred to in Article 14.",
+   "marks": [
+    [
+     25,
+     98
+    ]
+   ],
+   "ko": "1. 집행위원회는 제3국(third country)에 소재한 사업장(installation)의 사업자(operator)가 요청하는 경우 그 사업자와 사업장에 관한 정보를 제14조에 규정된 CBAM 등록부(CBAM Registry)에 등록하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10",
+   "at": 9,
+   "label": "CBAM 규정 제10조 제3국의 사업자와 사업장의 등록",
+   "en": "(a) determine the embedded emissions calculated in accordance with the methods set out in Annex IV, by type of goods produced at the installation referred to in paragraph 1 of this Article;",
+   "marks": [
+    [
+     4,
+     98
+    ]
+   ],
+   "ko": "(a) 이 조 제1항에 규정된 사업장에서 생산된 제품(goods) 유형별로, 부속서 IV에 규정된 방법에 따라 계산된 내재배출량(embedded emissions)을 결정할 것"
+  },
+  {
+   "act": "32025R2547",
+   "part": "art-10",
+   "at": 1,
+   "label": "내재배출량 산정 방법 이행규정 제10조 사업자의 배출량 보고서",
+   "en": "1. Where the embedded emissions are calculated based on actual emissions, the operators shall prepare an emissions report (‘operator’s emissions report’) and a summary thereof containing at least the information listed in the templates in points 1.1 and 1.2 of Annex IV. Where the embedded emissions of electricity are calculated based on actual emissions, operators shall, in addition, prepare a declarant-specific addendum to the operator’s emissions report containing the information listed in point 1.1.1 of that Annex.",
+   "marks": [
+    [
+     74,
+     121
+    ]
+   ],
+   "ko": "1. 내재배출량(embedded emissions)을 실제배출량(actual emissions)에 근거하여 계산하는 경우, 사업자(operator)는 적어도 부속서 IV 제1.1호 및 제1.2호의 서식에 열거된 정보를 담은 배출량 보고서(이하 ‘사업자 배출량 보고서’)와 그 요약본을 작성하여야 한다. 전력의 내재배출량을 실제배출량에 근거하여 계산하는 경우, 사업자는 추가로 그 부속서 제1.1.1호에 열거된 정보를 담은 사업자 배출량 보고서에 대한 신고인별 부록을 작성하여야 한다."
+  }
+ ]
+}

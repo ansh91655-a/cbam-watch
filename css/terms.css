@@ -1,0 +1,24 @@
+/* 용어집(views/terms.js): 국문 표기, 영문과 약어, 설명, 쓰인 곳을 찾는 길의 네 칸. 설명 아래에 해설서와 근거 조문을 적는다 */
+.term-table { overflow-x: clip; }
+@media (min-width: 641px) { .term-table { overflow: clip; } }   /* 머리줄의 모서리도 틀을 따라 둥글게 */
+.term-table table { table-layout: fixed; }
+.term-table th:nth-child(1) { width: 21%; }
+.term-table th:nth-child(2) { width: 25%; }
+.term-table th:nth-child(4) { width: 96px; }
+.term-abbr { margin-left: 8px; font-size: 0.84rem; font-weight: 700; color: var(--ink); }
+.term-links { display: grid; gap: 2px; margin-top: 5px; }
+.term-links .ref-links { flex-wrap: nowrap; align-items: flex-start; margin: 0; }
+.term-links .ref-name { flex: none; min-width: 5.6em; }
+.term-used { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-s); font-weight: 500; color: var(--ink-3); text-decoration: none; white-space: nowrap; }
+.term-used:is(:hover, :focus-visible) { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .term-table table { table-layout: auto; }
+  /* 쓰인 곳은 이름과 같은 줄의 오른쪽 끝에 놓는다 */
+  .term-table.table-stack tr { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; }
+  .term-table.table-stack td::before { display: none; }
+  .term-table.table-stack td { grid-column: 1 / -1; }
+  .term-table.table-stack td:first-child { grid-column: 1; }
+  .term-table.table-stack td:last-child { grid-area: 1 / 2; color: var(--ink-3); font-size: var(--fs-s); font-weight: 400; }
+  .term-table.table-stack td:last-child::before { display: inline; margin-right: 6px; font-size: inherit; font-weight: 400; }
+  .term-links .ref-links { flex-wrap: wrap; }
+}

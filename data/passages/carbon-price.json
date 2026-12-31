@@ -1,0 +1,2430 @@
+{
+ "deduction": [
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 32,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(29) ‘carbon price’ means the monetary amount paid in a third country, under a carbon emissions reduction scheme, in the form of a tax, levy or fee or in the form of emission allowances under a greenhouse gas emissions trading system, calculated on greenhouse gases covered by such a measure, and released during the production of goods;",
+   "marks": [
+    [
+     20,
+     185
+    ],
+    [
+     235,
+     336
+    ]
+   ],
+   "ko": "(29) ‘탄소가격(carbon price)’이란 제3국에서 탄소 배출 감축 제도에 따라 세금, 부과금 또는 수수료의 형태나 온실가스 배출권거래제에 따른 배출권의 형태로 지불한 금액으로서, 그러한 조치가 적용되고 제품의 생산 중에 방출되는 온실가스에 대하여 계산한 것을 말한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-9",
+   "at": 1,
+   "label": "CBAM 규정 제9조 제3국에서 지불한 탄소가격",
+   "en": "1. Where the embedded emissions are determined on the basis of actual emissions, an authorised CBAM declarant may claim in the CBAM declaration a reduction in the number of CBAM certificates to be surrendered in order to take into account the carbon price paid in a third country for the declared embedded emissions. The reduction may be claimed only if the carbon price has been effectively paid in a third country. In such a case, any rebate or other form of compensation available in that country that would have resulted in a reduction of that carbon price shall be taken into account.",
+   "marks": [
+    [
+     3,
+     208
+    ],
+    [
+     317,
+     416
+    ],
+    [
+     433,
+     588
+    ]
+   ],
+   "ko": "1. 내재배출량(embedded emissions)을 실제배출량(actual emissions)에 근거하여 결정하는 경우, 승인된 CBAM 신고인(authorised CBAM declarant)은 신고된 내재배출량에 대하여 제3국(third country)에서 지불한 탄소가격(carbon price)을 고려하기 위하여, 제출할 CBAM 인증서 수의 차감(reduction of CBAM certificates)을 CBAM 신고서(CBAM declaration)에서 청구할 수 있다. 차감은 탄소가격이 제3국에서 실질적으로 지불된 경우에만 청구할 수 있다. 이 경우 그 탄소가격이 줄어드는 결과를 가져왔을 환급 또는 그 밖의 형태의 보상으로서 그 국가에서 이용할 수 있는 것을 고려하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-9",
+   "at": 4,
+   "label": "CBAM 규정 제9조 제3국에서 지불한 탄소가격",
+   "en": "4. By way of derogation from paragraphs 1, 2 and 3, an authorised CBAM declarant may claim, in the CBAM declaration, a reduction in the number of CBAM certificates to be surrendered in order to take into account the carbon price paid for the declared embedded emissions, by reference to yearly default carbon prices. In such a case, any rebate or other form of compensation available in that country that would have resulted in a reduction of that default carbon price shall be taken into account. The reduction may be claimed only where a carbon price was set by the rules applicable in the third country and a yearly default carbon price can be determined, including on a conservative basis, for that third country. Where the embedded emissions are determined on the basis of default values, a reduction may be claimed only by a reference to yearly default carbon prices.",
+   "marks": [
+    [
+     718,
+     873
+    ]
+   ],
+   "ko": "4. 제1항, 제2항 및 제3항에도 불구하고, 승인된 CBAM 신고인은 신고된 내재배출량에 대하여 지불한 탄소가격을 고려하기 위하여, 연간 기본 탄소가격을 참조하여 제출할 CBAM 인증서 수의 차감을 CBAM 신고서에서 청구할 수 있다. 이 경우 그 기본 탄소가격이 줄어드는 결과를 가져왔을 환급 또는 그 밖의 형태의 보상으로서 그 국가에서 이용할 수 있는 것을 고려하여야 한다. 차감은 제3국에서 적용되는 규칙으로 탄소가격이 정해져 있고, 그 제3국에 대하여 보수적인 기준에 의한 것을 포함하여 연간 기본 탄소가격을 결정할 수 있는 경우에만 청구할 수 있다. 내재배출량을 기본값(default value)에 근거하여 결정하는 경우, 차감은 연간 기본 탄소가격을 참조하는 방법으로만 청구할 수 있다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-6",
+   "at": 5,
+   "label": "CBAM 규정 제6조 CBAM 신고서",
+   "en": "(c) the total number of CBAM certificates to be surrendered, corresponding to the total embedded emissions referred to in point (b) of this paragraph after the reduction that is due on the account of the carbon price paid in a third country in accordance with Article 9 and the adjustment necessary to reflect the extent to which EU ETS allowances are allocated free of charge in accordance with Article 31;",
+   "marks": [
+    [
+     150,
+     376
+    ]
+   ],
+   "ko": "(c) 제출할 CBAM 인증서(CBAM certificate)의 총수. 이 항 (b)호에 규정된 총 내재배출량에 대하여 제9조에 따라 제3국(third country)에서 지불한 탄소가격(carbon price)에 근거한 차감과, 제31조에 따라 EU 배출권(EU ETS allowance)이 무상으로 할당되는 정도를 반영하는 데 필요한 조정을 한 뒤의 배출량에 상응하는 수로 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-9",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제9조 환급 및 그 밖의 형태의 보상",
+   "en": "(a) a reduced rate under a carbon tax, levy or fee;",
+   "marks": [
+    [
+     4,
+     50
+    ]
+   ],
+   "ko": "(a) 탄소에 대한 세금, 부과금 또는 수수료에 따른 감면 세율"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-9",
+   "at": 4,
+   "label": "제3국 탄소가격 차감 이행규정 제9조 환급 및 그 밖의 형태의 보상",
+   "en": "(1) emissions associated with free allowances received by the operator;",
+   "marks": [
+    [
+     4,
+     70
+    ]
+   ],
+   "ko": "(1) 사업자가 받은 무상 배출권과 관련된 배출량"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-9",
+   "at": 7,
+   "label": "제3국 탄소가격 차감 이행규정 제9조 환급 및 그 밖의 형태의 보상",
+   "en": "(c) a refund in monetary value that partially or totally compensates the carbon price paid;",
+   "marks": [
+    [
+     4,
+     90
+    ]
+   ],
+   "ko": "(c) 지불된 탄소가격(carbon price)을 부분적으로 또는 전부 보상하는 금전적 가치의 환불"
+  }
+ ],
+ "rules-to-come": [
+  {
+   "act": "32023R0956",
+   "part": "art-9",
+   "at": 6,
+   "label": "CBAM 규정 제9조 제3국에서 지불한 탄소가격",
+   "en": "5. The Commission is empowered to adopt implementing acts concerning the conversion of the yearly average carbon price effectively paid in accordance with paragraph 1 of this Article and of the yearly default carbon prices determined in accordance with paragraph 4 of this Article into a corresponding reduction of the number of CBAM certificates to be surrendered. Those acts shall also govern the conversion of the carbon price expressed in foreign currency into euro at the yearly average exchange rate, the evidence required of the actual payment of the carbon price, examples of any relevant rebate or other form of compensation referred to in paragraph 1 of this Article, the qualifications of the independent person referred to in paragraph 2 of this Article and the conditions to ascertain that person’s independence. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 29(2).",
+   "marks": [
+    [
+     58,
+     135
+    ]
+   ],
+   "ko": "5. 집행위원회는 이 조 제1항에 따라 실질적으로 지불된 탄소가격(carbon price effectively paid)의 연평균과 이 조 제4항에 따라 결정된 연간 기본 탄소가격을, 제출할 CBAM 인증서 수에서 그에 상응하는 만큼의 차감으로 환산하는 것에 관한 이행법(implementing act)을 채택할 권한을 가진다. 그 이행법은 또한 외화로 표시된 탄소가격을 연평균 환율로 유로로 환산하는 것, 탄소가격의 실제 지불에 관하여 요구되는 증거, 이 조 제1항에 규정된 관련 환급 또는 그 밖의 형태의 보상의 예, 이 조 제2항에 규정된 독립된 자의 자격 및 그 자의 독립성을 확인하는 조건을 규율하여야 한다. 그 이행법은 제29조(2)에 규정된 심사 절차에 따라 채택하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-36",
+   "at": 1,
+   "label": "제3국 탄소가격 차감 이행규정 제36조 발효와 적용",
+   "en": "This Regulation shall enter into force on the third day following that of its publication in the Official Journal of the European Union.",
+   "marks": [
+    [
+     0,
+     136
+    ]
+   ],
+   "ko": "이 규정은 유럽연합 관보에 게재된 날 후 3일째 되는 날에 발효한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-36",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제36조 발효와 적용",
+   "en": "This Regulation shall apply from 1 January 2026.",
+   "marks": [
+    [
+     0,
+     48
+    ]
+   ],
+   "ko": "이 규정은 2026년 1월 1일부터 적용한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-36",
+   "at": 3,
+   "label": "제3국 탄소가격 차감 이행규정 제36조 발효와 적용",
+   "en": "It shall be revised in 2027 at the latest.",
+   "marks": [
+    [
+     0,
+     42
+    ]
+   ],
+   "ko": "이 규정은 늦어도 2027년에 개정하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "recitals",
+   "at": 30,
+   "label": "제3국 탄소가격 차감 이행규정 전문",
+   "en": "(30) To support the assessment carried out by the independent person of the type of eligible evidence, the Commission should publish guidance before the end of the year 2026, and update it regularly thereafter to indicate on a country-by-country basis the documentary evidence that could be considered to meet the evidence requirements set in this Regulation.",
+   "marks": [
+    [
+     103,
+     173
+    ]
+   ],
+   "ko": "(30) 적격 증거의 유형에 대하여 독립된 자가 수행하는 평가를 뒷받침하기 위하여, 집행위원회는 2026년 말 이전에 가이던스를 공표하고 그 뒤 정기적으로 갱신하여, 이 규정에 정해진 증거 요건을 충족하는 것으로 볼 수 있는 증빙 문서를 국가별로 제시하는 것이 바람직하다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "recitals",
+   "at": 49,
+   "label": "제3국 탄소가격 차감 이행규정 전문",
+   "en": "(49) The provisions of this Regulation relate to the yearly average carbon price effectively paid on greenhouse gas emissions released from 1 January 2026. This Regulation should therefore apply from 1 January 2026.",
+   "marks": [
+    [
+     5,
+     155
+    ]
+   ],
+   "ko": "(49) 이 규정의 조항은 2026년 1월 1일부터 배출되는 온실가스 배출량에 대하여 실질적으로 지불된 탄소가격의 연평균과 관련된다. 따라서 이 규정은 2026년 1월 1일부터 적용하는 것이 바람직하다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-7",
+   "at": 3,
+   "label": "제3국 탄소가격 차감 이행규정 제7조 제출하여야 할 CBAM 인증서 수의 차감의 계산",
+   "en": "— ReductionActualCarbonPriceg is the reduction in the number of certificates to be surrendered to account for the carbon price effectively paid;",
+   "marks": [
+    [
+     2,
+     143
+    ]
+   ],
+   "ko": "— ReductionActualCarbonPriceg는 실질적으로 지불된 탄소가격을 반영하기 위한 제출하여야 할 인증서 수의 차감이다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-7",
+   "at": 4,
+   "label": "제3국 탄소가격 차감 이행규정 제7조 제출하여야 할 CBAM 인증서 수의 차감의 계산",
+   "en": "— €EFF_CPg means the effective carbon price, expressed in euro per tonne of good or per MWh, as included in the certification report pursuant to Article 19;",
+   "marks": [
+    [
+     2,
+     155
+    ]
+   ],
+   "ko": "— €EFF_CPg는 제19조에 따른 인증보고서(certification report)에 포함된, 제품 톤당 또는 MWh당 유로로 표시한 실효 탄소가격을 말한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-7",
+   "at": 5,
+   "label": "제3국 탄소가격 차감 이행규정 제7조 제출하여야 할 CBAM 인증서 수의 차감의 계산",
+   "en": "— Ref Price CBAM means the yearly reference price of CBAM certificates, expressed in euro per tonne of CO2e for the year of import;",
+   "marks": [
+    [
+     2,
+     130
+    ]
+   ],
+   "ko": "— Ref Price CBAM은 수입 연도에 대한, CO2e 톤당 유로로 표시한 연간 기준 CBAM 인증서(CBAM certificate) 가격을 말한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-7",
+   "at": 6,
+   "label": "제3국 탄소가격 차감 이행규정 제7조 제출하여야 할 CBAM 인증서 수의 차감의 계산",
+   "en": "— Qg means the quantity of good g declared, expressed in tonnes or MWh.",
+   "marks": [
+    [
+     2,
+     71
+    ]
+   ],
+   "ko": "— Qg는 톤 또는 MWh로 표시한, 신고된 제품 g의 수량을 말한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-7",
+   "at": 15,
+   "label": "제3국 탄소가격 차감 이행규정 제7조 제출하여야 할 CBAM 인증서 수의 차감의 계산",
+   "en": "3. For the purposes of paragraphs 1 and 2, the Commission shall calculate the yearly reference price of CBAM certificates as the average of the price of CBAM certificates published pursuant to Implementing Regulation (EU) 2025/2548 for a given year of import. That average shall be rounded to the nearest cent.",
+   "marks": [
+    [
+     43,
+     258
+    ],
+    [
+     260,
+     310
+    ]
+   ],
+   "ko": "3. 제1항 및 제2항의 목적상, 집행위원회는 CBAM 인증서의 연간 기준가격을 특정 수입 연도에 대하여 이행규정(implementing regulation) (EU) 2025/2548에 따라 공표된 CBAM 인증서 가격(price of CBAM certificates)의 평균으로 계산하여야 한다. 그 평균은 가장 가까운 센트 단위로 반올림하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-7",
+   "at": 16,
+   "label": "제3국 탄소가격 차감 이행규정 제7조 제출하여야 할 CBAM 인증서 수의 차감의 계산",
+   "en": "The Commission shall publish the yearly reference price in the CBAM registry.",
+   "marks": [
+    [
+     0,
+     77
+    ]
+   ],
+   "ko": "집행위원회는 연간 기준가격을 CBAM 등록부(CBAM Registry)에 공표하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-7",
+   "at": 17,
+   "label": "제3국 탄소가격 차감 이행규정 제7조 제출하여야 할 CBAM 인증서 수의 차감의 계산",
+   "en": "Where the yearly reference price cannot yet be established based on all the quarterly or weekly prices of CBAM certificates published for a given year of import, the Commission shall calculate the yearly reference price as the average of the prices of CBAM certificates published during that year.",
+   "marks": [
+    [
+     0,
+     160
+    ]
+   ],
+   "ko": "특정 수입 연도에 대하여 공표된 CBAM 인증서의 모든 분기별 또는 주별 가격에 근거하여 연간 기준가격을 아직 정할 수 없는 경우, 집행위원회는 연간 기준가격을 그 연도 동안 공표된 CBAM 인증서 가격의 평균으로 계산하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-1",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제1조 주제",
+   "en": "(a) the determination of the carbon price effectively paid for the embedded emissions of each good, and the use of yearly default carbon prices for precursors and indirect emissions;",
+   "marks": [
+    [
+     4,
+     181
+    ]
+   ],
+   "ko": "(a) 각 제품의 내재배출량(embedded emissions)에 대하여 실질적으로 지불된 탄소가격(carbon price effectively paid)의 결정, 그리고 전구물질(precursor)과 간접배출량(indirect emissions)에 대한 연간 기본 탄소가격의 사용"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-1",
+   "at": 7,
+   "label": "제3국 탄소가격 차감 이행규정 제1조 주제",
+   "en": "(f) the qualifications of the independent person referred to in Article 9(2) of Regulation (EU) 2023/956 who certifies the evidence referred to in Article 7 (the ‘independent person’) and the conditions to ascertain that person’s qualifications and independence.",
+   "marks": [
+    [
+     4,
+     131
+    ]
+   ],
+   "ko": "(f) 제7조에 규정된 증거를 인증하는 규정 (EU) 2023/956 제9조(2)에 규정된 독립된 자(이하 ‘독립된 자’)의 자격, 그리고 그 자의 자격과 독립성을 확인하기 위한 조건"
+  }
+ ],
+ "mechanisms": [
+  {
+   "act": "32026R2498",
+   "part": "art-2",
+   "at": 4,
+   "label": "제3국 탄소가격 차감 이행규정 제2조 정의",
+   "en": "(3) ‘carbon price mechanism’ means carbon tax, carbon fee or carbon levy, or an emissions trading system;",
+   "marks": [
+    [
+     4,
+     104
+    ]
+   ],
+   "ko": "(3) ‘탄소가격제도(carbon price mechanism)’란 탄소세, 탄소 수수료 또는 탄소 부과금, 또는 배출권거래제를 말한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-2",
+   "at": 6,
+   "label": "제3국 탄소가격 차감 이행규정 제2조 정의",
+   "en": "(5) ‘baseline-and-credit emission trading system’ means the form of emission trading system where a baseline is established as an emission limit under which no carbon price is due and tradable emission credits are issued to entities that emit less than the baseline, and where emissions credits must be purchased by entities emitting more than the baseline;",
+   "marks": [
+    [
+     4,
+     356
+    ]
+   ],
+   "ko": "(5) ‘기준선-크레딧 방식의 배출권거래제’란 탄소가격(carbon price)이 부과되지 않는 배출 한도로서 기준선이 정해지고, 기준선보다 적게 배출하는 주체에게 거래 가능한 배출 크레딧이 발행되며, 기준선보다 많이 배출하는 주체는 배출 크레딧을 구매하여야 하는 형태의 배출권거래제를 말한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-4",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제4조 탄소가격제도의 유형",
+   "en": "(a) an emissions trading system, including baseline-and-credit system; or",
+   "marks": [
+    [
+     4,
+     73
+    ]
+   ],
+   "ko": "(a) 기준선-크레딧 방식의 제도를 포함한 배출권거래제, 또는"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-4",
+   "at": 4,
+   "label": "제3국 탄소가격 차감 이행규정 제4조 탄소가격제도의 유형",
+   "en": "(1) a fuel-based carbon tax, levy or fee; or",
+   "marks": [
+    [
+     4,
+     44
+    ]
+   ],
+   "ko": "(1) 연료 기반의 탄소에 대한 세금, 부과금 또는 수수료, 또는"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-4",
+   "at": 5,
+   "label": "제3국 탄소가격 차감 이행규정 제4조 탄소가격제도의 유형",
+   "en": "(2) a point-source carbon tax, levy or fee.",
+   "marks": [
+    [
+     4,
+     43
+    ]
+   ],
+   "ko": "(2) 배출원 기반의 탄소에 대한 세금, 부과금 또는 수수료"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-4",
+   "at": 6,
+   "label": "제3국 탄소가격 차감 이행규정 제4조 탄소가격제도의 유형",
+   "en": "2. The carbon price mechanisms listed in Annex II shall be considered as meeting the definition set under paragraph 1.",
+   "marks": [
+    [
+     3,
+     118
+    ]
+   ],
+   "ko": "2. 부속서 II에 수록된 탄소가격제도는 제1항에 정해진 정의를 충족하는 것으로 본다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-4",
+   "at": 7,
+   "label": "제3국 탄소가격 차감 이행규정 제4조 탄소가격제도의 유형",
+   "en": "3. Where a carbon price mechanism is not listed in Annex II, the Commission shall assess whether that mechanism meets the definition under paragraph 1 and, where applicable, consider the inclusion of that mechanism in Annex II through a revision of this Regulation.",
+   "marks": [
+    [
+     61,
+     264
+    ]
+   ],
+   "ko": "3. 탄소가격제도가 부속서 II에 수록되지 않은 경우, 집행위원회는 그 제도가 제1항에 따른 정의를 충족하는지 평가하여야 하며, 해당하는 경우 이 규정의 개정을 통하여 그 제도를 부속서 II에 포함하는 것을 검토하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-ii",
+   "at": 1,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 II 탄소가격제도의 유형",
+   "en": "The list of types of carbon price mechanisms mentioned under this Annex is not exhaustive, and does not prejudge the possibility for the independent person to assess additional types of carbon price mechanisms.",
+   "marks": [
+    [
+     0,
+     210
+    ]
+   ],
+   "ko": "이 부속서에 열거된 탄소가격제도(carbon price mechanism) 유형의 목록은 모든 유형을 망라한 것이 아니며, 독립된 자가 다른 유형의 탄소가격제도를 평가할 가능성을 배제하지 않는다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "recitals",
+   "at": 8,
+   "label": "제3국 탄소가격 차감 이행규정 전문",
+   "en": "(8) The Commission should review and update where necessary the list of carbon price mechanisms on a yearly basis, with the view to cover as many carbon price mechanisms as possible. For the purpose of updating the list of carbon price mechanisms, the Commission may receive and process any request from relevant third-country jurisdictions, describing the relevant features of the carbon price mechanism. The Commission may also receive requests from competent authorities, including on the basis of consultations between competent authorities and authorised CBAM declarants, to assess a carbon price mechanism that is not listed under this Regulation. The Commission should cover in its assessment those unlisted carbon price mechanisms which are used or intended to be used in claims for the deduction of the carbon price paid effectively paid. To ensure an homogenous and consistent deduction of the carbon price effectively paid, the Commission should communicate without delay the results of its assessment with competent authorities via the CBAM registry.",
+   "marks": [
+    [
+     4,
+     113
+    ]
+   ],
+   "ko": "(8) 집행위원회는 가능한 한 많은 탄소가격제도를 포함하기 위하여 탄소가격제도의 목록을 매년 검토하고 필요한 경우 갱신하는 것이 바람직하다. 탄소가격제도의 목록을 갱신하기 위하여, 집행위원회는 탄소가격제도의 관련 특징을 기술한 관련 제3국 관할권의 모든 요청을 접수하고 처리할 수 있다. 집행위원회는 또한 관할당국(competent authority)과 승인된 CBAM 신고인 사이의 협의에 근거한 것을 포함하여, 이 규정에 수록되지 않은 탄소가격제도를 평가해 달라는 관할당국의 요청을 접수할 수 있다. 집행위원회는 실질적으로 지불된 탄소가격의 차감 청구에 사용되거나 사용될 예정인 수록되지 않은 탄소가격제도를 그 평가에서 다루는 것이 바람직하다. 실질적으로 지불된 탄소가격의 균질하고 일관된 차감을 보장하기 위하여, 집행위원회는 그 평가 결과를 CBAM 등록부를 통하여 관할당국에 지체 없이 전달하는 것이 바람직하다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "recitals",
+   "at": 13,
+   "label": "제3국 탄소가격 차감 이행규정 전문",
+   "en": "(13) To ensure an equivalence between the carbon price paid in a third country and the carbon price paid under the EU ETS, only carbon prices paid on specific embedded emissions under a carbon price mechanism in a third country should give rise to a reduction in the number of CBAM certificates to be surrendered where that scheme takes the form of a tax, levy or fee or of emission allowances under a greenhouse gas emissions trading system that is binding in nature and imposes compliance obligations on all operators active in the relevant sectors covered by that mechanism. Targeted, transparent, and generally applicable exemptions for small installations within a given sector, similar to the thresholds defined in Annex I to Directive 2003/87/EC of the European Parliament and of the Council (4) should not jeopardise this principle. This principle should ensure that the environmental objective of the carbon price mechanism can be considered broadly equivalent to the EU ETS in fostering the decarbonisation in CBAM sectors. A carbon price effectively paid under a carbon price mechanism should set the same pricing obligation on the emissions released for producing all goods of an installation, irrespective of the destination of the goods. Under this principle, a carbon price paid only on embedded emissions of exported goods would not be eligible for a reduction of the CBAM liability.",
+   "marks": [
+    [
+     442,
+     576
+    ],
+    [
+     1097,
+     1250
+    ],
+    [
+     1274,
+     1398
+    ]
+   ],
+   "ko": "(13) 제3국에서 지불된 탄소가격과 EU 배출권거래제에 따라 지불된 탄소가격 사이의 동등성을 보장하기 위하여, 제3국의 탄소가격제도에 따라 고유 내재배출량(specific embedded emissions)에 대하여 지불된 탄소가격만이, 그 제도가 세금, 부과금 또는 수수료의 형태이거나 구속력이 있고 그 제도가 적용되는 관련 부문에서 활동하는 모든 사업자에게 이행 의무를 부과하는 온실가스 배출권거래제에 따른 배출권의 형태인 경우에, 제출하여야 할 CBAM 인증서 수의 차감을 발생시키는 것이 바람직하다. 유럽의회 및 이사회 지침 2003/87/EC (4) 부속서 I에 정해진 기준과 유사한, 특정 부문 안의 소규모 사업장에 대한 표적화되고 투명하며 일반적으로 적용되는 면제는 이 원칙을 훼손하지 않는 것이 바람직하다. 이 원칙은 탄소가격제도의 환경적 목적이 CBAM 부문의 탈탄소화를 촉진한다는 점에서 EU 배출권거래제와 대체로 동등한 것으로 볼 수 있도록 하는 것이 바람직하다. 탄소가격제도에 따라 실질적으로 지불된 탄소가격은 제품의 목적지와 관계없이 사업장의 모든 제품을 생산하기 위하여 배출된 배출량에 동일한 가격 부과 의무를 설정하는 것이 바람직하다. 이 원칙에 따르면, 수출 제품의 내재배출량에 대해서만 지불된 탄소가격은 CBAM 부담의 차감 대상이 되지 않는다."
+  }
+ ],
+ "method": [
+  {
+   "act": "32026R2498",
+   "part": "art-3",
+   "at": 1,
+   "label": "제3국 탄소가격 차감 이행규정 제3조 각 제품의 내재배출량에 대하여 실질적으로 지불된 탄소가격의 결정",
+   "en": "1. The operator shall determine the carbon price effectively paid for the embedded emissions attributed to each good produced by the installation in accordance with the methodology set out in Annex I.",
+   "marks": [
+    [
+     3,
+     200
+    ]
+   ],
+   "ko": "1. 사업자(operator)는 부속서 I에 규정된 방법론에 따라 사업장(installation)이 생산한 각 제품에 귀속된 내재배출량(embedded emissions)에 대하여 실질적으로 지불된 탄소가격(carbon price effectively paid)을 결정하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-3",
+   "at": 3,
+   "label": "제3국 탄소가격 차감 이행규정 제3조 각 제품의 내재배출량에 대하여 실질적으로 지불된 탄소가격의 결정",
+   "en": "3. The reporting period for the determination of the carbon price effectively paid shall be the same as the reporting period referred to in the verification report pursuant to Article 6 of Implementing Regulation (EU) 2025/2546.",
+   "marks": [
+    [
+     3,
+     163
+    ]
+   ],
+   "ko": "3. 실질적으로 지불된 탄소가격을 결정하기 위한 보고기간(reporting period)은 이행규정(implementing regulation) (EU) 2025/2546 제6조에 따른 검증보고서(verification report)에 적힌 보고기간과 같은 것으로 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-3",
+   "at": 4,
+   "label": "제3국 탄소가격 차감 이행규정 제3조 각 제품의 내재배출량에 대하여 실질적으로 지불된 탄소가격의 결정",
+   "en": "4. Where the embedded emissions are subject to different carbon price mechanisms, the carbon prices effectively paid under those mechanisms shall be aggregated for each good produced by the installation in accordance with point 7.3 of Annex I.",
+   "marks": [
+    [
+     82,
+     202
+    ]
+   ],
+   "ko": "4. 내재배출량에 서로 다른 탄소가격제도(carbon price mechanism)가 적용되는 경우, 그 제도에 따라 실질적으로 지불된 탄소가격(carbon price)은 부속서 I 제7.3호에 따라 사업장이 생산한 각 제품에 대하여 합산하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 4,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(1) ‘CPM emissions’ means emissions reported and confirmed under the carbon price mechanism;",
+   "marks": [
+    [
+     4,
+     91
+    ]
+   ],
+   "ko": "(1) ‘CPM 배출량’이란 탄소가격제도(carbon price mechanism)에 따라 보고되고 확인된 배출량을 말한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 11,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(8) ‘international carbon credit’ means a carbon credit related to a mitigation activity implemented in a country other than the country of production of a good.",
+   "marks": [
+    [
+     4,
+     160
+    ]
+   ],
+   "ko": "(8) ‘국제 탄소크레딧’이란 제품의 생산국이 아닌 국가에서 시행된 감축활동과 관련된 탄소크레딧을 말한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 14,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(a) determine the carbon price paid per tonne of CPM emissions, expressed in euro per tCO2e, in accordance with section 3, for each carbon price mechanism covering greenhouse gas emissions released during the production of goods;",
+   "marks": [
+    [
+     4,
+     121
+    ]
+   ],
+   "ko": "(a) 제품의 생산 중에 배출된 온실가스 배출량을 포함하는 각 탄소가격제도에 대하여, 제3호에 따라 CPM 배출량 톤당 지불된 탄소가격(carbon price)을 tCO2e당 유로로 표시하여 결정한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 15,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(b) attribute the CPM emissions to each good, in accordance with section 4, for each carbon price mechanism covering greenhouse gas emissions released during the production of goods;",
+   "marks": [
+    [
+     4,
+     74
+    ]
+   ],
+   "ko": "(b) 제품의 생산 중에 배출된 온실가스 배출량을 포함하는 각 탄소가격제도에 대하여, 제4호에 따라 CPM 배출량을 각 제품에 귀속한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 16,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(c) attribute the rebate or other forms of compensation on emissions to each good, in accordance with section 5, for each carbon price mechanism covering greenhouse gas emissions released during the production of goods;",
+   "marks": [
+    [
+     4,
+     111
+    ]
+   ],
+   "ko": "(c) 제품의 생산 중에 배출된 온실가스 배출량을 포함하는 각 탄소가격제도에 대하여, 제5호에 따라 배출량에 대한 환급 또는 그 밖의 형태의 보상을 각 제품에 귀속한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 17,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(d) attribute the carbon price effectively paid to specific embedded emissions and determine data points that are necessary for the CBAM declarant, in accordance with section 6, for each carbon price mechanism covering greenhouse gas emissions released during the production of goods;",
+   "marks": [
+    [
+     4,
+     176
+    ]
+   ],
+   "ko": "(d) 제품의 생산 중에 배출된 온실가스 배출량을 포함하는 각 탄소가격제도에 대하여, 제6호에 따라 실질적으로 지불된 탄소가격을 고유 내재배출량에 귀속하고 CBAM 신고인(CBAM declarant)에게 필요한 데이터 점을 결정한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 18,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(e) convert the carbon price effectively paid to euro and aggregate the total carbon price effectively paid on specific embedded emissions, in accordance with section 7.",
+   "marks": [
+    [
+     4,
+     168
+    ]
+   ],
+   "ko": "(e) 제7호에 따라 실질적으로 지불된 탄소가격을 유로로 환산하고 고유 내재배출량에 대하여 실질적으로 지불된 탄소가격의 총액을 합산한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 48,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "Where an emissions trading system is applicable, the total carbon price paid on direct emissions in equation 1 and the total carbon price paid on indirect emissions in equation 2 shall be established separately by the weighted average auctioning price of the compliance unit over the reporting period, expressed in price per tonne of CO2e, made available by the relevant authorities responsible for the emissions trading system.",
+   "marks": [
+    [
+     179,
+     427
+    ]
+   ],
+   "ko": "배출권거래제가 적용되는 경우, 식 1의 직접배출량에 대하여 지불된 탄소가격의 총액과 식 2의 간접배출량에 대하여 지불된 탄소가격의 총액은 배출권거래제를 담당하는 관련 당국이 이용할 수 있게 한, 보고기간 동안의 이행 단위의 가중평균 경매가격으로서 CO2e 톤당 가격으로 표시한 것으로 각각 정하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 49,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "Where the weighted average auction price of the compliance unit is not available for the reporting period, the average exchange price of the compliance unit on the recognised secondary market as published by the public authority responsible for the management of the secondary market shall be applied. If the average exchange price is not published by the responsible public authority or evidence of that published exchange price cannot be provided, the average exchange price as published by the exchange or trading platform that is authorised and supervised by the jurisdiction’s authorities shall be applied.",
+   "marks": [
+    [
+     107,
+     300
+    ]
+   ],
+   "ko": "보고기간에 대하여 이행 단위의 가중평균 경매가격을 이용할 수 없는 경우, 유통시장의 관리를 담당하는 공공 당국이 공표한, 인정된 유통시장에서의 이행 단위의 평균 거래가격을 적용하여야 한다. 담당 공공 당국이 평균 거래가격을 공표하지 않거나 그 공표된 거래가격의 증거를 제공할 수 없는 경우, 그 관할권의 당국이 승인하고 감독하는 거래소 또는 거래 플랫폼이 공표한 평균 거래가격을 적용하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 50,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "By way of derogation from the first subparagraph, CPDIR and CPIND in equations 1 and 2, respectively, may be established based on the average of the cost price of the operator’s compliance units at the time of purchase. When determining this average, the operator shall only take into account those compliance units that are in the account of the emissions trading system’s registry at the end of the reporting period that is used for reporting embedded emissions.",
+   "marks": [
+    [
+     102,
+     218
+    ],
+    [
+     251,
+     417
+    ]
+   ],
+   "ko": "제1단에도 불구하고, 식 1의 CPDIR과 식 2의 CPIND는 각각 사업자의 이행 단위의 구매(purchase) 시점 원가의 평균에 근거하여 정할 수 있다. 이 평균을 결정할 때, 사업자는 내재배출량의 보고에 사용되는 보고기간 말에 배출권거래제 등록부의 계정에 있는 이행 단위만을 고려하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 52,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "Where a point-source carbon tax is applicable, CPDIR and CPIND in equations 1 and 2, respectively, shall be established separately by the applicable carbon tax rate, expressed in carbon price paid per tonne of CO2e.",
+   "marks": [
+    [
+     99,
+     214
+    ]
+   ],
+   "ko": "배출원 기반 탄소세가 적용되는 경우, 식 1의 CPDIR과 식 2의 CPIND는 각각 CO2e 톤당 지불된 탄소가격으로 표시한 적용 탄소세율로 따로 정하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 53,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "If a reduced carbon tax rate is paid in accordance with the legislation established under the carbon tax, the carbon price rate shall be that reduced carbon tax rate expressed in carbon price paid per tonne of CPM emissions associated with direct or indirect emissions.",
+   "marks": [
+    [
+     106,
+     165
+    ]
+   ],
+   "ko": "탄소세에 따라 제정된 법령에 따라 감면된 탄소세율이 지불되는 경우, 탄소가격 세율은 직접배출량 또는 간접배출량과 관련된 CPM 배출량 톤당 지불된 탄소가격으로 표시한 그 감면된 탄소세율로 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 54,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "Where the carbon tax rate was modified during the reporting period, a time weighted average carbon price rate shall be established, summing up the original carbon price rate and the modified carbon price rate in proportion to their respective application period over the reporting period.",
+   "marks": [
+    [
+     68,
+     130
+    ]
+   ],
+   "ko": "보고기간 동안 탄소세율이 변경된 경우, 원래의 탄소가격 세율과 변경된 탄소가격 세율을 보고기간 중 각각의 적용 기간에 비례하여 합산하여 시간가중평균 탄소가격 세율을 정하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 56,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "Where a fuel-based carbon tax is applicable to fuels consumed by the installation, CPDIR in equation 1 and CPIND in equation 2 shall be established separately on the basis of the weighted average carbon tax rate for the fuels that are subject to the carbon tax.",
+   "marks": [
+    [
+     127,
+     260
+    ]
+   ],
+   "ko": "연료 기반 탄소세가 사업장이 소비한 연료에 적용되는 경우, 식 1의 CPDIR과 식 2의 CPIND는 탄소세가 부과되는 연료에 대한 가중평균 탄소세율에 근거하여 따로 정하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 87,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "Where the compliance option consists of using carbon credits to meet the compliance obligations under an emissions trading system or carbon tax system, CPCOi is the carbon price of the carbon credits used to meet the compliance obligations under an emissions trading system or carbon tax, expressed in the jurisdiction’s local currency unit. The reported price paid for carbon credits (CPCOi ) shall not exceed the carbon price of other compliance options under the emission trading system or carbon tax, as determined under sections 3.3.1, 3.3.2 and 3.3.3.",
+   "marks": [
+    [
+     342,
+     503
+    ]
+   ],
+   "ko": "이행 방식이 배출권거래제 또는 탄소세 제도에 따른 이행 의무를 충족하기 위하여 탄소크레딧을 사용하는 것으로 이루어지는 경우, CPCOi는 배출권거래제 또는 탄소세에 따른 이행 의무를 충족하기 위하여 사용된 탄소크레딧의 탄소가격으로서, 그 관할권의 현지 통화 단위로 표시한 것이다. 보고된 탄소크레딧에 대하여 지불된 가격(CPCOi )은 제3.3.1호, 제3.3.2호 및 제3.3.3호에 따라 결정된 배출권거래제 또는 탄소세에 따른 다른 이행 방식의 탄소가격을 초과해서는 안 된다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 88,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "Where the operator has not purchased the carbon credits used to meet the compliance obligations under an emissions trading system or carbon tax, a price of zero shall be assigned to CPM emissions covered by those carbon credits unless the operator can provide evidence of their market price based on evidence defined in section 3.5.4.",
+   "marks": [
+    [
+     145,
+     290
+    ]
+   ],
+   "ko": "사업자가 배출권거래제 또는 탄소세에 따른 이행 의무를 충족하기 위하여 사용된 탄소크레딧을 구매하지 않은 경우, 그 탄소크레딧이 적용되는 CPM 배출량에는 0의 가격을 부여하여야 한다. 다만, 사업자가 제3.5.4호에 규정된 증거에 근거하여 그 시장가격의 증거를 제공할 수 있는 경우는 제외한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 89,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "For the purpose of determining the carbon price paid, international carbon credits pursuant to Article 6.2 and 6.4 of the Paris Agreement used to meet the compliance obligations under an emissions trading system or carbon tax may only be claimed to a maximum of 10 % of the reported and confirmed CPM emissions covered by that specific third-country carbon price mechanism, so that EMco corresponding to evidenced international carbon credits meeting the conditions set out in section 3.5.4 shall not exceed the following percentages:",
+   "marks": [
+    [
+     226,
+     372
+    ]
+   ],
+   "ko": "지불된 탄소가격을 결정하기 위하여, 배출권거래제 또는 탄소세에 따른 이행 의무를 충족하기 위하여 사용된 파리협정 제6.2조 및 제6.4조에 따른 국제 탄소크레딧은 그 특정 제3국 탄소가격제도가 적용되는 보고되고 확인된 CPM 배출량의 최대 10%까지만 청구할 수 있으며, 따라서 제3.5.4호에 규정된 조건을 충족하는 증거가 있는 국제 탄소크레딧에 해당하는 EMco는 다음 백분율을 초과해서는 안 된다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 92,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "Where more than 10 % of the reported and confirmed direct or indirect CPM emissions as applicable are covered by such international carbon credits, a price of zero shall be assigned to CPM emissions covered by international carbon credits in excess of this 10 % threshold and the average carbon price paid for these international carbon credits shall be assigned to 10 % of the reported and confirmed direct or indirect CPM emissions as applicable.",
+   "marks": [
+    [
+     148,
+     271
+    ]
+   ],
+   "ko": "경우에 따라 보고되고 확인된 직접 또는 간접 CPM 배출량의 10%를 넘는 양에 그러한 국제 탄소크레딧이 적용되는 경우, 이 10% 임계값을 초과하는 국제 탄소크레딧이 적용되는 CPM 배출량에는 0의 가격을 부여하여야 하며, 이러한 국제 탄소크레딧에 대하여 지불된 평균 탄소가격은 경우에 따라 보고되고 확인된 직접 또는 간접 CPM 배출량의 10%에 부여하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 106,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "The rebate or other form of compensation rate per tonne of emissions associated with the refund in monetary value shall be subtracted from the carbon price rate per tonne of CPM emissions associated with direct emissions or indirect emissions by using:",
+   "marks": [
+    [
+     0,
+     187
+    ]
+   ],
+   "ko": "금전적 가치의 반환과 관련된 배출량 톤당 환급 또는 그 밖의 형태의 보상의 비율은 다음을 사용하여 직접배출량 또는 간접배출량과 관련된 CPM 배출량 톤당 탄소가격 세율에서 빼야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 201,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "Where the CPM reporting period is not the same as the reporting period used for reporting embedded emissions, the operator shall use the relevant data on CPM emission from two consecutive CPM reporting periods and attribute these data to the reporting period that is used for reporting embedded emissions in accordance with Article 7 of Implementing Regulation (EU) 2025/2547, based on at least monthly monitoring.",
+   "marks": [
+    [
+     110,
+     304
+    ],
+    [
+     377,
+     413
+    ]
+   ],
+   "ko": "CPM 보고기간이 내재배출량의 보고에 사용되는 보고기간과 같지 않은 경우, 사업자는 연속하는 두 CPM 보고기간의 CPM 배출량에 관한 관련 데이터를 사용하여, 적어도 월별 모니터링에 근거하여 이행규정 (EU) 2025/2547 제7조에 따라 그 데이터를 내재배출량의 보고에 사용되는 보고기간에 귀속하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 229,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(a) emissions associated with free allowances that are received by the operator and for which no carbon price has been paid;",
+   "marks": [
+    [
+     4,
+     123
+    ]
+   ],
+   "ko": "(a) 사업자가 받고 탄소가격이 지불되지 않은 무상 배출권과 관련된 배출량"
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 230,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(b) emissions that are below an emission intensity baseline that are exempted from payment of a carbon price under a baseline-and-credit emission trading system;",
+   "marks": [
+    [
+     4,
+     160
+    ]
+   ],
+   "ko": "(b) 기준선-크레딧 방식 배출권거래제에 따라 탄소가격의 지불이 면제되는, 배출집약도 기준선 아래의 배출량"
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 231,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(c) emissions that are below a threshold under which no carbon price is due;",
+   "marks": [
+    [
+     4,
+     75
+    ]
+   ],
+   "ko": "(c) 탄소가격이 부과되지 않는 임계값 아래의 배출량"
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 246,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "The operator shall attribute emissions associated with rebates and other forms of compensation from two consecutive CPM reporting periods in the same proportions as emissions are attributed under section 4.1 in order to match the reporting period that is used for reporting embedded emissions.",
+   "marks": [
+    [
+     0,
+     207
+    ]
+   ],
+   "ko": "사업자는 내재배출량의 보고에 사용되는 보고기간에 맞추기 위하여, 연속하는 두 CPM 보고기간의 환급 및 그 밖의 형태의 보상과 관련된 배출량을 제4.1호에 따라 배출량을 귀속하는 것과 같은 비율로 귀속하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 290,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "— EFF_CPDIRg is the total carbon price effectively paid on specific embedded emissions (direct emissions), expressed in price per tonne of good;",
+   "marks": [
+    [
+     2,
+     143
+    ]
+   ],
+   "ko": "— EFF_CPDIRg는 고유 내재배출량(직접배출량)에 대하여 실질적으로 지불된 탄소가격의 총액으로서, 제품 톤당 가격으로 표시한 것이다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 292,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "— EMDIRg is the total direct emissions within the reporting period attributed to the quantity of production of each tonne of good per CN code, in accordance with section 4, expressed in tonne of CO2e per tonne of good;",
+   "marks": [
+    [
+     2,
+     141
+    ]
+   ],
+   "ko": "— EMDIRg는 제4호에 따라 CN 코드별 제품 톤 단위의 생산량에 귀속된 보고기간 내 총 직접배출량으로서, 제품 톤당 CO2e 톤으로 표시한 것이다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 294,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "— Rebated_EMDIRg is the rebate or other forms of compensation on direct emissions within the reporting period attributed to the quantity of production of each tonne of good per CN code, expressed in tonne of CO2e per tonne of good;",
+   "marks": [
+    [
+     2,
+     184
+    ]
+   ],
+   "ko": "— Rebated_EMDIRg는 CN 코드별 제품 톤 단위의 생산량에 귀속된 보고기간 내 직접배출량에 대한 환급 또는 그 밖의 형태의 보상으로서, 제품 톤당 CO2e 톤으로 표시한 것이다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 296,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "— EFF_CPDIR is the effective carbon price paid per tonne of CPM emissions covered by direct emissions, as determined in accordance with section 3.4;",
+   "marks": [
+    [
+     2,
+     147
+    ]
+   ],
+   "ko": "— EFF_CPDIR은 제3.4호에 따라 결정된, 직접배출량에 해당하는 CPM 배출량 톤당 지불된 실효 탄소가격이다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 300,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "Where a certification report was established for the certification of the carbon price effectively paid on the specific embedded emissions of the precursor in accordance with Article 15(2), the operator producing the goods shall use the certified carbon price effectively paid for each precursor included in this certified operator’s carbon price report, provided the conditions in Article 15(2) are met.",
+   "marks": [
+    [
+     190,
+     353
+    ]
+   ],
+   "ko": "제15조(2)에 따라 전구물질의 고유 내재배출량에 대하여 실질적으로 지불된 탄소가격의 인증을 위한 인증보고서가 작성된 경우, 제품을 생산하는 사업자는 제15조(2)의 조건이 충족되었을 것을 조건으로, 이 인증된 사업자의 탄소가격 보고서에 포함된 각 전구물질에 대하여 인증된 실질적으로 지불된 탄소가격을 사용하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 301,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "By way of derogation from the first subparagraph, the operator may use the relevant default carbon price for the specific embedded emissions of the precursor produced outside the installation, after converting this default carbon price expressed per tonne of CO2e into the corresponding price per tonne of precursor, based on the embedded emission of that precursor.",
+   "marks": [
+    [
+     50,
+     191
+    ]
+   ],
+   "ko": "제1단에도 불구하고, 사업자는 CO2e 톤당으로 표시된 해당 기본 탄소가격을 그 전구물질의 내재배출량에 근거하여 전구물질 톤당 상응하는 가격으로 환산한 뒤, 사업장 밖에서 생산된 전구물질의 고유 내재배출량에 대하여 그 기본 탄소가격을 사용할 수 있다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 333,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "The carbon price determined in accordance with section 6.1 and effectively paid in the local jurisdiction currency shall be converted to euro at the annual average exchange rate in accordance with Article 6 using:",
+   "marks": [
+    [
+     115,
+     206
+    ]
+   ],
+   "ko": "제6.1호에 따라 결정되고 현지 관할권 통화로 실질적으로 지불된 탄소가격은 다음을 사용하여 제6조에 따른 연평균 환율로 유로로 환산하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-9",
+   "at": 7,
+   "label": "제3국 탄소가격 차감 이행규정 제9조 환급 및 그 밖의 형태의 보상",
+   "en": "(c) a refund in monetary value that partially or totally compensates the carbon price paid;",
+   "marks": [
+    [
+     4,
+     90
+    ]
+   ],
+   "ko": "(c) 지불된 탄소가격(carbon price)을 부분적으로 또는 전부 보상하는 금전적 가치의 환불"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-9",
+   "at": 10,
+   "label": "제3국 탄소가격 차감 이행규정 제9조 환급 및 그 밖의 형태의 보상",
+   "en": "3. By way of derogation from paragraph 1, where the installation subject to a carbon price mechanism benefits from a subsidy financed by the revenues generated by the carbon price mechanism and whose aim is to reduce the emissions of the installation, the value of the subsidy shall not be taken into account as a rebate or other form of compensation to establish the carbon price effectively paid, provided that all of the following conditions are fulfilled:",
+   "marks": [
+    [
+     252,
+     458
+    ]
+   ],
+   "ko": "3. 제1항의 예외로서, 탄소가격제도가 적용되는 사업장(installation)이 탄소가격제도에서 발생한 수입으로 재원이 마련되고 사업장의 배출량 감축을 목적으로 하는 보조금의 혜택을 받는 경우, 다음 조건이 모두 충족되면 그 보조금의 가치는 실질적으로 지불된 탄소가격(carbon price effectively paid)을 정하기 위한 환급 또는 그 밖의 형태의 보상으로 고려하지 않는다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-9",
+   "at": 16,
+   "label": "제3국 탄소가격 차감 이행규정 제9조 환급 및 그 밖의 형태의 보상",
+   "en": "(f) the subsidy granted to the installation has led to a reduction of the emissions of the beneficiary installation, or the beneficiary installation has used the subsidy to take concrete measures to reduce the greenhouse gas emissions in line with the authorities’ decision for granting the subsidy.",
+   "marks": [
+    [
+     0,
+     115
+    ]
+   ],
+   "ko": "(f) 사업장에 지급된 보조금이 수혜 사업장의 배출량 감축으로 이어졌거나, 수혜 사업장이 보조금 지급에 관한 당국의 결정에 따라 온실가스 배출량을 감축하기 위한 구체적인 조치를 취하는 데 보조금을 사용하였을 것"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-9",
+   "at": 17,
+   "label": "제3국 탄소가격 차감 이행규정 제9조 환급 및 그 밖의 형태의 보상",
+   "en": "4. Where an operator of an installation subject to a carbon price mechanism is entitled to a rebate or other form of compensation but the operator is not able to provide evidence of the amount of rebate or other form of compensation to be deducted, the operator shall not be entitled to any deduction from the carbon price effectively paid.",
+   "marks": [
+    [
+     249,
+     339
+    ]
+   ],
+   "ko": "4. 탄소가격제도가 적용되는 사업장의 사업자가 환급 또는 그 밖의 형태의 보상을 받을 자격이 있으나 차감할 환급 또는 그 밖의 형태의 보상의 금액에 대한 증거를 제공할 수 없는 경우, 그 사업자는 실질적으로 지불된 탄소가격에 따른 차감을 전혀 받을 수 없다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-9",
+   "at": 18,
+   "label": "제3국 탄소가격 차감 이행규정 제9조 환급 및 그 밖의 형태의 보상",
+   "en": "However, where an operator of an installation subject to a carbon price mechanism is entitled to a rebate or other form of compensation whose amount is officially established by the relevant authority, or whose maximum amount can be ascertained by the independent person, but which has not yet been received by the operator, the officially established amount or the maximum amount of the rebate or other form of compensation that is due shall be taken into account in order to establish the carbon price effectively paid.",
+   "marks": [
+    [
+     325,
+     520
+    ]
+   ],
+   "ko": "다만, 탄소가격제도가 적용되는 사업장의 사업자가 관련 당국이 그 금액을 공식적으로 확정하였거나 독립된 자가 그 최대 금액을 확인할 수 있으나 사업자가 아직 받지 않은 환급 또는 그 밖의 형태의 보상을 받을 자격이 있는 경우, 실질적으로 지불된 탄소가격을 정하기 위하여 받을 환급 또는 그 밖의 형태의 보상의 공식적으로 확정된 금액 또는 최대 금액을 고려하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-9",
+   "at": 19,
+   "label": "제3국 탄소가격 차감 이행규정 제9조 환급 및 그 밖의 형태의 보상",
+   "en": "In addition, where an operator of an installation subject to a carbon price mechanism is entitled to a rebate or other form of compensation but can prove, based on formal written confirmation from the relevant authorities, that it has not requested it, or the request has been rejected, that rebate or other form of compensation shall not be taken into account in order to determine the carbon price effectively paid.",
+   "marks": [
+    [
+     144,
+     285
+    ]
+   ],
+   "ko": "또한 탄소가격제도가 적용되는 사업장의 사업자가 환급 또는 그 밖의 형태의 보상을 받을 자격이 있으나 관련 당국의 공식 서면 확인에 근거하여 그 보상을 요청하지 않았거나 그 요청이 거부되었음을 입증할 수 있는 경우, 그 환급 또는 그 밖의 형태의 보상은 실질적으로 지불된 탄소가격을 결정하기 위하여 고려하지 않는다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "recitals",
+   "at": 26,
+   "label": "제3국 탄소가격 차감 이행규정 전문",
+   "en": "(26) Where an operator of an installation is entitled to rebates or other forms of compensation but does not provide evidence of the amount or level of that compensation, the carbon price effectively paid cannot be established and should not be certified. However, since some rebates and other forms of compensation under a carbon price mechanism may be granted at different times after the emissions are released, including after CBAM declarations are due, operators should be able to present evidence of the level or amount of the compensation as officially established by the relevant authority or of the maximum level due or maximum amount due. Where an operator of an installation subject to a carbon price mechanism is entitled to a form of compensation but can prove, based on formal written confirmation from the relevant authorities, that it has not requested it or the request has been rejected, that rebate or other form of compensation should not be taken into account when determining the carbon price effectively paid.",
+   "marks": [
+    [
+     171,
+     254
+    ]
+   ],
+   "ko": "(26) 사업장의 사업자가 환급 또는 그 밖의 형태의 보상을 받을 자격이 있으나 그 보상의 금액 또는 수준에 대한 증거를 제공하지 않는 경우, 실질적으로 지불된 탄소가격은 확정될 수 없으며 인증되지 않는 것이 바람직하다. 다만, 탄소가격제도에 따른 일부 환급과 그 밖의 형태의 보상은 CBAM 신고서의 기한이 지난 뒤를 포함하여 배출량이 배출된 뒤 여러 시점에 부여될 수 있으므로, 사업자는 관련 당국이 공식적으로 확정한 보상의 수준 또는 금액이나 받을 최대 수준 또는 최대 금액에 대한 증거를 제시할 수 있는 것이 바람직하다. 탄소가격제도가 적용되는 사업장의 사업자가 어떤 형태의 보상을 받을 자격이 있으나 관련 당국의 공식 서면 확인에 근거하여 그 보상을 요청하지 않았거나 그 요청이 거부되었음을 입증할 수 있는 경우, 그 환급 또는 그 밖의 형태의 보상은 실질적으로 지불된 탄소가격을 결정할 때 고려하지 않는 것이 바람직하다."
+  }
+ ],
+ "default-carbon-price": [
+  {
+   "act": "32023R0956",
+   "part": "art-9",
+   "at": 4,
+   "label": "CBAM 규정 제9조 제3국에서 지불한 탄소가격",
+   "en": "4. By way of derogation from paragraphs 1, 2 and 3, an authorised CBAM declarant may claim, in the CBAM declaration, a reduction in the number of CBAM certificates to be surrendered in order to take into account the carbon price paid for the declared embedded emissions, by reference to yearly default carbon prices. In such a case, any rebate or other form of compensation available in that country that would have resulted in a reduction of that default carbon price shall be taken into account. The reduction may be claimed only where a carbon price was set by the rules applicable in the third country and a yearly default carbon price can be determined, including on a conservative basis, for that third country. Where the embedded emissions are determined on the basis of default values, a reduction may be claimed only by a reference to yearly default carbon prices.",
+   "marks": [
+    [
+     271,
+     315
+    ],
+    [
+     333,
+     496
+    ],
+    [
+     498,
+     692
+    ],
+    [
+     718,
+     873
+    ]
+   ],
+   "ko": "4. 제1항, 제2항 및 제3항에도 불구하고, 승인된 CBAM 신고인은 신고된 내재배출량에 대하여 지불한 탄소가격을 고려하기 위하여, 연간 기본 탄소가격을 참조하여 제출할 CBAM 인증서 수의 차감을 CBAM 신고서에서 청구할 수 있다. 이 경우 그 기본 탄소가격이 줄어드는 결과를 가져왔을 환급 또는 그 밖의 형태의 보상으로서 그 국가에서 이용할 수 있는 것을 고려하여야 한다. 차감은 제3국에서 적용되는 규칙으로 탄소가격이 정해져 있고, 그 제3국에 대하여 보수적인 기준에 의한 것을 포함하여 연간 기본 탄소가격을 결정할 수 있는 경우에만 청구할 수 있다. 내재배출량을 기본값(default value)에 근거하여 결정하는 경우, 차감은 연간 기본 탄소가격을 참조하는 방법으로만 청구할 수 있다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-9",
+   "at": 5,
+   "label": "CBAM 규정 제9조 제3국에서 지불한 탄소가격",
+   "en": "As from 2027, the Commission may, for third countries where carbon pricing rules are in place, determine and make available, in the CBAM registry referred to in Article 14, the default carbon prices for those third countries and publish the methodology for their calculation. The Commission shall do so on the basis of the best available data from reliable, publicly available information and information provided by those third countries. The Commission shall take into account any rebate or other form of compensation available in the relevant third country that would have resulted in a reduction of the default carbon price.",
+   "marks": [
+    [
+     0,
+     145
+    ],
+    [
+     303,
+     438
+    ]
+   ],
+   "ko": "2027년부터 집행위원회는 탄소가격제 규칙이 시행되고 있는 제3국에 대하여 그 제3국의 기본 탄소가격을 결정하여 제14조에 규정된 CBAM 등록부(CBAM Registry)에서 이용할 수 있게 하고 그 계산 방법론을 공표할 수 있다. 집행위원회는 신뢰할 수 있는 공개 정보와 그 제3국이 제공한 정보에서 얻을 수 있는 최선의 데이터에 근거하여 이를 수행하여야 한다. 집행위원회는 그 기본 탄소가격이 줄어드는 결과를 가져왔을 환급 또는 그 밖의 형태의 보상으로서 관련 제3국에서 이용할 수 있는 것을 고려하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-7",
+   "at": 9,
+   "label": "제3국 탄소가격 차감 이행규정 제7조 제출하여야 할 CBAM 인증서 수의 차감의 계산",
+   "en": "— ReductionDefaultCarbonPriceg is the reduction in the number of certificates to be surrendered to account for the carbon price effectively paid on good g reported based on a default carbon price;",
+   "marks": [
+    [
+     2,
+     195
+    ]
+   ],
+   "ko": "— ReductionDefaultCarbonPriceg는 기본 탄소가격에 근거하여 보고된, 제품 g에 대하여 실질적으로 지불된 탄소가격을 반영하기 위한 제출하여야 할 인증서 수의 차감이다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-7",
+   "at": 10,
+   "label": "제3국 탄소가격 차감 이행규정 제7조 제출하여야 할 CBAM 인증서 수의 차감의 계산",
+   "en": "— €DCP means the applicable default carbon price made available by the Commission pursuant to Article 9(5) of Regulation (EU) 2023/956, relevant for the good, expressed in euro per tonne of CO2e;",
+   "marks": [
+    [
+     2,
+     194
+    ]
+   ],
+   "ko": "— €DCP는 규정 (EU) 2023/956 제9조(5)에 따라 집행위원회가 이용할 수 있게 한, 그 제품과 관련된 해당 기본 탄소가격으로서 CO2e 톤당 유로로 표시한 것을 말한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-7",
+   "at": 11,
+   "label": "제3국 탄소가격 차감 이행규정 제7조 제출하여야 할 CBAM 인증서 수의 차감의 계산",
+   "en": "— SEEg means the declared embedded emissions of the good, corresponding either to the actual specific embedded emissions, distinguishing between direct, indirect and precursors emissions where relevant, or to the default value used for the good, expressed in tonne of CO2e per tonne or per MWh of good;",
+   "marks": [
+    [
+     2,
+     244
+    ]
+   ],
+   "ko": "— SEEg는 제품의 신고된 내재배출량(embedded emissions)으로서, 해당하는 경우 직접배출량, 간접배출량 및 전구물질(precursor) 배출량을 구분한 실제 고유 내재배출량(specific embedded emissions) 또는 그 제품에 사용된 기본값(default value)에 해당하며, 제품 톤당 또는 MWh당 CO2e 톤으로 표시한 것을 말한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-7",
+   "at": 14,
+   "label": "제3국 탄소가격 차감 이행규정 제7조 제출하여야 할 CBAM 인증서 수의 차감의 계산",
+   "en": "Where the declared embedded emissions are based on actual values, the formula shall apply to each relevant part of the embedded emissions of a good, including direct emissions, indirect emissions and emissions of precursors. Accordingly, the total reduction in the number of CBAM certificates per good shall be the sum of the reductions per direct emissions, indirect emissions and emissions of precursors.",
+   "marks": [
+    [
+     238,
+     405
+    ]
+   ],
+   "ko": "신고된 내재배출량이 실제값(actual values)에 근거하는 경우, 이 식은 직접배출량(direct emissions), 간접배출량(indirect emissions) 및 전구물질의 배출량을 포함하여 제품의 내재배출량의 각 관련 부분에 적용한다. 따라서 제품별 CBAM 인증서 수의 총차감은 직접배출량, 간접배출량 및 전구물질의 배출량별 차감의 합으로 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-5",
+   "at": 1,
+   "label": "제3국 탄소가격 차감 이행규정 제5조 전구물질과 간접배출량에 대한 기본 탄소가격의 사용",
+   "en": "1. For the purposes of determining the carbon price effectively paid for the embedded emissions of a precursor produced outside the installation, the operator may, in accordance with point 6.2 of Annex I, use the applicable default carbon price made available by the Commission pursuant to Article 9(5) of Regulation (EU) 2023/956.",
+   "marks": [
+    [
+     3,
+     244
+    ]
+   ],
+   "ko": "1. 사업장(installation) 밖에서 생산된 전구물질(precursor)의 내재배출량(embedded emissions)에 대하여 실질적으로 지불된 탄소가격(carbon price effectively paid)을 결정하기 위하여, 사업자(operator)는 부속서 I 제6.2호에 따라 규정 (EU) 2023/956 제9조(5)에 따라 집행위원회가 이용할 수 있게 한 해당 기본 탄소가격을 사용할 수 있다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-5",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제5조 전구물질과 간접배출량에 대한 기본 탄소가격의 사용",
+   "en": "2. For the purposes of determining the carbon price effectively paid for the indirect emissions of a good that is not listed in Annex II to Regulation (EU) 2023/956, the operator may, in accordance with point 3.2 of Annex I to this Regulation, use the applicable default carbon price made available by the Commission pursuant to Article 9(5) of Regulation (EU) 2023/956.",
+   "marks": [
+    [
+     3,
+     283
+    ]
+   ],
+   "ko": "2. 규정 (EU) 2023/956 부속서 II에 수록되지 않은 제품의 간접배출량(indirect emissions)에 대하여 실질적으로 지불된 탄소가격을 결정하기 위하여, 사업자는 이 규정 부속서 I 제3.2호에 따라 규정 (EU) 2023/956 제9조(5)에 따라 집행위원회가 이용할 수 있게 한 해당 기본 탄소가격을 사용할 수 있다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 33,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "Where the carbon price applies to emissions of imported electricity (as a CBAM good), the carbon price may be established by using the relevant default carbon price made available by the Commission or based on an actual carbon price when the reporting of embedded emissions is established based on actual values, consistent with the emission factor for the imported electricity determined on the basis of actual emissions reported in the emissions report, in accordance with section 1 of Annex IV to Implementing Regulation (EU) 2025/2547.",
+   "marks": [
+    [
+     0,
+     197
+    ]
+   ],
+   "ko": "탄소가격이 (CBAM 대상 품목으로서) 수입 전력의 배출량에 적용되는 경우, 탄소가격은 집행위원회가 이용할 수 있게 한 해당 기본 탄소가격을 사용하여 정하거나, 내재배출량(embedded emissions)의 보고가 실제값(actual values)에 근거하여 정해지는 때에는 이행규정(implementing regulation) (EU) 2025/2547 부속서 IV 제1호에 따라 배출량 보고서에 보고된 실제배출량(actual emissions)에 근거하여 결정된 수입 전력의 배출계수(emission factor)와 일관되게 실제 탄소가격에 근거하여 정할 수 있다."
+  }
+ ],
+ "evidence": [
+  {
+   "act": "32023R0956",
+   "part": "art-9",
+   "at": 2,
+   "label": "CBAM 규정 제9조 제3국에서 지불한 탄소가격",
+   "en": "2. The authorised CBAM declarant shall keep records of the documentation required to demonstrate that the declared embedded emissions were subject to a carbon price in a third country that has been effectively paid as referred to in paragraph 1. The authorised CBAM declarant shall in particular keep evidence related to any rebate or other form of compensation available, in particular the references to the relevant legislation of that country. The information contained in that documentation shall be certified by a person that is independent from the authorised CBAM declarant and from the authorities of the third country. The name and contact information of that independent person shall appear on the documentation. The authorised CBAM declarant shall also keep evidence of the actual payment of the carbon price.",
+   "marks": [
+    [
+     39,
+     244
+    ],
+    [
+     296,
+     445
+    ],
+    [
+     495,
+     626
+    ],
+    [
+     628,
+     820
+    ]
+   ],
+   "ko": "2. 승인된 CBAM 신고인은 신고된 내재배출량이 제1항에 규정된 바와 같이 실질적으로 지불된 제3국의 탄소가격의 적용을 받았음을 입증하는 데 필요한 서류의 기록을 보관하여야 한다. 승인된 CBAM 신고인은 특히 이용할 수 있는 환급 또는 그 밖의 형태의 보상과 관련된 증거, 특히 그 국가의 관련 법령에 대한 참조 정보를 보관하여야 한다. 그 서류에 포함된 정보는 승인된 CBAM 신고인 및 제3국의 당국으로부터 독립된 자가 인증하여야 한다. 그 서류에는 그 독립된 자의 이름과 연락처를 적어야 한다. 승인된 CBAM 신고인은 또한 탄소가격의 실제 지불에 관한 증거를 보관하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-9",
+   "at": 3,
+   "label": "CBAM 규정 제9조 제3국에서 지불한 탄소가격",
+   "en": "3. The authorised CBAM declarant shall keep the records referred to in paragraph 2 until the end of the fourth year after the year during which the CBAM declaration has been or should have been submitted.",
+   "marks": [
+    [
+     83,
+     203
+    ]
+   ],
+   "ko": "3. 승인된 CBAM 신고인은 제2항에 규정된 기록을 CBAM 신고서가 제출되었거나 제출되었어야 하는 연도 후 네 번째 연도의 말까지 보관하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10",
+   "at": 11,
+   "label": "CBAM 규정 제10조 제3국의 사업자와 사업장의 등록",
+   "en": "(c) keep a copy of the verification report as well as records of the information required to calculate the embedded emissions in goods in accordance with the requirements laid down in Annex V for a period of four years after the verification has been performed, and, where applicable, a copy of the documentation required to demonstrate that the declared embedded emissions were subject to a carbon price in a third country that has been effectively paid, until the end of the fourth year after the year during which the independent person has certified the information contained in that documentation in accordance with Article 9(2);",
+   "marks": [
+    [
+     285,
+     454
+    ],
+    [
+     456,
+     601
+    ]
+   ],
+   "ko": "(c) 검증보고서(verification report)의 사본과 부속서 V에 규정된 요건에 따라 제품의 내재배출량을 계산하는 데 필요한 정보의 기록을 검증이 수행된 후 4년 동안 보관하고, 해당하는 경우 신고된 내재배출량이 실질적으로 지불된 제3국의 탄소가격(carbon price)의 적용을 받았음을 입증하는 데 필요한 서류의 사본을, 독립된 자가 제9조(2)에 따라 그 서류에 포함된 정보를 인증한 연도 후 네 번째 연도의 말까지 보관할 것"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10",
+   "at": 12,
+   "label": "CBAM 규정 제10조 제3국의 사업자와 사업장의 등록",
+   "en": "(d) determine, where applicable, the carbon price paid in a third country in accordance with Article 9, and upload accompanying documentation and evidence.",
+   "marks": [
+    [
+     4,
+     154
+    ]
+   ],
+   "ko": "(d) 해당하는 경우 제9조에 따라 제3국에서 지불한 탄소가격을 결정하고, 첨부 서류와 증거를 업로드할 것"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-10",
+   "at": 14,
+   "label": "CBAM 규정 제10조 제3국의 사업자와 사업장의 등록",
+   "en": "7. An operator may disclose the information on the verification of embedded emissions and the carbon price paid in a third country referred to in paragraph 5 of this Article to an authorised CBAM declarant. The authorised CBAM declarant shall be entitled to use that disclosed information in order to fulfil the obligation referred to in Article 8.",
+   "marks": [
+    [
+     3,
+     130
+    ]
+   ],
+   "ko": "7. 사업자는 이 조 제5항에 규정된 내재배출량의 검증과 제3국에서 지불한 탄소가격에 관한 정보를 승인된 CBAM 신고인에게 공개할 수 있다. 승인된 CBAM 신고인은 제8조에 규정된 의무를 이행하기 위하여 그 공개된 정보를 사용할 수 있는 권리를 가진다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-8",
+   "at": 1,
+   "label": "제3국 탄소가격 차감 이행규정 제8조 탄소가격 보고서",
+   "en": "1. The operator shall draw up an operator’s carbon price report on the basis of the methodology set out in Annex I, using the electronic template made available by the Commission via the CBAM registry and containing at least the information set out in Annex III.",
+   "marks": [
+    [
+     3,
+     114
+    ]
+   ],
+   "ko": "1. 사업자(operator)는 부속서 I에 규정된 방법론에 근거하여, 집행위원회가 CBAM 등록부(CBAM Registry)를 통하여 이용할 수 있게 한 전자 서식을 사용하고 적어도 부속서 III에 규정된 정보를 포함하는 사업자 탄소가격 보고서(carbon price report)를 작성하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "recitals",
+   "at": 4,
+   "label": "제3국 탄소가격 차감 이행규정 전문",
+   "en": "(4) Pursuant to Article 9(4) of Regulation (EU) 2023/956, the Commission may, for third countries where carbon pricing rules are in place, determine and make available in the CBAM registry the default carbon prices for those countries and publish the methodology for their calculation. The Commission shall do so on the basis of the best available data from reliable, publicly available information and information provided by those third countries. Reporting on the basis of default carbon prices made available by the Commission, as an alternative to reporting on the basis of the carbon price effectively paid based on evidence certified by an independent person, would minimise the compliance cost for authorised CBAM declarants and avoid any compliance cost to third-country operators, thereby facilitating the deduction of the carbon price.",
+   "marks": [
+    [
+     450,
+     665
+    ]
+   ],
+   "ko": "(4) 규정 (EU) 2023/956 제9조(4)에 따라, 집행위원회는 탄소가격제 규칙이 시행되고 있는 제3국에 대하여 그 국가의 기본 탄소가격을 정하여 CBAM 등록부(CBAM Registry)에서 이용할 수 있게 하고 그 계산 방법을 공표할 수 있다. 집행위원회는 신뢰할 수 있고 공개적으로 이용 가능한 정보와 그 제3국이 제공한 정보에서 얻은 이용 가능한 최선의 데이터에 근거하여 이를 하여야 한다. 독립된 자가 인증한 증거에 근거하여 실질적으로 지불된 탄소가격을 바탕으로 보고하는 것의 대안으로서, 집행위원회가 이용할 수 있게 한 기본 탄소가격을 바탕으로 보고하는 것은 승인된 CBAM 신고인의 이행 비용을 최소화하고 제3국 사업자(operator)에게 어떠한 이행 비용도 발생하지 않게 하여, 탄소가격의 차감을 용이하게 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "recitals",
+   "at": 27,
+   "label": "제3국 탄소가격 차감 이행규정 전문",
+   "en": "(27) In order to ensure that the actual payment of a carbon price can be reliably certified in a manner that is proportionate to the administrative burden, evidence of the actual payment should rely on the documentation normally available to operators of third-country installations subject to a carbon price, taking into account the different types of compliance obligations. Evidence of the actual payment should relate to the emissions of the installation producing the goods and cover the same period as the reporting period used for the calculation and the verification of embedded emissions at the installation. The declarant should keep the evidence of the actual payment in the form of a carbon price report prepared by the operator and certified by the independent person having accessed the required primary evidence provided by the third-country operator.",
+   "marks": [
+    [
+     618,
+     780
+    ]
+   ],
+   "ko": "(27) 탄소가격의 실제 지불을 행정 부담에 비례하는 방식으로 신뢰성 있게 인증할 수 있도록 하기 위하여, 실제 지불의 증거는 서로 다른 유형의 이행 의무를 고려하여, 탄소가격이 적용되는 제3국 사업장의 사업자가 통상 이용할 수 있는 문서에 의존하는 것이 바람직하다. 실제 지불의 증거는 제품을 생산하는 사업장의 배출량과 관련되어야 하며, 그 사업장의 내재배출량의 계산 및 검증(verification)에 사용되는 보고기간과 같은 기간을 포괄하는 것이 바람직하다. 신고인은 실제 지불의 증거를, 사업자가 작성하고 제3국 사업자가 제공한 필요한 일차 증거에 접근한 독립된 자가 인증한 탄소가격 보고서의 형태로 보관하는 것이 바람직하다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-2",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제2조 정의",
+   "en": "(1) ‘independent person’ means a legal person that is certifying the carbon price report;",
+   "marks": [
+    [
+     25,
+     88
+    ]
+   ],
+   "ko": "(1) ‘독립된 자’란 탄소가격 보고서(carbon price report)를 인증하는 법인을 말한다."
+  }
+ ],
+ "report-certification": [
+  {
+   "act": "32026R2498",
+   "part": "art-8",
+   "at": 1,
+   "label": "제3국 탄소가격 차감 이행규정 제8조 탄소가격 보고서",
+   "en": "1. The operator shall draw up an operator’s carbon price report on the basis of the methodology set out in Annex I, using the electronic template made available by the Commission via the CBAM registry and containing at least the information set out in Annex III.",
+   "marks": [
+    [
+     3,
+     262
+    ]
+   ],
+   "ko": "1. 사업자(operator)는 부속서 I에 규정된 방법론에 근거하여, 집행위원회가 CBAM 등록부(CBAM Registry)를 통하여 이용할 수 있게 한 전자 서식을 사용하고 적어도 부속서 III에 규정된 정보를 포함하는 사업자 탄소가격 보고서(carbon price report)를 작성하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-8",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제8조 탄소가격 보고서",
+   "en": "2. Where the operator is registered in the CBAM registry pursuant to Article 10 of Regulation (EU) 2023/956, it shall transmit the operator’s carbon price report to the independent person via that registry.",
+   "marks": [
+    [
+     109,
+     205
+    ]
+   ],
+   "ko": "2. 사업자가 규정 (EU) 2023/956 제10조에 따라 CBAM 등록부에 등록된 경우, 사업자는 사업자 탄소가격 보고서를 그 등록부를 통하여 독립된 자에게 전송하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-8",
+   "at": 3,
+   "label": "제3국 탄소가격 차감 이행규정 제8조 탄소가격 보고서",
+   "en": "Where the operator is not registered in the CBAM registry, it shall transmit the operator’s carbon price report to the independent person by other appropriate means.",
+   "marks": [
+    [
+     59,
+     164
+    ]
+   ],
+   "ko": "사업자가 CBAM 등록부에 등록되지 않은 경우, 사업자는 사업자 탄소가격 보고서를 그 밖의 적절한 수단으로 독립된 자에게 전송하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-8",
+   "at": 4,
+   "label": "제3국 탄소가격 차감 이행규정 제8조 탄소가격 보고서",
+   "en": "3. The operator shall draw up the operator’s carbon price report in English.",
+   "marks": [
+    [
+     3,
+     76
+    ]
+   ],
+   "ko": "3. 사업자는 사업자 탄소가격 보고서를 영어로 작성하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-12",
+   "at": 1,
+   "label": "제3국 탄소가격 차감 이행규정 제12조 탄소가격 보고서에 대한 독립된 자의 평가 범위",
+   "en": "During the certification, the independent person shall assess with reasonable assurance whether:",
+   "marks": [
+    [
+     26,
+     95
+    ]
+   ],
+   "ko": "인증 중에, 독립된 자는 다음 사항을 합리적 보증(reasonable assurance)으로 평가하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-12",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제12조 탄소가격 보고서에 대한 독립된 자의 평가 범위",
+   "en": "(a) the operator’s carbon price report is complete and meets the requirements laid down in Annex III;",
+   "marks": [
+    [
+     4,
+     100
+    ]
+   ],
+   "ko": "(a) 사업자(operator)의 탄소가격 보고서(carbon price report)가 완전하고 부속서 III에 규정된 요건을 충족하는지 여부"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-12",
+   "at": 4,
+   "label": "제3국 탄소가격 차감 이행규정 제12조 탄소가격 보고서에 대한 독립된 자의 평가 범위",
+   "en": "(c) a carbon price has effectively been paid on the specific embedded emissions laid down in the verified operator’s emissions report;",
+   "marks": [
+    [
+     4,
+     133
+    ]
+   ],
+   "ko": "(c) 검증된 사업자 배출량 보고서에 기재된 고유 내재배출량(specific embedded emissions)에 대하여 탄소가격(carbon price)이 실질적으로 지불되었는지 여부"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-12",
+   "at": 5,
+   "label": "제3국 탄소가격 차감 이행규정 제12조 탄소가격 보고서에 대한 독립된 자의 평가 범위",
+   "en": "(d) where applicable, any rebates or other forms of compensation have been received in relation to specific embedded emissions;",
+   "marks": [
+    [
+     22,
+     126
+    ]
+   ],
+   "ko": "(d) 해당하는 경우, 고유 내재배출량과 관련하여 환급 또는 그 밖의 형태의 보상을 받았는지 여부"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-12",
+   "at": 6,
+   "label": "제3국 탄소가격 차감 이행규정 제12조 탄소가격 보고서에 대한 독립된 자의 평가 범위",
+   "en": "(e) the operator’s carbon price report is free from material misstatements.",
+   "marks": [
+    [
+     4,
+     74
+    ]
+   ],
+   "ko": "(e) 사업자의 탄소가격 보고서에 중요한 오류(material misstatement)가 없는지 여부"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-14",
+   "at": 1,
+   "label": "제3국 탄소가격 차감 이행규정 제14조 실질적으로 지불된 탄소가격에 관한 데이터의 인증",
+   "en": "1. The independent person shall certify the data needed to determine the carbon price effectively paid on specific embedded emissions by assessing the attribution of carbon price data and applying detailed testing of the data, including by tracing the data back to the primary data source, cross-checking data with external data sources, performing reconciliations, checking thresholds regarding appropriate data and carrying out recalculations.",
+   "marks": [
+    [
+     227,
+     444
+    ]
+   ],
+   "ko": "1. 독립된 자는 탄소가격(carbon price) 데이터의 귀속을 평가하고, 데이터를 주 데이터 출처까지 추적하는 것, 데이터를 외부 데이터 출처와 대조하는 것, 조정을 수행하는 것, 적절한 데이터에 관한 임계값을 확인하는 것 및 재계산을 수행하는 것을 포함하여 데이터에 대한 상세 시험을 적용함으로써, 고유 내재배출량(specific embedded emissions)에 대하여 실질적으로 지불된 탄소가격(carbon price effectively paid)을 결정하는 데 필요한 데이터를 인증하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-15",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제15조 탄소가격 데이터의 귀속을 위하여 독립된 자가 외부 검증 및 인증에 의존하기 위한 조건",
+   "en": "(a) at the time the verification report was issued, the entity carrying out the verification activities was a verifier with a valid accreditation certificate, containing the scope of accreditation required to perform the verification and for which no administrative measures pursuant to Article 9 of Delegated Regulation (EU) 2025/2551 applied;",
+   "marks": [
+    [
+     52,
+     157
+    ]
+   ],
+   "ko": "(a) 검증보고서가 발행된 시점에, 검증(verification) 활동을 수행한 주체는 검증을 수행하는 데 요구되는 인정(accreditation) 범위를 포함한 유효한 인정서를 보유하고 위임규정 (EU) 2025/2551 제9조에 따른 행정 조치가 적용되지 않은 검증기관이었을 것"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-15",
+   "at": 3,
+   "label": "제3국 탄소가격 차감 이행규정 제15조 탄소가격 데이터의 귀속을 위하여 독립된 자가 외부 검증 및 인증에 의존하기 위한 조건",
+   "en": "(b) the opinion statement contained in the verification report indicates that the operator’s emissions report is verified as satisfactory;",
+   "marks": [
+    [
+     4,
+     137
+    ]
+   ],
+   "ko": "(b) 검증보고서에 들어 있는 의견서가 사업자 배출량 보고서가 만족스러운 것으로 검증되었음을 나타낼 것"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-15",
+   "at": 4,
+   "label": "제3국 탄소가격 차감 이행규정 제15조 탄소가격 데이터의 귀속을 위하여 독립된 자가 외부 검증 및 인증에 의존하기 위한 조건",
+   "en": "(c) the verification report covers the reporting period during which the goods subject to the certification of the carbon price were produced.",
+   "marks": [
+    [
+     4,
+     141
+    ]
+   ],
+   "ko": "(c) 검증보고서가 탄소가격의 인증 대상인 제품(goods)이 생산된 보고기간(reporting period)을 포함할 것"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-15",
+   "at": 5,
+   "label": "제3국 탄소가격 차감 이행규정 제15조 탄소가격 데이터의 귀속을 위하여 독립된 자가 외부 검증 및 인증에 의존하기 위한 조건",
+   "en": "Where the independent person cannot confirm that the verification report meets the conditions laid down in the first subparagraph, the independent person shall not certify the operator’s carbon price report.",
+   "marks": [
+    [
+     131,
+     206
+    ]
+   ],
+   "ko": "독립된 자가 검증보고서가 제1단에 규정된 조건을 충족함을 확인할 수 없는 경우, 독립된 자는 사업자의 탄소가격 보고서(carbon price report)를 인증해서는 안 된다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-15",
+   "at": 11,
+   "label": "제3국 탄소가격 차감 이행규정 제15조 탄소가격 데이터의 귀속을 위하여 독립된 자가 외부 검증 및 인증에 의존하기 위한 조건",
+   "en": "3. For the purposes of checking the validity of the information used for the attribution of carbon price data as referred to in Article 14, paragraph 2, point (e), the independent person shall rely on the emissions data and carbon price data as reported and confirmed under the relevant carbon price mechanism where any of the following, depending on the type of carbon price mechanism, applies:",
+   "marks": [
+    [
+     164,
+     309
+    ]
+   ],
+   "ko": "3. 제14조 제2항 (e)호에 규정된 탄소가격 데이터의 귀속에 사용되는 정보의 타당성을 확인하기 위하여, 독립된 자는 탄소가격제도(carbon price mechanism)의 유형에 따라 다음 중 어느 하나가 적용되는 경우 관련 탄소가격제도에 따라 보고되고 확인된 배출량 데이터와 탄소가격 데이터에 의존하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-15",
+   "at": 13,
+   "label": "제3국 탄소가격 차감 이행규정 제15조 탄소가격 데이터의 귀속을 위하여 독립된 자가 외부 검증 및 인증에 의존하기 위한 조건",
+   "en": "(1) the reported emissions data are verified by an independent entity authorised by the regulator or accredited by a third-country accreditation body to perform such verification in accordance with recognised standards applicable to greenhouse gas verification;",
+   "marks": [
+    [
+     4,
+     149
+    ]
+   ],
+   "ko": "(1) 보고된 배출량 데이터에 대하여, 온실가스 검증에 적용되는 인정된 표준에 따라 그러한 검증을 수행하도록 규제기관의 승인을 받거나 제3국 인정기구의 인정을 받은 독립적인 주체의 검증을 받을 것"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-15",
+   "at": 14,
+   "label": "제3국 탄소가격 차감 이행규정 제15조 탄소가격 데이터의 귀속을 위하여 독립된 자가 외부 검증 및 인증에 의존하기 위한 조건",
+   "en": "(2) the person or entity that has independently evaluated the reported emissions data has a valid authorisation or accreditation certificate and the authorisation or accreditation is not withdrawn or suspended at the time of the issuance of the verification opinion statement;",
+   "marks": [
+    [
+     4,
+     140
+    ]
+   ],
+   "ko": "(2) 보고된 배출량 데이터를 독립적으로 평가한 사람 또는 주체가 유효한 승인(authorisation) 또는 인정서를 보유하고, 검증의견(verification opinion) 진술서의 발행 시점에 그 승인 또는 인정이 철회되거나 정지되지 않았을 것"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-15",
+   "at": 15,
+   "label": "제3국 탄소가격 차감 이행규정 제15조 탄소가격 데이터의 귀속을 위하여 독립된 자가 외부 검증 및 인증에 의존하기 위한 조건",
+   "en": "(3) the reported emissions data are evaluated as satisfactory and the corresponding evaluation confirms that the scope of the evaluation covers all relevant data streams;",
+   "marks": [
+    [
+     4,
+     169
+    ]
+   ],
+   "ko": "(3) 보고된 배출량 데이터가 만족스러운 것으로 평가되고, 해당 평가가 그 평가의 범위가 모든 관련 데이터 흐름을 포함함을 확인할 것"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-15",
+   "at": 16,
+   "label": "제3국 탄소가격 차감 이행규정 제15조 탄소가격 데이터의 귀속을 위하여 독립된 자가 외부 검증 및 인증에 의존하기 위한 조건",
+   "en": "(b) where the carbon price mechanism requires a check by the authority responsible for the management of the system instead of a verification, the operator provides a formal acceptance communication from the competent authority confirming that such a check was carried out and the emissions report was accepted.",
+   "marks": [
+    [
+     143,
+     310
+    ]
+   ],
+   "ko": "(b) 탄소가격제도가 검증 대신 그 제도의 관리를 담당하는 당국의 확인을 요구하는 경우, 사업자가 그러한 확인이 수행되었고 배출량 보고서가 수용되었음을 확인하는 관할당국(competent authority)의 공식 수용 통지를 제공할 것"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-15",
+   "at": 17,
+   "label": "제3국 탄소가격 차감 이행규정 제15조 탄소가격 데이터의 귀속을 위하여 독립된 자가 외부 검증 및 인증에 의존하기 위한 조건",
+   "en": "Where the independent person cannot take into account the emissions data in accordance with this subparagraph, the independent person shall certify the operator’s carbon price report as unsatisfactory in accordance with Article 19, paragraph 1, point (b).",
+   "marks": [
+    [
+     111,
+     254
+    ]
+   ],
+   "ko": "독립된 자가 이 단에 따라 배출량 데이터를 고려할 수 없는 경우, 독립된 자는 제19조 제1항 (b)호에 따라 사업자의 탄소가격 보고서를 만족스럽지 않은 것으로 인증하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-18",
+   "at": 1,
+   "label": "제3국 탄소가격 차감 이행규정 제18조 중요성 기준",
+   "en": "When assessing misstatements in the reported data for the reporting period subject to certification, the independent person shall apply a materiality level for each tonne of the relevant good, or in the case of imported electricity for each MWh, identified by its Combined Nomenclature (CN) code. That materiality level shall be 5 % of the total carbon price effectively paid attributed to that good.",
+   "marks": [
+    [
+     101,
+     400
+    ]
+   ],
+   "ko": "인증 대상 보고기간(reporting period)에 대하여 보고된 데이터의 오류(misstatement)를 평가할 때, 독립된 자는 통합품목분류표(CN) 코드로 식별되는 해당 제품의 톤당, 또는 수입 전력의 경우 메가와트시당 중요성 기준을 적용하여야 한다. 그 중요성 기준은 그 제품에 귀속된 실질적으로 지불된 탄소가격(carbon price effectively paid)의 총액의 5%로 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-16",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제16조 필요한 데이터에 대한 접근",
+   "en": "Where justified based on the independent person’s analysis carried out in accordance with the harmonised standard referred to in Article 10, paragraph 1, the independent person may decide to conduct a physical site visit of the location or locations where the process of attribution of carbon price data to specific embedded emissions is defined and where the evidence of carbon price effectively paid is stored.",
+   "marks": [
+    [
+     154,
+     411
+    ]
+   ],
+   "ko": "제10조 제1항에 규정된 조화 표준에 따라 수행한 독립된 자의 분석에 근거하여 정당한 경우, 독립된 자는 고유 내재배출량(specific embedded emissions)에 대한 탄소가격(carbon price) 데이터의 귀속 절차가 정해지고 실질적으로 지불된 탄소가격(carbon price effectively paid)의 증거가 보관되는 하나 또는 둘 이상의 장소에 대한 대면 현장검증을 수행하기로 결정할 수 있다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-19",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제19조 인증보고서",
+   "en": "(a) the operator’s carbon price report is certified as satisfactory where it is free from material misstatements and the carbon price on the verified embedded emissions has been effectively paid;",
+   "marks": [
+    [
+     4,
+     194
+    ]
+   ],
+   "ko": "(a) 사업자의 탄소가격 보고서에 중요한 오류(material misstatement)가 없고 검증된 내재배출량(embedded emissions)에 대한 탄소가격(carbon price)이 실질적으로 지불된 경우, 그 보고서는 만족스러운 것으로 인증된다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-19",
+   "at": 3,
+   "label": "제3국 탄소가격 차감 이행규정 제19조 인증보고서",
+   "en": "(b) the operator’s carbon price report is certified as unsatisfactory where at least one of the following applies:",
+   "marks": [
+    [
+     4,
+     113
+    ]
+   ],
+   "ko": "(b) 다음 중 적어도 하나에 해당하는 경우, 사업자의 탄소가격 보고서는 만족스럽지 않은 것으로 인증된다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-19",
+   "at": 7,
+   "label": "제3국 탄소가격 차감 이행규정 제19조 인증보고서",
+   "en": "2. From 1 February 2027, the independent person shall issue the certification report in the CBAM registry.",
+   "marks": [
+    [
+     3,
+     106
+    ]
+   ],
+   "ko": "2. 2027년 2월 1일부터, 독립된 자는 CBAM 등록부(CBAM Registry)에서 인증보고서를 발행하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-19",
+   "at": 12,
+   "label": "제3국 탄소가격 차감 이행규정 제19조 인증보고서",
+   "en": "7. The independent person shall not issue the certification report where there is already a certification report covering the same reporting period for the same installation.",
+   "marks": [
+    [
+     3,
+     174
+    ]
+   ],
+   "ko": "7. 같은 사업장(installation)에 대하여 같은 보고기간(reporting period)을 포함하는 인증보고서가 이미 있는 경우, 독립된 자는 인증보고서를 발행해서는 안 된다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-19",
+   "at": 13,
+   "label": "제3국 탄소가격 차감 이행규정 제19조 인증보고서",
+   "en": "8. At the operator’s request, the independent person may issue a revised version of a certification report, superseding the previous version, to correct an error or to account for new evidence or information discovered after its issuance.",
+   "marks": [
+    [
+     30,
+     237
+    ]
+   ],
+   "ko": "8. 사업자의 요청이 있는 경우, 독립된 자는 오류를 정정하거나 인증보고서의 발행 뒤에 발견된 새로운 증거 또는 정보를 반영하기 위하여, 이전 판을 대체하는 인증보고서의 개정판을 발행할 수 있다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-19",
+   "at": 14,
+   "label": "제3국 탄소가격 차감 이행규정 제19조 인증보고서",
+   "en": "9. The independent person shall draw up the certification report in English.",
+   "marks": [
+    [
+     3,
+     76
+    ]
+   ],
+   "ko": "9. 독립된 자는 인증보고서를 영어로 작성하여야 한다."
+  }
+ ],
+ "independent-person": [
+  {
+   "act": "32026R2498",
+   "part": "art-2",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제2조 정의",
+   "en": "(1) ‘independent person’ means a legal person that is certifying the carbon price report;",
+   "marks": [
+    [
+     4,
+     88
+    ]
+   ],
+   "ko": "(1) ‘독립된 자’란 탄소가격 보고서(carbon price report)를 인증하는 법인을 말한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-10",
+   "at": 1,
+   "label": "제3국 탄소가격 차감 이행규정 제10조 독립된 자의 자격",
+   "en": "1. For the purpose of certifying the carbon price effectively paid on specific embedded emissions in accordance with Section 2 of this Chapter, and for the purposes of Article 9(5) of Regulation (EU) 2023/956, the independent person shall be accredited for the scope of accreditation relating to the certification of the carbon price effectively paid set out in Annex IV to this Regulation.",
+   "marks": [
+    [
+     210,
+     389
+    ]
+   ],
+   "ko": "1. 이 장 제2절에 따라 고유 내재배출량(specific embedded emissions)에 대하여 실질적으로 지불된 탄소가격(carbon price effectively paid)을 인증하기 위하여, 그리고 규정 (EU) 2023/956 제9조(5)의 목적상, 독립된 자는 이 규정 부속서 IV에 규정된 실질적으로 지불된 탄소가격의 인증에 관한 인정(accreditation) 범위에 대하여 인정을 받아야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-10",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제10조 독립된 자의 자격",
+   "en": "The independent person shall comply with the requirements laid down in this Regulation and in the harmonised standard EN ISO/IEC 17029:2019, Conformity Assessment – General principles and requirements for validation and verification bodies (15).",
+   "marks": [
+    [
+     0,
+     139
+    ]
+   ],
+   "ko": "독립된 자는 이 규정과 조화 표준 EN ISO/IEC 17029:2019, Conformity Assessment – General principles and requirements for validation and verification bodies (15)에 규정된 요건을 준수하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-10",
+   "at": 4,
+   "label": "제3국 탄소가격 차감 이행규정 제10조 독립된 자의 자격",
+   "en": "(a) the operator subject to the certification;",
+   "marks": [
+    [
+     4,
+     45
+    ]
+   ],
+   "ko": "(a) 인증 대상인 사업자(operator)"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-10",
+   "at": 5,
+   "label": "제3국 탄소가격 차감 이행규정 제10조 독립된 자의 자격",
+   "en": "(b) the competent authority referred to in Article 11(1) of Regulation (EU) 2023/956;",
+   "marks": [
+    [
+     4,
+     84
+    ]
+   ],
+   "ko": "(b) 규정 (EU) 2023/956 제11조(1)에 규정된 관할당국(competent authority)"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-10",
+   "at": 7,
+   "label": "제3국 탄소가격 차감 이행규정 제10조 독립된 자의 자격",
+   "en": "(d) any competent authority of the third country, that is responsible for the regulation or supervision of a carbon price mechanism on which the determination of the carbon price effectively paid is based.",
+   "marks": [
+    [
+     4,
+     204
+    ]
+   ],
+   "ko": "(d) 실질적으로 지불된 탄소가격의 결정의 근거가 되는 탄소가격제도(carbon price mechanism)의 규제 또는 감독을 담당하는 제3국(third country)의 모든 관할당국"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-11",
+   "at": 1,
+   "label": "제3국 탄소가격 차감 이행규정 제11조 2026년 및 2027년 보고기간에 대한 한시적 자격",
+   "en": "1. By derogation from Article 10, paragraph 1, for the purpose of carrying out the certification of the carbon price reports for the reporting periods 2026 and 2027, a verifier accredited pursuant to Delegated Regulation (EU) 2025/2551 for the relevant group of activities listed in Annex I to that Regulation may also opt to become an independent person.",
+   "marks": [
+    [
+     47,
+     354
+    ]
+   ],
+   "ko": "1. 제10조 제1항의 예외로서, 2026년 및 2027년 보고기간(reporting period)에 대한 탄소가격 보고서의 인증을 수행하기 위하여, 위임규정 (EU) 2025/2551에 따라 그 규정 부속서 I에 수록된 관련 활동 그룹에 대하여 인정을 받은 검증기관(verifier)도 독립된 자가 되기로 선택할 수 있다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-11",
+   "at": 5,
+   "label": "제3국 탄소가격 차감 이행규정 제11조 2026년 및 2027년 보고기간에 대한 한시적 자격",
+   "en": "3. The independent person that was assigned this role pursuant to paragraph 1 shall cease to be an independent person by 30 September 2028, and its role shall be automatically removed in the CBAM Registry, unless it has been granted accreditation for the activity group set out in Annex IV to this Regulation.",
+   "marks": [
+    [
+     78,
+     308
+    ]
+   ],
+   "ko": "3. 제1항에 따라 이 역할을 부여받은 독립된 자는 이 규정 부속서 IV에 규정된 활동 그룹에 대하여 인정을 받지 않은 경우, 2028년 9월 30일까지 독립된 자의 지위를 상실하며, 그 역할은 CBAM 등록부에서 자동으로 삭제된다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-21",
+   "at": 6,
+   "label": "제3국 탄소가격 차감 이행규정 제21조 인정의 신청",
+   "en": "2. An applicant that is not established under the national law of a Member State shall submit an application for accreditation to a national accreditation body of any Member State that provides accreditation for the scope of accreditation set out in Annex IV.",
+   "marks": [
+    [
+     3,
+     259
+    ]
+   ],
+   "ko": "2. 회원국의 국내법에 따라 설립되지 않은 신청인은 부속서 IV에 규정된 인정 범위에 대한 인정을 제공하는 회원국의 국가인정기구에 인정 신청서를 제출하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-24",
+   "at": 1,
+   "label": "제3국 탄소가격 차감 이행규정 제24조 인정 범위의 확대",
+   "en": "1. A verifier accredited pursuant to Delegated Regulation (EU) 2025/2551 for an activity group listed in Annex I to that Regulation or an applicant accredited pursuant to Implementing Regulation (EU) 2018/2067 for the relevant group of activities listed in Annex I to that Regulation may apply for an extension of the scope of its accreditation to the group of activity set out in Annex IV to this Regulation.",
+   "marks": [
+    [
+     284,
+     408
+    ]
+   ],
+   "ko": "1. 위임규정 (EU) 2025/2551 부속서 I에 수록된 활동 그룹에 대하여 그 규정에 따라 인정(accreditation)을 받은 검증기관(verifier) 또는 이행규정(implementing regulation) (EU) 2018/2067 부속서 I에 수록된 관련 활동 그룹에 대하여 그 규정에 따라 인정을 받은 신청인은 그 인정 범위를 이 규정 부속서 IV에 규정된 활동 그룹으로 확대하는 것을 신청할 수 있다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-23",
+   "at": 16,
+   "label": "제3국 탄소가격 차감 이행규정 제23조 인정 신청의 평가 및 인정 부여 결정",
+   "en": "The accreditation certificate shall be valid for a period not exceeding five years from the date of its issue.",
+   "marks": [
+    [
+     0,
+     110
+    ]
+   ],
+   "ko": "인정서는 발행일부터 5년을 초과하지 않는 기간 동안 유효하다."
+  },
+  {
+   "act": "32025R2550",
+   "part": "art-1",
+   "at": 52,
+   "label": "CBAM 등록부 이행규정의 개정·정정 규정 제1조 이행규정 (EU) 2024/3210의 개정과 정정",
+   "en": "‘5. The independent person shall submit a request for registration in the CBAM registry to the competent authority of the Member State in which the national accreditation body is established. The independent person shall submit the request for registration within two months of the date on which the accreditation was granted, but not before 1 December 2026. The competent authority shall register the information on the independent person in the CBAM registry.",
+   "marks": [
+    [
+     192,
+     357
+    ]
+   ],
+   "ko": "‘5. 독립된 자는 국가인정기구(national accreditation body)가 설립된 회원국의 관할당국에 CBAM 등록부에의 등록 요청을 제출하여야 한다. 독립된 자는 인정(accreditation)이 부여된 날부터 2개월 이내에, 다만 2026년 12월 1일 전이 아닌 때에 등록 요청을 제출하여야 한다. 관할당국은 독립된 자에 관한 정보를 CBAM 등록부에 등록하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-19",
+   "at": 7,
+   "label": "제3국 탄소가격 차감 이행규정 제19조 인증보고서",
+   "en": "2. From 1 February 2027, the independent person shall issue the certification report in the CBAM registry.",
+   "marks": [
+    [
+     3,
+     106
+    ]
+   ],
+   "ko": "2. 2027년 2월 1일부터, 독립된 자는 CBAM 등록부(CBAM Registry)에서 인증보고서를 발행하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-35",
+   "at": 1,
+   "label": "제3국 탄소가격 차감 이행규정 제35조 독립된 자의 통지",
+   "en": "1. By 15 November of each year, independent persons shall submit to the national accreditation body that has accredited them the following information for the next calendar year:",
+   "marks": [
+    [
+     3,
+     177
+    ]
+   ],
+   "ko": "1. 독립된 자는 매년 11월 15일까지 자신을 인정한 국가인정기구(national accreditation body)에 다음 역년에 대한 다음 정보를 제출하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-35",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제35조 독립된 자의 통지",
+   "en": "(a) the planned time and place of the certifications they are to carry out, indicating whether a physical or virtual site visit will be conducted;",
+   "marks": [
+    [
+     4,
+     74
+    ]
+   ],
+   "ko": "(a) 대면 현장검증 또는 원격 현장검증의 수행 여부를 표시한, 수행할 인증의 계획된 시기와 장소"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-35",
+   "at": 4,
+   "label": "제3국 탄소가격 차감 이행규정 제35조 독립된 자의 통지",
+   "en": "(c) the names of the members of the certification team and the scope of the accreditation covering the operator’s activities.",
+   "marks": [
+    [
+     4,
+     124
+    ]
+   ],
+   "ko": "(c) 인증팀 구성원의 이름 및 사업자의 활동을 포함하는 인정(accreditation)의 범위"
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-9",
+   "at": 2,
+   "label": "CBAM 규정 제9조 제3국에서 지불한 탄소가격",
+   "en": "2. The authorised CBAM declarant shall keep records of the documentation required to demonstrate that the declared embedded emissions were subject to a carbon price in a third country that has been effectively paid as referred to in paragraph 1. The authorised CBAM declarant shall in particular keep evidence related to any rebate or other form of compensation available, in particular the references to the relevant legislation of that country. The information contained in that documentation shall be certified by a person that is independent from the authorised CBAM declarant and from the authorities of the third country. The name and contact information of that independent person shall appear on the documentation. The authorised CBAM declarant shall also keep evidence of the actual payment of the carbon price.",
+   "marks": [
+    [
+     495,
+     626
+    ]
+   ],
+   "ko": "2. 승인된 CBAM 신고인은 신고된 내재배출량이 제1항에 규정된 바와 같이 실질적으로 지불된 제3국의 탄소가격의 적용을 받았음을 입증하는 데 필요한 서류의 기록을 보관하여야 한다. 승인된 CBAM 신고인은 특히 이용할 수 있는 환급 또는 그 밖의 형태의 보상과 관련된 증거, 특히 그 국가의 관련 법령에 대한 참조 정보를 보관하여야 한다. 그 서류에 포함된 정보는 승인된 CBAM 신고인 및 제3국의 당국으로부터 독립된 자가 인증하여야 한다. 그 서류에는 그 독립된 자의 이름과 연락처를 적어야 한다. 승인된 CBAM 신고인은 또한 탄소가격의 실제 지불에 관한 증거를 보관하여야 한다."
+  }
+ ],
+ "temporary-role": [
+  {
+   "act": "32026R2498",
+   "part": "art-11",
+   "at": 1,
+   "label": "제3국 탄소가격 차감 이행규정 제11조 2026년 및 2027년 보고기간에 대한 한시적 자격",
+   "en": "1. By derogation from Article 10, paragraph 1, for the purpose of carrying out the certification of the carbon price reports for the reporting periods 2026 and 2027, a verifier accredited pursuant to Delegated Regulation (EU) 2025/2551 for the relevant group of activities listed in Annex I to that Regulation may also opt to become an independent person.",
+   "marks": [
+    [
+     47,
+     354
+    ]
+   ],
+   "ko": "1. 제10조 제1항의 예외로서, 2026년 및 2027년 보고기간(reporting period)에 대한 탄소가격 보고서의 인증을 수행하기 위하여, 위임규정 (EU) 2025/2551에 따라 그 규정 부속서 I에 수록된 관련 활동 그룹에 대하여 인정을 받은 검증기관(verifier)도 독립된 자가 되기로 선택할 수 있다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-11",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제11조 2026년 및 2027년 보고기간에 대한 한시적 자격",
+   "en": "To this effect, the verifier shall submit a request to the competent authority via the CBAM registry to be assigned the requested role of independent person. As part of their request, the verifier shall confirm that they comply with the requirements laid down in this Regulation.",
+   "marks": [
+    [
+     16,
+     156
+    ],
+    [
+     158,
+     279
+    ]
+   ],
+   "ko": "이를 위하여, 검증기관은 독립된 자의 역할을 부여받기 위한 요청을 CBAM 등록부(CBAM Registry)를 통하여 관할당국(competent authority)에 제출하여야 한다. 그 요청의 일부로서, 검증기관은 이 규정에 규정된 요건을 준수함을 확인하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-11",
+   "at": 3,
+   "label": "제3국 탄소가격 차감 이행규정 제11조 2026년 및 2027년 보고기간에 대한 한시적 자격",
+   "en": "Upon validation of its request, the verifier shall notify the national accreditation body which granted the accreditation pursuant to Delegated Regulation (EU) 2025/2551.",
+   "marks": [
+    [
+     0,
+     170
+    ]
+   ],
+   "ko": "요청이 승인되면, 검증기관은 위임규정 (EU) 2025/2551에 따라 인정(accreditation)을 부여한 국가인정기구(national accreditation body)에 통지하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-11",
+   "at": 4,
+   "label": "제3국 탄소가격 차감 이행규정 제11조 2026년 및 2027년 보고기간에 대한 한시적 자격",
+   "en": "2. The independent person that was assigned this role pursuant to paragraph 1 shall comply with the requirements laid down in this Regulation and with the harmonised standard referred to in Article 10, paragraph 1, including the requirements of independence and of continued competence.",
+   "marks": [
+    [
+     78,
+     285
+    ]
+   ],
+   "ko": "2. 제1항에 따라 이 역할을 부여받은 독립된 자는 독립성 및 지속적인 적격성의 요건을 포함하여, 이 규정과 제10조 제1항에 규정된 조화 표준에 규정된 요건을 준수하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-11",
+   "at": 5,
+   "label": "제3국 탄소가격 차감 이행규정 제11조 2026년 및 2027년 보고기간에 대한 한시적 자격",
+   "en": "3. The independent person that was assigned this role pursuant to paragraph 1 shall cease to be an independent person by 30 September 2028, and its role shall be automatically removed in the CBAM Registry, unless it has been granted accreditation for the activity group set out in Annex IV to this Regulation.",
+   "marks": [
+    [
+     78,
+     308
+    ]
+   ],
+   "ko": "3. 제1항에 따라 이 역할을 부여받은 독립된 자는 이 규정 부속서 IV에 규정된 활동 그룹에 대하여 인정을 받지 않은 경우, 2028년 9월 30일까지 독립된 자의 지위를 상실하며, 그 역할은 CBAM 등록부에서 자동으로 삭제된다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-11",
+   "at": 7,
+   "label": "제3국 탄소가격 차감 이행규정 제11조 2026년 및 2027년 보고기간에 대한 한시적 자격",
+   "en": "4. Before 30 September 2028, the independent person that was assigned this role pursuant to paragraph 1 may submit a request to the competent authority, via the CBAM registry, to revoke the role granted under the first paragraph.",
+   "marks": [
+    [
+     3,
+     229
+    ]
+   ],
+   "ko": "4. 2028년 9월 30일 전에, 제1항에 따라 이 역할을 부여받은 독립된 자는 첫째 단락에 따라 부여된 역할의 취소를 CBAM 등록부를 통하여 관할당국에 요청할 수 있다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-11",
+   "at": 8,
+   "label": "제3국 탄소가격 차감 이행규정 제11조 2026년 및 2027년 보고기간에 대한 한시적 자격",
+   "en": "5. The competent authority shall revoke the role granted under the first paragraph in the following cases:",
+   "marks": [
+    [
+     3,
+     105
+    ]
+   ],
+   "ko": "5. 관할당국은 다음의 경우에 첫째 단락에 따라 부여된 역할을 취소하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-11",
+   "at": 10,
+   "label": "제3국 탄소가격 차감 이행규정 제11조 2026년 및 2027년 보고기간에 대한 한시적 자격",
+   "en": "(b) the national accreditation body suspended or withdrew the accreditation pursuant to Delegated Regulation (EU) 2025/2551;",
+   "marks": [
+    [
+     4,
+     123
+    ]
+   ],
+   "ko": "(b) 국가인정기구가 위임규정 (EU) 2025/2551에 따라 인정을 정지하거나 철회한 경우"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-11",
+   "at": 11,
+   "label": "제3국 탄소가격 차감 이행규정 제11조 2026년 및 2027년 보고기간에 대한 한시적 자격",
+   "en": "(c) upon notification from a competent authority or the Commission which consider, as part of their review of CBAM declarations pursuant to Article 19(2) of Regulation (EU) 2023/956 and of the work carried out by the independent person, that there are legitimate doubts in the correctness of the certification report issued by the independent person.",
+   "marks": [
+    [
+     242,
+     349
+    ]
+   ],
+   "ko": "(c) 규정 (EU) 2023/956 제19조(2)에 따른 CBAM 신고서 검토와 독립된 자가 수행한 업무에 대한 검토의 일부로서, 독립된 자가 발행한 인증보고서(certification report)의 정확성에 대하여 정당한 의심이 있다고 보는 관할당국 또는 집행위원회로부터 통지를 받은 경우"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-11",
+   "at": 12,
+   "label": "제3국 탄소가격 차감 이행규정 제11조 2026년 및 2027년 보고기간에 대한 한시적 자격",
+   "en": "6. The revocation of the role of independent person pursuant to paragraph 4 shall be without prejudice to the accreditation pursuant to Delegated Regulation (EU) 2025/2551 or to this Regulation.",
+   "marks": [
+    [
+     76,
+     193
+    ]
+   ],
+   "ko": "6. 제4항에 따른 독립된 자의 역할의 취소는 위임규정 (EU) 2025/2551 또는 이 규정에 따른 인정에 영향을 미치지 않는다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-10",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제10조 독립된 자의 자격",
+   "en": "The independent person shall comply with the requirements laid down in this Regulation and in the harmonised standard EN ISO/IEC 17029:2019, Conformity Assessment – General principles and requirements for validation and verification bodies (15).",
+   "marks": [
+    [
+     91,
+     139
+    ]
+   ],
+   "ko": "독립된 자는 이 규정과 조화 표준 EN ISO/IEC 17029:2019, Conformity Assessment – General principles and requirements for validation and verification bodies (15)에 규정된 요건을 준수하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "recitals",
+   "at": 32,
+   "label": "제3국 탄소가격 차감 이행규정 전문",
+   "en": "(32) By derogation, to ensure the availability of independent persons during the first two years subject to the certification of the carbon price effectively paid, and that national accreditation bodies have sufficient time to assess the technical accreditation requirements and to grant accreditation, CBAM verifiers should be granted on a temporary basis the possibility to carry out the certification without being required to obtain accreditation. CBAM verifiers have demonstrated their competence and knowledge in applying CBAM methodology and verification requirements as well as their independence.",
+   "marks": [
+    [
+     20,
+     301
+    ],
+    [
+     303,
+     450
+    ]
+   ],
+   "ko": "(32) 예외로서, 실질적으로 지불된 탄소가격의 인증이 적용되는 처음 2년 동안 독립된 자를 확보할 수 있도록 하고, 국가인정기구가 기술적 인정 요건을 평가하고 인정을 부여하는 데 충분한 시간을 갖도록 하기 위하여, CBAM 검증기관(verifier)이 인정을 받지 않고도 인증을 수행할 수 있는 가능성을 한시적으로 부여하는 것이 바람직하다. CBAM 검증기관은 CBAM 방법론과 검증 요건을 적용하는 적격성과 지식, 그리고 그 독립성을 입증하였다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "recitals",
+   "at": 33,
+   "label": "제3국 탄소가격 차감 이행규정 전문",
+   "en": "(33) Certification activities carried out by CBAM verifiers in the context of this temporary possibility should be scrutinised by the Commission and competent authorities as part of the review of CBAM declarations referred to in Article 19 of Regulation (EU) 2023/956. Where a competent authority or the Commission, on the basis of the review of the certification work, have legitimate doubts in the correctness of the certification report, the status of independent person shall be revoked, without prejudice to the possibility for the CBAM verifier to apply for accreditation with a national accreditation body. The Commission should take stock, at the end of the year 2027, of the accreditation process of independent persons and of the availability of independent persons to match the demand for certification.",
+   "marks": [
+    [
+     105,
+     267
+    ],
+    [
+     492,
+     612
+    ],
+    [
+     614,
+     814
+    ]
+   ],
+   "ko": "(33) 이 한시적 가능성에 따라 CBAM 검증기관이 수행한 인증 활동은 규정 (EU) 2023/956 제19조에 규정된 CBAM 신고서 검토의 일부로서 집행위원회와 관할당국이 면밀히 조사하는 것이 바람직하다. 관할당국 또는 집행위원회가 인증 업무의 검토에 근거하여 인증보고서의 정확성에 대하여 정당한 의심을 갖는 경우, 독립된 자의 지위를 취소하여야 한다. 이는 CBAM 검증기관이 국가인정기구에 인정을 신청할 가능성에 영향을 미치지 않는다. 집행위원회는 2027년 말에 독립된 자의 인정 절차와 인증 수요에 부응하는 독립된 자의 확보 상황을 점검하는 것이 바람직하다."
+  }
+ ],
+ "kets": [
+  {
+   "act": "32026R2498",
+   "part": "art-4",
+   "at": 6,
+   "label": "제3국 탄소가격 차감 이행규정 제4조 탄소가격제도의 유형",
+   "en": "2. The carbon price mechanisms listed in Annex II shall be considered as meeting the definition set under paragraph 1.",
+   "marks": [
+    [
+     3,
+     118
+    ]
+   ],
+   "ko": "2. 부속서 II에 수록된 탄소가격제도는 제1항에 정해진 정의를 충족하는 것으로 본다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 48,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "Where an emissions trading system is applicable, the total carbon price paid on direct emissions in equation 1 and the total carbon price paid on indirect emissions in equation 2 shall be established separately by the weighted average auctioning price of the compliance unit over the reporting period, expressed in price per tonne of CO2e, made available by the relevant authorities responsible for the emissions trading system.",
+   "marks": [
+    [
+     179,
+     300
+    ]
+   ],
+   "ko": "배출권거래제가 적용되는 경우, 식 1의 직접배출량에 대하여 지불된 탄소가격의 총액과 식 2의 간접배출량에 대하여 지불된 탄소가격의 총액은 배출권거래제를 담당하는 관련 당국이 이용할 수 있게 한, 보고기간 동안의 이행 단위의 가중평균 경매가격으로서 CO2e 톤당 가격으로 표시한 것으로 각각 정하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 49,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "Where the weighted average auction price of the compliance unit is not available for the reporting period, the average exchange price of the compliance unit on the recognised secondary market as published by the public authority responsible for the management of the secondary market shall be applied. If the average exchange price is not published by the responsible public authority or evidence of that published exchange price cannot be provided, the average exchange price as published by the exchange or trading platform that is authorised and supervised by the jurisdiction’s authorities shall be applied.",
+   "marks": [
+    [
+     107,
+     300
+    ]
+   ],
+   "ko": "보고기간에 대하여 이행 단위의 가중평균 경매가격을 이용할 수 없는 경우, 유통시장의 관리를 담당하는 공공 당국이 공표한, 인정된 유통시장에서의 이행 단위의 평균 거래가격을 적용하여야 한다. 담당 공공 당국이 평균 거래가격을 공표하지 않거나 그 공표된 거래가격의 증거를 제공할 수 없는 경우, 그 관할권의 당국이 승인하고 감독하는 거래소 또는 거래 플랫폼이 공표한 평균 거래가격을 적용하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 50,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "By way of derogation from the first subparagraph, CPDIR and CPIND in equations 1 and 2, respectively, may be established based on the average of the cost price of the operator’s compliance units at the time of purchase. When determining this average, the operator shall only take into account those compliance units that are in the account of the emissions trading system’s registry at the end of the reporting period that is used for reporting embedded emissions.",
+   "marks": [
+    [
+     102,
+     218
+    ]
+   ],
+   "ko": "제1단에도 불구하고, 식 1의 CPDIR과 식 2의 CPIND는 각각 사업자의 이행 단위의 구매(purchase) 시점 원가의 평균에 근거하여 정할 수 있다. 이 평균을 결정할 때, 사업자는 내재배출량의 보고에 사용되는 보고기간 말에 배출권거래제 등록부의 계정에 있는 이행 단위만을 고려하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 120,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "Where the weighted average auctioning price of the allowance is used to determine the total carbon price paid by the operator in an emissions trading system in accordance with section 3.3.1, evidence of the carbon price in the relevant reporting period shall include all of the following information:",
+   "marks": [
+    [
+     0,
+     156
+    ]
+   ],
+   "ko": "제3.3.1호에 따라 배출권거래제에서 사업자가 지불한 탄소가격의 총액을 결정하기 위하여 배출권의 가중평균 경매가격을 사용하는 경우, 관련 보고기간의 탄소가격의 증거는 다음 정보를 모두 포함하여야 한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 121,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(a) evidence of the weighted average auctioning price, made available by the relevant authorities responsible for administering the emissions trading system;",
+   "marks": [
+    [
+     4,
+     156
+    ]
+   ],
+   "ko": "(a) 배출권거래제의 운영을 담당하는 관련 당국이 이용할 수 있게 한 가중평균 경매가격의 증거"
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 122,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(b) where the emissions trading system places the compliance obligation on the operator, the total CPM emissions as reported and confirmed under the emissions trading system, provided that the conditions laid down in Article 15(3), points (a) or (b), have been met;",
+   "marks": [
+    [
+     89,
+     173
+    ]
+   ],
+   "ko": "(b) 배출권거래제가 사업자에게 이행 의무를 부과하는 경우, 제15조(3) (a)호 또는 (b)호에 규정된 조건이 충족되었을 것을 조건으로, 배출권거래제에 따라 보고되고 확인된 총 CPM 배출량"
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 124,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(1) official records of compliance units surrendered in the registry or other relevant records from authorities responsible for managing the emissions trading system showing the number of compliance units surrendered to cover the reported and confirmed CPM emissions, or evidence that the obligation to surrender compliance units is only due in a later and final yearly reporting period of a multi-year compliance period.",
+   "marks": [
+    [
+     4,
+     266
+    ]
+   ],
+   "ko": "(1) 보고되고 확인된 CPM 배출량을 충당하기 위하여 제출된 이행 단위의 수를 보여 주는, 등록부에 제출된 이행 단위의 공식 기록 또는 배출권거래제의 관리를 담당하는 당국의 그 밖의 관련 기록, 또는 이행 단위를 제출할 의무가 다년 이행기간 중 나중의 마지막 연간 보고기간에만 발생한다는 증거"
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 229,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(a) emissions associated with free allowances that are received by the operator and for which no carbon price has been paid;",
+   "marks": [
+    [
+     4,
+     123
+    ]
+   ],
+   "ko": "(a) 사업자가 받고 탄소가격이 지불되지 않은 무상 배출권과 관련된 배출량"
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 269,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(1) the applications for free allowances submitted by the operator to the authority responsible for issuing allowances and official decisions of those authorities approving the issuance of free allowances to the operator or free allowances allocations published centrally by the responsible authority;",
+   "marks": [
+    [
+     4,
+     220
+    ]
+   ],
+   "ko": "(1) 사업자가 배출권 발행을 담당하는 당국에 제출한 무상 배출권 신청서와 사업자에 대한 무상 배출권의 발행을 승인하는 그 당국의 공식 결정 또는 담당 당국이 중앙에서 공표한 무상 배출권 할당"
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 270,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(2) documents showing the amount of free allowances granted by the regulator to the installation within a given period or free allocation tables published by the regulator that show the amount of free allowances granted to an installation;",
+   "marks": [
+    [
+     4,
+     118
+    ]
+   ],
+   "ko": "(2) 규제기관이 일정 기간 내에 사업장에 부여한 무상 배출권의 양을 보여 주는 문서 또는 사업장에 부여된 무상 배출권의 양을 보여 주는, 규제기관이 공표한 무상할당(free allocation) 표"
+  },
+  {
+   "act": "32026R2498",
+   "part": "annex-i",
+   "at": 271,
+   "label": "제3국 탄소가격 차감 이행규정 부속서 I 내재배출량에 대하여 실질적으로 지불된 탄소가격의 계산 방법론",
+   "en": "(3) evidence of the date of issuance of free allowances, including, if relevant, correspondence with the authority responsible for granting allowances;",
+   "marks": [
+    [
+     4,
+     55
+    ]
+   ],
+   "ko": "(3) 관련되는 경우 배출권 부여를 담당하는 당국과의 서신을 포함하여, 무상 배출권의 발행일의 증거"
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-6",
+   "at": 2,
+   "label": "제3국 탄소가격 차감 이행규정 제6조 탄소가격의 유로로의 환산",
+   "en": "2. For that purpose, the operator shall use the yearly average exchange rates published by the Commission in accordance with paragraph 3.",
+   "marks": [
+    [
+     21,
+     105
+    ]
+   ],
+   "ko": "2. 이를 위하여, 사업자는 제3항에 따라 집행위원회가 공표한 연평균 환율을 사용하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-9",
+   "at": 1,
+   "label": "CBAM 규정 제9조 제3국에서 지불한 탄소가격",
+   "en": "1. Where the embedded emissions are determined on the basis of actual emissions, an authorised CBAM declarant may claim in the CBAM declaration a reduction in the number of CBAM certificates to be surrendered in order to take into account the carbon price paid in a third country for the declared embedded emissions. The reduction may be claimed only if the carbon price has been effectively paid in a third country. In such a case, any rebate or other form of compensation available in that country that would have resulted in a reduction of that carbon price shall be taken into account.",
+   "marks": [
+    [
+     3,
+     208
+    ]
+   ],
+   "ko": "1. 내재배출량(embedded emissions)을 실제배출량(actual emissions)에 근거하여 결정하는 경우, 승인된 CBAM 신고인(authorised CBAM declarant)은 신고된 내재배출량에 대하여 제3국(third country)에서 지불한 탄소가격(carbon price)을 고려하기 위하여, 제출할 CBAM 인증서 수의 차감(reduction of CBAM certificates)을 CBAM 신고서(CBAM declaration)에서 청구할 수 있다. 차감은 탄소가격이 제3국에서 실질적으로 지불된 경우에만 청구할 수 있다. 이 경우 그 탄소가격이 줄어드는 결과를 가져왔을 환급 또는 그 밖의 형태의 보상으로서 그 국가에서 이용할 수 있는 것을 고려하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-9",
+   "at": 4,
+   "label": "CBAM 규정 제9조 제3국에서 지불한 탄소가격",
+   "en": "4. By way of derogation from paragraphs 1, 2 and 3, an authorised CBAM declarant may claim, in the CBAM declaration, a reduction in the number of CBAM certificates to be surrendered in order to take into account the carbon price paid for the declared embedded emissions, by reference to yearly default carbon prices. In such a case, any rebate or other form of compensation available in that country that would have resulted in a reduction of that default carbon price shall be taken into account. The reduction may be claimed only where a carbon price was set by the rules applicable in the third country and a yearly default carbon price can be determined, including on a conservative basis, for that third country. Where the embedded emissions are determined on the basis of default values, a reduction may be claimed only by a reference to yearly default carbon prices.",
+   "marks": [
+    [
+     718,
+     873
+    ]
+   ],
+   "ko": "4. 제1항, 제2항 및 제3항에도 불구하고, 승인된 CBAM 신고인은 신고된 내재배출량에 대하여 지불한 탄소가격을 고려하기 위하여, 연간 기본 탄소가격을 참조하여 제출할 CBAM 인증서 수의 차감을 CBAM 신고서에서 청구할 수 있다. 이 경우 그 기본 탄소가격이 줄어드는 결과를 가져왔을 환급 또는 그 밖의 형태의 보상으로서 그 국가에서 이용할 수 있는 것을 고려하여야 한다. 차감은 제3국에서 적용되는 규칙으로 탄소가격이 정해져 있고, 그 제3국에 대하여 보수적인 기준에 의한 것을 포함하여 연간 기본 탄소가격을 결정할 수 있는 경우에만 청구할 수 있다. 내재배출량을 기본값(default value)에 근거하여 결정하는 경우, 차감은 연간 기본 탄소가격을 참조하는 방법으로만 청구할 수 있다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "art-7",
+   "at": 10,
+   "label": "제3국 탄소가격 차감 이행규정 제7조 제출하여야 할 CBAM 인증서 수의 차감의 계산",
+   "en": "— €DCP means the applicable default carbon price made available by the Commission pursuant to Article 9(5) of Regulation (EU) 2023/956, relevant for the good, expressed in euro per tonne of CO2e;",
+   "marks": [
+    [
+     2,
+     134
+    ]
+   ],
+   "ko": "— €DCP는 규정 (EU) 2023/956 제9조(5)에 따라 집행위원회가 이용할 수 있게 한, 그 제품과 관련된 해당 기본 탄소가격으로서 CO2e 톤당 유로로 표시한 것을 말한다."
+  },
+  {
+   "act": "32026R2498",
+   "part": "recitals",
+   "at": 30,
+   "label": "제3국 탄소가격 차감 이행규정 전문",
+   "en": "(30) To support the assessment carried out by the independent person of the type of eligible evidence, the Commission should publish guidance before the end of the year 2026, and update it regularly thereafter to indicate on a country-by-country basis the documentary evidence that could be considered to meet the evidence requirements set in this Regulation.",
+   "marks": [
+    [
+     103,
+     173
+    ],
+    [
+     210,
+     358
+    ]
+   ],
+   "ko": "(30) 적격 증거의 유형에 대하여 독립된 자가 수행하는 평가를 뒷받침하기 위하여, 집행위원회는 2026년 말 이전에 가이던스를 공표하고 그 뒤 정기적으로 갱신하여, 이 규정에 정해진 증거 요건을 충족하는 것으로 볼 수 있는 증빙 문서를 국가별로 제시하는 것이 바람직하다."
+  }
+ ]
+}

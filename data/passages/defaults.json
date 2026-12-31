@@ -1,0 +1,912 @@
+{
+ "how-set": [
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 30,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(27) ‘default value’ means a value, which is calculated or drawn from secondary data, which represents the embedded emissions in goods;",
+   "marks": [
+    [
+     0,
+     135
+    ]
+   ],
+   "ko": "(27) ‘기본값(default value)’이란 계산되거나 2차 데이터에서 도출된 값으로서 제품의 내재배출량을 나타내는 값을 말한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-7",
+   "at": 2,
+   "label": "CBAM 규정 제7조 내재배출량의 산정",
+   "en": "2. Embedded emissions in goods other than electricity shall be determined:",
+   "marks": [
+    [
+     0,
+     74
+    ]
+   ],
+   "ko": "2. 전력 외의 제품의 내재배출량은 다음과 같이 결정한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-7",
+   "at": 4,
+   "label": "CBAM 규정 제7조 내재배출량의 산정",
+   "en": "(b) by reference to default values in accordance with the methods set out in point 4.1 of Annex IV.",
+   "marks": [
+    [
+     0,
+     99
+    ]
+   ],
+   "ko": "(b) 부속서 IV 제4.1호에 규정된 방법에 따라 기본값(default value)을 참조하여"
+  },
+  {
+   "act": "32023R0956",
+   "part": "annex-iv",
+   "at": 40,
+   "label": "CBAM 규정 부속서 IV 제7조를 적용하기 위한 내재배출량 계산 방법",
+   "en": "For the purpose of determining default values, only actual values shall be used for the determination of embedded emissions. In the absence of actual data, literature values may be used. Default values shall be determined based on the best available data. Best available data shall be based on reliable and publicly available information. Default values shall be revised periodically through the implementing acts adopted pursuant to Article 7(7) based on the most up-to-date and reliable information, including on the basis of information provided by a third country or group of third countries.",
+   "marks": [
+    [
+     187,
+     338
+    ]
+   ],
+   "ko": "기본값을 결정할 때 내재배출량의 결정에는 실제값(actual values)만 사용하여야 한다. 실제 데이터(actual data)가 없는 경우 문헌값을 사용할 수 있다. 기본값은 이용 가능한 최선의 데이터에 근거하여 결정하여야 한다. 이용 가능한 최선의 데이터는 신뢰할 수 있는 공개 정보에 근거하여야 한다. 기본값은 제3국 또는 제3국 그룹이 제공한 정보를 포함한 가장 최신의 신뢰할 수 있는 정보에 근거하여, 제7조(7)에 따라 채택된 이행법을 통하여 주기적으로 개정하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "annex-iv",
+   "at": 42,
+   "label": "CBAM 규정 부속서 IV 제7조를 적용하기 위한 내재배출량 계산 방법",
+   "en": "Default values shall be set at the average emission intensity of each exporting country and for each of the goods listed in Annex I other than electricity, increased by a proportionately designed mark-up. This mark-up shall be determined in the implementing acts adopted pursuant to Article 7(7) and shall be set at an appropriate level to ensure the environmental integrity of the CBAM, building on the most up-to-date and reliable information, including on the basis of information gathered during the transitional period. When reliable data for the exporting country cannot be applied for a type of goods, the default values shall be based on the average emission intensity of the 10 exporting countries with the highest emission intensities for which reliable data can be applied for that type of goods.",
+   "marks": [
+    [
+     0,
+     204
+    ],
+    [
+     525,
+     807
+    ]
+   ],
+   "ko": "기본값은 부속서 I에 열거된 전력 외의 각 제품에 대하여, 수출국별 평균 배출집약도에 비례적으로 설계된 마크업(mark-up)을 더하여 설정하여야 한다. 이 마크업은 제7조(7)에 따라 채택된 이행법에서 결정하여야 하며, 전환기간(transitional period) 동안 수집된 정보를 포함한 가장 최신의 신뢰할 수 있는 정보를 토대로, CBAM의 환경적 건전성을 보장하는 데 적절한 수준으로 설정하여야 한다. 어느 제품 유형에 대하여 수출국의 신뢰할 수 있는 데이터를 적용할 수 없는 경우, 기본값은 그 제품 유형에 대하여 신뢰할 수 있는 데이터를 적용할 수 있는 수출국 중 배출집약도가 가장 높은 10개국의 평균 배출집약도에 근거하여야 한다."
+  }
+ ],
+ "tables": [
+  {
+   "act": "32025R2621",
+   "part": "art-1",
+   "at": 1,
+   "label": "기본값 이행규정 제1조 기본값",
+   "en": "1. Where the embedded emissions in imported goods are determined on the basis of default values in accordance with Article 7(2), point (b), of Regulation (EU) 2023/956, the default values laid down in Annex I to this Regulation shall be used.",
+   "marks": [
+    [
+     0,
+     242
+    ]
+   ],
+   "ko": "1. 수입 제품(goods)의 내재배출량(embedded emissions)을 규정 (EU) 2023/956 제7조(2)(b)호에 따라 기본값(default value)에 근거하여 결정하는 경우, 이 규정 부속서 I에 규정된 기본값을 사용하여야 한다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "art-1",
+   "at": 3,
+   "label": "기본값 이행규정 제1조 기본값",
+   "en": "3. Where the specific indirect embedded emissions are determined on the basis of default values in accordance with Article 7(4) of Regulation (EU) 2023/956, the default values laid down in Annex II to this Regulation shall be used.",
+   "marks": [
+    [
+     0,
+     231
+    ]
+   ],
+   "ko": "3. 고유 간접 내재배출량을 규정 (EU) 2023/956 제7조(4)에 따라 기본값에 근거하여 결정하는 경우, 이 규정 부속서 II에 규정된 기본값을 사용하여야 한다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "art-1",
+   "at": 4,
+   "label": "기본값 이행규정 제1조 기본값",
+   "en": "4. Where the embedded direct emissions in electricity imported into the customs territory of the Union are determined on the basis of default values in accordance with Article 7(3) of Regulation (EU) 2023/956, the default values laid down in Annex III to this Regulation shall be used.",
+   "marks": [
+    [
+     0,
+     285
+    ]
+   ],
+   "ko": "4. EU 관세영역으로 수입되는 전력의 내재 직접배출량(direct emissions)을 규정 (EU) 2023/956 제7조(3)에 따라 기본값에 근거하여 결정하는 경우, 이 규정 부속서 III에 규정된 기본값을 사용하여야 한다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "art-1",
+   "at": 5,
+   "label": "기본값 이행규정 제1조 기본값",
+   "en": "5. By way of derogation from paragraph 2, where a country of production cannot be identified for a precursor, the default values laid down in Annex IV shall be used.",
+   "marks": [
+    [
+     0,
+     165
+    ]
+   ],
+   "ko": "5. 제2항에도 불구하고, 전구물질에 대하여 생산국을 파악할 수 없는 경우, 부속서 IV에 규정된 기본값을 사용하여야 한다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "art-2",
+   "at": 2,
+   "label": "기본값 이행규정 제2조",
+   "en": "It shall apply from 1 January 2026.",
+   "marks": [
+    [
+     0,
+     35
+    ]
+   ],
+   "ko": "이 규정은 2026년 1월 1일부터 적용한다."
+  },
+  {
+   "act": "32026R1740",
+   "part": "art-1",
+   "at": 1,
+   "label": "기본값 이행규정의 정정 규정 제1조",
+   "en": "1. Annex I to Implementing Regulation (EU) 2025/2621 is replaced by the text in Annex I to this Regulation.",
+   "marks": [
+    [
+     0,
+     107
+    ]
+   ],
+   "ko": "1. 이행규정(implementing regulation) (EU) 2025/2621 부속서 I은 이 규정 부속서 I의 문안으로 대체한다."
+  },
+  {
+   "act": "32026R1740",
+   "part": "art-1",
+   "at": 2,
+   "label": "기본값 이행규정의 정정 규정 제1조",
+   "en": "2. Annex IV to Implementing Regulation (EU) 2025/2621 is replaced by the text in Annex II to this Regulation.",
+   "marks": [
+    [
+     0,
+     109
+    ]
+   ],
+   "ko": "2. 이행규정 (EU) 2025/2621 부속서 IV는 이 규정 부속서 II의 문안으로 대체한다."
+  },
+  {
+   "act": "32026R1740",
+   "part": "art-2",
+   "at": 2,
+   "label": "기본값 이행규정의 정정 규정 제2조",
+   "en": "It shall apply from 1 January 2026.",
+   "marks": [
+    [
+     0,
+     35
+    ]
+   ],
+   "ko": "이 규정은 2026년 1월 1일부터 적용한다."
+  },
+  {
+   "act": "32026R1740",
+   "part": "annex-i-2",
+   "at": 1,
+   "label": "기본값 이행규정의 정정 규정 부속서 I EU 관세영역으로 수입되는 제품의 기본값(전력 제외)",
+   "en": "For the calculation of the number of CBAM certificates, the default values of the column ‘total emissions’ shall be selected and increased as follows:",
+   "marks": [
+    [
+     0,
+     150
+    ]
+   ],
+   "ko": "CBAM 인증서(CBAM certificate) 수의 계산을 위하여, ‘총배출량’ 열의 기본값(default value)을 선택하여 다음과 같이 높여야 한다."
+  },
+  {
+   "act": "32026R1740",
+   "part": "annex-i-2",
+   "at": 4,
+   "label": "기본값 이행규정의 정정 규정 부속서 I EU 관세영역으로 수입되는 제품의 기본값(전력 제외)",
+   "en": "Where a country or territory is not explicitly listed, the default value for the respective good from the table “Other countries and territories” needs to be selected. Where a country or territory is explicitly listed but no value is provided or the relevant field shows “–”, the default value for the respective good from the table “Other countries and territories” needs to be selected.",
+   "marks": [
+    [
+     0,
+     388
+    ]
+   ],
+   "ko": "어떤 국가나 영역이 명시적으로 열거되어 있지 않은 경우, “그 밖의 국가 및 영역” 표에서 해당 제품의 기본값을 선택하여야 한다. 어떤 국가나 영역이 명시적으로 열거되어 있지만 값이 제공되어 있지 않거나 해당 칸에 “–”가 표시된 경우, “그 밖의 국가 및 영역” 표에서 해당 제품의 기본값을 선택하여야 한다."
+  },
+  {
+   "act": "32026R1740",
+   "part": "recitals",
+   "at": 10,
+   "label": "기본값 이행규정의 정정 규정 전문",
+   "en": "(10) Rounding rules have been applied when determining the default values. In order to avoid potential inconsistencies as a result of rounding, the columns with default values that include mark-ups in all the tables for 2026, 2027 and 2028 in Annexes I and IV to Implementing Regulation (EU) 2025/2621 should be deleted. The methodology for calculating the default values with the mark-ups should be stated separately in opening paragraphs in Annexes I and IV. The final default values that include the mark-ups should then be calculated within the CBAM Registry and this calculation should be based on the default values for total emissions as provided for in Annex I. The default values for direct emissions and indirect emissions in Annex I have only been provided for information.",
+   "marks": [
+    [
+     670,
+     784
+    ]
+   ],
+   "ko": "(10) 기본값을 결정할 때 반올림 규칙을 적용하였다. 반올림으로 인한 잠재적 불일치를 피하기 위하여, 이행규정 (EU) 2025/2621 부속서 I 및 IV에서 2026년, 2027년 및 2028년에 대한 모든 표의 마크업(mark-up)을 포함한 기본값의 열은 삭제하는 것이 바람직하다. 마크업을 포함한 기본값의 계산 방법론은 부속서 I 및 IV의 첫머리 문단에 별도로 기재하는 것이 바람직하다. 그런 다음 마크업을 포함한 최종 기본값은 CBAM 등록부(CBAM Registry) 안에서 계산하는 것이 바람직하며, 이 계산은 부속서 I에 규정된 총배출량의 기본값에 근거하는 것이 바람직하다. 부속서 I의 직접배출량(direct emissions) 및 간접배출량의 기본값은 참고용으로만 제공되었다."
+  },
+  {
+   "act": "32026R2865",
+   "part": "art-1",
+   "at": 2,
+   "label": "기본값 이행규정의 개정 규정(2027년 1월 1일 적용) 제1조 이행규정 (EU) 2025/2621의 개정",
+   "en": "(1) Annex I is amended in accordance with Annex I to this Regulation;",
+   "marks": [
+    [
+     0,
+     69
+    ]
+   ],
+   "ko": "(1) 부속서 I은 이 규정 부속서 I에 따라 개정한다."
+  },
+  {
+   "act": "32026R2865",
+   "part": "art-1",
+   "at": 3,
+   "label": "기본값 이행규정의 개정 규정(2027년 1월 1일 적용) 제1조 이행규정 (EU) 2025/2621의 개정",
+   "en": "(2) Annex II is replaced by Annex II to this Regulation.",
+   "marks": [
+    [
+     0,
+     56
+    ]
+   ],
+   "ko": "(2) 부속서 II는 이 규정 부속서 II로 대체한다."
+  },
+  {
+   "act": "32026R2865",
+   "part": "art-2",
+   "at": 2,
+   "label": "기본값 이행규정의 개정 규정(2027년 1월 1일 적용) 제2조 발효와 적용",
+   "en": "It shall apply from 1 January 2027.",
+   "marks": [
+    [
+     0,
+     35
+    ]
+   ],
+   "ko": "이 규정은 2027년 1월 1일부터 적용한다."
+  },
+  {
+   "act": "32026R2865",
+   "part": "annex-i",
+   "at": 2,
+   "label": "기본값 이행규정의 개정 규정(2027년 1월 1일 적용) 부속서 I",
+   "en": "(1) In the table for Türkiye, the rows for the goods in the cement sector are replaced by the following:",
+   "marks": [
+    [
+     4,
+     103
+    ]
+   ],
+   "ko": "(1) 튀르키예 표에서 시멘트 부문 제품(goods)의 행을 다음으로 대체한다."
+  },
+  {
+   "act": "32026R2865",
+   "part": "annex-i",
+   "at": 45,
+   "label": "기본값 이행규정의 개정 규정(2027년 1월 1일 적용) 부속서 I",
+   "en": "(2) In the table for Egypt, the rows for the goods in the iron and steel sector are replaced by the following:",
+   "marks": [
+    [
+     4,
+     109
+    ]
+   ],
+   "ko": "(2) 이집트 표에서 철강 부문 제품의 행을 다음으로 대체한다."
+  }
+ ],
+ "korea": [
+  {
+   "act": "32026R1740",
+   "part": "annex-i-2",
+   "at": 1,
+   "label": "기본값 이행규정의 정정 규정 부속서 I EU 관세영역으로 수입되는 제품의 기본값(전력 제외)",
+   "en": "For the calculation of the number of CBAM certificates, the default values of the column ‘total emissions’ shall be selected and increased as follows:",
+   "marks": [
+    [
+     0,
+     150
+    ]
+   ],
+   "ko": "CBAM 인증서(CBAM certificate) 수의 계산을 위하여, ‘총배출량’ 열의 기본값(default value)을 선택하여 다음과 같이 높여야 한다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "art-1",
+   "at": 1,
+   "label": "기본값 이행규정 제1조 기본값",
+   "en": "1. Where the embedded emissions in imported goods are determined on the basis of default values in accordance with Article 7(2), point (b), of Regulation (EU) 2023/956, the default values laid down in Annex I to this Regulation shall be used.",
+   "marks": [
+    [
+     0,
+     242
+    ]
+   ],
+   "ko": "1. 수입 제품(goods)의 내재배출량(embedded emissions)을 규정 (EU) 2023/956 제7조(2)(b)호에 따라 기본값(default value)에 근거하여 결정하는 경우, 이 규정 부속서 I에 규정된 기본값을 사용하여야 한다."
+  }
+ ],
+ "markup": [
+  {
+   "act": "32023R0956",
+   "part": "annex-iv",
+   "at": 42,
+   "label": "CBAM 규정 부속서 IV 제7조를 적용하기 위한 내재배출량 계산 방법",
+   "en": "Default values shall be set at the average emission intensity of each exporting country and for each of the goods listed in Annex I other than electricity, increased by a proportionately designed mark-up. This mark-up shall be determined in the implementing acts adopted pursuant to Article 7(7) and shall be set at an appropriate level to ensure the environmental integrity of the CBAM, building on the most up-to-date and reliable information, including on the basis of information gathered during the transitional period. When reliable data for the exporting country cannot be applied for a type of goods, the default values shall be based on the average emission intensity of the 10 exporting countries with the highest emission intensities for which reliable data can be applied for that type of goods.",
+   "marks": [
+    [
+     205,
+     386
+    ]
+   ],
+   "ko": "기본값은 부속서 I에 열거된 전력 외의 각 제품에 대하여, 수출국별 평균 배출집약도에 비례적으로 설계된 마크업(mark-up)을 더하여 설정하여야 한다. 이 마크업은 제7조(7)에 따라 채택된 이행법에서 결정하여야 하며, 전환기간(transitional period) 동안 수집된 정보를 포함한 가장 최신의 신뢰할 수 있는 정보를 토대로, CBAM의 환경적 건전성을 보장하는 데 적절한 수준으로 설정하여야 한다. 어느 제품 유형에 대하여 수출국의 신뢰할 수 있는 데이터를 적용할 수 없는 경우, 기본값은 그 제품 유형에 대하여 신뢰할 수 있는 데이터를 적용할 수 있는 수출국 중 배출집약도가 가장 높은 10개국의 평균 배출집약도에 근거하여야 한다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "recitals",
+   "at": 3,
+   "label": "기본값 이행규정 전문",
+   "en": "(3) The environmental objective of the carbon border adjustment mechanism (‘the CBAM’) is to prevent carbon leakage. This objective would be compromised if importers of goods other than electricity were allowed to apply default values that are lower than the actual emissions embedded in those goods. At the same time, the default values including mark-ups need to be proportionate and necessary to contribute to achieving the CBAM objectives. Therefore, the default values including mark-ups should be determined using a conservative approach that ensures that embedded emissions are not underestimated when applying default values.",
+   "marks": [
+    [
+     444,
+     633
+    ]
+   ],
+   "ko": "(3) 탄소국경조정제도(이하 ‘CBAM’)의 환경적 목적은 탄소누출(carbon leakage)을 방지하는 것이다. 전력 외의 제품의 수입자(importer)가 그 제품에 내재된 실제배출량(actual emissions)보다 낮은 기본값을 적용하도록 허용되면 이 목적이 훼손될 것이다. 동시에 마크업(mark-up)을 포함한 기본값은 CBAM의 목적 달성에 기여하는 데 비례적이고 필요한 것이어야 한다. 따라서 마크업을 포함한 기본값은 기본값을 적용할 때 내재배출량이 과소평가되지 않도록 하는 보수적 방식을 사용하여 결정하는 것이 바람직하다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "recitals",
+   "at": 4,
+   "label": "기본값 이행규정 전문",
+   "en": "(4) To ensure the environmental integrity of the CBAM, default values for embedded emissions of goods other than electricity should include a mark-up to account for the deviations of an individual installation with emission levels higher than the relevant average emission intensity of the producer country. Given the difficulties to verify that installation-specific data from third countries is of a sufficiently high quality, a suitable proxy should be applied to estimate the variations of individual installations compared to the average. Therefore, the proposed mark-up is based on existing deviations of Union installations with respect to Union average altogether.",
+   "marks": [
+    [
+     4,
+     307
+    ]
+   ],
+   "ko": "(4) CBAM의 환경적 건전성을 보장하기 위하여, 전력 외의 제품의 내재배출량에 대한 기본값은 생산국의 관련 평균 배출집약도보다 높은 배출 수준을 가진 개별 사업장(installation)의 편차를 반영하는 마크업을 포함하는 것이 바람직하다. 제3국(third country)의 사업장별 데이터가 충분히 높은 품질인지 검증하기 어려우므로, 평균과 비교한 개별 사업장의 변동을 추정하기 위하여 적절한 대용치를 적용하는 것이 바람직하다. 따라서 제안된 마크업은 EU 평균 전체에 대한 EU 사업장의 기존 편차에 근거한다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "recitals",
+   "at": 5,
+   "label": "기본값 이행규정 전문",
+   "en": "(5) To avoid immediate disproportionate impacts on prices of goods, and to give economic operators time to adapt, the mark-up should be gradually phased-in. This phase-in, is also necessary as the number of verifiers may increase in the first years following the end of the transition period, in particular in 2026. and hence CBAM declarants should therefore be able to use default values in those first years, and rely on actual emissions subsequently.",
+   "marks": [
+    [
+     4,
+     156
+    ]
+   ],
+   "ko": "(5) 제품 가격에 즉각적이고 불균형한 영향을 피하고 경제운영자에게 적응할 시간을 주기 위하여, 마크업은 점진적으로 도입하는 것이 바람직하다. 이러한 단계적 도입은 전환기간이 끝난 뒤 처음 몇 해, 특히 2026년에 검증기관(verifier)의 수가 늘어날 수 있으므로 필요하기도 하다. 따라서 CBAM 신고인(CBAM declarant)은 그 처음 몇 해에는 기본값을 사용하고, 그 뒤에는 실제배출량에 의존할 수 있는 것이 바람직하다."
+  },
+  {
+   "act": "32026R1740",
+   "part": "annex-i-2",
+   "at": 1,
+   "label": "기본값 이행규정의 정정 규정 부속서 I EU 관세영역으로 수입되는 제품의 기본값(전력 제외)",
+   "en": "For the calculation of the number of CBAM certificates, the default values of the column ‘total emissions’ shall be selected and increased as follows:",
+   "marks": [
+    [
+     0,
+     150
+    ]
+   ],
+   "ko": "CBAM 인증서(CBAM certificate) 수의 계산을 위하여, ‘총배출량’ 열의 기본값(default value)을 선택하여 다음과 같이 높여야 한다."
+  },
+  {
+   "act": "32026R1740",
+   "part": "annex-i-2",
+   "at": 2,
+   "label": "기본값 이행규정의 정정 규정 부속서 I EU 관세영역으로 수입되는 제품의 기본값(전력 제외)",
+   "en": "For goods in the cement, iron and steel, aluminium and hydrogen sectors, the mark-up shall be 10 % for the year 2026, 20 % for the year 2027 and 30 % for the year 2028 and onwards.",
+   "marks": [
+    [
+     0,
+     180
+    ]
+   ],
+   "ko": "시멘트, 철강, 알루미늄 및 수소 부문의 제품(goods)에 대하여, 마크업(mark-up)은 2026년에는 10%, 2027년에는 20%, 2028년 이후에는 30%로 한다."
+  },
+  {
+   "act": "32026R1740",
+   "part": "annex-i-2",
+   "at": 3,
+   "label": "기본값 이행규정의 정정 규정 부속서 I EU 관세영역으로 수입되는 제품의 기본값(전력 제외)",
+   "en": "For goods in the fertiliser sector, the mark-up shall be 1 % for the year 2026 and onwards.",
+   "marks": [
+    [
+     0,
+     91
+    ]
+   ],
+   "ko": "비료 부문의 제품에 대하여, 마크업은 2026년 이후 1%로 한다."
+  },
+  {
+   "act": "32026R1740",
+   "part": "recitals",
+   "at": 10,
+   "label": "기본값 이행규정의 정정 규정 전문",
+   "en": "(10) Rounding rules have been applied when determining the default values. In order to avoid potential inconsistencies as a result of rounding, the columns with default values that include mark-ups in all the tables for 2026, 2027 and 2028 in Annexes I and IV to Implementing Regulation (EU) 2025/2621 should be deleted. The methodology for calculating the default values with the mark-ups should be stated separately in opening paragraphs in Annexes I and IV. The final default values that include the mark-ups should then be calculated within the CBAM Registry and this calculation should be based on the default values for total emissions as provided for in Annex I. The default values for direct emissions and indirect emissions in Annex I have only been provided for information.",
+   "marks": [
+    [
+     461,
+     562
+    ]
+   ],
+   "ko": "(10) 기본값을 결정할 때 반올림 규칙을 적용하였다. 반올림으로 인한 잠재적 불일치를 피하기 위하여, 이행규정 (EU) 2025/2621 부속서 I 및 IV에서 2026년, 2027년 및 2028년에 대한 모든 표의 마크업(mark-up)을 포함한 기본값의 열은 삭제하는 것이 바람직하다. 마크업을 포함한 기본값의 계산 방법론은 부속서 I 및 IV의 첫머리 문단에 별도로 기재하는 것이 바람직하다. 그런 다음 마크업을 포함한 최종 기본값은 CBAM 등록부(CBAM Registry) 안에서 계산하는 것이 바람직하며, 이 계산은 부속서 I에 규정된 총배출량의 기본값에 근거하는 것이 바람직하다. 부속서 I의 직접배출량(direct emissions) 및 간접배출량의 기본값은 참고용으로만 제공되었다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-22",
+   "at": 3,
+   "label": "CBAM 규정 제22조 CBAM 인증서의 제출",
+   "en": "(a) default values in accordance with the methods set out in Annex IV without the mark-up as referred to in point 4.1 of that Annex; or",
+   "marks": [
+    [
+     0,
+     135
+    ]
+   ],
+   "ko": "(a) 부속서 IV 제4.1호에 규정된 마크업(mark-up)을 적용하지 않은, 그 부속서에 규정된 방법에 따른 기본값(default value)"
+  }
+ ],
+ "precursors": [
+  {
+   "act": "32025R2621",
+   "part": "art-1",
+   "at": 2,
+   "label": "기본값 이행규정 제1조 기본값",
+   "en": "2. Where the embedded emissions of complex goods are determined on the basis of actual values, and the embedded emissions of precursors used in the production of those complex goods are determined on the basis of default values in accordance with Article 15 of Commission Implementing Regulation (EU) 2025/2547 (2), the default values laid down in Annex I shall be used for those precursors.",
+   "marks": [
+    [
+     0,
+     391
+    ]
+   ],
+   "ko": "2. 복합제품(complex goods)의 내재배출량은 실제값(actual values)에 근거하여 결정하고, 그 복합제품의 생산에 사용된 전구물질(precursor)의 내재배출량은 집행위원회 이행규정(implementing regulation) (EU) 2025/2547 (2) 제15조에 따라 기본값에 근거하여 결정하는 경우, 그 전구물질에 대해서는 부속서 I에 규정된 기본값을 사용하여야 한다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "art-1",
+   "at": 5,
+   "label": "기본값 이행규정 제1조 기본값",
+   "en": "5. By way of derogation from paragraph 2, where a country of production cannot be identified for a precursor, the default values laid down in Annex IV shall be used.",
+   "marks": [
+    [
+     0,
+     165
+    ]
+   ],
+   "ko": "5. 제2항에도 불구하고, 전구물질에 대하여 생산국을 파악할 수 없는 경우, 부속서 IV에 규정된 기본값을 사용하여야 한다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "recitals",
+   "at": 9,
+   "label": "기본값 이행규정 전문",
+   "en": "(9) To provide certainty on the default values to be used for precursors for which the country of production is not known, such default values should be laid down. To prevent operators that use a precursor produced in a third country for which a high default has been set from claiming that the country of production of a precursor is unknown in order to avoid being subject to that high default value, where the country of production of a precursor cannot be identified, the default value to be used for that precursor should be the default value of the third country with the highest emission intensities for that precursor.",
+   "marks": [
+    [
+     164,
+     626
+    ]
+   ],
+   "ko": "(9) 생산국을 알 수 없는 전구물질(precursor)에 사용할 기본값에 관하여 확실성을 제공하기 위하여, 그러한 기본값을 정하는 것이 바람직하다. 높은 기본값이 설정된 제3국에서 생산된 전구물질을 사용하는 사업자(operator)가 그 높은 기본값의 적용을 피하려고 전구물질의 생산국을 알 수 없다고 주장하는 것을 막기 위하여, 전구물질의 생산국을 파악할 수 없는 경우 그 전구물질에 사용할 기본값은 그 전구물질에 대하여 배출집약도가 가장 높은 제3국의 기본값으로 하는 것이 바람직하다."
+  },
+  {
+   "act": "32026R1740",
+   "part": "annex-iv",
+   "at": 1,
+   "label": "기본값 이행규정의 정정 규정 부속서 IV 생산국을 알 수 없는 전구물질의 기본값",
+   "en": "The ‘highest default values’ in this Annex shall be increased by the mark-ups laid down in the introductory part of Annex I.",
+   "marks": [
+    [
+     0,
+     124
+    ]
+   ],
+   "ko": "이 부속서의 ‘가장 높은 기본값(default value)’은 부속서 I의 도입부에 규정된 마크업(mark-up)만큼 높여야 한다."
+  }
+ ],
+ "routes": [
+  {
+   "act": "32026R1740",
+   "part": "annex-i-2",
+   "at": 5,
+   "label": "기본값 이행규정의 정정 규정 부속서 I EU 관세영역으로 수입되는 제품의 기본값(전력 제외)",
+   "en": "Where default values are used to determine the specific embedded emissions of a final good or of a precursor, the specific embedded free allocation shall be based on the corresponding underlying production route determining the CBAM benchmark (BM) as defined in Commission Implementing Regulation (EU) 2025/2620. The meaning of the indicators is as follows:",
+   "marks": [
+    [
+     0,
+     312
+    ]
+   ],
+   "ko": "최종 제품 또는 전구물질(precursor)의 고유 내재배출량(specific embedded emissions)을 결정하기 위하여 기본값을 사용하는 경우, 고유 내재무상할당량(specific embedded free allocation)은 집행위원회 이행규정(implementing regulation) (EU) 2025/2620에 정의된 CBAM 벤치마크(BM)를 결정하는 해당 기초 생산경로(production route)에 근거하여야 한다. 표시의 뜻은 다음과 같다."
+  },
+  {
+   "act": "32026R1740",
+   "part": "annex-i-2",
+   "at": 28,
+   "label": "기본값 이행규정의 정정 규정 부속서 I EU 관세영역으로 수입되는 제품의 기본값(전력 제외)",
+   "en": "If no production route is indicated for a CN code, the CBAM benchmark (BM) is independent of the production route.",
+   "marks": [
+    [
+     0,
+     114
+    ]
+   ],
+   "ko": "CN 코드(CN code)에 대하여 생산경로가 표시되어 있지 않은 경우, CBAM 벤치마크(BM)는 생산경로와 관계없다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 6,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "(4) ‘production route’ means a specific technology used in a production process to produce goods.",
+   "marks": [
+    [
+     0,
+     97
+    ]
+   ],
+   "ko": "(4) ‘생산경로(production route)’란 제품을 생산하기 위하여 생산공정에서 사용하는 특정 기술을 말한다."
+  },
+  {
+   "act": "32025R2620",
+   "part": "annex-0",
+   "at": 94,
+   "label": "무상할당 조정 이행규정 부속서",
+   "en": "Where default values are used to determine SEFA of a final good or of a precursor, the same production route shall be used as indicated in Annex I to Commission Implementing Regulation (EU) 2025/2621 (1) for the country of origin of that good or precursor.",
+   "marks": [
+    [
+     0,
+     256
+    ]
+   ],
+   "ko": "최종 제품 또는 전구물질의 SEFA를 결정하기 위하여 기본값을 사용하는 경우, 그 제품 또는 전구물질의 원산지에 대하여 집행위원회 이행규정 (EU) 2025/2621 (1) 부속서 I에 표시된 것과 같은 생산경로를 사용하여야 한다."
+  }
+ ],
+ "indirect": [
+  {
+   "act": "32025R2621",
+   "part": "art-1",
+   "at": 3,
+   "label": "기본값 이행규정 제1조 기본값",
+   "en": "3. Where the specific indirect embedded emissions are determined on the basis of default values in accordance with Article 7(4) of Regulation (EU) 2023/956, the default values laid down in Annex II to this Regulation shall be used.",
+   "marks": [
+    [
+     0,
+     231
+    ]
+   ],
+   "ko": "3. 고유 간접 내재배출량을 규정 (EU) 2023/956 제7조(4)에 따라 기본값에 근거하여 결정하는 경우, 이 규정 부속서 II에 규정된 기본값을 사용하여야 한다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "art-1",
+   "at": 4,
+   "label": "기본값 이행규정 제1조 기본값",
+   "en": "4. Where the embedded direct emissions in electricity imported into the customs territory of the Union are determined on the basis of default values in accordance with Article 7(3) of Regulation (EU) 2023/956, the default values laid down in Annex III to this Regulation shall be used.",
+   "marks": [
+    [
+     0,
+     285
+    ]
+   ],
+   "ko": "4. EU 관세영역으로 수입되는 전력의 내재 직접배출량(direct emissions)을 규정 (EU) 2023/956 제7조(3)에 따라 기본값에 근거하여 결정하는 경우, 이 규정 부속서 III에 규정된 기본값을 사용하여야 한다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "recitals",
+   "at": 7,
+   "label": "기본값 이행규정 전문",
+   "en": "(7) For indirect embedded emissions, the default value should be calculated based on the average of the emission factor of the country-of-origin electricity grid. Such method of calculation is the most suitable to achieve both the prevention of carbon leakage as well as the preservation of the environmental integrity of the CBAM, given that it reflects to the largest possible degree decarbonisation efforts of third countries’ electricity grids while maintaining a high level of protection against the risk of carbon leakage. In order to reflect the impact of decarbonisation policies of third countries, such as the increase in renewable energy production, as well as climatic conditions on the yearly electricity supply in the countries concerned, whilst avoiding an excessive volatility of the emission factor due to anomalous years, including attributable to exceptional climatic conditions or other unforeseeable events, the emission factor should be calculated on the basis of the simple average of the emission factor for the most recent five-year period before the reporting for which reliable data is available.",
+   "marks": [
+    [
+     4,
+     162
+    ],
+    [
+     929,
+     1123
+    ]
+   ],
+   "ko": "(7) 간접 내재배출량의 경우, 기본값은 원산지 전력망의 배출계수(emission factor)의 평균에 근거하여 계산하는 것이 바람직하다. 이러한 계산 방법은 탄소누출 위험에 대한 높은 수준의 보호를 유지하면서 제3국 전력망의 탈탄소화 노력을 가능한 한 최대로 반영하므로, 탄소누출의 방지와 CBAM의 환경적 건전성 보전을 모두 달성하는 데 가장 적합하다. 재생에너지 생산의 증가와 같은 제3국의 탈탄소화 정책과 기후 조건이 해당 국가의 연간 전력 공급에 미치는 영향을 반영하면서도, 예외적인 기후 조건이나 그 밖의 예측할 수 없는 사건에 기인하는 것을 포함한 이례적인 연도로 인한 배출계수의 과도한 변동성을 피하기 위하여, 배출계수는 신뢰할 수 있는 데이터를 이용할 수 있는, 보고 전 가장 최근 5년 기간의 배출계수의 단순 평균에 근거하여 계산하는 것이 바람직하다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "recitals",
+   "at": 8,
+   "label": "기본값 이행규정 전문",
+   "en": "(8) For electricity imported into the customs territory of the Union, in order to reflect the impact of decarbonisation policies in the third country or group of third countries, on the emission intensity of the electricity production in the countries concerned, whilst avoiding an excessive volatility of the emission factor due to anomalous years, including attributable to exceptional climatic conditions or other unforeseeable events, the CO2 emission factor should be calculated on the basis of the average of the yearly CO2 emission factors for the most recent five-years period for which reliable data is available.",
+   "marks": [
+    [
+     439,
+     622
+    ]
+   ],
+   "ko": "(8) EU 관세영역으로 수입되는 전력의 경우, 제3국 또는 제3국 그룹의 탈탄소화 정책이 해당 국가의 전력 생산의 배출집약도에 미치는 영향을 반영하면서도, 예외적인 기후 조건이나 그 밖의 예측할 수 없는 사건에 기인하는 것을 포함한 이례적인 연도로 인한 배출계수의 과도한 변동성을 피하기 위하여, CO2 배출계수는 신뢰할 수 있는 데이터를 이용할 수 있는 가장 최근 5년 기간의 연간 CO2 배출계수의 평균에 근거하여 계산하는 것이 바람직하다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-7",
+   "at": 5,
+   "label": "CBAM 규정 제7조 내재배출량의 산정",
+   "en": "3. Embedded emissions in imported electricity shall be determined by reference to default values in accordance with the method set out in point 4.2 of Annex IV, unless the authorised CBAM declarant demonstrates that the criteria to determine the embedded emissions based on the actual emissions listed in point 5 of Annex IV are met.",
+   "marks": [
+    [
+     3,
+     159
+    ]
+   ],
+   "ko": "3. 수입 전력의 내재배출량은 부속서 IV 제4.2호에 규정된 방법에 따라 기본값을 참조하여 결정한다. 다만, 승인된 CBAM 신고인(authorised CBAM declarant)이 실제배출량에 근거하여 내재배출량을 결정하기 위한 부속서 IV 제5호에 열거된 기준이 충족됨을 입증하는 경우에는 그러하지 아니하다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-7",
+   "at": 6,
+   "label": "CBAM 규정 제7조 내재배출량의 산정",
+   "en": "4. Embedded indirect emissions shall be calculated in accordance with the method set out in point 4.3 of Annex IV and further specified in the implementing acts adopted pursuant to paragraph 7 of this Article, unless the authorised CBAM declarant demonstrates that the criteria to determine the embedded emissions based on actual emissions that are listed in point 6 of Annex IV are met.",
+   "marks": [
+    [
+     3,
+     113
+    ]
+   ],
+   "ko": "4. 내재 간접배출량(indirect emissions)은 부속서 IV 제4.3호에 규정되고 이 조 제7항에 따라 채택된 이행법(implementing act)에서 더 구체화된 방법에 따라 계산한다. 다만, 승인된 CBAM 신고인이 실제배출량에 근거하여 내재배출량을 결정하기 위한 부속서 IV 제6호에 열거된 기준이 충족됨을 입증하는 경우에는 그러하지 아니하다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "annex-iv",
+   "at": 58,
+   "label": "CBAM 규정 부속서 IV 제7조를 적용하기 위한 내재배출량 계산 방법",
+   "en": "An authorised CBAM declarant may apply actual embedded emissions instead of default values for the calculation referred to in Article 7(3) if the following cumulative criteria are met:",
+   "marks": [
+    [
+     0,
+     184
+    ]
+   ],
+   "ko": "승인된 CBAM 신고인(authorised CBAM declarant)은 다음 기준이 모두 충족되는 경우 제7조(3)에 규정된 계산에 기본값 대신 실제 내재배출량을 적용할 수 있다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "annex-iv",
+   "at": 66,
+   "label": "CBAM 규정 부속서 IV 제7조를 적용하기 위한 내재배출량 계산 방법",
+   "en": "An authorised CBAM declarant may apply actual embedded emissions instead of default values for the calculation referred to in Article 7(4) if it can demonstrate a direct technical link between the installation in which the imported good is produced and the electricity generation source or if the operator of that installation has concluded a power purchase agreement with a producer of electricity located in a third country for an amount of electricity that is equivalent to the amount for which the use of a specific value is claimed.",
+   "marks": [
+    [
+     0,
+     138
+    ]
+   ],
+   "ko": "승인된 CBAM 신고인은 수입 제품이 생산되는 사업장과 발전원 사이의 직접적인 기술적 연결을 입증할 수 있거나, 그 사업장의 사업자가 고유값을 사용한다고 주장하는 양에 상당하는 전력량에 대하여 제3국에 소재한 전력 생산자와 전력구매계약을 체결한 경우, 제7조(4)에 규정된 계산에 기본값 대신 실제 내재배출량을 적용할 수 있다."
+  },
+  {
+   "act": "32026R2865",
+   "part": "art-1",
+   "at": 2,
+   "label": "기본값 이행규정의 개정 규정(2027년 1월 1일 적용) 제1조 이행규정 (EU) 2025/2621의 개정",
+   "en": "(1) Annex I is amended in accordance with Annex I to this Regulation;",
+   "marks": [
+    [
+     0,
+     69
+    ]
+   ],
+   "ko": "(1) 부속서 I은 이 규정 부속서 I에 따라 개정한다."
+  },
+  {
+   "act": "32026R2865",
+   "part": "art-1",
+   "at": 3,
+   "label": "기본값 이행규정의 개정 규정(2027년 1월 1일 적용) 제1조 이행규정 (EU) 2025/2621의 개정",
+   "en": "(2) Annex II is replaced by Annex II to this Regulation.",
+   "marks": [
+    [
+     0,
+     56
+    ]
+   ],
+   "ko": "(2) 부속서 II는 이 규정 부속서 II로 대체한다."
+  },
+  {
+   "act": "32026R2865",
+   "part": "art-2",
+   "at": 2,
+   "label": "기본값 이행규정의 개정 규정(2027년 1월 1일 적용) 제2조 발효와 적용",
+   "en": "It shall apply from 1 January 2027.",
+   "marks": [
+    [
+     0,
+     35
+    ]
+   ],
+   "ko": "이 규정은 2027년 1월 1일부터 적용한다."
+  },
+  {
+   "act": "32026R2865",
+   "part": "recitals",
+   "at": 6,
+   "label": "기본값 이행규정의 개정 규정(2027년 1월 1일 적용) 전문",
+   "en": "(6) The IEA published updated data in September 2026. The emission factors set out in Annex II to Implementing Regulation (EU) 2025/2621 should therefore be updated to reflect the most recent five-year period. Moreover, in order to more accurately reflect the emissions related to electricity consumption, the relevant adjustment indicators related to electricity trade and to transmission and distribution losses from the IEA database should be used, where such data is available. Annex II to Implementing Regulation (EU) 2025/2621 should therefore be amended accordingly.",
+   "marks": [
+    [
+     4,
+     53
+    ],
+    [
+     306,
+     481
+    ]
+   ],
+   "ko": "(6) IEA는 2026년 9월에 갱신된 데이터를 공표하였다. 따라서 이행규정 (EU) 2025/2621 부속서 II에 규정된 배출계수는 가장 최근 5년 기간을 반영하도록 갱신하는 것이 바람직하다. 또한 전력 소비와 관련된 배출량을 더 정확하게 반영하기 위하여, 그러한 데이터를 이용할 수 있는 경우에는 IEA 데이터베이스의 전력 거래 및 송배전 손실과 관련된 해당 조정 지표를 사용하는 것이 바람직하다. 따라서 이행규정 (EU) 2025/2621 부속서 II를 그에 따라 개정하는 것이 바람직하다."
+  }
+ ],
+ "revision": [
+  {
+   "act": "32023R0956",
+   "part": "annex-iv",
+   "at": 40,
+   "label": "CBAM 규정 부속서 IV 제7조를 적용하기 위한 내재배출량 계산 방법",
+   "en": "For the purpose of determining default values, only actual values shall be used for the determination of embedded emissions. In the absence of actual data, literature values may be used. Default values shall be determined based on the best available data. Best available data shall be based on reliable and publicly available information. Default values shall be revised periodically through the implementing acts adopted pursuant to Article 7(7) based on the most up-to-date and reliable information, including on the basis of information provided by a third country or group of third countries.",
+   "marks": [
+    [
+     339,
+     596
+    ]
+   ],
+   "ko": "기본값을 결정할 때 내재배출량의 결정에는 실제값(actual values)만 사용하여야 한다. 실제 데이터(actual data)가 없는 경우 문헌값을 사용할 수 있다. 기본값은 이용 가능한 최선의 데이터에 근거하여 결정하여야 한다. 이용 가능한 최선의 데이터는 신뢰할 수 있는 공개 정보에 근거하여야 한다. 기본값은 제3국 또는 제3국 그룹이 제공한 정보를 포함한 가장 최신의 신뢰할 수 있는 정보에 근거하여, 제7조(7)에 따라 채택된 이행법을 통하여 주기적으로 개정하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "annex-iv",
+   "at": 68,
+   "label": "CBAM 규정 부속서 IV 제7조를 적용하기 위한 내재배출량 계산 방법",
+   "en": "Default values can be adapted to particular areas and regions within third countries where specific characteristics prevail in terms of objective emission factors. When data adapted to those specific local characteristics are available and more targeted default values can be determined, the latter may be used.",
+   "marks": [
+    [
+     0,
+     163
+    ]
+   ],
+   "ko": "기본값은 객관적인 배출계수의 측면에서 고유한 특성이 두드러지는 제3국 내 특정 구역 및 지역에 맞게 조정할 수 있다. 그러한 지역 고유의 특성에 맞게 조정된 데이터를 이용할 수 있고 더 구체적인 기본값을 결정할 수 있는 경우, 그 기본값을 사용할 수 있다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "annex-iv",
+   "at": 69,
+   "label": "CBAM 규정 부속서 IV 제7조를 적용하기 위한 내재배출량 계산 방법",
+   "en": "Where declarants for goods produced in a third country, a group of third countries or a region within a third country can demonstrate, on the basis of reliable data, that alternative region-specific adaptations of default values are lower than the default values determined by the Commission, such region-specific adaptations can be used.",
+   "marks": [
+    [
+     0,
+     338
+    ]
+   ],
+   "ko": "제3국, 제3국 그룹 또는 제3국 내 지역에서 생산된 제품의 신고인이, 지역 특성에 맞게 조정한 대체 기본값이 집행위원회가 결정한 기본값보다 낮다는 것을 신뢰할 수 있는 데이터에 근거하여 입증할 수 있는 경우, 그 지역별 조정값을 사용할 수 있다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "art-2",
+   "at": 3,
+   "label": "기본값 이행규정 제2조",
+   "en": "It shall be revised in 2027 at the latest.",
+   "marks": [
+    [
+     0,
+     42
+    ]
+   ],
+   "ko": "이 규정은 늦어도 2027년에 개정하여야 한다."
+  },
+  {
+   "act": "32025R2621",
+   "part": "recitals",
+   "at": 11,
+   "label": "기본값 이행규정 전문",
+   "en": "(11) The default values and mark-ups shall be revised by December 2027 at the latest. The Commission should make all necessary efforts, in close collaboration with the Member States and based on a systematic and holistic review, to ensure that a revision of the default values can already be carried out in 2026.",
+   "marks": [
+    [
+     5,
+     312
+    ]
+   ],
+   "ko": "(11) 기본값과 마크업은 늦어도 2027년 12월까지 개정하여야 한다. 집행위원회는 회원국(Member State)과 긴밀히 협력하고 체계적이고 총체적인 검토에 근거하여, 기본값의 개정을 2026년에 이미 실시할 수 있도록 필요한 모든 노력을 기울이는 것이 바람직하다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "annex-v",
+   "at": 1,
+   "label": "내재배출량 산정 방법 이행규정 부속서 V 기본값의 지역별 조정",
+   "en": "For the purpose of point 7 of Annex IV to Regulation (EU) 2023/956, alternative region-specific adaptations of default values may be used for a good imported during a given year, where the authorised CBAM declarant demonstrates to the Commission, by 30 June of that year, based on datasets from reliable alternative official sources, including national statistics, covering one calendar year, that alternative region-specific adaptations of default values are lower than the default values laid down in accordance with Annex IV of Regulation (EU) 2023/956.",
+   "marks": [
+    [
+     179,
+     363
+    ]
+   ],
+   "ko": "규정 (EU) 2023/956 부속서 IV 제7호의 목적상, 승인된 CBAM 신고인(authorised CBAM declarant)이 그해 6월 30일까지 국가 통계를 포함한 신뢰할 수 있는 대체 공식 출처의 1역년을 다루는 데이터 세트에 근거하여 기본값(default value)의 대체 지역별 조정이 규정 (EU) 2023/956 부속서 IV에 따라 정해진 기본값보다 낮다는 것을 EU 집행위원회에 입증하는 경우, 특정 연도 동안 수입된 제품에 대하여 기본값의 대체 지역별 조정을 사용할 수 있다."
+  },
+  {
+   "act": "32025R2547",
+   "part": "annex-v",
+   "at": 2,
+   "label": "내재배출량 산정 방법 이행규정 부속서 V 기본값의 지역별 조정",
+   "en": "Where the Commission considers the provided alternative official sources reliable, it shall modify, where feasible by 30 June of the following year, the relevant default values laid down in accordance with Annex IV of Regulation (EU) 2023/956. The modified default values shall be applicable to goods imported during the year in which the datasets from alternative official sources were provided.",
+   "marks": [
+    [
+     244,
+     396
+    ]
+   ],
+   "ko": "EU 집행위원회가 제공된 대체 공식 출처를 신뢰할 수 있다고 보는 경우, EU 집행위원회는 가능하면 다음 해 6월 30일까지 규정 (EU) 2023/956 부속서 IV에 따라 정해진 관련 기본값을 수정하여야 한다. 수정된 기본값은 대체 공식 출처의 데이터 세트가 제공된 연도 동안 수입된 제품(goods)에 적용한다."
+  },
+  {
+   "act": "32026R2865",
+   "part": "art-2",
+   "at": 2,
+   "label": "기본값 이행규정의 개정 규정(2027년 1월 1일 적용) 제2조 발효와 적용",
+   "en": "It shall apply from 1 January 2027.",
+   "marks": [
+    [
+     0,
+     35
+    ]
+   ],
+   "ko": "이 규정은 2027년 1월 1일부터 적용한다."
+  },
+  {
+   "act": "32026R2865",
+   "part": "annex-i",
+   "at": 2,
+   "label": "기본값 이행규정의 개정 규정(2027년 1월 1일 적용) 부속서 I",
+   "en": "(1) In the table for Türkiye, the rows for the goods in the cement sector are replaced by the following:",
+   "marks": [
+    [
+     4,
+     103
+    ]
+   ],
+   "ko": "(1) 튀르키예 표에서 시멘트 부문 제품(goods)의 행을 다음으로 대체한다."
+  },
+  {
+   "act": "32026R2865",
+   "part": "annex-i",
+   "at": 45,
+   "label": "기본값 이행규정의 개정 규정(2027년 1월 1일 적용) 부속서 I",
+   "en": "(2) In the table for Egypt, the rows for the goods in the iron and steel sector are replaced by the following:",
+   "marks": [
+    [
+     4,
+     109
+    ]
+   ],
+   "ko": "(2) 이집트 표에서 철강 부문 제품의 행을 다음으로 대체한다."
+  },
+  {
+   "act": "32026R2865",
+   "part": "recitals",
+   "at": 7,
+   "label": "기본값 이행규정의 개정 규정(2027년 1월 1일 적용) 전문",
+   "en": "(7) In view of the annual nature of the CBAM declaration and given that the Commission completed its analysis of the information provided by the two third countries in 2026, this Regulation should apply from 1 January 2027.",
+   "marks": [
+    [
+     4,
+     172
+    ]
+   ],
+   "ko": "(7) CBAM 신고서(CBAM declaration)가 연간 단위라는 성격을 고려하고 집행위원회가 2개 제3국이 제공한 정보의 분석을 2026년에 완료한 점을 감안하여, 이 규정은 2027년 1월 1일부터 적용하는 것이 바람직하다."
+  }
+ ]
+}

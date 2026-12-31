@@ -1,0 +1,42 @@
+/* 규제 하나를 한눈에: 규제 화면의 맨 위(js/views/rules/glance.js) */
+
+/* 핵심 수치: 이름, 큰 값, 조건 */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); margin: 0; }
+/* 한 줄에 놓인 값들이 이름의 줄 수와 관계없이 나란하게, 이름과 값의 줄을 함께 맞춘다(subgrid) */
+.facts > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; gap: 3px; min-width: 0; padding: 2px 18px; }
+.facts > div + div { border-left: 1px solid var(--line); }
+.facts dt { align-self: end; font-size: var(--fs-s); line-height: 1.5; font-weight: 600; color: var(--ink-2); text-wrap: pretty; }
+.facts dd { display: grid; align-content: start; gap: 3px; margin: 0; }
+.facts b { font-size: 1.42rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.035em; color: var(--brand); font-variant-numeric: tabular-nums; word-break: keep-all; overflow-wrap: normal; }
+.facts[data-n="4"] > div { padding-inline: 18px 10px; }
+.facts[data-n="4"] b { font-size: 1.26rem; }
+.facts dd span { font-size: 0.8rem; line-height: 1.5; color: var(--ink-3); text-wrap: pretty; }
+
+/* 한눈에 보기 */
+.glance { overflow: hidden; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); box-shadow: var(--shadow-1); }
+.glance > * { padding: 22px 26px; }
+.glance > * + * { border-top: 1px solid var(--line); }
+.glance h3 { font-size: 1rem; letter-spacing: -0.01em; }
+.glance-top { display: grid; gap: 12px; background: var(--brand-soft); }
+.glance-gist { font-size: 1.42rem; font-weight: 700; line-height: 1.45; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+.glance-top .stepper { margin: 10px 0 0; }
+.glance-top .stepper .name { font-size: 0.84rem; }
+.glance > .facts { padding-inline: 8px; }
+.who { display: grid; gap: 10px; }
+.who dl { display: grid; margin: 0; }
+.who dl > div { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 2px 16px; align-items: start; padding: 10px 0; }
+.who dl > div + div { border-top: 1px solid var(--line-2); }
+.who dt { display: flex; align-items: center; gap: 9px; font-size: 0.94rem; font-weight: 700; line-height: 1.7rem; }
+.who dt svg { flex: none; color: var(--brand-bright); }
+.who dd { margin: 0; line-height: 1.7rem; color: var(--ink-2); text-wrap: pretty; }
+.glance-now { display: grid; gap: 8px; }
+.glance-now .rule-next { margin-top: 4px; }
+@media (max-width: 640px) {
+  .glance > * { padding: 18px; }
+  .glance-gist { font-size: 1.22rem; }
+  .who dl > div { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 0; }
+  .glance > .facts { padding-inline: 0; }
+  .facts > div:nth-child(odd) { border-left: 0; }
+  .facts b { font-size: 1.2rem; }
+}

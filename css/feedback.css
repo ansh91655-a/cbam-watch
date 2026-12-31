@@ -1,0 +1,52 @@
+/* 의견 보내기(views/feedback.js, js/feedback/)와, 내용을 싣는 화면의 끝에 놓는 한 줄(js/feedback/line.js) */
+.fb { display: grid; gap: var(--gap-5) 36px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 960px) { .fb { grid-template-columns: minmax(0, 1fr) 320px; } }
+.fb-form { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+
+/* 의견의 종류: 이어 붙인 칸 넷. 고른 칸은 바탕과 오른쪽 위의 동그라미로 알린다 */
+.fb-kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); min-width: 0; margin: 0; padding: 0 0 0 1px; border: 0; }
+.fb-kinds legend { margin-bottom: 8px; padding: 0; font-size: 0.8rem; font-weight: 600; color: var(--ink-3); }
+.fb-kind { position: relative; display: grid; align-content: start; gap: 2px; margin-left: -1px; padding: 12px 38px 13px 16px; border: 1px solid var(--line); background: var(--pane-2); cursor: pointer; }
+.fb-kind:first-of-type { border-radius: var(--radius) 0 0 var(--radius); }
+.fb-kind:last-of-type { border-radius: 0 var(--radius) var(--radius) 0; }
+.fb-kind input { position: absolute; top: 16px; right: 14px; width: 16px; height: 16px; margin: 0; accent-color: var(--brand-bright); cursor: pointer; }
+.fb-kind-name { font-size: 0.96rem; font-weight: 700; color: var(--ink); }
+.fb-kind-about { font-size: 0.8rem; line-height: 1.5; color: var(--ink-3); text-wrap: pretty; }
+.fb-kind:hover .fb-kind-name { color: var(--link); }
+.fb-kind:has(input:checked) { z-index: 1; border-color: var(--brand-bright); background: var(--brand-soft); }
+.fb-kind:has(input:focus-visible) { z-index: 1; outline: 3px solid color-mix(in srgb, var(--brand-bright) 45%, transparent); outline-offset: 2px; }
+
+.fb-form .field select { width: 100%; }
+.fb-form textarea { box-sizing: border-box; width: 100%; min-height: 190px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--pane-2); font: inherit; font-size: var(--fs-m); font-weight: 400; line-height: 1.65; color: var(--ink); resize: vertical; }
+.fb-form textarea:focus { border-color: var(--brand-bright); }
+.fb-form textarea::placeholder { color: var(--ink-3); opacity: 1; }
+.fb-tip { margin-top: -10px; font-size: var(--fs-s); color: var(--ink-3); }
+.fb-send { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.fb-told { margin-top: -8px; font-size: var(--fs-s); font-weight: 600; color: var(--link); }
+.fb-told:empty { margin-top: -20px; }   /* 알릴 것이 없을 때에는 자리를 차지하지 않는다 */
+.fb-address { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 18px; border-top: 1px solid var(--line-2); font-size: var(--fs-s); color: var(--ink-2); }
+.fb-address .feed-url { max-width: 440px; }
+
+/* 옆의 안내 */
+.fb-side { display: grid; gap: 22px; }
+.fb-note { display: grid; gap: 6px; font-size: var(--fs-s); color: var(--ink-2); }
+.fb-note + .fb-note { padding-top: 20px; border-top: 1px solid var(--line); }
+.fb-note h2 { margin-bottom: 2px; font-size: 1.02rem; line-height: 1.4; }
+
+/* 내용을 싣는 화면의 끝: 잘못된 내용을 알리는 길 */
+.report-line { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; max-width: var(--maxw); margin: 0 auto; padding: 0 20px 44px; font-size: var(--fs-s); color: var(--ink-2); }
+.report-line[hidden] { display: none; }
+@media (max-width: 720px) {
+  .fb-form { padding: 20px 18px 22px; }
+  .fb-kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fb-kind { padding: 11px 32px 12px 13px; }
+  .fb-kind input { top: 13px; right: 11px; }
+  .fb-kind:nth-of-type(n+3) { margin-top: -1px; }
+  .fb-kind:first-of-type { border-radius: var(--radius) 0 0 0; }
+  .fb-kind:nth-of-type(2) { border-radius: 0 var(--radius) 0 0; }
+  .fb-kind:nth-of-type(3) { border-radius: 0 0 0 var(--radius); }
+  .fb-kind:last-of-type { border-radius: 0 0 var(--radius) 0; }
+  .fb-send .btn { flex: 1 1 auto; }
+  .fb-send .btn-main { flex-basis: 100%; }
+}
+@media print { .report-line { display: none; } }

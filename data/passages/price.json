@@ -1,0 +1,558 @@
+{
+ "unit": [
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 27,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(24) ‘CBAM certificate’ means a certificate in electronic format corresponding to one tonne of CO2e of embedded emissions in goods;",
+   "marks": [
+    [
+     24,
+     130
+    ]
+   ],
+   "ko": "(24) ‘CBAM 인증서(CBAM certificate)’란 제품의 내재배출량 CO2e 1톤에 해당하는 전자 형식의 인증서를 말한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-3",
+   "at": 28,
+   "label": "CBAM 규정 제3조 정의",
+   "en": "(25) ‘surrender’ means offsetting of CBAM certificates against the declared embedded emissions in imported goods or against the embedded emissions in imported goods that should have been declared;",
+   "marks": [
+    [
+     17,
+     195
+    ]
+   ],
+   "ko": "(25) ‘제출(surrender)’이란 수입 제품에 대하여 신고된 내재배출량 또는 신고되었어야 하는 내재배출량을 CBAM 인증서로 상계하는 것을 말한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-20",
+   "at": 6,
+   "label": "CBAM 규정 제20조 CBAM 인증서의 판매",
+   "en": "5. The Commission shall ensure that each CBAM certificate is assigned a unique identification number upon its creation. The Commission shall register the unique identification number and the price and date of sale of the CBAM certificate in the CBAM registry in the account of the authorised CBAM declarant purchasing that certificate.",
+   "marks": [
+    [
+     36,
+     118
+    ],
+    [
+     141,
+     334
+    ]
+   ],
+   "ko": "5. 집행위원회는 각 CBAM 인증서가 생성될 때 고유한 식별 번호가 부여되도록 하여야 한다. 집행위원회는 CBAM 인증서의 고유한 식별 번호, 가격 및 판매일을 CBAM 등록부에서 그 인증서를 구매하는 승인된 CBAM 신고인의 계정에 등록하여야 한다."
+  }
+ ],
+ "method": [
+  {
+   "act": "32023R0956",
+   "part": "art-21",
+   "at": 2,
+   "label": "CBAM 규정 제21조 CBAM 인증서 가격",
+   "en": "For those calendar weeks in which no auctions are scheduled on the auction platform, the price of CBAM certificates shall be the average of the closing prices of EU ETS allowances of the last week in which auctions on the auction platform took place.",
+   "marks": [
+    [
+     85,
+     249
+    ]
+   ],
+   "ko": "경매 플랫폼에 경매가 예정되어 있지 않은 역주의 경우, CBAM 인증서 가격은 경매 플랫폼에서 경매가 있었던 마지막 주의 EU 배출권 종가의 평균으로 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-21",
+   "at": 3,
+   "label": "CBAM 규정 제21조 CBAM 인증서 가격",
+   "en": "1a. By way of derogation from paragraph 1, the Commission shall calculate the price of CBAM certificates that corresponds to the embedded emissions declared in respect of the year 2026 in accordance with Article 6(2), point (b), as the quarterly average of the closing prices of EU ETS allowances on the auction platform, in accordance with the procedures laid down in Delegated Regulation (EU) 2023/2830, of the quarter of importation of the goods in which those emissions are embedded.",
+   "marks": [
+    [
+     229,
+     320
+    ]
+   ],
+   "ko": "1a. 제1항에도 불구하고, 집행위원회는 제6조(2) (b)호에 따라 2026년에 관하여 신고된 내재배출량(embedded emissions)에 해당하는 CBAM 인증서 가격을, 그 배출량이 내재된 제품(goods)이 수입된 분기의 경매 플랫폼에서의 EU 배출권 종가의 분기 평균으로, 위임규정 (EU) 2023/2830에 규정된 절차에 따라 계산하여야 한다."
+  },
+  {
+   "act": "32025R2548",
+   "part": "art-1",
+   "at": 1,
+   "label": "CBAM 인증서 가격 산정·공개 이행규정 제1조 2026년 CBAM 인증서 가격의 계산 방법",
+   "en": "1. For each quarter in 2026, the Commission shall calculate the price of CBAM certificates as the quarterly average of the auction clearing prices of allowances as determined in accordance with Article 7 of Delegated Regulation (EU) 2023/2830.",
+   "marks": [
+    [
+     3,
+     146
+    ]
+   ],
+   "ko": "1. 2026년의 각 분기에 대하여, 집행위원회는 CBAM 인증서 가격(price of CBAM certificates)을 위임규정 (EU) 2023/2830 제7조에 따라 결정된 배출권의 경매 낙찰가격의 분기 평균으로 계산하여야 한다."
+  },
+  {
+   "act": "32025R2548",
+   "part": "art-1",
+   "at": 2,
+   "label": "CBAM 인증서 가격 산정·공개 이행규정 제1조 2026년 CBAM 인증서 가격의 계산 방법",
+   "en": "2. The Commission shall calculate the price of a quarter during the first calendar week of the following quarter.",
+   "marks": [
+    [
+     3,
+     113
+    ]
+   ],
+   "ko": "2. 집행위원회는 한 분기의 가격을 그다음 분기의 첫 역주 동안 계산하여야 한다."
+  },
+  {
+   "act": "32025R2548",
+   "part": "art-1",
+   "at": 3,
+   "label": "CBAM 인증서 가격 산정·공개 이행규정 제1조 2026년 CBAM 인증서 가격의 계산 방법",
+   "en": "3. The auction clearing prices of all allowances auctioned pursuant to Articles 10 and 11 of Delegated Regulation (EU) 2023/2830 on the common auction platform as defined in Article 3, point (18), of that Regulation and on the opt-out auction platforms, as defined in Article 3, point (19), of that Regulation since the last calculation shall be taken into account. However, auctions which have been cancelled shall not be taken into account in the quarterly average calculation.",
+   "marks": [
+    [
+     375,
+     478
+    ]
+   ],
+   "ko": "3. 위임규정 (EU) 2023/2830 제10조 및 제11조에 따라 그 규정 제3조 제18호에 정의된 공동 경매 플랫폼과 그 규정 제3조 제19호에 정의된 옵트아웃 경매 플랫폼에서 직전 계산 이후 경매된 모든 배출권의 경매 낙찰가격을 고려하여야 한다. 다만 취소된 경매는 분기 평균 계산에서 고려해서는 안 된다."
+  },
+  {
+   "act": "32025R2548",
+   "part": "art-1",
+   "at": 4,
+   "label": "CBAM 인증서 가격 산정·공개 이행규정 제1조 2026년 CBAM 인증서 가격의 계산 방법",
+   "en": "4. For each auction, the auction clearing price shall be weighted by the volume of the auctioned allowances.",
+   "marks": [
+    [
+     21,
+     107
+    ]
+   ],
+   "ko": "4. 각 경매에 대하여, 경매 낙찰가격은 경매된 배출권의 물량으로 가중하여야 한다."
+  },
+  {
+   "act": "32025R2548",
+   "part": "art-1",
+   "at": 6,
+   "label": "CBAM 인증서 가격 산정·공개 이행규정 제1조 2026년 CBAM 인증서 가격의 계산 방법",
+   "en": "6. The quarterly price of CBAM certificates shall apply to CBAM certificates that correspond to the embedded emissions declared by authorised CBAM declarants in respect of the year 2026 for the quarter of importation of the goods in which those emissions are embedded.",
+   "marks": [
+    [
+     186,
+     267
+    ]
+   ],
+   "ko": "6. 분기별 CBAM 인증서 가격은 승인된 CBAM 신고인(authorised CBAM declarant)이 2026년에 관하여 신고한 내재배출량(embedded emissions)에 해당하는 CBAM 인증서(CBAM certificate)에 대하여, 그 배출량이 내재된 제품(goods)의 수입 분기에 적용한다."
+  },
+  {
+   "act": "32025R2548",
+   "part": "art-5",
+   "at": 1,
+   "label": "CBAM 인증서 가격 산정·공개 이행규정 제5조 2027년부터의 CBAM 인증서 가격 계산 방법",
+   "en": "1. From 1 January 2027, the Commission shall calculate the price of CBAM certificates every calendar week as the average of the auction clearing prices of allowances as determined in accordance with Article 7 of Delegated Regulation (EU) 2023/2830.",
+   "marks": [
+    [
+     3,
+     105
+    ]
+   ],
+   "ko": "1. 2027년 1월 1일부터, 집행위원회는 CBAM 인증서 가격(price of CBAM certificates)을 매 역주 위임규정 (EU) 2023/2830 제7조에 따라 결정된 배출권의 경매 낙찰가격의 평균으로 계산하여야 한다."
+  },
+  {
+   "act": "32025R2548",
+   "part": "art-5",
+   "at": 4,
+   "label": "CBAM 인증서 가격 산정·공개 이행규정 제5조 2027년부터의 CBAM 인증서 가격 계산 방법",
+   "en": "4. The price of CBAM certificates shall be calculated in euro and rounded up or down to the nearest cent.",
+   "marks": [
+    [
+     3,
+     105
+    ]
+   ],
+   "ko": "4. CBAM 인증서 가격은 유로로 계산하고 가장 가까운 센트 단위로 반올림하거나 반내림하여야 한다."
+  },
+  {
+   "act": "32025R2548",
+   "part": "art-5",
+   "at": 5,
+   "label": "CBAM 인증서 가격 산정·공개 이행규정 제5조 2027년부터의 CBAM 인증서 가격 계산 방법",
+   "en": "5. The price of CBAM certificates shall apply to CBAM certificates that are sold to the authorised CBAM declarants during the period set out in Article 21(2) of Regulation (EU) 2023/956.",
+   "marks": [
+    [
+     34,
+     157
+    ]
+   ],
+   "ko": "5. CBAM 인증서 가격은 규정 (EU) 2023/956 제21조(2)에 규정된 기간 동안 승인된 CBAM 신고인(authorised CBAM declarant)에게 판매되는 CBAM 인증서(CBAM certificate)에 적용한다."
+  },
+  {
+   "act": "32025R2548",
+   "part": "recitals",
+   "at": 4,
+   "label": "CBAM 인증서 가격 산정·공개 이행규정 전문",
+   "en": "(4) To reflect closely the EU ETS prices, the calculation of the average price of EU ETS allowances over a given period should be based on the price that is considered the final price of the auction. In accordance with Commission Delegated Regulation (EU) 2023/2830 (2), that price is defined as the auction clearing price which corresponds to the price that successful bidders pay for each EU ETS allowance upon closure of the bidding window in each auction. Therefore, the calculation of the price of CBAM certificates should be based on auction clearing prices.",
+   "marks": [
+    [
+     271,
+     458
+    ]
+   ],
+   "ko": "(4) EU 배출권거래제 가격을 밀접하게 반영하기 위하여, 일정 기간 동안의 EU 배출권(EU ETS allowance) 평균 가격의 계산은 경매의 최종 가격으로 보는 가격에 근거하는 것이 바람직하다. 집행위원회 위임규정 (EU) 2023/2830 (2)에 따라, 그 가격은 각 경매에서 입찰 기간이 종료될 때 낙찰자가 각 EU 배출권에 대하여 지불하는 가격에 해당하는 경매 낙찰가격으로 정의된다. 따라서 CBAM 인증서 가격의 계산은 경매 낙찰가격에 근거하는 것이 바람직하다."
+  }
+ ],
+ "publish": [
+  {
+   "act": "32025R2548",
+   "part": "art-4",
+   "at": 1,
+   "label": "CBAM 인증서 가격 산정·공개 이행규정 제4조 2026년 CBAM 인증서 가격의 공개",
+   "en": "1. The Commission shall publish the quarterly price of CBAM certificates calculated pursuant to Article 1, on its website on the first working day, designated as such by the Commission pursuant to Article 2 of Regulation (EEC, Euratom) No 1182/71, of the calendar week following the week of calculation as referred to in Article 1(2) of this Regulation.",
+   "marks": [
+    [
+     107,
+     146
+    ],
+    [
+     248,
+     302
+    ]
+   ],
+   "ko": "1. 집행위원회는 제1조에 따라 계산된 분기별 CBAM 인증서 가격(price of CBAM certificates)을 이 규정 제1조(2)에 규정된 계산 주의 다음 역주에서 규정 (EEC, Euratom) No 1182/71 제2조에 따라 집행위원회가 그렇게 지정한 첫 영업일에 자신의 웹사이트에 공표하여야 한다."
+  },
+  {
+   "act": "32025R2548",
+   "part": "art-4",
+   "at": 2,
+   "label": "CBAM 인증서 가격 산정·공개 이행규정 제4조 2026년 CBAM 인증서 가격의 공개",
+   "en": "2. As from the third quarter of 2026, the Commission shall make the quarterly prices of CBAM certificates applicable in 2026 available to authorised CBAM declarants in the CBAM registry.",
+   "marks": [
+    [
+     3,
+     186
+    ]
+   ],
+   "ko": "2. 2026년 3분기부터, 집행위원회는 2026년에 적용되는 CBAM 인증서(CBAM certificate)의 분기 가격을 CBAM 등록부(CBAM Registry)에서 승인된 CBAM 신고인(authorised CBAM declarant)이 이용할 수 있게 하여야 한다."
+  },
+  {
+   "act": "32025R2548",
+   "part": "art-8",
+   "at": 1,
+   "label": "CBAM 인증서 가격 산정·공개 이행규정 제8조 2027년부터의 CBAM 인증서 가격 공개",
+   "en": "1. The Commission shall publish the price of CBAM certificates, calculated pursuant to Article 5, on its website on the first working day, designated as such by the Commission pursuant to Article 2 of Regulation (EEC, Euratom) No 1182/71, of the calendar week which follows the relevant auctions.",
+   "marks": [
+    [
+     239,
+     295
+    ]
+   ],
+   "ko": "1. 집행위원회는 제5조에 따라 계산된 CBAM 인증서 가격(price of CBAM certificates)을 해당 경매 다음 역주에서 규정 (EEC, Euratom) No 1182/71 제2조에 따라 집행위원회가 그렇게 지정한 첫 영업일에 자신의 웹사이트에 공표하여야 한다."
+  },
+  {
+   "act": "32025R2548",
+   "part": "art-8",
+   "at": 2,
+   "label": "CBAM 인증서 가격 산정·공개 이행규정 제8조 2027년부터의 CBAM 인증서 가격 공개",
+   "en": "2. The Commission shall make the price of CBAM certificates available to authorised CBAM declarants in the CBAM registry on the first day of application of that price.",
+   "marks": [
+    [
+     3,
+     167
+    ]
+   ],
+   "ko": "2. 집행위원회는 CBAM 인증서 가격을 그 가격의 적용 첫날에 CBAM 등록부(CBAM Registry)에서 승인된 CBAM 신고인(authorised CBAM declarant)이 이용할 수 있게 하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-21",
+   "at": 4,
+   "label": "CBAM 규정 제21조 CBAM 인증서 가격",
+   "en": "2. The Commission shall publish the average price, as referred to in the second subparagraph of paragraph 1, on its website or in any other appropriate manner on the first working day of the following calendar week. That price shall apply from the first working day following that of its publication to the first working day of the following calendar week.",
+   "marks": [
+    [
+     216,
+     356
+    ]
+   ],
+   "ko": "2. 집행위원회는 제1항 제2단에 규정된 평균 가격을 다음 역주의 첫 영업일에 자신의 웹사이트에 또는 그 밖의 적절한 방법으로 공표하여야 한다. 그 가격은 공표일 다음 첫 영업일부터 다음 역주의 첫 영업일까지 적용한다."
+  },
+  {
+   "act": "qa",
+   "part": "sec-3-5",
+   "at": 1,
+   "label": "CBAM 질의응답(Q&A) 3.5 CBAM 인증서 가격은 얼마인가?",
+   "en": "In 2026, the Commission will calculate the price of CBAM certificates on a quarterly basis, as the average of the auction clearing prices of EU ETS allowances on the auction platforms. This price will be calculated in euro and made publicly available on the following dates:",
+   "marks": [
+    [
+     0,
+     90
+    ],
+    [
+     185,
+     274
+    ]
+   ],
+   "ko": "2026년에 집행위원회는 경매 플랫폼에서의 EU 배출권(EU ETS allowance) 경매 낙찰가격의 평균으로 CBAM 인증서 가격(price of CBAM certificates)을 분기마다 산정한다. 이 가격은 유로로 산정되며 다음 날짜에 공개된다."
+  },
+  {
+   "act": "qa",
+   "part": "sec-3-5",
+   "at": 10,
+   "label": "CBAM 질의응답(Q&A) 3.5 CBAM 인증서 가격은 얼마인가?",
+   "en": "As from 2027, the Commission will calculate the price of CBAM certificates on a weekly basis, as the average of the closing prices of EU ETS allowances on the auction platform. This price will be calculated in euro and made publicly available every week.",
+   "marks": [
+    [
+     0,
+     92
+    ]
+   ],
+   "ko": "2027년부터 집행위원회는 경매 플랫폼에서의 EU 배출권 종가의 평균으로 CBAM 인증서 가격을 주 단위로 산정할 것이다. 이 가격은 유로로 산정되어 매주 공개된다."
+  }
+ ],
+ "purchase": [
+  {
+   "act": "32023R0956",
+   "part": "art-20",
+   "at": 1,
+   "label": "CBAM 규정 제20조 CBAM 인증서의 판매",
+   "en": "1. From 1 February 2027, a Member State shall sell CBAM certificates on a common central platform to authorised CBAM declarants established in that Member State.",
+   "marks": [
+    [
+     3,
+     161
+    ]
+   ],
+   "ko": "1. 2027년 2월 1일부터 회원국(Member State)은 공통 중앙 플랫폼에서 그 회원국에 설립된 승인된 CBAM 신고인(authorised CBAM declarant)에게 CBAM 인증서(CBAM certificate)를 판매하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-20",
+   "at": 2,
+   "label": "CBAM 규정 제20조 CBAM 인증서의 판매",
+   "en": "2. The Commission shall establish and manage the common central platform following a joint procurement procedure between the Commission and the Member States.",
+   "marks": [
+    [
+     3,
+     158
+    ]
+   ],
+   "ko": "2. 집행위원회는 집행위원회와 회원국 간의 공동 조달 절차에 따라 공통 중앙 플랫폼을 구축하고 관리하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-20",
+   "at": 4,
+   "label": "CBAM 규정 제20조 CBAM 인증서의 판매",
+   "en": "3. The information on the sale and repurchase of CBAM certificates in the common central platform shall be transferred to the CBAM registry at the end of each working day.",
+   "marks": [
+    [
+     98,
+     170
+    ]
+   ],
+   "ko": "3. 공통 중앙 플랫폼의 CBAM 인증서 판매 및 환매에 관한 정보는 매 영업일이 끝날 때 CBAM 등록부(CBAM Registry)로 이전하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-20",
+   "at": 5,
+   "label": "CBAM 규정 제20조 CBAM 인증서의 판매",
+   "en": "4. CBAM certificates shall be sold to authorised CBAM declarants at the price calculated in accordance with Article 21.",
+   "marks": [
+    [
+     3,
+     119
+    ]
+   ],
+   "ko": "4. CBAM 인증서는 제21조에 따라 계산된 가격으로 승인된 CBAM 신고인에게 판매하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-20",
+   "at": 7,
+   "label": "CBAM 규정 제20조 CBAM 인증서의 판매",
+   "en": "5a. The costs incurred in connection with the establishment, operation and management of the common central platform shall be financed by fees payable by authorised CBAM declarants.",
+   "marks": [
+    [
+     117,
+     180
+    ]
+   ],
+   "ko": "5a. 공통 중앙 플랫폼의 구축, 운영 및 관리와 관련하여 발생하는 비용은 승인된 CBAM 신고인이 납부하는 수수료로 충당한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-20",
+   "at": 8,
+   "label": "CBAM 규정 제20조 CBAM 인증서의 판매",
+   "en": "For the duration of the first joint public procurement contract for the establishment, operation and management of the common central platform, those costs shall initially be borne by the general budget of the Union. To that end, the revenues generated by the fees shall constitute internal assigned revenue in accordance with Article 21(3), point (a), of Regulation (EU, Euratom) 2024/2509 of the European Parliament and of the Council ( 4 ). Those revenues shall be assigned to cover the costs of the establishment, operation and management of the common central platform. Any revenue remaining after covering those costs shall be assigned to the Union budget.",
+   "marks": [
+    [
+     144,
+     215
+    ]
+   ],
+   "ko": "공통 중앙 플랫폼의 구축, 운영 및 관리를 위한 첫 번째 공동 공공조달 계약의 기간 동안, 그 비용은 처음에는 EU 일반예산이 부담한다. 이를 위하여 수수료로 발생하는 수입은 유럽의회 및 이사회 규정 (EU, Euratom) 2024/2509 ( 4 ) 제21조(3) (a)호에 따른 내부 지정 수입이 된다. 그 수입은 공통 중앙 플랫폼의 구축, 운영 및 관리 비용을 충당하는 데 배정하여야 한다. 그 비용을 충당하고 남은 수입은 EU 예산에 배정하여야 한다."
+  },
+  {
+   "act": "32023R0956",
+   "part": "art-20",
+   "at": 10,
+   "label": "CBAM 규정 제20조 CBAM 인증서의 판매",
+   "en": "6. The Commission is empowered to adopt delegated acts in accordance with Article 28 supplementing this Regulation by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central platform, seeking coherence with the procedures laid down in Commission Delegated Regulation (EU) 2023/2830 ( 5 ). The delegated acts shall ensure that the organisation and use of the common central platform is cost-efficient, that the level of fees is set so as to strictly cover the relevant costs and that undue administrative costs are avoided.",
+   "marks": [
+    [
+     118,
+     192
+    ]
+   ],
+   "ko": "6. 집행위원회는 집행위원회 위임규정 (EU) 2023/2830 ( 5 )에 규정된 절차와의 일관성을 추구하면서, 수수료의 시기, 관리, 구조 및 수준과 CBAM 인증서의 판매 및 환매 관리에 관련된 그 밖의 측면, 그리고 공통 중앙 플랫폼의 조직 및 이용을 더 구체적으로 정하여 이 규정을 보완하는 위임법을 제28조에 따라 채택할 권한을 가진다. 위임법은 공통 중앙 플랫폼의 조직과 이용이 비용 효율적이고, 수수료 수준이 관련 비용만을 충당하도록 엄격히 정해지며, 부당한 행정 비용이 발생하지 않도록 하여야 한다."
+  },
+  {
+   "act": "sale-repurchase-adopted",
+   "part": "art-15",
+   "at": 2,
+   "label": "CBAM 인증서 판매·환매 위임규정(채택본) 제15조 수수료",
+   "en": "The fee shall be set at 0.05 euro per CBAM certificate sold.",
+   "marks": [
+    [
+     0,
+     60
+    ]
+   ],
+   "ko": "수수료는 판매되는 CBAM 인증서당 0.05유로로 정한다."
+  },
+  {
+   "act": "sale-repurchase-adopted",
+   "part": "art-15",
+   "at": 5,
+   "label": "CBAM 인증서 판매·환매 위임규정(채택본) 제15조 수수료",
+   "en": "4. No fees or charges of any kind other than the fee referred to in paragraph 1 shall be applied to the sale of CBAM certificates on the common central platform.",
+   "marks": [
+    [
+     3,
+     161
+    ]
+   ],
+   "ko": "4. 공통 중앙 플랫폼에서의 CBAM 인증서 판매에는 제1항에 규정된 수수료 외에 어떠한 종류의 수수료나 요금도 적용해서는 안 된다."
+  },
+  {
+   "act": "sale-repurchase-adopted",
+   "part": "art-2",
+   "at": 1,
+   "label": "CBAM 인증서 판매·환매 위임규정(채택본) 제2조 구매 요청",
+   "en": "1. A user shall enter a purchase request (‘purchase request’) into the CBAM registry as referred to in Article 14(1) of Regulation (EU) 2023/956 (‘the CBAM registry’).",
+   "marks": [
+    [
+     3,
+     84
+    ]
+   ],
+   "ko": "1. 이용자는 규정 (EU) 2023/956 제14조(1)에 규정된 CBAM 등록부(이하 ‘CBAM 등록부(CBAM Registry)’)에 구매 요청(이하 ‘구매 요청’)을 입력하여야 한다."
+  },
+  {
+   "act": "sale-repurchase-adopted",
+   "part": "art-2",
+   "at": 2,
+   "label": "CBAM 인증서 판매·환매 위임규정(채택본) 제2조 구매 요청",
+   "en": "The number of CBAM certificates concerned by a purchase request shall be a round number that is equal or superior to 1 and less than or equal to 99 999.",
+   "marks": [
+    [
+     64,
+     151
+    ]
+   ],
+   "ko": "구매 요청의 대상인 CBAM 인증서(CBAM certificate)의 수는 1 이상 99 999 이하의 정수이어야 한다."
+  },
+  {
+   "act": "sale-repurchase-adopted",
+   "part": "art-2",
+   "at": 12,
+   "label": "CBAM 인증서 판매·환매 위임규정(채택본) 제2조 구매 요청",
+   "en": "3. A user shall not amend a purchase request after a purchase request has been entered into the CBAM registry by the user. A user may withdraw such purchase request only before the payment has been made on the common central platform pursuant to Article 13.",
+   "marks": [
+    [
+     3,
+     233
+    ]
+   ],
+   "ko": "3. 이용자는 CBAM 등록부에 구매 요청을 입력한 후에는 그 구매 요청을 수정해서는 안 된다. 이용자는 제13조에 따라 공통 중앙 플랫폼에서 결제가 이루어지기 전에만 그러한 구매 요청을 철회할 수 있다."
+  },
+  {
+   "act": "sale-repurchase-adopted",
+   "part": "art-13",
+   "at": 1,
+   "label": "CBAM 인증서 판매·환매 위임규정(채택본) 제13조 결제",
+   "en": "1. A user shall pay the total amount of the purchase request referred to in Article 2 of this Regulation on the common central platform before the applicable price of CBAM certificate changes pursuant to Article 21 of Regulation (EU) 2023/956.",
+   "marks": [
+    [
+     136,
+     191
+    ]
+   ],
+   "ko": "1. 이용자는 규정 (EU) 2023/956 제21조에 따라 적용되는 CBAM 인증서(CBAM certificate) 가격이 바뀌기 전에 공통 중앙 플랫폼에서 이 규정 제2조에 규정된 구매 요청의 총액을 지불하여야 한다."
+  },
+  {
+   "act": "sale-repurchase-adopted",
+   "part": "art-13",
+   "at": 2,
+   "label": "CBAM 인증서 판매·환매 위임규정(채택본) 제13조 결제",
+   "en": "Where the date of purchase corresponding to a purchase request is the same as or later than the day on which the CBAM certificate price changes, the purchase request shall be cancelled. In this case, the common central platform shall, without undue delay, reimburse the user by transferring that total sum, including the fee, if any, to the bank account used for the payment.",
+   "marks": [
+    [
+     145,
+     184
+    ],
+    [
+     256,
+     332
+    ]
+   ],
+   "ko": "구매 요청에 상응하는 구매일이 CBAM 인증서 가격이 바뀌는 날과 같거나 그보다 늦은 경우, 그 구매 요청은 취소하여야 한다. 이 경우 공통 중앙 플랫폼은 부당한 지체 없이 수수료가 있으면 이를 포함한 그 총액을 결제에 사용된 은행 계좌로 이체하여 이용자에게 상환하여야 한다."
+  },
+  {
+   "act": "sale-repurchase-adopted",
+   "part": "art-13",
+   "at": 9,
+   "label": "CBAM 인증서 판매·환매 위임규정(채택본) 제13조 결제",
+   "en": "3. The payments related to the sale and repurchase of CBAM certificates on the common central platform shall be made exclusively in euro.",
+   "marks": [
+    [
+     103,
+     136
+    ]
+   ],
+   "ko": "3. 공통 중앙 플랫폼에서 CBAM 인증서의 판매 및 환매와 관련된 결제는 오로지 유로로 하여야 한다."
+  },
+  {
+   "act": "sale-repurchase-adopted",
+   "part": "art-3",
+   "at": 1,
+   "label": "CBAM 인증서 판매·환매 위임규정(채택본) 제3조 CBAM 인증서의 생성",
+   "en": "1. Upon confirmation by the common central platform of the payment completion, the CBAM certificates shall be created in the CBAM account referred to in Article 16 of Regulation (EU) 2023/956 (‘the CBAM account’) of the authorised CBAM declarant by means of a standardised electronic format.",
+   "marks": [
+    [
+     3,
+     137
+    ]
+   ],
+   "ko": "1. 공통 중앙 플랫폼이 결제 완료를 확인하면, 승인된 CBAM 신고인(authorised CBAM declarant)의 규정 (EU) 2023/956 제16조에 규정된 계정(이하 ‘CBAM 계정’)에 표준화된 전자 형식으로 CBAM 인증서(CBAM certificate)를 생성하여야 한다."
+  },
+  {
+   "act": "sale-repurchase-adopted",
+   "part": "closing",
+   "at": 1,
+   "label": "CBAM 인증서 판매·환매 위임규정(채택본)",
+   "en": "Done at Brussels, 25.11.2026",
+   "marks": [
+    [
+     0,
+     28
+    ]
+   ],
+   "ko": "2026년 11월 25일 브뤼셀에서 작성되었다."
+  }
+ ]
+}

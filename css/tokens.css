@@ -1,0 +1,121 @@
+/* 디자인 값. 화면의 색, 글꼴, 간격, 그림자는 모두 여기의 이름을 거친다. 색 변형은 themes.css가 덮어쓴다.
+   기본은 '네이비': 먹빛이 도는 남색과 흰 바탕. 노랑은 낮은 금색 한 가지만, 기한과 지금의 값처럼 꼭 눈에 띄어야 하는 곳에 쓴다.
+   채도가 높은 순색(형광처럼 보이는 노랑, 파랑, 보라)은 쓰지 않는다. tests/test_palette.py가 본다. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f2f4f7;
+  /* 유리 면(글래스모피즘). 본문은 흰색 한 가지이고, 판과 카드는 거의 흰 면에 가는 테두리를 둔다.
+     --pane은 판과 카드, --pane-2는 그 안의 작은 칸과 단추·입력 칸(더 불투명하다), --pane-line은 그 테두리.
+     뒤로 내용이 지나가는 면(붙어 있는 도구 줄, 펼침 목록, 작은 창)은 --frost-bg에 --frost로 뒤를 흐리게 한다(glass.css).
+     불투명해야 하는 것(선을 가리는 점, 빛깔을 섞는 바탕)은 그대로 --surface를 쓴다. */
+  --pane: #ffffff;
+  --pane-2: #ffffff;
+  --pane-line: #d9dfe7;
+  --frost-bg: rgba(249, 250, 251, 0.93);   /* 뒤로 짙은 남색 면이 지나가도 흐린 글자(--ink-3)가 4.5:1을 넘는 가장 옅은 값 */
+  --frost: blur(16px);
+  /* 본문의 바탕은 색이 번지지 않는 흰색 한 가지다(2026-12-25: 파랑, 노랑, 보라가 번지던 빛의 바탕을 걷음).
+     --field에 radial-gradient를 적으면 그 빛이 본문 뒤에 깔리고, tools/art/glass.py가 그 위의 글자 대비를 셈한다 */
+  --field: none;
+  --ink: #17202c;
+  --ink-2: #465161;
+  --ink-3: #596474;   /* 빛의 바탕(--field)이 가장 짙은 곳에서도 대비 4.5:1을 넘는 값(tests/test_glass.py가 셈한다) */
+  --line: #d5dbe3;
+  --line-2: #e6eaef;
+  --brand: #1f3f6b;
+  --brand-strong: #162f52;
+  --brand-bright: #2d5b93;
+  --brand-soft: #e9eff6;
+  --on-brand: #ffffff;
+  --accent: #d2a640;
+  --accent-strong: #b4861f;
+  --accent-soft: #f7e8bd;
+  --on-accent: #17202c;
+  --focus: #a87c18;   /* 키보드 초점의 테두리. 옅은 회색과 하늘색 면 위에서도 3:1을 넘는다 */
+  --link: #23528c;
+  --ok: #2a6b4c;
+  --warn: #7d5310;
+  --bad: #a6323a;
+
+  /* 어두운 면: 머리글, 첫 화면의 큰 머리, 화면 머리 띠, 바닥글 */
+  --deep-1: #0c1626;
+  --on-deep: #ffffff;
+  --on-deep-2: #ccd5e1;
+  --on-deep-3: #9eacbf;
+  --glass: rgba(255, 255, 255, 0.075);
+  --glass-line: rgba(255, 255, 255, 0.17);
+  --head-bg: rgba(14, 25, 43, 0.9);
+  --head-rest: #0f1b2e;   /* 화면 맨 위에 있을 때의 머리글(비치지 않는다) */
+  --head-line: rgba(255, 255, 255, 0.09);
+  --hero-bg: #101d31;   /* 공유 미리보기 그림의 바탕(tools/art): 빛 번짐 없는 남색 단색(2026-12-17) */
+  /* 근거와 출처의 링크(refs.css): 본문보다 앞서 보이지 않게 가라앉힌 색과 옅은 밑줄 */
+  --ref-ink: var(--ink-2);
+  --ref-line: color-mix(in srgb, var(--ink-3) 45%, transparent);
+  /* 표의 모양(table.css). 표의 색과 틀을 바꾸려면 여기만 고친다: 머리줄의 바탕, 글자, 그 아래의 선, 바깥 선, 모서리 */
+  --table-head: #14253e;
+  --table-head-ink: #ffffff;
+  --table-head-line: 2px solid var(--accent);
+  --table-edge: 1px solid var(--line);
+  --table-radius: 0;
+  --photo-deep: #101d31;   /* 사진이 잠기는 칸의 바탕(기업 활용 자료의 상담 창구) */
+  --photo-veil: 16 29 49;   /* 글씨를 얹는 사진(첫 화면의 큰 머리, 화면 머리 띠)에 덮는 남색: rgb()에 넣을 수로 적는다. 모든 변형이 같은 값을 쓴다 */
+  --band-bg: #14253e;
+  --foot-bg: #0c1626;
+  --feat-bg: #14253e;
+  --on-feat: #ffffff;
+  --on-feat-2: #ccd5e1;
+  --tip-bg: #0c1626;
+  --on-deep-link: #cfdcec;
+  --map-land: rgba(170, 186, 208, 0.34);
+  --map-eu: #b9c8dc;
+  --map-kr: #d2a640;
+  --map-glow: rgba(90, 125, 170, 0.35);
+
+  /* 주제마다의 색. 아이콘과 그 바탕, 작은 표시에 쓴다. 글자에는 글자색을 섞어서만 쓴다(소식 줄의 주제 이름). */
+  --t-law: #2d5b93;
+  --t-legis: #575e91;
+  --t-declare: #35718f;
+  --t-emissions: #35766f;
+  --t-verify: #47754f;
+  --t-price: #80621f;
+  --t-korea: #9a4a5c;
+  --t-abroad: #6b5b8e;
+  --t-events: #a05c34;
+  --t-etc: #616c7b;
+
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --fs-s: 0.875rem;
+  --fs-m: 1rem;
+  --fs-l: 1.125rem;
+  --fs-xl: 1.625rem;
+  --fs-2xl: 2.25rem;
+  --fs-page: clamp(1.85rem, 3.5vw, 3rem);      /* 화면 머리 띠의 제목 */
+  --fs-section: clamp(1.55rem, 2.6vw, 2.25rem);  /* 첫 화면의 단락 제목 */
+
+  --gap-2: 8px;
+  --gap-3: 12px;
+  --gap-4: 16px;
+  --gap-5: 24px;
+  --gap-6: 40px;
+  --gap-7: 64px;
+  --maxw: 1160px;
+  /* 모서리는 거의 각지게(4px) 하나로 쓴다(2026-12-26). 사진, 띠, 표는 각지게 두고, 동그라미(50%)는 점과 둥근 단추에만 쓴다 */
+  --radius: 4px;
+  --radius-l: 4px;
+  --radius-pill: 4px;
+  --card-pad: 22px 24px;
+  /* 유리의 위쪽 가장자리에 맺히는 빛(안쪽의 밝은 선)은 미드나잇에만 있다(themes.css) */
+  --shadow-1: 0 0 #0000;   /* 판과 카드에는 그림자를 두지 않고 선으로 나눈다(none은 다른 그림자와 나란히 적을 수 없어 보이지 않는 값을 쓴다). 떠 있는 것(펼침 목록, 작은 창)만 --shadow-2 */
+  --shadow-2: 0 2px 6px rgba(20, 37, 62, 0.08), 0 22px 44px -26px rgba(20, 37, 62, 0.4);
+
+  /* 움직임의 빠르기: 들어오는 것은 --ease, 넘어가는 것(장면, 넓어지는 사진)은 --ease-move */
+  --ease: cubic-bezier(0.16, 0.84, 0.3, 1);
+  --ease-move: cubic-bezier(0.76, 0, 0.18, 1);
+
+  --chart-line: #2d5b93;
+  --chart-line-2: #b5613a;  /* 선이 둘인 그림의 둘째 선. 첫째 선과의 짝을 색 검사로 확인했다(밝은 바탕) */
+  --chart-line-3: #199484;  /* 몫이 셋인 막대의 셋째 색. 앞의 두 색과 어느 짝으로도 색각 이상에서 갈리는지 색 검사로 확인했다(밝은 바탕) */
+  --chart-fill: color-mix(in srgb, var(--chart-line) 12%, transparent);
+  --chart-grid: var(--line-2);
+}

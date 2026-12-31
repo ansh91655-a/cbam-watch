@@ -1,0 +1,9 @@
+/* 접었다 펴는 칸(<details class="fold">): 어느 화면에서나 같은 모양이다. 이름 줄을 누르면 그 아래로 펼쳐진다.
+   이름 줄에는 이름(b나 글)과 건수(.count)를 적고, 오른쪽 끝의 꺾쇠가 접힘과 펼침을 알린다.
+   규정 원문의 접는 줄(문서 목록, 관련 자료, 전문과 각주, 좁은 화면의 목차)은 저마다의 모양을 두고(css/laws.css) 꺾쇠만 함께 쓴다. */
+.fold-name { display: flex; align-items: center; gap: 10px; padding: 13px 20px; border: 1px solid var(--pane-line); border-radius: var(--radius-l); background: var(--pane); font-weight: 700; list-style: none; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+.fold-name::-webkit-details-marker, :is(.law-list, .law-linked, .law-fold, .law-toc > details) > summary::-webkit-details-marker { display: none; }
+.fold-name::after, :is(.law-list, .law-linked, .law-fold, .law-toc > details) > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 2px 0 auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.2s; }
+.fold-name:hover { border-color: var(--brand-bright); color: var(--brand-bright); }
+details[open] > .fold-name::after, :is(.law-list, .law-linked, .law-fold, .law-toc > details)[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.fold-name .count { font-weight: 500; }
