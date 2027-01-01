@@ -1,0 +1,17 @@
+{
+ "kind": "daily",
+ "date": "2027-01-01",
+ "writtenAt": "2027-01-01T10:06:19+09:00",
+ "status": "문제",
+ "problems": [
+  "규제를 한눈에 보는 글 4건이 규제가 바뀐 뒤 3일 넘게 그대로임(CBAM 규정)"
+ ],
+ "runProblems": 0,
+ "holds": [],
+ "counts": {
+  "published": 0,
+  "total": 380,
+  "retryHolds": 0
+ },
+ "handbookToReview": []
+}
